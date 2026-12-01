@@ -139,11 +139,11 @@ TT('PMS / DP / Blackout Simulator', 'reserve', {}, 'Loading after largest DG los
 TT('PMS / DP / Blackout Simulator', 'dp', {}, 'Bus A lost → available on B', 2700);
 TT('PMS / DP / Blackout Simulator', 'rocof', {}, 'Initial ROCOF', 6);
 TT('Battery & UPS Calculations', 'h2', {}, 'Required air flow', 0.96, 1e-9);
-TT('Communications & Networks', 'subnet', {}, 'Network', '192.168.10.0/24');
-TT('Communications & Networks', 'subnet', { ip: '10.4.17.200', p: 20 }, 'Broadcast', '10.4.31.255');
-TT('Communications & Networks', 'nmea', {}, 'Checksums valid', '4 / 4');
-TT('Communications & Networks', 'serial', { b: 9600, d: 8, p: 1, s: 1 }, 'Character time', 1.145833, 1e-5);
-TT('Communications & Networks', 'poe', {}, 'Worst-case PSE demand', 273.2, 1e-9);
+TT('Network & Serial Calculators', 'subnet', {}, 'Network', '192.168.10.0/24');
+TT('Network & Serial Calculators', 'subnet', { ip: '10.4.17.200', p: 20 }, 'Broadcast', '10.4.31.255');
+TT('Network & Serial Calculators', 'nmea', {}, 'Checksums valid', '4 / 4');
+TT('Network & Serial Calculators', 'serial', { b: 9600, d: 8, p: 1, s: 1 }, 'Character time', 1.145833, 1e-5);
+TT('Network & Serial Calculators', 'poe', {}, 'Worst-case PSE demand', 273.2, 1e-9);
 TT('Short-circuit & Protection', 'idmt', { c: 'si', is: 1000, tms: 0.2, i: 6000 }, 'Operating time', 0.7674385, 1e-6);
 TT('Short-circuit & Protection', 'ct', {}, 'Actual burden', 15.0584, 1e-4);
 TT('Short-circuit & Protection', 'coord', {}, 'Downstream trip time at fault', 0.03, 1e-9);

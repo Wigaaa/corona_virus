@@ -4,7 +4,7 @@
   ETO.page({
     title: 'Power Plant & Load Balance', icon: '🏭', accent: '#be123c',
     subtitle: 'Jack-up specialist: vessel electrical load balance, PMS thresholds, critical-load analysis, blackout recovery, emergency generator capacity and shore power.',
-    refs: ['IEC 60092-301', 'SOLAS II-1 Part D', 'IACS UR E', 'Class – PMS / blackout', 'IEC 80005-3'],
+    refs: ['IEC 60092-301', 'SOLAS II-1 Part D', 'IACS UR E', 'Class – PMS / blackout', 'IEC/IEEE 80005-3'],
     calcs: [
       {
         id: 'balance', icon: '🧮', title: 'Complete vessel load balance', desc: 'Consumers × operating mode → total demand per mode, DGs needed and N+1 check.',

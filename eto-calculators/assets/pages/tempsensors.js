@@ -11,8 +11,8 @@
   const tcInv = (type, e) => { const T = TC[type]; let lo = T.lo, hi = T.hi; if (e < T.E(lo) || e > T.E(hi)) return NaN; for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (T.E(m) < e) lo = m; else hi = m; } return (lo + hi) / 2; };
   ETO.page({
     title: 'Temperature Sensors', icon: '🌡️', accent: '#e11d48',
-    subtitle: 'RTD and thermocouple conversions using the standard reference functions (IEC 60751, IEC 60584 / NIST ITS-90), plus wiring errors and motor PTC checks.',
-    refs: ['IEC 60751', 'IEC 60584-1', 'NIST ITS-90', 'IEC 60947-8'],
+    subtitle: 'RTD and thermocouple conversions using the standard reference functions (IEC 60751, IEC 60584 / ITS-90), plus wiring errors and motor PTC checks.',
+    refs: ['IEC 60751', 'IEC 60584-1', 'ITS-90 (BIPM)', 'IEC 60947-8'],
     calcs: [
       {
         id: 'pt', icon: '🌡️', title: 'Pt100 / Pt1000 resistance ↔ temperature', desc: 'Callendar–Van Dusen equation (IEC 60751, α = 0.00385) with tolerance classes.',
@@ -34,7 +34,7 @@
       },
       {
         id: 'tc', icon: '🔥', title: 'Thermocouple type K / J (with cold-junction compensation)', desc: 'Convert a measured thermocouple voltage to temperature (correcting for the reference / terminal temperature), or temperature to emf.',
-        formula: 'E(T_hot) = E_measured + E(T_cold)   →   T_hot = E⁻¹(…)   NIST ITS-90 reference functions',
+        formula: 'E(T_hot) = E_measured + E(T_cold)   →   T_hot = E⁻¹(…)   IEC 60584-1 (ITS-90) reference functions',
         inputs: [{ k: 'ty', l: 'Type', opts: [['K', 'Type K (NiCr-NiAl)'], ['J', 'Type J (Fe-CuNi)']], v: 'K' }, { k: 'm', l: 'Convert', opts: [['e', 'Measured mV → temperature'], ['t', 'Temperature → emf (mV)']], v: 'e' }, { k: 'x', l: 'Value (mV or °C)', v: 19.5 }, { k: 'tc', l: 'Cold-junction (terminal) temperature', u: '°C', v: 30 }],
         run: v => {
           const T = TC[v.ty]; if (v.tc < T.lo || v.tc > T.hi) throw new Error('Cold-junction temperature out of range');

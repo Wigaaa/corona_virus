@@ -4,7 +4,7 @@
   ETO.page({
     title: 'Calibration & Loop Check', icon: '✅', accent: '#16a34a',
     subtitle: 'Printable calibration certificates with as-found / as-left errors, switch set-point tests and loop-check sheets.',
-    refs: ['IEC 61298', 'ISO/IEC 17025 practice', 'Printable'],
+    refs: ['IEC 61298', 'ISO/IEC 17025 (calibration practice)'],
     calcs: [
       {
         id: 'cal5', icon: '✅', title: 'Transmitter calibration record (5-point)', report: true,

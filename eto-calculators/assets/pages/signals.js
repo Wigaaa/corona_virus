@@ -4,7 +4,7 @@
   ETO.page({
     title: 'Signals & Loops', icon: '📶', accent: '#0d9488',
     subtitle: 'Analogue signal scaling, PLC raw counts, loop power budgets and 4–20 mA diagnostics (NAMUR NE43).',
-    refs: ['IEC 60381-1', 'NAMUR NE43', 'HART (IEC 62591)'],
+    refs: ['IEC 60381-1', 'NAMUR NE43', 'HART (IEC 61158 Type 20)'],
     calcs: [
       {
         id: 'ma', icon: '📶', title: '4–20 mA ↔ % ↔ engineering units', desc: 'Scale a 4–20 mA signal to the process value (and back), with NAMUR NE43 signal status.',

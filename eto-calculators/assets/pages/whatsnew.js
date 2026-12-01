@@ -1,0 +1,36 @@
+(function () {
+  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  const WA = 'https://wa.me/201067686499?text=' + encodeURIComponent('Hi Wagdy, topic suggestion for the ETO Handbook: ');
+  const suggest = `<p class="wnsuggest">💬 Missing something or found a mistake? <a href="${WA}" target="_blank" rel="noopener">Suggest a topic on WhatsApp ↗</a></p>`;
+  // releases, newest first: [id, version, date, title, items]
+  const REL = [
+    ['v202612', 'v2026.12', 'December 2026', 'Five new system guides & quality updates', [
+      '<b>5 new guides</b> with quick quizzes: High-Voltage Systems · Protection Relays & Coordination · Steering Gear & Deck Machinery · Motor Starters & Insulation Testing · Hybrid Power, Batteries & Shore Power.',
+      'Each new guide ends with a <b>References</b> tab listing the rules and standards it is based on.',
+      '<b>“Verify with class rules and OEM manuals”</b> note under every calculator result.',
+      '<b>💬 Suggest a topic</b> (WhatsApp) and this <b>What’s new</b> page.',
+      'Link preview image for LinkedIn / WhatsApp sharing.',
+      '“Communications & Networks” renamed <b>Network & Serial Calculators</b>; long values (IP addresses, masks) no longer split in the result boxes.',
+      'Reference badges checked on every page and corrected where needed (IEC/IEEE 80005-3, ITS-90, HART, IMO MSC.1/Circ.1580).']],
+    ['v202611', 'v2026.11', 'November 2026', 'Training & simulators, new home banner', [
+      '<b>Jacking Training & Simulator</b> and <b>Encoders Training & Simulator</b> added next to DP Training & Simulator.',
+      '<b>🎓 Academy</b> menu in the top bar and a Training & Simulators row on the home page.',
+      'New “bridge console” home banner with single-line title and a “3 training simulators” figure.']],
+    ['v2026102', 'v2026.10.2', 'October 2026', 'DP Training & Simulator', [
+      'Link to <b>DP Training & Simulator</b> on the home page, in the DP System guide and on the About page.']],
+    ['v202610', 'v2026.10', 'October 2026', 'First public release – ETO Handbook', [
+      '<b>29 calculator pages</b> (power, cables, motors, generators, protection, harmonics, instrumentation, maths & conversions) with formulas and verdicts.',
+      '<b>32 system guides</b> (DP, thrusters, jacking, PMS, MSB & ESB, ESD, fire & gas, pumps, cranes and more) with <b>quick quizzes</b>.',
+      'Troubleshooting assistant, preventive maintenance guide, safety & Ex guides, tips & tricks and offshore interview preparation.',
+      'Offline single file, dark mode, copyright protection and print-ready results.']]
+  ];
+  ETO.page({
+    title: 'What’s New', icon: '🆕', accent: '#4f46e5',
+    subtitle: 'Release notes of the ETO Handbook – what was added and improved in each version.',
+    refs: [],
+    calcs: REL.map(([id, v, date, title, items], i) => ({
+      id, icon: i === 0 ? '🆕' : '🗓️', title: `${v} – ${date}`, noActions: true, inputs: [],
+      run: () => { try { localStorage.setItem('eto:seen', ETO.VERSION); } catch (e) { /* ignore */ } return { head: '<span></span>', html: `<h3>${title}</h3>` + L(items) + suggest }; }
+    }))
+  });
+})();

@@ -28,7 +28,7 @@
     { f: 'process.html', n: 'Process Measurement', i: '🧭', c: '#2563eb', lvl: 4, d: 'DP flow (√ extraction), hydrostatic & DP level ranging (wet / dry leg), pressure units & gauge/abs, transmitter range & turndown, accuracy budget' },
     { f: 'calibration.html', n: 'Calibration & Loop Check', i: '✅', c: '#16a34a', lvl: 4, d: '5-point calibration record (as-found / as-left) with error % span & pass/fail, switch set/reset (deadband) test, loop-check sheet – printable' },
     { f: 'indcomms.html', n: 'Industrial Communications', i: '🔗', c: '#4f46e5', lvl: 4, d: 'Serial (RS-232/422/485), Modbus, PROFIBUS, PROFINET, EtherNet/IP, CAN/J1939, NMEA 0183/2000, HART, EtherCAT, AS-i/IO-Link, troubleshooting & comparison' },
-    { f: 'network.html', n: 'Communications & Networks', i: '🌐', c: '#4f46e5', lvl: 4, d: 'IPv4 subnet, RS-485 / Modbus RTU timing, NMEA 0183 & AIS decoder, PoE budget' },
+    { f: 'network.html', n: 'Network & Serial Calculators', i: '🌐', c: '#4f46e5', lvl: 4, d: 'IPv4 subnet, RS-485 / Modbus RTU timing, NMEA 0183 & AIS decoder, PoE budget' },
     { f: 'troubleshoot.html', n: 'Troubleshooting Assistant', i: '🩺', c: '#dc2626', lvl: 5, d: 'Equipment → symptom → likely causes → ordered checks → measurements → corrective action for motors, generators, VFDs, UPS, switchboards, batteries, earth faults – plus maker-independent drive fault families' },
     { f: 'testing.html', n: 'Testing & Commissioning', i: '🔬', c: '#0369a1', lvl: 5, d: 'Winding resistance balance, 3-phase IR, earth electrode, loop / PFC, RCD timing, TTR ratio, breaker contact resistance, battery internal resistance, symmetrical components' },
     { f: 'maintenance.html', n: 'Preventive Maintenance Guide', i: '🛠️', c: '#16a34a', lvl: 5, d: 'Recommended PM steps & intervals for motors, generators, switchboards, VFDs, UPS, batteries, emergency generator, transformers, lighting, cables & deck equipment' },
@@ -106,7 +106,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2026.11';
+  const VERSION = '2026.12';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -393,7 +393,7 @@
       let h = r.head ? r.head : '<h3>Results</h3>';
       if (r.results && r.results.length) {
         h += '<div class="tiles">' + r.results.map(x =>
-          `<div class="tile ${x.s ? 's-' + x.s : ''} ${x.big ? 'big' : ''}"><div class="l">${esc(x.l)}</div><div class="v">${esc(fmt(x.v, x.d))}${x.u ? `<small>${esc(x.u)}</small>` : ''}</div></div>`).join('') + '</div>';
+          `<div class="tile ${x.s ? 's-' + x.s : ''} ${x.big ? 'big' : ''}"><div class="l">${esc(x.l)}</div><div class="v${String(fmt(x.v, x.d)).length > 11 ? ' long' : ''}">${esc(fmt(x.v, x.d))}${x.u ? `<small>${esc(x.u)}</small>` : ''}</div></div>`).join('') + '</div>';
       }
       if (r.verdict) h += `<div class="verdict ${r.verdict.s}">${{ ok: '✅', warn: '⚠️', bad: '⛔', info: 'ℹ️' }[r.verdict.s] || ''} ${r.verdict.t}</div>`;
       (r.tables || []).forEach(t => {
@@ -403,6 +403,8 @@
       if (r.html) h += `<div class="ro">${r.html}</div>`;
       const notes = (r.notes || []).concat(c.notes || []);
       if (notes.length) h += '<ul class="notes">' + notes.map(n => `<li>${n}</li>`).join('') + '</ul>';
+      // every calculator: results are an aid, the rules and the maker's data govern
+      if (c.inputs && c.inputs.length && !c.noActions) h += '<p class="oemnote" role="note">⚠️ <b>Verify with class rules and OEM manuals.</b> Results are a calculation aid only – check them against the applicable class / flag rules and the equipment maker’s (OEM) manual and data before acting.</p>';
       out.innerHTML = h;
     }
 
