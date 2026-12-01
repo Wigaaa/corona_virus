@@ -12,7 +12,7 @@ const path = require('path');
   pg.on('pageerror', e => errs.push('PAGEERR ' + e.message));
   pg.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push('CONSOLE ' + m.text()); });
   await pg.goto('file://' + file);
-  const pages = await pg.evaluate(() => ETO.PAGES.map(p => p.f).concat(['tips.html']));
+  const pages = await pg.evaluate(() => ETO.PAGES.map(p => p.f).concat(['tips.html', 'whatsnew.html']));
   let total = 0, bad = 0;
   for (const f of pages) {
     await pg.goto('file://' + file + '#' + f);

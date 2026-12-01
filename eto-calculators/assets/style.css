@@ -554,3 +554,14 @@ footer .disc{flex-basis:100%;padding:12px 16px;border-radius:var(--r);background
 .oemnote{margin:14px 0 0;padding:10px 14px;border-radius:var(--r);background:var(--warnbg);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);color:var(--ink-2);font-size:13px;line-height:1.5}
 .oemnote b{color:var(--warn)}
 @media print{.oemnote{display:block!important;border:1px solid #999;background:#fff}}
+/* v2026.12 – What's new / Suggest */
+.top .nb{position:relative}
+.wndot{position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:#f43f5e;box-shadow:0 0 0 2px #0f172a}
+.wndot[hidden]{display:none}
+@media (max-width:1100px){.top .nb .txt{display:none}.top .nb .em{display:inline!important}}
+.suggest{margin:22px auto 6px;max-width:1180px;padding:12px 16px;border:1px dashed var(--line,#cbd5e1);border-radius:12px;text-align:center;font-size:14px;color:var(--muted,#475569)}
+.suggest a{font-weight:600}
+@media print{.suggest,.top .nb{display:none!important}}
+@media (max-width:780px){.top .btn .txt{display:none}.top .btn .em{display:inline!important}.top .btn{padding:8px 9px}}
+@media (max-width:400px){.top{gap:3px}.top .btn{padding:7px 6px}}
+@media (max-width:340px){.top .home .txt{font-size:13px}.top .btn{padding:6px 5px;font-size:12px}}

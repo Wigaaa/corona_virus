@@ -1,0 +1,221 @@
+(function () {
+  const { esc } = ETO;
+  const H = t => `<h3>${esc(t)}</h3>`;
+  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
+  const NOTE = '<p>General guidance only. The vessel’s approved drawings, battery system and shore connection maker documentation, the class rules of the vessel’s classification society and the terminal’s own procedures always govern. Values labelled “common practice” must be confirmed with the maker / class.</p>';
+
+  const S = [
+    ['overview', '🔋', 'Overview', () =>
+      `<p>A <b>hybrid</b> power plant combines conventional generating sets (diesel, dual-fuel or gas) with an <b>energy storage system (ESS)</b> – on ships today almost always a lithium-ion battery – so that the engines can run at a better load point, be stopped altogether for periods, or be backed up by the battery instead of by an extra running generator. <b>Shore power</b> (cold ironing, onshore power supply) lets the ship switch off its generators in port and take its power from the shore grid.</p>` +
+      H('Why it matters to the ETO') + L([
+        'The battery system is a <b>source of power</b> on the switchboard or DC bus, with its own converters, control system and protection – it must be operated, monitored and maintained like a generator.',
+        'Li-ion batteries bring a new hazard: <b>thermal runaway</b> with flammable and toxic off-gas. The battery space, ventilation, detection and fire-fighting arrangement are approved by class.',
+        'The <b>PMS / EMS</b> decides when the battery charges, discharges or replaces a generator – its settings and modes must be understood.',
+        'HV shore connection is an HV system with its own safety circuits and interlocks, designed to IEC/IEEE 80005-1; LV shore connection is covered by IEC/IEEE 80005-3.']) +
+      H('Scope of this guide') + L([
+        'Hybrid architectures, operating modes and EMS / PMS integration.',
+        'Battery ESS, BMS and Li-ion safety, class rules and notations.',
+        'HV and LV shore connection, frequency conversion, connection and disconnection.',
+        'ETO knowledge, maintenance, troubleshooting and references.']) +
+      `<p>Small battery and UPS systems (lead-acid, NiCd, chargers, UPS topologies, battery rooms) are covered in the ${A('upsguide.html', 'Battery &amp; UPS guide')}. Shore supply compatibility and cable sizing calculations are on the ${A('plant.html', 'Power Plant &amp; shore power calculator')} page. See also the ${A('pmsguide.html', 'PMS guide')} and the ${A('switchboards.html', 'MSB &amp; ESB guide')}.</p>` + NOTE
+    ],
+    ['arch', '🏗️', 'Hybrid architectures', () =>
+      TB(['Architecture', 'How it works', 'Points for the ETO'], [
+        ['AC diesel-electric with battery ESS', 'Battery connected to the AC main switchboard through a bidirectional converter (DC/AC inverter, often with a transformer); generators and battery share the AC bus', 'Battery converter behaves like an extra source – check breaker, converter protection, its role in load sharing and fault current contribution (limited by the converter)'],
+        ['DC-grid / DC-link system', 'Generators feed a common DC bus through rectifiers; battery connects to the DC bus directly or through a DC/DC converter; propulsion and large consumers are fed by inverters from the DC bus', 'Engines can run at variable speed; DC fault protection relies on the maker’s design (fuses, DC breakers, converter blocking, bus splitting) – learn it from the maker documentation'],
+        ['Hybrid propulsion (mechanical + electric)', 'Main engine drives the propeller mechanically; a shaft machine works as motor (PTI / boost / take-home) or generator (PTO); battery may supply or absorb power', 'Know the operating modes and the clutch / breaker interlocks between them'],
+        ['Plug-in hybrid / full electric', 'Battery charged from shore (charging connection) and used for part or all of the voyage', 'Shore charging connection, its interlocks and the battery SOC planning become part of normal operation']]) +
+      H('Main components') + L([
+        '<b>Battery system</b>: cells → modules → strings / racks, with string contactors, fuses and a disconnector.',
+        '<b>BMS</b>: battery management system supervising cells and strings, protecting them and reporting to the EMS / PMS.',
+        '<b>Power converter</b>: DC/DC or DC/AC, controls the charge / discharge current, and often supports grid-forming or grid-following operation (maker-dependent).',
+        '<b>EMS / PMS</b>: decides the operating mode, set-points and limits.',
+        '<b>Battery space</b> with cooling, ventilation, gas / fire detection and fire-extinguishing system as approved by class.']) +
+      L(['Which architecture is installed, and how faults are cleared in it, is a vessel-specific design approved by class – read the single-line diagram and the maker’s functional description before working on it.']) + NOTE
+    ],
+    ['modes', '🎛️', 'Operating modes & EMS / PMS', () =>
+      TB(['Mode (names vary by maker)', 'What the battery does', 'Typical use'], [
+        ['Spinning reserve', 'Battery stands ready to take load instantly if a running generator trips, so fewer generators need to run', 'Transit, DP or manoeuvring where the approved concept allows the battery to replace a standby generator'],
+        ['Peak shaving / load levelling', 'Battery supplies short load peaks and recharges at low load, so the engines see a steadier load', 'Cranes, winches, thrusters, DP with fluctuating load'],
+        ['Enhanced dynamic response', 'Battery covers fast load steps while the engines ramp up', 'Large motor starts, thruster load changes'],
+        ['Battery-only / zero-emission', 'All generators stopped; the battery (via the converters) supplies the vessel for a limited time', 'Port approach, harbour, sensitive areas, short ferry crossings'],
+        ['Harbour mode', 'Battery and / or shore power supply the harbour load; generators stopped or on standby', 'Alongside, especially where shore power is not available'],
+        ['Charging', 'Battery charged from generators (at an efficient load point) or from shore', 'Before a battery-only or zero-emission period']]) +
+      H('EMS / PMS integration') + L([
+        'The <b>EMS</b> (energy management system) chooses the mode and the battery power set-point; the <b>PMS</b> starts, stops and connects generators and sheds load. On many vessels both are functions of one integrated system.',
+        'The battery reports its <b>available power and energy</b> (from SOC, SOH, temperature and current limits) to the EMS / PMS; the PMS must not plan on more power than the BMS allows.',
+        'Generator start / stop thresholds, battery SOC limits for each mode and load-shedding settings are vessel-specific – they are in the PMS / EMS settings list and the maker’s functional description.',
+        'Know what happens on <b>loss of battery</b> (BMS trip, converter trip, string isolation): the PMS should start / connect generators or shed load according to the approved design.',
+        'Know what happens on <b>loss of communication</b> between BMS, converter and PMS – the failure mode is defined by the maker and verified in the FMEA / tests.']) +
+      `<p>PMS functions in general (load-dependent start / stop, blackout recovery, load shedding): ${A('pmsguide.html', 'PMS guide')}.</p>` +
+      H('DP considerations (qualitative)') + L([
+        'On DP vessels, using a battery as spinning reserve or as a redundant source must be part of the approved <b>DP redundancy concept and FMEA</b> for the vessel’s DP class notation; requirements differ between class societies and DP notations.',
+        'The DP worst-case failure and the battery’s available energy and power must be considered together – e.g. how long the battery can support the load after a failure.',
+        'Operating modes that are allowed for each DP mode / configuration are normally laid down in the vessel’s DP operations manual / activity-specific operating guidelines – follow them.',
+        'Changes to battery modes or settings on a DP vessel are a DP-system change – involve the DP authority (company / class) as required.']) + NOTE
+    ],
+    ['bess', '🧪', 'Battery ESS & BMS', () =>
+      H('Li-ion chemistries (general properties)') + TB(['Chemistry', 'General properties', 'Points for the ETO'], [
+        ['NMC (lithium nickel manganese cobalt oxide)', 'Higher energy density than LFP; lower thermal stability than LFP', 'Smaller and lighter for the same energy; thermal management and propagation protection are critical'],
+        ['LFP (lithium iron phosphate)', 'Lower energy density than NMC; more thermally stable; lower cell voltage than NMC', 'Larger and heavier for the same energy; still a Li-ion battery – thermal runaway is still possible'],
+        ['Other chemistries (e.g. LTO)', 'Used in some marine systems for high power / cycle life', 'Follow the maker’s data – properties differ']]) +
+      L(['Cell voltages, current limits, temperature limits and cycle life are given in the <b>maker’s data sheet</b> – this guide gives no values. IEC 62619 covers safety requirements and IEC 62620 covers performance (ratings and test methods) of industrial secondary lithium cells and batteries; class rules typically require compliance with recognised standards of this kind (per class rules).']) +
+      H('BMS functions') + TB(['Function', 'What it does'], [
+        ['Cell monitoring', 'Measures cell (or cell-group) voltages and module temperatures; string current'],
+        ['Balancing', 'Equalises cell states of charge (passive bleed or active transfer) so no cell is over- or under-charged'],
+        ['SOC estimation', 'State of charge – how much energy is left, used by the EMS / PMS for mode decisions'],
+        ['SOH estimation', 'State of health – remaining capacity / internal resistance compared to new; used for ageing and capacity planning'],
+        ['Power limits', 'Calculates allowed charge and discharge current / power from SOC, temperature and cell voltages and sends them to the converter / EMS'],
+        ['Protection', 'Alarms and, if limits are exceeded (over / under voltage, over temperature, over current, internal faults), opens the string contactors / breaker'],
+        ['Communication and logging', 'Reports alarms and values to the alarm system / EMS; keeps event and data logs used for fault finding and warranty']]) +
+      L([
+        'The BMS is a <b>safety system</b> – never bypass or force BMS protection or contactors.',
+        'Usually built in levels: module, string (rack) and system / master BMS. A fault in one string normally isolates only that string, leaving reduced capacity – the EMS / PMS must take the reduced power into account.',
+        'Thermal management (air or liquid cooling, HVAC of the battery space) keeps the cells in the maker’s temperature window; its failure leads to power derating and eventually shutdown.']) + NOTE
+    ],
+    ['liion', '🔥', 'Li-ion safety', () =>
+      H('Thermal runaway and propagation') + L([
+        '<b>Thermal runaway</b>: a cell heats internally faster than it can lose heat, the internal reactions accelerate and the cell vents and may ignite. Triggers include internal short circuit (manufacturing defect, dendrites), overcharge, external short circuit, overheating and mechanical damage.',
+        '<b>Propagation</b>: heat from one failed cell can drive neighbouring cells, then modules, into runaway. Battery design (cell spacing, barriers, cooling) aims to limit propagation; class rules require this to be considered (e.g. by test or analysis – per class rules).',
+        'Once runaway has started in a cell it cannot be stopped electrically; isolating the battery does not remove the stored energy in the cells.']) +
+      H('Off-gas and ventilation') + L([
+        'A cell in runaway releases <b>flammable and toxic gases</b> (composition depends on chemistry and state of charge) – the gas may ignite or accumulate and cause an explosion in the battery space.',
+        'The battery space ventilation, gas detection and their alarms / actions are part of the approved design – do not change ventilation set-up, dampers or detection without class approval.',
+        'Do not enter a battery space after a battery fire or gas alarm until the vessel’s emergency procedure permits.']) +
+      H('Detection and fire-fighting (approach)') + L([
+        'Detection may include BMS cell temperature / voltage alarms, gas detection, smoke / heat detection – the combination is defined by the approved design per class rules.',
+        'The fixed fire-extinguishing system for the battery space and its type are <b>as required by class and accepted for the battery type</b> – this guide gives no system type or quantities.',
+        'Follow the vessel’s emergency response plan for battery fire / thermal runaway: isolation, ventilation actions, boundary cooling, re-ignition watch – as written by the maker / company.']) +
+      H('Battery space – general requirements (qualitative)') + L([
+        'Separate dedicated space, with fire integrity, ventilation / HVAC, temperature control and detection per class rules.',
+        'No unrelated equipment or combustible stores in the space; access restricted.',
+        'Emergency stop / disconnection of the battery from outside the space where required by class.',
+        'Clear signage and the maker’s safety instructions at the entrance.']) +
+      `<p>Smaller Li-ion and other battery rooms: ${A('upsguide.html', 'Battery &amp; UPS guide')}.</p>` + NOTE
+    ],
+    ['class', '📜', 'Class rules & notations', () =>
+      `<p>Class rules for battery systems cover design approval, the battery space, BMS, safety systems, testing and survey. Each class society has its own rules and notations – read the rules of the vessel’s class.</p>` +
+      H('DNV example') + TB(['Notation', 'Meaning (summary – see DNV rules for exact scope)'], [
+        ['Battery(Safety)', 'DNV class notation for vessels with a battery installation, covering safety requirements for the battery system and battery space'],
+        ['Battery(Power)', 'DNV class notation where the battery is also used as a power source for propulsion and / or main power in one or more operating modes – adds requirements beyond Battery(Safety)']]) +
+      L([
+        'DNV battery requirements are in the DNV Rules for Classification of Ships, Part 6 Chapter 2 Section 1 (battery power) – check the edition in force for the vessel.',
+        'Other class societies (ABS, LR, BV, ClassNK, KR, CCS etc.) have their own battery rules and notations; the names differ – use the vessel’s class certificate and the class society’s rules.',
+        'Typical topics in class rules (qualitative): type approval of the battery system, risk / safety assessment, BMS functions and independence of safety functions, battery space arrangement, ventilation, gas and fire detection, fire extinguishing, FMEA where the battery is used for propulsion / redundancy, and tests at delivery and survey.',
+        'HV shore connection: class societies have optional notations / rules for shore connection based on IEC/IEEE 80005-1 – check the vessel’s class.']) +
+      L(['This guide does not quote capacity thresholds, test values or fire-fighting figures – take them from the class rules in force.']) + NOTE
+    ],
+    ['hvsc', '⚡', 'Shore power – HV (IEC/IEEE 80005-1)', () =>
+      `<p><b>IEC/IEEE 80005-1:2019</b> (Utility connections in port – Part 1: High voltage shore connection (HVSC) systems – General requirements) covers the whole HVSC system: shore supply, connection equipment (cables, plugs and sockets, cable management) and the ship-side installation, including safety circuits and procedures.</p>` +
+      H('System description') + TB(['Part', 'Function'], [
+        ['Shore supply', 'HV supply from the grid; frequency converter where grid and ship frequency differ; shore transformer providing galvanic isolation for each ship connection'],
+        ['Shore connection point', 'Shore circuit-breaker, earthing switch and the outlet (socket) for the ship cable'],
+        ['Connection cable and cable management', 'Flexible HV cable(s) with pilot / control cores and earth conductor, plugs and sockets to IEC 62613-1 / -2; cable management system (reel / crane) on ship or shore depending on ship type'],
+        ['Ship inlet and shore-connection switchboard', 'Ship socket / inlet, shore-connection circuit-breaker with protection, earthing switch, measurement'],
+        ['Ship transformer (if required)', 'Steps HV down to the ship’s system voltage where it differs'],
+        ['Main switchboard interface', 'Breaker and synchronising / transfer logic between shore supply and ship generators']]) +
+      H('Earthing and equipotential bonding') + L([
+        'The shore supply system neutral is earthed through a resistor per IEC/IEEE 80005-1; the earthing design limits earth-fault current and touch voltage.',
+        'The ship hull is <b>equipotentially bonded</b> to the shore earth through the earth conductor in the connection cable – the earth conductor is connected first and disconnected last (plug and socket design ensures the sequence).',
+        'Earth continuity is monitored as part of the safety circuit; loss of the earth connection must disconnect the supply.']) +
+      H('Safety circuits and interlocks') + L([
+        '<b>Safety loop / pilot circuit</b> through the cable and plugs: if a plug is not fully inserted or the loop is broken, the shore and ship breakers cannot close or are tripped.',
+        '<b>Emergency shutdown</b> push buttons on ship and shore trip the HV supply.',
+        '<b>Earthing switch interlocks</b>: the earthing switch cannot close on a live circuit and the breaker cannot close while the earthing switch is closed.',
+        'Interlocks between shore connection breaker and generator breakers prevent unintended parallel operation (except a controlled transfer where designed).',
+        'Communication between ship and shore (dedicated link and / or telephone / radio) is part of the procedure.']) +
+      L(['Nominal voltages, protection settings, earthing resistor values and ship-type-specific requirements (the standard has annexes for different ship types) are taken from IEC/IEEE 80005-1 itself and the approved design – check the approved documentation of your installation.', 'HV safety rules (permit to work, isolation, earthing, HV-authorised persons) apply to the HVSC system as to any HV system.']) + NOTE
+    ],
+    ['lvsc', '🔌', 'Shore power – LV (IEC/IEEE 80005-3) & frequency conversion', () =>
+      `<p><b>IEC/IEEE 80005-3</b> (Utility connections in port – Part 3: Low voltage shore connection (LVSC) systems – General requirements) covers LV shore connections – typically used by smaller ships, offshore supply vessels, ferries and yachts, or where the ship load does not justify HV.</p>` +
+      H('LV shore connection – key points') + L([
+        'Similar principles to HVSC: protection on shore and ship, safety / control circuit, earthing and bonding, interlocks with the ship’s generators, defined procedure.',
+        'Larger loads at LV mean high currents and therefore <b>several parallel cables</b> – check rating, connection and condition of every cable (cable count can be estimated with the shore power calculator).',
+        '<b>Earthing system</b> compatibility: a shore TN system and a ship IT (insulated) system must not be connected directly – an isolation transformer keeps the ship’s system insulated; follow the approved arrangement.',
+        'Phase sequence and voltage must match the ship system before closing.',
+        'Scope and current limits of IEC/IEEE 80005-3 should be read in the standard itself – they are not repeated here.']) +
+      H('50 / 60 Hz frequency conversion') + L([
+        'Many ships run at 60 Hz while many shore grids are 50 Hz (and vice versa). Supplying a 60 Hz ship at 50 Hz makes motors run slower, changes pump / fan output and can overheat transformers and magnetic devices – a <b>frequency converter</b> is needed when frequencies differ.',
+        'The converter may be on shore (common for terminals serving many ships) or on board – the approved design defines which.',
+        'A converter-fed supply has limited short-circuit current compared to the grid – protection settings on the ship side must be suitable for the shore supply (part of the design / coordination study).',
+        'Converters introduce harmonics and have their own protection and trip behaviour – know the alarms and the trip signals passed to the ship.']) +
+      `<p>Check voltage, frequency, earthing compatibility, current and number of cables with the ${A('plant.html', 'Power Plant &amp; shore power calculator')}.</p>` + NOTE
+    ],
+    ['proc', '🔁', 'Connection / disconnection procedure', () =>
+      H('Transfer methods') + TB(['Method', 'How it works', 'Points for the ETO'], [
+        ['Blackout transfer (dead transfer)', 'Ship generators are disconnected (ship bus dead), then the shore breaker is closed; reverse on disconnection', 'Simple; short blackout – essential services, emergency generator start, restart of consumers and UPS loads must be considered'],
+        ['Synchronised transfer (load transfer)', 'Ship generators are synchronised to the shore supply, load is transferred to shore and generators are disconnected after a short parallel period; reverse on disconnection', 'No blackout; requires synchroniser and load transfer logic approved for the installation; parallel time is limited by the design']]) +
+      H('Connection – general sequence (follow the vessel / terminal procedure)') + L([
+        'Agree with the terminal: supply voltage, frequency, available power, earthing system, transfer method, communication and emergency procedure.',
+        'Check the cables, plugs and sockets for damage and cleanliness; for LV, insulation-test cables where the procedure requires.',
+        'Connect the cable(s) – earth / bonding connection made first (built into HV plug design).',
+        'Confirm the safety / pilot circuit is healthy and the emergency stops are reset.',
+        'Shore energises the cable; on board check <b>voltage, frequency and phase sequence</b> (phase-sequence indicator / relay) and insulation monitoring before closing.',
+        'Transfer load: blackout transfer or synchronised transfer per the approved method; confirm the generators are stopped / on standby as required.',
+        'Monitor load, voltage, frequency and earth-fault / insulation alarms during the stay; keep load within the agreed limit.']) +
+      H('Disconnection – general sequence') + L([
+        'Start and prepare the generators; agree the time with the terminal.',
+        'Transfer the load back to the generators (synchronised or blackout).',
+        'Open the shore connection breaker on board; shore opens and earths its circuit as per procedure.',
+        'Confirm the supply is dead before handling cables; disconnect cables (earth last), stow cables and close covers.']) + NOTE
+    ],
+    ['eto', '🎓', 'What the ETO should know', () =>
+      L([
+        'The <b>single-line diagram</b> of the hybrid plant: battery strings, converters, breakers, DC bus / AC connection and shore connection.',
+        'The operating modes, the EMS / PMS settings and what the system does on loss of battery, converter, generator or communication.',
+        'BMS display: SOC, SOH, cell voltage spread, temperatures, power limits, active alarms, and how to download BMS logs.',
+        'The battery space: ventilation, gas / fire detection, extinguishing system, emergency stop and the emergency response plan for thermal runaway.',
+        'Never bypass BMS protection, ventilation interlocks or shore connection safety circuits.',
+        'The class notation(s) of the vessel and what the class requires at annual / renewal survey for the battery and shore connection systems.',
+        'Shore connection: transfer method, safety loop, earthing switch and interlocks, phase-sequence and voltage / frequency checks, communication with the terminal.',
+        'HV shore connection is HV work – HV safety rules, permits and authorised persons apply (see the ' + A('switchboards.html', 'MSB &amp; ESB guide') + ' for switchboard arrangements).',
+        'Keep battery and converter software versions and settings documented; changes only with maker, company and (where required) class acceptance.']) + NOTE
+    ],
+    ['maint', '🛠️', 'Maintenance & testing', () =>
+      TB(['Interval (common practice – confirm with maker / class)', 'Task'], [
+        ['Daily / each watch', 'BMS overview: SOC, alarms, cell voltage and temperature spread; battery space temperature, HVAC / ventilation running, gas and fire detection healthy'],
+        ['Weekly', 'Review BMS and EMS alarm / event logs; check converter cooling and alarms; visual check of battery racks for damage, swelling, leaks or smell'],
+        ['Periodically (per maker)', 'Functional test of battery emergency stop and string isolation; test of gas / fire detection and ventilation alarms; check of cooling system'],
+        ['Periodically (per maker)', 'Capacity / SOH check or full-cycle calibration of SOC as specified by the maker'],
+        ['Before each shore connection', 'Visual inspection of cables, plugs, sockets and cable management; safety loop and emergency stop healthy'],
+        ['Periodically (per PMS / terminal / class)', 'Test of shore connection interlocks, emergency stops, earthing switch interlock and protection; insulation test of LV shore cables'],
+        ['At class survey', 'Tests and documentation required by class for the battery system and shore connection (survey scope per class rules)'],
+        ['After software or hardware change', 'Functional tests of affected modes and protection as agreed with maker / class; update documentation']]) +
+      L([
+        'Record BMS data (SOH, capacity, cell spread) over time – trends show ageing and faulty modules earlier than alarms.',
+        'Replace modules only with maker-approved parts and procedures; handle damaged modules as a hazard.',
+        'Keep shore connection plugs and sockets clean and covered; damaged pins or seals must be repaired before use.']) + NOTE
+    ],
+    ['trouble', '🧰', 'Troubleshooting', () =>
+      TB(['Symptom', 'Likely causes', 'Checks / actions'], [
+        ['BMS cell voltage imbalance alarm', 'Balancing fault, weak / ageing cell, sensing wire or monitoring board fault', 'Check BMS cell data and trend; run balancing as per maker; contact maker – do not bypass'],
+        ['Battery string isolated / contactor open', 'BMS protection trip (voltage, temperature, current), contactor or fuse fault, insulation fault', 'Read BMS event log; check the cause before reset; reduced capacity reported to EMS / PMS'],
+        ['Battery power derated', 'High or low cell temperature, high SOC / low SOC, cooling / HVAC fault, ageing', 'Check temperatures and cooling; check SOC; check SOH trend'],
+        ['Battery over-temperature / gas alarm', 'Cooling failure, cell fault, possible thermal runaway', 'Follow the emergency response plan immediately; isolate per procedure; do not enter the space unless permitted'],
+        ['Converter trip', 'DC or AC overcurrent, DC bus overvoltage, cooling fault, communication loss with BMS', 'Read converter fault log; check cooling and communication; reset per maker'],
+        ['Generators start unexpectedly in battery mode', 'Low SOC, battery power limit reached, battery alarm, EMS mode change', 'Check EMS mode, SOC and BMS limits'],
+        ['Shore breaker will not close', 'Safety / pilot loop open, earthing switch closed, emergency stop pressed, phase sequence or voltage out of limits, interlock with generators', 'Check plugs fully engaged, loop status, earthing switch, E-stops, measured values and interlock status'],
+        ['Shore supply trips during stay', 'Overload, earth fault, loss of safety loop (cable strain / plug), shore converter trip, emergency stop', 'Check load against agreed limit, insulation monitor, cable management, ask terminal for shore-side trip cause'],
+        ['Synchronised transfer fails', 'Synchroniser fault, voltage / frequency difference too large, shore voltage unstable, permissive missing', 'Check synchroniser and governor / AVR response; use blackout transfer if allowed by procedure'],
+        ['Motors run slow / equipment overheats on shore power', 'Frequency mismatch (e.g. 50 Hz shore on 60 Hz ship), low voltage', 'Check frequency and voltage; disconnect and use a frequency converter supply']]) + NOTE
+    ],
+    ['refs', '📚', 'References', () =>
+      TB(['Document', 'What this guide uses it for'], [
+        ['IEC/IEEE 80005-1:2019 – Utility connections in port – Part 1: High voltage shore connection (HVSC) systems – General requirements', 'HVSC system description, earthing and equipotential bonding, safety circuits, interlocks, transfer methods'],
+        ['IEC/IEEE 80005-3 – Utility connections in port – Part 3: Low voltage shore connection (LVSC) systems – General requirements', 'LV shore connection principles'],
+        ['IEC 62613-1 and IEC 62613-2 – Plugs, socket-outlets and ship couplers for high-voltage shore connection (HVSC) systems', 'HV shore connection plugs and sockets'],
+        ['IEC 62619 – Secondary lithium cells and batteries for use in industrial applications: safety requirements', 'Li-ion safety requirements standard referenced for marine battery systems'],
+        ['IEC 62620 – Secondary lithium cells and batteries for use in industrial applications', 'Li-ion performance (ratings and test methods) standard'],
+        ['DNV Rules for Classification of Ships, Pt.6 Ch.2 Sec.1 – Battery power', 'Class notations Battery(Safety) and Battery(Power)']]) +
+      `<p>The vessel’s class rules, the battery / converter / EMS maker’s documentation and the terminal’s shore connection procedure give the actual values and procedures for each vessel.</p>` + NOTE
+    ]
+  ];
+  ETO.page({
+    title: 'Hybrid Power, Batteries & Shore Power (Guide)', icon: '🔋', accent: '#0d9488',
+    subtitle: 'What the ETO should know about hybrid power plants, battery energy storage and shore power – architectures, operating modes, EMS / PMS, BMS, Li-ion safety, class notations, HV and LV shore connection, frequency conversion, procedures, maintenance and troubleshooting.',
+    refs: ['IEC/IEEE 80005-1', 'IEC/IEEE 80005-3', 'IEC 62613', 'IEC 62619', 'IEC 62620', 'DNV Pt.6 Ch.2 Sec.1'],
+    calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
+  });
+})();

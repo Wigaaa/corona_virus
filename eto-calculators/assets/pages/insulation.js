@@ -24,7 +24,7 @@
         run: v => {
           const pi = v.c / v.b, dar = v.b / v.a, sp = pi < 1 ? 'bad' : pi < 2 ? 'warn' : 'ok', sd = dar < 1.25 ? (dar < 1 ? 'bad' : 'warn') : 'ok';
           return { results: [R('Polarisation Index', pi, '', 2, sp, true), R('DAR', dar, '', 2, sd)], verdict: { s: sp === 'ok' && sd === 'ok' ? 'ok' : sp === 'bad' ? 'bad' : 'warn', t: pi >= 4 ? 'PI > 4: excellent / dry (but check: very high IR may make PI meaningless).' : pi >= 2 ? 'PI ≥ 2: meets IEEE 43 minimum for class B/F/H.' : pi >= 1 ? 'PI 1–2: questionable – moisture or contamination likely.' : 'PI < 1: insulation dangerous.' },
-            notes: ['IEEE 43 minimum PI: 2.0 (thermal class B, F, H), 1.5 (class A). If IR1 > 5000 MΩ the PI may be meaningless.', 'DAR guide: <1.0 poor, 1.0–1.25 questionable, 1.25–1.6 good, >1.6 excellent.'] };
+            notes: ['IEEE 43 minimum PI: 2.0 (thermal class B, F, H), 1.5 (class A). If IR1 > 5000 MΩ the PI may be meaningless.', 'DAR guide (common field practice – not an IEEE 43 limit): <1.0 poor, 1.0–1.25 questionable, 1.25–1.6 good, >1.6 excellent.'] };
         }
       },
       {
@@ -76,7 +76,7 @@
 <tr><td>&lt; 100 V</td><td>100 V</td></tr><tr><td>100 – 440 V (control / ELV circuits, 230 V)</td><td>250 – 500 V</td></tr><tr><td>440 – 1000 V (440 V motors, cables)</td><td>500 – 1000 V</td></tr><tr><td>1 – 2.5 kV</td><td>500 – 1000 V (IEEE 43: 1000 V)</td></tr><tr><td>2.5 – 5 kV</td><td>1000 – 2500 V</td></tr><tr><td>5 – 12 kV</td><td>2500 – 5000 V</td></tr><tr><td>&gt; 12 kV (6.6 kV motors &amp; gens: 5 kV)</td><td>5000 – 10 000 V</td></tr></table>
 <p></p><table><tr><th>Reading trend</th><th>Meaning</th></tr>
 <tr><td>Rising steadily (high PI)</td><td>Clean, dry insulation</td></tr><tr><td>Flat / low</td><td>Moisture or contamination – dry out</td></tr><tr><td>Rising then falling</td><td>Possible puncture / weak spot developing</td></tr><tr><td>Erratic</td><td>Cracked insulation or surface tracking</td></tr></table>
-<ul class="notes"><li>Isolate VFDs, AVRs, surge arresters, electronic modules before testing. Test cables with all cores strapped to earth in turn.</li><li>Record winding temperature and humidity – IR halves for every ≈10 °C rise.</li><li>Safety: discharge the winding for at least 4× the test time after the test.</li></ul>`
+<ul class="notes"><li>Isolate VFDs, AVRs, surge arresters, electronic modules before testing. Test cables with all cores strapped to earth in turn.</li><li>Record winding temperature and humidity – IR roughly halves for every ≈10 °C rise (rule of thumb – IEEE 43 uses correction curves).</li><li>Safety: discharge the winding after the test – common practice: at least 4× the test time (confirm with the tester maker).</li></ul>`
       },
 
       {

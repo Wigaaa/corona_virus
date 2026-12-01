@@ -44,6 +44,11 @@
     { f: 'craneguide.html', n: 'Cranes (Guide)', i: '🏋️', c: '#a16207', lvl: 3, d: 'Electric-motor vs diesel prime movers, electro / diesel-hydraulic & all-electric cranes, AOPS / MOPS, limits, certification, troubleshooting' },
     { f: 'chiller.html', n: 'Chiller & Refrigeration Plant (Guide)', i: '❄️', c: '#0ea5e9', lvl: 3, d: 'Refrigeration cycle, refrigerants, HVAC chillers, provision plant & defrost, compressor starting, controls & safety switches, troubleshooting' },
     { f: 'pmsguide.html', n: 'Power Management System (Guide)', i: '🧠', c: '#be123c', lvl: 3, d: 'Auto start / stop, standby, synchronising & load sharing, load shedding, heavy consumers, blackout prevention & recovery, bus-ties, troubleshooting' },
+    { f: 'hvsystems.html', n: 'High-Voltage Systems (Guide)', i: '⚡', c: '#b91c1c', lvl: 3, d: 'HV switchgear & interlocks, system earthing, cables, switching programmes, safe isolation & earthing, IR / PI & cable testing, troubleshooting' },
+    { f: 'protrelays.html', n: 'Protection Relays & Coordination (Guide)', i: '🛡️', c: '#7c2d12', lvl: 3, d: 'Relay functions & ANSI codes, CTs / VTs, overcurrent & earth-fault, generator protection, discrimination, settings & secondary injection testing' },
+    { f: 'starters.html', n: 'Motor Starters & Insulation Testing (Guide)', i: '🔌', c: '#16a34a', lvl: 3, d: 'DOL, star-delta, auto-transformer & soft starters, control circuits, contactors & overloads, megger (IR / PI) testing & trending' },
+    { f: 'hybrid.html', n: 'Hybrid Power, Batteries & Shore Power (Guide)', i: '🔋', c: '#0d9488', lvl: 3, d: 'Hybrid architectures & modes, battery ESS & BMS, Li-ion safety, class notations, HV / LV shore connection & procedures' },
+    { f: 'steering.html', n: 'Steering Gear & Deck Machinery (Guide)', i: '⚓', c: '#0f766e', lvl: 3, d: 'Steering gear & SOLAS requirements, tests & drills, winches, windlass & mooring, brakes, hydraulic power units & troubleshooting' },
     { f: 'upsguide.html', n: 'Battery & UPS Systems (Guide)', i: '🔋', c: '#ca8a04', lvl: 3, d: 'Battery types, chargers & DC distribution, UPS topologies & bypass, battery rooms & Li-ion safety, critical consumers, testing & troubleshooting' },
     { f: 'lightingguide.html', n: 'Lighting Systems (Guide)', i: '💡', c: '#65a30d', lvl: 3, d: 'Main, emergency & battery lighting, navigation / helideck / obstruction lights, Ex lighting, LED retrofits, tests & troubleshooting' },
     { f: 'rawwater.html', n: 'Raw Water Pumps – Jack-ups (Guide)', i: '🌊', c: '#0e7490', lvl: 3, d: 'Submersible & lineshaft pumps in caissons, cables & starters, insulation monitoring, fire-water role, marine growth, troubleshooting' },
@@ -81,7 +86,7 @@
   };
 
   // page type: knowledge guides vs calculators (badge + home filter)
-  const GUIDES = ['pmsguide', 'upsguide', 'lightingguide', 'rawwater', 'jetting', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'bwms', 'dpsystem', 'thrusterguide', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'pumps', 'craneguide', 'chiller', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'instruments', 'metertricks', 'workshop', 'handover', 'survey', 'interview'];
+  const GUIDES = ['pmsguide', 'upsguide', 'hvsystems', 'protrelays', 'starters', 'hybrid', 'steering', 'lightingguide', 'rawwater', 'jetting', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'bwms', 'dpsystem', 'thrusterguide', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'pumps', 'craneguide', 'chiller', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'instruments', 'metertricks', 'workshop', 'handover', 'survey', 'interview'];
   PAGES.forEach(p => { p.t = GUIDES.includes(p.f.slice(0, -5)) ? 'guide' : 'calc'; });
 
   // home layout: 'A' = two sections (Calculators | Guides) with groups (chosen); 'B' = 8 levels
@@ -94,10 +99,10 @@
     ['calc', 'E', 'Instrumentation & Networks', 'Signals & loops, sensors, process, calibration, network calculators', '#0d9488', 'signals tempsensors process calibration network'],
     ['calc', 'F', 'Testing & Commissioning', 'Field test evaluation', '#0369a1', 'testing'],
     ['calc', 'G', 'Maths & Conversions', 'Unit converters, maths, geometry & tanks, circuit theory, mechanical / thermal', '#db2777', 'unitsmech unitselec mathbasic geometry circuits mechthermal'],
-    ['guide', '1', 'Power, Electrical & Automation', 'PMS, diesel generators, MSB & ESB, batteries & UPS, lighting, industrial communications', '#be123c', 'pmsguide dieselgen switchboards upsguide lightingguide indcomms'],
+    ['guide', '1', 'Power, Electrical & Automation', 'PMS, generators, MSB & ESB, HV systems, protection relays, motor starters, batteries, UPS & hybrid, shore power, lighting, industrial communications', '#be123c', 'pmsguide dieselgen switchboards hvsystems protrelays starters upsguide hybrid lightingguide indcomms'],
     ['guide', '2', 'DP, Propulsion & Positioning', 'Dynamic positioning and thrusters', '#0284c7', 'dpsystem thrusterguide'],
     ['guide', '3', 'Jack-up & Offshore Systems', 'Jacking, raw water pumps, jetting, cranes', '#0e7490', 'jackingguide rawwater jetting craneguide'],
-    ['guide', '4', 'Auxiliary & Marine Systems', 'Pumps, remote valves, air, fuel & purifiers, fresh water, sewage, ballast water, chillers', '#0f766e', 'pumps valves aircomp fuelpurifier watermaker sewage bwms chiller'],
+    ['guide', '4', 'Auxiliary & Marine Systems', 'Steering gear & deck machinery, pumps, remote valves, air, fuel & purifiers, fresh water, sewage, ballast water, chillers', '#0f766e', 'steering pumps valves aircomp fuelpurifier watermaker sewage bwms chiller'],
     ['guide', '5', 'Safety Systems & Hazardous Areas', 'ESD, fire & gas, electrical safety & isolation, Ex / hazardous areas', '#ea580c', 'esd firegas safety hazardous'],
     ['guide', '6', 'Operations', 'Troubleshooting assistant, preventive maintenance', '#16a34a', 'troubleshoot maintenance'],
     ['guide', '7', 'Tips & Tricks for ETO', 'Instruments, meter tricks, workshop, handover, surveys, interview', '#7c3aed', 'instruments metertricks workshop handover survey interview']
@@ -243,7 +248,7 @@
 <div class="layout"><nav class="tabs" id="tabs" aria-label="Sections of this page"><div class="tabs-h"><span>Sections</span><span>${cfg.calcs.length}</span></div></nav><main class="panel" id="panel" tabindex="-1"></main></div>
 <footer><div class="nav">${prev ? `<a href="${href(prev.f)}">◀ ${esc(prev.n)}</a>` : ''}</div>
   <div class="nav">${next ? `<a href="${href(next.f)}">${esc(next.n)} ▶</a>` : ''}</div>
-  <div class="nav"><a href="${href('about.html')}">ℹ️ About / Credits</a></div>
+  <div class="nav"><a href="${href('about.html')}">ℹ️ About / Credits</a> · <a href="https://wa.me/201067686499?text=Hi%20Wagdy%2C%20topic%20suggestion%20for%20the%20ETO%20Handbook%3A%20" target="_blank" rel="noopener">💬 Suggest a topic</a></div>
   <div class="eto-copy" role="note">${esc(COPY)}</div>
   <div class="disc" role="note">⚠ Calculation aid only. Always verify against the vessel's electrical drawings, equipment nameplates, manufacturer data and class / flag rules before acting on any result.</div></footer>`;
   }
