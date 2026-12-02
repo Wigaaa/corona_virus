@@ -4,7 +4,7 @@
 
 Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any browser on a phone, tablet or laptop, no install. `ETO-Handbook.html` is the single-file build that is uploaded to the site; `index.html` is the multi-page development version.
 
-**73 pages · 29 calculator pages + 44 guides · 288 quiz questions** – v2026.12.1 (release notes: 🆕 What’s new page)
+**83 pages · 29 calculator pages + 54 guides · 368 quiz questions** – v2026.12.2 (release notes: 🆕 What’s new page)
 
 ### 🧮 Calculators
 | Group | Pages |
@@ -24,7 +24,7 @@ Guides in groups 1–7 end with a **📝 Quick quiz** tab (8 questions each, ins
 |---|---|
 | 1 – Power, Electrical & Automation | Power management system, diesel generators, MSB & ESB, high-voltage systems, protection relays & coordination, motor starters & insulation testing, battery & UPS, hybrid power, batteries & shore power, lighting |
 | 2 – DP, Propulsion & Positioning | Dynamic positioning, thrusters, steering gear |
-| 3 – Navigation Equipment | Gyro, GNSS & navigation sensors · radar, ECDIS & AIS · autopilot, BNWAS, VDR & navigation lights |
+| 3 – Navigation Equipment | Gyrocompass & heading systems · GNSS receivers · speed log · anemometer & wind sensors · echo sounder · radar & ARPA · ECDIS · AIS · autopilot · BNWAS · bridge alert management · VDR / S-VDR · navigation lights |
 | 4 – ICT & Communications | Cyber & OT security · GMDSS & radio equipment · onboard networks & satcom · industrial communications |
 | 5 – Jack-up & Offshore Systems | Jacking systems, raw water pumps, jetting system, cranes |
 | 6 – Auxiliary & Marine Systems | Deck machinery & hydraulics (windlass, mooring winches, brakes, HPUs), pumps, remote control valves, air compressors, fuel oil & purifiers, fresh water maker, sewage treatment, ballast water management, chiller & refrigeration |

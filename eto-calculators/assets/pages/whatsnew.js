@@ -4,6 +4,10 @@
   const suggest = `<p class="wnsuggest">💬 Missing something or found a mistake? <a href="${WA}" target="_blank" rel="noopener">Suggest a topic on WhatsApp ↗</a></p>`;
   // releases, newest first: [id, version, date, title, items]
   const REL = [
+    ['v2026122', 'v2026.12.2', 'December 2026', 'One guide per navigation equipment', [
+      'The <b>🧭 Navigation Equipment</b> section now has a separate guide for each piece of equipment (13 guides): Gyrocompass & Heading Systems · GNSS Receivers · Speed Log · Anemometer & Wind Sensors · Echo Sounder · Radar & ARPA · ECDIS · AIS · Autopilot · BNWAS · Bridge Alert Management · VDR / S-VDR · Navigation Lights.',
+      'Each has its own References tab, Interfaces & dependencies tab and 8-question quick quiz.',
+      'Old links to the three combined navigation guides open the matching new guide automatically.']],
     ['v2026121', 'v2026.12.1', 'December 2026', 'New sections: Navigation Equipment and ICT & Communications', [
       '<b>🧭 Navigation Equipment</b> section: Gyro, GNSS & Navigation Sensors · Radar, ECDIS & AIS · Autopilot, BNWAS, VDR & Navigation Lights.',
       '<b>💻 ICT & Communications</b> section: Cyber & OT Security (IACS UR E26 / E27) · GMDSS & Radio Equipment · Onboard Networks & Satcom · Industrial Communications (moved here).',

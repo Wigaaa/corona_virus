@@ -84,7 +84,7 @@
       `<p>See ${A('upsguide.html', 'Battery &amp; UPS guide')} for battery types, charging and testing.</p>` + NOTE
     ],
     ['nav', '🚁', 'Helideck & obstruction lights', () =>
-      `<p>Navigation and signal lights (COLREG lanterns, navigation light panel, signal lamps) are now in the ${A('bridgesys.html', 'Autopilot, BNWAS, VDR & Navigation Lights')} guide.</p>` +
+      `<p>Navigation and signal lights (COLREG lanterns, navigation light panel, signal lamps) are now in the ${A('navlights.html', 'Navigation Lights')} guide.</p>` +
       H('Helideck lighting (CAP 437 – qualitative)') + TB(['Light', 'Purpose'], [
         ['Perimeter lights', 'Green lights around the landing area edge to define the deck at night'],
         ['TD/PM circle & H lighting', 'Touchdown / positioning marking and H lit (modern standard on many installations)'],

@@ -53,9 +53,19 @@
     { f: 'cyber.html', n: 'Cyber & OT Security (Guide)', i: '🔐', c: '#7c3aed', lvl: 3, d: 'IACS UR E26 / E27, IEC 62443 concepts, network segmentation, USB & remote access control, patching PMS / DP safely, backups, cyber incident response' },
     { f: 'gmdss.html', n: 'GMDSS & Radio Equipment (Guide)', i: '📻', c: '#0369a1', lvl: 3, d: 'Sea areas, VHF / MF / HF DSC, satellite, NAVTEX, EPIRB & SART, reserve source of energy, tests, radio log & radio survey' },
     { f: 'shipnet.html', n: 'Onboard Networks & Satcom (Guide)', i: '🌐', c: '#0891b2', lvl: 3, d: 'VSAT & LEO satcom, ship LAN & VLANs, Wi-Fi, firewalls, CCTV, telephones, PA / GA' },
-    { f: 'navsensors.html', n: 'Gyro, GNSS & Navigation Sensors (Guide)', i: '📍', c: '#1d4ed8', lvl: 3, d: 'Gyrocompass & THD, GNSS receivers, speed log, echo sounder, anemometer, heading & position distribution' },
-    { f: 'radarecdis.html', n: 'Radar, ECDIS & AIS (Guide)', i: '🗺️', c: '#0f766e', lvl: 3, d: 'Radar transceivers & ARPA, ECDIS, ENCs & updates, AIS transponder, sensor inputs, tests & faults' },
-    { f: 'bridgesys.html', n: 'Autopilot, BNWAS, VDR & Navigation Lights (Guide)', i: '🚢', c: '#4338ca', lvl: 3, d: 'Heading / track control, BNWAS, VDR & annual performance test, navigation light panel & lanterns' },
+    { f: 'gyro.html', n: 'Gyrocompass & Heading Systems (Guide)', i: '🧭', c: '#1d4ed8', lvl: 3, d: 'Gyrocompass, magnetic compass & THD, fibre-optic gyro, rate-of-turn, repeaters & heading distribution' },
+    { f: 'gnss.html', n: 'GNSS Receivers (Guide)', i: '🛰️', c: '#2563eb', lvl: 3, d: 'GPS, GLONASS, Galileo, BeiDou, DGNSS / SBAS, antennas, jamming & spoofing' },
+    { f: 'speedlog.html', n: 'Speed Log (Guide)', i: '🚤', c: '#0284c7', lvl: 3, d: 'Doppler & electromagnetic logs, speed through water vs over ground, calibration' },
+    { f: 'anemometer.html', n: 'Anemometer & Wind Sensors (Guide)', i: '🌬️', c: '#0891b2', lvl: 3, d: 'Cup / vane & ultrasonic sensors, relative vs true wind, siting, outputs to DP & helideck' },
+    { f: 'echosounder.html', n: 'Echo Sounder (Guide)', i: '🌊', c: '#0e7490', lvl: 3, d: 'Transducer, draft offset, recording, shallow-water alarm, interference' },
+    { f: 'radar.html', n: 'Radar & ARPA (Guide)', i: '📡', c: '#0f766e', lvl: 3, d: 'X / S-band, magnetron vs solid-state, scanner, interswitch, sensors, target tracking' },
+    { f: 'ecdis.html', n: 'ECDIS (Guide)', i: '🗺️', c: '#047857', lvl: 3, d: 'ENCs, permits & updates, software maintenance, backup arrangements, sensors & alarms' },
+    { f: 'ais.html', n: 'AIS (Guide)', i: '📶', c: '#0369a1', lvl: 3, d: 'Class A transponder, channels, reporting intervals, pilot plug, AIS-SART, annual test' },
+    { f: 'autopilot.html', n: 'Autopilot – Heading & Track Control (Guide)', i: '🎯', c: '#4338ca', lvl: 3, d: 'Heading vs track control, inputs, off-heading alarm, changeover to manual, steering interface' },
+    { f: 'bnwas.html', n: 'BNWAS (Guide)', i: '⏰', c: '#b45309', lvl: 3, d: 'Modes, dormant period & alarm stages, reset devices, remote alarms, testing' },
+    { f: 'bam.html', n: 'Bridge Alert Management (Guide)', i: '🔔', c: '#be123c', lvl: 3, d: 'Alert priorities & categories, acknowledgement, central alert HMI, links to bridge equipment' },
+    { f: 'vdr.html', n: 'VDR / S-VDR (Guide)', i: '📼', c: '#7c3aed', lvl: 3, d: 'Data recorded, capsules, reserve power, annual performance test, saving data after an incident' },
+    { f: 'navlights.html', n: 'Navigation Lights (Guide)', i: '💡', c: '#ca8a04', lvl: 3, d: 'Navigation light panel, supplies & failure alarms, lanterns & LED retrofit, COLREG arcs & ranges' },
     { f: 'upsguide.html', n: 'Battery & UPS Systems (Guide)', i: '🔋', c: '#ca8a04', lvl: 3, d: 'Battery types, chargers & DC distribution, UPS topologies & bypass, battery rooms & Li-ion safety, critical consumers, testing & troubleshooting' },
     { f: 'lightingguide.html', n: 'Lighting Systems (Guide)', i: '💡', c: '#65a30d', lvl: 3, d: 'Main, emergency & battery lighting, helideck / obstruction lights, Ex lighting, LED retrofits, tests & troubleshooting' },
     { f: 'rawwater.html', n: 'Raw Water Pumps – Jack-ups (Guide)', i: '🌊', c: '#0e7490', lvl: 3, d: 'Submersible & lineshaft pumps in caissons, cables & starters, insulation monitoring, fire-water role, marine growth, troubleshooting' },
@@ -93,7 +103,7 @@
   };
 
   // page type: knowledge guides vs calculators (badge + home filter)
-  const GUIDES = ['pmsguide', 'upsguide', 'hvsystems', 'protrelays', 'starters', 'hybrid', 'steering', 'deckmach', 'cyber', 'gmdss', 'shipnet', 'navsensors', 'radarecdis', 'bridgesys', 'lightingguide', 'rawwater', 'jetting', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'bwms', 'dpsystem', 'thrusterguide', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'pumps', 'craneguide', 'chiller', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'instruments', 'metertricks', 'workshop', 'handover', 'survey', 'interview'];
+  const GUIDES = ['pmsguide', 'upsguide', 'hvsystems', 'protrelays', 'starters', 'hybrid', 'steering', 'deckmach', 'cyber', 'gmdss', 'shipnet', 'gyro', 'gnss', 'speedlog', 'anemometer', 'echosounder', 'radar', 'ecdis', 'ais', 'autopilot', 'bnwas', 'bam', 'vdr', 'navlights', 'lightingguide', 'rawwater', 'jetting', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'bwms', 'dpsystem', 'thrusterguide', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'pumps', 'craneguide', 'chiller', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'instruments', 'metertricks', 'workshop', 'handover', 'survey', 'interview'];
   PAGES.forEach(p => { p.t = GUIDES.includes(p.f.slice(0, -5)) ? 'guide' : 'calc'; });
 
   // home layout: 'A' = two sections (Calculators | Guides) with groups (chosen); 'B' = 8 levels
@@ -108,7 +118,7 @@
     ['calc', 'G', 'Maths & Conversions', 'Unit converters, maths, geometry & tanks, circuit theory, mechanical / thermal', '#db2777', 'unitsmech unitselec mathbasic geometry circuits mechthermal'],
     ['guide', '1', 'Power, Electrical & Automation', 'PMS, generators, MSB & ESB, HV systems, protection relays, motor starters, batteries, UPS & hybrid, shore power, lighting', '#be123c', 'pmsguide dieselgen switchboards hvsystems protrelays starters upsguide hybrid lightingguide'],
     ['guide', '2', 'DP, Propulsion & Positioning', 'Dynamic positioning, thrusters, steering gear', '#0284c7', 'dpsystem thrusterguide steering'],
-    ['guide', '3', 'Navigation Equipment', 'Gyro, GNSS & sensors, radar, ECDIS & AIS, autopilot, BNWAS, VDR, navigation lights', '#1d4ed8', 'navsensors radarecdis bridgesys'],
+    ['guide', '3', 'Navigation Equipment', 'Gyro, GNSS, speed log, wind, echo sounder, radar, ECDIS, AIS, autopilot, BNWAS, BAM, VDR, navigation lights', '#1d4ed8', 'gyro gnss speedlog anemometer echosounder radar ecdis ais autopilot bnwas bam vdr navlights'],
     ['guide', '4', 'ICT & Communications', 'Cyber & OT security, GMDSS & radio, onboard networks & satcom, industrial communications', '#9333ea', 'cyber gmdss shipnet indcomms'],
     ['guide', '5', 'Jack-up & Offshore Systems', 'Jacking, raw water pumps, jetting, cranes', '#0e7490', 'jackingguide rawwater jetting craneguide'],
     ['guide', '6', 'Auxiliary & Marine Systems', 'Deck machinery & hydraulics, pumps, remote valves, air, fuel & purifiers, fresh water, sewage, ballast water, chillers', '#0f766e', 'deckmach pumps valves aircomp fuelpurifier watermaker sewage bwms chiller'],
@@ -120,7 +130,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2026.12.1';
+  const VERSION = '2026.12.2';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -486,12 +496,20 @@
     return { go: id => show(cfg.calcs.find(x => x.id === id) || cfg.calcs[0]) };
   }
 
+  // old combined navigation guides (v2026.12.1) → single-equipment guides; old links redirect
+  const MOVED = {
+    'navsensors.html': { '': 'gyro', gnss: 'gnss', logsounder: 'speedlog' },
+    'radarecdis.html': { '': 'radar', ecdis: 'ecdis', enc: 'ecdis', ecdisops: 'ecdis', ais: 'ais' },
+    'bridgesys.html': { '': 'autopilot', bnwas: 'bnwas', bam: 'bam', vdr: 'vdr', navlights: 'navlights', lanterns: 'navlights' }
+  };
   // single-file bundle router
   function start() {
     const iv = document.getElementById('indexView'), app = document.getElementById('app'), av = document.getElementById('aboutView');
     let cur = null;
     const route = () => {
       const [f, id] = location.hash.slice(1).split(':');
+      const mv = MOVED[f];
+      if (mv) { const t = (mv[id] || mv['']); location.replace('#' + t + '.html'); return; }
       const cfg = REG[f];
       if (f === 'about.html') {
         iv.style.display = 'none'; app.style.display = 'none'; av.style.display = ''; cur = null; window.scrollTo(0, 0);
