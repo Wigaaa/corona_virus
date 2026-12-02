@@ -100,9 +100,9 @@
     ['calc', 'F', 'Testing & Commissioning', 'Field test evaluation', '#0369a1', 'testing'],
     ['calc', 'G', 'Maths & Conversions', 'Unit converters, maths, geometry & tanks, circuit theory, mechanical / thermal', '#db2777', 'unitsmech unitselec mathbasic geometry circuits mechthermal'],
     ['guide', '1', 'Power, Electrical & Automation', 'PMS, generators, MSB & ESB, HV systems, protection relays, motor starters, batteries, UPS & hybrid, shore power, lighting, industrial communications', '#be123c', 'pmsguide dieselgen switchboards hvsystems protrelays starters upsguide hybrid lightingguide indcomms'],
-    ['guide', '2', 'DP, Propulsion & Positioning', 'Dynamic positioning and thrusters', '#0284c7', 'dpsystem thrusterguide'],
+    ['guide', '2', 'DP, Propulsion & Positioning', 'Dynamic positioning, thrusters, steering gear & deck machinery', '#0284c7', 'dpsystem thrusterguide steering'],
     ['guide', '3', 'Jack-up & Offshore Systems', 'Jacking, raw water pumps, jetting, cranes', '#0e7490', 'jackingguide rawwater jetting craneguide'],
-    ['guide', '4', 'Auxiliary & Marine Systems', 'Steering gear & deck machinery, pumps, remote valves, air, fuel & purifiers, fresh water, sewage, ballast water, chillers', '#0f766e', 'steering pumps valves aircomp fuelpurifier watermaker sewage bwms chiller'],
+    ['guide', '4', 'Auxiliary & Marine Systems', 'Pumps, remote valves, air, fuel & purifiers, fresh water, sewage, ballast water, chillers', '#0f766e', 'pumps valves aircomp fuelpurifier watermaker sewage bwms chiller'],
     ['guide', '5', 'Safety Systems & Hazardous Areas', 'ESD, fire & gas, electrical safety & isolation, Ex / hazardous areas', '#ea580c', 'esd firegas safety hazardous'],
     ['guide', '6', 'Operations', 'Troubleshooting assistant, preventive maintenance', '#16a34a', 'troubleshoot maintenance'],
     ['guide', '7', 'Tips & Tricks for ETO', 'Instruments, meter tricks, workshop, handover, surveys, interview', '#7c3aed', 'instruments metertricks workshop handover survey interview']
