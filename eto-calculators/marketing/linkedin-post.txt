@@ -5,7 +5,7 @@ After 12+ years as an Electro-Technical Officer on DP2 offshore vessels and jack
 So I built it: 📘 ETO Handbook – Marine Electrical Engineering, Guides & Tools.
 
 What's inside:
-🧮 29 calculator pages, 400+ calculations – cables, generators, motors, protection, harmonics, transformers, batteries & UPS, thrusters, jacking, PMS / blackout simulator… each with the formula used and a clear ✅ / ⚠️ / ⛔ verdict
+🧮 29 calculator pages, 260+ calculators – cables, generators, motors, protection, harmonics, transformers, batteries & UPS, thrusters, jacking, PMS / blackout simulator… each with the formula used and a clear ✅ / ⚠️ / ⛔ verdict
 📘 32 system guides written for the ETO – DP, thrusters, jacking, jetting, raw water, PMS, diesel generators, MSB & ESB, ESD, fire & gas, cranes, pumps, valves, BWMS, chillers and more
 🩺 Troubleshooting & preventive maintenance – symptom → causes → checks for every system
 📝 192 quiz questions – test your understanding of each system with instant feedback

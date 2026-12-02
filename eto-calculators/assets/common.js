@@ -492,8 +492,20 @@
         return;
       }
       av.style.display = 'none';
+      const old = document.getElementById('etoNotFound'); if (old) old.remove();
       if (!cfg) {
+        const wasAway = iv.style.display === 'none';
         iv.style.display = ''; app.style.display = 'none'; cur = null;
+        const q = document.getElementById('q');
+        if (wasAway && q && q.value) { q.value = ''; q.dispatchEvent(new Event('input')); }
+        if (/\.html$/i.test(f || '')) {
+          const key = f.replace(/\.html$/i, '').toLowerCase().replace(/s$/, '');
+          const sug = PAGES.filter(p => { const n = p.f.slice(0, -5).toLowerCase(); return n.startsWith(key.slice(0, 4)) || p.n.toLowerCase().includes(key); }).slice(0, 3);
+          const box = document.createElement('div');
+          box.id = 'etoNotFound'; box.className = 'notfound'; box.setAttribute('role', 'alert');
+          box.innerHTML = `⚠️ Page <b>${esc(f)}</b> was not found – showing the home page.` + (sug.length ? ` Did you mean: ${sug.map(p => `<a href="#${p.f}">${p.i} ${esc(p.n)}</a>`).join(' · ')}?` : ' Use the search box below.');
+          iv.insertBefore(box, iv.firstChild); window.scrollTo(0, 0);
+        }
         document.title = 'ETO Handbook – Marine Electrical Engineering, Guides & Tools';
         document.documentElement.style.setProperty('--accent', '#4f46e5');
         return;

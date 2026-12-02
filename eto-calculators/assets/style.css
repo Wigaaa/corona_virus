@@ -565,3 +565,6 @@ footer .disc{flex-basis:100%;padding:12px 16px;border-radius:var(--r);background
 @media (max-width:780px){.top .btn .txt{display:none}.top .btn .em{display:inline!important}.top .btn{padding:8px 9px}}
 @media (max-width:400px){.top{gap:3px}.top .btn{padding:7px 6px}}
 @media (max-width:340px){.top .home .txt{font-size:13px}.top .btn{padding:6px 5px;font-size:12px}}
+.notfound{margin:12px auto;max-width:1180px;padding:12px 16px;border-radius:12px;background:#fef3c7;color:#78350f;border:1px solid #f59e0b;font-size:14.5px}
+.notfound a{color:#92400e;font-weight:600}
+@media print{.notfound{display:none}}

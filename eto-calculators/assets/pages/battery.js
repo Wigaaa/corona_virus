@@ -7,7 +7,7 @@
     calcs: [
       {
         id: 'load', icon: '🔌', title: 'Battery load (DC)', desc: 'Total DC load from a list of consumers.',
-        formula: 'I = ΣP / V_dc    Ah per hour = I',
+        formula: 'I = ΣP / V_dc    Energy in 1 h = ΣP × 1 h (kWh)    Ah in 1 h = I × 1 h',
         inputs: [
           { k: 'v', l: 'DC bus voltage', u: 'V', v: 24, min: 1 },
           { k: 'tbl', t: 'table', l: 'Loads', v: [{ n: 'Alarm / control system', w: 150, q: 1 }, { n: 'Nav / comms', w: 200, q: 1 }, { n: 'Emergency lights (LED)', w: 20, q: 12 }, { n: 'Breaker control supplies', w: 60, q: 4 }],
@@ -15,7 +15,7 @@
         ],
         run: v => {
           const tot = v.tbl.reduce((a, r) => a + r.w * r.q, 0);
-          return { results: [R('Total power', tot, 'W', 0), R('Total current', tot / v.v, 'A', 1, null, true), R('Energy per hour', tot / 1000, 'kWh/h', 2)], tables: [{ title: 'Detail', head: ['Consumer', 'W each', 'Qty', 'Total W', 'Amps'], rows: v.tbl.map(r => [esc(r.n), r.w, r.q, r.w * r.q, r.w * r.q / v.v]) }] };
+          return { results: [R('Total power', tot, 'W', 0), R('Total current', tot / v.v, 'A', 1, null, true), R('Energy used in 1 hour', tot / 1000, 'kWh', 2), R('Charge used in 1 hour', tot / v.v, 'Ah', 1)], tables: [{ title: 'Detail', head: ['Consumer', 'W each', 'Qty', 'Total W', 'Amps'], rows: v.tbl.map(r => [esc(r.n), r.w, r.q, r.w * r.q, r.w * r.q / v.v]) }] };
         }
       },
       {
