@@ -515,7 +515,7 @@
     let cur = null;
     const route = () => {
       const [f, id] = location.hash.slice(1).split(':');
-      if (f === 'index.html') { history.replaceState(null, '', location.pathname + location.search); route(); return; }
+      if (f === 'index.html' || f === 'whatsnew.html') { history.replaceState(null, '', location.pathname + location.search); route(); return; }
       const mv = MOVED[f];
       if (mv) { const t = (mv[id] || mv['']); location.replace('#' + t + '.html'); return; }
       const cfg = REG[f];
