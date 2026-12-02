@@ -130,7 +130,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2026.12.2';
+  const VERSION = '2026.12.3';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -196,6 +196,9 @@
 
   const BUNDLE = !!window.ETO_BUNDLE, REG = {};
   const href = f => (BUNDLE ? '#' + f : f);
+  // home-page topic slug (#topic/<slug>) and link to it
+  const slug = g => (g.sec === 'calc' ? 'calc-' : 'guide-') + g.name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const topicHref = g => (BUNDLE ? '' : 'index.html') + '#topic/' + slug(g);
 
   // generic unit-converter calculator. unit = [key, label, factorToBase] or [key, label, toBase(fn), fromBase(fn)]
   function units(o) {
@@ -255,7 +258,7 @@
     const opts = (k < 0 ? `<option selected disabled>${cfg.icon}  ${esc(cfg.title)}</option>` : '') + ORDERED.map(p => `<option value="${p.f}" ${p.f === cfg.file ? 'selected' : ''}>${p.i}  ${esc(p.n)}</option>`).join('');
     const lv = LEVELS[me.lvl];
     const grp = GROUPS.find(g => g.files.includes(cfg.file));
-    const crumb = LAYOUT === 'A' && grp ? `<div class="crumb"><b>${grp.sec === 'calc' ? '🧮 Calculators' : '📘 Guides'}</b>${esc(grp.name)}</div>` : lv ? `<div class="crumb"><b>Level ${me.lvl}</b>${esc(lv[0])}</div>` : '';
+    const crumb = LAYOUT === 'A' && grp ? `<div class="crumb"><b>${grp.sec === 'calc' ? '🧮 Calculators' : '📘 Guides'}</b><a href="${topicHref(grp)}" title="All pages in this topic">${esc(grp.name)}</a></div>` : lv ? `<div class="crumb"><b>Level ${me.lvl}</b>${esc(lv[0])}</div>` : '';
     return `
 <a class="skip" href="#panel">Skip to content</a>
 <header class="top"><a class="home" href="${href('index.html')}" aria-label="ETO Handbook – home"><span class="back" aria-hidden="true">◀</span><span class="logo" aria-hidden="true">📘</span><span class="txt">ETO Handbook</span></a>
@@ -283,6 +286,8 @@
 
   function mount(cfg) {
     document.title = cfg.title + ' • ETO Handbook';
+    // remember recently opened pages for “Continue where you left off” on the home page
+    try { const r = JSON.parse(localStorage.getItem('eto:recent') || '[]').filter(f => f !== cfg.file); r.unshift(cfg.file); localStorage.setItem('eto:recent', JSON.stringify(r.slice(0, 8))); } catch (e) { /* ignore */ }
     document.documentElement.style.setProperty('--accent', cfg.accent);
     const app = document.getElementById('app');
     app.innerHTML = skeleton(cfg);
@@ -617,5 +622,5 @@
   // theme restore
   try { const t = localStorage.getItem('eto:theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) { /* ignore */ }
 
-  window.ETO = { OWNER, VERSION, DPSIM_URL, promoDP, BUILD, COPY, PAGES, LEVELS, GROUPS, LAYOUT, S3, STD_SIZES, STD_BREAKERS, STD_FUSES, esc, fmt, R, lvl, std, rho, res, interp, vdrop, units, fmtAuto, reportHead, chart, page, start };
+  window.ETO = { slug, OWNER, VERSION, DPSIM_URL, promoDP, BUILD, COPY, PAGES, LEVELS, GROUPS, LAYOUT, S3, STD_SIZES, STD_BREAKERS, STD_FUSES, esc, fmt, R, lvl, std, rho, res, interp, vdrop, units, fmtAuto, reportHead, chart, page, start };
 })();

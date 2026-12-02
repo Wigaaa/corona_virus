@@ -4,6 +4,11 @@
   const suggest = `<p class="wnsuggest">💬 Missing something or found a mistake? <a href="${WA}" target="_blank" rel="noopener">Suggest a topic on WhatsApp ↗</a></p>`;
   // releases, newest first: [id, version, date, title, items]
   const REL = [
+    ['v2026123', 'v2026.12.3', 'December 2026', 'New home page – find any topic in two taps', [
+      'The home page is now a <b>hub of topics</b>: 9 Guides & Knowledge topics and 7 Calculator topics, each with its own page, breadcrumbs and Previous / Next topic buttons.',
+      '<b>Search moved to the top</b> of the home page with one-tap popular searches; press <b>/</b> on a keyboard to jump to it.',
+      '<b>Continue where you left off</b> – the pages you opened last are shown first on the home page (kept only in your browser; tap Clear to remove them).',
+      'The topic name at the top of every page now links back to its topic.']],
     ['v2026122', 'v2026.12.2', 'December 2026', 'One guide per navigation equipment', [
       'The <b>🧭 Navigation Equipment</b> section now has a separate guide for each piece of equipment (13 guides): Gyrocompass & Heading Systems · GNSS Receivers · Speed Log · Anemometer & Wind Sensors · Echo Sounder · Radar & ARPA · ECDIS · AIS · Autopilot · BNWAS · Bridge Alert Management · VDR / S-VDR · Navigation Lights.',
       'Each has its own References tab, Interfaces & dependencies tab and 8-question quick quiz.',
