@@ -10,6 +10,7 @@
       '<b>“Verify with class rules and OEM manuals”</b> note under every calculator result.',
       '<b>💬 Suggest a topic</b> (WhatsApp) and this <b>What’s new</b> page.',
       'Link preview image for LinkedIn / WhatsApp sharing.',
+      'The handbook is now <b>online only</b> – offline / saved-file wording removed.',
       '“Communications & Networks” renamed <b>Network & Serial Calculators</b>; long values (IP addresses, masks) no longer split in the result boxes.',
       'Reference badges checked on every page and corrected where needed (IEC/IEEE 80005-3, ITS-90, HART, IMO MSC.1/Circ.1580).']],
     ['v202611', 'v2026.11', 'November 2026', 'Training & simulators, new home banner', [
@@ -22,7 +23,7 @@
       '<b>29 calculator pages</b> (power, cables, motors, generators, protection, harmonics, instrumentation, maths & conversions) with formulas and verdicts.',
       '<b>32 system guides</b> (DP, thrusters, jacking, PMS, MSB & ESB, ESD, fire & gas, pumps, cranes and more) with <b>quick quizzes</b>.',
       'Troubleshooting assistant, preventive maintenance guide, safety & Ex guides, tips & tricks and offshore interview preparation.',
-      'Offline single file, dark mode, copyright protection and print-ready results.']]
+      'Dark mode, copyright protection and print-ready results.']]
   ];
   ETO.page({
     title: 'What’s New', icon: '🆕', accent: '#4f46e5',

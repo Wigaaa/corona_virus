@@ -2,7 +2,7 @@
 
 **Everything an ETO Needs** – by: ETO / Wagdy Mohamed
 
-Open `ETO-Handbook.html` (single file) or `index.html` (multi-page) in any browser – phone, tablet or laptop. No install, works offline.
+Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any browser on a phone, tablet or laptop, no install. `ETO-Handbook.html` is the single-file build that is uploaded to the site; `index.html` is the multi-page development version.
 
 **67 pages · 29 calculator pages + 38 guides · 240 quiz questions** – v2026.12 (release notes: 🆕 What’s new page)
 

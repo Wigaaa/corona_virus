@@ -13,15 +13,15 @@
       'Type in the <b>search box</b> on the home page (e.g. “voltage drop”, “megger”, “DP”) to filter all pages instantly.',
       'Inside a page, use the <b>Sections</b> list to switch between calculators or topics, and the page menu in the top bar to jump to any other page.',
       'The ◀ ▶ buttons at the bottom of every page step through the handbook in order.'])],
-    ['app', '📱', 'Offline, phone & dark mode', () => L([
-      'The single file <b>ETO-Handbook.html</b> works fully offline – copy it to your phone, laptop or the ship\'s PC.',
+    ['app', '📱', 'Phone & dark mode', () => L([
+      'The handbook is online at <b>handbook.eto-wagdy-business.workers.dev</b> – it works in any browser on a phone, tablet or laptop.',
       'Your inputs are remembered on your own device only; nothing is sent anywhere.',
       'Use the 🌓 button for dark mode – easier on the eyes during night watches.',
-      'On a phone, open the file in the browser and use “Add to Home screen” for one-tap access.'])]
+      'On a phone, open the link in the browser and use “Add to Home screen” for one-tap access.'])]
   ];
   ETO.page({
     title: 'Quick Tips', icon: '💡', accent: '#4f46e5',
-    subtitle: 'How to get the most out of the ETO Handbook – calculators, navigation, offline use and dark mode.',
+    subtitle: 'How to get the most out of the ETO Handbook – calculators, navigation, phone use and dark mode.',
     refs: [],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });
