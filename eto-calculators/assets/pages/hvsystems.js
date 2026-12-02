@@ -39,7 +39,7 @@
     D.mot(632, 150, 'HV motor', 'mot') +
     D.hs('flt', `<path class="flt" d="M585 128l-14 20h10l-12 22 22-26h-10l12-16z"/>`) + D.t(585, 118, 'earth fault', 'bs') +
     `<line class="hull" x1="60" y1="300" x2="680" y2="300"/>` + D.t(370, 322, 'Hull / earth', 'bs') +
-    D.pa('578,175 578,292', 'fp') + D.pa('560,300 150,300', 'fp') + D.pa('130,292 130,212', 'fp'),
+    D.pa('578,175 578,292', 'fp') + D.pa('560,300 150,300', 'fp') + D.pa('130,292 130,204', 'fp'),
   keys: {
     gen: ['HV generator (star point)', 'The neutral (star point) is brought out and connected to earth through the NER.'],
     ner: ['Neutral earthing resistor (NER)', 'Limits the earth-fault current to a value set by the designer – damage at the fault is limited, yet the current is large enough for relays to detect.'],

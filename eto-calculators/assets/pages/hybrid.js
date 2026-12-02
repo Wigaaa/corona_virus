@@ -37,15 +37,15 @@
   const FIG4 = () => { const D = ETO.D; return ETO.fig({ id: 'hvsc', title: 'HV shore connection (IEC/IEEE 80005-1) – main parts', w: 800, h: 270, minw: 640,
   svg: D.t(200, 26, 'SHORE', 'zn') + D.t(650, 26, 'SHIP', 'zn') + `<line x1="470" y1="15" x2="470" y2="255" stroke="currentColor" stroke-dasharray="4 6" opacity=".5"/>` +
     D.box(15, 85, 105, 50, 'Shore supply', 'grid / freq. conv.', 'sup', '', 'alt') + D.w('120,110 140,110') +
-    D.box(140, 85, 100, 50, 'Transformer', 'galvanic isolation', 'str', '', 'alt') + D.w('240,110 255,110') +
+    D.box(140, 85, 100, 50, 'Transformer', 'galvanic isolation', 'str', '', 'alt') + D.w('240,110 255,110') + D.w('190,135 190,150') + D.res(190, 150, 185, 'ner', 'NER') + D.w('190,185 190,195') + D.earth(190, 195) +
     D.hbrk(255, 315, 110, 'sbk') + D.w('315,110 360,110') + D.dot(335, 110) + D.brk(335, 110, 165, 'ses', '', '', true) + D.earth(335, 165) +
     D.box(360, 92, 50, 36, 'Outlet', '', 'out') +
-    D.hs('cab', `<path class="w thick" d="M410 110C440 110 440 160 470 160S500 110 530 110"/><rect class="hit" x="410" y="100" width="120" height="70"/>`) + D.t(470, 185, 'cable + plugs', 'bs') +
+    D.hs('cab', `<path class="w thick" d="M410 110C440 110 440 160 470 160S500 110 530 110"/><rect class="hit" x="410" y="100" width="120" height="70"/>`) + D.t(470, 98, 'cable + plugs', 'bs') +
     D.box(530, 92, 50, 36, 'Inlet', '', 'inl') + D.w('580,110 640,110') + D.dot(605, 110) +
     D.brk(605, 110, 165, 'ses', '', '', true) + D.earth(605, 165) + D.hbrk(640, 700, 110, 'shbk') + D.w('700,110 740,110') +
     D.hs('msb', `<rect class="hit" x="731" y="50" width="18" height="140"/><line class="bus" x1="740" y1="50" x2="740" y2="190"/>`) + D.t(748, 56, 'MSB', 'zn', 'start') +
-    D.hs('pilot', `<path class="w dsh" stroke="#8b5cf6" d="M285 135V225H670V135"/><rect class="hit" x="285" y="215" width="385" height="20"/>`) + D.t(462, 245, 'safety / pilot loop through cable and plugs', 'bs') +
-    D.hs('esd', `<circle cx="285" cy="225" r="11" fill="#dc2626"/><circle cx="670" cy="225" r="11" fill="#dc2626"/>`) + D.t(285, 258, 'ESD', 'warn') + D.t(670, 258, 'ESD', 'warn'),
+    D.hs('pilot', `<path class="w dsh" style="stroke:#8b5cf6" d="M285 122V205H385V128M410 122C440 122 440 174 470 174S500 122 530 122M555 128V205H670V122"/><rect class="hit" x="285" y="195" width="100" height="20"/><rect class="hit" x="555" y="195" width="115" height="20"/><rect class="hit" x="410" y="160" width="120" height="22"/>`) + D.t(478, 262, 'pilot loop: cable cores + plug contacts', 'bs') +
+    D.hs('esd', `<path class="w dsh" style="stroke:#8b5cf6" d="M310 205V220M645 205V220"/><circle cx="310" cy="231" r="11" fill="#dc2626"/><circle cx="645" cy="231" r="11" fill="#dc2626"/>`) + D.t(310, 262, 'ESD', 'warn') + D.t(645, 262, 'ESD', 'warn'),
   keys: {
     sup: ['Shore supply', 'HV from the grid, with a frequency converter where grid and ship frequency differ.'],
     str: ['Shore transformer', 'Galvanic isolation for each ship connection; neutral earthed through a resistor per IEC/IEEE 80005-1.'],
@@ -56,7 +56,8 @@
     inl: ['Ship inlet', 'Ship-side socket / inlet for the shore cable.'],
     shbk: ['Shore-connection circuit-breaker (ship)', 'With protection and measurement; transfer to / from ship generators via the MSB logic.'],
     msb: ['Main switchboard interface', 'Synchronising / transfer logic between shore supply and ship generators.'],
-    pilot: ['Safety / pilot loop', 'If a plug is not fully inserted or the loop is broken, shore and ship breakers cannot close or are tripped. Earth continuity is monitored too.'],
+    ner: ['Neutral earthing resistor (NER)', 'The shore transformer neutral is earthed through a resistor (IEC/IEEE 80005-1) – limits earth-fault current and touch voltage.'],
+    pilot: ['Safety / pilot loop (purple dashed)', 'Runs from the shore breaker through pilot cores in the cable and contacts in the plugs to the ship breaker. If a plug is not fully inserted or the loop is broken, shore and ship breakers cannot close or are tripped. Earth continuity is monitored too.'],
     esd: ['Emergency shutdown buttons', 'On ship and shore – trip the HV supply.'] } }); };
   const FIG = () => { const D = ETO.D; return ETO.fig({ id: 'hyb', title: 'AC diesel-electric plant with battery ESS', w: 780, h: 370, minw: 600,
   svg: D.bush(50, 730, 160, 'bus', '', '') + D.t(730, 182, 'AC main switchboard', 'zn', 'end') +

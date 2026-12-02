@@ -12,7 +12,7 @@
     D.brk(280, 230, 290, 'k3', 'k3', 'k3') + D.t(266, 300, 'KM3 star', 'lb', 'end') + D.hs('k3', `<path class="w" data-p="k3" d="M270 290h20M280 290v12M280 302l-9 8M280 302l9 8"/>`) +
     D.box(40, 120, 130, 50, 'Timer', 'on-delay', 'tmr', '', 'alt') + D.box(40, 200, 130, 50, 'Interlock', 'KM2 ⟷ KM3', 'il', '', 'red') +
     D.pa('105,120 105,88 610,88 610,155 574,155', 'dash') + D.pa('40,145 25,145 25,268 266,268', 'dash') +
-    `<path class="w dsh" stroke="#dc2626" d="M170 225H228V252H266M105 250V330H600V160H574"/>` + D.t(430, 344, 'dashed = control (timer / interlock)', 'bs'),
+    `<path class="w dsh" style="stroke:#dc2626" d="M170 225H228V252H266M105 250V330H600V160H574"/>` + D.t(430, 344, 'dashed = control (timer / interlock)', 'bs'),
   steps: [
     { t: 'Off', d: 'All contactors open.', live: ['sup'], open: ['k1', 'k2', 'k3'] },
     { t: 'Start in star', d: 'KM1 and KM3 close: the windings are in star, each sees phase voltage (÷ √3) – line current and torque about one third of DOL.', live: ['sup', 'k1', 'k3'], open: ['k2'] },
@@ -51,7 +51,7 @@
     D.hs('cab', `<path class="w" d="M60 55H250"/>${D.t(268, 60, '✂', 'warn')}`) + D.t(150, 45, 'supply cable – disconnected', 'bs') +
     D.box(40, 90, 170, 60, 'VFD / soft starter', 'PF caps, surge arresters', 'elec', '', 'red') + D.t(125, 170, 'disconnect before testing', 'warn') +
     D.box(150, 200, 160, 56, 'Insulation tester', 'IEEE 43 DC voltage', 'meg', '', 'grn') +
-    D.hs('line', `<path class="w" stroke="#dc2626" d="M310 215H370V30H500V40"/>`) + D.t(376, 120, 'Line', 'bs', 'start') +
+    D.hs('line', `<path class="w" style="stroke:#dc2626" d="M310 215H370V30H500V40"/>`) + D.t(376, 120, 'Line', 'bs', 'start') +
     D.hs('earth', `<path class="w" d="M310 245H600V200"/>`) + D.earth(600, 245) + D.t(470, 262, 'Earth lead to frame', 'bs'),
   keys: {
     mot: ['Motor', 'Isolated, locked out, proved dead, and the winding earthed to discharge it before connecting the tester.'],

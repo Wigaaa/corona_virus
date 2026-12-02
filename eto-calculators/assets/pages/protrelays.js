@@ -24,7 +24,7 @@
     vt: ['Voltage transformer', 'Reduces system voltage to a standard secondary voltage for relays and meters.'],
     relay2: ['Relay / meter (VT input)', 'Protected by fuses / MCB. A blown VT fuse can cause false 27, 32 or 40 operation – VT-supervision logic can block these.'] } }); };
   const FIG3 = () => { const D = ETO.D; return ETO.fig({ id: 'idmt', title: 'IEC inverse-time curve families (shape only)', w: 730, h: 290, minw: 540,
-  svg: `<path class="ax" d="M70 20V260H640"/>` + D.t(64, 32, 'time', 'bs', 'end') + D.t(640, 282, 'current (multiple of Is, log) →', 'bs', 'end') +
+  svg: `<path class="ax" d="M70 20V260H640"/>` + D.t(64, 32, 'time (log)', 'bs', 'end') + D.t(640, 282, 'current (multiple of Is, log) →', 'bs', 'end') +
     D.hs('is', `<path class="w dsh" d="M115 20V260"/><rect class="hit" x="105" y="20" width="20" height="240"/>`) + D.t(118, 276, 'Is', 'lb') +
     D.hs('si', `<path class="crv c3" d="M125 45C170 150 280 190 620 205"/><path class="hitp" d="M125 45C170 150 280 190 620 205"/>`) + D.t(628, 205, 'SI', 'lb', 'start') +
     D.hs('vi', `<path class="crv c2" d="M122 40C150 165 230 222 620 238"/><path class="hitp" d="M122 40C150 165 230 222 620 238"/>`) + D.t(628, 236, 'VI', 'lb', 'start') +
@@ -36,12 +36,12 @@
     ei: ['Extremely inverse (EI)', 'Steepest – grading with fuses, loads with high inrush (transformers, motor groups).'],
     tms: ['Time multiplier (TMS)', 'Shifts the whole curve up or down without changing its shape – used to grade with downstream devices.'],
     is: ['Pick-up current (Is)', 'Above the maximum load current (including allowed overload) and below the minimum fault current. Below Is the relay never operates.'] } }); };
-  const FIG4 = () => { const D = ETO.D; return ETO.fig({ id: 'lsig', title: 'ACB trip unit – L, S, I and G regions (shape only)', w: 680, h: 290, minw: 540,
-  svg: `<path class="ax" d="M70 20V260H640"/>` + D.t(64, 32, 'time', 'bs', 'end') + D.t(640, 282, 'current (log) →', 'bs', 'end') +
+  const FIG4 = () => { const D = ETO.D; return ETO.fig({ id: 'lsig', title: 'ACB trip unit – L, S, I and G regions (shape only)', w: 700, h: 290, minw: 540,
+  svg: `<path class="ax" d="M70 20V260H640"/>` + D.t(64, 32, 'time (log)', 'bs', 'end') + D.t(640, 282, 'current (log) →', 'bs', 'end') +
     D.hs('L', `<path class="crv c3" d="M120 30C150 110 220 140 330 150V185"/><path class="hitp" d="M120 30C150 110 220 140 330 150V185"/>`) + D.t(215, 112, 'L – long time', 'lb', 'start') +
     D.hs('S', `<path class="crv c2" d="M330 185H450"/><path class="hitp" d="M330 185H450"/>`) + D.t(390, 175, 'S – short time', 'lb') +
     D.hs('I', `<path class="crv c1" d="M450 185V245H620"/><path class="hitp" d="M450 185V245H620"/>`) + D.t(540, 236, 'I – instantaneous', 'lb') +
-    D.hs('G', `<path class="crv dsh" stroke="#8b5cf6" d="M150 30V235H300"/><path class="hitp" d="M150 30V235H300"/>`) + D.t(225, 252, 'G – ground fault (Ig, tg)', 'bs', 'start'),
+    D.hs('G', `<path class="crv dsh" style="stroke:#8b5cf6" d="M150 30V160H620"/><path class="hitp" d="M150 30V160H620"/>`) + D.t(625, 156, 'G (Ig, tg)', 'bs', 'start'),
   keys: {
     L: ['L – Long time (overload)', 'Inverse-time overload protection. Settings Ir (current) and tr (time band).'],
     S: ['S – Short time', 'Short-circuit with an intentional delay so downstream breakers can clear first. Settings Isd, tsd, optional I²t.'],

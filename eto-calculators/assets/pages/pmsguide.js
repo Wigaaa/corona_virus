@@ -14,7 +14,7 @@
     D.box(480, 245, 120, 50, 'Genset ctrl', 'DG3', 'gc', '', 'grn') + D.box(610, 245, 120, 50, 'Genset ctrl', 'DG4', 'gc', '', 'grn') +
     D.w('235,195 235,220 120,220 120,245') + D.w('235,220 250,220 250,245') + D.w('565,195 565,220 540,220 540,245') + D.w('565,220 670,220 670,245') +
     D.box(60, 320, 250, 44, '24 V DC control power A', 'UPS / battery – group A', 'upsa', '', 'red') + D.box(480, 320, 250, 44, '24 V DC control power B', 'UPS / battery – group B', 'upsb', '', 'red') +
-    `<path class="w dsh" stroke="#dc2626" d="M120 295V320M250 295V320M60 342H10V170H20M540 295V320M670 295V320M730 342H810V170H800"/>` +
+    `<path class="w dsh" style="stroke:#dc2626" d="M120 295V320M250 295V320M60 342H10V170H20M10 205H140V185H150M540 295V320M670 295V320M730 342H810V170H800M810 205H660V185H650"/>` +
     D.t(410, 342, '– – red: 24 V supply', 'bs'),
   keys: {
     hmi: ['Operator stations (IAS / HMI)', 'Mimic, mode selection, set-points, alarms, events and trends. Several stations so one failure does not remove control.'],
