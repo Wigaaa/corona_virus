@@ -33,6 +33,14 @@ const path = require('path');
   await pg.goto('file://' + file);
   const home = await pg.evaluate(() => ({ tamper: !!document.getElementById('eto-tamper'), copy: document.getElementById('etoCopy').textContent }));
   console.log('bundle sections', total, 'bad', bad, '| home tamper:', home.tamper, '| version line:', home.copy.slice(0, 60));
+  // the page's ◀ home link and old #index.html links must open the home page without the "page not found" notice
+  await pg.goto('file://' + file + '#motor.html'); await pg.waitForTimeout(200);
+  await pg.click('#app a.home'); await pg.waitForTimeout(300);
+  const h1 = await pg.evaluate(() => !document.getElementById('etoNotFound') && document.getElementById('indexView').style.display !== 'none');
+  await pg.goto('file://' + file + '#index.html'); await pg.waitForTimeout(300);
+  const h2 = await pg.evaluate(() => !document.getElementById('etoNotFound') && location.hash === '');
+  console.log('home link ok:', h1 && h2);
+  if (!(h1 && h2)) errs.push('HOME LINK shows not-found notice');
   // rebranded copy must be blocked
   const fake = path.join(require('os').tmpdir(), 'eto-rebranded.html');
   fs.writeFileSync(fake, fs.readFileSync(file, 'utf8').split('Wagdy Mohamed Abdel Aziz').join('Someone Else'));

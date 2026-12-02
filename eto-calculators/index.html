@@ -119,7 +119,7 @@
     <div class="tbody"><div class="cards">${ps.map(card).join('')}</div><nav class="tnav" aria-label="Other topics">${pv?`<a href="#topic/${slug(pv)}"><small>← Previous topic</small>${esc(pv.name)}</a>`:'<span class="sp"></span>'}<a class="all" href="#">▦ All topics</a>${nx?`<a class="nx" href="#topic/${slug(nx)}"><small>Next topic →</small>${esc(nx.name)}</a>`:'<span class="sp"></span>'}</nav></div>`;
     hero.hidden=true;home.hidden=true;res.hidden=true;tv.hidden=false;document.querySelector('main').hidden=false;window.scrollTo(0,0);document.title=g.name+' – ETO Handbook';const h=$('topicH');if(h)h.focus({preventScroll:true});return true;}
   function showHome(anchor){tv.hidden=true;tv.innerHTML='';hero.hidden=false;document.title='ETO Handbook – Marine Electrical Engineering, Guides & Tools';drawRecent();search(q.value);if(anchor){const t=$(anchor);if(t)t.scrollIntoView({block:'start'});}}
-  function route(){const h=location.hash.slice(1);if(h.startsWith('topic/')&&showTopic(h.slice(6)))return;if(/\.html/.test(h))return;showHome(/^(calcBlk|guideBlk|projects)$/.test(h)?h:null);}
+  function route(){const h=location.hash.slice(1);if(h.startsWith('topic/')&&showTopic(h.slice(6)))return;if(/\.html/.test(h)&&!/^index\.html/.test(h))return;showHome(/^(calcBlk|guideBlk|projects)$/.test(h)?h:null);}
   // search
   const GL=window.ETO_GLOSS,glHref=id=>(window.ETO_BUNDLE?'#glossary.html:':'glossary.html#')+id;
   function glHits(v){if(!GL||v.length<2)return[];const k=v.replace(/[^a-z0-9]/g,'');const sc=r=>{const t=r[1].toLowerCase().replace(/[^a-z0-9]/g,''),f=r[2].toLowerCase();return t===k?0:t.startsWith(k)?1:f.startsWith(v)?2:f.includes(v)?3:9;};return GL.terms.map(r=>[sc(r),r]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]).slice(0,4).map(x=>x[1]);}

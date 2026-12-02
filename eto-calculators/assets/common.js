@@ -131,7 +131,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2026.12.4';
+  const VERSION = '2026.12.5';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -196,7 +196,7 @@
   };
 
   const BUNDLE = !!window.ETO_BUNDLE, REG = {};
-  const href = f => (BUNDLE ? '#' + f : f);
+  const href = f => (BUNDLE ? (f === 'index.html' ? '#' : '#' + f) : f);
   // home-page topic slug (#topic/<slug>) and link to it
   const slug = g => (g.sec === 'calc' ? 'calc-' : 'guide-') + g.name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const topicHref = g => (BUNDLE ? '' : 'index.html') + '#topic/' + slug(g);
@@ -515,6 +515,7 @@
     let cur = null;
     const route = () => {
       const [f, id] = location.hash.slice(1).split(':');
+      if (f === 'index.html') { history.replaceState(null, '', location.pathname + location.search); route(); return; }
       const mv = MOVED[f];
       if (mv) { const t = (mv[id] || mv['']); location.replace('#' + t + '.html'); return; }
       const cfg = REG[f];

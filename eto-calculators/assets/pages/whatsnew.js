@@ -4,6 +4,9 @@
   const suggest = `<p class="wnsuggest">💬 Missing something or found a mistake? <a href="${WA}" target="_blank" rel="noopener">Suggest a topic on WhatsApp ↗</a></p>`;
   // releases, newest first: [id, version, date, title, items]
   const REL = [
+    ['v2026125', 'v2026.12.5', 'December 2026', 'Fix: home link', [
+      'The <b>◀ ETO Handbook</b> link at the top of every page now opens the home page directly, without a “page not found” notice.',
+      'Old links ending in <b>#index.html</b> also open the home page normally.']],
     ['v2026124', 'v2026.12.4', 'December 2026', 'New: Glossary & Abbreviations', [
       '<b>📖 Glossary & Abbreviations</b> – 324 ETO abbreviations and terms (ACB to ZSI) with full names, a one-line meaning and a link to the page that explains each one.',
       'Search, A–Z letter bar and topic filters (power, protection, machines, automation, navigation, radio & ICT, DP & offshore, safety & Ex, auxiliary systems, rules & bodies).',
