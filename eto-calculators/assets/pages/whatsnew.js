@@ -4,8 +4,8 @@
   const suggest = `<p class="wnsuggest">💬 Missing something or found a mistake? <a href="${WA}" target="_blank" rel="noopener">Suggest a topic on WhatsApp ↗</a></p>`;
   // releases, newest first: [id, version, date, title, items]
   const REL = [
-    ['v202612', 'v2026.12', 'December 2026', 'Five new system guides & quality updates', [
-      '<b>5 new guides</b> with quick quizzes: High-Voltage Systems · Protection Relays & Coordination · Steering Gear & Deck Machinery · Motor Starters & Insulation Testing · Hybrid Power, Batteries & Shore Power.',
+    ['v202612', 'v2026.12', 'December 2026', 'Six new system guides & quality updates', [
+      '<b>6 new guides</b> with quick quizzes: High-Voltage Systems · Protection Relays & Coordination · Steering Gear · Deck Machinery & Hydraulics · Motor Starters & Insulation Testing · Hybrid Power, Batteries & Shore Power.',
       'Each new guide ends with a <b>References</b> tab listing the rules and standards it is based on.',
       '<b>“Verify with class rules and OEM manuals”</b> note under every calculator result.',
       '<b>💬 Suggest a topic</b> (WhatsApp) and this <b>What’s new</b> page.',

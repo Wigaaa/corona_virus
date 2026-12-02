@@ -4,7 +4,7 @@
 
 Open `ETO-Handbook.html` (single file) or `index.html` (multi-page) in any browser – phone, tablet or laptop. No install, works offline.
 
-**66 pages · 29 calculator pages + 37 guides · 232 quiz questions** – v2026.12 (release notes: 🆕 What’s new page)
+**67 pages · 29 calculator pages + 38 guides · 240 quiz questions** – v2026.12 (release notes: 🆕 What’s new page)
 
 ### 🧮 Calculators
 | Group | Pages |
@@ -23,9 +23,9 @@ Guides in groups 1–5 end with a **📝 Quick quiz** tab (8 questions each, ins
 | Group | Pages |
 |---|---|
 | 1 – Power, Electrical & Automation | Power management system, diesel generators, MSB & ESB, high-voltage systems, protection relays & coordination, motor starters & insulation testing, battery & UPS, hybrid power, batteries & shore power, lighting, industrial communications |
-| 2 – DP, Propulsion & Positioning | Dynamic positioning, thrusters, steering gear & deck machinery (winches, windlass, mooring, hydraulics) |
+| 2 – DP, Propulsion & Positioning | Dynamic positioning, thrusters, steering gear |
 | 3 – Jack-up & Offshore Systems | Jacking systems, raw water pumps, jetting system, cranes |
-| 4 – Auxiliary & Marine Systems | Pumps, remote control valves, air compressors, fuel oil & purifiers, fresh water maker, sewage treatment, ballast water management, chiller & refrigeration |
+| 4 – Auxiliary & Marine Systems | Deck machinery & hydraulics (windlass, mooring winches, brakes, HPUs), pumps, remote control valves, air compressors, fuel oil & purifiers, fresh water maker, sewage treatment, ballast water management, chiller & refrigeration |
 | 5 – Safety Systems & Hazardous Areas | Emergency shutdown (ESD), offshore fire & gas, electrical safety & isolation, Ex / hazardous areas |
 | 6 – Operations | Troubleshooting assistant, preventive maintenance guide |
 | 7 – Tips & Tricks for ETO | Instruments, meter tricks, workshop tools, handover & documentation, survey / audit / class tips, offshore interview preparation |
