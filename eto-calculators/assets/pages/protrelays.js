@@ -3,6 +3,25 @@
   const H = t => `<h3>${esc(t)}</h3>`;
   const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const FIG = () => { const D = ETO.D; return ETO.fig({ id: 'disc', title: 'Time-graded discrimination (qualitative)', w: 790, h: 320, minw: 600,
+  svg: `<path class="ax" d="M70 20V270H540"/>` + D.t(64, 30, 'time', 'bs', 'end') + D.t(540, 290, 'current (log) →', 'bs', 'end') +
+    D.hs('fdr', `<path class="crv c1" d="M110 30C140 120 200 185 290 205H320V250H530"/><path class="hitp" d="M110 30C140 120 200 185 290 205H320V250H530"/>`) +
+    D.hs('tie', `<path class="crv c2" d="M150 30C180 110 240 160 340 172H390V218H530"/><path class="hitp" d="M150 30C180 110 240 160 340 172H390V218H530"/>`) +
+    D.hs('gen', `<path class="crv c3" d="M190 30C220 95 290 135 400 140H450V186H530"/><path class="hitp" d="M190 30C220 95 290 135 400 140H450V186H530"/>`) +
+    D.hs('mar', `<rect class="hit" x="490" y="214" width="30" height="40"/><line class="ar" x1="505" y1="222" x2="505" y2="246" marker-end="url(#ah)" marker-start="url(#ah)"/>`) + D.t(500, 265, 'margin', 'bs', 'end') +
+    D.hs('inst', `<rect class="hit" x="300" y="235" width="40" height="30"/>`) + D.t(325, 264, 'inst.', 'bs') +
+    D.gen(660, 40, '', 'gen') + D.hs('gen', `<path class="crv c3" d="M660 59V130"/><path class="hitp" d="M660 59V130"/><path class="bx c3" d="M655 90l10 10M665 90l-10 10"/>`) +
+    `<line class="bus" x1="600" y1="130" x2="720" y2="130"/>` +
+    D.hs('tie', `<path class="crv c2" d="M620 130V220"/><path class="hitp" d="M620 130V220"/><path class="bx c2" d="M615 160l10 10M625 160l-10 10"/>`) + D.t(608, 200, 'upstream', 'bs', 'end') +
+    D.hs('fdr', `<path class="crv c1" d="M700 130V240"/><path class="hitp" d="M700 130V240"/><path class="bx c1" d="M695 160l10 10M705 160l-10 10"/>`) + D.t(712, 200, 'feeder', 'bs', 'start') +
+    D.hs('flt', `<path class="flt" d="M705 248l-12 18h9l-10 20 19-24h-9l10-14z"/>`),
+  keys: {
+    fdr: ['Feeder device (green)', 'Nearest to the fault – lowest settings, fastest. For a fault on its circuit it must trip before anything upstream.'],
+    tie: ['Upstream / bus-tie device (amber)', 'Set above the feeder in current and/or time so it waits for the feeder to clear the fault.'],
+    gen: ['Generator breaker (blue)', 'Highest in the ladder: trips only if the downstream devices fail to clear the fault, or for a fault on the busbar.'],
+    mar: ['Grading margin', 'Time gap between neighbouring curves – covers breaker opening time, relay overshoot and tolerances. Values come from the coordination study.'],
+    inst: ['Instantaneous / short-time region', 'At high fault current the feeder trips instantaneously; upstream devices use a short-time delay so they do not trip first.'],
+    flt: ['Fault', 'Only the device nearest to the fault should operate – the rest of the board stays on line.'] } }); };
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only. The vessel’s approved coordination (discrimination) study, relay settings sheet, maker documentation and class rules always govern. Values labelled “common practice” must be confirmed with the coordination study / maker.</p>';
 
@@ -83,7 +102,7 @@
       L(['Older and some ANSI/IEEE-curve relays use different curve equations – check which family the relay is set to before comparing timings.']) + NOTE
     ],
     ['coord', '📈', 'Discrimination & coordination study', () =>
-      H('Discrimination methods') + TB(['Method', 'Principle', 'Limitations'], [
+      FIG() + H('Discrimination methods') + TB(['Method', 'Principle', 'Limitations'], [
         ['Current discrimination', 'Downstream device trips at a current the upstream device does not reach (fault current falls along cables / through transformers)', 'Works only where fault levels differ significantly between the two locations'],
         ['Time discrimination', 'Upstream device has a longer delay (short-time delay or IDMT grading) than downstream', 'Clearing time grows towards the source – the generator side clears slowest'],
         ['Energy / let-through', 'Current-limiting downstream breaker or fuse limits the energy so the upstream device does not trip', 'Must be proven by maker selectivity tables'],

@@ -3,6 +3,27 @@
   const H = t => `<h3>${esc(t)}</h3>`;
   const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const FIG = () => { const D = ETO.D; return ETO.fig({ id: 'ner', title: 'HV earth fault with a neutral earthing resistor (NER)', w: 720, h: 330, minw: 580,
+  svg: D.gen(130, 70, '', 'gen') + D.t(130, 36, 'HV generator', 'lb') + D.w('130,89 130,140') + D.res(130, 140, 200, 'ner', 'NER') + D.w('130,200 130,290') +
+    D.hs('nct', `<ellipse class="sym" cx="130" cy="225" rx="16" ry="7"/>`) + D.t(152, 230, 'CT → 51N', 'bs', 'start') +
+    D.w('149,70 200,70') + D.hbrk(200, 280, 70, 'vcb') + D.w('280,70 330,70') + `<line class="bus" x1="330" y1="40" x2="330" y2="200"/>` + D.t(338, 44, 'HV board', 'zn', 'start') +
+    D.w('330,150 380,150') + D.hbrk(380, 460, 150, 'vcb') + D.w('460,150 615,150') +
+    D.hs('cbct', `<ellipse class="sym" cx="510" cy="150" rx="9" ry="20"/>`) + D.t(510, 118, 'CBCT', 'bs') + D.pa('510,170 510,206', 'dash') +
+    D.box(460, 208, 100, 44, 'EF relay', '50N / 51N', 'efr', '', 'red') +
+    D.mot(632, 150, 'HV motor', 'mot') +
+    D.hs('flt', `<path class="flt" d="M585 128l-14 20h10l-12 22 22-26h-10l12-16z"/>`) + D.t(585, 118, 'earth fault', 'bs') +
+    `<line class="hull" x1="60" y1="300" x2="680" y2="300"/>` + D.t(370, 322, 'Hull / earth', 'bs') +
+    D.pa('578,175 578,292', 'fp') + D.pa('560,300 150,300', 'fp') + D.pa('130,292 130,212', 'fp'),
+  keys: {
+    gen: ['HV generator (star point)', 'The neutral (star point) is brought out and connected to earth through the NER.'],
+    ner: ['Neutral earthing resistor (NER)', 'Limits the earth-fault current to a value set by the designer – damage at the fault is limited, yet the current is large enough for relays to detect.'],
+    nct: ['Neutral CT', 'Measures current in the neutral–earth connection. Feeds a back-up / system earth-fault relay.'],
+    vcb: ['Vacuum circuit-breaker', 'Tripped by its protection relay to clear the faulty circuit.'],
+    cbct: ['Core-balance CT', 'Surrounds all three phase cores. Normally the currents cancel; an earth fault leaves a residual current that the CT detects.'],
+    efr: ['Earth-fault relay', 'Trips (or alarms) the faulty feeder on residual current. Settings come from the earth-fault study – coordinate with the NER current.'],
+    mot: ['HV consumer', 'Motor, transformer or thruster feeder.'],
+    flt: ['Earth fault', 'One phase touches earth. Current returns through the hull to the NER and back to the star point (red dashed path).'] } }) +
+  `<p class="ef-tip">On an <b>insulated-neutral</b> system there is no NER: only a small capacitive current flows, the supply can continue and the fault is shown by insulation / open-delta VT monitoring – it must be located and cleared quickly.</p>`; };
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only. The vessel’s HV safety rules / safety management system, permit-to-work system, class rules and the switchgear and cable makers’ documentation always govern. Values labelled “common practice” must be confirmed with the maker / company procedure.</p>';
 
@@ -52,7 +73,7 @@
         'Never defeat, force or bypass an interlock. If an interlock prevents an operation, stop and find out why – the interlock is usually telling you the switching sequence is wrong.']) + NOTE
     ],
     ['earthing', '⏚', 'System earthing & earth faults', () =>
-      `<p>The way the HV neutral is (or is not) connected to earth decides what happens when one phase touches earth. IEC 60092-503 and IACS UR E11 accept both <b>earthed-neutral</b> (normally through an impedance / resistor) and <b>insulated-neutral</b> systems for ships, with requirements for earth-fault detection.</p>` +
+      FIG() + `<p>The way the HV neutral is (or is not) connected to earth decides what happens when one phase touches earth. IEC 60092-503 and IACS UR E11 accept both <b>earthed-neutral</b> (normally through an impedance / resistor) and <b>insulated-neutral</b> systems for ships, with requirements for earth-fault detection.</p>` +
       H('Neutral arrangements') + TB(['Arrangement', 'Behaviour on a single earth fault', 'Typical detection'], [
         ['Insulated (unearthed) neutral', 'Only a small capacitive current flows; supply can continue but the healthy phases rise towards line voltage to earth, stressing insulation', 'Earth-fault alarm by residual / neutral-displacement voltage (open-delta VT) or insulation monitoring; locate and clear promptly'],
         ['High-resistance earthed via NER', 'Fault current limited by the NER to a value set by design; damage at the fault point limited; transient overvoltages reduced compared with insulated neutral', 'Earth-fault relays (core-balance / residual CT, NER current) giving alarm or selective trip as designed'],

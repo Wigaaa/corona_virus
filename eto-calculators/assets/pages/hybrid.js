@@ -3,6 +3,26 @@
   const H = t => `<h3>${esc(t)}</h3>`;
   const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const FIG = () => { const D = ETO.D; return ETO.fig({ id: 'hyb', title: 'AC diesel-electric plant with battery ESS', w: 780, h: 370, minw: 600,
+  svg: D.bush(50, 730, 160, 'bus', '', '') + D.t(730, 182, 'AC main switchboard', 'zn', 'end') +
+    D.gen(100, 50, 'DG1', 'dg') + D.brk(100, 69, 160, 'dg') + D.gen(220, 50, 'DG2', 'dg') + D.brk(220, 69, 160, 'dg') +
+    D.brk(390, 96, 160, 'cbk') + D.box(340, 40, 100, 56, 'Converter', 'bidirectional', 'conv', '', 'grn') + D.w('440,68 470,68') + D.t(455, 60, 'DC', 'bs') +
+    D.box(470, 40, 110, 56, 'Battery ESS', '+ BMS', 'bess', '', 'grn') +
+    D.brk(660, 96, 160, 'shore') + D.box(610, 40, 100, 56, 'Shore', 'connection', 'shore', '', 'alt') +
+    D.brk(110, 160, 230, 'prop') + D.box(60, 230, 100, 46, 'Propulsion', 'drive (VFD)', 'prop') + D.w('110,276 110,302') + D.mot(110, 318, '', 'prop') +
+    D.brk(260, 160, 230, 'prop') + D.box(210, 230, 100, 46, 'Thruster', 'drive', 'prop') + D.w('260,276 260,302') + D.mot(260, 318, '', 'prop') +
+    D.brk(420, 160, 230, 'hotel') + D.box(370, 230, 100, 46, 'Hotel', 'loads', 'hotel') +
+    D.box(560, 240, 160, 60, 'EMS / PMS', 'chooses the mode', 'ems', '', 'alt'),
+  keys: {
+    dg: ['Diesel generators', 'Run at an efficient load point; the battery takes the peaks, so fewer sets need to be on line.'],
+    bus: ['AC main switchboard', 'Generators, battery converter, shore supply and consumers all meet here.'],
+    cbk: ['ESS breaker', 'Connects the converter to the switchboard; part of the protection and isolation of the battery system.'],
+    conv: ['Bidirectional converter', 'Charges the battery from the AC bus or discharges it to the bus. Controls how fast power flows in or out.'],
+    bess: ['Battery ESS + BMS', 'Lithium-ion modules with a battery management system (cell voltages, temperatures, SOC, balancing, protection). Fire, ventilation and gas detection per class rules.'],
+    shore: ['Shore / charging connection', 'Plug-in hybrids charge the battery from shore; also supplies harbour load with generators stopped.'],
+    prop: ['Propulsion / thruster drives', 'Large variable-speed loads with fast steps – the battery helps cover load steps while engines ramp up.'],
+    hotel: ['Hotel loads', 'Accommodation, galley, HVAC – usually through transformers.'],
+    ems: ['EMS / PMS', 'Selects the operating mode: spinning reserve, peak shaving, enhanced dynamic response, battery-only (zero-emission), harbour mode and charging.'] } }); };
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only. The vessel’s approved drawings, battery system and shore connection maker documentation, the class rules of the vessel’s classification society and the terminal’s own procedures always govern. Values labelled “common practice” must be confirmed with the maker / class.</p>';
 
@@ -22,7 +42,7 @@
       `<p>Small battery and UPS systems (lead-acid, NiCd, chargers, UPS topologies, battery rooms) are covered in the ${A('upsguide.html', 'Battery &amp; UPS guide')}. Shore supply compatibility and cable sizing calculations are on the ${A('plant.html', 'Power Plant &amp; shore power calculator')} page. See also the ${A('pmsguide.html', 'PMS guide')} and the ${A('switchboards.html', 'MSB &amp; ESB guide')}.</p>` + NOTE
     ],
     ['arch', '🏗️', 'Hybrid architectures', () =>
-      TB(['Architecture', 'How it works', 'Points for the ETO'], [
+      FIG() + TB(['Architecture', 'How it works', 'Points for the ETO'], [
         ['AC diesel-electric with battery ESS', 'Battery connected to the AC main switchboard through a bidirectional converter (DC/AC inverter, often with a transformer); generators and battery share the AC bus', 'Battery converter behaves like an extra source – check breaker, converter protection, its role in load sharing and fault current contribution (limited by the converter)'],
         ['DC-grid / DC-link system', 'Generators feed a common DC bus through rectifiers; battery connects to the DC bus directly or through a DC/DC converter; propulsion and large consumers are fed by inverters from the DC bus', 'Engines can run at variable speed; DC fault protection relies on the maker’s design (fuses, DC breakers, converter blocking, bus splitting) – learn it from the maker documentation'],
         ['Hybrid propulsion (mechanical + electric)', 'Main engine drives the propeller mechanically; a shaft machine works as motor (PTI / boost / take-home) or generator (PTO); battery may supply or absorb power', 'Know the operating modes and the clutch / breaker interlocks between them'],

@@ -3,12 +3,43 @@
   const H = t => `<h3>${esc(t)}</h3>`;
   const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const FIG = () => { const D = ETO.D; return ETO.fig({ id: 'sld', title: 'Main & emergency switchboard – single-line', w: 820, h: 450, minw: 600,
+  svg: D.bush(40, 290, 150, 'busa') + D.bush(350, 580, 150, 'busb') + D.t(140, 140, 'MSB bus A', 'lb') + D.t(470, 140, 'MSB bus B', 'lb') +
+    D.hbrk(290, 350, 150, 'tie') +
+    D.gen(80, 45, 'DG1', 'dg') + D.brk(80, 64, 150, 'acb') + D.gen(200, 45, 'DG2', 'dg') + D.brk(200, 64, 150, 'acb') +
+    D.gen(410, 45, 'DG3', 'dg') + D.brk(410, 64, 150, 'acb') + D.gen(530, 45, 'DG4', 'dg') + D.brk(530, 64, 150, 'acb') +
+    D.brk(80, 150, 232, 'fdr') + D.mot(80, 250, 'Pump No.1', 'dup') +
+    D.brk(170, 150, 214, 'fdr') + D.tx(170, 236, '', 'tx') + D.w('170,256 170,290') + D.box(120, 290, 100, 44, 'Lighting DB', '230 V', 'db') +
+    D.brk(260, 150, 232, 'shf') + D.box(215, 232, 90, 44, 'Shore conn.', 'panel', 'shore') +
+    D.brk(410, 150, 232, 'fdr') + D.mot(410, 250, 'Pump No.2', 'dup') +
+    D.brk(490, 150, 232, 'fdr') + D.box(450, 232, 80, 44, 'MCC', 'starters', 'mcc') +
+    D.brk(570, 150, 330, 'ic') + D.t(578, 300, 'Interconnector', 'lb', 'start') +
+    D.bush(560, 790, 330, 'esb') + D.t(790, 318, 'ESB', 'zn', 'end') +
+    D.gen(720, 230, 'EDG', 'edg') + D.brk(720, 249, 330, 'acb') +
+    D.brk(650, 330, 392, 'fdr') + D.box(595, 392, 110, 44, 'Emergency', 'services', 'eml'),
+  keys: {
+    dg: ['Main generator (DG)', 'Diesel generator feeding its bus section through its own generator breaker. Spreading the sets over both sections keeps power on one side if the other is lost.'],
+    acb: ['Generator breaker (ACB / VCB)', 'Connects the generator to the bus only after synchronising (or onto a dead bus). Tripped by the generator protection relay – overcurrent, short-circuit, reverse power, under / over voltage and frequency.'],
+    busa: ['Bus section A', 'Copper busbars carrying the main current, rated for short-circuit forces. Duplicated essential consumers are split between section A and section B.'],
+    busb: ['Bus section B', 'Second half of the main busbar. With the bus-tie open, a fault on one section does not black out the other.'],
+    tie: ['Bus-tie breaker', 'Joins or splits the two bus sections. Often part of blackout-prevention logic (opened on a fault, or open in DP / split mode).'],
+    fdr: ['Feeder breaker (MCCB / ACB)', 'Protects the outgoing cable and consumer. Should trip first for a fault on its own circuit (discrimination), leaving the rest of the board on line.'],
+    dup: ['Duplicated essential consumer', 'Pump No.1 on section A, Pump No.2 on section B – loss of one section leaves one pump running.'],
+    tx: ['Lighting / distribution transformer', 'Steps the main bus voltage down to the lighting and small-power voltage (e.g. 230 V or 110/115 V).'],
+    db: ['Distribution board', 'Local panel with MCBs feeding final circuits.'],
+    shore: ['Shore connection panel', 'Shore supply breaker with phase-sequence and voltage indication. Interlocked so shore and ship generators are not paralleled unless designed for it.'],
+    mcc: ['Group starter panel / MCC', 'Starters for pumps, fans and compressors grouped by system.'],
+    shf: ['Shore supply breaker', 'Closed only after phase sequence, voltage and frequency are checked and the ship generators are disconnected (interlock).'],
+    ic: ['Interconnector (MSB → ESB)', 'Feeds the emergency switchboard from the MSB in normal service. Opens on loss of main power so the emergency generator can take the ESB.'],
+    esb: ['Emergency switchboard (ESB)', 'Supplies the emergency services required by SOLAS. Fed from the MSB normally and from the emergency generator after a blackout.'],
+    edg: ['Emergency generator (EDG)', 'Starts automatically on loss of main power and connects to the ESB (SOLAS: within 45 s). Not paralleled with the main supply in normal service.'],
+    eml: ['Emergency services', 'Emergency lighting, steering gear (part), fire pump, communication, navigation and alarm systems – per SOLAS and class.'] } }); };
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance with typical values only. The vessel’s single-line diagrams and switchboard drawings, maker manuals, protection coordination study, class rules and SOLAS always govern.</p>';
 
   const S = [
     ['overview', '🗺️', 'Overview & single-line', () =>
-      `<p>The <b>Main Switchboard (MSB)</b> collects the power from the main generators and distributes it to the large consumers, motor control centres and distribution boards. The <b>Emergency Switchboard (ESB)</b> is fed from the MSB in normal service and from the emergency generator after a blackout, and supplies the emergency services required by SOLAS.</p>` +
+      FIG() + `<p>The <b>Main Switchboard (MSB)</b> collects the power from the main generators and distributes it to the large consumers, motor control centres and distribution boards. The <b>Emergency Switchboard (ESB)</b> is fed from the MSB in normal service and from the emergency generator after a blackout, and supplies the emergency services required by SOLAS.</p>` +
       H('Typical single-line arrangement') + L([
         '<b>Generator sections</b>: each generator connects through its own generator circuit breaker (ACB on LV, VCB on HV) to a busbar section.',
         '<b>Bus-tie breakers</b> split the busbar into two (or more) sections – port / starboard or A / B. Open bus-ties give independent sections; closed bus-ties allow load sharing with fewer generators.',

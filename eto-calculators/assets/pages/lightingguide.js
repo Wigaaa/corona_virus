@@ -3,6 +3,37 @@
   const H = t => `<h3>${esc(t)}</h3>`;
   const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const FIG = () => { const D = ETO.D; return ETO.fig({ id: 'lt', title: 'Main, emergency and transitional lighting – what happens at blackout', w: 810, h: 390, minw: 600,
+  svg: D.gen(90, 35, 'Main gen.', 'mg', 'g') + D.brk(90, 54, 100, 'gb', 'bg', 'g') +
+    D.bush(40, 340, 100, 'msb', 'msb', 'MSB') +
+    D.brk(200, 100, 160, 'mlb', '', 'main') + D.tx(200, 183, '', 'ltx', 'main') + D.w('200,203 200,230', 'main') + D.box(150, 230, 100, 44, 'Main lighting', 'normal', 'ml', 'main') +
+    D.brk(310, 100, 260, 'ic', 'bic', 'ic') +
+    D.bush(290, 740, 260, 'esb', 'esb', '') + D.t(740, 248, 'ESB', 'zn', 'end') +
+    D.gen(480, 175, 'Emergency gen.', 'eg', 'edg') + D.brk(480, 194, 260, 'egb', 'be', 'edg') +
+    D.brk(380, 260, 320, 'elb', '', 'em') + D.box(325, 320, 110, 44, 'Emergency', 'lighting', 'el', 'em') +
+    D.brk(640, 260, 320, 'chg', '', 'bat') + D.box(580, 320, 120, 44, 'Battery unit', 'charged from ESB', 'bu', 'bat') +
+    D.w('700,342 730,342', 'tr') + D.hs('tl', `<circle class="sym" data-p="tr" cx="748" cy="342" r="14"/><path class="w" data-p="tr" d="M738 332l20 20M758 332l-20 20"/>`) + D.t(748, 380, 'Transitional', 'lb'),
+  steps: [
+    { t: 'Normal', d: 'Main lighting from the MSB through the lighting transformer; the ESB is fed through the interconnector and keeps emergency lighting on and the battery units charged.', live: ['g', 'msb', 'main', 'ic', 'esb', 'em', 'bat'], open: ['be'] },
+    { t: 'Blackout – first seconds', d: 'Main and emergency boards are dead. Transitional (battery) lighting comes on at once to light escape routes, alleyways, muster stations and machinery-space exits.', live: ['tr'], open: ['bg', 'bic', 'be'] },
+    { t: 'Emergency generator on line', d: 'The emergency generator starts and connects to the ESB (SOLAS: within 45 s). Emergency lighting returns and the battery units recharge.', live: ['edg', 'esb', 'em', 'bat'], open: ['bg', 'bic'] },
+    { t: 'Main power restored', d: 'Main generators back on line, ESB transferred back to the MSB and the emergency generator disconnected.', live: ['g', 'msb', 'main', 'ic', 'esb', 'em', 'bat'], open: ['be'] }],
+  keys: {
+    mg: ['Main generator', 'Normal source for all lighting.'],
+    gb: ['Generator breaker', 'Trips at blackout.'],
+    msb: ['Main switchboard', 'Feeds main lighting and, through the interconnector, the ESB.'],
+    mlb: ['Lighting transformer feeder', 'Usually two lighting transformers (duty / standby or each feeding half).'],
+    ltx: ['Lighting transformer', 'Steps the main bus voltage down to the lighting voltage (e.g. 230 V or 110/115 V).'],
+    ml: ['Main lighting', 'Normal lighting through distribution boards and final circuits.'],
+    ic: ['Interconnector', 'MSB → ESB feeder; opens when main power is lost.'],
+    esb: ['Emergency switchboard', 'Supplies emergency lighting and other emergency services.'],
+    eg: ['Emergency generator', 'Starts automatically on loss of main power (SOLAS: connected within 45 s).'],
+    egb: ['Emergency generator breaker', 'Closes on the dead ESB; interlocked against paralleling with the main supply in normal service.'],
+    elb: ['Emergency lighting feeder', 'From the ESB to emergency lighting distribution boards.'],
+    el: ['Emergency lighting', 'Escape routes, muster and embarkation stations, machinery spaces, control stations, emergency generator room – per SOLAS / MODU Code.'],
+    chg: ['Charging supply', 'Keeps the battery units charged from the ESB.'],
+    bu: ['Battery unit', 'Self-contained fitting or central battery / UPS for transitional lighting.'],
+    tl: ['Transitional lighting', 'Battery-supplied lighting that bridges the gap until the emergency generator is on line.'] } }); };
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only – values are typical. SOLAS / MODU Code requirements, flag state and class rules, the vessel’s approved drawings and maker manuals always govern.</p>';
 
@@ -45,7 +76,7 @@
         'Earth faults are located by switching off circuits one by one (with care – never darken escape routes or the engine room without warning).']) + NOTE
     ],
     ['emergency', '🚨', 'Emergency lighting', () =>
-      `<p>Emergency lighting is supplied from the <b>emergency switchboard (ESB)</b>, which is powered by the emergency generator (or an emergency battery on some smaller ships) when the main supply fails. In normal operation the ESB is fed from the MSB via an interconnector.</p>` +
+      FIG() + `<p>Emergency lighting is supplied from the <b>emergency switchboard (ESB)</b>, which is powered by the emergency generator (or an emergency battery on some smaller ships) when the main supply fails. In normal operation the ESB is fed from the MSB via an interconnector.</p>` +
       H('Areas that typically require emergency lighting (SOLAS / MODU Code – qualitative)') + L([
         'Muster and embarkation stations, and over the side at survival-craft launching areas and the sea below.',
         'Alleyways, stairways and exits giving access to muster and embarkation stations (escape routes).',

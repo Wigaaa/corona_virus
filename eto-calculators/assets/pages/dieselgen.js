@@ -3,6 +3,29 @@
   const H = t => `<h3>${esc(t)}</h3>`;
   const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const FIG = () => { const D = ETO.D; return ETO.fig({ id: 'dg', title: 'Generator set – what controls what', w: 800, h: 300, minw: 600,
+  svg: D.box(20, 20, 130, 50, 'Governor', 'speed / kW', 'gov', '', 'alt') + D.arrow(85, 70, 85, 108) + D.t(92, 94, 'fuel', 'bs', 'start') +
+    D.box(20, 110, 130, 70, 'Diesel engine', 'prime mover', 'eng') +
+    D.box(168, 125, 64, 40, 'Coupling', '', 'cpl') + D.w('150,145 168,145') + D.w('232,145 250,145') +
+    D.box(250, 100, 160, 90, 'Alternator', 'stator + rotor field', 'alt') +
+    D.box(250, 20, 70, 50, 'PMG', '', 'pmg', '', 'grn') + D.box(340, 20, 70, 50, 'Exciter', '+ diodes', 'exc', '', 'grn') + D.arrow(375, 70, 375, 98) +
+    D.box(470, 20, 100, 50, 'AVR', 'voltage', 'avr', '', 'alt') + D.arrow(470, 45, 412, 45) + D.pa('285,20 285,8 520,8 520,18', 'dash') +
+    D.w('410,145 600,145') + D.dot(450, 145) + D.pa('450,145 450,95 535,95 535,72', 'dash') + D.t(458, 112, 'sensing (VT)', 'bs', 'start') +
+    D.hbrk(600, 680, 145, 'acb') + D.w('680,145 720,145') + D.hs('bus', `<rect class="hit" x="711" y="60" width="18" height="190"/><line class="bus" x1="720" y1="60" x2="720" y2="250"/>`) + D.t(728, 64, 'MSB', 'zn', 'start') +
+    D.box(470, 215, 140, 56, 'Protection relay', 'via CTs / VTs', 'rel', '', 'red') + D.dot(520, 145) + D.pa('520,145 520,213', 'dash') + D.pa('610,243 640,243 640,163', 'dash') + D.t(648, 222, 'trip', 'bs', 'start') +
+    D.box(250, 215, 160, 56, 'Synchroniser', '+ load sharing', 'syn') + D.pa('330,215 330,200 8,200 8,45 18,45', 'dash'),
+  keys: {
+    gov: ['Governor', 'Holds the engine speed (= frequency) and, in parallel running, shares the active power (kW) between sets by moving the fuel rack or injection.'],
+    eng: ['Diesel engine', 'Prime mover. Its safeties (overspeed, low lube oil pressure, high jacket water temperature …) can stop the set or reduce load.'],
+    cpl: ['Coupling', 'Flexible rubber-element coupling, or a rigid flange for single-bearing alternators. Check alignment and element condition.'],
+    alt: ['Alternator', 'Rotating field induces three-phase voltage in the stator. Voltage depends on speed and field current; frequency on speed.'],
+    pmg: ['PMG (permanent-magnet generator)', 'If fitted, supplies the AVR with power independent of the main output – helps voltage build-up and keeps excitation during short circuits.'],
+    exc: ['Exciter + rotating diodes', 'Small alternator on the same shaft; its output is rectified by rotating diodes and fed to the main field. A failed diode shows up as excitation problems.'],
+    avr: ['AVR (automatic voltage regulator)', 'Senses output voltage and adjusts the exciter field to hold voltage; in parallel running it shares reactive power (kvar) – droop or cross-current compensation.'],
+    acb: ['Generator breaker (ACB)', 'Closed by the synchroniser when voltage, frequency and phase match; tripped by the protection relay.'],
+    rel: ['Generator protection relay', 'Overcurrent, short-circuit, reverse power, under / over voltage and frequency – trips the breaker. Fed from CTs and VTs.'],
+    syn: ['Synchroniser / load sharing', 'Auto-synchroniser or PMS genset controller: adjusts the governor to match frequency and phase, then closes the breaker; afterwards shares kW.'],
+    bus: ['Main busbar', 'The common bus where sets run in parallel.'] } }); };
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only – values shown are typical. The engine and alternator maker’s manuals, the PMS / switchboard documentation, SOLAS and class rules always govern.</p>';
 
@@ -22,7 +45,7 @@
       `<p>Related pages: ${A('generator.html', 'Generator calculations')}, ${A('plant.html', 'Power Plant &amp; Load Balance')}, ${A('pmssim.html', 'PMS / blackout simulator')}, ${A('switchboards.html', 'MSB &amp; ESB guide')}.</p>` + NOTE
     ],
     ['structure', '🏗️', 'Genset structure', () =>
-      TB(['Part', 'Main components', 'ETO interest'], [
+      FIG() + TB(['Part', 'Main components', 'ETO interest'], [
         ['Diesel engine', 'Block, crankshaft, fuel injection, turbocharger, LO and cooling systems, starting system', 'Sensors, actuators, starting circuits, safety system, ECU'],
         ['Alternator', 'Stator, rotor (field), exciter, rotating diodes, AVR, PMG (if fitted), bearings, space heaters, RTDs', 'Electrical heart: insulation, excitation, voltage control, temperatures'],
         ['Coupling', 'Flexible (rubber element) coupling or rigid flange for single-bearing alternators', 'Alignment, vibration, torsional behaviour'],

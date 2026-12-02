@@ -3,6 +3,37 @@
   const H = t => `<h3>${esc(t)}</h3>`;
   const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const FIG = () => { const D = ETO.D; return ETO.fig({ id: 'bo', title: 'Blackout recovery – step by step', w: 760, h: 400, minw: 580,
+  svg: D.bush(50, 480, 150, 'msb', 'msb', 'Main switchboard') +
+    D.gen(110, 45, 'DG1', 'g', 'g1') + D.brk(110, 64, 150, 'acb', 'b1', 'g1') +
+    D.gen(240, 45, 'DG2', 'g', 'g2') + D.brk(240, 64, 150, 'acb', 'b2', 'g2') +
+    D.gen(370, 45, 'DG3 (standby)', 'sb', 'g3') + D.brk(370, 64, 150, 'acb', 'b3', 'g3') +
+    D.brk(100, 150, 232, 'ld', 'l1', 'ld1') + D.box(50, 232, 100, 44, 'Essential', 'loads', 'ess', 'ld1') +
+    D.brk(230, 150, 232, 'ld', 'l2', 'ld2') + D.box(180, 232, 100, 44, 'Non-essential', 'loads', 'non', 'ld2') +
+    D.brk(450, 150, 300, 'ic', 'bic', 'ic') +
+    D.bush(430, 730, 300, 'esb', 'esb', '') + D.t(730, 288, 'ESB', 'zn', 'end') +
+    D.gen(640, 200, 'EDG', 'edg', 'edg') + D.brk(640, 219, 300, 'acb', 'be', 'edg') +
+    D.brk(530, 300, 352, 'ld', '', 'em') + D.box(475, 352, 110, 40, 'Emergency', 'services', 'em', 'em'),
+  steps: [
+    { t: 'Normal service', d: 'DG1 and DG2 on line, DG3 on standby. The ESB is fed from the MSB through the interconnector.', live: ['msb', 'g1', 'g2', 'ld1', 'ld2', 'ic', 'esb', 'em'], open: ['b3', 'be'] },
+    { t: 'Blackout – dead bus', d: 'Generator breakers trip and the main bus is dead. The interconnector opens so the ESB can be fed from the emergency side.', live: [], open: ['b1', 'b2', 'b3', 'bic', 'be', 'l1', 'l2'] },
+    { t: 'EDG feeds the ESB', d: 'The emergency generator starts automatically and connects to the ESB – SOLAS: within 45 s. Emergency services are back.', live: ['edg', 'esb', 'em'], open: ['b1', 'b2', 'b3', 'bic', 'l1', 'l2'] },
+    { t: 'Standby set closes on the dead bus', d: 'PMS starts the standby set(s). The first set ready gets dead-bus closing permission and energises the main bus.', live: ['g3', 'msb', 'edg', 'esb', 'em'], open: ['b1', 'b2', 'bic', 'l1', 'l2'] },
+    { t: 'Next set synchronises', d: 'Further sets are synchronised to the live bus and share load before large consumers return.', live: ['g3', 'g2', 'msb', 'edg', 'esb', 'em'], open: ['b1', 'bic', 'l1', 'l2'] },
+    { t: 'Sequential restart', d: 'Essential consumers restart first, in stages, so the sets are not overloaded; non-essential loads follow when capacity allows.', live: ['g3', 'g2', 'msb', 'ld1', 'ld2', 'edg', 'esb', 'em'], open: ['b1', 'bic'] },
+    { t: 'ESB back on the MSB', d: 'The ESB is transferred back to the main supply through the interconnector and the EDG is disconnected (then stops after its cool-down). Find the cause before resetting the tripped set.', live: ['g3', 'g2', 'msb', 'ld1', 'ld2', 'ic', 'esb', 'em'], open: ['b1', 'be'] }],
+  keys: {
+    g: ['Running generator', 'On line and sharing load. After a blackout it is restarted or kept as standby once the trip cause is known.'],
+    sb: ['Standby generator', 'Selected by the PMS to start first on blackout or on load-dependent start.'],
+    acb: ['Generator breaker', 'Closes only onto a synchronised bus – or onto a dead bus when the PMS gives dead-bus closing permission (one set only).'],
+    msb: ['Main bus', 'Dead after a blackout until the first set closes on it.'],
+    ld: ['Consumer breaker', 'Tripped or held off during the blackout, then restarted in sequence.'],
+    ess: ['Essential consumers', 'Steering, lubricating oil and cooling pumps, etc. – restarted first by the sequential restart.'],
+    non: ['Non-essential consumers', 'Also shed first by preferential trip on overload.'],
+    ic: ['Interconnector', 'MSB → ESB feeder; opens on loss of main power and recloses when the main supply is back.'],
+    esb: ['Emergency switchboard', 'Kept alive by the EDG during the blackout.'],
+    edg: ['Emergency generator', 'Automatic start and connection to the ESB within 45 s (SOLAS).'],
+    em: ['Emergency services', 'Emergency lighting, fire pump, steering (part), radio and alarm systems.'] } }); };
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only – values shown are typical. The PMS maker’s manuals and settings lists, the vessel’s FMEA and operating documents (incl. DP FMEA / ASOG where applicable) and class rules always govern.</p>';
 
@@ -101,7 +132,7 @@
         'This is much faster than starting a standby set, so it is the main defence against a cascade blackout.']) + NOTE
     ],
     ['blackout', '⚫', 'Blackout prevention & recovery', () =>
-      H('Prevention layers') + L([
+      FIG() + H('Prevention layers') + L([
         'Enough online power and spinning reserve (load-dependent start, minimum sets per mode).',
         'Heavy-consumer start control.',
         'Fast load reduction and thruster / propulsion power limitation.',

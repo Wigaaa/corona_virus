@@ -3,6 +3,25 @@
   const H = t => `<h3>${esc(t)}</h3>`;
   const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const FIG = () => { const D = ETO.D; return ETO.fig({ id: 'dol', title: 'DOL starter – power and control circuit', w: 780, h: 340, minw: 620,
+  svg: D.t(80, 22, 'L1  L2  L3', 'lb') + D.w('58,30 58,282') + D.w('80,30 80,282') + D.w('102,30 102,282') +
+    D.box(22, 60, 116, 40, 'Breaker / fuses', '', 'mcb') + D.box(22, 130, 116, 40, 'KM contactor', '', 'km') + D.box(22, 200, 116, 40, 'Overload', '95-96', 'ol') +
+    D.mot(80, 300, '', 'mot') + D.t(104, 305, 'M 3~', 'lb', 'start') +
+    D.t(200, 32, 'Control circuit', 'zn', 'start') + `<line class="bus" x1="200" y1="50" x2="200" y2="250"/><line class="bus" x1="740" y1="50" x2="740" y2="250"/>` +
+    D.w('200,130 284,130') + D.ct(290, 130, 'olc', 'OL', true) + D.w('296,130 374,130') + D.ct(380, 130, 'stop', 'Stop', true, true) +
+    D.w('386,130 474,130') + D.ct(480, 130, 'start', 'Start', false, true) + D.w('486,130 626,130') + D.dot(440, 130) + D.dot(530, 130) +
+    D.w('440,130 440,210 474,210') + D.ct(480, 210, 'aux', 'KM 13-14', false) + D.w('486,210 530,210 530,130') +
+    D.hs('coil', `<rect class="sym" x="626" y="114" width="44" height="32" rx="4"/>` + D.t(648, 135, 'KM', 'sy')) + D.t(648, 170, 'coil', 'lb') + D.w('670,130 740,130'),
+  keys: {
+    mcb: ['Breaker / fuses', 'Short-circuit protection of the circuit and isolation for work.'],
+    km: ['Contactor main contacts', 'Switch the motor on and off. Closed while the KM coil is energised.'],
+    ol: ['Overload relay', 'Thermal or electronic; set to the motor full-load current. Protects against overload and phase loss by opening its 95-96 contact in the control circuit.'],
+    mot: ['Motor', 'Starts with full locked-rotor current and torque – check the board can take the starting current.'],
+    olc: ['Overload contact (NC, 95-96)', 'In series with the coil – opens on overload and drops the contactor.'],
+    stop: ['Stop push-button (NC)', 'Breaks the coil circuit; the seal-in drops so the motor stays off.'],
+    start: ['Start push-button (NO)', 'Momentary – energises the coil. Released, the circuit is held by the auxiliary contact.'],
+    aux: ['Auxiliary contact KM 13-14 (seal-in)', 'Closes with the contactor and bypasses the Start button, so the motor keeps running after the button is released. Also gives undervoltage release: on a voltage loss the coil drops and the motor does not restart by itself.'],
+    coil: ['Contactor coil KM', 'Energised through OL, Stop and Start / seal-in in series. Coil voltage is marked on the coil.'] } }); };
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only. The maker’s starter / soft-starter / motor documentation, the vessel’s approved drawings, class rules and the standards named on this page always govern. Values labelled “common practice” must be confirmed with the maker / class.</p>';
 
@@ -31,7 +50,7 @@
         'Check the <b>number of starts per hour</b> allowed by the motor and starter maker.']) + NOTE
     ],
     ['dolsd', '🔁', 'DOL & star-delta circuits', () =>
-      H('DOL starter') + L([
+      FIG() + H('DOL starter') + L([
         'Main circuit: isolator / circuit-breaker or fuses (short-circuit protection) → contactor (switching) → overload relay (overload / phase loss) → motor.',
         'Control circuit: stop button (NC) in series, start button (NO) in parallel with a contactor auxiliary NO contact (latch / seal-in), overload relay NC contact in series with the contactor coil.',
         'Reversing DOL: two contactors with phase swap; they must be <b>mechanically and electrically interlocked</b> so both can never close together.']) +

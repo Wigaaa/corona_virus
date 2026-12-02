@@ -3,6 +3,27 @@
   const H = t => `<h3>${esc(t)}</h3>`;
   const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const FIG = () => { const D = ETO.D; return ETO.fig({ id: 'ups', title: 'Online double-conversion UPS – where the power flows', w: 800, h: 290, minw: 620,
+  svg: D.dot(70, 148) + D.t(70, 178, 'Mains in', 'lb') + D.w('70,148 70,70', 'src') + D.w('70,148 120,148', 'in') +
+    D.box(120, 120, 110, 56, 'Rectifier', 'charger', 'rect', 'in') + D.w('230,148 310,148', 'dc') + D.dot(270, 148) +
+    D.w('270,148 270,220', 'bat') + D.box(215, 220, 110, 46, 'Battery', '', 'bat', 'bat') +
+    D.box(310, 120, 110, 56, 'Inverter', '', 'inv', 'dc') + D.w('420,148 470,148', 'inv') +
+    D.box(470, 120, 100, 56, 'Static switch', '', 'ss', 'inv byp') + D.w('570,148 620,148', 'ss') + D.dot(620, 148) +
+    D.w('620,148 650,148', 'out') + D.box(650, 120, 130, 56, 'Critical load', 'IAS, PMS, DP…', 'load', 'out') +
+    D.w('70,70 520,70 520,120', 'byp') + D.t(300, 62, 'static bypass', 'bs') +
+    D.w('70,70 70,30 340,30', 'mb') + D.hbrk(340, 400, 30, 'mbb', 'mb', 'mb') + D.w('400,30 620,30 620,148', 'mb') + D.t(500, 22, 'maintenance bypass', 'bs'),
+  steps: [
+    { t: 'Normal (online)', d: 'Rectifier feeds the inverter and float-charges the battery; the inverter supplies the load all the time – clean, regulated output.', live: ['src', 'in', 'dc', 'bat', 'inv', 'ss', 'out'], open: ['mb'] },
+    { t: 'Mains failure', d: 'The battery discharges through the inverter – no break, because the inverter was already supplying the load. Autonomy depends on battery capacity and load.', live: ['bat', 'dc', 'inv', 'ss', 'out'], open: ['mb'] },
+    { t: 'Static bypass', d: 'On inverter fault or overload the static switch transfers the load to the bypass supply (normally only when in sync). The load is now on raw mains.', live: ['src', 'in', 'dc', 'bat', 'byp', 'ss', 'out'], open: ['mb'] },
+    { t: 'Maintenance bypass', d: 'Manual bypass closed and the UPS isolated for work. The load has no UPS protection – follow the maker’s switching sequence to avoid a break.', live: ['src', 'mb', 'out'], open: [] }],
+  keys: {
+    rect: ['Rectifier / charger', 'Converts AC to DC, supplies the inverter and charges the battery (float / boost).'],
+    bat: ['Battery', 'Takes over instantly on mains loss. Check temperature, float voltage, and run a discharge / autonomy test as per maintenance plan.'],
+    inv: ['Inverter', 'Converts DC back to AC for the load – in an online UPS it is always in the power path.'],
+    ss: ['Static switch', 'Thyristor switch that transfers the load between inverter and bypass without a break.'],
+    load: ['Critical load', 'IAS, PMS, DP control, F&G / ESD, navigation – loads that must not see a break.'],
+    mbb: ['Maintenance bypass switch', 'Manual switch to feed the load directly while the UPS is worked on. Often interlocked – follow the maker’s sequence.'] } }); };
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only – values shown are typical. The maker’s manuals, SOLAS, the flag state, class rules and the vessel’s own procedures always govern.</p>';
 
@@ -56,7 +77,7 @@
       `<p>Charger and autonomy calculations: ${A('battery.html', 'Battery &amp; UPS calculations')}.</p>` + NOTE
     ],
     ['ups', '🔄', 'UPS topologies & bypass', () =>
-      TB(['Topology', 'How it works', 'Transfer on mains loss', 'Typical use'], [
+      FIG() + TB(['Topology', 'How it works', 'Transfer on mains loss', 'Typical use'], [
         ['Online double conversion (VFI)', 'Rectifier → DC bus (battery) → inverter supplies the load continuously', 'No break – inverter already supplying', 'IAS, PMS, DP, F&G / ESD, navigation – the normal choice for critical loads'],
         ['Line-interactive (VI)', 'Load on mains through an AVR transformer; inverter assists and takes over on failure', 'Short transfer (few ms)', 'Office / IT loads, less critical consumers'],
         ['Offline / standby (VFD)', 'Load on mains; inverter starts on failure', 'Transfer break (typically several ms)', 'Small PCs, non-critical equipment']]) +

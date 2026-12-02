@@ -131,7 +131,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2026.12.6';
+  const VERSION = '2026.12.7';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -577,6 +577,79 @@
   const DPSIM_URL = 'https://dp.academy4eto.workers.dev/';
   const promoDP = (badge = 'NEW') => `<a class="promo" href="https://dp.academy4eto.workers.dev/" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">🛰️</span><span class="pt"><span class="pb">${badge}</span><b>DP Training &amp; Simulator</b><span>Learn Dynamic Positioning step by step – interactive DP training and simulator by the same author.</span></span><span class="po">Open ↗</span></a>`;
 
+
+  // ---------- drawings: SVG figures with tap-to-explain and optional step player ----------
+  // fig({ id, title, w, h, svg, keys: { k: [title, text] }, steps: [{ t, d, live: [paths], open: [breakers] }], minw })
+  const FIGS = {};
+  const D = {};
+  D.hs = (k, inner) => `<g class="hs" data-k="${k}" tabindex="0" role="button">${inner}</g>`;
+  D.t = (x, y, s, c = '', a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${s}</text>`;
+  D.w = (pts, p = '', c = '') => `<polyline class="w ${c}" ${p ? `data-p="${p}"` : ''} points="${pts}"/>`;
+  D.bush = (x1, x2, y, k, p = '', lab = '') => D.hs(k, `<rect class="hit" x="${x1}" y="${y - 9}" width="${x2 - x1}" height="18"/>` + D.bus(x1, x2, y, p, lab));
+  // horizontal breaker centred at (x, y), wires from x1 to x2
+  D.hbrk = (x1, x2, y, k, b = '', p = '', open = false) => { const c = (x1 + x2) / 2, a = (x2 - x1) / 2; return `<g transform="rotate(-90 ${c} ${y})">${D.brk(c, y - a, y + a, k, b, p, open)}</g>`; };
+  D.pa = (pts, c = '') => `<polyline class="ar ${c}" points="${pts}" marker-end="url(#ah)"/>`;
+  D.res = (x, y1, y2, k, lab = '', p = '') => D.hs(k, `<rect class="sym" ${p ? `data-p="${p}"` : ''} x="${x - 10}" y="${y1}" width="20" height="${y2 - y1}" rx="3"/>` + (lab ? D.t(x + 18, (y1 + y2) / 2 + 5, lab, 'lb', 'start') : ''));
+  // ladder contacts on a horizontal rung (no = normally open, nc = normally closed, pb = push-button)
+  D.ct = (x, y, k, lab, nc = false, pb = false) => D.hs(k, `<rect class="hit" x="${x - 16}" y="${y - 22}" width="32" height="40"/><path class="w" d="M${x - 6} ${y - 11}v22M${x + 6} ${y - 11}v22${nc ? `M${x - 11} ${y + 11}L${x + 11} ${y - 11}` : ''}${pb ? `M${x} ${y - 13}v-9M${x - 7} ${y - 22}h14` : ''}"/>` + D.t(x, y + 30, lab, 'lb'));
+  D.bus = (x1, x2, y, p = '', lab = '') => `<line class="bus" ${p ? `data-p="${p}"` : ''} x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/>` + (lab ? D.t(x1, y - 9, lab, 'lb', 'start') : '');
+  D.gen = (x, y, lab, k, p = '') => D.hs(k, `<circle class="sym" ${p ? `data-p="${p}"` : ''} cx="${x}" cy="${y}" r="19"/>${D.t(x, y + 2, 'G', 'sy')}<path class="tl" d="M${x - 8} ${y + 10}q4-5 8 0t8 0"/>` + D.t(x + 26, y + 5, lab, 'lb', 'start'));
+  D.mot = (x, y, lab, k, p = '') => D.hs(k, `<circle class="sym" ${p ? `data-p="${p}"` : ''} cx="${x}" cy="${y}" r="16"/>${D.t(x, y + 5, 'M', 'sy')}` + (lab ? D.t(x, y + 32, lab, 'lb') : ''));
+  D.tx = (x, y, lab, k, p = '') => D.hs(k, `<circle class="sym tr" ${p ? `data-p="${p}"` : ''} cx="${x}" cy="${y - 8}" r="12"/><circle class="sym tr" ${p ? `data-p="${p}"` : ''} cx="${x}" cy="${y + 8}" r="12"/>` + (lab ? D.t(x + 18, y + 4, lab, 'lb', 'start') : ''));
+  // breaker on a vertical wire from y1 to y2; b = breaker name (for steps); open = drawn open when no steps
+  D.brk = (x, y1, y2, k, b = '', p = '', open = false) => {
+    const m = (y1 + y2) / 2;
+    return `<polyline class="w" ${p ? `data-p="${p}"` : ''} points="${x},${y1} ${x},${m - 9}"/><polyline class="w" ${p ? `data-p="${p}"` : ''} points="${x},${m + 9} ${x},${y2}"/>` +
+      D.hs(k, `<g class="brk${open ? ' op' : ''}" ${b ? `data-b="${b}"` : ''}><rect class="hit" x="${x - 12}" y="${m - 12}" width="24" height="24"/><path class="bx" d="M${x - 4} ${m - 13}l8 8M${x + 4} ${m - 13}l-8 8"/><line class="bc" ${p ? `data-p="${p}"` : ''} x1="${x}" y1="${m + 9}" x2="${x}" y2="${m - 9}"/><line class="bo" x1="${x}" y1="${m + 9}" x2="${x - 11}" y2="${m - 6}"/></g>`);
+  };
+  D.box = (x, y, w, h, lab, sub, k, p = '', c = '') => D.hs(k, `<rect class="blk ${c}" ${p ? `data-p="${p}"` : ''} x="${x}" y="${y}" width="${w}" height="${h}" rx="9"/>` + D.t(x + w / 2, y + h / 2 + (sub ? -2 : 5), lab, 'bl') + (sub ? D.t(x + w / 2, y + h / 2 + 15, sub, 'bs') : ''));
+  D.earth = (x, y) => `<path class="w" d="M${x} ${y}v8M${x - 10} ${y + 8}h20M${x - 6} ${y + 12}h12M${x - 2} ${y + 16}h4"/>`;
+  D.arrow = (x1, y1, x2, y2, c = '') => `<line class="ar ${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#ah)"/>`;
+  D.dot = (x, y) => `<circle class="jn" cx="${x}" cy="${y}" r="3.2"/>`;
+  function fig(o) {
+    FIGS[o.id] = o;
+    const steps = o.steps || [];
+    const sel = (i, st) => `#fg-${o.id}[data-s="${i}"]`;
+    // per-figure styles: which paths are live and which breakers are open in each step
+    const css = steps.map((st, i) => (st.live && st.live.length ? `${sel(i)} :is(${st.live.map(p => `[data-p~="${p}"]`).join(',')}){stroke:var(--live);color:var(--live)}${sel(i)} :is(${st.live.map(p => `[data-p~="${p}"]`).join(',')}):is(.sym,.blk){fill:var(--live-soft)}` : '') +
+      (st.open && st.open.length ? `${sel(i)} :is(${st.open.map(b => `[data-b="${b}"]`).join(',')}) .bc{display:none}${sel(i)} :is(${st.open.map(b => `[data-b="${b}"]`).join(',')}) .bo{display:inline}` : '')).join('');
+    const ctr = steps.length ? `<div class="ef-steps"><button type="button" class="ef-b" data-a="prev" aria-label="Previous step">◀</button><button type="button" class="ef-b ef-play" data-a="play">▶ Play</button><button type="button" class="ef-b" data-a="next" aria-label="Next step">▶</button><span class="ef-dots">${steps.map((s, i) => `<i class="${i ? '' : 'on'}" data-i="${i}"></i>`).join('')}</span></div>` : '';
+    const first = steps.length ? `<b>Step 1 of ${steps.length} – ${steps[0].t}</b> ${steps[0].d}` : `<span class="ef-hint">👆 Tap any part of the drawing to see what it does.</span>`;
+    return `<figure class="efig${steps.length ? ' stp' : ''}" id="fg-${o.id}" data-id="${o.id}" data-s="0">${css ? `<style>${css}</style>` : ''}` +
+      `<figcaption><span class="ef-t">${o.title}</span><span class="ef-n">Typical arrangement – your vessel’s drawings govern</span></figcaption>` +
+      `<div class="ef-wrap"><svg viewBox="0 0 ${o.w} ${o.h}" style="min-width:${o.minw || 560}px" role="img" aria-label="${o.title}"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>${o.svg}</svg></div>` +
+      '<p class="ef-sw">↔ Swipe the drawing sideways to see all of it.</p>' + ctr + `<div class="ef-info" aria-live="polite">${first}</div>${steps.length ? '<p class="ef-tip">👆 You can also tap any part of the drawing.</p>' : ''}</figure>`;
+  }
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    const info = (f, h) => { f.querySelector('.ef-info').innerHTML = h; };
+    const go = (f, i) => {
+      const o = FIGS[f.dataset.id], n = o.steps.length; i = (i + n) % n;
+      f.dataset.s = i; f.querySelectorAll('.ef-dots i').forEach((d, j) => d.classList.toggle('on', j === i));
+      f.querySelectorAll('.hs.sel').forEach(x => x.classList.remove('sel'));
+      info(f, `<b>Step ${i + 1} of ${n} – ${o.steps[i].t}</b> ${o.steps[i].d}`);
+    };
+    const stop = f => { clearInterval(f._play); f._play = null; const b = f.querySelector('.ef-play'); if (b) b.textContent = '▶ Play'; };
+    const pick = h => {
+      const f = h.closest('.efig'), o = FIGS[f.dataset.id], k = o && o.keys && o.keys[h.dataset.k];
+      if (!k) return;
+      f.querySelectorAll('.hs.sel').forEach(x => x.classList.remove('sel')); h.classList.add('sel');
+      info(f, `<b>${k[0]}</b> ${k[1]}`);
+    };
+    document.addEventListener('click', e => {
+      const h = e.target.closest && e.target.closest('.efig .hs');
+      if (h) { pick(h); return; }
+      const b = e.target.closest && e.target.closest('.efig .ef-b, .efig .ef-dots i');
+      if (!b) return;
+      const f = b.closest('.efig'), i = +f.dataset.s;
+      if (b.dataset.i != null) { stop(f); go(f, +b.dataset.i); }
+      else if (b.dataset.a === 'next') { stop(f); go(f, i + 1); }
+      else if (b.dataset.a === 'prev') { stop(f); go(f, i - 1); }
+      else if (f._play) stop(f);
+      else { b.textContent = '⏸ Pause'; go(f, i + 1); f._play = setInterval(() => { if (!document.body.contains(f)) return clearInterval(f._play); go(f, +f.dataset.s + 1); }, 3200); }
+    });
+    document.addEventListener('keydown', e => { const h = e.target.closest && e.target.closest('.efig .hs'); if (h && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(h); } });
+  }
+
   // ---------- quick quiz (last tab of the guides; questions in assets/quiz.js) ----------
   function quizCalc(qs) {
     return {
@@ -646,5 +719,5 @@
   // theme restore
   try { const t = localStorage.getItem('eto:theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) { /* ignore */ }
 
-  window.ETO = { topNav, slug, OWNER, VERSION, DPSIM_URL, promoDP, BUILD, COPY, PAGES, LEVELS, GROUPS, LAYOUT, S3, STD_SIZES, STD_BREAKERS, STD_FUSES, esc, fmt, R, lvl, std, rho, res, interp, vdrop, units, fmtAuto, reportHead, chart, page, start };
+  window.ETO = { fig, D, topNav, slug, OWNER, VERSION, DPSIM_URL, promoDP, BUILD, COPY, PAGES, LEVELS, GROUPS, LAYOUT, S3, STD_SIZES, STD_BREAKERS, STD_FUSES, esc, fmt, R, lvl, std, rho, res, interp, vdrop, units, fmtAuto, reportHead, chart, page, start };
 })();
