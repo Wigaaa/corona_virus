@@ -4,7 +4,7 @@
 
 Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any browser on a phone, tablet or laptop, no install. `ETO-Handbook.html` is the single-file build that is uploaded to the site; `index.html` is the multi-page development version.
 
-**83 pages · 29 calculator pages + 54 guides · 368 quiz questions** – v2026.12.3 (release notes: 🆕 What’s new page)
+**84 pages · 29 calculator pages + 55 guides · 368 quiz questions · 324-term glossary** – v2026.12.4 (release notes: 🆕 What’s new page)
 
 ### 🧮 Calculators
 | Group | Pages |
@@ -30,7 +30,7 @@ Guides in groups 1–7 end with a **📝 Quick quiz** tab (8 questions each, ins
 | 6 – Auxiliary & Marine Systems | Deck machinery & hydraulics (windlass, mooring winches, brakes, HPUs), pumps, remote control valves, air compressors, fuel oil & purifiers, fresh water maker, sewage treatment, ballast water management, chiller & refrigeration |
 | 7 – Safety Systems & Hazardous Areas | Emergency shutdown (ESD), offshore fire & gas, electrical safety & isolation, Ex / hazardous areas |
 | 8 – Operations | Troubleshooting assistant, preventive maintenance guide |
-| 9 – Tips & Tricks for ETO | Instruments, meter tricks, workshop tools, handover & documentation, survey / audit / class tips, offshore interview preparation |
+| 9 – Tips & Tricks for ETO | Glossary & abbreviations, instruments, meter tricks, workshop tools, handover & documentation, survey / audit / class tips, offshore interview preparation |
 
 - Shared engine `assets/common.js`, styles `assets/style.css`, one file per page in `assets/pages/`.
 - `python3 build_single_file.py` rebuilds `ETO-Handbook.html` after edits. For the release file set `TERSER=/path/to/terser` (or have `terser` on PATH) – the code is then scrambled (minified + mangled). `node tests/bundle.js` checks the built file.

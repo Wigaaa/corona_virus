@@ -9,8 +9,10 @@
       'Default values are typical examples (440 V / 60 Hz marine system) – replace them with your vessel\'s nameplate data.',
       'Cable / breaker tables and class rules differ by vessel: the vessel\'s design documents and class society rules are always the authority.'])],
     ['nav', '🧭', 'Finding your way', () => L([
-      'The home page has two sections: <b>🧮 Calculators</b> and <b>📘 Guides &amp; Knowledge</b>, each split into groups.',
-      'Type in the <b>search box</b> on the home page (e.g. “voltage drop”, “megger”, “DP”) to filter all pages instantly.',
+      'The home page shows <b>topics</b>: 📘 Guides &amp; Knowledge first, then 🧮 Calculators. Tap a topic to see all its pages; the topic name at the top of every page takes you back to it.',
+      'Type in the <b>search box</b> at the top of the home page (e.g. “voltage drop”, “megger”, “DP”) to find any page – matching <b>📖 Glossary</b> terms are shown first.',
+      '<b>Continue where you left off</b> on the home page lists the pages you opened last (kept only in your browser).',
+      'Not sure what an abbreviation means? Open <b>📖 Glossary</b> from the top bar.',
       'Inside a page, use the <b>Sections</b> list to switch between calculators or topics, and the page menu in the top bar to jump to any other page.',
       'The ◀ ▶ buttons at the bottom of every page step through the handbook in order.'])],
     ['app', '📱', 'Phone & dark mode', () => L([

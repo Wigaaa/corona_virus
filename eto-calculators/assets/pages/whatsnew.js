@@ -4,6 +4,11 @@
   const suggest = `<p class="wnsuggest">💬 Missing something or found a mistake? <a href="${WA}" target="_blank" rel="noopener">Suggest a topic on WhatsApp ↗</a></p>`;
   // releases, newest first: [id, version, date, title, items]
   const REL = [
+    ['v2026124', 'v2026.12.4', 'December 2026', 'New: Glossary & Abbreviations', [
+      '<b>📖 Glossary & Abbreviations</b> – 324 ETO abbreviations and terms (ACB to ZSI) with full names, a one-line meaning and a link to the page that explains each one.',
+      'Search, A–Z letter bar and topic filters (power, protection, machines, automation, navigation, radio & ICT, DP & offshore, safety & Ex, auxiliary systems, rules & bodies).',
+      'The <b>home search</b> now shows matching glossary terms above the page results – type e.g. “AVR” or “IMD”.',
+      'Open the glossary from the new <b>📖 Glossary</b> button in the top bar on every page, or from the Tips & Tricks topic.']],
     ['v2026123', 'v2026.12.3', 'December 2026', 'New home page – find any topic in two taps', [
       'The home page is now a <b>hub of topics</b>: 9 Guides & Knowledge topics and 7 Calculator topics, each with its own page, breadcrumbs and Previous / Next topic buttons.',
       '<b>Search moved to the top</b> of the home page with one-tap popular searches; press <b>/</b> on a keyboard to jump to it.',

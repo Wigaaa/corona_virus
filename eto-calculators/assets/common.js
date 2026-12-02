@@ -81,6 +81,7 @@
     { f: 'workshop.html', n: 'Workshop Tools for ETO', i: '🔧', c: '#64748b', lvl: 7, d: 'Hand tools, crimping & terminating, soldering bench, power tools, cable & gland tools, test bench, consumables, workshop organisation' },
     { f: 'handover.html', n: 'Handover & Documentation Tips', i: '📝', c: '#7c3aed', lvl: 7, d: 'Good handover note, drawing mark-ups, electrical log, records, labelling & cable numbering, digital backups' },
     { f: 'survey.html', n: 'Survey, Audit & Class Tips', i: '🧾', c: '#0f766e', lvl: 7, d: 'Survey types, what inspectors check, records to have ready, common findings, pre-survey checklist, survey day' },
+    { f: 'glossary.html', n: 'Glossary & Abbreviations', i: '📖', c: '#7c3aed', lvl: 7, d: 'Over 300 ETO abbreviations and terms – ACB to ZSI – with full names, plain meanings and a link to the page that explains each one' },
     { f: 'interview.html', n: 'ETO Interview Preparation (Offshore)', i: '🎯', c: '#e11d48', lvl: 7, d: 'Offshore interview stages, CV & certificates, junior / senior Q&A with model answers (electrical, generators & PMS, drives, automation, navigation, safety & HV, DP & jack-up / drilling), troubleshooting scenarios, behavioural questions, final tips' },
     { f: 'unitsmech.html', n: 'Unit Converter – Mechanical', i: '📏', c: '#0f766e', lvl: 8, d: 'Length, area, volume, mass, speed, force, pressure, torque, energy, power, flow, density, temperature, angle, inertia, viscosity' },
     { f: 'unitselec.html', n: 'Unit Converter – Electrical & Marine', i: '🔁', c: '#9333ea', lvl: 8, d: 'SI prefixes, AWG / kcmil ↔ mm², dB, wave values (RMS / peak), Ah ↔ Wh, resistivity, flux, fuel volume ↔ mass, speed-time-distance' },
@@ -103,7 +104,7 @@
   };
 
   // page type: knowledge guides vs calculators (badge + home filter)
-  const GUIDES = ['pmsguide', 'upsguide', 'hvsystems', 'protrelays', 'starters', 'hybrid', 'steering', 'deckmach', 'cyber', 'gmdss', 'shipnet', 'gyro', 'gnss', 'speedlog', 'anemometer', 'echosounder', 'radar', 'ecdis', 'ais', 'autopilot', 'bnwas', 'bam', 'vdr', 'navlights', 'lightingguide', 'rawwater', 'jetting', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'bwms', 'dpsystem', 'thrusterguide', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'pumps', 'craneguide', 'chiller', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'instruments', 'metertricks', 'workshop', 'handover', 'survey', 'interview'];
+  const GUIDES = ['pmsguide', 'upsguide', 'hvsystems', 'protrelays', 'starters', 'hybrid', 'steering', 'deckmach', 'cyber', 'gmdss', 'shipnet', 'gyro', 'gnss', 'speedlog', 'anemometer', 'echosounder', 'radar', 'ecdis', 'ais', 'autopilot', 'bnwas', 'bam', 'vdr', 'navlights', 'lightingguide', 'rawwater', 'jetting', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'bwms', 'dpsystem', 'thrusterguide', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'pumps', 'craneguide', 'chiller', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'instruments', 'metertricks', 'workshop', 'handover', 'survey', 'interview', 'glossary'];
   PAGES.forEach(p => { p.t = GUIDES.includes(p.f.slice(0, -5)) ? 'guide' : 'calc'; });
 
   // home layout: 'A' = two sections (Calculators | Guides) with groups (chosen); 'B' = 8 levels
@@ -124,13 +125,13 @@
     ['guide', '6', 'Auxiliary & Marine Systems', 'Deck machinery & hydraulics, pumps, remote valves, air, fuel & purifiers, fresh water, sewage, ballast water, chillers', '#0f766e', 'deckmach pumps valves aircomp fuelpurifier watermaker sewage bwms chiller'],
     ['guide', '7', 'Safety Systems & Hazardous Areas', 'ESD, fire & gas, electrical safety & isolation, Ex / hazardous areas', '#ea580c', 'esd firegas safety hazardous'],
     ['guide', '8', 'Operations', 'Troubleshooting assistant, preventive maintenance', '#16a34a', 'troubleshoot maintenance'],
-    ['guide', '9', 'Tips & Tricks for ETO', 'Instruments, meter tricks, workshop, handover, surveys, interview', '#7c3aed', 'instruments metertricks workshop handover survey interview']
+    ['guide', '9', 'Tips & Tricks for ETO', 'Glossary, instruments, meter tricks, workshop, handover, surveys, interview', '#7c3aed', 'glossary instruments metertricks workshop handover survey interview']
   ].map(g => ({ sec: g[0], key: g[1], name: g[2], sub: g[3], c: g[4], files: g[5].split(' ').map(f => f + '.html') }));
   const ORDERED = LAYOUT === 'A' ? GROUPS.flatMap(g => g.files).map(f => PAGES.find(p => p.f === f)).filter(Boolean) : PAGES;
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2026.12.3';
+  const VERSION = '2026.12.4';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -263,6 +264,7 @@
 <a class="skip" href="#panel">Skip to content</a>
 <header class="top"><a class="home" href="${href('index.html')}" aria-label="ETO Handbook – home"><span class="back" aria-hidden="true">◀</span><span class="logo" aria-hidden="true">📘</span><span class="txt">ETO Handbook</span></a>
   <label class="sr-only" for="jump">Jump to page</label><select class="jump" id="jump">${opts}</select>
+  <a class="btn" href="${href('glossary.html')}" aria-label="Glossary &amp; abbreviations" title="Glossary &amp; abbreviations">📖<span class="txt"> Glossary</span></a>
   <button class="btn" id="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌓</button>
   <button class="btn" id="print" type="button" aria-label="Print this page" title="Print">🖨<span class="txt"> Print</span></button></header>
 <section class="hero"><div class="ico" aria-hidden="true">${cfg.icon}</div><div>${crumb}<h1>${esc(cfg.title)}</h1><p>${esc(cfg.subtitle)}</p>
@@ -498,7 +500,7 @@
       return wrap;
     }
 
-    return { go: id => show(cfg.calcs.find(x => x.id === id) || cfg.calcs[0]) };
+    return { go: id => { const c = cfg.calcs.find(x => x.id === id); show(c || cfg.calcs[0]); if (!c && id && cfg.onId) cfg.onId(id); } };
   }
 
   // old combined navigation guides (v2026.12.1) → single-equipment guides; old links redirect
