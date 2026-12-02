@@ -11,8 +11,10 @@
     D.box(140, 190, 120, 50, 'Relay / meter', 'ratio set to match', 'relay') + D.w('210,240 210,262') + D.hs('earth', D.earth(210, 262).replace('class="w"', 'class="w"'))  +
     D.t(200, 306, '⚠ never open-circuit a loaded CT', 'warn') +
     D.hs('hv', `<rect class="hit" x="430" y="55" width="330" height="30"/><path class="w thick" d="M430 70H760"/>`) + D.t(440, 60, 'busbar / line', 'bs', 'start') +
-    D.w('590,70 590,95') + D.hs('vtf', `<rect class="blk red" x="582" y="95" width="16" height="26" rx="3"/>`) + D.w('590,121 590,135') + D.tx(590, 155, '', 'vt') + D.t(612, 160, 'VT', 'lb', 'start') +
-    D.w('590,175 590,190') + D.box(530, 190, 120, 50, 'Relay / meter', 'via fuses / MCB', 'relay2') + D.t(590, 306, '⚠ never short-circuit a VT', 'warn'),
+    D.w('590,70 590,95') + D.hs('vtf', `<rect class="blk red" x="582" y="95" width="16" height="26" rx="3"/>`) + D.w('590,121 590,135') + D.tx(590, 155, '', 'vt') + D.t(612, 162, 'VT', 'lb', 'start') +
+    D.t(574, 142, '●', 'bs', 'end') + D.t(574, 172, '●', 'bs', 'end') + D.t(560, 130, 'A–N', 'bs', 'end') + D.t(576, 200, 'a–n', 'bs', 'end') +
+    D.w('590,175 590,186') + D.hs('vtf2', `<rect class="blk red" x="582" y="186" width="16" height="20" rx="3"/>`) + D.w('590,206 590,218') + D.w('598,178 640,178 640,190') + D.hs('vte', D.earth(640, 190)) +
+    D.box(530, 218, 120, 50, 'Relay / meter', 'VT secondary', 'relay2') + D.t(590, 306, '⚠ never short-circuit a VT', 'warn'),
   keys: {
     prim: ['Primary conductor (P1 → P2)', 'Current through the CT. Polarity marks P1 / P2 and S1 / S2 matter for directional (32, 67), differential (87) and residual earth-fault measurement.'],
     ct: ['Current transformer', 'Ratio e.g. 1000/1 A or 1000/5 A. Protective class (5P / 10P with accuracy limit factor) or PX for differential schemes.'],
@@ -21,8 +23,10 @@
     earth: ['Single-point earth', 'Earth the CT secondary circuit at one point only, as per the drawings.'],
     hv: ['Busbar / line', 'Voltage measured by the VT.'],
     vtf: ['VT primary fuse', 'Protects the system from a VT fault.'],
-    vt: ['Voltage transformer', 'Reduces system voltage to a standard secondary voltage for relays and meters.'],
-    relay2: ['Relay / meter (VT input)', 'Protected by fuses / MCB. A blown VT fuse can cause false 27, 32 or 40 operation – VT-supervision logic can block these.'] } }); };
+    vt: ['Voltage transformer', 'Reduces system voltage to a standard secondary voltage for relays and meters. Polarity marks (● / A–N, a–n) must match the drawings – wrong polarity upsets directional, power and synchronising functions.'],
+    vtf2: ['VT secondary fuse / MCB', 'Protects the VT against a short circuit in the secondary wiring. Its auxiliary contact can feed VT-supervision (fuse-failure) logic.'],
+    vte: ['Secondary earth', 'The VT secondary circuit is earthed at one point only, as per the drawings.'],
+    relay2: ['Relay / meter (VT input)', 'Fed through the secondary fuse / MCB. A blown VT fuse can cause false 27, 32 or 40 operation – VT-supervision logic can block these.'] } }); };
   const FIG3 = () => { const D = ETO.D; return ETO.fig({ id: 'idmt', title: 'IEC inverse-time curve families (shape only)', w: 730, h: 290, minw: 540,
   svg: `<path class="ax" d="M70 20V260H640"/>` + D.t(64, 32, 'time (log)', 'bs', 'end') + D.t(640, 282, 'current (multiple of Is, log) →', 'bs', 'end') +
     D.hs('is', `<path class="w dsh" d="M115 20V260"/><rect class="hit" x="105" y="20" width="20" height="240"/>`) + D.t(118, 276, 'Is', 'lb') +
@@ -54,11 +58,11 @@
     D.hs('gen', `<path class="crv c3" d="M190 30C220 95 290 135 400 140H450V186H530"/><path class="hitp" d="M190 30C220 95 290 135 400 140H450V186H530"/>`) +
     D.hs('mar', `<rect class="hit" x="490" y="214" width="30" height="40"/><line class="ar" x1="505" y1="222" x2="505" y2="246" marker-end="url(#ah)" marker-start="url(#ah)"/>`) + D.t(500, 265, 'margin', 'bs', 'end') +
     D.hs('inst', `<rect class="hit" x="300" y="235" width="40" height="30"/>`) + D.t(325, 264, 'inst.', 'bs') +
-    D.gen(660, 40, '', 'gen') + D.hs('gen', `<path class="crv c3" d="M660 59V130"/><path class="hitp" d="M660 59V130"/><path class="bx c3" d="M655 90l10 10M665 90l-10 10"/>`) +
+    D.gen(660, 40, '', 'gen') + D.hs('gen', `<path class="crv c3" d="M660 59V130"/><path class="hitp" d="M660 59V130"/><rect x="653" y="88" width="14" height="14" rx="2" style="fill:var(--card);stroke:#2563eb;stroke-width:2.4"/>`) +
     `<line class="bus" x1="600" y1="130" x2="720" y2="130"/>` +
-    D.hs('tie', `<path class="crv c2" d="M620 130V220"/><path class="hitp" d="M620 130V220"/><path class="bx c2" d="M615 160l10 10M625 160l-10 10"/>`) + D.t(608, 200, 'upstream', 'bs', 'end') +
-    D.hs('fdr', `<path class="crv c1" d="M700 130V240"/><path class="hitp" d="M700 130V240"/><path class="bx c1" d="M695 160l10 10M705 160l-10 10"/>`) + D.t(712, 200, 'feeder', 'bs', 'start') +
-    D.hs('flt', `<path class="flt" d="M705 248l-12 18h9l-10 20 19-24h-9l10-14z"/>`),
+    D.hs('tie', `<path class="crv c2" d="M620 130V220"/><path class="hitp" d="M620 130V220"/><rect x="613" y="158" width="14" height="14" rx="2" style="fill:var(--card);stroke:#d97706;stroke-width:2.4"/>`) + D.t(608, 200, 'upstream', 'bs', 'end') +
+    D.hs('fdr', `<path class="crv c1" d="M700 130V240"/><path class="hitp" d="M700 130V240"/><rect x="693" y="158" width="14" height="14" rx="2" style="fill:var(--card);stroke:#16a34a;stroke-width:2.4"/>`) + D.t(712, 200, 'feeder', 'bs', 'start') +
+    D.hs('flt', `<path class="flt" d="M705 236l-12 18h9l-10 20 19-24h-9l10-14z"/>`),
   keys: {
     fdr: ['Feeder device (green)', 'Nearest to the fault – lowest settings, fastest. For a fault on its circuit it must trip before anything upstream.'],
     tie: ['Upstream / bus-tie device (amber)', 'Set above the feeder in current and/or time so it waits for the feeder to clear the fault.'],

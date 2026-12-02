@@ -9,7 +9,7 @@
     D.hs('spout', `<rect class="hit" x="556" y="95" width="84" height="90"/><path class="w thick" d="M570 110H640M570 170H640"/>`) +
     D.hs('sock', `<rect class="blk" x="490" y="30" width="60" height="26" rx="5"/>` + D.t(520, 48, 'plug', 'bs')) +
     `<line class="w" x1="60" y1="255" x2="600" y2="255"/>` + D.t(70, 272, 'racking rail', 'bs', 'start') +
-    `<g data-v="sh">${D.hs('shut', `<rect x="556" y="92" width="10" height="96" rx="2" fill="#dc2626"/>`)}${D.t(561, 210, 'shutters', 'bs')}</g>` +
+    `<g data-v="sh">${D.hs('shut', `<rect x="560" y="92" width="10" height="96" rx="2" fill="#dc2626"/>`)}${D.t(565, 210, 'shutters', 'bs')}</g>` +
     `<g data-v="lk">${D.t(561, 240, '🔒 locked', 'warn')}</g>` +
     [[350, 'p1', 1], [270, 'p2', 1], [150, 'p3', 0]].map(([x, v, c]) => `<g data-v="${v}">` +
       D.hs('acb', `<rect class="blk" x="${x}" y="80" width="170" height="160" rx="10"/>` + D.t(x + 85, 155, 'ACB', 'bl') + D.t(x + 85, 173, 'on truck', 'bs')) +
@@ -33,8 +33,8 @@
     D.hs('cb', `<rect class="blk" data-p="ln" x="540" y="72" width="34" height="86" rx="5"/>`) + D.t(557, 175, 'CB', 'lb') + D.box(600, 70, 130, 90, 'Consumer', '', 'cons', 'ln') +
     D.box(240, 190, 130, 50, 'IMD', 'insulation monitor', 'imd', '', 'alt') + D.pa('305,190 305,147', 'dash') + D.w('305,240 305,270') +
     `<line class="hull" x1="40" y1="270" x2="740" y2="270"/>` + D.t(700, 290, 'Hull', 'bs') +
-    `<g data-v="f1">${D.hs('f1', `<path class="flt" d="M420 92l-12 18h9l-10 20 19-24h-9l10-14z"/>`)}${D.pa('414,122 414,262', 'fp')}</g>` +
-    `<g data-v="f2">${D.hs('f2', `<path class="flt" d="M500 152l-12 18h9l-10 20 19-24h-9l10-14z"/>`)}${D.pa('494,182 494,262', 'fp')}${D.t(506, 232, 'short circuit via hull', 'warn', 'start')}</g>` +
+    `<g data-v="f1">${D.hs('f1', `<path class="flt" d="M420 80l-12 18h9l-10 20 19-24h-9l10-14z"/>`)}${D.pa('407,119 407,262', 'fp')}</g>` +
+    `<g data-v="f2">${D.hs('f2', `<path class="flt" d="M500 140l-12 18h9l-10 20 19-24h-9l10-14z"/>`)}${D.pa('487,179 487,262', 'fp')}${D.t(506, 232, 'short circuit via hull', 'warn', 'start')}</g>` +
     `<g data-v="al">${D.t(30, 184, '⚠ IMD alarm – low insulation', 'warn', 'start')}</g>`,
   steps: [
     { t: 'Normal', d: 'Neither the neutral nor any phase is earthed. The IMD measures insulation to the hull – no alarm.', live: ['ln'] },
@@ -60,8 +60,8 @@
     D.brk(490, 150, 232, 'fdr') + D.box(450, 232, 80, 44, 'MCC', 'starters', 'mcc') +
     D.brk(570, 150, 215, 'ic') + D.w('570,215 570,262') + D.brk(570, 262, 330, 'ic2') + D.t(578, 244, 'Interconnector', 'lb', 'start') +
     D.bush(560, 790, 330, 'esb') + D.t(790, 318, 'ESB', 'zn', 'end') +
-    D.gen(720, 230, 'EDG', 'edg') + D.brk(720, 249, 330, 'acb') +
-    D.brk(650, 330, 392, 'fdr') + D.box(595, 392, 110, 44, 'Emergency', 'services', 'eml'),
+    D.gen(720, 230, 'EDG', 'edg') + D.brk(720, 249, 330, 'edgb') +
+    D.brk(650, 330, 392, 'emf') + D.box(595, 392, 110, 44, 'Emergency', 'services', 'eml'),
   keys: {
     dg: ['Main generator (DG)', 'Diesel generator feeding its bus section through its own generator breaker. Spreading the sets over both sections keeps power on one side if the other is lost.'],
     acb: ['Generator breaker (ACB / VCB)', 'Connects the generator to the bus only after synchronising (or onto a dead bus). Tripped by the generator protection relay – overcurrent, short-circuit, reverse power, under / over voltage and frequency.'],
@@ -79,6 +79,8 @@
     ic: ['Interconnector (MSB → ESB)', 'Feeds the emergency switchboard from the MSB in normal service. Opens on loss of main power so the emergency generator can take the ESB.'],
     esb: ['Emergency switchboard (ESB)', 'Supplies the emergency services required by SOLAS. Fed from the MSB normally and from the emergency generator after a blackout.'],
     edg: ['Emergency generator (EDG)', 'Starts automatically on loss of main power and connects to the ESB (SOLAS: within 45 s). Not paralleled with the main supply in normal service.'],
+    edgb: ['Emergency generator breaker', 'Closes on the dead ESB after the EDG starts; interlocked against paralleling with the main supply in normal service.'],
+    emf: ['Emergency feeder breaker', 'Feeds emergency consumers from the ESB.'],
     eml: ['Emergency services', 'Emergency lighting, steering gear (part), fire pump, communication, navigation and alarm systems – per SOLAS and class.'] } }); };
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance with typical values only. The vessel’s single-line diagrams and switchboard drawings, maker manuals, protection coordination study, class rules and SOLAS always govern.</p>';

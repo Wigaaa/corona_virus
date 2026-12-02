@@ -24,14 +24,14 @@
     io: ['Switchboard I/O', 'Breaker status (open / closed / tripped / ready), close and trip commands, spring charged, bus voltage. Critical commands hardwired.'],
     upsa: ['Control power A', '24 V DC from UPS / battery group A to the section A controller, its genset controllers and I/O (red dashed). Loss must alarm.'],
     upsb: ['Control power B', 'Separate group B supply – a failure of one 24 V system leaves the other section in control.'] } }); };
-  const FIG3 = () => { const D = ETO.D; return ETO.fig({ id: 'shed', title: 'Preferential trip – shedding load in stages', w: 760, h: 250, minw: 600,
+  const FIG3 = () => { const D = ETO.D; return ETO.fig({ id: 'shed', title: 'Preferential trip – shedding load in stages', w: 820, h: 250, minw: 600,
   svg: D.t(60, 70, 'Generator load', 'zn', 'start') +
     D.hs('ess', `<rect class="blk seg" data-p="ess" x="60" y="85" width="240" height="56" rx="6"/>` + D.t(180, 118, 'Essential', 'bl')) +
     D.hs('s3', `<rect class="blk seg" data-p="s3" x="300" y="85" width="60" height="56" rx="6"/>` + D.t(330, 118, 'S3', 'bl')) +
     D.hs('s2', `<rect class="blk seg" data-p="s2" x="360" y="85" width="55" height="56" rx="6"/>` + D.t(381, 118, 'S2', 'bl')) +
     D.hs('s1', `<rect class="blk seg" data-p="s1" x="415" y="85" width="65" height="56" rx="6"/>` + D.t(447, 118, 'S1', 'bl')) +
-    `<g data-v="ov"><rect class="ovl" x="405" y="80" width="75" height="66" rx="6"/></g><g data-v="ov2"><rect class="ovl" x="405" y="80" width="10" height="66" rx="4"/></g>` +
-    D.hs('cap', `<g data-v="c2"><line class="cap" x1="640" y1="50" x2="640" y2="175"/>${D.t(640, 195, 'capacity – 2 sets', 'lb')}</g><g data-v="c1"><line class="cap" x1="405" y1="50" x2="405" y2="175"/>${D.t(405, 195, 'capacity – 1 set', 'lb')}</g>`) +
+    `<g data-v="ov"><rect class="ovl" x="400" y="80" width="80" height="66" rx="6"/></g><g data-v="ov2"><rect class="ovl" x="400" y="80" width="15" height="66" rx="4"/></g>` +
+    D.hs('cap', `<g data-v="c2"><line class="cap" x1="740" y1="50" x2="740" y2="175"/>${D.t(740, 195, 'capacity – 2 sets', 'lb')}</g><g data-v="c1"><line class="cap" x1="400" y1="50" x2="400" y2="175"/>${D.t(400, 195, 'capacity – 1 set', 'lb')}</g>`) +
     D.t(60, 230, 'S1 = least important (galley, laundry, AC) · S3 = last non-essential group · essential services are never shed', 'bs', 'start'),
   steps: [
     { t: 'Two sets on line', d: 'Total load is well inside the capacity of the running generators.', live: ['ess', 's3', 's2', 's1'], show: ['c2'] },
@@ -43,7 +43,7 @@
     s1: ['Stage 1', 'Least important loads (e.g. galley, laundry, accommodation heating / AC) – tripped first.'],
     s2: ['Stage 2', 'Further non-essential groups, workshop, deck machinery not in use.'],
     s3: ['Stage 3', 'Remaining non-essential loads as defined in the trip list.'],
-    cap: ['Available capacity', 'What the running generators can supply. When a set trips this line jumps left – load above it must go quickly.'] } }); };
+    cap: ['Available capacity', 'What the running generators can supply (drawn to scale: two equal sets = twice one set). When a set trips this line jumps left – load above it must go quickly.'] } }); };
   const FIG = () => { const D = ETO.D; return ETO.fig({ id: 'bo', title: 'Blackout recovery – step by step', w: 760, h: 400, minw: 580,
   svg: D.bush(50, 480, 150, 'msb', 'msb', 'Main switchboard') +
     D.gen(110, 45, 'DG1', 'g', 'g1') + D.brk(110, 64, 150, 'acb', 'b1', 'g1') +
@@ -53,8 +53,8 @@
     D.brk(230, 150, 232, 'ld', 'l2', 'ld2') + D.box(180, 232, 100, 44, 'Non-essential', 'loads', 'non', 'ld2') +
     D.brk(450, 150, 300, 'ic', 'bic', 'ic') +
     D.bush(430, 730, 300, 'esb', 'esb', '') + D.t(730, 288, 'ESB', 'zn', 'end') +
-    D.gen(640, 200, 'EDG', 'edg', 'edg') + D.brk(640, 219, 300, 'acb', 'be', 'edg') +
-    D.brk(530, 300, 352, 'ld', '', 'em') + D.box(475, 352, 110, 40, 'Emergency', 'services', 'em', 'em'),
+    D.gen(640, 200, 'EDG', 'edg', 'edg') + D.brk(640, 219, 300, 'edgb', 'be', 'edg') +
+    D.brk(530, 300, 352, 'emb', '', 'em') + D.box(475, 352, 110, 40, 'Emergency', 'services', 'em', 'em'),
   steps: [
     { t: 'Normal service', d: 'DG1 and DG2 on line, DG3 on standby. The ESB is fed from the MSB through the interconnector.', live: ['msb', 'g1', 'g2', 'ld1', 'ld2', 'ic', 'esb', 'em'], open: ['b3', 'be'] },
     { t: 'Blackout – dead bus', d: 'Generator breakers trip and the main bus is dead. The interconnector opens so the ESB can be fed from the emergency side.', live: [], open: ['b1', 'b2', 'b3', 'bic', 'be', 'l1', 'l2'] },
@@ -75,6 +75,8 @@
     ic: ['Interconnector', 'MSB → ESB feeder; opens on loss of main power and recloses when the main supply is back.'],
     esb: ['Emergency switchboard', 'Kept alive by the EDG during the blackout.'],
     edg: ['Emergency generator', 'Automatic start and connection to the ESB within 45 s (SOLAS).'],
+    edgb: ['Emergency generator breaker', 'Closes automatically on the dead ESB; interlocked so the EDG is not paralleled with the main supply in normal service. Opens when the ESB is transferred back.'],
+    emb: ['Emergency services feeder', 'Fed from the ESB – stays supplied through the whole blackout once the EDG is on line.'],
     em: ['Emergency services', 'Emergency lighting, fire pump, steering (part), radio and alarm systems.'] } }); };
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only – values shown are typical. The PMS maker’s manuals and settings lists, the vessel’s FMEA and operating documents (incl. DP FMEA / ASOG where applicable) and class rules always govern.</p>';

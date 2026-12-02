@@ -67,7 +67,7 @@
     D.brk(660, 96, 160, 'shore') + D.box(610, 40, 100, 56, 'Shore', 'connection', 'shore', '', 'alt') +
     D.brk(110, 160, 230, 'prop') + D.box(60, 230, 100, 46, 'Propulsion', 'drive (VFD)', 'prop') + D.w('110,276 110,302') + D.mot(110, 318, '', 'prop') +
     D.brk(260, 160, 230, 'prop') + D.box(210, 230, 100, 46, 'Thruster', 'drive', 'prop') + D.w('260,276 260,302') + D.mot(260, 318, '', 'prop') +
-    D.brk(420, 160, 230, 'hotel') + D.box(370, 230, 100, 46, 'Hotel', 'loads', 'hotel') +
+    D.brk(420, 160, 206, 'hotel') + D.tx(420, 226, '', 'htx') + D.w('420,246 420,256') + D.box(370, 256, 100, 46, 'Hotel', 'loads', 'hotel') +
     D.box(560, 240, 160, 60, 'EMS / PMS', 'chooses the mode', 'ems', '', 'alt') + `<polyline class="ar dash" points="600,240 600,195 175,195 175,18 100,18"/>` + D.dot(175, 18) + D.pa('100,18 100,27', 'dash') + D.pa('175,18 220,18 220,27', 'dash') + D.dot(430, 195) + D.pa('430,195 430,98', 'dash') + D.t(182, 188, 'start / stop', 'bs', 'start') + D.t(436, 186, 'set-point', 'bs', 'start'),
   keys: {
     dg: ['Diesel generators', 'Run at an efficient load point; the battery takes the peaks, so fewer sets need to be on line.'],
@@ -78,7 +78,8 @@
     bess: ['Battery ESS + BMS', 'Lithium-ion modules with a battery management system (cell voltages, temperatures, SOC, balancing, protection). Fire, ventilation and gas detection per class rules.'],
     shore: ['Shore / charging connection', 'Plug-in hybrids charge the battery from shore; also supplies harbour load with generators stopped. Interlocked with the generator breakers – not paralleled with the ship’s generators unless designed for a short-time parallel (seamless) transfer.'],
     prop: ['Propulsion / thruster drives', 'Large variable-speed loads with fast steps – the battery helps cover load steps while engines ramp up.'],
-    hotel: ['Hotel loads', 'Accommodation, galley, HVAC – usually through transformers.'],
+    hotel: ['Hotel loads', 'Accommodation, galley, HVAC.'],
+    htx: ['Hotel / distribution transformer', 'Steps the main bus voltage down for the hotel and low-voltage distribution.'],
     ems: ['EMS / PMS (dashed = control)', 'Sends the power set-point to the converter and start / stop / load commands to the gensets. Selects the operating mode: spinning reserve, peak shaving, enhanced dynamic response, battery-only (zero-emission), harbour mode and charging.'] } }); };
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only. The vessel’s approved drawings, battery system and shore connection maker documentation, the class rules of the vessel’s classification society and the terminal’s own procedures always govern. Values labelled “common practice” must be confirmed with the maker / class.</p>';

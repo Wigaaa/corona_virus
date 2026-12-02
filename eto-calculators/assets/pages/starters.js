@@ -7,17 +7,17 @@
   svg: D.t(20, 24, 'Supply', 'lb', 'start') + D.hbrk(20, 110, 40, 'q1', '', 'sup') + D.t(65, 70, 'Q1 breaker', 'bs') + D.bush(110, 640, 40, 'sup', 'sup', '') +
     D.brk(300, 40, 100, 'k1', 'k1', 'k1') + D.t(312, 74, 'KM1 main', 'lb', 'start') +
     D.box(270, 100, 60, 26, 'OL', '', 'ol', 'k1') + D.w('300,126 300,150', 'k1') +
-    D.box(240, 150, 200, 80, 'Motor windings', '6 terminals', 'mot', 'k1') + D.t(310, 146, 'U1 V1 W1', 'bs', 'start') + D.t(340, 246, 'U2 V2 W2', 'bs') +
+    D.box(240, 150, 200, 80, 'Motor windings', '6 terminals', 'mot', 'mot') + D.t(310, 146, 'U1 V1 W1', 'bs', 'start') + D.t(340, 246, 'U2 V2 W2', 'bs') +
     D.brk(560, 40, 270, 'k2', 'k2', 'k2') + D.t(548, 205, 'KM2 delta', 'lb', 'end') + D.w('560,270 400,270 400,230', 'k2') +
-    D.brk(280, 230, 290, 'k3', 'k3', 'k3') + D.t(266, 300, 'KM3 star', 'lb', 'end') + D.hs('k3', `<path class="w" data-p="k3" d="M270 290h20M280 290v12M280 302l-9 8M280 302l9 8"/>`) +
+    D.brk(280, 230, 290, 'k3', 'k3', 'k3') + D.t(266, 300, 'KM3 star', 'lb', 'end') + D.t(296, 318, 'star point', 'bs', 'start') + D.hs('k3', `<path class="w" data-p="k3" d="M270 290h20M280 290v12M280 302l-9 8M280 302l9 8"/>`) +
     D.box(40, 120, 130, 50, 'Timer', 'on-delay', 'tmr', '', 'alt') + D.box(40, 200, 130, 50, 'Interlock', 'KM2 ⟷ KM3', 'il', '', 'red') +
     D.pa('105,120 105,88 610,88 610,155 574,155', 'dash') + D.pa('40,145 25,145 25,268 266,268', 'dash') +
     `<path class="w dsh" style="stroke:#dc2626" d="M170 225H228V252H266M105 250V330H600V160H574"/>` + D.t(430, 344, 'dashed = control (timer / interlock)', 'bs'),
   steps: [
     { t: 'Off', d: 'All contactors open.', live: ['sup'], open: ['k1', 'k2', 'k3'] },
-    { t: 'Start in star', d: 'KM1 and KM3 close: the windings are in star, each sees phase voltage (÷ √3) – line current and torque about one third of DOL.', live: ['sup', 'k1', 'k3'], open: ['k2'] },
-    { t: 'Change-over (open transition)', d: 'When the timer runs out, KM3 opens. For a moment the motor is disconnected – KM2 must not close until KM3 is open (interlocks).', live: ['sup', 'k1'], open: ['k2', 'k3'] },
-    { t: 'Run in delta', d: 'KM2 closes: full line voltage across each winding, full torque. The motor must be delta-connected for running.', live: ['sup', 'k1', 'k2'], open: ['k3'] }],
+    { t: 'Start in star', d: 'KM1 and KM3 close: the windings are in star, each sees phase voltage (÷ √3) – line current and torque about one third of DOL.', live: ['sup', 'k1', 'k3', 'mot'], open: ['k2'] },
+    { t: 'Change-over (open transition)', d: 'When the timer runs out, KM3 opens. For a moment no current flows in the windings (no star point, no delta) – KM2 must not close until KM3 is open (interlocks).', live: ['sup', 'k1'], open: ['k2', 'k3'] },
+    { t: 'Run in delta', d: 'KM2 closes: full line voltage across each winding, full torque. The motor must be delta-connected for running.', live: ['sup', 'k1', 'k2', 'mot'], open: ['k3'] }],
   keys: {
     k1: ['KM1 – main contactor', 'Feeds U1 V1 W1; closed for star and delta.'],
     k2: ['KM2 – delta contactor', 'Connects U2 V2 W2 to the supply so each winding sees line voltage.'],
