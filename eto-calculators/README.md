@@ -4,7 +4,7 @@
 
 Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any browser on a phone, tablet or laptop, no install. `ETO-Handbook.html` is the single-file build that is uploaded to the site; `index.html` is the multi-page development version.
 
-**67 pages · 29 calculator pages + 38 guides · 240 quiz questions** – v2026.12 (release notes: 🆕 What’s new page)
+**73 pages · 29 calculator pages + 44 guides · 288 quiz questions** – v2026.12.1 (release notes: 🆕 What’s new page)
 
 ### 🧮 Calculators
 | Group | Pages |
@@ -18,17 +18,19 @@ Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any brow
 | G – Maths & Conversions | Unit converters, mathematics, geometry & tanks, circuit theory, mechanical / fluid / thermal |
 
 ### 📘 Guides & Knowledge
-Guides in groups 1–5 end with a **📝 Quick quiz** tab (8 questions each, instant feedback and score). Questions live in `assets/quiz.js`. The newer guides also end with a **📚 References** tab listing the rules and standards they are based on. Every calculator result carries a “verify with class rules and OEM manuals” note.
+Guides in groups 1–7 end with a **📝 Quick quiz** tab (8 questions each, instant feedback and score). Questions live in `assets/quiz.js`. The newer guides also end with a **📚 References** tab listing the rules and standards they are based on. Every calculator result carries a “verify with class rules and OEM manuals” note.
 
 | Group | Pages |
 |---|---|
-| 1 – Power, Electrical & Automation | Power management system, diesel generators, MSB & ESB, high-voltage systems, protection relays & coordination, motor starters & insulation testing, battery & UPS, hybrid power, batteries & shore power, lighting, industrial communications |
+| 1 – Power, Electrical & Automation | Power management system, diesel generators, MSB & ESB, high-voltage systems, protection relays & coordination, motor starters & insulation testing, battery & UPS, hybrid power, batteries & shore power, lighting |
 | 2 – DP, Propulsion & Positioning | Dynamic positioning, thrusters, steering gear |
-| 3 – Jack-up & Offshore Systems | Jacking systems, raw water pumps, jetting system, cranes |
-| 4 – Auxiliary & Marine Systems | Deck machinery & hydraulics (windlass, mooring winches, brakes, HPUs), pumps, remote control valves, air compressors, fuel oil & purifiers, fresh water maker, sewage treatment, ballast water management, chiller & refrigeration |
-| 5 – Safety Systems & Hazardous Areas | Emergency shutdown (ESD), offshore fire & gas, electrical safety & isolation, Ex / hazardous areas |
-| 6 – Operations | Troubleshooting assistant, preventive maintenance guide |
-| 7 – Tips & Tricks for ETO | Instruments, meter tricks, workshop tools, handover & documentation, survey / audit / class tips, offshore interview preparation |
+| 3 – Navigation Equipment | Gyro, GNSS & navigation sensors · radar, ECDIS & AIS · autopilot, BNWAS, VDR & navigation lights |
+| 4 – ICT & Communications | Cyber & OT security · GMDSS & radio equipment · onboard networks & satcom · industrial communications |
+| 5 – Jack-up & Offshore Systems | Jacking systems, raw water pumps, jetting system, cranes |
+| 6 – Auxiliary & Marine Systems | Deck machinery & hydraulics (windlass, mooring winches, brakes, HPUs), pumps, remote control valves, air compressors, fuel oil & purifiers, fresh water maker, sewage treatment, ballast water management, chiller & refrigeration |
+| 7 – Safety Systems & Hazardous Areas | Emergency shutdown (ESD), offshore fire & gas, electrical safety & isolation, Ex / hazardous areas |
+| 8 – Operations | Troubleshooting assistant, preventive maintenance guide |
+| 9 – Tips & Tricks for ETO | Instruments, meter tricks, workshop tools, handover & documentation, survey / audit / class tips, offshore interview preparation |
 
 - Shared engine `assets/common.js`, styles `assets/style.css`, one file per page in `assets/pages/`.
 - `python3 build_single_file.py` rebuilds `ETO-Handbook.html` after edits. For the release file set `TERSER=/path/to/terser` (or have `terser` on PATH) – the code is then scrambled (minified + mangled). `node tests/bundle.js` checks the built file.

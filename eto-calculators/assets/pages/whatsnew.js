@@ -4,6 +4,11 @@
   const suggest = `<p class="wnsuggest">💬 Missing something or found a mistake? <a href="${WA}" target="_blank" rel="noopener">Suggest a topic on WhatsApp ↗</a></p>`;
   // releases, newest first: [id, version, date, title, items]
   const REL = [
+    ['v2026121', 'v2026.12.1', 'December 2026', 'New sections: Navigation Equipment and ICT & Communications', [
+      '<b>🧭 Navigation Equipment</b> section: Gyro, GNSS & Navigation Sensors · Radar, ECDIS & AIS · Autopilot, BNWAS, VDR & Navigation Lights.',
+      '<b>💻 ICT & Communications</b> section: Cyber & OT Security (IACS UR E26 / E27) · GMDSS & Radio Equipment · Onboard Networks & Satcom · Industrial Communications (moved here).',
+      'Navigation and signal lights moved from the Lighting guide to the new Navigation Lights guide; helideck and obstruction lights stay in Lighting.',
+      'Every new guide has a <b>References</b> tab and an 8-question <b>quick quiz</b>.']],
     ['v202612', 'v2026.12', 'December 2026', 'Six new system guides & quality updates', [
       '<b>6 new guides</b> with quick quizzes: High-Voltage Systems · Protection Relays & Coordination · Steering Gear · Deck Machinery & Hydraulics · Motor Starters & Insulation Testing · Hybrid Power, Batteries & Shore Power.',
       'Each new guide ends with a <b>References</b> tab listing the rules and standards it is based on.',

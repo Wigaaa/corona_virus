@@ -83,14 +83,8 @@
         'Damaged, painted-over or dirty strips must be replaced or cleaned – surveyors check continuity of the marked route.']) +
       `<p>See ${A('upsguide.html', 'Battery &amp; UPS guide')} for battery types, charging and testing.</p>` + NOTE
     ],
-    ['nav', '🚢', 'Navigation, signal & helideck / obstruction lights', () =>
-      H('Navigation light panel') + L([
-        'COLREG lights (masthead, sidelights, stern, anchor, NUC / RAM, towing, etc.) are controlled from a dedicated <b>navigation light control panel</b> on the bridge.',
-        'Typically <b>two independent supplies</b>: one from the MSB and one from the ESB (or main + emergency), with automatic or manual changeover.',
-        'Each main navigation light circuit has a <b>failure alarm</b> (lamp / circuit failure detected by current monitoring) – audible and visual on the bridge.',
-        'Many lanterns are <b>double</b> (two lamps or two LED modules, primary and spare) selectable from the panel.',
-        'When retrofitting LED lanterns, the panel’s failure detection must suit the low LED current – use type-approved LED lanterns and compatible panels.']) +
-      H('Signal lights') + L(['Morse / daylight signalling lamp (with independent battery supply on many ships).', 'Signal mast lights, “not under command” lights, deck and Suez / Panama canal lights.', 'Whistle lights and other special signals as fitted.']) +
+    ['nav', '🚁', 'Helideck & obstruction lights', () =>
+      `<p>Navigation and signal lights (COLREG lanterns, navigation light panel, signal lamps) are now in the ${A('bridgesys.html', 'Autopilot, BNWAS, VDR & Navigation Lights')} guide.</p>` +
       H('Helideck lighting (CAP 437 – qualitative)') + TB(['Light', 'Purpose'], [
         ['Perimeter lights', 'Green lights around the landing area edge to define the deck at night'],
         ['TD/PM circle & H lighting', 'Touchdown / positioning marking and H lit (modern standard on many installations)'],
@@ -207,7 +201,7 @@
   ];
   ETO.page({
     title: 'Lighting Systems (Guide)', icon: '💡', accent: '#65a30d',
-    subtitle: 'Main, emergency, transitional and battery lighting, low-location lighting, navigation, signal, helideck and obstruction lights, Ex lighting and LED retrofits – with maintenance, testing and troubleshooting for the ETO.',
+    subtitle: 'Main, emergency, transitional and battery lighting, low-location lighting, helideck and obstruction lights, Ex lighting and LED retrofits – with maintenance, testing and troubleshooting for the ETO.',
     refs: ['SOLAS Ch. II-1 & II-2', 'IMO MODU Code', 'COLREG', 'CAP 437', 'IEC 60092', 'IEC 60079'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

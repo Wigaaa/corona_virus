@@ -50,8 +50,14 @@
     { f: 'hybrid.html', n: 'Hybrid Power, Batteries & Shore Power (Guide)', i: '🔋', c: '#0d9488', lvl: 3, d: 'Hybrid architectures & modes, battery ESS & BMS, Li-ion safety, class notations, HV / LV shore connection & procedures' },
     { f: 'steering.html', n: 'Steering Gear (Guide)', i: '🧭', c: '#0369a1', lvl: 3, d: 'Steering gear types & power units, SOLAS II-1/29–30 requirements, control & alarms, SOLAS V/26 tests & drills, troubleshooting' },
     { f: 'deckmach.html', n: 'Deck Machinery & Hydraulics (Guide)', i: '⚓', c: '#0f766e', lvl: 3, d: 'Windlass, mooring winches & capstans, drives, brakes, auto-tension, OCIMF MEG4 principles, hydraulic power units, valves & ISO 4406' },
+    { f: 'cyber.html', n: 'Cyber & OT Security (Guide)', i: '🔐', c: '#7c3aed', lvl: 3, d: 'IACS UR E26 / E27, IEC 62443 concepts, network segmentation, USB & remote access control, patching PMS / DP safely, backups, cyber incident response' },
+    { f: 'gmdss.html', n: 'GMDSS & Radio Equipment (Guide)', i: '📻', c: '#0369a1', lvl: 3, d: 'Sea areas, VHF / MF / HF DSC, satellite, NAVTEX, EPIRB & SART, reserve source of energy, tests, radio log & radio survey' },
+    { f: 'shipnet.html', n: 'Onboard Networks & Satcom (Guide)', i: '🌐', c: '#0891b2', lvl: 3, d: 'VSAT & LEO satcom, ship LAN & VLANs, Wi-Fi, firewalls, CCTV, telephones, PA / GA' },
+    { f: 'navsensors.html', n: 'Gyro, GNSS & Navigation Sensors (Guide)', i: '📍', c: '#1d4ed8', lvl: 3, d: 'Gyrocompass & THD, GNSS receivers, speed log, echo sounder, anemometer, heading & position distribution' },
+    { f: 'radarecdis.html', n: 'Radar, ECDIS & AIS (Guide)', i: '🗺️', c: '#0f766e', lvl: 3, d: 'Radar transceivers & ARPA, ECDIS, ENCs & updates, AIS transponder, sensor inputs, tests & faults' },
+    { f: 'bridgesys.html', n: 'Autopilot, BNWAS, VDR & Navigation Lights (Guide)', i: '🚢', c: '#4338ca', lvl: 3, d: 'Heading / track control, BNWAS, VDR & annual performance test, navigation light panel & lanterns' },
     { f: 'upsguide.html', n: 'Battery & UPS Systems (Guide)', i: '🔋', c: '#ca8a04', lvl: 3, d: 'Battery types, chargers & DC distribution, UPS topologies & bypass, battery rooms & Li-ion safety, critical consumers, testing & troubleshooting' },
-    { f: 'lightingguide.html', n: 'Lighting Systems (Guide)', i: '💡', c: '#65a30d', lvl: 3, d: 'Main, emergency & battery lighting, navigation / helideck / obstruction lights, Ex lighting, LED retrofits, tests & troubleshooting' },
+    { f: 'lightingguide.html', n: 'Lighting Systems (Guide)', i: '💡', c: '#65a30d', lvl: 3, d: 'Main, emergency & battery lighting, helideck / obstruction lights, Ex lighting, LED retrofits, tests & troubleshooting' },
     { f: 'rawwater.html', n: 'Raw Water Pumps – Jack-ups (Guide)', i: '🌊', c: '#0e7490', lvl: 3, d: 'Submersible & lineshaft pumps in caissons, cables & starters, insulation monitoring, fire-water role, marine growth, troubleshooting' },
     { f: 'jetting.html', n: 'Jetting System – Jack-ups (Guide)', i: '💦', c: '#0891b2', lvl: 3, d: 'Spud-can jetting for leg extraction: pumps, manifold & leg piping, controls, coordination with jacking, power loading, troubleshooting' },
     { f: 'valves.html', n: 'Remote Control Valve Systems (Guide)', i: '🚰', c: '#0f766e', lvl: 3, d: 'Electric, hydraulic & pneumatic actuators, position feedback, control system, fail-safe & emergency operation, troubleshooting' },
@@ -87,7 +93,7 @@
   };
 
   // page type: knowledge guides vs calculators (badge + home filter)
-  const GUIDES = ['pmsguide', 'upsguide', 'hvsystems', 'protrelays', 'starters', 'hybrid', 'steering', 'deckmach', 'lightingguide', 'rawwater', 'jetting', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'bwms', 'dpsystem', 'thrusterguide', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'pumps', 'craneguide', 'chiller', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'instruments', 'metertricks', 'workshop', 'handover', 'survey', 'interview'];
+  const GUIDES = ['pmsguide', 'upsguide', 'hvsystems', 'protrelays', 'starters', 'hybrid', 'steering', 'deckmach', 'cyber', 'gmdss', 'shipnet', 'navsensors', 'radarecdis', 'bridgesys', 'lightingguide', 'rawwater', 'jetting', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'bwms', 'dpsystem', 'thrusterguide', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'pumps', 'craneguide', 'chiller', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'instruments', 'metertricks', 'workshop', 'handover', 'survey', 'interview'];
   PAGES.forEach(p => { p.t = GUIDES.includes(p.f.slice(0, -5)) ? 'guide' : 'calc'; });
 
   // home layout: 'A' = two sections (Calculators | Guides) with groups (chosen); 'B' = 8 levels
@@ -100,19 +106,21 @@
     ['calc', 'E', 'Instrumentation & Networks', 'Signals & loops, sensors, process, calibration, network calculators', '#0d9488', 'signals tempsensors process calibration network'],
     ['calc', 'F', 'Testing & Commissioning', 'Field test evaluation', '#0369a1', 'testing'],
     ['calc', 'G', 'Maths & Conversions', 'Unit converters, maths, geometry & tanks, circuit theory, mechanical / thermal', '#db2777', 'unitsmech unitselec mathbasic geometry circuits mechthermal'],
-    ['guide', '1', 'Power, Electrical & Automation', 'PMS, generators, MSB & ESB, HV systems, protection relays, motor starters, batteries, UPS & hybrid, shore power, lighting, industrial communications', '#be123c', 'pmsguide dieselgen switchboards hvsystems protrelays starters upsguide hybrid lightingguide indcomms'],
+    ['guide', '1', 'Power, Electrical & Automation', 'PMS, generators, MSB & ESB, HV systems, protection relays, motor starters, batteries, UPS & hybrid, shore power, lighting', '#be123c', 'pmsguide dieselgen switchboards hvsystems protrelays starters upsguide hybrid lightingguide'],
     ['guide', '2', 'DP, Propulsion & Positioning', 'Dynamic positioning, thrusters, steering gear', '#0284c7', 'dpsystem thrusterguide steering'],
-    ['guide', '3', 'Jack-up & Offshore Systems', 'Jacking, raw water pumps, jetting, cranes', '#0e7490', 'jackingguide rawwater jetting craneguide'],
-    ['guide', '4', 'Auxiliary & Marine Systems', 'Deck machinery & hydraulics, pumps, remote valves, air, fuel & purifiers, fresh water, sewage, ballast water, chillers', '#0f766e', 'deckmach pumps valves aircomp fuelpurifier watermaker sewage bwms chiller'],
-    ['guide', '5', 'Safety Systems & Hazardous Areas', 'ESD, fire & gas, electrical safety & isolation, Ex / hazardous areas', '#ea580c', 'esd firegas safety hazardous'],
-    ['guide', '6', 'Operations', 'Troubleshooting assistant, preventive maintenance', '#16a34a', 'troubleshoot maintenance'],
-    ['guide', '7', 'Tips & Tricks for ETO', 'Instruments, meter tricks, workshop, handover, surveys, interview', '#7c3aed', 'instruments metertricks workshop handover survey interview']
+    ['guide', '3', 'Navigation Equipment', 'Gyro, GNSS & sensors, radar, ECDIS & AIS, autopilot, BNWAS, VDR, navigation lights', '#1d4ed8', 'navsensors radarecdis bridgesys'],
+    ['guide', '4', 'ICT & Communications', 'Cyber & OT security, GMDSS & radio, onboard networks & satcom, industrial communications', '#9333ea', 'cyber gmdss shipnet indcomms'],
+    ['guide', '5', 'Jack-up & Offshore Systems', 'Jacking, raw water pumps, jetting, cranes', '#0e7490', 'jackingguide rawwater jetting craneguide'],
+    ['guide', '6', 'Auxiliary & Marine Systems', 'Deck machinery & hydraulics, pumps, remote valves, air, fuel & purifiers, fresh water, sewage, ballast water, chillers', '#0f766e', 'deckmach pumps valves aircomp fuelpurifier watermaker sewage bwms chiller'],
+    ['guide', '7', 'Safety Systems & Hazardous Areas', 'ESD, fire & gas, electrical safety & isolation, Ex / hazardous areas', '#ea580c', 'esd firegas safety hazardous'],
+    ['guide', '8', 'Operations', 'Troubleshooting assistant, preventive maintenance', '#16a34a', 'troubleshoot maintenance'],
+    ['guide', '9', 'Tips & Tricks for ETO', 'Instruments, meter tricks, workshop, handover, surveys, interview', '#7c3aed', 'instruments metertricks workshop handover survey interview']
   ].map(g => ({ sec: g[0], key: g[1], name: g[2], sub: g[3], c: g[4], files: g[5].split(' ').map(f => f + '.html') }));
   const ORDERED = LAYOUT === 'A' ? GROUPS.flatMap(g => g.files).map(f => PAGES.find(p => p.f === f)).filter(Boolean) : PAGES;
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2026.12';
+  const VERSION = '2026.12.1';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
