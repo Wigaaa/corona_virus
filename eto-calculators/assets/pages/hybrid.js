@@ -3,6 +3,61 @@
   const H = t => `<h3>${esc(t)}</h3>`;
   const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const FIG2 = () => { const D = ETO.D; return ETO.fig({ id: 'peak', title: 'Peak shaving – the battery smooths the engine load (qualitative)', w: 720, h: 280, minw: 560,
+  svg: (() => { const pts = '60,170 100,160 130,95 160,100 190,165 230,185 260,178 290,85 320,75 350,165 400,195 440,190 470,120 500,105 530,175 580,188 640,160'; const poly = pts + ' 640,140 60,140';
+    return `<defs><clipPath id="cpU"><rect x="0" y="0" width="720" height="140"/></clipPath><clipPath id="cpD"><rect x="0" y="140" width="720" height="140"/></clipPath></defs>` +
+      D.hs('dis', `<polygon class="dis" clip-path="url(#cpU)" points="${poly}"/>`) + D.hs('chg', `<polygon class="chg" clip-path="url(#cpD)" points="${poly}"/>`) +
+      `<path class="ax" d="M50 20V240H660"/>` + D.t(44, 32, 'power', 'bs', 'end') + D.t(660, 262, 'time →', 'bs', 'end') +
+      D.hs('load', `<polyline class="crv" stroke="currentColor" points="${pts}"/><polyline class="hitp" points="${pts}"/>`) + D.t(330, 66, 'consumer load', 'lb') +
+      D.hs('gen', `<path class="crv c3 dsh" d="M60 140H640"/><path class="hitp" d="M60 140H640"/>`) + D.t(648, 144, 'engines', 'lb', 'start') +
+      D.t(150, 82, 'battery discharges', 'bs') + D.t(420, 210, 'battery charges', 'bs'); })(),
+  keys: {
+    load: ['Consumer load', 'Cranes, winches, thrusters and DP give a fluctuating load.'],
+    gen: ['Engine (generator) output', 'Held steady by the EMS at an efficient load point – less wear, fuel and emissions.'],
+    dis: ['Battery discharging', 'Above the engine line the battery supplies the peak.'],
+    chg: ['Battery charging', 'Below the line the spare engine power recharges the battery.'] } }); };
+  const FIG3 = () => { const D = ETO.D; return ETO.fig({ id: 'bess', title: 'Battery ESS – from cell to switchboard', w: 780, h: 300, minw: 620,
+  svg: D.box(20, 80, 80, 70, 'Cell', 'LFP / NMC', 'cell', '', 'grn') + D.arrow(100, 115, 125, 115) +
+    D.hs('mod', `<rect class="blk grn" x="128" y="60" width="130" height="110" rx="9"/>${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${142 + (i % 3) * 36}" y="${76 + Math.floor(i / 3) * 34}" width="28" height="26" rx="3" fill="none" stroke="currentColor"/>`).join('')}${D.t(193, 160, 'Module', 'bl')}`) + D.arrow(258, 115, 283, 115) +
+    D.hs('rack', `<rect class="blk grn" x="286" y="40" width="120" height="150" rx="9"/>${[0, 1, 2, 3].map(i => `<rect x="300" y="${52 + i * 26}" width="92" height="20" rx="3" fill="none" stroke="currentColor"/>`).join('')}${D.t(346, 178, 'String / rack', 'bl')}`) +
+    D.w('406,115 430,115') + D.hbrk(430, 500, 115, 'cont') + D.t(465, 95, 'contactors / fuse', 'bs') + D.w('500,115 520,115') +
+    D.box(520, 85, 120, 60, 'Converter', 'DC ⇄ AC', 'conv', '', 'alt') + D.w('640,115 700,115') +
+    D.hs('ac', `<rect class="hit" x="691" y="40" width="18" height="150"/><line class="bus" x1="700" y1="40" x2="700" y2="190"/>`) + D.t(708, 46, 'AC bus', 'zn', 'start') +
+    D.box(128, 225, 278, 50, 'BMS', 'cell voltages, temperatures, SOC, SOH, balancing', 'bms', '', 'alt') + D.pa('193,225 193,172', 'dash') + D.pa('346,225 346,192', 'dash') +
+    D.box(520, 225, 120, 50, 'EMS / PMS', 'mode & set-point', 'ems') + D.pa('406,250 518,250', 'dash') + D.t(462, 242, 'power limits', 'bs'),
+  keys: {
+    cell: ['Cell', 'LFP: more thermally stable, lower energy density. NMC: higher energy density, lower thermal stability. Follow the maker’s limits.'],
+    mod: ['Module', 'Cells in series / parallel with voltage and temperature sensing.'],
+    rack: ['String / rack', 'Modules in series to reach the DC voltage. Each string has its own contactors and protection.'],
+    cont: ['String contactors / fuse', 'Opened by the BMS when limits are exceeded (voltage, temperature, current, internal faults).'],
+    conv: ['Bidirectional converter', 'Charges and discharges within the power limits the BMS allows.'],
+    bms: ['Battery management system', 'Cell monitoring, balancing, SOC and SOH estimation, power limits and protection.'],
+    ems: ['EMS / PMS', 'Chooses the mode – and must never plan on more power than the BMS allows.'],
+    ac: ['AC switchboard', 'Where the battery meets the generators and consumers.'] } }); };
+  const FIG4 = () => { const D = ETO.D; return ETO.fig({ id: 'hvsc', title: 'HV shore connection (IEC/IEEE 80005-1) – main parts', w: 800, h: 270, minw: 640,
+  svg: D.t(200, 26, 'SHORE', 'zn') + D.t(650, 26, 'SHIP', 'zn') + `<line x1="470" y1="15" x2="470" y2="255" stroke="currentColor" stroke-dasharray="4 6" opacity=".5"/>` +
+    D.box(15, 85, 105, 50, 'Shore supply', 'grid / freq. conv.', 'sup', '', 'alt') + D.w('120,110 140,110') +
+    D.box(140, 85, 100, 50, 'Transformer', 'galvanic isolation', 'str', '', 'alt') + D.w('240,110 255,110') +
+    D.hbrk(255, 315, 110, 'sbk') + D.w('315,110 360,110') + D.brk(335, 110, 165, 'ses', '', '', true) + D.earth(335, 165) +
+    D.box(360, 92, 50, 36, 'Outlet', '', 'out') +
+    D.hs('cab', `<path class="w thick" d="M410 110C440 110 440 160 470 160S500 110 530 110"/><rect class="hit" x="410" y="100" width="120" height="70"/>`) + D.t(470, 185, 'cable + plugs', 'bs') +
+    D.box(530, 92, 50, 36, 'Inlet', '', 'inl') + D.w('580,110 600,110') +
+    D.hbrk(600, 660, 110, 'shbk') + D.brk(680, 110, 165, 'ses', '', '', true) + D.earth(680, 165) + D.w('660,110 740,110') +
+    D.hs('msb', `<rect class="hit" x="731" y="50" width="18" height="140"/><line class="bus" x1="740" y1="50" x2="740" y2="190"/>`) + D.t(748, 56, 'MSB', 'zn', 'start') +
+    D.hs('pilot', `<path class="w dsh" stroke="#8b5cf6" d="M285 135V225H640V135"/><rect class="hit" x="285" y="215" width="355" height="20"/>`) + D.t(462, 245, 'safety / pilot loop through cable and plugs', 'bs') +
+    D.hs('esd', `<circle cx="285" cy="225" r="11" fill="#dc2626"/><circle cx="640" cy="225" r="11" fill="#dc2626"/>`) + D.t(285, 258, 'ESD', 'warn') + D.t(640, 258, 'ESD', 'warn'),
+  keys: {
+    sup: ['Shore supply', 'HV from the grid, with a frequency converter where grid and ship frequency differ.'],
+    str: ['Shore transformer', 'Galvanic isolation for each ship connection; neutral earthed through a resistor per IEC/IEEE 80005-1.'],
+    sbk: ['Shore circuit-breaker', 'Cannot close or is tripped if the safety loop is broken.'],
+    ses: ['Earthing switch', 'Interlocked: cannot close on a live circuit; the breaker cannot close while it is closed.'],
+    out: ['Shore outlet (socket)', 'Part of the shore connection point.'],
+    cab: ['Connection cable and plugs', 'Flexible HV cable with pilot / control cores and earth conductor (plugs and sockets to IEC 62613). The earth is connected first and disconnected last.'],
+    inl: ['Ship inlet', 'Ship-side socket / inlet for the shore cable.'],
+    shbk: ['Shore-connection circuit-breaker (ship)', 'With protection and measurement; transfer to / from ship generators via the MSB logic.'],
+    msb: ['Main switchboard interface', 'Synchronising / transfer logic between shore supply and ship generators.'],
+    pilot: ['Safety / pilot loop', 'If a plug is not fully inserted or the loop is broken, shore and ship breakers cannot close or are tripped. Earth continuity is monitored too.'],
+    esd: ['Emergency shutdown buttons', 'On ship and shore – trip the HV supply.'] } }); };
   const FIG = () => { const D = ETO.D; return ETO.fig({ id: 'hyb', title: 'AC diesel-electric plant with battery ESS', w: 780, h: 370, minw: 600,
   svg: D.bush(50, 730, 160, 'bus', '', '') + D.t(730, 182, 'AC main switchboard', 'zn', 'end') +
     D.gen(100, 50, 'DG1', 'dg') + D.brk(100, 69, 160, 'dg') + D.gen(220, 50, 'DG2', 'dg') + D.brk(220, 69, 160, 'dg') +
@@ -56,7 +111,7 @@
       L(['Which architecture is installed, and how faults are cleared in it, is a vessel-specific design approved by class – read the single-line diagram and the maker’s functional description before working on it.']) + NOTE
     ],
     ['modes', '🎛️', 'Operating modes & EMS / PMS', () =>
-      TB(['Mode (names vary by maker)', 'What the battery does', 'Typical use'], [
+      FIG2() + TB(['Mode (names vary by maker)', 'What the battery does', 'Typical use'], [
         ['Spinning reserve', 'Battery stands ready to take load instantly if a running generator trips, so fewer generators need to run', 'Transit, DP or manoeuvring where the approved concept allows the battery to replace a standby generator'],
         ['Peak shaving / load levelling', 'Battery supplies short load peaks and recharges at low load, so the engines see a steadier load', 'Cranes, winches, thrusters, DP with fluctuating load'],
         ['Enhanced dynamic response', 'Battery covers fast load steps while the engines ramp up', 'Large motor starts, thruster load changes'],
@@ -77,7 +132,7 @@
         'Changes to battery modes or settings on a DP vessel are a DP-system change – involve the DP authority (company / class) as required.']) + NOTE
     ],
     ['bess', '🧪', 'Battery ESS & BMS', () =>
-      H('Li-ion chemistries (general properties)') + TB(['Chemistry', 'General properties', 'Points for the ETO'], [
+      FIG3() + H('Li-ion chemistries (general properties)') + TB(['Chemistry', 'General properties', 'Points for the ETO'], [
         ['NMC (lithium nickel manganese cobalt oxide)', 'Higher energy density than LFP; lower thermal stability than LFP', 'Smaller and lighter for the same energy; thermal management and propagation protection are critical'],
         ['LFP (lithium iron phosphate)', 'Lower energy density than NMC; more thermally stable; lower cell voltage than NMC', 'Larger and heavier for the same energy; still a Li-ion battery – thermal runaway is still possible'],
         ['Other chemistries (e.g. LTO)', 'Used in some marine systems for high power / cycle life', 'Follow the maker’s data – properties differ']]) +
@@ -129,7 +184,7 @@
     ],
     ['hvsc', '⚡', 'Shore power – HV (IEC/IEEE 80005-1)', () =>
       `<p><b>IEC/IEEE 80005-1:2019</b> (Utility connections in port – Part 1: High voltage shore connection (HVSC) systems – General requirements) covers the whole HVSC system: shore supply, connection equipment (cables, plugs and sockets, cable management) and the ship-side installation, including safety circuits and procedures.</p>` +
-      H('System description') + TB(['Part', 'Function'], [
+      FIG4() + H('System description') + TB(['Part', 'Function'], [
         ['Shore supply', 'HV supply from the grid; frequency converter where grid and ship frequency differ; shore transformer providing galvanic isolation for each ship connection'],
         ['Shore connection point', 'Shore circuit-breaker, earthing switch and the outlet (socket) for the ship cable'],
         ['Connection cable and cable management', 'Flexible HV cable(s) with pilot / control cores and earth conductor, plugs and sockets to IEC 62613-1 / -2; cable management system (reel / crane) on ship or shore depending on ship type'],

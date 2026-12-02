@@ -3,6 +3,39 @@
   const H = t => `<h3>${esc(t)}</h3>`;
   const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const FIG2 = () => { const D = ETO.D; return ETO.fig({ id: 'scope', title: 'Synchroscope – when to close the breaker', w: 760, h: 290, minw: 600,
+  svg: D.hs('scope', `<circle class="sym" cx="150" cy="145" r="105"/>`) + D.hs('twelve', `<path d="M150 40v22" stroke="#16a34a" stroke-width="7" stroke-linecap="round"/>`) +
+    D.t(150, 30, '12', 'lb') + D.t(232, 70, 'FAST ↻', 'bs', 'start') + D.t(68, 70, '↺ SLOW', 'bs', 'end') +
+    `<g data-v="f" class="spin f" style="transform-origin:150px 145px"><line class="ptr" x1="150" y1="145" x2="150" y2="62"/></g>` +
+    `<g data-v="s" class="spin s" style="transform-origin:150px 145px"><line class="ptr" x1="150" y1="145" x2="150" y2="62"/></g>` +
+    `<g data-v="r" class="spin r" style="transform-origin:150px 145px"><line class="ptr" x1="150" y1="145" x2="150" y2="62"/></g>` +
+    `<g data-v="c"><line class="ptr" x1="150" y1="145" x2="150" y2="62" transform="rotate(-8 150 145)"/></g>` + `<circle cx="150" cy="145" r="7" fill="currentColor"/>` +
+    D.gen(390, 145, '', 'inc', 'g') + D.t(390, 110, 'Incoming set', 'lb') + D.w('409,145 470,145', 'g') + D.hbrk(470, 590, 145, 'gb', 'gb', 'g') + D.w('590,145 640,145', 'g') +
+    D.hs('bus', `<rect class="hit" x="631" y="50" width="18" height="190"/><line class="bus" data-p="bus" x1="640" y1="50" x2="640" y2="240"/>`) + D.t(650, 56, 'Live bus', 'zn', 'start') +
+    D.box(400, 205, 200, 50, 'Check-synch relay', 'blocks closing outside limits', 'csr', '', 'alt'),
+  steps: [
+    { t: 'Pointer spins fast clockwise', d: 'The incoming set is much faster than the bus – the slip is far too large. Lower the speed (governor) before going any further.', live: ['bus'], show: ['f'], open: ['gb'] },
+    { t: 'Pointer turns anticlockwise', d: 'The incoming set is slower than the bus. Raise the speed until the pointer turns slowly clockwise.', live: ['bus'], show: ['r'], open: ['gb'] },
+    { t: 'Slowly clockwise – ready', d: 'Incoming set slightly faster (typically 0.1–0.2 Hz slip) and voltages matched (within approx. ±5 %). Now wait for the pointer to come up to 12 o’clock.', live: ['bus'], show: ['s'], open: ['gb'] },
+    { t: 'Close just before 12 o’clock', d: 'Close within approx. ±10° of 12 o’clock, just before the pointer reaches it (allows for the breaker closing time). The set is now on the bus and starts to take load.', live: ['bus', 'g'], show: ['c'] }],
+  keys: {
+    scope: ['Synchroscope', 'Shows the phase difference between the incoming set and the bus. Rotation speed = frequency difference (slip); direction = which is faster.'],
+    twelve: ['12 o’clock', 'Incoming voltage in phase with the bus – the only safe moment to close.'],
+    inc: ['Incoming generator', 'Speed (frequency) is adjusted with the governor, voltage with the AVR.'],
+    gb: ['Generator breaker', 'Never close when the pointer moves fast or with a large voltage difference – it causes a heavy current and torque shock.'],
+    bus: ['Live busbar', 'The running sets set the bus voltage and frequency.'],
+    csr: ['Check-synchronising relay (25)', 'Blocks the closing command when voltage, frequency or phase are outside its limits – also on auto-synchronising.'] } }); };
+  const FIG3 = () => { const D = ETO.D; return ETO.fig({ id: 'droop', title: 'Speed droop vs isochronous (qualitative)', w: 660, h: 280, minw: 520,
+  svg: `<path class="ax" d="M70 20V225H600"/>` + D.t(64, 32, 'frequency', 'bs', 'end') + D.t(600, 272, 'load (kW) →', 'bs', 'end') + D.t(80, 245, 'no load', 'bs', 'start') + D.t(520, 245, 'full load', 'bs', 'middle') +
+    D.hs('iso', `<path class="crv c3" d="M80 70H560"/><path class="hitp" d="M80 70H560"/>`) + D.t(570, 74, 'isochronous', 'lb', 'start') +
+    D.hs('droop', `<path class="crv c2" d="M80 70L520 160"/><path class="hitp" d="M80 70L520 160"/>`) + D.t(528, 170, 'droop', 'lb', 'start') +
+    D.hs('nom', `<rect class="hit" x="20" y="60" width="50" height="20"/>`) + D.t(64, 74, 'nominal', 'bs', 'end') +
+    D.hs('trim', `<path class="ar dash" d="M300 190V125" marker-end="url(#ah)"/><rect class="hit" x="285" y="120" width="30" height="90"/>`) + D.t(300, 208, 'PMS / operator trims frequency back up', 'bs'),
+  keys: {
+    droop: ['Speed droop', 'Frequency falls as load rises (typically 3–5 % from no load to full load). Sets with equal droop share load in proportion to their rating.'],
+    iso: ['Isochronous', 'Frequency stays constant at any load; the controllers talk to each other (load-sharing line or bus) to share kW equally.'],
+    nom: ['Nominal frequency', '50 or 60 Hz – the value the PMS or operator brings the bus back to.'],
+    trim: ['Frequency trim', 'With droop, the PMS (or the operator) raises the speed set-points so the bus returns to nominal frequency while the sets keep sharing.'] } }); };
   const FIG = () => { const D = ETO.D; return ETO.fig({ id: 'dg', title: 'Generator set – what controls what', w: 800, h: 300, minw: 600,
   svg: D.box(20, 20, 130, 50, 'Governor', 'speed / kW', 'gov', '', 'alt') + D.arrow(85, 70, 85, 108) + D.t(92, 94, 'fuel', 'bs', 'start') +
     D.box(20, 110, 130, 70, 'Diesel engine', 'prime mover', 'eng') +
@@ -106,7 +139,7 @@
         '<b>Residual magnetism</b>: if lost, a self-excited alternator will not build up voltage – field flashing with a DC source (per maker) restores it.']) + NOTE
     ],
     ['sync', '🔄', 'Synchronising, load sharing & PMS', () =>
-      H('Synchronising conditions') + TB(['Condition', 'Typical limit before closing'], [
+      FIG2() + H('Synchronising conditions') + TB(['Condition', 'Typical limit before closing'], [
         ['Voltage difference', 'Within approx. ±5 % of bus voltage'],
         ['Frequency difference (slip)', 'Incoming slightly faster, typically 0.1–0.2 Hz'],
         ['Phase angle', 'Within approx. ±10° – breaker closed just before 12 o’clock on the synchroscope'],
@@ -115,7 +148,7 @@
         'Auto-synchroniser adjusts speed (governor) and voltage (AVR) and closes the breaker; a <b>check-synchronising relay</b> blocks closing outside limits.',
         'Manual synchronising: synchroscope and sync lamps; never close when the pointer moves fast or with large voltage difference.',
         '<b>Dead-bus closing</b>: closing onto a dead bar is allowed only with a dead-bus confirmation (blackout).']) +
-      H('Active power (kW) sharing') + L([
+      FIG3() + H('Active power (kW) sharing') + L([
         'Active power is set by the <b>fuel</b> (governor). kW sharing is achieved with <b>speed droop</b> (typically 3–5 %) or with an <b>isochronous load-sharing</b> line between governors / controllers.',
         'Droop: frequency drops as load rises; sets with equal droop share in proportion to rating. PMS or the operator trims frequency back to nominal.',
         'Isochronous: frequency stays constant; controllers communicate (analogue line or bus) to share load equally.']) +

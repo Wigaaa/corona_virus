@@ -3,6 +3,42 @@
   const H = t => `<h3>${esc(t)}</h3>`;
   const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const FIG2 = () => { const D = ETO.D; return ETO.fig({ id: 'dc', title: 'Charger, battery and DC distribution (insulated system)', w: 780, h: 310, minw: 620,
+  svg: D.dot(30, 150) + D.t(30, 175, 'AC in', 'lb') + D.w('30,150 90,150') + D.box(90, 115, 120, 70, 'Charger', 'float / boost', 'chg', '', 'grn') +
+    D.hs('poles', `<rect class="hit" x="210" y="105" width="460" height="90"/><path class="w" stroke="#dc2626" d="M210 125H670"/><path class="w" d="M210 175H670"/>`) + D.t(660, 118, '+', 'lb') + D.t(660, 168, '−', 'lb') +
+    D.w('300,125 300,215') + D.w('340,175 340,215') + D.hs('bbr', `<rect class="blk" x="285" y="200" width="70" height="20" rx="4"/>`) + D.t(320, 240, 'battery breaker', 'bs') +
+    D.box(270, 245, 100, 44, 'Battery', '', 'bat', '', 'alt') + D.hs('ts', `<circle class="sym" cx="380" cy="266" r="8"/>`) + D.pa('388,266 420,266 420,298 60,298 60,170 88,170', 'dash') + D.t(430, 262, 'temp. sensor', 'bs', 'start') +
+    D.w('600,125 600,215') + D.w('640,175 640,215') + D.box(560, 215, 130, 50, 'DC distribution', '24 V consumers', 'dcdb') +
+    D.box(450, 30, 120, 44, 'Earth-fault', 'monitor', 'imd', '', 'alt') + D.pa('480,74 480,123', 'dash') + D.pa('540,74 540,173', 'dash'),
+  keys: {
+    chg: ['Charger / rectifier', 'Supplies the DC load and charges the battery: float, boost (time-limited), equalise (vented lead-acid only, if the maker allows). Must cover the load plus recharge current.'],
+    bat: ['Battery', 'Supplies the DC bus instantly on loss of the charger. Recharge requirement per SOLAS / class for the application.'],
+    ts: ['Temperature sensor', 'On the battery, not in the charger cabinet – float voltage is reduced as battery temperature rises.'],
+    bbr: ['Battery breaker / fuse', 'Battery breaker open must alarm – otherwise the DC system looks healthy but has no back-up.'],
+    poles: ['Insulated DC poles', 'Neither pole earthed (IT). A single earth fault trips nothing; a second fault on the other pole is a short circuit and can operate control relays falsely.'],
+    imd: ['Earth-fault monitor', 'Alarms on low insulation of either pole. Find the fault by sectioning circuits as per the maker.'],
+    dcdb: ['DC distribution board', 'Feeds alarm, control, emergency and switchboard control circuits. Boost voltage must not exceed equipment limits.'] } }); };
+  const FIG3 = () => { const D = ETO.D; return ETO.fig({ id: 'red', title: 'A / B redundancy for critical consumers', w: 780, h: 320, minw: 620,
+  svg: `<rect x="20" y="10" width="330" height="190" rx="12" fill="none" stroke="currentColor" stroke-dasharray="6 5" opacity=".5"/><rect x="430" y="10" width="330" height="190" rx="12" fill="none" stroke="currentColor" stroke-dasharray="6 5" opacity=".5"/>` +
+    D.hs('fz', `<rect class="hit" x="20" y="10" width="120" height="20"/>`) + D.t(30, 26, 'Fire zone 1', 'bs', 'start') + D.t(750, 26, 'Fire zone 2', 'bs', 'end') +
+    D.bush(50, 320, 50, 'ba', '', '') + D.t(60, 42, 'MSB bus A', 'zn', 'start') + D.bush(460, 730, 50, 'bb', '', '') + D.t(720, 42, 'MSB bus B', 'zn', 'end') +
+    D.brk(185, 50, 110, 'fa') + D.box(125, 110, 120, 50, 'UPS A', '+ battery A', 'ua', '', 'grn') +
+    D.brk(595, 50, 110, 'fa') + D.box(535, 110, 120, 50, 'UPS B', '+ battery B', 'ub', '', 'grn') +
+    D.w('185,160 185,215 100,215 100,245') + D.w('185,215 350,215 350,245') +
+    D.w('595,160 595,215 680,215 680,245') + D.w('595,215 430,215 430,245') +
+    D.box(40, 245, 120, 50, 'Single-input', 'group A', 'sa') + D.box(310, 245, 160, 50, 'Dual-input', 'controller / switch', 'dual', '', 'alt') + D.box(620, 245, 120, 50, 'Single-input', 'group B', 'sb') +
+    D.hs('mon', `<rect class="hit" x="300" y="200" width="180" height="30"/>`) + D.t(390, 210, 'each feed monitored', 'bs'),
+  keys: {
+    ba: ['Main bus A', 'UPS A is supplied from a different switchboard section than UPS B.'],
+    bb: ['Main bus B', 'Loss of one section must leave the other group running.'],
+    fa: ['UPS input feeder', 'Separate feeders – no shared bypass supply or distribution board.'],
+    ua: ['UPS A', 'Own battery; for DP2 / DP3 typically one UPS per redundancy group (autonomy per rules / FMEA).'],
+    ub: ['UPS B', 'Independent of A – avoid common points: shared bypass, battery, distribution board, cross-connections, temporary jumpers.'],
+    fz: ['Fire zones', 'Ideally A and B in different fire zones, so one fire cannot take out both.'],
+    dual: ['Dual-input consumer', 'One feed from A, one from B. On DC systems, diode decoupling / redundancy modules stop a fault on one side back-feeding the other – check them, they can fail silently.'],
+    sa: ['Single-input consumer (A)', 'Allocated to one group consistent with the redundancy design.'],
+    sb: ['Single-input consumer (B)', 'Its duplicate is fed from group A.'],
+    mon: ['Monitoring', 'Loss of either feed must alarm – otherwise the redundancy is lost without anyone knowing.'] } }); };
   const FIG = () => { const D = ETO.D; return ETO.fig({ id: 'ups', title: 'Online double-conversion UPS – where the power flows', w: 800, h: 290, minw: 620,
   svg: D.dot(70, 148) + D.t(70, 178, 'Mains in', 'lb') + D.w('70,148 70,70', 'src') + D.w('70,148 120,148', 'in') +
     D.box(120, 120, 110, 56, 'Rectifier', 'charger', 'rect', 'in') + D.w('230,148 310,148', 'dc') + D.dot(270, 148) +
@@ -58,7 +94,7 @@
         'Use only battery types approved for the application – replacing a NiCd bank with VRLA (or vice versa) needs charger settings changed and may need class acceptance.']) + NOTE
     ],
     ['chargers', '🔌', 'Chargers & DC distribution', () =>
-      H('Charging modes') + TB(['Mode', 'Purpose', 'Typical setting (typical – check maker)'], [
+      FIG2() + H('Charging modes') + TB(['Mode', 'Purpose', 'Typical setting (typical – check maker)'], [
         ['Float', 'Keeps a fully charged battery at 100 % and supplies the DC load', 'Lead-acid VRLA ~2.23–2.27 V/cell; vented ~2.20–2.25 V/cell; NiCd ~1.40–1.45 V/cell'],
         ['Boost / fast charge', 'Recharges quickly after discharge', 'Lead-acid ~2.35–2.40 V/cell; NiCd ~1.50–1.65 V/cell; time-limited'],
         ['Equalise', 'Equalises cell voltages and specific gravity in vented lead-acid', 'Higher than float, periodic and time-limited; not normally for VRLA unless maker allows'],
@@ -117,7 +153,7 @@
         'Also applies to small Li-ion packs (tools, portable radios, laptops): approved chargers, no charging unattended in cabins, store away from heat.']) + NOTE
     ],
     ['redund', '🛡️', 'Redundancy & critical consumers', () =>
-      H('Redundancy principles') + L([
+      FIG3() + H('Redundancy principles') + L([
         'Critical systems are fed from <b>two independent UPS / DC systems (A / B)</b>, each supplied from a different switchboard section, ideally in different fire zones.',
         'Dual-input equipment (e.g. controllers, network switches) takes one feed from A and one from B; single-input equipment is allocated to one group consistent with the redundancy design.',
         '<b>Diode decoupling</b> (or redundancy modules) allows two DC supplies to feed one bus without a fault on one side back-feeding the other – check diodes, they can fail short or open silently.',

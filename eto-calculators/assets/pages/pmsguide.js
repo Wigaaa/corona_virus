@@ -3,6 +3,43 @@
   const H = t => `<h3>${esc(t)}</h3>`;
   const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const FIG2 = () => { const D = ETO.D; return ETO.fig({ id: 'parch', title: 'PMS architecture (redundant, two sections)', w: 780, h: 330, minw: 620,
+  svg: D.box(120, 15, 150, 50, 'Operator station', 'IAS / HMI', 'hmi', '', 'alt') + D.box(400, 15, 150, 50, 'Operator station', 'IAS / HMI', 'hmi', '', 'alt') +
+    D.hs('net', `<rect class="hit" x="40" y="88" width="560" height="30"/><line class="w" x1="40" y1="95" x2="600" y2="95"/><line class="w dsh" x1="40" y1="110" x2="600" y2="110"/>`) + D.t(605, 99, 'Network A', 'bs', 'start') + D.t(605, 115, 'Network B', 'bs', 'start') +
+    D.w('195,65 195,110') + D.w('475,65 475,110') +
+    D.box(80, 145, 170, 50, 'PMS controller', 'section A', 'ctrl') + D.box(390, 145, 170, 50, 'PMS controller', 'section B', 'ctrl') + D.w('165,110 165,145') + D.w('475,110 475,145') +
+    D.box(20, 240, 120, 50, 'Genset ctrl', 'DG1', 'gc', '', 'grn') + D.box(160, 240, 120, 50, 'Genset ctrl', 'DG2', 'gc', '', 'grn') +
+    D.box(360, 240, 120, 50, 'Genset ctrl', 'DG3', 'gc', '', 'grn') + D.box(500, 240, 120, 50, 'Genset ctrl', 'DG4', 'gc', '', 'grn') +
+    D.w('165,195 165,215 80,215 80,240') + D.w('165,215 220,215 220,240') + D.w('475,195 475,215 420,215 420,240') + D.w('475,215 560,215 560,240') +
+    D.box(640, 145, 130, 50, 'Switchboard I/O', 'status / commands', 'io') + D.w('560,170 640,170') +
+    D.box(640, 240, 130, 50, '24 V DC / UPS', 'A and B supplies', 'ups', '', 'red'),
+  keys: {
+    hmi: ['Operator stations (IAS / HMI)', 'Mimic, mode selection, set-points, alarms, events and trends. Several stations so one failure does not remove control.'],
+    net: ['Redundant network', 'Controller-to-controller and controller-to-IAS communication, often duplicated (A / B). Loss of one network must alarm.'],
+    ctrl: ['PMS controllers / PLCs', 'Plant logic: start / stop, standby, blackout recovery, load shedding, bus-tie control. One per switchboard section on redundant plants.'],
+    gc: ['Genset controllers', 'One per generator: synchronising, kW / kVAr sharing, generator protection, start / stop sequence, breaker control.'],
+    io: ['Switchboard I/O', 'Breaker status (open / closed / tripped / ready), close and trip commands, spring charged, bus voltage. Critical commands hardwired.'],
+    ups: ['Control power', '24 V DC to controllers and I/O from UPS or battery-backed supplies, separated per redundancy group.'] } }); };
+  const FIG3 = () => { const D = ETO.D; return ETO.fig({ id: 'shed', title: 'Preferential trip – shedding load in stages', w: 760, h: 250, minw: 600,
+  svg: D.t(60, 70, 'Generator load', 'zn', 'start') +
+    D.hs('ess', `<rect class="blk seg" data-p="ess" x="60" y="85" width="240" height="56" rx="6"/>` + D.t(180, 118, 'Essential', 'bl')) +
+    D.hs('s3', `<rect class="blk seg" data-p="s3" x="300" y="85" width="60" height="56" rx="6"/>` + D.t(330, 118, 'S3', 'bl')) +
+    D.hs('s2', `<rect class="blk seg" data-p="s2" x="360" y="85" width="55" height="56" rx="6"/>` + D.t(381, 118, 'S2', 'bl')) +
+    D.hs('s1', `<rect class="blk seg" data-p="s1" x="415" y="85" width="65" height="56" rx="6"/>` + D.t(447, 118, 'S1', 'bl')) +
+    `<g data-v="ov"><rect class="ovl" x="405" y="80" width="75" height="66" rx="6"/></g><g data-v="ov2"><rect class="ovl" x="405" y="80" width="10" height="66" rx="4"/></g>` +
+    D.hs('cap', `<g data-v="c2"><line class="cap" x1="640" y1="50" x2="640" y2="175"/>${D.t(640, 195, 'capacity – 2 sets', 'lb')}</g><g data-v="c1"><line class="cap" x1="405" y1="50" x2="405" y2="175"/>${D.t(405, 195, 'capacity – 1 set', 'lb')}</g>`) +
+    D.t(60, 230, 'S1 = least important (galley, laundry, AC) · S3 = last non-essential group · essential services are never shed', 'bs', 'start'),
+  steps: [
+    { t: 'Two sets on line', d: 'Total load is well inside the capacity of the running generators.', live: ['ess', 's3', 's2', 's1'], show: ['c2'] },
+    { t: 'One set trips', d: 'Capacity halves – the remaining set is overloaded (red). Fast load reduction and preferential trip must act before its own protection trips it.', live: ['ess', 's3', 's2', 's1'], show: ['c1', 'ov'] },
+    { t: 'Stage 1 trips', d: 'Approx. 100–105 % generator current or kW for around 5 s: the least important loads (galley, laundry, accommodation AC) are tripped. Still slightly overloaded.', live: ['ess', 's3', 's2'], show: ['c1', 'ov2'] },
+    { t: 'Stage 2 trips', d: 'Overload persists, further delay: the next non-essential group is tripped. The load is now within one set’s capacity – essential services never stopped. Start the standby set, then reconnect shed loads.', live: ['ess', 's3'], show: ['c1'] }],
+  keys: {
+    ess: ['Essential services', 'Steering, propulsion auxiliaries, navigation, fire-fighting – never shed.'],
+    s1: ['Stage 1', 'Least important loads (e.g. galley, laundry, accommodation heating / AC) – tripped first.'],
+    s2: ['Stage 2', 'Further non-essential groups, workshop, deck machinery not in use.'],
+    s3: ['Stage 3', 'Remaining non-essential loads as defined in the trip list.'],
+    cap: ['Available capacity', 'What the running generators can supply. When a set trips this line jumps left – load above it must go quickly.'] } }); };
   const FIG = () => { const D = ETO.D; return ETO.fig({ id: 'bo', title: 'Blackout recovery – step by step', w: 760, h: 400, minw: 580,
   svg: D.bush(50, 480, 150, 'msb', 'msb', 'Main switchboard') +
     D.gen(110, 45, 'DG1', 'g', 'g1') + D.brk(110, 64, 150, 'acb', 'b1', 'g1') +
@@ -54,7 +91,7 @@
       `<p>Related pages: ${A('plant.html', 'Power Plant &amp; Load Balance')}, ${A('pmssim.html', 'PMS / blackout simulator')}, ${A('dieselgen.html', 'Diesel Generators guide')} (governor, AVR, engine side), ${A('switchboards.html', 'MSB &amp; ESB guide')}, ${A('dpsystem.html', 'DP System guide')}.</p>` + NOTE
     ],
     ['arch', '🏗️', 'Architecture', () =>
-      TB(['Component', 'Function', 'Redundancy / notes (typical)'], [
+      FIG2() + TB(['Component', 'Function', 'Redundancy / notes (typical)'], [
         ['PMS controllers / PLCs', 'Plant logic: start / stop, standby, blackout, shedding, bus-tie control', 'One controller per switchboard section on DP / redundant plants; dual CPUs or hot-standby on some designs'],
         ['Genset controllers', 'Per-generator unit: sync, kW / kVAr sharing, generator protection, start / stop sequence, breaker control', 'One per generator, powered from that generator’s redundancy group'],
         ['Switchboard I/O', 'Breaker status (open / closed / tripped / ready), close and trip commands, spring charged, bus voltage', 'Hardwired I/O for critical commands; split per section'],
@@ -116,7 +153,7 @@
         'The PMS checks <b>available power</b>. If enough, it gives a start permission; if not, it starts more generators first and grants permission when they are online.',
         'If power cannot be made available (no standby), the start remains <b>blocked</b> and an alarm or indication is given.',
         'Some consumers also report running load continuously so the PMS can reserve power for them.']) +
-      H('Preferential trip / load shedding') + L([
+      FIG3() + H('Preferential trip / load shedding') + L([
         'On generator overload (current or kW) or low frequency, non-essential consumers are tripped in <b>stages</b> to keep the essential ones running.',
         'Stage 1 trips the least important loads (e.g. galley, laundry, AC compressors); later stages trip further non-essential groups. Essential services (steering, propulsion auxiliaries, navigation, fire-fighting) are never shed.',
         'Preferential trips are usually <b>hardwired</b> from the generator protection / overcurrent relay with time delays, independent of PMS software.',

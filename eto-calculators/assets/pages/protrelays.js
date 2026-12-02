@@ -3,6 +3,50 @@
   const H = t => `<h3>${esc(t)}</h3>`;
   const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const FIG2 = () => { const D = ETO.D; return ETO.fig({ id: 'ctvt', title: 'CT and VT secondary circuits', w: 780, h: 315, minw: 620,
+  svg: D.hs('prim', `<rect class="hit" x="30" y="55" width="330" height="30"/><path class="w thick" d="M30 70H360"/>`) + D.t(40, 60, 'P1', 'lb', 'start') + D.t(350, 60, 'P2', 'lb', 'end') + D.arrow(90, 50, 150, 50) + D.t(120, 40, 'primary current', 'bs') +
+    D.hs('ct', `<ellipse class="sym" cx="200" cy="70" rx="14" ry="30"/>`) + D.t(200, 118, 'CT', 'lb') +
+    D.t(178, 140, 'S1', 'bs', 'end') + D.t(222, 140, 'S2', 'bs', 'start') + D.w('190,98 190,190') + D.w('210,98 210,190') +
+    D.hs('link', `<rect class="hit" x="180" y="148" width="40" height="22"/><path class="w dsh" d="M190 160H210"/>`) + D.t(240, 165, 'shorting link / test block', 'bs', 'start') +
+    D.box(140, 190, 120, 50, 'Relay / meter', 'ratio set to match', 'relay') + D.w('210,240 210,262') + D.hs('earth', D.earth(210, 262).replace('class="w"', 'class="w"'))  +
+    D.t(200, 306, '⚠ never open-circuit a loaded CT', 'warn') +
+    D.hs('hv', `<rect class="hit" x="430" y="55" width="330" height="30"/><path class="w thick" d="M430 70H760"/>`) + D.t(440, 60, 'busbar / line', 'bs', 'start') +
+    D.w('590,70 590,95') + D.hs('vtf', `<rect class="blk red" x="582" y="95" width="16" height="26" rx="3"/>`) + D.w('590,121 590,135') + D.tx(590, 155, '', 'vt') + D.t(612, 160, 'VT', 'lb', 'start') +
+    D.w('590,175 590,190') + D.box(530, 190, 120, 50, 'Relay / meter', 'via fuses / MCB', 'relay2') + D.t(590, 306, '⚠ never short-circuit a VT', 'warn'),
+  keys: {
+    prim: ['Primary conductor (P1 → P2)', 'Current through the CT. Polarity marks P1 / P2 and S1 / S2 matter for directional (32, 67), differential (87) and residual earth-fault measurement.'],
+    ct: ['Current transformer', 'Ratio e.g. 1000/1 A or 1000/5 A. Protective class (5P / 10P with accuracy limit factor) or PX for differential schemes.'],
+    link: ['Shorting link / test block', 'Short the secondary before removing a relay or meter. Never leave the CT secondary open while primary current flows – dangerous high voltage.'],
+    relay: ['Relay / meter (CT input)', 'Configured with the same ratio and secondary rating as the CT. Burden (relay + leads) must not exceed the CT rating.'],
+    earth: ['Single-point earth', 'Earth the CT secondary circuit at one point only, as per the drawings.'],
+    hv: ['Busbar / line', 'Voltage measured by the VT.'],
+    vtf: ['VT primary fuse', 'Protects the system from a VT fault.'],
+    vt: ['Voltage transformer', 'Reduces system voltage to a standard secondary voltage for relays and meters.'],
+    relay2: ['Relay / meter (VT input)', 'Protected by fuses / MCB. A blown VT fuse can cause false 27, 32 or 40 operation – VT-supervision logic can block these.'] } }); };
+  const FIG3 = () => { const D = ETO.D; return ETO.fig({ id: 'idmt', title: 'IEC inverse-time curve families (shape only)', w: 730, h: 290, minw: 540,
+  svg: `<path class="ax" d="M70 20V260H640"/>` + D.t(64, 32, 'time', 'bs', 'end') + D.t(640, 282, 'current (multiple of Is, log) →', 'bs', 'end') +
+    D.hs('is', `<path class="w dsh" d="M115 20V260"/><rect class="hit" x="105" y="20" width="20" height="240"/>`) + D.t(118, 276, 'Is', 'lb') +
+    D.hs('si', `<path class="crv c3" d="M125 45C170 150 280 190 620 205"/><path class="hitp" d="M125 45C170 150 280 190 620 205"/>`) + D.t(628, 205, 'SI', 'lb', 'start') +
+    D.hs('vi', `<path class="crv c2" d="M122 40C150 165 230 222 620 238"/><path class="hitp" d="M122 40C150 165 230 222 620 238"/>`) + D.t(628, 236, 'VI', 'lb', 'start') +
+    D.hs('ei', `<path class="crv c1" d="M120 35C135 175 190 242 620 250"/><path class="hitp" d="M120 35C135 175 190 242 620 250"/>`) + D.t(628, 254, 'EI', 'lb', 'start') +
+    D.hs('tms', `<path class="crv c3 dsh" d="M130 25C180 110 290 150 620 165"/><path class="hitp" d="M130 25C180 110 290 150 620 165"/>`) + D.t(628, 165, 'SI, higher TMS', 'bs', 'start') + D.arrow(420, 195, 420, 168),
+  keys: {
+    si: ['Standard inverse (SI)', 'Gentle curve – general feeder protection where the fault level varies with the number of generators online.'],
+    vi: ['Very inverse (VI)', 'Steeper – where fault current falls considerably along the system.'],
+    ei: ['Extremely inverse (EI)', 'Steepest – grading with fuses, loads with high inrush (transformers, motor groups).'],
+    tms: ['Time multiplier (TMS)', 'Shifts the whole curve up or down without changing its shape – used to grade with downstream devices.'],
+    is: ['Pick-up current (Is)', 'Above the maximum load current (including allowed overload) and below the minimum fault current. Below Is the relay never operates.'] } }); };
+  const FIG4 = () => { const D = ETO.D; return ETO.fig({ id: 'lsig', title: 'ACB trip unit – L, S, I and G regions (shape only)', w: 680, h: 290, minw: 540,
+  svg: `<path class="ax" d="M70 20V260H640"/>` + D.t(64, 32, 'time', 'bs', 'end') + D.t(640, 282, 'current (log) →', 'bs', 'end') +
+    D.hs('L', `<path class="crv c3" d="M120 30C150 110 220 140 330 150V185"/><path class="hitp" d="M120 30C150 110 220 140 330 150V185"/>`) + D.t(215, 112, 'L – long time', 'lb', 'start') +
+    D.hs('S', `<path class="crv c2" d="M330 185H450"/><path class="hitp" d="M330 185H450"/>`) + D.t(390, 175, 'S – short time', 'lb') +
+    D.hs('I', `<path class="crv c1" d="M450 185V245H620"/><path class="hitp" d="M450 185V245H620"/>`) + D.t(540, 236, 'I – instantaneous', 'lb') +
+    D.hs('G', `<path class="crv dsh" stroke="#8b5cf6" d="M90 160H150V235H300"/><path class="hitp" d="M90 160H150V235H300"/>`) + D.t(160, 252, 'G – ground fault', 'bs', 'start'),
+  keys: {
+    L: ['L – Long time (overload)', 'Inverse-time overload protection. Settings Ir (current) and tr (time band).'],
+    S: ['S – Short time', 'Short-circuit with an intentional delay so downstream breakers can clear first. Settings Isd, tsd, optional I²t.'],
+    I: ['I – Instantaneous', 'High-level short-circuit, no intentional delay. Set Ii – or off where time discrimination is needed.'],
+    G: ['G – Ground fault', 'Earth fault on earthed-neutral systems. Settings Ig and tg. Not used for earth faults on insulated (IT) systems.'] } }); };
   const FIG = () => { const D = ETO.D; return ETO.fig({ id: 'disc', title: 'Time-graded discrimination (qualitative)', w: 790, h: 320, minw: 600,
   svg: `<path class="ax" d="M70 20V270H540"/>` + D.t(64, 30, 'time', 'bs', 'end') + D.t(540, 290, 'current (log) →', 'bs', 'end') +
     D.hs('fdr', `<path class="crv c1" d="M110 30C140 120 200 185 290 205H320V250H530"/><path class="hitp" d="M110 30C140 120 200 185 290 205H320V250H530"/>`) +
@@ -72,7 +116,7 @@
       L(['Check the actual relay manual: the same number may be implemented with different curves, delays and logic by different makers.']) + NOTE
     ],
     ['ctvt', '🔌', 'CTs & VTs', () =>
-      H('Current transformers (IEC 61869-2)') + L([
+      FIG2() + H('Current transformers (IEC 61869-2)') + L([
         '<b>Ratio</b>: e.g. 1000/1 A or 1000/5 A – rated secondary current is 1 A or 5 A (IEC 61869-2). The relay must be configured with the same ratio and secondary rating.',
         '<b>Measuring classes</b> (e.g. 0.2, 0.5, 1) are accurate around rated current; <b>protective classes</b> 5P and 10P are specified by composite error (5 % or 10 %) up to the <b>accuracy limit factor (ALF)</b> – e.g. <b>5P10</b> = 5 % composite error at 10 × rated primary current with rated burden connected.',
         '<b>Class PX</b> (low-leakage, defined by knee-point voltage) is used for differential and other schemes where the maker specifies it.',
@@ -92,7 +136,7 @@
         ['Standard inverse (SI)', '0.14', '0.02', 'General feeder protection where fault level varies with generation'],
         ['Very inverse (VI)', '13.5', '1', 'Where fault current falls considerably along the system'],
         ['Extremely inverse (EI)', '80', '2', 'Grading with fuses; loads with high inrush (transformers, motor groups)']]) +
-      H('The settings') + L([
+      FIG3() + H('The settings') + L([
         '<b>Is (pick-up / plug setting)</b> – above the maximum load current (including allowed overload) and below the minimum fault current.',
         '<b>TMS (time multiplier / time dial)</b> – shifts the curve up or down to grade with downstream devices.',
         '<b>Curve type</b> – chosen to run parallel to the devices it must discriminate with.',
@@ -138,7 +182,7 @@
       `<p>Generator ratings, load sharing and related calculations: ${A('generator.html', 'Generator calculations')}.</p>` + NOTE
     ],
     ['acb', '🔋', 'ACB trip units (LSIG) & preferential trip', () =>
-      `<p>Air circuit breakers (ACBs) and many MCCBs to IEC 60947-2 have <b>electronic trip units</b>. The functions are commonly labelled LSIG (maker terminology):</p>` +
+      FIG4() + `<p>Air circuit breakers (ACBs) and many MCCBs to IEC 60947-2 have <b>electronic trip units</b>. The functions are commonly labelled LSIG (maker terminology):</p>` +
       TB(['Letter', 'Function', 'Settings (names vary by maker)'], [
         ['L – Long time', 'Overload, inverse-time', 'Ir (current) and tr (time band)'],
         ['S – Short time', 'Short-circuit with intentional delay for discrimination', 'Isd (current), tsd (delay), optional I²t on / off'],

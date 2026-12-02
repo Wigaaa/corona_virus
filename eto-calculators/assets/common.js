@@ -131,7 +131,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2026.12.7';
+  const VERSION = '2026.12.8';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -612,7 +612,7 @@
     const sel = (i, st) => `#fg-${o.id}[data-s="${i}"]`;
     // per-figure styles: which paths are live and which breakers are open in each step
     const css = steps.map((st, i) => (st.live && st.live.length ? `${sel(i)} :is(${st.live.map(p => `[data-p~="${p}"]`).join(',')}){stroke:var(--live);color:var(--live)}${sel(i)} :is(${st.live.map(p => `[data-p~="${p}"]`).join(',')}):is(.sym,.blk){fill:var(--live-soft)}` : '') +
-      (st.open && st.open.length ? `${sel(i)} :is(${st.open.map(b => `[data-b="${b}"]`).join(',')}) .bc{display:none}${sel(i)} :is(${st.open.map(b => `[data-b="${b}"]`).join(',')}) .bo{display:inline}` : '')).join('');
+      (st.show && st.show.length ? `${sel(i)} :is(${st.show.map(v => `[data-v~="${v}"]`).join(',')}){display:inline}` : '') + (st.open && st.open.length ? `${sel(i)} :is(${st.open.map(b => `[data-b="${b}"]`).join(',')}) .bc{display:none}${sel(i)} :is(${st.open.map(b => `[data-b="${b}"]`).join(',')}) .bo{display:inline}` : '')).join('');
     const ctr = steps.length ? `<div class="ef-steps"><button type="button" class="ef-b" data-a="prev" aria-label="Previous step">◀</button><button type="button" class="ef-b ef-play" data-a="play">▶ Play</button><button type="button" class="ef-b" data-a="next" aria-label="Next step">▶</button><span class="ef-dots">${steps.map((s, i) => `<i class="${i ? '' : 'on'}" data-i="${i}"></i>`).join('')}</span></div>` : '';
     const first = steps.length ? `<b>Step 1 of ${steps.length} – ${steps[0].t}</b> ${steps[0].d}` : `<span class="ef-hint">👆 Tap any part of the drawing to see what it does.</span>`;
     return `<figure class="efig${steps.length ? ' stp' : ''}" id="fg-${o.id}" data-id="${o.id}" data-s="0">${css ? `<style>${css}</style>` : ''}` +

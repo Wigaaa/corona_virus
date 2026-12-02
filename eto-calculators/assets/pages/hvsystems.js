@@ -3,6 +3,32 @@
   const H = t => `<h3>${esc(t)}</h3>`;
   const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const FIG2 = () => { const D = ETO.D; return ETO.fig({ id: 'iso', title: 'HV safe isolation – step by step', w: 780, h: 310, minw: 620,
+  svg: D.hs('bus', `<rect class="hit" x="61" y="40" width="18" height="220"/><line class="bus" data-p="bus" x1="70" y1="40" x2="70" y2="260"/>`) + D.t(78, 34, 'HV busbar', 'zn', 'start') +
+    D.w('70,150 100,150', 'bus') + D.w('270,150 600,150', 'cab') + D.mot(625, 150, 'HV motor', 'mot', 'cab') +
+    `<g data-v="in">${D.hs('truck', `<rect class="blk" x="110" y="110" width="150" height="80" rx="10" style="fill:none;stroke-dasharray:5 4"/>`)}${D.w('100,150 130,150', 'bus')}${D.hbrk(130, 240, 150, 'vcb', 'vcb', 'bus cab')}${D.w('240,150 270,150', 'cab')}</g>` +
+    `<g data-v="out">${D.hs('truck', `<rect class="blk" x="110" y="200" width="150" height="80" rx="10" style="fill:none;stroke-dasharray:5 4"/>`)}${D.hbrk(130, 240, 240, 'vcb', '', '', true)}${D.t(185, 298, 'racked out', 'bs')}</g>` +
+    `<g data-v="sh"><rect x="96" y="132" width="8" height="36" rx="2" fill="#dc2626"/><rect x="266" y="132" width="8" height="36" rx="2" fill="#dc2626"/></g>` +
+    `<g data-v="lk">${D.t(185, 104, '🔒 locked + notice', 'warn')}</g>` +
+    D.brk(390, 150, 235, 'es', 'es', '') + D.earth(390, 235) + D.t(402, 210, 'earthing switch', 'bs', 'start') +
+    `<g data-v="pd">${D.hs('det', `<rect class="blk alt" x="470" y="40" width="120" height="44" rx="8"/>${D.t(530, 60, 'HV detector', 'bl')}${D.t(530, 76, 'prove – test – prove', 'bs')}`)}${D.pa('530,84 530,142', 'dash')}</g>` +
+    `<g data-v="pm">${D.hs('pm', `<rect class="blk grn" x="560" y="215" width="190" height="56" rx="8"/>${D.t(655, 240, '📄 Permit to work', 'bl')}${D.t(655, 258, 'AP → CP at the place of work', 'bs')}`)}</g>`,
+  steps: [
+    { t: 'In service', d: 'Breaker closed, motor running. Plan first: identify every source on the single-line diagram, prepare and approve the switching programme and permit.', live: ['bus', 'cab'], show: ['in'], open: ['es'] },
+    { t: 'Disconnect', d: 'Open the circuit-breaker at every source end (including remote ends and LV back-feeds). Check the mechanical position indicator.', live: ['bus'], show: ['in'], open: ['vcb', 'es'] },
+    { t: 'Isolate', d: 'Rack the truck to Disconnected / Withdrawn – a visible isolating gap. Confirm the shutters are closed.', live: ['bus'], show: ['out', 'sh'], open: ['es'] },
+    { t: 'Secure', d: 'Lock the truck / racking mechanism and the shutters with safety locks, fit danger notices, keys in the key safe.', live: ['bus'], show: ['out', 'sh', 'lk'], open: ['es'] },
+    { t: 'Prove dead', d: 'HV voltage detector to IEC 61243-1 rated for the system: prove it on a known live source, test each phase at the point of work, prove it again.', live: ['bus'], show: ['out', 'sh', 'lk', 'pd'], open: ['es'] },
+    { t: 'Earth', d: 'Only after proving dead: close the earthing switch, then apply portable earths at the point of work if the job requires (earth end first).', live: ['bus'], show: ['out', 'sh', 'lk'] },
+    { t: 'Issue the permit', d: 'Protect against adjacent live parts, then the AP issues the permit to the CP at the place of work, showing the isolation and earthing points.', live: ['bus'], show: ['out', 'sh', 'lk', 'pm'] }],
+  keys: {
+    bus: ['HV busbar', 'Stays live – the isolation is between the busbar and the circuit you work on.'],
+    vcb: ['Vacuum circuit-breaker', 'Opening it is only the first step – a breaker alone is not an isolation.'],
+    truck: ['Withdrawable truck', 'Racked between Service, Test and Disconnected. Racked out = visible / indicated isolating gap.'],
+    es: ['Earthing switch', 'Interlocked so it cannot close on a live circuit. Close only after proving dead.'],
+    det: ['HV voltage detector', 'Never use an LV tester or multimeter on HV conductors.'],
+    pm: ['Permit to work', 'Issued by the Authorised Person to the Competent Person; cancelled only after everyone is clear and earths are removed and counted.'],
+    mot: ['Circuit to be worked on', 'Motor, transformer or cable. Long cables and windings can hold charge after DC testing – discharge and re-earth.'] } }); };
   const FIG = () => { const D = ETO.D; return ETO.fig({ id: 'ner', title: 'HV earth fault with a neutral earthing resistor (NER)', w: 720, h: 330, minw: 580,
   svg: D.gen(130, 70, '', 'gen') + D.t(130, 36, 'HV generator', 'lb') + D.w('130,89 130,140') + D.res(130, 140, 200, 'ner', 'NER') + D.w('130,200 130,290') +
     D.hs('nct', `<ellipse class="sym" cx="130" cy="225" rx="16" ry="7"/>`) + D.t(152, 230, 'CT → 51N', 'bs', 'start') +
@@ -131,7 +157,7 @@
     ],
     ['isolation', '🔒', 'Safe isolation & earthing (step by step)', () =>
       `<p>The sequence below follows the widely used “five safety rules” (EN 50110-1: disconnect completely; secure against re-connection; verify absence of voltage; earth and short-circuit; protect against adjacent live parts) as applied on board under an HV switching programme and permit. Your company HV rules govern.</p>` +
-      H('Step by step') + L([
+      FIG2() + H('Step by step') + L([
         '<b>1. Plan</b> – define the job, identify all supply sources from the single-line diagram, prepare and approve the switching programme and the permit; brief everyone involved. Correct PPE for switching as required by company rules.',
         '<b>2. Disconnect</b> – open the circuit-breaker / contactor at every source end (including the remote end and any LV back-feed through a transformer). Check the mechanical position indicator.',
         '<b>3. Isolate</b> – rack the withdrawable unit to Disconnected / Withdrawn (or open the disconnector) so there is a visible / indicated isolating gap; confirm shutters are closed.',

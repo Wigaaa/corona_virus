@@ -3,6 +3,58 @@
   const H = t => `<h3>${esc(t)}</h3>`;
   const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const FIG2 = () => { const D = ETO.D; return ETO.fig({ id: 'sd', title: 'Star-delta starter – contactor sequence (single-line)', w: 720, h: 330, minw: 580,
+  svg: D.bush(60, 640, 40, 'sup', 'sup', '') + D.t(60, 30, 'Supply L1 L2 L3', 'zn', 'start') +
+    D.brk(300, 40, 150, 'k1', 'k1', 'k1') + D.t(312, 100, 'KM1 main', 'lb', 'start') +
+    D.box(240, 150, 200, 80, 'Motor windings', '6 terminals', 'mot', 'k1') + D.t(310, 146, 'U1 V1 W1', 'bs', 'start') + D.t(340, 246, 'U2 V2 W2', 'bs') +
+    D.brk(560, 40, 270, 'k2', 'k2', 'k2') + D.t(572, 160, 'KM2 delta', 'lb', 'start') + D.w('560,270 400,270 400,230', 'k2') +
+    D.brk(280, 230, 290, 'k3', 'k3', 'k3') + D.t(266, 262, 'KM3 star', 'lb', 'end') + D.hs('k3', `<path class="w" data-p="k3" d="M270 290h20M280 290v12M280 302l-9 8M280 302l9 8"/>`) +
+    D.box(40, 120, 130, 50, 'Timer', 'on-delay', 'tmr', '', 'alt') + D.box(40, 200, 130, 50, 'Interlock', 'KM2 ⟷ KM3', 'il', '', 'red'),
+  steps: [
+    { t: 'Off', d: 'All contactors open.', live: ['sup'], open: ['k1', 'k2', 'k3'] },
+    { t: 'Start in star', d: 'KM1 and KM3 close: the windings are in star, each sees phase voltage (÷ √3) – line current and torque about one third of DOL.', live: ['sup', 'k1', 'k3'], open: ['k2'] },
+    { t: 'Change-over (open transition)', d: 'When the timer runs out, KM3 opens. For a moment the motor is disconnected – KM2 must not close until KM3 is open (interlocks).', live: ['sup', 'k1'], open: ['k2', 'k3'] },
+    { t: 'Run in delta', d: 'KM2 closes: full line voltage across each winding, full torque. The motor must be delta-connected for running.', live: ['sup', 'k1', 'k2'], open: ['k3'] }],
+  keys: {
+    k1: ['KM1 – main contactor', 'Feeds U1 V1 W1; closed for star and delta.'],
+    k2: ['KM2 – delta contactor', 'Connects U2 V2 W2 to the supply so each winding sees line voltage.'],
+    k3: ['KM3 – star contactor', 'Joins U2 V2 W2 together to make the star point during starting.'],
+    mot: ['Motor with six terminals', 'Must be rated delta at the supply voltage. Overload relay often in the phase circuit – then set to FLC ÷ √3 (check the wiring diagram).'],
+    tmr: ['Timer (on-delay)', 'Set so the motor is near full speed in star. Too short: big current peak at change-over. Too long: runs in star with reduced torque and may overheat.'],
+    il: ['Mechanical + electrical interlock', 'KM2 and KM3 closed together = phase-to-phase short circuit.'] } }); };
+  const FIG3 = () => { const D = ETO.D; return ETO.fig({ id: 'soft', title: 'Soft starter with bypass contactor (one phase shown)', w: 720, h: 270, minw: 580,
+  svg: D.dot(40, 140) + D.t(40, 165, 'Supply', 'lb') + D.w('40,140 130,140', 'in') + D.dot(130, 140) +
+    D.w('130,140 160,140 160,110 220,110', 'scr') + D.w('160,140 160,170 220,170', 'scr') +
+    D.hs('scr', `<path class="sym" data-p="scr" d="M222 98v24l22-12z"/><path class="w" data-p="scr" d="M246 98v24"/><path class="sym" data-p="scr" d="M244 158v24l-22-12z"/><path class="w" data-p="scr" d="M220 158v24"/>`) +
+    D.w('246,110 310,110 310,140', 'scr') + D.w('244,170 310,170 310,140', 'scr') + D.t(320, 196, 'anti-parallel thyristors', 'bs', 'start') +
+    D.w('130,140 130,50 240,50', 'byp') + D.hbrk(240, 320, 50, 'byp', 'b', 'byp') + D.w('320,50 360,50 360,140', 'byp') + D.t(280, 30, 'bypass contactor', 'bs') +
+    D.w('310,140 600,140', 'out') + D.dot(360, 140) + D.mot(620, 140, 'Motor', 'mot', 'out') +
+    D.box(150, 225, 180, 40, 'Controller', 'firing angle', 'ctl', '', 'alt') + D.pa('240,225 240,186', 'dash'),
+  steps: [
+    { t: 'Starting – ramp up', d: 'The thyristors conduct for part of each half-cycle; the controller fires them earlier and earlier so the voltage rises from the initial value to full voltage over the ramp time (or holds the current limit).', live: ['in', 'scr', 'out'], open: ['b'] },
+    { t: 'Running – bypassed', d: 'At the end of the ramp the bypass contactor closes; the thyristors carry no current, so less heat and loss (category AC-53b).', live: ['in', 'byp', 'out'] },
+    { t: 'Soft stop', d: 'The bypass opens and the thyristors ramp the voltage down – reduces water hammer in pump systems.', live: ['in', 'scr', 'out'], open: ['b'] }],
+  keys: {
+    scr: ['Anti-parallel thyristors (SCRs)', 'One pair per controlled phase. Delaying the firing angle reduces the RMS voltage – current falls with voltage, torque roughly with voltage squared.'],
+    byp: ['Bypass contactor', 'Closes when the motor is up to speed. The frequency is never changed – a soft starter cannot control running speed.'],
+    ctl: ['Controller', 'Settings: initial voltage, ramp time, current limit, kick start, soft stop, motor FLC / overload class.'],
+    mot: ['Motor', 'Torque at start is reduced – make sure the load can still be accelerated.'] } }); };
+  const FIG4 = () => { const D = ETO.D; return ETO.fig({ id: 'ir', title: 'Insulation resistance test of a motor winding', w: 720, h: 280, minw: 580,
+  svg: D.box(400, 80, 200, 120, 'Motor', 'windings to frame', 'mot') +
+    D.hs('link', `<rect class="blk alt" x="430" y="40" width="140" height="30" rx="6"/>${D.t(500, 60, 'U – V – W linked', 'bs')}`) + D.w('500,70 500,80') +
+    D.hs('cab', `<path class="w" d="M60 55H250"/>${D.t(268, 60, '✂', 'warn')}`) + D.t(150, 45, 'supply cable – disconnected', 'bs') +
+    D.box(40, 90, 170, 60, 'VFD / soft starter', 'PF caps, surge arresters', 'elec', '', 'red') + D.t(125, 170, 'disconnect before testing', 'warn') +
+    D.box(150, 200, 160, 56, 'Insulation tester', 'IEEE 43 DC voltage', 'meg', '', 'grn') +
+    D.hs('line', `<path class="w" stroke="#dc2626" d="M310 215H370V30H500V40"/>`) + D.t(376, 120, 'Line', 'bs', 'start') +
+    D.hs('earth', `<path class="w" d="M310 245H600V200"/>`) + D.earth(600, 245) + D.t(470, 262, 'Earth lead to frame', 'bs'),
+  keys: {
+    mot: ['Motor', 'Isolated, locked out, proved dead, and the winding earthed to discharge it before connecting the tester.'],
+    link: ['Phases linked', 'Test all three phases together to frame (or each phase separately as required). Remove the link afterwards.'],
+    cab: ['Supply cable disconnected', 'Testing at the motor terminals separates motor and cable, so a low reading can be traced to one of them.'],
+    elec: ['Electronics disconnected', 'Soft starters, VFDs, PF capacitors, surge arresters, heater and thermistor circuits not under test – the DC test voltage can damage them or falsify the reading.'],
+    meg: ['Insulation tester', 'Test voltage from IEEE 43-2013 Table 1 (e.g. 500 V DC for windings below 1000 V). Record the 1-minute value and temperature.'],
+    line: ['Line lead', 'To the linked winding terminals.'],
+    earth: ['Earth lead', 'To the motor frame. After the test, discharge the winding to earth.'] } }); };
   const FIG = () => { const D = ETO.D; return ETO.fig({ id: 'dol', title: 'DOL starter – power and control circuit', w: 780, h: 340, minw: 620,
   svg: D.t(80, 22, 'L1  L2  L3', 'lb') + D.w('58,30 58,282') + D.w('80,30 80,282') + D.w('102,30 102,282') +
     D.box(22, 60, 116, 40, 'Breaker / fuses', '', 'mcb') + D.box(22, 130, 116, 40, 'KM contactor', '', 'km') + D.box(22, 200, 116, 40, 'Overload', '95-96', 'ol') +
@@ -54,7 +106,7 @@
         'Main circuit: isolator / circuit-breaker or fuses (short-circuit protection) → contactor (switching) → overload relay (overload / phase loss) → motor.',
         'Control circuit: stop button (NC) in series, start button (NO) in parallel with a contactor auxiliary NO contact (latch / seal-in), overload relay NC contact in series with the contactor coil.',
         'Reversing DOL: two contactors with phase swap; they must be <b>mechanically and electrically interlocked</b> so both can never close together.']) +
-      H('Star-delta starter') + L([
+      FIG2() + H('Star-delta starter') + L([
         'Three contactors: <b>main (line)</b>, <b>star</b> and <b>delta</b>. Start: main + star close; after the timer runs out star opens and delta closes.',
         'Star and delta contactors must be <b>mechanically and electrically interlocked</b> – closing both together is a phase-to-phase short circuit.',
         'The <b>timer</b> (on-delay) is set so the motor reaches near full speed in star before changing to delta. Too short: the change-over happens at low speed with a large current peak. Too long: the motor runs in star with reduced torque and may overheat under load.',
@@ -64,7 +116,7 @@
       `<p>Star / delta current comparison and motor FLC: ${A('motor.html', 'Motors calculator')}.</p>` + NOTE
     ],
     ['soft', '📶', 'Soft starters', () =>
-      H('Principle') + L([
+      FIG3() + H('Principle') + L([
         'Pairs of <b>anti-parallel thyristors (SCRs)</b> in two or three phases. By delaying the firing angle in each half-cycle the controller reduces the RMS voltage at the motor and increases it during the start.',
         'Starting torque is reduced because motor torque varies roughly with the square of the applied voltage; starting current is reduced in proportion to the voltage.',
         'The frequency is <b>not</b> changed – a soft starter cannot control running speed. That is the job of a VFD.',
@@ -149,7 +201,7 @@
         ['5001 – 12 000', '2500 – 5000'],
         ['Greater than 12 000', '5000 – 10 000']]) +
       `<p>Rated voltage is the line-to-line voltage for three-phase machines. Test voltages for cables, switchboards and control circuits are not in IEEE 43 – use the maker’s / class requirements (see the Earthing &amp; Insulation page).</p>` +
-      H('Procedure') + L([
+      FIG4() + H('Procedure') + L([
         'Isolate, lock out and tag; prove dead; <b>earth the winding</b> to discharge any stored charge before connecting the tester.',
         '<b>Disconnect electronics</b>: soft starters, VFDs, capacitors (PF correction), surge arresters, space-heater and thermistor circuits that are not to be tested, and anything the maker says must be removed.',
         'Preferably test at the motor terminals with the supply cable disconnected, so a low reading can be traced to the motor or to the cable.',
