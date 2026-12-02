@@ -3,13 +3,16 @@
   const H = t => `<h3>${esc(t)}</h3>`;
   const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const FIG2 = () => { const D = ETO.D; return ETO.fig({ id: 'sd', title: 'Star-delta starter – contactor sequence (single-line)', w: 720, h: 330, minw: 580,
-  svg: D.bush(60, 640, 40, 'sup', 'sup', '') + D.t(60, 30, 'Supply L1 L2 L3', 'zn', 'start') +
-    D.brk(300, 40, 150, 'k1', 'k1', 'k1') + D.t(312, 100, 'KM1 main', 'lb', 'start') +
+  const FIG2 = () => { const D = ETO.D; return ETO.fig({ id: 'sd', title: 'Star-delta starter – contactor sequence (single-line)', w: 720, h: 350, minw: 580,
+  svg: D.t(20, 24, 'Supply', 'lb', 'start') + D.hbrk(20, 110, 40, 'q1', '', 'sup') + D.t(65, 70, 'Q1 breaker', 'bs') + D.bush(110, 640, 40, 'sup', 'sup', '') +
+    D.brk(300, 40, 100, 'k1', 'k1', 'k1') + D.t(312, 74, 'KM1 main', 'lb', 'start') +
+    D.box(270, 100, 60, 26, 'OL', '', 'ol', 'k1') + D.w('300,126 300,150', 'k1') +
     D.box(240, 150, 200, 80, 'Motor windings', '6 terminals', 'mot', 'k1') + D.t(310, 146, 'U1 V1 W1', 'bs', 'start') + D.t(340, 246, 'U2 V2 W2', 'bs') +
-    D.brk(560, 40, 270, 'k2', 'k2', 'k2') + D.t(572, 160, 'KM2 delta', 'lb', 'start') + D.w('560,270 400,270 400,230', 'k2') +
-    D.brk(280, 230, 290, 'k3', 'k3', 'k3') + D.t(266, 262, 'KM3 star', 'lb', 'end') + D.hs('k3', `<path class="w" data-p="k3" d="M270 290h20M280 290v12M280 302l-9 8M280 302l9 8"/>`) +
-    D.box(40, 120, 130, 50, 'Timer', 'on-delay', 'tmr', '', 'alt') + D.box(40, 200, 130, 50, 'Interlock', 'KM2 ⟷ KM3', 'il', '', 'red'),
+    D.brk(560, 40, 270, 'k2', 'k2', 'k2') + D.t(548, 205, 'KM2 delta', 'lb', 'end') + D.w('560,270 400,270 400,230', 'k2') +
+    D.brk(280, 230, 290, 'k3', 'k3', 'k3') + D.t(266, 300, 'KM3 star', 'lb', 'end') + D.hs('k3', `<path class="w" data-p="k3" d="M270 290h20M280 290v12M280 302l-9 8M280 302l9 8"/>`) +
+    D.box(40, 120, 130, 50, 'Timer', 'on-delay', 'tmr', '', 'alt') + D.box(40, 200, 130, 50, 'Interlock', 'KM2 ⟷ KM3', 'il', '', 'red') +
+    D.pa('105,120 105,88 610,88 610,155 574,155', 'dash') + D.pa('40,145 25,145 25,268 266,268', 'dash') +
+    `<path class="w dsh" stroke="#dc2626" d="M170 225H228V252H266M105 250V330H600V160H574"/>` + D.t(430, 344, 'dashed = control (timer / interlock)', 'bs'),
   steps: [
     { t: 'Off', d: 'All contactors open.', live: ['sup'], open: ['k1', 'k2', 'k3'] },
     { t: 'Start in star', d: 'KM1 and KM3 close: the windings are in star, each sees phase voltage (÷ √3) – line current and torque about one third of DOL.', live: ['sup', 'k1', 'k3'], open: ['k2'] },
@@ -20,24 +23,27 @@
     k2: ['KM2 – delta contactor', 'Connects U2 V2 W2 to the supply so each winding sees line voltage.'],
     k3: ['KM3 – star contactor', 'Joins U2 V2 W2 together to make the star point during starting.'],
     mot: ['Motor with six terminals', 'Must be rated delta at the supply voltage. Overload relay often in the phase circuit – then set to FLC ÷ √3 (check the wiring diagram).'],
-    tmr: ['Timer (on-delay)', 'Set so the motor is near full speed in star. Too short: big current peak at change-over. Too long: runs in star with reduced torque and may overheat.'],
-    il: ['Mechanical + electrical interlock', 'KM2 and KM3 closed together = phase-to-phase short circuit.'] } }); };
+    tmr: ['Timer (on-delay)', 'Drops out KM3 and then allows KM2 to close (dashed). Set so the motor is near full speed in star. Too short: big current peak at change-over. Too long: runs in star with reduced torque and may overheat.'],
+    il: ['Mechanical + electrical interlock', 'KM2 and KM3 closed together = phase-to-phase short circuit. An NC auxiliary contact of each is in the coil circuit of the other (red dashed).'],
+    q1: ['Q1 – breaker / fuses', 'Short-circuit protection and isolation for the whole starter.'],
+    ol: ['Overload relay', 'Shown in the phase (delta) circuit after KM1 – then set to the phase current, motor FLC ÷ √3. Check the maker’s diagram for where it is fitted.'] } }); };
   const FIG3 = () => { const D = ETO.D; return ETO.fig({ id: 'soft', title: 'Soft starter with bypass contactor (one phase shown)', w: 720, h: 270, minw: 580,
-  svg: D.dot(40, 140) + D.t(40, 165, 'Supply', 'lb') + D.w('40,140 130,140', 'in') + D.dot(130, 140) +
+  svg: D.dot(40, 140) + D.t(40, 165, 'Supply', 'lb') + D.hbrk(40, 115, 140, 'q1', '', 'in') + D.w('115,140 130,140', 'in') + D.t(78, 118, 'breaker', 'bs') + D.dot(130, 140) +
     D.w('130,140 160,140 160,110 220,110', 'scr') + D.w('160,140 160,170 220,170', 'scr') +
-    D.hs('scr', `<path class="sym" data-p="scr" d="M222 98v24l22-12z"/><path class="w" data-p="scr" d="M246 98v24"/><path class="sym" data-p="scr" d="M244 158v24l-22-12z"/><path class="w" data-p="scr" d="M220 158v24"/>`) +
+    D.hs('scr', `<path class="sym" data-p="scr" d="M222 98v24l22-12z"/><path class="w" data-p="scr" d="M246 98v24"/><path class="sym" data-p="scr" d="M244 158v24l-22-12z"/><path class="w" data-p="scr" d="M220 158v24"/><path class="w" d="M246 120l10 10M220 160l-10-10"/>`) + D.t(262, 138, 'g', 'bs', 'start') + D.t(202, 148, 'g', 'bs', 'end') +
     D.w('246,110 310,110 310,140', 'scr') + D.w('244,170 310,170 310,140', 'scr') + D.t(320, 196, 'anti-parallel thyristors', 'bs', 'start') +
     D.w('130,140 130,50 240,50', 'byp') + D.hbrk(240, 320, 50, 'byp', 'b', 'byp') + D.w('320,50 360,50 360,140', 'byp') + D.t(280, 30, 'bypass contactor', 'bs') +
     D.w('310,140 600,140', 'out') + D.dot(360, 140) + D.mot(620, 140, 'Motor', 'mot', 'out') +
-    D.box(150, 225, 180, 40, 'Controller', 'firing angle', 'ctl', '', 'alt') + D.pa('240,225 240,186', 'dash'),
+    D.box(150, 225, 180, 40, 'Controller', 'gate pulses, built-in overload', 'ctl', '', 'alt') + D.pa('190,225 190,154 207,154', 'dash') + D.pa('290,225 290,140 260,133', 'dash'),
   steps: [
     { t: 'Starting – ramp up', d: 'The thyristors conduct for part of each half-cycle; the controller fires them earlier and earlier so the voltage rises from the initial value to full voltage over the ramp time (or holds the current limit).', live: ['in', 'scr', 'out'], open: ['b'] },
     { t: 'Running – bypassed', d: 'At the end of the ramp the bypass contactor closes; the thyristors carry no current, so less heat and loss (category AC-53b).', live: ['in', 'byp', 'out'] },
     { t: 'Soft stop', d: 'The bypass opens and the thyristors ramp the voltage down – reduces water hammer in pump systems.', live: ['in', 'scr', 'out'], open: ['b'] }],
   keys: {
-    scr: ['Anti-parallel thyristors (SCRs)', 'One pair per controlled phase. Delaying the firing angle reduces the RMS voltage – current falls with voltage, torque roughly with voltage squared.'],
+    q1: ['Breaker / fuses', 'Short-circuit protection and isolation upstream of the soft starter (semiconductor fuses where the maker requires them).'],
+    scr: ['Anti-parallel thyristors (SCRs)', 'Gate (g) pulses from the controller turn each one on. One pair per controlled phase. Delaying the firing angle reduces the RMS voltage – current falls with voltage, torque roughly with voltage squared.'],
     byp: ['Bypass contactor', 'Closes when the motor is up to speed. The frequency is never changed – a soft starter cannot control running speed.'],
-    ctl: ['Controller', 'Settings: initial voltage, ramp time, current limit, kick start, soft stop, motor FLC / overload class.'],
+    ctl: ['Controller', 'Fires the thyristor gates and usually includes the electronic motor overload. Settings: initial voltage, ramp time, current limit, kick start, soft stop, motor FLC / overload class.'],
     mot: ['Motor', 'Torque at start is reduced – make sure the load can still be accelerated.'] } }); };
   const FIG4 = () => { const D = ETO.D; return ETO.fig({ id: 'ir', title: 'Insulation resistance test of a motor winding', w: 720, h: 280, minw: 580,
   svg: D.box(400, 80, 200, 120, 'Motor', 'windings to frame', 'mot') +

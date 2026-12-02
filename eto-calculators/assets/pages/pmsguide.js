@@ -3,23 +3,27 @@
   const H = t => `<h3>${esc(t)}</h3>`;
   const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const FIG2 = () => { const D = ETO.D; return ETO.fig({ id: 'parch', title: 'PMS architecture (redundant, two sections)', w: 780, h: 330, minw: 620,
-  svg: D.box(120, 15, 150, 50, 'Operator station', 'IAS / HMI', 'hmi', '', 'alt') + D.box(400, 15, 150, 50, 'Operator station', 'IAS / HMI', 'hmi', '', 'alt') +
-    D.hs('net', `<rect class="hit" x="40" y="88" width="560" height="30"/><line class="w" x1="40" y1="95" x2="600" y2="95"/><line class="w dsh" x1="40" y1="110" x2="600" y2="110"/>`) + D.t(605, 99, 'Network A', 'bs', 'start') + D.t(605, 115, 'Network B', 'bs', 'start') +
-    D.w('195,65 195,110') + D.w('475,65 475,110') +
-    D.box(80, 145, 170, 50, 'PMS controller', 'section A', 'ctrl') + D.box(390, 145, 170, 50, 'PMS controller', 'section B', 'ctrl') + D.w('165,110 165,145') + D.w('475,110 475,145') +
-    D.box(20, 240, 120, 50, 'Genset ctrl', 'DG1', 'gc', '', 'grn') + D.box(160, 240, 120, 50, 'Genset ctrl', 'DG2', 'gc', '', 'grn') +
-    D.box(360, 240, 120, 50, 'Genset ctrl', 'DG3', 'gc', '', 'grn') + D.box(500, 240, 120, 50, 'Genset ctrl', 'DG4', 'gc', '', 'grn') +
-    D.w('165,195 165,215 80,215 80,240') + D.w('165,215 220,215 220,240') + D.w('475,195 475,215 420,215 420,240') + D.w('475,215 560,215 560,240') +
-    D.box(640, 145, 130, 50, 'Switchboard I/O', 'status / commands', 'io') + D.w('560,170 640,170') +
-    D.box(640, 240, 130, 50, '24 V DC / UPS', 'A and B supplies', 'ups', '', 'red'),
+  const FIG2 = () => { const D = ETO.D; return ETO.fig({ id: 'parch', title: 'PMS architecture (redundant, two sections)', w: 820, h: 375, minw: 660,
+  svg: D.box(170, 15, 150, 50, 'Operator station', 'IAS / HMI', 'hmi', '', 'alt') + D.box(500, 15, 150, 50, 'Operator station', 'IAS / HMI', 'hmi', '', 'alt') +
+    D.hs('net', `<rect class="hit" x="40" y="86" width="680" height="32"/><line class="w" x1="40" y1="95" x2="700" y2="95"/><line class="w dsh" x1="40" y1="110" x2="700" y2="110"/>`) + D.t(705, 99, 'Network A', 'bs', 'start') + D.t(705, 115, 'Network B', 'bs', 'start') +
+    D.w('245,65 245,110') + D.dot(245, 95) + D.dot(245, 110) + D.w('575,65 575,110') + D.dot(575, 95) + D.dot(575, 110) +
+    D.w('200,95 200,145') + D.dot(200, 95) + D.dot(200, 110) + D.w('530,95 530,145') + D.dot(530, 95) + D.dot(530, 110) +
+    D.box(150, 145, 170, 50, 'PMS controller', 'section A', 'ctrl') + D.box(480, 145, 170, 50, 'PMS controller', 'section B', 'ctrl') +
+    D.box(20, 145, 110, 50, 'Switchboard I/O', 'section A', 'io') + D.w('130,170 150,170') + D.box(690, 145, 110, 50, 'Switchboard I/O', 'section B', 'io') + D.w('650,170 690,170') +
+    D.box(60, 245, 120, 50, 'Genset ctrl', 'DG1', 'gc', '', 'grn') + D.box(190, 245, 120, 50, 'Genset ctrl', 'DG2', 'gc', '', 'grn') +
+    D.box(480, 245, 120, 50, 'Genset ctrl', 'DG3', 'gc', '', 'grn') + D.box(610, 245, 120, 50, 'Genset ctrl', 'DG4', 'gc', '', 'grn') +
+    D.w('235,195 235,220 120,220 120,245') + D.w('235,220 250,220 250,245') + D.w('565,195 565,220 540,220 540,245') + D.w('565,220 670,220 670,245') +
+    D.box(60, 320, 250, 44, '24 V DC control power A', 'UPS / battery – group A', 'upsa', '', 'red') + D.box(480, 320, 250, 44, '24 V DC control power B', 'UPS / battery – group B', 'upsb', '', 'red') +
+    `<path class="w dsh" stroke="#dc2626" d="M120 295V320M250 295V320M60 342H10V170H20M540 295V320M670 295V320M730 342H810V170H800"/>` +
+    D.t(410, 342, '– – red: 24 V supply', 'bs'),
   keys: {
     hmi: ['Operator stations (IAS / HMI)', 'Mimic, mode selection, set-points, alarms, events and trends. Several stations so one failure does not remove control.'],
     net: ['Redundant network', 'Controller-to-controller and controller-to-IAS communication, often duplicated (A / B). Loss of one network must alarm.'],
     ctrl: ['PMS controllers / PLCs', 'Plant logic: start / stop, standby, blackout recovery, load shedding, bus-tie control. One per switchboard section on redundant plants.'],
     gc: ['Genset controllers', 'One per generator: synchronising, kW / kVAr sharing, generator protection, start / stop sequence, breaker control.'],
     io: ['Switchboard I/O', 'Breaker status (open / closed / tripped / ready), close and trip commands, spring charged, bus voltage. Critical commands hardwired.'],
-    ups: ['Control power', '24 V DC to controllers and I/O from UPS or battery-backed supplies, separated per redundancy group.'] } }); };
+    upsa: ['Control power A', '24 V DC from UPS / battery group A to the section A controller, its genset controllers and I/O (red dashed). Loss must alarm.'],
+    upsb: ['Control power B', 'Separate group B supply – a failure of one 24 V system leaves the other section in control.'] } }); };
   const FIG3 = () => { const D = ETO.D; return ETO.fig({ id: 'shed', title: 'Preferential trip – shedding load in stages', w: 760, h: 250, minw: 600,
   svg: D.t(60, 70, 'Generator load', 'zn', 'start') +
     D.hs('ess', `<rect class="blk seg" data-p="ess" x="60" y="85" width="240" height="56" rx="6"/>` + D.t(180, 118, 'Essential', 'bl')) +
@@ -57,7 +61,8 @@
     { t: 'EDG feeds the ESB', d: 'The emergency generator starts automatically and connects to the ESB – SOLAS: within 45 s. Emergency services are back.', live: ['edg', 'esb', 'em'], open: ['b1', 'b2', 'b3', 'bic', 'l1', 'l2'] },
     { t: 'Standby set closes on the dead bus', d: 'PMS starts the standby set(s). The first set ready gets dead-bus closing permission and energises the main bus.', live: ['g3', 'msb', 'edg', 'esb', 'em'], open: ['b1', 'b2', 'bic', 'l1', 'l2'] },
     { t: 'Next set synchronises', d: 'Further sets are synchronised to the live bus and share load before large consumers return.', live: ['g3', 'g2', 'msb', 'edg', 'esb', 'em'], open: ['b1', 'bic', 'l1', 'l2'] },
-    { t: 'Sequential restart', d: 'Essential consumers restart first, in stages, so the sets are not overloaded; non-essential loads follow when capacity allows.', live: ['g3', 'g2', 'msb', 'ld1', 'ld2', 'edg', 'esb', 'em'], open: ['b1', 'bic'] },
+    { t: 'Essential consumers restart', d: 'Essential consumers restart first, in stages, so the sets are not overloaded. Check the load on the running sets before going further.', live: ['g3', 'g2', 'msb', 'ld1', 'edg', 'esb', 'em'], open: ['b1', 'bic', 'l2'] },
+    { t: 'Non-essential consumers', d: 'When the PMS shows enough available power (start another set if needed), non-essential consumers are reconnected.', live: ['g3', 'g2', 'msb', 'ld1', 'ld2', 'edg', 'esb', 'em'], open: ['b1', 'bic'] },
     { t: 'ESB back on the MSB', d: 'The ESB is transferred back to the main supply through the interconnector and the EDG is disconnected (then stops after its cool-down). Find the cause before resetting the tripped set.', live: ['g3', 'g2', 'msb', 'ld1', 'ld2', 'ic', 'esb', 'em'], open: ['b1', 'be'] }],
   keys: {
     g: ['Running generator', 'On line and sharing load. After a blackout it is restarted or kept as standby once the trip cause is known.'],

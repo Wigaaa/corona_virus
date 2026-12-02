@@ -23,34 +23,34 @@
     D.w('406,115 430,115') + D.hbrk(430, 500, 115, 'cont') + D.t(465, 95, 'contactors / fuse', 'bs') + D.w('500,115 520,115') +
     D.box(520, 85, 120, 60, 'Converter', 'DC ⇄ AC', 'conv', '', 'alt') + D.w('640,115 700,115') +
     D.hs('ac', `<rect class="hit" x="691" y="40" width="18" height="150"/><line class="bus" x1="700" y1="40" x2="700" y2="190"/>`) + D.t(708, 46, 'AC bus', 'zn', 'start') +
-    D.box(128, 225, 278, 50, 'BMS', 'cell voltages, temperatures, SOC, SOH, balancing', 'bms', '', 'alt') + D.pa('193,225 193,172', 'dash') + D.pa('346,225 346,192', 'dash') +
-    D.box(520, 225, 120, 50, 'EMS / PMS', 'mode & set-point', 'ems') + D.pa('406,250 518,250', 'dash') + D.t(462, 242, 'power limits', 'bs'),
+    D.box(128, 225, 278, 50, 'BMS', 'cell voltages, temperatures, SOC, SOH, balancing', 'bms', '', 'alt') + D.pa('193,172 193,223', 'dash') + D.pa('346,192 346,223', 'dash') + D.t(200, 205, 'measurements', 'bs', 'start') +
+    D.box(520, 225, 120, 50, 'EMS / PMS', 'mode & set-point', 'ems') + D.pa('406,258 518,258', 'dash') + D.t(462, 274, 'power limits', 'bs') + D.pa('406,236 465,236 465,130', 'dash') + D.t(472, 200, 'trip', 'warn', 'start') + D.pa('580,225 580,147', 'dash') + D.t(588, 196, 'set-point', 'bs', 'start'),
   keys: {
     cell: ['Cell', 'LFP: more thermally stable, lower energy density. NMC: higher energy density, lower thermal stability. Follow the maker’s limits.'],
     mod: ['Module', 'Cells in series / parallel with voltage and temperature sensing.'],
     rack: ['String / rack', 'Modules in series to reach the DC voltage. Each string has its own contactors and protection.'],
     cont: ['String contactors / fuse', 'Opened by the BMS when limits are exceeded (voltage, temperature, current, internal faults).'],
     conv: ['Bidirectional converter', 'Charges and discharges within the power limits the BMS allows.'],
-    bms: ['Battery management system', 'Cell monitoring, balancing, SOC and SOH estimation, power limits and protection.'],
-    ems: ['EMS / PMS', 'Chooses the mode – and must never plan on more power than the BMS allows.'],
+    bms: ['Battery management system', 'Receives cell voltages, temperatures and string current; opens the string contactors on a fault; sends power limits to the EMS. Cell monitoring, balancing, SOC and SOH estimation, power limits and protection.'],
+    ems: ['EMS / PMS', 'Chooses the mode and sends the power set-point to the converter – never more than the BMS allows.'],
     ac: ['AC switchboard', 'Where the battery meets the generators and consumers.'] } }); };
   const FIG4 = () => { const D = ETO.D; return ETO.fig({ id: 'hvsc', title: 'HV shore connection (IEC/IEEE 80005-1) – main parts', w: 800, h: 270, minw: 640,
   svg: D.t(200, 26, 'SHORE', 'zn') + D.t(650, 26, 'SHIP', 'zn') + `<line x1="470" y1="15" x2="470" y2="255" stroke="currentColor" stroke-dasharray="4 6" opacity=".5"/>` +
     D.box(15, 85, 105, 50, 'Shore supply', 'grid / freq. conv.', 'sup', '', 'alt') + D.w('120,110 140,110') +
     D.box(140, 85, 100, 50, 'Transformer', 'galvanic isolation', 'str', '', 'alt') + D.w('240,110 255,110') +
-    D.hbrk(255, 315, 110, 'sbk') + D.w('315,110 360,110') + D.brk(335, 110, 165, 'ses', '', '', true) + D.earth(335, 165) +
+    D.hbrk(255, 315, 110, 'sbk') + D.w('315,110 360,110') + D.dot(335, 110) + D.brk(335, 110, 165, 'ses', '', '', true) + D.earth(335, 165) +
     D.box(360, 92, 50, 36, 'Outlet', '', 'out') +
     D.hs('cab', `<path class="w thick" d="M410 110C440 110 440 160 470 160S500 110 530 110"/><rect class="hit" x="410" y="100" width="120" height="70"/>`) + D.t(470, 185, 'cable + plugs', 'bs') +
-    D.box(530, 92, 50, 36, 'Inlet', '', 'inl') + D.w('580,110 600,110') +
-    D.hbrk(600, 660, 110, 'shbk') + D.brk(680, 110, 165, 'ses', '', '', true) + D.earth(680, 165) + D.w('660,110 740,110') +
+    D.box(530, 92, 50, 36, 'Inlet', '', 'inl') + D.w('580,110 640,110') + D.dot(605, 110) +
+    D.brk(605, 110, 165, 'ses', '', '', true) + D.earth(605, 165) + D.hbrk(640, 700, 110, 'shbk') + D.w('700,110 740,110') +
     D.hs('msb', `<rect class="hit" x="731" y="50" width="18" height="140"/><line class="bus" x1="740" y1="50" x2="740" y2="190"/>`) + D.t(748, 56, 'MSB', 'zn', 'start') +
-    D.hs('pilot', `<path class="w dsh" stroke="#8b5cf6" d="M285 135V225H640V135"/><rect class="hit" x="285" y="215" width="355" height="20"/>`) + D.t(462, 245, 'safety / pilot loop through cable and plugs', 'bs') +
-    D.hs('esd', `<circle cx="285" cy="225" r="11" fill="#dc2626"/><circle cx="640" cy="225" r="11" fill="#dc2626"/>`) + D.t(285, 258, 'ESD', 'warn') + D.t(640, 258, 'ESD', 'warn'),
+    D.hs('pilot', `<path class="w dsh" stroke="#8b5cf6" d="M285 135V225H670V135"/><rect class="hit" x="285" y="215" width="385" height="20"/>`) + D.t(462, 245, 'safety / pilot loop through cable and plugs', 'bs') +
+    D.hs('esd', `<circle cx="285" cy="225" r="11" fill="#dc2626"/><circle cx="670" cy="225" r="11" fill="#dc2626"/>`) + D.t(285, 258, 'ESD', 'warn') + D.t(670, 258, 'ESD', 'warn'),
   keys: {
     sup: ['Shore supply', 'HV from the grid, with a frequency converter where grid and ship frequency differ.'],
     str: ['Shore transformer', 'Galvanic isolation for each ship connection; neutral earthed through a resistor per IEC/IEEE 80005-1.'],
     sbk: ['Shore circuit-breaker', 'Cannot close or is tripped if the safety loop is broken.'],
-    ses: ['Earthing switch', 'Interlocked: cannot close on a live circuit; the breaker cannot close while it is closed.'],
+    ses: ['Earthing switch', 'On the cable side of each breaker (shore and ship), so the connection cable can be earthed. Interlocked: it cannot close on a live circuit, and the breaker cannot close while it is closed.'],
     out: ['Shore outlet (socket)', 'Part of the shore connection point.'],
     cab: ['Connection cable and plugs', 'Flexible HV cable with pilot / control cores and earth conductor (plugs and sockets to IEC 62613). The earth is connected first and disconnected last.'],
     inl: ['Ship inlet', 'Ship-side socket / inlet for the shore cable.'],
@@ -61,23 +61,24 @@
   const FIG = () => { const D = ETO.D; return ETO.fig({ id: 'hyb', title: 'AC diesel-electric plant with battery ESS', w: 780, h: 370, minw: 600,
   svg: D.bush(50, 730, 160, 'bus', '', '') + D.t(730, 182, 'AC main switchboard', 'zn', 'end') +
     D.gen(100, 50, 'DG1', 'dg') + D.brk(100, 69, 160, 'dg') + D.gen(220, 50, 'DG2', 'dg') + D.brk(220, 69, 160, 'dg') +
-    D.brk(390, 96, 160, 'cbk') + D.box(340, 40, 100, 56, 'Converter', 'bidirectional', 'conv', '', 'grn') + D.w('440,68 470,68') + D.t(455, 60, 'DC', 'bs') +
-    D.box(470, 40, 110, 56, 'Battery ESS', '+ BMS', 'bess', '', 'grn') +
+    D.brk(390, 96, 160, 'cbk') + D.box(340, 40, 100, 56, 'Converter', 'bidirectional', 'conv', '', 'grn') + D.hbrk(440, 490, 68, 'dcb') + D.t(465, 40, 'DC', 'bs') +
+    D.box(490, 40, 100, 56, 'Battery ESS', '+ BMS', 'bess', '', 'grn') +
     D.brk(660, 96, 160, 'shore') + D.box(610, 40, 100, 56, 'Shore', 'connection', 'shore', '', 'alt') +
     D.brk(110, 160, 230, 'prop') + D.box(60, 230, 100, 46, 'Propulsion', 'drive (VFD)', 'prop') + D.w('110,276 110,302') + D.mot(110, 318, '', 'prop') +
     D.brk(260, 160, 230, 'prop') + D.box(210, 230, 100, 46, 'Thruster', 'drive', 'prop') + D.w('260,276 260,302') + D.mot(260, 318, '', 'prop') +
     D.brk(420, 160, 230, 'hotel') + D.box(370, 230, 100, 46, 'Hotel', 'loads', 'hotel') +
-    D.box(560, 240, 160, 60, 'EMS / PMS', 'chooses the mode', 'ems', '', 'alt'),
+    D.box(560, 240, 160, 60, 'EMS / PMS', 'chooses the mode', 'ems', '', 'alt') + `<polyline class="ar dash" points="600,240 600,195 175,195 175,18 100,18"/>` + D.dot(175, 18) + D.pa('100,18 100,27', 'dash') + D.pa('175,18 220,18 220,27', 'dash') + D.dot(430, 195) + D.pa('430,195 430,98', 'dash') + D.t(182, 188, 'start / stop', 'bs', 'start') + D.t(436, 186, 'set-point', 'bs', 'start'),
   keys: {
     dg: ['Diesel generators', 'Run at an efficient load point; the battery takes the peaks, so fewer sets need to be on line.'],
     bus: ['AC main switchboard', 'Generators, battery converter, shore supply and consumers all meet here.'],
-    cbk: ['ESS breaker', 'Connects the converter to the switchboard; part of the protection and isolation of the battery system.'],
+    cbk: ['ESS AC breaker', 'Connects the converter to the switchboard. The converter synchronises to the bus before this breaker closes, then runs in parallel with the generators.'],
+    dcb: ['DC breaker / disconnector', 'Between the battery and the converter – isolates and protects the DC side (the battery strings also have their own contactors and fuses).'],
     conv: ['Bidirectional converter', 'Charges the battery from the AC bus or discharges it to the bus. Controls how fast power flows in or out.'],
     bess: ['Battery ESS + BMS', 'Lithium-ion modules with a battery management system (cell voltages, temperatures, SOC, balancing, protection). Fire, ventilation and gas detection per class rules.'],
-    shore: ['Shore / charging connection', 'Plug-in hybrids charge the battery from shore; also supplies harbour load with generators stopped.'],
+    shore: ['Shore / charging connection', 'Plug-in hybrids charge the battery from shore; also supplies harbour load with generators stopped. Interlocked with the generator breakers – not paralleled with the ship’s generators unless designed for a short-time parallel (seamless) transfer.'],
     prop: ['Propulsion / thruster drives', 'Large variable-speed loads with fast steps – the battery helps cover load steps while engines ramp up.'],
     hotel: ['Hotel loads', 'Accommodation, galley, HVAC – usually through transformers.'],
-    ems: ['EMS / PMS', 'Selects the operating mode: spinning reserve, peak shaving, enhanced dynamic response, battery-only (zero-emission), harbour mode and charging.'] } }); };
+    ems: ['EMS / PMS (dashed = control)', 'Sends the power set-point to the converter and start / stop / load commands to the gensets. Selects the operating mode: spinning reserve, peak shaving, enhanced dynamic response, battery-only (zero-emission), harbour mode and charging.'] } }); };
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only. The vessel’s approved drawings, battery system and shore connection maker documentation, the class rules of the vessel’s classification society and the terminal’s own procedures always govern. Values labelled “common practice” must be confirmed with the maker / class.</p>';
 

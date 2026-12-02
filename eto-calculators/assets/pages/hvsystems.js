@@ -35,7 +35,7 @@
     D.w('149,70 200,70') + D.hbrk(200, 280, 70, 'vcb') + D.w('280,70 330,70') + `<line class="bus" x1="330" y1="40" x2="330" y2="200"/>` + D.t(338, 44, 'HV board', 'zn', 'start') +
     D.w('330,150 380,150') + D.hbrk(380, 460, 150, 'vcb') + D.w('460,150 615,150') +
     D.hs('cbct', `<ellipse class="sym" cx="510" cy="150" rx="9" ry="20"/>`) + D.t(510, 118, 'CBCT', 'bs') + D.pa('510,170 510,206', 'dash') +
-    D.box(460, 208, 100, 44, 'EF relay', '50N / 51N', 'efr', '', 'red') +
+    D.box(460, 208, 100, 44, 'EF relay', '50N / 51N', 'efr', '', 'red') + D.pa('460,230 420,230 420,166', 'dash') + D.t(414, 250, 'trip', 'warn', 'end') +
     D.mot(632, 150, 'HV motor', 'mot') +
     D.hs('flt', `<path class="flt" d="M585 128l-14 20h10l-12 22 22-26h-10l12-16z"/>`) + D.t(585, 118, 'earth fault', 'bs') +
     `<line class="hull" x1="60" y1="300" x2="680" y2="300"/>` + D.t(370, 322, 'Hull / earth', 'bs') +

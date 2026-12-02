@@ -4,7 +4,8 @@
   const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const FIG2 = () => { const D = ETO.D; return ETO.fig({ id: 'rack', title: 'Withdrawable breaker – racking positions', w: 760, h: 280, minw: 600,
-  svg: D.hs('bus', `<rect class="hit" x="631" y="60" width="18" height="170"/><line class="bus" x1="640" y1="60" x2="640" y2="230"/>`) + D.t(650, 66, 'Busbar', 'zn', 'start') + D.t(650, 226, 'Cable', 'zn', 'start') +
+  svg: D.hs('bus', `<rect class="hit" x="631" y="55" width="18" height="80"/><line class="bus" x1="640" y1="55" x2="640" y2="130"/>`) + D.t(650, 66, 'Busbar', 'zn', 'start') +
+    D.hs('cab', `<rect class="hit" x="631" y="160" width="18" height="90"/><path class="w thick" d="M640 170V250"/>`) + D.t(650, 236, 'Outgoing cable', 'zn', 'start') +
     D.hs('spout', `<rect class="hit" x="556" y="95" width="84" height="90"/><path class="w thick" d="M570 110H640M570 170H640"/>`) +
     D.hs('sock', `<rect class="blk" x="490" y="30" width="60" height="26" rx="5"/>` + D.t(520, 48, 'plug', 'bs')) +
     `<line class="w" x1="60" y1="255" x2="600" y2="255"/>` + D.t(70, 272, 'racking rail', 'bs', 'start') +
@@ -23,12 +24,13 @@
     spout: ['Fixed main contacts (spouts)', 'Connect the breaker to the busbar and the outgoing cable. The busbar side stays live with the breaker racked out.'],
     shut: ['Shutters', 'Close automatically when the breaker is racked out and cover the live spouts. Never open by hand on a live board; padlock them for isolation.'],
     sock: ['Control (secondary) plug', 'Connects closing / tripping / indication circuits. Still connected in Test, disconnected in Isolated.'],
-    bus: ['Busbar and cable side', 'Racking out isolates the feeder but the busbar remains live.'] } }); };
+    bus: ['Busbar', 'Upper spout. Stays live when the breaker is racked out.'],
+    cab: ['Outgoing cable', 'Lower spout. Connected to the busbar only through the breaker contacts.'] } }); };
   const FIG3 = () => { const D = ETO.D; return ETO.fig({ id: 'itsys', title: 'Insulated (IT) system – first and second earth fault', w: 760, h: 300, minw: 600,
   svg: D.gen(70, 115, '', 'src') + D.t(70, 80, 'Supply', 'lb') + D.w('89,115 110,85', 'ln') + D.w('89,115 110,115', 'ln') + D.w('89,115 110,145', 'ln') +
     D.hs('lines', `<rect class="hit" x="110" y="75" width="470" height="80"/>` + D.w('110,85 600,85', 'ln') + D.w('110,115 600,115', 'ln') + D.w('110,145 600,145', 'ln')) +
     D.t(120, 78, 'L1', 'bs', 'start') + D.t(120, 108, 'L2', 'bs', 'start') + D.t(120, 138, 'L3', 'bs', 'start') +
-    D.box(600, 70, 130, 90, 'Consumer', '', 'cons', 'ln') +
+    D.hs('cb', `<rect class="blk" data-p="ln" x="540" y="72" width="34" height="86" rx="5"/>`) + D.t(557, 175, 'CB', 'lb') + D.box(600, 70, 130, 90, 'Consumer', '', 'cons', 'ln') +
     D.box(240, 190, 130, 50, 'IMD', 'insulation monitor', 'imd', '', 'alt') + D.pa('305,190 305,147', 'dash') + D.w('305,240 305,270') +
     `<line class="hull" x1="40" y1="270" x2="740" y2="270"/>` + D.t(700, 290, 'Hull', 'bs') +
     `<g data-v="f1">${D.hs('f1', `<path class="flt" d="M420 92l-12 18h9l-10 20 19-24h-9l10-14z"/>`)}${D.pa('414,122 414,262', 'fp')}</g>` +
@@ -37,13 +39,14 @@
   steps: [
     { t: 'Normal', d: 'Neither the neutral nor any phase is earthed. The IMD measures insulation to the hull – no alarm.', live: ['ln'] },
     { t: 'First earth fault', d: 'L1 touches the hull. No circuit is closed, so nothing trips and the essential service keeps running – but the IMD alarms. Find and clear it quickly.', live: ['ln'], show: ['f1', 'al'] },
-    { t: 'Second fault on another phase', d: 'L3 also goes to earth: current flows L1 → hull → L3 – a phase-to-phase short circuit. The protection trips and the consumer is lost.', live: [], show: ['f1', 'f2', 'al'] }],
+    { t: 'Second fault on another phase', d: 'L3 also goes to earth: current flows L1 → hull → L3 – a phase-to-phase short circuit. The circuit-breaker trips and the consumer is lost.', live: [], show: ['f1', 'f2', 'al'] }],
   keys: {
     src: ['Supply (insulated neutral)', 'Most ship LV systems are IT systems: the star point is not earthed.'],
     lines: ['Phase conductors', 'Insulated from the hull. Their insulation resistance is what the IMD watches.'],
     cons: ['Essential consumer', 'Keeps running after a single earth fault – that is why ships use IT systems.'],
     imd: ['Insulation monitoring device (IMD)', 'Injects a small measuring signal between the system and the hull and alarms on low insulation (set points per system and maker).'],
     f1: ['First earth fault', 'Only alarms. Locate it (e.g. by sectioning or a fault locator) before a second fault happens.'],
+    cb: ['Circuit-breaker', 'Does not trip on a single earth fault (no fault current path). Trips on the short circuit caused by a second earth fault on another phase.'],
     f2: ['Second earth fault', 'On another phase it becomes a short circuit through the hull – trips, possible arcing and damage.'] } }); };
   const FIG = () => { const D = ETO.D; return ETO.fig({ id: 'sld', title: 'Main & emergency switchboard – single-line', w: 820, h: 450, minw: 600,
   svg: D.bush(40, 290, 150, 'busa') + D.bush(350, 580, 150, 'busb') + D.t(140, 140, 'MSB bus A', 'lb') + D.t(470, 140, 'MSB bus B', 'lb') +
@@ -55,7 +58,7 @@
     D.brk(260, 150, 232, 'shf') + D.box(215, 232, 90, 44, 'Shore conn.', 'panel', 'shore') +
     D.brk(410, 150, 232, 'fdr') + D.mot(410, 250, 'Pump No.2', 'dup') +
     D.brk(490, 150, 232, 'fdr') + D.box(450, 232, 80, 44, 'MCC', 'starters', 'mcc') +
-    D.brk(570, 150, 330, 'ic') + D.t(578, 300, 'Interconnector', 'lb', 'start') +
+    D.brk(570, 150, 215, 'ic') + D.w('570,215 570,262') + D.brk(570, 262, 330, 'ic2') + D.t(578, 244, 'Interconnector', 'lb', 'start') +
     D.bush(560, 790, 330, 'esb') + D.t(790, 318, 'ESB', 'zn', 'end') +
     D.gen(720, 230, 'EDG', 'edg') + D.brk(720, 249, 330, 'acb') +
     D.brk(650, 330, 392, 'fdr') + D.box(595, 392, 110, 44, 'Emergency', 'services', 'eml'),
@@ -72,6 +75,7 @@
     shore: ['Shore connection panel', 'Shore supply breaker with phase-sequence and voltage indication. Interlocked so shore and ship generators are not paralleled unless designed for it.'],
     mcc: ['Group starter panel / MCC', 'Starters for pumps, fans and compressors grouped by system.'],
     shf: ['Shore supply breaker', 'Closed only after phase sequence, voltage and frequency are checked and the ship generators are disconnected (interlock).'],
+    ic2: ['Interconnector breaker – ESB end', 'Opens on loss of main power so the EDG can close on the dead ESB; interlocked so the EDG is not paralleled with the main supply in normal service.'],
     ic: ['Interconnector (MSB → ESB)', 'Feeds the emergency switchboard from the MSB in normal service. Opens on loss of main power so the emergency generator can take the ESB.'],
     esb: ['Emergency switchboard (ESB)', 'Supplies the emergency services required by SOLAS. Fed from the MSB normally and from the emergency generator after a blackout.'],
     edg: ['Emergency generator (EDG)', 'Starts automatically on loss of main power and connects to the ESB (SOLAS: within 45 s). Not paralleled with the main supply in normal service.'],

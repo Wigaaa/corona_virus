@@ -6,15 +6,15 @@
   const FIG2 = () => { const D = ETO.D; return ETO.fig({ id: 'dc', title: 'Charger, battery and DC distribution (insulated system)', w: 780, h: 310, minw: 620,
   svg: D.dot(30, 150) + D.t(30, 175, 'AC in', 'lb') + D.w('30,150 90,150') + D.box(90, 115, 120, 70, 'Charger', 'float / boost', 'chg', '', 'grn') +
     D.hs('poles', `<rect class="hit" x="210" y="105" width="460" height="90"/><path class="w" stroke="#dc2626" d="M210 125H670"/><path class="w" d="M210 175H670"/>`) + D.t(660, 118, '+', 'lb') + D.t(660, 168, '−', 'lb') +
-    D.w('300,125 300,215') + D.w('340,175 340,215') + D.hs('bbr', `<rect class="blk" x="285" y="200" width="70" height="20" rx="4"/>`) + D.t(320, 240, 'battery breaker', 'bs') +
-    D.box(270, 245, 100, 44, 'Battery', '', 'bat', '', 'alt') + D.hs('ts', `<circle class="sym" cx="380" cy="266" r="8"/>`) + D.pa('388,266 420,266 420,298 60,298 60,170 88,170', 'dash') + D.t(430, 262, 'temp. sensor', 'bs', 'start') +
-    D.w('600,125 600,215') + D.w('640,175 640,215') + D.box(560, 215, 130, 50, 'DC distribution', '24 V consumers', 'dcdb') +
+    D.dot(300, 125) + D.dot(340, 175) + D.w('300,125 300,245') + D.w('340,175 340,245') + D.hs('bbr', `<rect class="blk" x="292" y="198" width="16" height="24" rx="3"/><rect class="blk" x="332" y="198" width="16" height="24" rx="3"/>`) + D.t(356, 214, 'breaker / fuse in each pole', 'bs', 'start') + D.t(292, 240, '+', 'bs', 'end') + D.t(348, 240, '−', 'bs', 'start') +
+    D.box(270, 245, 100, 44, 'Battery', '', 'bat', '', 'alt') + D.hs('ts', `<circle class="sym" cx="380" cy="266" r="8"/>`) + D.pa('388,266 430,266 430,298 60,298 60,170 88,170', 'dash') + D.t(438, 270, 'temp. sensor', 'bs', 'start') +
+    D.dot(600, 125) + D.dot(640, 175) + D.w('600,125 600,215') + D.w('640,175 640,215') + D.box(560, 215, 130, 50, 'DC distribution', '24 V consumers', 'dcdb') +
     D.box(450, 30, 120, 44, 'Earth-fault', 'monitor', 'imd', '', 'alt') + D.pa('480,74 480,123', 'dash') + D.pa('540,74 540,173', 'dash'),
   keys: {
     chg: ['Charger / rectifier', 'Supplies the DC load and charges the battery: float, boost (time-limited), equalise (vented lead-acid only, if the maker allows). Must cover the load plus recharge current.'],
     bat: ['Battery', 'Supplies the DC bus instantly on loss of the charger. Recharge requirement per SOLAS / class for the application.'],
     ts: ['Temperature sensor', 'On the battery, not in the charger cabinet – float voltage is reduced as battery temperature rises.'],
-    bbr: ['Battery breaker / fuse', 'Battery breaker open must alarm – otherwise the DC system looks healthy but has no back-up.'],
+    bbr: ['Battery breaker / fuses', 'One in each pole (both poles are unearthed). Battery breaker open must alarm – otherwise the DC system looks healthy but has no back-up.'],
     poles: ['Insulated DC poles', 'Neither pole earthed (IT). A single earth fault trips nothing; a second fault on the other pole is a short circuit and can operate control relays falsely.'],
     imd: ['Earth-fault monitor', 'Alarms on low insulation of either pole. Find the fault by sectioning circuits as per the maker.'],
     dcdb: ['DC distribution board', 'Feeds alarm, control, emergency and switchboard control circuits. Boost voltage must not exceed equipment limits.'] } }); };
@@ -40,25 +40,29 @@
     sb: ['Single-input consumer (B)', 'Its duplicate is fed from group A.'],
     mon: ['Monitoring', 'Loss of either feed must alarm – otherwise the redundancy is lost without anyone knowing.'] } }); };
   const FIG = () => { const D = ETO.D; return ETO.fig({ id: 'ups', title: 'Online double-conversion UPS – where the power flows', w: 800, h: 290, minw: 620,
-  svg: D.dot(70, 148) + D.t(70, 178, 'Mains in', 'lb') + D.w('70,148 70,70', 'src') + D.w('70,148 120,148', 'in') +
+  svg: D.dot(70, 148) + D.t(70, 178, 'Mains in', 'lb') + D.w('70,148 70,70', 'src') + D.hbrk(70, 120, 148, 'ib', 'bi', 'in') +
     D.box(120, 120, 110, 56, 'Rectifier', 'charger', 'rect', 'in') + D.w('230,148 310,148', 'dc') + D.dot(270, 148) +
-    D.w('270,148 270,220', 'bat') + D.box(215, 220, 110, 46, 'Battery', '', 'bat', 'bat') +
+    D.brk(270, 148, 220, 'bbk', 'bb', 'bat') + D.box(215, 220, 110, 46, 'Battery', '', 'bat', 'bat') +
     D.box(310, 120, 110, 56, 'Inverter', '', 'inv', 'dc') + D.w('420,148 470,148', 'inv') +
-    D.box(470, 120, 100, 56, 'Static switch', '', 'ss', 'inv byp') + D.w('570,148 620,148', 'ss') + D.dot(620, 148) +
+    D.box(470, 120, 100, 56, 'Static switch', '', 'ss', 'inv byp') + D.hbrk(570, 620, 148, 'ob', 'bo', 'ss') + D.dot(620, 148) +
     D.w('620,148 650,148', 'out') + D.box(650, 120, 130, 56, 'Critical load', 'IAS, PMS, DP…', 'load', 'out') +
-    D.w('70,70 520,70 520,120', 'byp') + D.t(300, 62, 'static bypass', 'bs') +
+    D.w('70,70 200,70', 'byp') + D.hbrk(200, 260, 70, 'bpb', 'bp', 'byp') + D.w('260,70 520,70 520,120', 'byp') + D.t(390, 62, 'static bypass', 'bs') +
     D.w('70,70 70,30 340,30', 'mb') + D.hbrk(340, 400, 30, 'mbb', 'mb', 'mb') + D.w('400,30 620,30 620,148', 'mb') + D.t(500, 22, 'maintenance bypass', 'bs'),
   steps: [
     { t: 'Normal (online)', d: 'Rectifier feeds the inverter and float-charges the battery; the inverter supplies the load all the time – clean, regulated output.', live: ['src', 'in', 'dc', 'bat', 'inv', 'ss', 'out'], open: ['mb'] },
     { t: 'Mains failure', d: 'The battery discharges through the inverter – no break, because the inverter was already supplying the load. Autonomy depends on battery capacity and load.', live: ['bat', 'dc', 'inv', 'ss', 'out'], open: ['mb'] },
     { t: 'Static bypass', d: 'On inverter fault or overload the static switch transfers the load to the bypass supply (normally only when in sync). The load is now on raw mains.', live: ['src', 'in', 'dc', 'bat', 'byp', 'ss', 'out'], open: ['mb'] },
-    { t: 'Maintenance bypass', d: 'Manual bypass closed and the UPS isolated for work. The load has no UPS protection – follow the maker’s switching sequence to avoid a break.', live: ['src', 'mb', 'out'], open: [] }],
+    { t: 'Maintenance bypass', d: 'Maintenance bypass closed, then the UPS input, bypass, battery and output breakers opened – the UPS is isolated for work. The load is on raw mains with no UPS protection. Follow the maker’s switching sequence to avoid a break.', live: ['src', 'mb', 'out'], open: ['bi', 'bp', 'bb', 'bo'] }],
   keys: {
     rect: ['Rectifier / charger', 'Converts AC to DC, supplies the inverter and charges the battery (float / boost).'],
     bat: ['Battery', 'Takes over instantly on mains loss. Check temperature, float voltage, and run a discharge / autonomy test as per maintenance plan.'],
     inv: ['Inverter', 'Converts DC back to AC for the load – in an online UPS it is always in the power path.'],
     ss: ['Static switch', 'Thyristor switch that transfers the load between inverter and bypass without a break.'],
     load: ['Critical load', 'IAS, PMS, DP control, F&G / ESD, navigation – loads that must not see a break.'],
+    ib: ['UPS input breaker', 'Feeds the rectifier / charger. Opened to isolate the UPS.'],
+    bpb: ['Bypass input breaker', 'Feeds the static bypass. Opened to isolate the UPS.'],
+    bbk: ['Battery breaker', 'Isolates the battery from the DC bus. Battery breaker open must alarm in service.'],
+    ob: ['UPS output breaker', 'Between the static switch and the load. Opened after the maintenance bypass is closed.'],
     mbb: ['Maintenance bypass switch', 'Manual switch to feed the load directly while the UPS is worked on. Often interlocked – follow the maker’s sequence.'] } }); };
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only – values shown are typical. The maker’s manuals, SOLAS, the flag state, class rules and the vessel’s own procedures always govern.</p>';

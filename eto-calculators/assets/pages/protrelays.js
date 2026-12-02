@@ -7,7 +7,7 @@
   svg: D.hs('prim', `<rect class="hit" x="30" y="55" width="330" height="30"/><path class="w thick" d="M30 70H360"/>`) + D.t(40, 60, 'P1', 'lb', 'start') + D.t(350, 60, 'P2', 'lb', 'end') + D.arrow(90, 50, 150, 50) + D.t(120, 40, 'primary current', 'bs') +
     D.hs('ct', `<ellipse class="sym" cx="200" cy="70" rx="14" ry="30"/>`) + D.t(200, 118, 'CT', 'lb') +
     D.t(178, 140, 'S1', 'bs', 'end') + D.t(222, 140, 'S2', 'bs', 'start') + D.w('190,98 190,190') + D.w('210,98 210,190') +
-    D.hs('link', `<rect class="hit" x="180" y="148" width="40" height="22"/><path class="w dsh" d="M190 160H210"/>`) + D.t(240, 165, 'shorting link / test block', 'bs', 'start') +
+    D.hs('link', `<rect class="hit" x="180" y="140" width="40" height="30"/><circle class="jn" cx="190" cy="162" r="3"/><circle cx="210" cy="162" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="w" d="M190 162L205 147"/>`) + D.t(222, 160, 'shorting link – open in service', 'bs', 'start') +
     D.box(140, 190, 120, 50, 'Relay / meter', 'ratio set to match', 'relay') + D.w('210,240 210,262') + D.hs('earth', D.earth(210, 262).replace('class="w"', 'class="w"'))  +
     D.t(200, 306, '⚠ never open-circuit a loaded CT', 'warn') +
     D.hs('hv', `<rect class="hit" x="430" y="55" width="330" height="30"/><path class="w thick" d="M430 70H760"/>`) + D.t(440, 60, 'busbar / line', 'bs', 'start') +
@@ -16,7 +16,7 @@
   keys: {
     prim: ['Primary conductor (P1 → P2)', 'Current through the CT. Polarity marks P1 / P2 and S1 / S2 matter for directional (32, 67), differential (87) and residual earth-fault measurement.'],
     ct: ['Current transformer', 'Ratio e.g. 1000/1 A or 1000/5 A. Protective class (5P / 10P with accuracy limit factor) or PX for differential schemes.'],
-    link: ['Shorting link / test block', 'Short the secondary before removing a relay or meter. Never leave the CT secondary open while primary current flows – dangerous high voltage.'],
+    link: ['Shorting link / test block', 'Open in normal service, so the CT current flows through the relay. Close it (short the secondary) before removing a relay or meter. Never leave the CT secondary open while primary current flows – dangerous high voltage.'],
     relay: ['Relay / meter (CT input)', 'Configured with the same ratio and secondary rating as the CT. Burden (relay + leads) must not exceed the CT rating.'],
     earth: ['Single-point earth', 'Earth the CT secondary circuit at one point only, as per the drawings.'],
     hv: ['Busbar / line', 'Voltage measured by the VT.'],
@@ -41,12 +41,12 @@
     D.hs('L', `<path class="crv c3" d="M120 30C150 110 220 140 330 150V185"/><path class="hitp" d="M120 30C150 110 220 140 330 150V185"/>`) + D.t(215, 112, 'L – long time', 'lb', 'start') +
     D.hs('S', `<path class="crv c2" d="M330 185H450"/><path class="hitp" d="M330 185H450"/>`) + D.t(390, 175, 'S – short time', 'lb') +
     D.hs('I', `<path class="crv c1" d="M450 185V245H620"/><path class="hitp" d="M450 185V245H620"/>`) + D.t(540, 236, 'I – instantaneous', 'lb') +
-    D.hs('G', `<path class="crv dsh" stroke="#8b5cf6" d="M90 160H150V235H300"/><path class="hitp" d="M90 160H150V235H300"/>`) + D.t(160, 252, 'G – ground fault', 'bs', 'start'),
+    D.hs('G', `<path class="crv dsh" stroke="#8b5cf6" d="M150 30V235H300"/><path class="hitp" d="M150 30V235H300"/>`) + D.t(225, 252, 'G – ground fault (Ig, tg)', 'bs', 'start'),
   keys: {
     L: ['L – Long time (overload)', 'Inverse-time overload protection. Settings Ir (current) and tr (time band).'],
     S: ['S – Short time', 'Short-circuit with an intentional delay so downstream breakers can clear first. Settings Isd, tsd, optional I²t.'],
     I: ['I – Instantaneous', 'High-level short-circuit, no intentional delay. Set Ii – or off where time discrimination is needed.'],
-    G: ['G – Ground fault', 'Earth fault on earthed-neutral systems. Settings Ig and tg. Not used for earth faults on insulated (IT) systems.'] } }); };
+    G: ['G – Ground fault', 'Definite time: no operation below the pick-up Ig (vertical line), then trips after the fixed delay tg (horizontal line). Earth fault on earthed-neutral systems. Settings Ig and tg. Not used for earth faults on insulated (IT) systems.'] } }); };
   const FIG = () => { const D = ETO.D; return ETO.fig({ id: 'disc', title: 'Time-graded discrimination (qualitative)', w: 790, h: 320, minw: 600,
   svg: `<path class="ax" d="M70 20V270H540"/>` + D.t(64, 30, 'time', 'bs', 'end') + D.t(540, 290, 'current (log) →', 'bs', 'end') +
     D.hs('fdr', `<path class="crv c1" d="M110 30C140 120 200 185 290 205H320V250H530"/><path class="hitp" d="M110 30C140 120 200 185 290 205H320V250H530"/>`) +
