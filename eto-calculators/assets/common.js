@@ -131,7 +131,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2026.12.5';
+  const VERSION = '2026.12.6';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -252,6 +252,29 @@
     return g;
   }
 
+  // top bar: coloured buttons + ☰ menu (Academy simulators, dark mode, print) – shared by the home page and every page
+  const WA_SUGGEST = 'https://wa.me/201067686499?text=Hi%20Wagdy%2C%20topic%20suggestion%20for%20the%20ETO%20Handbook%3A%20';
+  function topNav(page, themeId = 'theme') {
+    const ch = (k, f, e, t, ext) => `<a class="ch k-${k}" href="${ext ? f : href(f)}"${ext ? ' target="_blank" rel="noopener"' : ''} aria-label="${t}" title="${t}"><span class="e" aria-hidden="true">${e}</span><span class="t">${t}</span></a>`;
+    const mi = (f, e, t, s, ext, cls) => `<a class="mi${cls ? ' ' + cls : ''}" role="menuitem" href="${ext ? f : href(f)}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="e" aria-hidden="true">${e}</span><span>${t}${s ? `<small>${s}</small>` : ''}</span>${ext && cls !== 'm2' ? '<i aria-hidden="true">↗</i>' : ''}</a>`;
+    return `<nav class="chips" aria-label="Handbook">` +
+      ch('gl', 'glossary.html', '📖', 'Glossary') + ch('tp', 'tips.html', '💡', 'Quick tips') + ch('sg', WA_SUGGEST, '💬', 'Suggest', true) + ch('ab', 'about.html', 'ℹ️', 'About') +
+      `<details class="more"><summary class="ch mn" aria-label="Menu – Academy, dark mode${page ? ', print' : ''}" title="Menu">☰</summary><div class="menu" role="menu">` +
+      (page ? `<div class="mob">${mi('tips.html', '💡', 'Quick tips', '', false, 'm2')}${mi(WA_SUGGEST, '💬', 'Suggest a topic', 'WhatsApp', true, 'm2')}${mi('about.html', 'ℹ️', 'About / Credits', '', false, 'm2')}<hr></div>` : '') +
+      `<div class="mh">🎓 Academy – training simulators</div>` +
+      mi('https://dp.academy4eto.workers.dev/', '🛰️', 'DP Training &amp; Simulator', 'Dynamic positioning step by step', true) +
+      mi('https://jacking-sim.academy4eto.workers.dev/', '🏗️', 'Jacking Training &amp; Simulator', 'Jack-up jacking system', true) +
+      mi('https://encoders.academy4eto.workers.dev/', '⚙️', 'Encoders Training &amp; Simulator', 'Encoder types, signals, wiring', true) +
+      `<hr><button type="button" class="mi" id="${themeId}" role="menuitemcheckbox"><span class="e" aria-hidden="true">🌓</span><span>Dark mode</span><span class="sw" aria-hidden="true"></span></button>` +
+      (page ? `<button type="button" class="mi" id="print" role="menuitem"><span class="e" aria-hidden="true">🖨</span><span>Print this page<small>or save as PDF</small></span></button>` : '') +
+      `</div></details></nav>`;
+  }
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    // close the ☰ menu on outside click, on Esc and after choosing an item
+    document.addEventListener('click', e => { document.querySelectorAll('details.more[open]').forEach(d => { if (!d.contains(e.target) || e.target.closest('.mi')) d.open = false; }); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('details.more[open]').forEach(d => { d.open = false; d.querySelector('summary').focus(); }); });
+  }
+
   function skeleton(cfg) {
     const me = PAGES.find(p => p.f === cfg.file) || {};
     const k = ORDERED.indexOf(me);
@@ -262,11 +285,9 @@
     const crumb = LAYOUT === 'A' && grp ? `<div class="crumb"><b>${grp.sec === 'calc' ? '🧮 Calculators' : '📘 Guides'}</b><a href="${topicHref(grp)}" title="All pages in this topic">${esc(grp.name)}</a></div>` : lv ? `<div class="crumb"><b>Level ${me.lvl}</b>${esc(lv[0])}</div>` : '';
     return `
 <a class="skip" href="#panel">Skip to content</a>
-<header class="top"><a class="home" href="${href('index.html')}" aria-label="ETO Handbook – home"><span class="back" aria-hidden="true">◀</span><span class="logo" aria-hidden="true">📘</span><span class="txt">ETO Handbook</span></a>
+<header class="top nt pg"><a class="home" href="${href('index.html')}" aria-label="ETO Handbook – home"><span class="back" aria-hidden="true">◀</span><span class="logo" aria-hidden="true">📘</span><span class="txt">ETO Handbook</span></a>
   <label class="sr-only" for="jump">Jump to page</label><select class="jump" id="jump">${opts}</select>
-  <a class="btn" href="${href('glossary.html')}" aria-label="Glossary &amp; abbreviations" title="Glossary &amp; abbreviations">📖<span class="txt"> Glossary</span></a>
-  <button class="btn" id="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌓</button>
-  <button class="btn" id="print" type="button" aria-label="Print this page" title="Print">🖨<span class="txt"> Print</span></button></header>
+  ${topNav(true)}</header>
 <section class="hero"><div class="ico" aria-hidden="true">${cfg.icon}</div><div>${crumb}<h1>${esc(cfg.title)}</h1><p>${esc(cfg.subtitle)}</p>
   <div class="chips">${(cfg.refs || []).map(r => `<span class="chip">${esc(r)}</span>`).join('')}</div></div></section>
 <div class="layout"><nav class="tabs" id="tabs" aria-label="Sections of this page"><div class="tabs-h"><span>Sections</span><span>${cfg.calcs.length}</span></div></nav><main class="panel" id="panel" tabindex="-1"></main></div>
@@ -625,5 +646,5 @@
   // theme restore
   try { const t = localStorage.getItem('eto:theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) { /* ignore */ }
 
-  window.ETO = { slug, OWNER, VERSION, DPSIM_URL, promoDP, BUILD, COPY, PAGES, LEVELS, GROUPS, LAYOUT, S3, STD_SIZES, STD_BREAKERS, STD_FUSES, esc, fmt, R, lvl, std, rho, res, interp, vdrop, units, fmtAuto, reportHead, chart, page, start };
+  window.ETO = { topNav, slug, OWNER, VERSION, DPSIM_URL, promoDP, BUILD, COPY, PAGES, LEVELS, GROUPS, LAYOUT, S3, STD_SIZES, STD_BREAKERS, STD_FUSES, esc, fmt, R, lvl, std, rho, res, interp, vdrop, units, fmtAuto, reportHead, chart, page, start };
 })();
