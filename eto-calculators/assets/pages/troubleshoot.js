@@ -199,14 +199,14 @@
   const ZZ = (x, y, v) => v ? `<path d="M${x} ${y}l-9 6 18 8-18 8 9 6" stroke="#dc2626" stroke-width="3" fill="none"/>` : `<path d="M${x} ${y}l6-8 8 16 8-16 6 8" stroke="#dc2626" stroke-width="3" fill="none"/>`;
   const TF = {
     gen: () => { const D = ETO.D; return ETO.fig({ id: 'tgn', title: 'Brushless generator – excitation path and test points (typical)', w: 860, h: 350, minw: 680,
-      svg: D.box(20, 120, 140, 50, 'PMG', 'if fitted – feeds AVR', 'pmg') + D.pa('90,170 90,248', '') +
-        D.box(20, 250, 140, 60, 'AVR', 'fuses · LEDs', 'avr') + D.pa('160,280 218,280', '') + D.box(220, 250, 140, 60, 'Exciter field', 'stator · F+ / F−', 'exf') +
+      svg: D.box(20, 120, 140, 50, 'PMG', 'if fitted – feeds AVR', 'pmg') + D.pa('90,170 90,250', '') +
+        D.box(20, 250, 140, 60, 'AVR', 'fuses · LEDs', 'avr') + D.pa('160,280 220,280', '') + D.box(220, 250, 140, 60, 'Exciter field', 'stator · F+ / F−', 'exf') +
         D.hs('rot', `<rect x="210" y="40" width="430" height="170" rx="12" fill="none" stroke="var(--mut)" stroke-dasharray="6 4"/>`) + D.t(224, 62, 'ROTOR – turns with the engine', 'zn', 'start') +
-        D.pa('290,250 290,162', '') + D.t(298, 232, 'induces', 'bs', 'start') +
-        D.box(230, 110, 120, 50, 'Exciter armature', 'AC', 'exa') + D.pa('350,135 378,135', '') + D.box(380, 110, 110, 50, 'Rotating diodes', '+ varistor', 'rd') + D.pa('490,135 518,135', '') +
-        D.box(520, 110, 100, 50, 'Main field', 'DC', 'mf') + D.pa('620,135 668,135', '') + D.t(644, 124, 'induces', 'bs') +
-        D.box(670, 110, 160, 50, 'Main stator', 'output windings', 'ms') + D.pa('750,160 750,248', '') + D.box(670, 250, 160, 60, 'Terminals', 'U · V · W → breaker', 'term') +
-        D.pa('750,310 750,334 90,334 90,312', 'dash') + D.t(420, 328, 'voltage sensing', 'bs') +
+        D.pa('290,250 290,160', '') + D.t(298, 232, 'induces', 'bs', 'start') +
+        D.box(230, 110, 120, 50, 'Exciter armature', 'AC', 'exa') + D.pa('350,135 380,135', '') + D.box(380, 110, 110, 50, 'Rotating diodes', '+ varistor', 'rd') + D.pa('490,135 520,135', '') +
+        D.box(520, 110, 100, 50, 'Main field', 'DC', 'mf') + D.pa('620,135 670,135', '') + D.t(644, 124, 'induces', 'bs') +
+        D.box(670, 110, 160, 50, 'Main stator', 'output windings', 'ms') + D.pa('750,160 750,250', '') + D.box(670, 250, 160, 60, 'Terminals', 'U · V · W → breaker', 'term') +
+        D.pa('750,310 750,334 90,334 90,310', 'dash') + D.t(420, 328, 'voltage sensing', 'bs') +
         TP(D, 656, 280, 1, 't1') + TP(D, 60, 226, 2, 't2') + TP(D, 190, 262, 3, 't3') + TP(D, 846, 280, 4, 't4') + TP(D, 435, 96, 5, 't5') + TP(D, 374, 280, 6, 't6'),
       keys: {
         t1: ['① Speed / frequency', 'Check first that the engine runs at rated speed – frequency rated ±0.5 % steady state.'],
@@ -225,15 +225,15 @@
         ms: ['Main stator', 'Output windings. Earth fault: stator IR (corrected) > (kV + 1) MΩ, PI ≥ 2.'],
         term: ['Generator terminals', 'Live whenever the engine turns with excitation. Lock out the engine start AND the generator breaker; beware of residual magnetism and PMG output.'] } }); },
 
-    swbd: () => { const D = ETO.D; const cs = [['racked in', 'service position', 'rk'], ['spring', 'charged', 'sp'], ['UV release', 'energised', 'uv'], ['no shunt', 'trip active', 'st'], ['trip unit', 'reset · ready', 'tu'], ['interlocks', 'bus-tie · shore', 'il']];
-      const xs = cs.map((c, i) => 220 + i * 80), seg = [170, ...xs.flatMap(x => [x - 6, x + 6]), 700];
+    swbd: () => { const D = ETO.D; const cs = [['racked in', 'service position', 'rk'], ['spring', 'charged', 'sp'], ['UV release', 'energised', 'uv'], ['no shunt', 'trip active', 'st'], ['trip unit', 'reset · ready', 'tu'], ['interlocks', 'bus-tie · shore', 'il'], ['anti-pump', 'not latched', 'ap']];
+      const xs = cs.map((c, i) => 214 + i * 80), seg = [170, ...xs.flatMap(x => [x - 6, x + 6]), 740];
       return ETO.fig({ id: 'tsw', title: 'ACB will not close – every condition in the closing chain must be true (typical)', w: 860, h: 290, minw: 680,
       svg: D.box(20, 90, 150, 60, 'Close command', 'PMS · synchroniser · local', 'cmd') +
         seg.filter((_, i) => i % 2 === 0).map((a, i) => D.w(`${a},120 ${seg[i * 2 + 1]},120`)).join('') +
         cs.map((c, i) => D.ct(xs[i], 120, c[2], c[0]) + D.t(xs[i], 166, c[1], 'bs')).join('') +
-        D.box(700, 90, 140, 60, 'Closing coil', 'supply on close', 'cc') +
-        D.box(240, 220, 160, 50, 'Charging motor', 'limit switch · supply', 'cm') + D.pa('300,220 300,178', '') +
-        TP(D, 300, 82, 1, 't1') + TP(D, 380, 82, 2, 't2') + TP(D, 540, 82, 3, 't3') + TP(D, 620, 82, 4, 't4') + TP(D, 770, 74, 5, 't5'),
+        D.box(740, 90, 110, 60, 'Closing coil', 'supply on close', 'cc') +
+        D.box(234, 220, 160, 50, 'Charging motor', 'limit switch · supply', 'cm') + D.pa('294,220 294,178', '') +
+        TP(D, 294, 82, 1, 't1') + TP(D, 374, 82, 2, 't2') + TP(D, 534, 82, 3, 't3') + TP(D, 614, 82, 4, 't4') + TP(D, 795, 74, 5, 't5'),
       keys: {
         t1: ['① “Spring charged” / “ready to close”', 'Check these indicators first – they show most of the chain.'],
         t2: ['② UV coil voltage', 'Rated ±10 %. An under-voltage release that is not energised holds the breaker open.'],
@@ -244,9 +244,10 @@
         rk: ['Racked in', 'Breaker not fully racked in (test / disconnected position) will not close.'],
         sp: ['Closing spring charged', 'Charged by the motor; check the motor, limit switch and supply.'],
         uv: ['Under-voltage release', 'Must be energised before the breaker can close.'],
-        st: ['Shunt trip', 'Permanently energised by a protection relay / trip circuit → breaker trips free.'],
+        st: ['Shunt trip', 'Held energised by a standing trip signal (protection relay / trip circuit) → the breaker trips free as soon as it closes.'],
         tu: ['Trip unit', 'After a protection trip it must be reset before the breaker is ready.'],
         il: ['Interlocks', 'Bus-tie, shore and generator interlocks; PMS / synchroniser permissives.'],
+        ap: ['Anti-pump relay', 'Lets the breaker close only once per close command. If the breaker trips while the close command is still held, it blocks a second close until the command is released – so the breaker cannot close and trip repeatedly. A held or stuck close command (PMS, synchroniser, push-button) therefore shows as “will not close” after a trip: remove the command, then close again.'],
         cc: ['Closing coil', 'Releases the charged spring. Failed coil → no close although every condition is made.'],
         cm: ['Spring-charging motor', 'Runs and stops at the limit switch. Racked-out ACBs still have charged springs – discharge before handling.'] } }); },
 
@@ -259,7 +260,7 @@
         D.ct(680, 150, 'il', 'Interlocks') + D.w('686,150 744,150') + D.ct(750, 150, 'olc', 'OL', true) + D.w('756,150 796,150') +
         D.hs('coil', `<circle class="sym" cx="810" cy="150" r="14"/>` + D.t(810, 155, 'K', 'lb')) + D.t(810, 186, 'coil', 'bs') +
         D.w('824,150 840,150 840,270 340,270 340,104') + D.w('570,150 570,200 594,200') + D.ct(600, 200, 'sl', 'K aux') + D.w('606,200 630,200 630,150') +
-        TP(D, 60, 216, 1, 't1') + TP(D, 152, 116, 2, 't2') + TP(D, 810, 120, 3, 't3') + TP(D, 495, 118, 4, 't4') + TP(D, 152, 184, 5, 't5') + TP(D, 152, 290, 6, 't6'),
+        TP(D, 60, 216, 1, 't1') + TP(D, 152, 54, 2, 't2') + TP(D, 810, 120, 3, 't3') + TP(D, 495, 118, 4, 't4') + TP(D, 152, 184, 5, 't5') + TP(D, 152, 290, 6, 't6'),
       keys: {
         t1: ['① Alarm / fault history', 'On the starter, PLC and VFD. Overload relay tripped and not reset?'],
         t2: ['② Incoming voltage – line side', 'All three phases L1-L2 / L2-L3 / L3-L1: nominal ±10 %, balanced within 1–2 %.'],
@@ -312,7 +313,7 @@
         D.w('80,110 80,50 388,50', 'mv2') + D.hs('msw', `<rect class="hit" x="384" y="30" width="32" height="28"/><circle class="jn" cx="388" cy="50" r="3"/><circle class="jn" cx="412" cy="50" r="3"/>` +
           `<g data-v="mo"><line class="w" x1="388" y1="50" x2="410" y2="36"/></g><g data-v="mc">` + D.w('388,50 412,50', 'mbp') + `</g>`) +
         D.w('412,50 700,50 700,180', 'mbp') + D.t(400, 26, 'maintenance bypass switch', 'bs') +
-        `<g data-v="x"><path d="M44 173l14 14M58 173l-14 14" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>` + D.pa('322,236 322,208', 'c2') + D.t(310, 308, 'discharging', 'warn') + `</g>` +
+        `<g data-v="x"><path d="M44 173l14 14M58 173l-14 14" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>` + D.pa('322,240 322,182', 'c2') + D.t(310, 308, 'discharging', 'warn') + `</g>` +
         `<g data-v="sb">` + D.t(440, 228, 'inverter overload / fault', 'warn') + `</g>`,
       steps: [
         { t: 'Normal – double conversion', d: 'Mains → rectifier / charger → DC → inverter → static switch → load. The charger keeps the battery charged.', live: ['m', 'in', 'dc', 'bt', 'inv', 'ss', 'out', 'ld'], show: ['mo'] },
@@ -329,7 +330,7 @@
 
     batt: () => { const D = ETO.D; const fd = [[470, 'solenoids'], [610, 'relays · sensors'], [750, 'deck JBs']];
       return ETO.fig({ id: 'tbe', title: 'DC earth fault – read which pole, then isolate feeders one at a time (24 V example)', w: 860, h: 314, minw: 680,
-      svg: D.box(20, 110, 110, 100, 'Battery /', 'charger 24 V DC', 'src') + D.w('75,110 75,70', 'pp') + D.bus(75, 820, 70, 'pp', '+ 24 V') + D.w('75,210 75,250', 'nn') + D.bus(75, 820, 250, 'nn') + D.t(75, 272, '0 V (−)', 'lb', 'start') +
+      svg: D.box(20, 110, 110, 100, 'Battery /', 'charger 24 V DC', 'src') + D.w('75,110 75,70', 'pp') + D.bus(75, 820, 70, 'pp', '+ 24 V') + D.w('75,210 75,250', 'nn') + D.bus(75, 820, 250, 'nn') + D.t(75, 272, '− / 0 V common', 'lb', 'start') +
         D.dot(220, 70) + D.w('220,70 220,90') + D.res(220, 90, 140, 'efd') + D.w('220,140 220,180') + D.dot(220, 160) + D.res(220, 180, 230, 'efd') + D.w('220,230 220,250') + D.dot(220, 250) +
         D.w('220,160 264,160') + D.hs('efm', `<circle class="sym" cx="280" cy="160" r="16"/>` + D.t(280, 164, 'EF', 'bs')) + D.w('280,176 280,196') + D.earth(280, 196) +
         fd.map((f, i) => D.dot(f[0], 70) + D.brk(f[0], 70, 120, 'fb', 'F' + (i + 1), 'f' + (i + 1)) + D.w(`${f[0]},120 ${f[0]},150`, 'f' + (i + 1)) + D.box(f[0] - 45, 150, 90, 50, 'Feeder ' + (i + 1), f[1], 'fd', 'f' + (i + 1)) + D.w(`${f[0]},200 ${f[0]},250`, 'f' + (i + 1)) + D.dot(f[0], 250)).join('') +
