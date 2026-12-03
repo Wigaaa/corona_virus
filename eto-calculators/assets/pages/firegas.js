@@ -5,6 +5,137 @@
   const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const NOTE = '<p>Set-points, intervals and actions shown are typical industry values. The installation’s Cause &amp; Effect charts, Safety Requirement Specification, maker manuals and class / flag requirements always govern.</p>';
 
+  const NF1 = () => { const D = ETO.D; const ins = [['Fire detectors', 'flame · heat · smoke', 'fd'], ['Gas detectors', '4–20 mA · point / open-path', 'gd'], ['Manual call points', 'break-glass · Ex outdoors', 'mcp'], ['Fire alarm panel', 'addressable loops', 'fap']];
+const outs = [['PA / GA, beacons', 'alarm tones · muster', 'pa'], ['ESD system', 'shutdown level', 'esd'], ['HVAC', 'dampers close · fans stop', 'hv'], ['Ignition-source control', 'trip non-Ex / non-essential', 'isc'], ['Deluge / fire pumps', 'water mist · foam', 'dl'], ['Gaseous release', 'CO₂ / clean agent', 'gr']];
+return ETO.fig({ id: 'fov', title: 'Fire & Gas system – inputs, logic and protective actions (typical)', w: 860, h: 330, minw: 680,
+  svg: ins.map((b, i) => D.box(20, 50 + i * 64, 180, 48, b[0], b[1], b[2]) + D.w(`200,${74 + i * 64} 290,${74 + i * 64}`, '', 'dsh')).join('') +
+    D.w('290,74 290,266', '', 'dsh') + D.dot(290, 138) + D.dot(290, 202) + D.dot(290, 175) + D.pa('290,175 348,175', 'dash') +
+    D.box(350, 40, 160, 44, 'F&G HMI', 'CCR · inhibits · overrides', 'hmi') + `<polyline class="ar dash" points="430,84 430,130"/>` +
+    D.box(350, 130, 160, 90, 'F&G logic solver', 'SIL · redundant', 'lg') + D.t(430, 206, 'voting · C&E', 'bs') +
+    D.w('430,220 430,270') + D.box(350, 270, 160, 44, 'UPS / 24 V DC', 'main + emergency source', 'ups') +
+    D.w('510,175 560,175', '', 'dsh') + D.w('560,48 560,278', '', 'dsh') + D.dot(560, 175) +
+    outs.map((b, i) => (i && i < 5 ? D.dot(560, 48 + i * 46) : '') + D.pa(`560,${48 + i * 46} 598,${48 + i * 46}`, 'dash') + D.box(600, 28 + i * 46, 240, 40, b[0], b[1], b[2])).join(''),
+  keys: {
+    fd: ['Fire detectors', 'Flame (IR3 / UV-IR), smoke and heat detectors in process areas and technical rooms.'],
+    gd: ['Gas detectors', 'Point and open-path flammable gas, H₂S, O₂ deficiency, ultrasonic – 4–20 mA to the F&G logic analogue inputs.'],
+    mcp: ['Manual call points (MAC / MCP)', 'A person raises a fire alarm – break-glass / push-button, Ex-certified outdoors.'],
+    fap: ['Fire alarm panel', 'Addressable fire-detection loops in accommodation and technical rooms (EN 54 / approved panel), interfaced to the F&G logic.'],
+    lg: ['F&G logic solver', 'Reads the inputs, applies voting and the Cause & Effect, drives the outputs. SIL-rated safety PLC, often with dual / triple redundant CPUs and I/O.'],
+    hmi: ['Operator interface', 'Mimic / matrix, alarm list, inhibit and override handling – F&G HMI in the CCR, repeater on the bridge / ECR.'],
+    ups: ['Power supply', 'Uninterruptible supply from the main and emergency sources – dual UPS / 24 V DC with battery back-up.'],
+    pa: ['PA / GA and beacons', 'General alarm, muster and abandon signals.'],
+    esd: ['ESD system', 'Confirmed gas or fire initiates the defined ESD level.'],
+    hv: ['HVAC', 'Gas at an air inlet trips fans and closes fire / gas-tight dampers; fire in a room closes its dampers.'],
+    isc: ['Ignition-source control', 'Confirmed gas trips non-Ex / non-essential electrical equipment in the affected area (sometimes the whole unit).'],
+    dl: ['Fire-water', 'Fire pumps start, deluge / water-mist valves open in the affected fire area.'],
+    gr: ['Gaseous release', 'CO₂ or clean agent in protected rooms – with pre-discharge alarm, delay and lock-out for maintenance.'] } }); };
+  const NF2 = () => { const D = ETO.D; const det = (x, y, n) => D.hs('gd', `<circle class="sym" cx="${x}" cy="${y}" r="16"/>` + D.t(x, y + 4, 'GD', 'bs')) + D.t(x, y + 36, n, 'lb');
+const red = (x, y) => `<circle cx="${x}" cy="${y}" r="20" fill="none" stroke="#dc2626" stroke-width="3"/>`;
+const X = (x, y) => `<path d="M${x - 9} ${y - 9}l18 18M${x + 9} ${y - 9}l-18 18" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>`;
+const cl = (cx, cy, rx, ry) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="color-mix(in srgb,#f59e0b 28%,transparent)" stroke="#d97706" stroke-dasharray="4 3"/>`;
+return ETO.fig({ id: 'fvt', title: 'Gas detection voting – 1ooN alarm, 2ooN confirmed (typical)', w: 860, h: 320, minw: 680,
+  svg: D.hs('ar', `<rect x="20" y="40" width="360" height="260" rx="10" fill="color-mix(in srgb,#f59e0b 6%,var(--card))" stroke="var(--mut)" stroke-dasharray="6 4"/>`) + D.t(34, 62, 'PROCESS AREA – one voting group', 'zn', 'start') +
+    `<g data-v="c1">${cl(110, 130, 60, 40)}</g><g data-v="c2">${cl(150, 160, 110, 80)}</g>` +
+    D.w('90,94 90,76 420,76', '', 'dsh') + D.w('326,110 420,110', '', 'dsh') + D.w('216,200 420,200', '', 'dsh') + D.w('420,76 420,200', '', 'dsh') + D.dot(420, 110) + D.dot(420, 170) +
+    det(90, 110, 'GD1') + det(200, 200, 'GD2') + det(310, 110, 'GD3') + D.pa('420,170 468,170', 'dash') +
+    D.box(470, 130, 140, 80, 'F&G logic', 'voting · C&E', 'lg') +
+    D.pa('610,150 634,150 634,75 658,75', 'dash') + D.t(628, 118, '1ooN', 'lb', 'end') + D.box(660, 50, 180, 50, 'Alarm', 'CCR · beacons', 'al') +
+    D.pa('610,190 634,190 634,230 658,230', 'dash') + D.t(628, 228, '2ooN', 'lb', 'end') + D.box(660, 200, 180, 60, 'Executive actions', 'ESD · ISC · deluge · HVAC', 'ex') +
+    `<g data-v="h">` + D.t(200, 284, 'all detectors at zero (4 mA)', 'lb') + `</g>` +
+    `<g data-v="a1">${red(90, 110)}</g><g data-v="a2">${red(200, 200)}</g>` +
+    `<g data-v="f3">${X(310, 110)}` + D.t(310, 168, 'fault', 'warn') + `</g>` +
+    `<g data-v="oa"><rect x="660" y="50" width="180" height="50" rx="9" fill="none" stroke="#dc2626" stroke-width="3"/>` + D.t(750, 120, 'ALARM', 'warn') + `</g>` +
+    `<g data-v="ox"><rect x="660" y="200" width="180" height="60" rx="9" fill="none" stroke="#dc2626" stroke-width="3"/>` + D.t(750, 282, 'CONFIRMED – actions run', 'warn') + `</g>`,
+  steps: [
+    { t: 'Healthy', d: 'All detectors of the voting group read zero.', show: ['h'] },
+    { t: 'One detector in alarm (1ooN)', d: 'Any one detector raises an alarm and usually low-level actions (alarm, beacons, start of fans) – no executive action yet.', show: ['c1', 'a1', 'oa'] },
+    { t: 'Second detector – confirmed (2ooN)', d: 'Two detectors in the same area confirm the fire / gas → executive actions: ESD, ignition-source isolation, deluge, gaseous release, HVAC.', show: ['c2', 'a1', 'a2', 'oa', 'ox'] },
+    { t: 'Faulty detector counts as a vote', d: 'Where configured (degraded voting), a detector fault counts as a vote so a failed detector does not leave the area unprotected – here one alarm plus one fault confirms. Know how your system treats faults and inhibits.', show: ['c1', 'a1', 'f3', 'oa', 'ox'] }],
+  keys: {
+    ar: ['Voting group', 'Detectors covering the same area, voted together in the C&E.'],
+    gd: ['Gas detector', 'Point gas detector, 4–20 mA to the F&G logic. Different detector types are often combined (e.g. one flame + one heat) to reduce false trips.'],
+    lg: ['F&G logic', 'Applies the voting and the Cause & Effect chart.'],
+    al: ['Alarm (1ooN)', 'Any one detector: alarm and usually low-level actions.'],
+    ex: ['Executive actions (2ooN)', 'Confirmed fire / gas: ESD, ignition-source isolation, deluge, gaseous release.'] } }); };
+  const NF3 = () => { const D = ETO.D; const X = m => 60 + m * 34.545;
+const band = (a, b, c, k) => D.hs(k, `<rect x="${X(a)}" y="120" width="${X(b) - X(a)}" height="40" fill="${c}" opacity=".6"/>`);
+const ld = p => `<polyline class="ar" points="${p}"/>`;
+const tk = Array.from({ length: 23 }, (_, m) => `<line x1="${X(m)}" y1="112" x2="${X(m)}" y2="120" stroke="var(--ink-2)"/>` + (m % 2 ? '' : D.t(X(m), 106, m, 'bs'))).join('');
+return ETO.fig({ id: 'fma', title: '4–20 mA detector signal – status codes (typical, vendor-specific)', w: 860, h: 344, minw: 680,
+  svg: D.t(474, 56, 'gas detector example', 'bs') + D.w(`${X(4)},86 ${X(20)},86`) + `<path class="w" d="M${X(4)} 80v12M${X(12)} 80v12M${X(20)} 80v12"/>` +
+    D.t(X(4), 74, '0 % LEL', 'bs') + D.t(X(12), 74, '50 % LEL', 'bs') + D.t(X(20), 74, '100 % LEL', 'bs') +
+    tk + D.t(836, 106, 'mA', 'bs', 'start') +
+    band(0, 1.5, '#dc2626', 'flt') + band(1.5, 2, '#f59e0b', 'inh') + band(2, 3, '#fbbf24', 'bb') + band(4, 20, '#16a34a', 'mv') + band(20.5, 22, '#dc2626', 'ov') +
+    `<rect x="60" y="120" width="760" height="40" fill="none" stroke="var(--ink-2)" stroke-width="1.5"/>` + D.t(X(12), 145, '4–20 mA – measured value', 'lb') +
+    D.hs('zero', `<line x1="${X(4)}" y1="114" x2="${X(4)}" y2="166" stroke="var(--ink)" stroke-width="3"/>`) +
+    D.hs('open', ld('60,160 60,300 220,300') + D.t(226, 304, '0 mA – loop open / power lost', 'bs', 'start')) +
+    D.hs('flt', ld('86,160 86,270 220,270') + D.t(226, 274, '< 1–2 mA – detector fault', 'bs', 'start')) +
+    D.hs('inh', ld('120,160 120,240 220,240') + D.t(226, 244, '≈ 1.5–2 mA – inhibit / calibration mode', 'bs', 'start')) +
+    D.hs('bb', ld('146,160 146,210 220,210') + D.t(226, 214, '≈ 2–3 mA – beam block (open-path) / dirty optics', 'bs', 'start')) +
+    D.hs('zero', ld('198,166 198,180 220,180') + D.t(226, 184, '4 mA – zero (no gas / no fire)', 'bs', 'start')) +
+    D.hs('ov', ld('794,160 794,214') + D.t(840, 232, '> 20.5–21 mA – over-range / fault', 'bs', 'end')) +
+    D.t(20, 334, 'Codes are vendor-specific – check the detector manual and the logic solver configuration.', 'bs', 'start'),
+  keys: {
+    open: ['0 mA', 'Loop open or power lost.'],
+    flt: ['Detector fault', 'Below about 1–2 mA (vendor-specific).'],
+    inh: ['Inhibit / calibration mode', 'About 1.5–2 mA on many detectors – the logic solver must not treat it as zero gas.'],
+    bb: ['Beam block / dirty optics', 'About 2–3 mA – open-path beam blocked or optics need cleaning.'],
+    zero: ['4 mA – zero', 'No gas / no fire. Gas detector example: 4 mA = 0 % LEL.'],
+    mv: ['4–20 mA – measured value', 'Gas detector example: 0–100 % LEL across 4–20 mA, so 12 mA = 50 % LEL.'],
+    ov: ['Over-range / fault', 'Above about 20.5–21 mA.'] } }); };
+  const NF4 = () => { const D = ETO.D; const dev = (x, y) => D.hs('dev', `<circle class="sym" cx="${x}" cy="${y}" r="12"/>`);
+const iso = (x, y) => D.hs('sci', `<rect class="sym" x="${x - 11}" y="${y - 8}" width="22" height="16" rx="3"/>`);
+const red = (x, y) => `<rect x="${x - 13}" y="${y - 10}" width="26" height="20" rx="4" fill="none" stroke="#dc2626" stroke-width="3"/>`;
+const X = (x, y) => `<path d="M${x - 8} ${y - 8}l16 16M${x + 8} ${y - 8}l-16 16" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>`;
+const cd = x => D.w(`${x},160 ${x},173`) + D.hs('cdet', `<circle class="sym" cx="${x}" cy="185" r="12"/>`) + D.w(`${x},197 ${x},210`) + D.dot(x, 160) + D.dot(x, 210);
+return ETO.fig({ id: 'flp', title: 'Fire detection wiring – addressable loop and conventional zone (typical)', w: 860, h: 372, minw: 680,
+  svg: D.t(20, 30, 'ADDRESSABLE LOOP (CLASS A)', 'zn', 'start') + D.t(460, 30, 'CONVENTIONAL ZONE', 'zn', 'start') +
+    D.box(20, 150, 100, 70, 'Fire panel', 'loop card', 'fp1') +
+    D.w('120,165 150,165 150,60 400,60 400,300 150,300 150,205 120,205') +
+    `<g data-v="sc0">` + D.w('241,60 329,60', '', 'fp thick') + `</g>` +
+    dev(190, 60) + iso(230, 60) + dev(285, 60) + iso(340, 60) + dev(375, 60) + dev(330, 300) + iso(275, 300) + dev(220, 300) +
+    D.t(220, 340, 'device', 'bs') + D.t(275, 340, 'isolator', 'bs') +
+    D.box(460, 140, 100, 90, 'Panel', 'zone input', 'fp2') + D.w('560,160 810,160') + D.w('560,210 810,210') + D.t(574, 152, '+', 'lb') + D.t(574, 228, '−', 'lb') +
+    cd(620) + cd(690) + cd(760) + D.t(690, 236, 'detectors in parallel', 'bs') +
+    D.w('810,160 810,170') + D.res(810, 170, 200, 'eol', 'EOL') + D.w('810,200 810,210') +
+    `<g data-v="n">` + D.pa('160,40 390,40', 'c1') + D.t(210, 362, 'devices polled; return end monitored', 'lb') + `</g>` +
+    `<g data-v="br">` + X(318, 60) + D.pa('160,40 300,40', 'c1') + D.pa('160,320 412,320 412,40 336,40', 'c1') + D.t(210, 362, 'break: fed from both ends – no device lost', 'warn') + `</g>` +
+    `<g data-v="sc">` + `<path d="M305 46l10 8-8 4 10 8" stroke="#dc2626" stroke-width="3" fill="none"/>` + red(230, 60) + red(340, 60) + `<circle cx="285" cy="60" r="15" fill="none" stroke="#dc2626" stroke-width="3"/>` + D.t(210, 362, 'short: isolators open – only this section lost', 'warn') + `</g>` +
+    `<g data-v="ca">` + `<circle cx="690" cy="185" r="16" fill="none" stroke="#dc2626" stroke-width="3"/>` + D.t(650, 290, 'detector operates → current ↑ → ALARM', 'warn') + `</g>` +
+    `<g data-v="co">` + X(740, 160) + D.t(650, 290, 'open circuit → no EOL current → FAULT', 'warn') + `</g>`,
+  steps: [
+    { t: 'Addressable loop – normal', d: 'Every device has an address. The loop runs out and back (Class A): the panel polls the devices and monitors the return end.', show: ['n'] },
+    { t: 'Cable break', d: 'The panel feeds the loop from both ends – every device still works; a fault is raised.', show: ['br'] },
+    { t: 'Short circuit', d: 'The short-circuit isolators on each side of the short open, so a single fault loses only the small section between them.', show: ['sc0', 'sc'] },
+    { t: 'Conventional zone – alarm', d: 'Detectors are in parallel with an end-of-line (EOL) resistor; the panel monitors the line current. A detector in alarm draws a high current → alarm (short / high current = alarm or fault, panel-dependent).', show: ['ca'] },
+    { t: 'Conventional zone – open circuit', d: 'The EOL current is lost → fault. Detectors beyond the break cannot raise an alarm until it is repaired.', show: ['co'] }],
+  keys: {
+    fp1: ['Fire panel – loop card', 'Addressable loop controller; both loop ends are terminated at the panel.'],
+    dev: ['Addressable device', 'Detector, call point or module – each with its own address.'],
+    sci: ['Short-circuit isolator', 'Opens on a short so only the section between two isolators is lost.'],
+    fp2: ['Conventional zone input', 'Monitors the line current: open circuit = fault, short / high current = alarm or fault.'],
+    cdet: ['Conventional detector', 'Connected in parallel across the zone pair.'],
+    eol: ['End-of-line resistor', 'Lets the panel see a healthy line; must be at the last device.'] } }); };
+  const NF5 = () => { const D = ETO.D; const gd = (x, y, k) => D.hs(k, `<circle class="sym" cx="${x}" cy="${y}" r="14"/>` + D.t(x, y + 4, 'GD', 'bs'));
+return ETO.fig({ id: 'fgp', title: 'Gas detector placement – light gas high, heavy gas low (typical)', w: 860, h: 350, minw: 680,
+  svg: D.hs('mod', `<rect x="40" y="40" width="520" height="290" rx="6" fill="var(--card)" stroke="var(--ink-2)" stroke-width="2"/>`) + D.t(54, 62, 'ENCLOSED MODULE', 'zn', 'start') +
+    `<ellipse cx="300" cy="78" rx="150" ry="24" fill="color-mix(in srgb,#f59e0b 24%,transparent)" stroke="#d97706" stroke-dasharray="4 3"/>` +
+    `<ellipse cx="300" cy="316" rx="170" ry="12" fill="color-mix(in srgb,#f59e0b 30%,transparent)" stroke="#d97706" stroke-dasharray="4 3"/>` +
+    D.w('140,200 460,200', '', 'thick') + D.hs('lk', `<rect class="hit" x="284" y="184" width="32" height="32"/><path class="w" d="M296 188v24M304 188v24"/>`) + D.t(300, 230, 'leak source', 'bs') +
+    D.pa('288,186 288,108', 'c2') + D.t(170, 120, 'light gas rises', 'lb') + D.t(170, 136, 'methane, hydrogen', 'bs') +
+    D.pa('312,214 312,298', 'c2') + D.t(430, 262, 'heavy gas sinks', 'lb') + D.t(430, 278, 'propane, H₂S, condensate vapour', 'bs') +
+    D.w('440,40 440,60') + gd(440, 74, 'hi') + D.t(440, 110, 'detector high', 'bs') +
+    D.w('150,310 150,330') + gd(150, 296, 'lo') + D.t(150, 268, 'detector low', 'bs') +
+    `<path class="w" d="M562 72H760M562 108H760"/>` + D.pa('840,90 706,90', 'c3') + D.pa('674,90 566,90', 'c3') + gd(690, 90, 'ai') +
+    D.t(842, 66, 'outside air', 'bs', 'end') + D.t(660, 60, 'HVAC air inlet', 'lb') + D.t(700, 132, 'gas here → fans stop, dampers close', 'bs') +
+    D.hs('ds', `<rect class="hit" x="596" y="190" width="250" height="90"/>` + D.t(606, 210, 'Placement follows the', 'lb', 'start') + D.t(606, 228, 'gas-detection layout /', 'bs', 'start') + D.t(606, 246, 'dispersion study: leak sources,', 'bs', 'start') + D.t(606, 264, 'air inlets, enclosed modules.', 'bs', 'start')),
+  keys: {
+    mod: ['Enclosed module', 'Detectors are placed by the gas-detection layout / dispersion study, not by general rules.'],
+    lk: ['Leak source', 'Flanges, valves, seals – detectors are located around likely leak sources.'],
+    hi: ['Detector high', 'For light gases that rise: methane, hydrogen. Keep it accessible for calibration (remote calibration adapters where access is difficult).'],
+    lo: ['Detector low', 'For heavy gases that sink: propane, H₂S, condensate vapour. Fit weather / splash guards.'],
+    ai: ['HVAC air inlet detector', 'Gas at an air inlet trips fans and closes fire / gas-tight dampers (typical inlet alarms are lower than area alarms – see the set-point table).'],
+    ds: ['Dispersion study', 'Locate detectors according to the gas-detection layout: leak sources, air inlets, enclosed modules, boundaries.'] } }); };
   const S = [
     ['overview', '🔥', 'System overview & architecture', () =>
       `<p>The <b>Fire &amp; Gas (F&amp;G) system</b> detects fire and hydrocarbon / toxic gas releases on an offshore unit and automatically starts protective actions – alarms, shutdowns, ventilation changes and fire-fighting – before an incident can escalate. It is a <b>safety system</b>, normally separated from the process control (PCS / IAS) and working together with the Emergency Shutdown (ESD) system.</p>` +
@@ -16,7 +147,7 @@
         ['Operator interface', 'Mimic / matrix, alarm list, inhibit & override handling', 'F&G HMI in CCR, repeater on bridge / ECR'],
         ['Outputs / final elements', 'Protective actions', 'PA/GA alarm, beacons & sounders, ESD trips, HVAC dampers & fans, deluge valves, fire-pump start, gaseous release, ignition-source isolation'],
         ['Power supply', 'Uninterruptible supply from main + emergency source', 'Dual UPS / 24 V DC with battery back-up']]) +
-      H('Key standards & rules') + L([
+      NF1() + H('Key standards & rules') + L([
         '<b>IMO MODU Code</b> (fire safety, gas detection, ventilation) and <b>SOLAS II-2 / FSS Code</b> (fire detection & alarm systems).',
         '<b>IEC 61508 / IEC 61511</b> – functional safety, SIL of F&amp;G functions, proof testing.',
         '<b>ISO 13702</b> – control and mitigation of fires and explosions on offshore installations; <b>NORSOK S-001</b> (Norway) technical safety.',
@@ -50,7 +181,7 @@
         '<b>Addressable loops</b> (fire panel): every device has an address; loop runs out and back (Class A) with <b>short-circuit isolators</b> so a single fault loses only a small section.',
         '<b>Conventional zones</b>: detectors in parallel with an <b>end-of-line (EOL) resistor</b>; the panel monitors line current – open circuit = fault, short / high current = alarm or fault.',
         '<b>4–20 mA field detectors</b> (flame and gas) wired to the F&amp;G logic analogue inputs; currents below 4 mA indicate fault, inhibit or test (vendor-specific code).',
-        'In hazardous areas devices are <b>Ex d / Ex e / Ex i</b> certified; IS loops use barriers or isolators – never add uncertified devices to an IS loop.']) + NOTE
+        'In hazardous areas devices are <b>Ex d / Ex e / Ex i</b> certified; IS loops use barriers or isolators – never add uncertified devices to an IS loop.']) + NF4() + NOTE
     ],
     ['gas', '💨', 'Gas detection devices', () =>
       TB(['Detector', 'Measures', 'Principle', 'Strengths', 'Limitations'], [
@@ -72,7 +203,7 @@
       H('Placement basics') + L([
         'Light gases (methane, hydrogen) rise – detectors high; heavy gases (propane, H₂S, condensate vapour) sink – detectors low.',
         'Locate according to the <b>gas-detection layout</b> / dispersion study: leak sources, air inlets, enclosed modules, boundaries.',
-        'Fit weather / splash guards and keep sensors accessible for calibration (remote calibration adapters where access is difficult).']) + NOTE
+        'Fit weather / splash guards and keep sensors accessible for calibration (remote calibration adapters where access is difficult).']) + NF5() + NOTE
     ],
     ['logic', '🧮', 'Voting, Cause & Effect, inhibits', () =>
       H('Voting') + L([
@@ -80,7 +211,7 @@
         '<b>2ooN</b> (two detectors in the same area) – <b>confirmed</b> fire / gas → executive actions: ESD, ignition-source isolation, deluge, gaseous release.',
         'Detector <b>faults</b> may count as a vote (degraded voting) so a failed detector does not leave the area unprotected – know how your system treats faults and inhibits.',
         'Different detector types are often combined (e.g. one flame + one heat detector) to reduce false trips.']) +
-      H('Cause & Effect (C&E) chart') + L([
+      NF2() + H('Cause & Effect (C&E) chart') + L([
         'A matrix: rows = causes (detectors, call points, groups), columns = effects (alarms, ESD, HVAC, deluge, PA/GA). Every crossing shows the action and voting.',
         'It is the master document for testing – every function test is signed off against the C&E.',
         'Changes to the C&E are <b>Management of Change</b> items – never modify logic without approved MoC and re-testing.']) +
@@ -90,7 +221,7 @@
         'Remove every inhibit after the job and confirm on the HMI that the device is healthy and active.',
         'Long-standing inhibits are a major audit finding – review them every shift.']) +
       H('Typical 4–20 mA status codes (vendor-specific)') + TB(['Current', 'Typical meaning'], [
-        ['0 mA', 'Loop open / power lost'], ['< 1–2 mA', 'Detector fault'], ['≈ 1.5–2 mA', 'Inhibit / calibration mode'], ['≈ 2–3 mA', 'Beam block (open-path) or dirty optics warning'], ['4 mA', 'Zero (no gas / no fire)'], ['4–20 mA', 'Measured value (e.g. 0–100 % LEL)'], ['> 20.5–21 mA', 'Over-range / fault']]) + NOTE
+        ['0 mA', 'Loop open / power lost'], ['< 1–2 mA', 'Detector fault'], ['≈ 1.5–2 mA', 'Inhibit / calibration mode'], ['≈ 2–3 mA', 'Beam block (open-path) or dirty optics warning'], ['4 mA', 'Zero (no gas / no fire)'], ['4–20 mA', 'Measured value (e.g. 0–100 % LEL)'], ['> 20.5–21 mA', 'Over-range / fault']]) + NF3() + NOTE
     ],
     ['outputs', '🚿', 'Protective actions & suppression', () =>
       TB(['System', 'How it is released', 'ETO points'], [
