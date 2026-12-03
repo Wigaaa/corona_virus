@@ -4,7 +4,7 @@
 
 Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any browser on a phone, tablet or laptop, no install. `ETO-Handbook.html` is the single-file build that is uploaded to the site; `index.html` is the multi-page development version.
 
-**84 pages · 29 calculator pages + 55 guides · 368 quiz questions · 324-term glossary** – v2027.01.01
+**84 pages · 29 calculator pages + 55 guides · 368 quiz questions · 324-term glossary** – v2027.01.02
 
 ### 🧮 Calculators
 | Group | Pages |
@@ -23,7 +23,8 @@ Guides in groups 1–7 end with a **📝 Quick quiz** tab (8 questions each, ins
 | Group | Pages |
 |---|---|
 | 1 – Power, Electrical & Automation | Power management system, diesel generators, MSB & ESB, high-voltage systems, protection relays & coordination, motor starters & insulation testing, battery & UPS, hybrid power, batteries & shore power, lighting |
-| 2 – DP, Propulsion & Positioning | Dynamic positioning, thrusters, steering gear |
+| 2 – DP & Steering | Dynamic positioning, steering gear |
+| Thrusters & Propulsion | Thruster systems overview (all families, sea trials), tunnel thrusters, azimuth & retractable thrusters |
 | 3 – Navigation Equipment | Gyrocompass & heading systems · GNSS receivers · speed log · anemometer & wind sensors · echo sounder · radar & ARPA · ECDIS · AIS · autopilot · BNWAS · bridge alert management · VDR / S-VDR · navigation lights |
 | 4 – ICT & Communications | Cyber & OT security · GMDSS & radio equipment · onboard networks & satcom · industrial communications |
 | 5 – Jack-up & Offshore Systems | Jacking systems, raw water pumps, jetting system, cranes |

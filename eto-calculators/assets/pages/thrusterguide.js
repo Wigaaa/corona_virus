@@ -28,29 +28,6 @@ return ETO.fig({ id: 'tht', title: 'Thruster families – where the motor sits (
     ld: ['L-drive azimuth', 'Vertical input shaft with the motor directly on top of the unit; the unit rotates 360° for thrust in any direction.'],
     zd: ['Z-drive azimuth', 'Horizontal input shaft and two bevel gear sets; common on tugs and OSVs, diesel or electric input.'],
     pd: ['Pod', 'Electric motor inside the underwater pod driving the propeller directly – slip rings carry the full motor power; pod cooling, shaft seals and bearing monitoring are critical.'] } }); };
-  const NF2 = () => { const D = ETO.D; const FL = 'color-mix(in srgb,var(--accent) 14%,var(--card))';
-return ETO.fig({ id: 'taz', title: 'Azimuth thruster – main parts (typical, CP shown)', w: 860, h: 320, minw: 680,
-  svg: D.box(230, 14, 140, 50, 'Main motor', '', 'mot') + `<polyline points="300,64 300,250" fill="none" stroke="var(--ink-2)" stroke-width="5"/>` +
-    D.hs('cpl', `<rect x="288" y="72" width="24" height="12" rx="2" fill="#f59e0b" stroke="#d97706"/>`) + D.t(318, 82, 'coupling', 'bs', 'start') +
-    D.box(80, 92, 130, 40, 'Slip ring unit', 'signals', 'sr') + D.w('210,112 300,112') + D.box(390, 92, 130, 40, 'OD box', 'pitch oil (CP)', 'od') + D.w('390,112 300,112') +
-    D.hs('slw', `<rect x="236" y="142" width="128" height="14" rx="3" fill="${FL}" stroke="var(--ink-2)" stroke-width="2"/>`) + D.t(372, 176, 'slewing bearing', 'bs', 'start') +
-    D.box(80, 140, 120, 36, 'Steering motor', '', 'stm') + D.w('200,150 236,150') + D.box(560, 140, 120, 36, 'Steering motor', '', 'stm') + D.w('560,150 364,150') +
-    `<line x1="40" y1="186" x2="820" y2="186" stroke="var(--ink-2)" stroke-width="3"/>` + D.t(816, 180, 'hull', 'bs', 'end') +
-    D.hs('lg', `<ellipse cx="300" cy="256" rx="70" ry="22" fill="${FL}" stroke="var(--ink-2)" stroke-width="2"/><rect x="284" y="186" width="32" height="50" fill="${FL}" stroke="var(--ink-2)" stroke-width="2"/>`) + D.t(300, 262, 'lower gearbox', 'bs') +
-    D.hs('sl', `<rect x="368" y="248" width="10" height="16" fill="#2563eb"/>`) + D.w('378,256 410,256') +
-    D.hs('pp', `<ellipse cx="416" cy="256" rx="6" ry="34" fill="#94a3b8" stroke="var(--ink-2)" stroke-width="1.6"/><rect x="398" y="214" width="40" height="84" rx="6" fill="none" stroke="var(--ink-2)" stroke-width="2.4"/>`) + D.t(452, 236, 'propeller & nozzle', 'bs', 'start') + D.t(372, 290, 'seal', 'bs', 'end') +
-    D.hs('sn', D.box(610, 200, 220, 86, 'Sensors', 'azimuth · pitch · rpm', 'sn') + D.t(720, 274, 'oil temp · water-in-oil', 'bs')),
-  keys: {
-    mot: ['Main motor', 'With coupling, input shaft and possibly a clutch on the upper (motor) deck.'],
-    cpl: ['Coupling', 'Between motor and input shaft.'],
-    sr: ['Slip ring unit', 'Transfers signals (for pods also the main power) to the rotating part. Worn brushes, contamination or moisture give intermittent signals.'],
-    od: ['Hydraulic oil distribution (OD) box', 'CP units: feeds pitch oil to the hub through the shaft. Leakage here makes the pitch drift.'],
-    slw: ['Slewing bearing', 'The unit turns on it; driven by pinions.'],
-    stm: ['Steering motors', 'Electric (often VFD) or hydraulic motors driving the slewing ring through pinions; azimuth feedback via encoders / resolvers.'],
-    lg: ['Lower gearbox', 'Bevel gears to the propeller shaft.'],
-    sl: ['Shaft seal', 'Propeller shaft and steering seals keep seawater out and oil in; header tank and water-in-oil sensor monitor them.'],
-    pp: ['Propeller and nozzle', 'CP: blade pitch varied hydraulically; FP: speed varied by the drive.'],
-    sn: ['Sensors', 'Azimuth angle, pitch, rpm, oil level / pressure / temperature, bearing temperature, water-in-oil.'] } }); };
   const NF3 = () => { const D = ETO.D; const ch = (bs, p) => bs.map((b, i, a) => D.box(b[0], 90, b[1], 64, b[2], b[3], b[4], p) + (i < a.length - 1 ? D.w(`${b[0] + b[1]},122 ${a[i + 1][0]},122`, p) : '')).join('');
 const fp = [[20, 100, 'MV breaker', 'switchboard', 'cb'], [138, 100, 'Transformer', '12 / 24-pulse', 'tr'], [256, 90, 'Pre-charge', 'inrush limit', 'pc'], [364, 160, 'VFD', 'front end · DC · inverter', 'vfd'], [542, 80, 'Motor', 'IM or PM', 'm'], [640, 80, 'Gearbox', '', 'gb'], [738, 100, 'FP propeller', 'speed varied', 'fpp']];
 const cp = [[20, 100, 'MV breaker', 'switchboard', 'cb'], [160, 150, 'Starter', 'DOL · Y-Δ · soft', 'st'], [350, 110, 'Motor', 'constant speed', 'm'], [500, 100, 'Gearbox', '', 'gb'], [640, 120, 'CP propeller', 'pitch varied', 'cpp']];
@@ -133,38 +110,32 @@ return ETO.fig({ id: 'tes', title: 'Thruster emergency stop – hard-wired, line
   const S = [
     ['overview', '🌀', 'Thruster overview', () =>
       `<p><b>Thrusters</b> give a vessel transverse and/or vectored thrust for manoeuvring, station keeping and Dynamic Positioning. On many offshore vessels the thrusters are the largest electrical consumers on board – often several MW each – so the thruster system is as much an electrical system as a mechanical one.</p>` +
-      H('Main thruster families') + L([
-        '<b>Tunnel (bow / stern) thrusters</b> – propeller in a transverse tunnel; gives side force only.',
-        '<b>Azimuth thrusters</b> – propeller unit that rotates 360° under the hull; thrust in any direction.',
-        '<b>Retractable azimuths</b> – lowered through a trunk for DP / low-speed use and raised for transit.',
-        '<b>Z-drive / L-drive</b> – mechanical azimuth thrusters with a horizontal (Z) or vertical (L) input shaft and bevel gears to the propeller.',
-        '<b>Pods</b> – electric motor inside the underwater pod driving the propeller directly; used for propulsion and DP.']) +
+      `<p>This is the overview of the <b>Thrusters & Propulsion</b> group: it covers what all thruster types share – power train, readiness chain, emergency stop, protection, DP interface, sea trials, maintenance and safety. Each family has its own guide: ${A('thrustertunnel.html', 'Tunnel Thrusters')}, ${A('thrusterazimuth.html', 'Azimuth & Retractable Thrusters')}.</p>` +
+      H('Thruster and propulsor families') + TB(['Type', 'How it works', 'ETO-relevant points'], [
+        ['Tunnel thruster', 'Propeller in a transverse hull tunnel; right-angle gear, motor above on a vertical shaft', 'Side force only; effect falls quickly with vessel speed; FP with VFD or CP at constant speed'],
+        ['Azimuth (L-drive / Z-drive)', 'Unit turns 360° under the hull. L-drive: vertical input shaft, motor on top. Z-drive: horizontal input shaft, two bevel gear sets', 'Steering motors, slewing bearing, slip ring, azimuth feedback; Z-drives common on tugs and OSVs'],
+        ['Retractable azimuth', 'Lowered through a hull trunk for DP / low speed, raised for transit', 'Hoist hydraulics, position switches, lock-down interlock – no start unless fully down and locked'],
+        ['Combined azimuth / tunnel', 'Retractable unit that works as a tunnel thruster when raised and as an azimuth thruster when lowered', 'Two operating modes, each with its own interlocks and position feedback'],
+        ['Contra-rotating (CRP)', 'Two propellers on one axis turning in opposite directions; the aft propeller recovers the swirl of the forward one', 'Second propeller with its own gear train or motor – both are in the readiness chain and condition monitoring'],
+        ['Pod', 'Electric motor inside the underwater pod; propeller on the motor shaft, no underwater gears', 'Slip rings carry the full motor power; pod cooling, shaft seals and bearing monitoring are critical'],
+        ['Rim-driven', 'Permanent-magnet motor built into the duct: the stator is in the duct, the blades are fixed to the rotor ring. No gearbox', 'No tip vortex and low noise; own failure points – rim bearing, seals, stator cooling in the duct; PM motor: windmilling hazard'],
+        ['Voith-Schneider (cycloidal)', 'Vertical-axis rotor; blades hang below the hull and their pitch changes through every revolution, so thrust can point in any direction without turning the unit', 'Pitch linkage and its control; guard plate underneath; the electric eVSP has an integrated PM motor'],
+        ['Waterjet', 'Impeller in a duct draws water through the hull and jets it out aft; a steering nozzle and reversing bucket replace rudder and propeller', 'Mainly fast ferries and patrol craft, not DP vessels – no external propeller, rudder or usual gearbox']]) +
+      `<p>Rim drives are now in mainstream offshore use: Kongsberg reported passing 100 rim-drive units (RD-AZ azimuth and RD-TT tunnel) in January 2026; Brunvoll’s RDT2100 rim-driven tunnel thruster has a 2.1 m propeller and up to 1,600 kW; Schottel’s SRT range covers 200–800 kW. Voith supplies the electric eVSP to offshore wind service vessels.</p>` +
       H('Two ways to control thrust') + TB(['Concept', 'How thrust is varied', 'Typical drive'], [
         ['FP – fixed pitch', 'Propeller speed and direction are varied', 'Variable frequency drive (VFD) feeding an induction or PM motor'],
         ['CP – controllable pitch', 'Motor runs at constant speed; blade pitch is varied hydraulically from ahead to astern', 'Direct-on-line, star-delta, auto-transformer or soft starter; constant-speed motor']]) +
+      H('Cavitation and ventilation') + L([
+        '<b>Cavitation</b> – where the pressure on a blade falls below the vapour pressure of the water, vapour bubbles form and collapse. Result: noise, vibration, blade erosion and lost thrust. It grows with blade loading and rpm and with low immersion.',
+        '<b>Ventilation</b> – a propeller close to the surface (light draft, heavy pitching or rolling, waves) draws air down. Thrust and torque collapse, then return when the propeller bites again – seen as large swings in drive current and rpm.',
+        '<b>Tunnel thrusters and speed</b> – the flow along the hull deflects the tunnel jet and lowers the pressure around the outlet, so side force falls sharply once the vessel makes way. Tunnel thrusters are low-speed and DP tools.',
+        '<b>Azimuths near the surface</b> – shallow immersion limits how much power can be used without ventilation; light-draft operation needs care.',
+        'For the ETO: unexplained load swings, rpm hunting or noise during DP may be hydrodynamic, not electrical – check draft, sea state and thrust direction before changing drive settings.']) +
       H('Why the ETO cares') + L([
         'Thrusters link the power plant, PMS, DP system, drives, hydraulics and controls – faults appear anywhere in that chain.',
         'Large thruster starts and load steps stress generators; PMS heavy-consumer logic and power limitation protect against blackout.',
         'Thruster failures (especially failure to full thrust or wrong direction) are DP-critical.']) +
       `<p>Related pages: ${A('thruster.html', 'Thruster calculations')}, ${A('dpsystem.html', 'DP System guide')}, ${A('vfd.html', 'VFD / Drives')}, ${A('motor.html', 'Motors')}.</p>` + NF1() + NOTE
-    ],
-    ['types', '🏗️', 'Types & components', () =>
-      TB(['Type', 'Features', 'ETO-relevant points'], [
-        ['Tunnel thruster', 'Propeller in a hull tunnel, right-angle gear, motor above on a vertical shaft', 'Motor and starter / VFD in thruster room; tunnel grids; efficiency drops quickly with vessel speed'],
-        ['Azimuth (fixed)', '360° steerable unit, steering by electric or hydraulic motors via slewing ring', 'Steering motors / VFDs, azimuth feedback, slip ring for signals and power'],
-        ['Retractable azimuth', 'Unit hoisted in a trunk; lock-down / lock-up mechanism', 'Hoist hydraulics, position switches, lock interlocks preventing start unless fully down and locked'],
-        ['Z-drive', 'Horizontal input shaft, two bevel gear sets', 'Common on tugs and OSVs; often diesel or electric input; lube and clutch system'],
-        ['L-drive', 'Vertical input shaft, motor on top of the unit', 'Motor sits directly above; compact electric installations'],
-        ['Pod', 'Motor inside the pod, no underwater gears', 'Slip rings carry full motor power; pod cooling (air or seawater), shaft seals and bearing monitoring are critical'],
-        ['Rim-driven / other', 'Motor integrated in the duct rim (niche designs)', 'Maker-specific; follow manuals']]) +
-      H('Typical components of an azimuth thruster') + L([
-        '<b>Upper gear / motor deck</b> – main motor, coupling, input shaft, possibly a clutch.',
-        '<b>Steering gear</b> – slewing bearing, pinions driven by electric motors (often VFD) or hydraulic motors.',
-        '<b>Slip ring unit</b> – transfers signals (and for pods, main power) to the rotating part.',
-        '<b>Hydraulic oil distribution box (CP)</b> – feeds pitch oil to the hub through the shaft.',
-        '<b>Lower gearbox / pod</b> – bevel gears or motor, propeller shaft, nozzle.',
-        '<b>Seals</b> – propeller shaft seals and steering seals keeping seawater out and oil in.',
-        '<b>Sensors</b> – azimuth angle, pitch, rpm, oil level / pressure / temperature, bearing temperature, water-in-oil.']) + NF2() + NOTE
     ],
     ['power', '⚡', 'Power & drive train', () =>
       H('Typical power train (electric FP thruster)') + L([
@@ -231,6 +202,9 @@ return ETO.fig({ id: 'tes', title: 'Thruster emergency stop – hard-wired, line
         ['Azimuth / pitch follow-up error', 'Alarm; DP may deselect the thruster'],
         ['Command / feedback signal fault', 'Alarm; thruster may fail to zero or hold last value as designed'],
         ['Water in oil / seal tank low level', 'Alarm – plan inspection'],
+        ['Steering motor overload / steering drive fault', 'Alarm; the unit may not hold azimuth – DP may deselect the thruster'],
+        ['Slewing bearing lubrication failure (lube pump, low grease / oil level)', 'Alarm – restore lubrication and plan an inspection'],
+        ['Pod cooling loss (cooling fans or seawater pumps)', 'Alarm, power reduction, then trip on motor temperature'],
         ['Overspeed', 'Trip'],
         ['E-stop loop fault', 'Alarm']]) +
       H('Notes') + L([
@@ -250,7 +224,8 @@ return ETO.fig({ id: 'tes', title: 'Thruster emergency stop – hard-wired, line
       H('Operation') + L([
         'Monitor load, temperatures, oil pressures and alarms during long DP periods.',
         'Avoid running FP thrusters for long periods in a narrow band around zero if the maker restricts it (oil flow, cooling).',
-        'Azimuth forbidden zones prevent thrust wash on other thrusters, ROVs or divers.',
+        'Azimuth forbidden (barred) zones stop an azimuth pointing its wash at another thruster, the hull, an ROV, divers or a moonpool.',
+        'Thruster–thruster interaction: wash from one thruster into another sharply reduces the second thruster’s effective thrust; DP thrust allocation and barred zones are set to avoid it.',
         'Tunnel thrusters lose effect with speed – typically used only at low speed.']) +
       H('DP interface') + L([
         'DP sends thrust / rpm / pitch and azimuth commands; thruster returns ready, in-DP, feedbacks and alarms.',
@@ -287,6 +262,21 @@ return ETO.fig({ id: 'tes', title: 'Thruster emergency stop – hard-wired, line
         'Use condition monitoring (oil analysis, vibration, temperature trends) to plan overhauls.',
         'After any maintenance, test from all control stations including E-stops before returning to service.',
         'Record parameter changes and keep drive / controller backups up to date.']) + NOTE
+    ],
+    ['trials', '🧪', 'Commissioning & sea trials', () =>
+      H('Commissioning steps') + L([
+        '<b>FAT</b> at the maker, <b>HAT</b> alongside (harbour acceptance) and <b>SAT / sea trials</b> – each with an approved test programme and signed results.',
+        'Before running: insulation resistance of motors and cables, protection relay settings checked against the approved list, drive parameters backed up.']) +
+      H('Typical tests') + L([
+        '<b>Function tests</b> – start / stop from every control station, command transfer, every emergency stop, alarm and trip simulation.',
+        '<b>Direction checks</b> – thrust direction against lever and joystick, azimuth zero and sign, pitch ahead / astern, rpm sign. A wrong sign is a drive-off waiting to happen.',
+        '<b>Response</b> – azimuth slewing time, pitch full-ahead to full-astern time, rpm ramp – compared with the specification.',
+        '<b>Load run</b> – full power until temperatures settle; check cooling, vibration and drive load sharing.',
+        '<b>Bollard pull</b> – towline force measured with a load cell against a fixed bollard; mainly for tugs and propulsion units.',
+        '<b>Crash stop</b> – full ahead to full astern with the propulsion units; record time and track and watch the power plant.',
+        '<b>Power plant interaction</b> – heavy-consumer start, power limitation and load reduction when a generator is tripped – the thrusters must reduce load before a blackout.',
+        '<b>DP tests</b> – DP FMEA proving trials and annual DP trials (IMCA M 166 / M 190): loss of command, loss of feedback, loss of power and failure to full thrust – DP must detect the failure and deselect the thruster.']) +
+      L(['Keep the trial records with the FMEA – they are the baseline for later fault finding and for the next annual trials.']) + NOTE
     ],
     ['trouble', '🧰', 'Troubleshooting', () =>
       TB(['Symptom', 'Likely causes', 'Checks / actions'], [
@@ -343,9 +333,9 @@ return ETO.fig({ id: 'tes', title: 'Thruster emergency stop – hard-wired, line
     ]
   ];
   ETO.page({
-    title: 'Thruster Systems (Guide)', icon: '🌀', accent: '#1e40af',
-    subtitle: 'Practical guide to tunnel, azimuth, retractable, Z/L-drive and pod thrusters – FP vs CP, drive train, auxiliaries, control, protection, DP interface, maintenance, troubleshooting and safety.',
-    refs: ['Maker manuals', 'Class rules', 'Vessel FMEA / operating documents'],
+    title: 'Thruster Systems – Overview (Guide)', icon: '🌀', accent: '#1e40af',
+    subtitle: 'What all thrusters share: families and types, FP vs CP, cavitation, power train, auxiliaries and readiness chain, emergency stop, protection, DP interface, sea trials, maintenance, troubleshooting and safety.',
+    refs: ['Maker manuals', 'Class rules', 'Vessel FMEA / operating documents', 'IMCA M 166 (FMEA)', 'IMCA M 190 (annual DP trials)', 'Kongsberg, Brunvoll, Schottel, Voith product information'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });
 })();
