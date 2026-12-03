@@ -31,7 +31,7 @@ const T = [[80, '−2'], [120, '−1'], [160, '0'], [200, '+1'], [240, '+2']];
 return ETO.fig({ id: 'ctp', title: 'Off-circuit taps on the HV winding – more primary turns, lower secondary voltage', w: 860, h: 290, minw: 600,
   svg: D.t(150, 34, 'HV supply', 'lb') + D.w('150,40 200,40 200,60') +
     D.hs('hv', coil(200, 60, 240, 0)) + D.t(176, 160, 'HV winding', 'lb', 'end') +
-    D.hs('tp', T.map(t => D.w(`200,${t[0]} 290,${t[0]}`) + `<circle cx="296" cy="${t[0]}" r="5" fill="var(--card)" stroke="var(--ink-2)" stroke-width="2"/>` + D.t(296, t[0] - 10, t[1], 'bs')).join('')) +
+    D.hs('tp', T.map(t => D.w(`200,${t[0]} 291,${t[0]}`) + `<circle cx="296" cy="${t[0]}" r="5" fill="var(--card)" stroke="var(--ink-2)" stroke-width="2"/>` + D.t(296, t[0] - 10, t[1], 'bs')).join('')) +
     D.hs('lk', `<path d="M300 160L380 160" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>`) + D.w('380,160 400,160 400,272') + D.t(408, 276, 'to star point', 'bs', 'start') + D.t(340, 150, 'link', 'bs') +
     `<line x1="470" y1="50" x2="470" y2="250" stroke="var(--ink-2)" stroke-width="5"/><line x1="482" y1="50" x2="482" y2="250" stroke="var(--ink-2)" stroke-width="5"/>` + D.t(476, 40, 'core', 'bs') +
     D.hs('lv', coil(540, 80, 220, 1)) + D.w('540,80 540,60 640,60') + D.w('540,220 540,240 640,240') + D.t(650, 64, 'LV out', 'lb', 'start') + D.t(560, 150, 'LV winding', 'lb', 'start') +
@@ -95,9 +95,9 @@ return ETO.fig({ id: 'cst', title: 'Short-circuit test – LV shorted, HV fed fr
   svg: D.box(20, 90, 150, 70, 'Variable supply', 'raise from zero', 'src') + D.w('170,125 232,125') + M(250, 125, 'a', 'A') + D.w('268,125 316,125') +
     D.hs('w', `<rect class="sym" x="316" y="111" width="56" height="28" rx="5"/>` + D.t(344, 130, 'W', 'bl')) + D.w('372,125 520,125') + D.dot(440, 125) + D.w('440,125 440,172') + M(440, 190, 'v', 'V') + D.w('440,208 440,228') + D.t(452, 236, 'to the other line', 'bs', 'start') +
     D.hs('tx', `<circle class="sym" cx="548" cy="125" r="28"/><circle class="sym" cx="588" cy="125" r="28"/>`) + D.t(548, 80, 'HV', 'lb') + D.t(588, 80, 'LV', 'lb') +
-    D.w('616,125 700,125') + D.hs('sh', `<line x1="700" y1="85" x2="700" y2="165" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/>` + D.w('616,110 660,90 700,90') + D.w('616,140 660,160 700,160')) +
+    D.w('616,125 700,125') + D.hs('sh', `<line x1="700" y1="85" x2="700" y2="165" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/>` + D.w('611,110 660,90 700,90') + D.w('611,140 660,160 700,160')) +
     D.t(714, 120, 'LV terminals', 'lb', 'start') + D.t(714, 138, 'shorted together', 'lb', 'start') +
-    D.t(230, 210, 'Only a small voltage (≈ Z % of rated)', 'bs') + D.t(230, 226, 'drives near-rated current', 'bs'),
+    D.t(180, 210, 'Only a small voltage (≈ Z % of rated)', 'bs') + D.t(180, 226, 'drives near-rated current', 'bs') + D.hs('w', D.w('344,139 344,236', '', 'dsh')) + D.t(336, 252, 'W voltage coil to the other line', 'bs', 'end'),
   keys: {
     src: ['Variable supply', 'Raised slowly from zero until the test current flows. Never apply rated voltage to a shorted transformer.'],
     a: ['Ammeter – I test', 'Test current. The calculator scales the result to rated current (In / I test).'],

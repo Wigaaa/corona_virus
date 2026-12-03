@@ -57,7 +57,7 @@ return ETO.fig({ id: 'cdr', title: 'Governor droop – frequency falls as load r
     D.hs('g1', `<line x1="120" y1="80" x2="560" y2="200" stroke="#2563eb" stroke-width="3.5"/>`) + D.t(566, 214, 'G1', 'lb', 'start') +
     `<g data-v="g2">` + D.hs('g2', `<line x1="120" y1="50" x2="560" y2="170" stroke="#16a34a" stroke-width="3.5"/>`) + D.t(566, 172, 'G2', 'lb', 'start') + `</g>` +
     `<g data-v="b">` + D.hs('bus', `<line x1="120" y1="140" x2="580" y2="140" stroke="#d97706" stroke-width="2.4" stroke-dasharray="8 5"/>`) + D.t(584, 136, 'bus f', 'lb', 'start') +
-      D.w('340,140 340,240', '', 'dsh') + D.dot(340, 140) + D.t(340, 258, 'G1 = G2', 'bs') + D.t(566, 196, '= G2', 'lb', 'start') + D.t(620, 70, 'Equal droop and setting:', 'lb', 'start') + D.t(620, 90, 'same bus f → same % load', 'bs', 'start') + `</g>` +
+      D.w('340,140 340,240', '', 'dsh') + D.dot(340, 140) + D.t(340, 258, 'G1 = G2', 'bs') + D.t(566, 196, '= G2', 'lb', 'start') + D.hs('g2', `<line x1="120" y1="80" x2="560" y2="200" stroke="#16a34a" stroke-width="3.5" stroke-dasharray="12 10"/>`) + D.t(470, 160, 'G2 on the same line', 'bs', 'start') + D.t(620, 70, 'Equal droop and setting:', 'lb', 'start') + D.t(620, 90, 'same bus f → same % load', 'bs', 'start') + `</g>` +
     `<g data-v="c">` + D.hs('bus', `<line x1="120" y1="125" x2="580" y2="125" stroke="#d97706" stroke-width="2.4" stroke-dasharray="8 5"/>`) + D.t(584, 121, 'bus f', 'lb', 'start') +
       D.w('285,125 285,240', '', 'dsh') + D.dot(285, 125) + D.t(285, 258, 'G1', 'bs') + D.w('395,125 395,240', '', 'dsh') + D.dot(395, 125) + D.t(395, 258, 'G2', 'bs') +
       D.t(620, 70, 'G2 speed setting higher:', 'lb', 'start') + D.t(620, 90, 'at the same bus f', 'bs', 'start') + D.t(620, 106, 'G2 takes more load', 'bs', 'start') + `</g>`,
@@ -152,11 +152,11 @@ return ETO.fig({ id: 'cdr', title: 'Governor droop – frequency falls as load r
         fig: () => { const D = ETO.D; const P = (cx, cy, r, a) => [cx + r * Math.sin(a * Math.PI / 180), cy - r * Math.cos(a * Math.PI / 180)].map(n => n.toFixed(1)).join(',');
 return ETO.fig({ id: 'csy', title: 'Synchronizing – voltage, frequency and phase angle must match before closing', w: 860, h: 300, minw: 600,
   svg: D.hs('vb', `<polyline class="ar" points="180,160 ${P(180, 160, 110, 0)}" marker-end="url(#ah)" style="stroke-width:3"/>`) + D.t(190, 40, 'bus', 'lb', 'start') +
-    D.hs('vg', `<polyline class="ar c1" points="180,160 ${P(180, 160, 104, -10)}" marker-end="url(#ah)" style="stroke-width:3"/>`) + D.t(150, 70, 'incoming', 'lb', 'end') +
+    D.hs('vg', `<polyline class="ar c1" points="180,160 ${P(180, 160, 104.5, -10)}" marker-end="url(#ah)" style="stroke-width:3"/>`) + D.t(150, 70, 'incoming', 'lb', 'end') +
     `<path d="M${P(180, 160, 70, -10)}A70 70 0 0 1 ${P(180, 160, 70, 0)}" fill="none" stroke="#d97706" stroke-width="2"/>` + D.t(198, 80, 'φ', 'bl', 'start') +
     D.t(180, 200, 'lengths = voltages', 'bs') + D.t(180, 218, 'ΔV ≤ 5 %, φ ≤ ±10°', 'bs') +
     D.hs('sc', `<circle cx="490" cy="150" r="96" fill="var(--card)" stroke="var(--ink-2)" stroke-width="3"/><line x1="490" y1="54" x2="490" y2="72" stroke="var(--ink-2)" stroke-width="4"/>` +
-      `<polyline points="490,150 ${P(490, 150, 80, -14)}" stroke="#16a34a" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="490" cy="150" r="7" fill="var(--ink-2)"/>` +
+      `<polyline points="490,150 ${P(490, 150, 80, -8)}" stroke="#16a34a" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="490" cy="150" r="7" fill="var(--ink-2)"/>` +
       `<path d="M${P(490, 150, 112, 30)}A112 112 0 0 1 ${P(490, 150, 112, 60)}" fill="none" class="ar c1" marker-end="url(#ah)"/>`) +
     D.t(560, 52, 'FAST', 'lb', 'start') + D.t(420, 52, 'SLOW', 'lb', 'end') + D.t(490, 278, 'close just before 12 o’clock (lead angle)', 'bs') +
     D.t(640, 110, 'Window used here:', 'lb', 'start') + D.t(640, 132, 'Δf ≤ 0.2 Hz', 'bs', 'start') + D.t(640, 150, 'ΔV ≤ 5 %', 'bs', 'start') + D.t(640, 168, 'φ ≤ ±10°', 'bs', 'start') +

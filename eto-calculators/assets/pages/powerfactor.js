@@ -8,13 +8,13 @@
     calcs: [
       {
         fig: () => { const D = ETO.D; const L = (x1, y1, x2, y2, c) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="5" stroke-linecap="round"/><line class="hit" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="22"/>`;
-return ETO.fig({ id: 'cpt', title: 'Power triangle – P, Q, S and the angle φ', w: 860, h: 270, minw: 560,
-  svg: D.hs('p', L(220, 220, 600, 220, '#2563eb') + D.t(410, 248, 'P – active power (kW)', 'bl')) +
-    D.hs('q', L(600, 220, 600, 50, '#d97706') + D.t(616, 140, 'Q – reactive power (kVAR)', 'bl', 'start')) +
-    D.hs('s', L(220, 220, 600, 50, 'var(--ink-2)') + D.t(380, 116, 'S – apparent power (kVA)', 'bl', 'end')) +
-    D.hs('phi', `<path d="M290 220A70 70 0 0 0 284 191" fill="none" stroke="var(--ink-2)" stroke-width="2"/>` + D.t(306, 208, 'φ', 'bl', 'start')) +
-    `<rect x="584" y="204" width="16" height="16" fill="none" stroke="var(--mut)" stroke-width="1.5"/>` +
-    D.t(30, 60, 'PF = cos φ = P / S', 'lb', 'start') + D.t(30, 82, 'S² = P² + Q²', 'lb', 'start') + D.t(30, 104, 'Q = P · tan φ', 'lb', 'start'),
+return ETO.fig({ id: 'cpt', title: 'Power triangle – P, Q, S and the angle φ', w: 860, h: 290, minw: 560,
+  svg: D.hs('p', L(200, 250, 520, 250, '#2563eb') + D.t(360, 278, 'P – active power (kW)', 'bl')) +
+    D.hs('q', L(520, 250, 520, 10, '#d97706') + D.t(536, 136, 'Q – reactive power (kVAR)', 'bl', 'start')) +
+    D.hs('s', L(200, 250, 520, 10, 'var(--ink-2)') + D.t(336, 116, 'S – apparent power (kVA)', 'bl', 'end')) +
+    D.hs('phi', `<path d="M270 250A70 70 0 0 0 256 208" fill="none" stroke="var(--ink-2)" stroke-width="2"/>` + D.t(280, 236, 'φ', 'bl', 'start')) +
+    `<rect x="504" y="234" width="16" height="16" fill="none" stroke="var(--mut)" stroke-width="1.5"/>` +
+    D.t(30, 60, 'PF = cos φ = P / S', 'lb', 'start') + D.t(30, 82, 'S² = P² + Q²', 'lb', 'start') + D.t(30, 104, 'Q = P · tan φ', 'lb', 'start') + D.t(30, 140, 'Drawn to the calculator default:', 'bs', 'start') + D.t(30, 156, 'P 400 kW, Q 300 kVAR, S 500 kVA', 'bs', 'start') + D.t(30, 172, 'PF 0.8, φ ≈ 36.9°', 'bs', 'start'),
   keys: {
     p: ['P – active power (kW)', 'The power that does work (shaft power, heat). Measured with a wattmeter or the switchboard kW meter.'],
     q: ['Q – reactive power (kVAR)', 'Magnetising power for motors and transformers. It loads generators and cables but does no work. Inductive loads draw lagging kVAR; capacitors supply it.'],
@@ -80,27 +80,27 @@ return ETO.fig({ id: 'cpc', title: 'PF correction – capacitors supply part of 
       },
       {
         fig: () => { const D = ETO.D; const W = (x, y, k, n) => D.hs(k, `<rect class="sym" x="${x - 34}" y="${y - 14}" width="68" height="28" rx="5"/>` + D.t(x, y + 5, n, 'bl'));
-return ETO.fig({ id: 'cww', title: 'Two-wattmeter method – connections (3-wire balanced load)', w: 860, h: 260, minw: 600,
+return ETO.fig({ id: 'cww', title: 'Two-wattmeter method – connections (any 3-wire load)', w: 860, h: 260, minw: 600,
   svg: D.t(40, 50, 'L1', 'lb', 'end') + D.t(40, 135, 'L2', 'lb', 'end') + D.t(40, 220, 'L3', 'lb', 'end') +
     D.w('50,45 266,45') + D.w('334,45 700,45') + D.w('50,130 700,130') + D.w('50,215 486,215') + D.w('554,215 700,215') +
     W(300, 45, 'w1', 'W1') + W(520, 215, 'w2', 'W2') +
     D.hs('v1', D.w('300,59 300,130', '', 'dsh') + D.dot(300, 130)) + D.t(310, 100, 'voltage coil L1–L2', 'bs', 'start') +
     D.hs('v2', D.w('520,201 520,130', '', 'dsh') + D.dot(520, 130)) + D.t(530, 170, 'voltage coil L3–L2', 'bs', 'start') +
     D.t(300, 26, 'current coil in L1', 'bs') + D.t(520, 248, 'current coil in L3', 'bs') +
-    D.box(700, 30, 140, 200, 'Load', 'balanced, 3-wire', 'ld') + D.t(150, 175, 'P = W1 + W2', 'lb') + D.t(150, 195, 'Q = √3 (W1 − W2)', 'lb'),
+    D.box(700, 30, 140, 200, 'Load', '3-wire', 'ld') + D.t(150, 175, 'P = W1 + W2', 'lb') + D.t(150, 195, 'Q = √3 (W1 − W2) – balanced only', 'lb'),
   keys: {
     w1: ['Wattmeter W1', 'Current coil in series with L1; voltage coil between L1 and L2.'],
     w2: ['Wattmeter W2', 'Current coil in series with L3; voltage coil between L3 and L2.'],
     v1: ['Voltage coil W1', 'Connected L1 to L2 – the line without a current coil is the common reference.'],
     v2: ['Voltage coil W2', 'Connected L3 to L2.'],
-    ld: ['Load', 'Valid for balanced 3-wire loads. If one wattmeter reads negative (PF < 0.5), enter it as negative.'] } }); },
-        id: 'ww', icon: '🧮', title: 'Two-wattmeter method', desc: 'Total 3-phase power and PF from two wattmeter readings (balanced load).',
+    ld: ['Load', 'P = W1 + W2 holds for any 3-wire load, balanced or not. Q = √3 (W1 − W2) and the PF need a balanced load. If one wattmeter reads negative (PF < 0.5), enter it as negative.'] } }); },
+        id: 'ww', icon: '🧮', title: 'Two-wattmeter method', desc: 'Total 3-phase power from two wattmeter readings (any 3-wire load); Q and PF assume a balanced load.',
         formula: 'P = W1 + W2    Q = √3 (W1 − W2)    PF = cos(atan(Q/P))',
         inputs: [{ k: 'w1', l: 'Wattmeter W1', u: 'kW', v: 250 }, { k: 'w2', l: 'Wattmeter W2', u: 'kW', v: 120 }],
         run: v => {
           const p = v.w1 + v.w2, q = S3 * (v.w1 - v.w2), pf = Math.cos(Math.atan2(q, p));
           return { results: [R('Total power P', p, 'kW', 2, null, true), R('Reactive power Q', q, 'kVAR'), R('Apparent power S', Math.hypot(p, q), 'kVA'), R('Power factor', pf, '', 3), R('Angle φ', deg(Math.atan2(q, p)), '°', 1)],
-            notes: ['If one wattmeter reads negative, enter it as negative (PF < 0.5).', 'Valid for balanced 3-wire loads.'] };
+            notes: ['If one wattmeter reads negative, enter it as negative (PF < 0.5).', 'P = W1 + W2 is valid for any 3-wire load, balanced or not; Q and PF need a balanced load.'] };
         }
       },
       {

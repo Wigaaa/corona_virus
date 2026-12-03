@@ -3,7 +3,7 @@
   const MAT = { opts: [['Cu', 'Copper'], ['Al', 'Aluminium']], v: 'Cu' };
   const SYS = [['3', '3-phase'], ['1', 'Single-phase / 2-wire']];
   const KFAC = [[143, 'Cu – XLPE / EPR (k=143)'], [115, 'Cu – PVC (k=115)'], [94, 'Al – XLPE / EPR (k=94)'], [76, 'Al – PVC (k=76)']];
-  const GRP = [[1, 1, '1 circuit'], [2, 0.80, '2 circuits'], [3, 0.70, '3 circuits'], [4, 0.65, '4 circuits'], [5, 0.60, '5 circuits'], [6, 0.57, '6 circuits'], [8, 0.52, '8 circuits'], [9, 0.50, '9 circuits'], [12, 0.45, '12 circuits'], [16, 0.41, '16 circuits'], [20, 0.38, '20 circuits']];
+  const GRP = [[1, 1, '1 circuit'], [2, 0.80, '2 circuits'], [3, 0.70, '3 circuits'], [4, 0.65, '4 circuits'], [5, 0.60, '5 circuits'], [6, 0.57, '6 circuits'], [7, 0.54, '7 circuits'], [8, 0.52, '8 circuits'], [9, 0.50, '9 circuits'], [12, 0.45, '12 circuits'], [16, 0.41, '16 circuits'], [20, 0.38, '20 circuits']];
   const TMAX = [[60, '60 °C (PVC marine)'], [70, '70 °C (PVC)'], [85, '85 °C (EPR / HEPR)'], [90, '90 °C (XLPE / EPR)']];
   const SYSX = [['3', '3-phase AC'], ['1', 'Single-phase AC'], ['dc', 'DC (2-wire)']];
   const MODE = [['i', 'Load current (A)'], ['p', 'Load power (kW)']];
