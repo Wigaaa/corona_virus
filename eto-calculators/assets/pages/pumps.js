@@ -13,7 +13,8 @@ return ETO.fig({ id: 'pds', title: 'Duty / standby pumps – automatic changeove
     D.w('270,280 270,205 280,205') + D.box(280, 180, 140, 50, 'Pump 1', 'duty', 'p1') + D.w('470,280 470,205 500,205') +
     D.box(500, 180, 140, 50, 'Pump 2', 'standby', 'p2') +
     D.w('350,180 350,120') + nrv(350, 150) + D.w('570,180 570,120') + nrv(570, 150) + D.dot(570, 120) +
-    D.w('350,120 800,120') + D.pa('760,120 820,120', '') + D.t(820, 108, 'to consumers', 'lb', 'end') +
+    D.w('350,120 800,120') + D.pa('760,120 820,120', '') + D.t(830, 144, 'to consumers', 'lb', 'end') +
+    D.dot(770, 120) + D.w('770,120 770,106') + D.hs('fs', `<circle class="sym" cx="770" cy="96" r="10"/>`) + D.t(770, 100, 'FS', 'bs') + `<polyline class="ar dash" points="780,96 840,96"/>` + D.dot(840, 96) +
     D.dot(720, 120) + D.w('720,120 720,80') + D.box(640, 30, 160, 50, 'Pressure switch', 'or transmitter', 'ps') +
     D.box(280, 330, 360, 44, 'Starters / IAS', 'duty / standby select · time delay', 'st') + D.w('350,330 350,232') + D.w('570,330 570,232') +
     D.pa('800,55 840,55 840,352 642,352', 'dash') +
@@ -29,8 +30,9 @@ return ETO.fig({ id: 'pds', title: 'Duty / standby pumps – automatic changeove
   keys: {
     sc: ['Suction', 'Interlocks may include suction valve position and tank low level.'],
     p1: ['Pump 1 (duty)', 'Running pump for the service.'],
-    p2: ['Pump 2 (standby)', 'Starts on duty trip, low discharge pressure or low flow.'],
+    p2: ['Pump 2 (standby)', 'Starts on duty trip, low discharge pressure or low flow (flow switch, where fitted).'],
     nrv: ['Non-return valve', 'On each pump discharge, so the running pump does not push back through the stopped one.'],
+    fs: ['Flow switch (where fitted)', 'Low flow can also start the standby pump; its signal goes to the starters / IAS with the pressure signal.'],
     ps: ['Pressure switch / transmitter', 'On / off with differential, or 4–20 mA with set-points in the IAS.'],
     st: ['Starters / IAS', 'Duty / standby selection, changeover logic and its time delay.'] } }); };
   const NF2 = () => { const D = ETO.D; const bar = (x1, x2, y, c) => `<rect x="${x1}" y="${y - 9}" width="${x2 - x1}" height="18" rx="4" fill="${c}" opacity=".85"/>`;
@@ -41,7 +43,7 @@ return ETO.fig({ id: 'prs', title: 'Restart after blackout – sequential groups
     D.hs('sw', `<polyline points="200,285 300,285 300,300 420,300 420,285 840,285" fill="none" stroke="#2563eb" stroke-width="2.8"/>`) +
     rows.map(r => bar(200, 300, r[1], '#16a34a')).join('') +
     `<g data-v="g1">${bar(420, 840, 70, '#16a34a')}</g>` +
-    `<g data-v="g2">${bar(480, 840, 120, '#16a34a')}${bar(540, 840, 170, '#16a34a')}` + D.pa('420,145 478,145', '') + D.t(450, 138, 'delay', 'bs') + D.pa('420,195 538,195', '') + D.t(480, 210, 'longer delay', 'bs') + `</g>` +
+    `<g data-v="g2">${bar(480, 840, 120, '#16a34a')}${bar(540, 840, 170, '#16a34a')}` + D.pa('420,120 478,120', '') + D.t(450, 106, 'delay', 'bs') + D.pa('420,170 538,170', '') + D.t(480, 156, 'longer delay', 'bs') + `</g>` +
     `<g data-v="g4">` + D.t(630, 236, 'stays stopped – operator restarts', 'warn') + `</g>`,
   steps: [
     { t: 'Blackout', d: 'All pumps stop with the switchboard.', show: [] },

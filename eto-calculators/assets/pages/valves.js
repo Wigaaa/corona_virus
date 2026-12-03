@@ -16,15 +16,21 @@ return ETO.fig({ id: 'vmo', title: 'Motor-operated valve actuator – inside the
     D.box(478, 200, 182, 50, 'Worm gear', 'self-locking', 'wg') + D.w('660,225 686,225') + D.hs('hw', `<circle class="sym" cx="700" cy="225" r="14"/><path d="${hw}" stroke="var(--accent)" stroke-width="1.6"/>`) + D.t(700, 262, 'handwheel', 'bs') +
     D.box(260, 200, 180, 50, 'Limit + torque switches', 'end positions · overload', 'lts') + D.pa('350,200 350,167', 'dash') + D.w('440,225 478,225', '', 'dsh') +
     D.pa('300,250 300,306 205,306 205,66 192,66', 'dash') + D.t(212, 300, 'end-position feedback', 'bs', 'start') +
+    D.pa('490,165 490,182 400,182 400,167', 'dash') + D.hs('ptc', D.t(445, 177, 'PTC trip', 'bs')) +
+    D.hs('dc', `<path d="M690 214L670 186" stroke="var(--ink-2)" stroke-width="3" stroke-linecap="round"/><circle cx="669" cy="184" r="4" fill="var(--accent)"/>`) + D.t(662, 182, 'declutch', 'bs', 'end') +
+    D.hs('sh', `<rect class="sym" x="600" y="60" width="50" height="16" rx="3"/><path d="M606 68h38" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"/>`) + D.t(625, 96, 'space heater', 'bs') + D.w('650,68 760,68') + D.t(766, 72, 'heater supply', 'bs', 'start') +
     D.w('569,250 569,318') + D.hs('vv', `<path d="M470 330H545M593 330H680" class="w"/><path class="sym" d="M545 316L593 344V316L545 344Z"/>`) + D.t(569, 364, 'valve', 'lb'),
   keys: {
-    enc: ['Actuator housing', 'Holds motor, gear, switches and local controls; a space heater (often left energised) prevents condensation.'],
+    enc: ['Actuator housing', 'Holds motor, gear, switches and local controls; watertight; cable glands and covers matter on deck actuators.'],
     plc: ['PLC / IAS', 'Sends open / close commands (maintained or pulsed – know which) and reads the end positions.'],
     mcc: ['Supply', 'Usually 3-phase 400 / 440 V AC; small units single-phase or 24 V DC. Phase rotation matters: wrong rotation runs the valve the wrong way and bypasses the limit switches.'],
     loc: ['Local controls', 'Local / Off / Remote selector and Open / Stop / Close buttons.'],
     rc: ['Reversing contactors', 'Select open or close direction (non-intrusive actuators have integral starters).'],
     mot: ['Motor', 'Thermal protection by thermostat / PTC in the winding.'],
     wg: ['Worm gear', 'Self-locking – holds the valve in position without power (fail-as-is).'],
+    ptc: ['PTC / thermostat trip', 'The winding thermostat or PTC opens the contactor control circuit when the motor overheats.'],
+    dc: ['Declutch lever', 'Engages the handwheel for manual operation; the motor normally re-engages automatically when it starts.'],
+    sh: ['Space heater', 'Prevents condensation inside the housing – often left energised permanently. Check it is working.'],
     hw: ['Handwheel', 'Manual operation via the declutch lever; the motor normally re-engages when it starts.'],
     lts: ['Limit and torque switches', 'Limit switches stop the motor at fully open / closed and give end-position signals. Torque switches stop it when output torque exceeds the setting (often used to seat gate / globe valves). Settings by the maker / commissioning engineer only.'],
     vv: ['Valve', 'Quarter-turn (butterfly, ball) or multi-turn (gate, globe).'] } }); };

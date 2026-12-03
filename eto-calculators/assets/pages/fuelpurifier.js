@@ -6,7 +6,7 @@
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only – values are typical. The separator / fuel-module maker’s manuals, SOLAS, MARPOL, flag and class rules and the vessel’s SMS always govern.</p>';
 
-  const NF1 = () => { const D = ETO.D; return ETO.fig({ id: 'fsy', title: 'Fuel separator system – oil, water and sludge paths (typical)', w: 860, h: 360, minw: 680,
+  const NF1 = () => { const D = ETO.D; return ETO.fig({ id: 'fsy', title: 'Fuel separator system, ALCAP-type (no gravity disc) – oil, water and sludge paths (typical)', w: 860, h: 360, minw: 680,
   svg: D.box(20, 40, 140, 60, 'Settling tank', '', 'stt') + D.w('160,70 200,70') +
     D.box(200, 52, 110, 36, 'Feed pump', '', 'fp') + D.pa('310,70 348,70', '') +
     D.box(350, 52, 120, 36, 'Heater', 'temp. control', 'ht') + D.pa('470,70 508,70', '') +
@@ -16,7 +16,8 @@
     D.w('800,30 800,14 850,14 850,292') + D.pa('850,292 842,292', '') + D.hs('wt', `<circle class="sym" cx="850" cy="200" r="9"/>`) + D.t(836, 204, 'water transducer', 'bs', 'end') +
     D.box(740, 272, 100, 40, 'Service tank', '', 'svt') +
     D.box(380, 180, 170, 40, 'Operating water', 'solenoid valves', 'ow') + D.w('550,200 664,200 664,132') + D.pa('664,132 678,132', '') +
-    D.w('720,150 720,300') + D.pa('720,300 662,300', 'c2') + D.box(520, 280, 140, 40, 'Sludge tank', '', 'sl') + D.t(726, 236, 'sludge', 'bs', 'start') + D.t(726, 250, 'discharge', 'bs', 'start'),
+    D.w('720,150 720,300') + D.pa('720,300 662,300', 'c2') + D.box(520, 280, 140, 40, 'Sludge tank', '', 'sl') + D.t(726, 236, 'sludge', 'bs', 'start') + D.t(726, 250, 'discharge', 'bs', 'start') +
+    D.t(20, 346, 'Conventional purifier (gravity disc): water also leaves continuously through a water outlet, and a water seal is made in the bowl – not drawn.', 'bs', 'start'),
   keys: {
     stt: ['Settling tank', 'Feed for the separator; recirculated oil returns here.'],
     fp: ['Feed pump', 'Separate electric pump or attached gear pump.'],
@@ -27,7 +28,7 @@
     svt: ['Service tank', 'Receives the clean oil.'],
     ow: ['Operating water', 'Fresh water at a stated minimum pressure (typical 2–8 bar, see manual); solenoid valves for opening, closing, seal and displacement water. Low or unstable pressure is a classic cause of failed discharge and oil loss.'],
     sl: ['Sludge tank', 'Receives discharged sludge and water.'] } }); };
-  const NF2 = () => { const D = ETO.D; return ETO.fig({ id: 'fpd', title: 'Sludge discharge sequence (typical)', w: 860, h: 360, minw: 680,
+  const NF2 = () => { const D = ETO.D; return ETO.fig({ id: 'fpd', title: 'Sludge discharge sequence – ALCAP-type (typical)', w: 860, h: 360, minw: 680,
   svg: D.box(20, 80, 120, 44, 'Feed', 'heated oil', 'fd') + D.w('140,102 200,102') +
     D.box(200, 80, 120, 44, 'Three-way valve', '', 'tw', '', 'alt') + D.w('320,102 436,102') + D.w('260,124 260,180 80,180 80,126') +
     D.hs('bw', `<path d="M440 70H600L620 200H420Z" class="blk"/><path d="M450 100H590M455 130H585M460 160H580" stroke="var(--mut)" stroke-width="1.2"/>`) + D.t(510, 56, 'bowl', 'lb', 'end') +
@@ -46,7 +47,7 @@
     { t: 'Displacement water', d: 'Displacement water may be added to push the oil out of the bowl, so less oil is lost with the sludge.', show: ['r', 'd', 'cl', 'i0'] },
     { t: 'Bowl opens', d: 'Operating water drops the sliding bowl bottom briefly: sludge and water are discharged to the sludge tank (partial or total discharge, at timed intervals or triggered by the water transducer).', show: ['r', 'op', 'i0'] },
     { t: 'Discharge confirmed', d: 'A short motor current rise or a speed dip / sludge outlet sensor confirms the discharge, depending on the system. Repeated discharge failure stops the separator.', show: ['r', 'cl', 'i1'] },
-    { t: 'Back to separating', d: 'The bowl closes and the three-way valve returns the feed to the separator.', show: ['f', 'cl', 'i0'] }],
+    { t: 'Back to separating', d: 'The bowl closes and the three-way valve returns the feed to the separator. (A conventional purifier with a gravity disc first needs water to make the water seal again before the oil feed is opened.)', show: ['f', 'cl', 'i0'] }],
   keys: {
     fd: ['Feed', 'From the feed pump and heater.'],
     tw: ['Three-way valve', 'Feed or recirculation. On most alarms it goes to recirculation.'],

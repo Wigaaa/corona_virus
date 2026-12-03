@@ -19,11 +19,12 @@
     `<g data-v="sc"><rect x="470" y="22" width="140" height="22" rx="4" fill="var(--card)"/>` + D.t(540, 38, 'solenoid CLOSED', 'warn') + `</g>` +
     `<g data-v="run">` + D.t(130, 340, 'RUNNING', 'lb') + `</g><g data-v="stp">` + D.t(130, 340, 'STOPPED (LP)', 'warn') + `</g><g data-v="sth">` + D.t(130, 340, 'STOPPED (HP)', 'warn') + `</g>` +
     `<g data-v="pf">` + D.t(380, 276, 'suction pressure falling', 'warn') + `</g><g data-v="pr">` + D.t(380, 276, 'suction pressure rising', 'lb') + `</g>` +
+    `<g data-v="lpc">` + D.t(380, 276, 'LP cut-out reached', 'warn') + `</g>` +
     `<g data-v="hpt">` + D.t(146, 240, 'HP trip – manual reset', 'warn', 'start') + `</g>`,
   steps: [
     { t: 'Room cooling', d: 'The room thermostat opens the liquid line solenoid; the compressor runs.', show: ['sl', 'run'] },
     { t: 'Room at temperature', d: 'The thermostat closes the solenoid. The compressor keeps pumping refrigerant out of the evaporator.', show: ['sc', 'run', 'pf'] },
-    { t: 'Pump-down complete', d: 'When all room solenoids are closed the suction pressure falls and the LP switch stops the compressor.', show: ['sc', 'stp', 'pf'] },
+    { t: 'Pump-down complete', d: 'When all room solenoids are closed the suction pressure falls and the LP switch stops the compressor.', show: ['sc', 'stp', 'lpc'] },
     { t: 'Restart', d: 'The room warms, the thermostat opens the solenoid, suction pressure rises and the LP switch restarts the compressor – an anti-short-cycle timer may delay the restart.', show: ['sl', 'run', 'pr'] },
     { t: 'HP switch', d: 'Excessive discharge pressure (e.g. condenser cooling lost) trips the HP switch – usually manual reset. A stuck HP switch is a hidden failure: test it. Set-points are refrigerant- and maker-specific.', show: ['hpt', 'sth'] }],
   keys: {

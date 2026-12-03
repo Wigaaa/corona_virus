@@ -16,8 +16,8 @@
     D.hs('dr', `<rect class="blk" x="560" y="134" width="140" height="90" rx="6"/><path d="M570 150H690M570 165H690M570 180H690M570 195H690M570 210H690" stroke="var(--mut)" stroke-width="1.2"/>`) + D.t(630, 246, 'drum', 'lb') +
     D.hs('bb', `<path d="M556 128H704M556 230H704" stroke="#d97706" stroke-width="6" stroke-linecap="round"/><path class="w" d="M704 128V100"/><circle class="sym" cx="704" cy="92" r="9"/>`) + D.t(716, 96, 'band brake', 'lb', 'start') + D.t(716, 112, 'spindle or cylinder', 'bs', 'start') +
     D.hs('ln', `<path d="M700 200H840" fill="none" stroke="var(--ink-2)" stroke-width="3" stroke-dasharray="10 4"/>`) + D.t(840, 190, 'mooring line', 'lb', 'end') +
-    D.box(40, 290, 170, 50, 'Control stand', 'dead-man lever · E-stop', 'cs') + D.pa('125,288 125,252 295,252 295,84', 'dash') +
-    D.box(560, 290, 160, 50, 'Limit switches', 'slack line · drum full', 'ls') + D.w('680,230 680,290', '', 'dsh') + D.pa('560,315 212,315', 'dash') +
+    D.box(40, 290, 170, 50, 'Control stand', 'dead-man lever · E-stop', 'cs') + D.pa('125,288 125,252 295,252 295,81', 'dash') +
+    D.box(560, 290, 160, 50, 'Limit switches', 'slack line · drum full', 'ls') + D.w('680,230 680,290', '', 'dsh') + D.pa('560,315 211,315', 'dash') +
     D.t(20, 370, 'The brake should render (slip) before the line breaks – brake capacity is tested and recorded (OCIMF MEG4).', 'bs', 'start'),
   keys: {
     st: ['Starter / VFD', 'Pole-changing: contactor sequencing and interlocks between speeds. VFD: controlled torque, holding at zero speed, regenerative lowering (braking resistor or regenerative unit), brake control from the drive.'],
@@ -32,11 +32,11 @@
     ls: ['Limit switches', 'E.g. slack line, drum full / empty, anchor housed – per maker.'] } }); };
   const NF2 = () => { const D = ETO.D; const band = (x1, x2, k) => `<g data-v="${k}"><rect x="${x1}" y="40" width="${x2 - x1}" height="250" fill="color-mix(in srgb,#f59e0b 18%,transparent)"/></g>`;
 return ETO.fig({ id: 'dat', title: 'Auto-tension winch – render and recover (qualitative)', w: 860, h: 340, minw: 680,
-  svg: band(80, 250, 'b1') + band(250, 380, 'b2') + band(470, 640, 'b3') +
+  svg: band(80, 237, 'b1') + band(237, 348, 'b2') + band(497, 604, 'b3') +
     `<path class="ax" d="M80 30V290H840"/>` + D.t(70, 40, 'line tension', 'lb', 'end') + D.t(840, 312, 'time →', 'lb', 'end') +
     D.hs('bd', `<rect x="80" y="130" width="760" height="70" fill="color-mix(in srgb,#16a34a 12%,transparent)"/><path d="M80 130H840M80 200H840" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="6 4"/>`) + D.t(836, 124, 'upper set', 'bs', 'end') + D.t(836, 216, 'lower set', 'bs', 'end') +
     D.hs('tn', `<polyline class="crv hitp" points="80,168 200,160 260,112 300,100 380,150 460,170 520,218 560,234 640,172 840,165"/><polyline class="crv" points="80,168 200,160 260,112 300,100 380,150 460,170 520,218 560,234 640,172 840,165" stroke="#2563eb"/>`) +
-    `<g data-v="b2">` + D.t(310, 84, 'pays out (renders)', 'lb') + `</g><g data-v="b3">` + D.t(560, 260, 'heaves in (recovers)', 'lb') + `</g>`,
+    `<g data-v="b2">` + D.t(292, 84, 'pays out (renders)', 'lb') + `</g><g data-v="b3">` + D.t(550, 260, 'heaves in (recovers)', 'lb') + `</g>`,
   steps: [
     { t: 'In the band', d: 'Tension stays between the lower and upper set values: the winch holds.', show: ['b1'] },
     { t: 'Tension rises – render', d: 'If tension rises above the band, the winch pays out (renders) until it is back in the band.', show: ['b2'] },
@@ -53,7 +53,9 @@ return ETO.fig({ id: 'dhp', title: 'Hydraulic power unit – circuit and stored 
     D.box(20, 282, 200, 70, 'Tank', 'level · temperature · heater', 'tk', '', 'alt') +
     D.w('100,170 175,170') + fa('125,170 145,170') + D.box(175, 155, 100, 30, 'pressure filter', '', 'pf') + D.w('275,170 480,170') +
     D.dot(300, 170) + D.w('300,170 300,250') + D.box(280, 250, 40, 30, 'RV', '', 'rv') + D.w('300,280 300,292 222,292') +
-    D.dot(380, 170) + D.w('380,170 380,140') + D.hs('acc', `<rect x="366" y="70" width="28" height="70" rx="14" fill="color-mix(in srgb,#dc2626 14%,var(--card))" stroke="#dc2626" stroke-width="2"/><path d="M366 100H394" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 3"/>`) + D.t(402, 92, 'accumulator', 'lb', 'start') + D.t(402, 108, 'STORED ENERGY', 'warn', 'start') +
+    D.dot(380, 170) + D.w('380,170 380,158') + D.w('380,142 380,110') + D.hs('acc', `<rect x="366" y="40" width="28" height="70" rx="14" fill="color-mix(in srgb,#dc2626 14%,var(--card))" stroke="#dc2626" stroke-width="2"/><path d="M366 70H394" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 3"/>`) + D.t(402, 62, 'accumulator', 'lb', 'start') + D.t(402, 78, 'STORED ENERGY', 'warn', 'start') +
+    D.hs('iv', `<path class="sym" d="M372 142H388L372 158H388Z"/>`) + D.t(394, 156, 'isolation', 'bs', 'start') +
+    D.dot(380, 126) + D.w('380,126 348,126') + D.hs('dv', `<path class="sym" d="M348 118V134L332 118V134Z"/>`) + D.t(340, 112, 'dump', 'bs') + D.w('332,126 318,126') + D.pa('318,126 300,126', '') + D.t(296, 130, 'to tank', 'bs', 'end') +
     D.dot(450, 170) + D.w('450,170 450,150') + D.hs('pt', `<circle class="sym" cx="450" cy="138" r="12"/>`) + D.t(450, 142, 'PT', 'bs') + D.t(468, 140, '4–20 mA', 'bs', 'start') +
     D.box(480, 140, 130, 60, 'Directional valve', 'solenoids', 'dcv') +
     D.w('610,160 650,160') + D.box(650, 145, 70, 30, 'CBV', '', 'cbv', '', 'alt') + D.w('720,160 754,160') + D.w('610,186 754,186') +
@@ -68,6 +70,8 @@ return ETO.fig({ id: 'dhp', title: 'Hydraulic power unit – circuit and stored 
     pf: ['Pressure filter', 'Protects valves downstream; clogging indicator.'],
     rv: ['Relief valve', 'Limits maximum system pressure – and therefore pull. Settings are maker / class values – never raise them.'],
     acc: ['Accumulator', 'Gas pre-charged store of pressurised oil. STORED ENERGY: the system stays pressurised after the pump stops – discharge per maker before opening.'],
+    iv: ['Accumulator isolation valve', 'Closes the accumulator off from the system.'],
+    dv: ['Accumulator dump / bleed valve', 'Discharges the accumulator oil to tank – open it per maker and confirm zero pressure on the gauge before work.'],
     pt: ['Pressure transmitter', 'Often 4–20 mA: a reading at or near 0 mA usually means an open loop, not zero pressure – check the loop first.'],
     dcv: ['Directional control valve', 'Routes flow (on / off and direction) with on / off solenoids; often manual override pins. Check coil resistance, voltage at the connector and the suppression diode / LED connector.'],
     cbv: ['Counterbalance valve', 'Holds the load and prevents free fall; affects how the system behaves on loss of power.'],

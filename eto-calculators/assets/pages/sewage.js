@@ -15,7 +15,7 @@ return ETO.fig({ id: 'sst', title: 'Extended-aeration sewage treatment plant –
     D.w('300,52 432,52 432,296 410,296') + D.hs('al', `<path d="M405 300V104" stroke="#d97706" stroke-width="3"/>`) + D.pa('405,104 320,104 320,150', 'c2') + D.t(398, 270, 'airlift', 'bs', 'end') +
     D.pa('320,209 360,209', '') + D.pa('450,133 490,133', '') +
     D.box(480, 30, 150, 44, 'Chlorination', 'or UV', 'ds') + D.pa('555,74 555,118', '') +
-    D.pa('642,272 678,272', '') + D.box(680, 250, 150, 44, 'Discharge pump', 'level controlled', 'dp') + D.w('830,272 850,272') + D.pa('850,272 850,206', '') + D.t(846, 196, 'overboard / holding tank', 'bs', 'end') +
+    D.pa('642,272 678,272', '') + D.hs('dcl', D.pa('660,232 660,268', 'c2')) + D.t(664, 226, 'dechlorination (with Cl)', 'bs', 'start') + D.box(680, 250, 150, 44, 'Discharge pump', 'level controlled', 'dp') + D.w('830,272 850,272') + D.pa('850,272 850,206', '') + D.t(846, 196, 'overboard / holding tank', 'bs', 'end') +
     D.t(140, 350, 'Excess sludge is removed periodically to the sludge / holding tank.', 'bs', 'start'),
   keys: {
     mac: ['Screen / macerator', 'Breaks up solids and rags; protects pumps. Motor with overload, sometimes a timer.'],
@@ -23,13 +23,14 @@ return ETO.fig({ id: 'sst', title: 'Extended-aeration sewage treatment plant –
     bl: ['Blowers', 'Side-channel or rotary-lobe; air for aeration and the airlifts. Induction motors, DOL starters, often duty / standby with auto changeover. Diffuser blockage shows as higher blower pressure.'],
     al: ['Return sludge airlift', 'Compressed air lifts settled sludge back to the aeration chamber; adjusted with valves. A skimmer airlift may return floating scum.'],
     ds: ['Disinfection', 'Chlorination (tablets or dosing pump) in a contact chamber, or UV lamps in a flow-through reactor. With chlorine, dechlorination (sulphite / bisulphite) before discharge.'],
+    dcl: ['Dechlorination dosing', 'Where chlorine is used: sodium sulphite / bisulphite dosed before discharge.'],
     dp: ['Discharge (effluent) pump', 'Level controlled; discharges overboard or to the holding tank.'] } }); };
   const NF2 = () => { const D = ETO.D; const X = (x, y) => `<path d="M${x - 8} ${y - 8}l16 16M${x + 8} ${y - 8}l-16 16" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>`;
 const wc = (x, k) => D.box(x, 20, 90, 36, 'Toilet', '', 'wc') + D.w(`${x + 45},56 ${x + 45},80`) + D.dot(x + 45, 80);
 return ETO.fig({ id: 'svc', title: 'Vacuum toilet system – control and the classic leak (typical)', w: 860, h: 360, minw: 680,
   svg: wc(40) + wc(170) + wc(300) + D.w('85,80 538,80') + D.pa('500,80 536,80', '') + D.t(60, 104, 'vacuum piping', 'bs', 'start') +
-    D.box(540, 50, 140, 130, 'Collection tank', '', 'ct') +
-    D.w('680,70 720,70') + D.box(720, 50, 120, 40, 'Vacuum pump 1', '', 'vp') + D.w('680,130 720,130') + D.box(720, 110, 120, 40, 'Vacuum pump 2', '', 'vp') +
+    D.box(540, 50, 140, 130, 'Collection tank', '', 'ct') + D.hs('lsw', `<circle class="sym" cx="554" cy="76" r="4"/><circle class="sym" cx="554" cy="142" r="4"/><circle class="sym" cx="554" cy="164" r="4"/>`) + D.t(562, 80, 'high alarm', 'bs', 'start') + D.t(562, 146, 'pump start', 'bs', 'start') + D.t(562, 168, 'pump stop', 'bs', 'start') +
+    D.w('660,50 660,36 700,36 700,130 720,130') + D.w('700,70 720,70') + D.dot(700, 70) + D.box(720, 50, 120, 40, 'Vacuum pump 1', '', 'vp') + D.box(720, 110, 120, 40, 'Vacuum pump 2', '', 'vp') +
     D.dot(470, 80) + D.w('470,80 470,140') + D.box(380, 140, 140, 40, 'Vacuum switch', 'or transmitter', 'ps') + D.pa('450,180 450,214 856,214 856,72 842,72', 'dash') +
     D.w('610,180 610,250') + D.box(550, 250, 120, 40, 'Discharge pump', '', 'dp') + D.pa('670,270 718,270', '') + D.box(720, 250, 120, 40, 'STP / holding', '', 'stp') +
     `<g data-v="fl">` + D.pa('215,64 215,76', 'c1') + D.pa('260,90 360,90', 'c1') + `</g>` +
@@ -44,7 +45,8 @@ return ETO.fig({ id: 'svc', title: 'Vacuum toilet system – control and the cla
   keys: {
     wc: ['Toilet', 'Flush button and timer controller; pneumatic or electric (24 V) discharge valve. Blockages from wipes and rags are the most common call.'],
     ct: ['Collection tank', 'High-level alarm; discharge pump controlled by level switches.'],
-    vp: ['Vacuum pumps', 'Liquid-ring or screw type; start / stop on vacuum, duty / standby.'],
+    lsw: ['Level switches', 'High-level alarm, and start / stop of the discharge pump.'],
+    vp: ['Vacuum pumps', 'Liquid-ring or screw type; suction from the top of the collection tank; start / stop on vacuum, duty / standby.'],
     ps: ['Vacuum switch / transmitter', 'A faulty switch or blocked sensing line gives wrong start / stop. Low-vacuum alarm after a delay.'],
     dp: ['Discharge pump', 'Empties the tank to the STP.'],
     stp: ['Sewage treatment plant / holding tank', 'Receives the collected sewage.'] } }); };

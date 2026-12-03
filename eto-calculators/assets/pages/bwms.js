@@ -11,50 +11,62 @@
     D.box(170, 150, 110, 44, 'Ballast pump', '', 'bp') + D.w('280,172 320,172') + D.dot(300, 172) +
     D.box(320, 150, 110, 44, 'Filter', 'auto backflush', 'fl') + D.w('430,172 470,172') + D.dot(450, 172) +
     D.w('300,172 300,110 450,110 450,172') + D.t(375, 132, 'filter bypass', 'bs') +
-    D.box(470, 150, 130, 44, 'UV reactor', 'lamps · sensors', 'uv') + D.w('600,172 640,172') + D.dot(620, 172) +
-    D.box(640, 150, 100, 44, 'Flow meter', '+ flow control', 'fm') + D.w('740,172 770,172') +
+    D.box(470, 150, 130, 44, 'UV reactor', 'lamps · sensors', 'uv') + D.w('600,172 640,172') +
+    D.box(640, 150, 100, 44, 'Flow meter', '+ flow control', 'fm') + D.w('740,172 770,172') + D.dot(755, 172) +
     D.box(770, 150, 80, 44, 'Tanks', '', 'tk') +
     D.w('375,194 375,240') + D.pa('375,240 375,262', '') + D.t(375, 278, 'backflush overboard', 'bs') +
-    D.w('620,172 620,240') + D.pa('620,240 620,262', '') + D.t(620, 278, 'overboard', 'bs') +
+    D.w('755,172 755,240') + D.pa('755,240 755,262', '') + D.t(755, 278, 'overboard', 'bs') +
     D.w('810,194 810,320 225,320 225,194') + D.t(520, 312, 'deballast suction from tanks', 'bs') +
-    D.box(20, 30, 200, 50, 'BWMS control (PLC)', 'dose · valves · log', 'plc') + D.pa('220,55 580,55 580,148', 'dash') +
-    `<g data-v="rd">` + D.t(535, 136, 'warming up – ballast pump blocked', 'warn') + `</g>` +
+    D.box(20, 30, 200, 50, 'BWMS control (PLC)', 'dose · valves · log', 'plc') + D.pa('220,55 590,55 590,148', 'dash') +
+    `<g data-v="rd">` + D.t(535, 226, 'warming up – ballast pump blocked', 'warn') + `</g>` +
     `<g data-v="ba">` + D.pa('134,162 166,162', 'c1') + D.pa('284,162 316,162', 'c1') + D.pa('434,162 466,162', 'c1') + D.pa('604,162 636,162', 'c1') + D.pa('744,162 768,162', 'c1') + D.pa('385,200 385,236', 'c1') + `</g>` +
-    `<g data-v="de">` + D.pa('820,200 820,312', 'c2') + D.pa('700,330 300,330', 'c2') + D.pa('215,312 215,200', 'c2') + D.pa('310,100 440,100', 'c2') + D.pa('460,112 460,160', 'c2') + D.pa('630,184 630,236', 'c2') + `</g>` +
-    `<g data-v="ds">` + D.t(535, 136, 'dose ≈ intensity × time', 'lb') + D.t(690, 136, 'flow limited', 'lb') + `</g>`,
+    `<g data-v="de">` + D.pa('820,200 820,312', 'c2') + D.pa('700,330 300,330', 'c2') + D.pa('215,312 215,200', 'c2') + D.pa('310,100 440,100', 'c2') + D.pa('460,112 460,160', 'c2') + D.pa('604,184 636,184', 'c2') + D.pa('765,200 765,240', 'c2') + `</g>` +
+    `<g data-v="ds">` + D.t(535, 226, 'dose ≈ intensity × time', 'lb') + D.t(690, 136, 'flow limited', 'lb') + `</g>`,
   steps: [
     { t: 'System ready first', d: 'UV lamps need a warm-up period – the ballast pumps must not start before the system reports ready; interlocks prevent it.', show: ['rd'] },
     { t: 'Ballasting', d: 'Sea water → pump → filter (backflush overboard at the uptake location) → UV reactor → flow meter / flow control → tanks.', show: ['ba'] },
-    { t: 'Deballasting', d: 'Most UV systems treat again at discharge: tanks → pump → filter usually bypassed → UV reactor → overboard. The system must run during deballasting too.', show: ['de'] },
+    { t: 'Deballasting', d: 'Most UV systems treat again at discharge: tanks → pump → filter usually bypassed → UV reactor → flow meter / flow control → overboard. Uptake and discharge both pass the flow meter, so the discharge dose and volume are calculated and logged too. The system must run during deballasting too.', show: ['de'] },
     { t: 'Dose control', d: 'Dose ≈ intensity × exposure time. The PLC adjusts lamp power and / or limits flow to keep the dose above the approved minimum; with turbid water (low UV transmittance) it reduces flow or alarms.', show: ['ds'] }],
   keys: {
     sc: ['Sea chest', 'Uptake from sea.'],
     bp: ['Ballast pump', 'Must not exceed the treatment rated capacity; filter and reactor pressure drop reduce its capacity.'],
     fl: ['Automatic backflush filter', 'Typically 20–50 µm; backflush on high dP and / or time while staying in service. Repeated backflush or high dP: sediment, mesh damage or backflush failure.'],
     uv: ['UV reactor', 'Lamps in quartz sleeves, intensity sensors, wipers, temperature protection. Lamps contain mercury – hazardous waste.'],
-    fm: ['Flow meter and flow control valve', 'Electromagnetic meter (needs a full pipe, straight runs, correct earthing) – its 4–20 mA signal is logged; a failed meter usually stops treatment.'],
+    fm: ['Flow meter and flow control valve', 'Electromagnetic meter (needs a full pipe, straight runs, correct earthing) – both uptake and discharge flow pass through it; its 4–20 mA signal is logged; a failed meter usually stops treatment.'],
     tk: ['Ballast tanks', 'Remote valves select treatment, bypass, backflush and overboard routes; their positions are logged.'],
     plc: ['BWMS control', 'Calculates dose, controls lamp power and flow, logs data and valve positions (proves treatment and no unrecorded bypass).'] } }); };
-  const NF2 = () => { const D = ETO.D; return ETO.fig({ id: 'bec', title: 'Electro-chlorination BWMS – side-stream dosing (typical)', w: 860, h: 380, minw: 680,
-  svg: D.box(20, 48, 120, 44, 'Ballast pump', '', 'bp') + D.pa('140,70 168,70', '') + D.box(170, 48, 110, 44, 'Filter', 'backflush', 'fl') +
+  const NF2 = () => { const D = ETO.D; return ETO.fig({ id: 'bec', title: 'Electro-chlorination BWMS – uptake dosing and discharge neutralisation (typical)', w: 860, h: 470, minw: 680,
+  svg: D.box(20, 48, 120, 44, 'Ballast pump', 'ballasting', 'bp') + D.pa('140,70 168,70', '') + D.box(170, 48, 110, 44, 'Filter', 'backflush', 'fl') +
     D.w('280,70 738,70') + D.dot(320, 70) + D.dot(620, 70) + D.pa('690,70 736,70', '') + D.box(740, 48, 110, 44, 'Ballast tanks', '', 'tk') +
-    D.dot(690, 70) + D.w('690,70 690,40') + D.hs('tro', `<circle class="sym" cx="690" cy="30" r="10"/>`) + D.t(676, 34, 'TRO', 'bs', 'end') +
+    D.dot(690, 70) + D.w('690,70 690,40') + D.hs('tro', `<circle class="sym" cx="690" cy="30" r="10"/>`) + D.t(676, 34, 'TRO (uptake)', 'bs', 'end') +
     D.w('320,70 320,170') + D.pa('320,120 320,140', '') + D.box(260, 170, 120, 40, 'Booster pump', 'side stream', 'bs') + D.pa('380,190 418,190', '') +
     D.box(420, 170, 140, 40, 'Electrolyser cells', '', 'el') + D.pa('560,190 598,190', '') +
     D.box(420, 270, 140, 40, 'Rectifier', 'DC – high current', 'rec', '', 'alt') + D.w('490,270 490,210') +
     D.box(600, 170, 120, 40, 'Degas tank', 'H₂ separation', 'dg') + D.w('640,170 640,120 620,120') + D.pa('620,120 620,74', 'c2') + D.t(612, 110, 'dosing', 'bs', 'end') +
-    D.w('720,190 750,190') + D.box(750, 170, 100, 40, 'Dilution fan', 'H₂ detectors', 'fan') + D.pa('800,170 800,136', '') + D.t(806, 132, 'vent', 'bs', 'start') +
-    D.pa('800,210 800,290 562,290', 'dash') + D.t(680, 306, 'interlock: ventilation proven', 'bs') +
-    D.t(20, 350, 'At discharge: a neutralising agent is dosed so discharge TRO is below the certificate limit.', 'bs', 'start'),
+    D.pa('660,210 660,268', '') + D.t(666, 244, 'H₂', 'bs', 'start') + D.box(600, 270, 120, 40, 'Dilution fan', 'H₂ detectors', 'fan') + D.pa('720,290 760,290', '') + D.t(766, 294, 'vent', 'bs', 'start') +
+    D.pa('600,290 562,290', 'dash') + D.t(500, 330, 'interlock: ventilation proven', 'bs') +
+    D.w('830,92 830,400 782,400') + D.pa('830,250 830,280', '') + D.box(660, 378, 120, 44, 'Ballast pump', 'deballasting', 'bp2') +
+    D.w('660,400 140,400') + D.dot(600, 400) + D.pa('500,400 470,400', '') +
+    D.box(520, 424, 160, 40, 'Neutraliser unit', 'tank · dosing pump', 'nu') + D.pa('600,424 600,404', 'c2') + D.t(592, 418, 'reducing agent', 'bs', 'end') +
+    D.dot(340, 400) + D.w('340,400 340,376') + D.hs('tr2', `<circle class="sym" cx="340" cy="366" r="10"/>`) + D.t(324, 370, 'discharge TRO', 'bs', 'end') +
+    D.pa('200,400 140,400', '') + D.t(132, 404, 'overboard', 'bs', 'end') +
+    `<g data-v="up">` + D.pa('290,60 730,60', 'c1') + D.pa('330,112 330,160', 'c1') + D.pa('384,180 416,180', 'c1') + D.pa('564,180 596,180', 'c1') + `</g>` +
+    `<g data-v="dn">` + D.pa('840,100 840,390', 'c2') + D.pa('650,390 360,390', 'c2') + D.pa('320,390 150,390', 'c2') + D.t(470, 376, 'TRO below the certificate limit', 'warn') + `</g>`,
+  steps: [
+    { t: 'Ballasting – uptake dosing', d: 'A side stream is boosted through the electrolyser; the hypochlorite solution is dosed into the main line in proportion to ballast flow, to a TRO set-point (typically a few mg/L as Cl2, per type approval). The uptake TRO sensor confirms the dose.', show: ['up'] },
+    { t: 'Deballasting – neutralisation', d: 'Many systems treat only once, at uptake. At discharge the neutraliser unit doses a reducing agent (e.g. sodium thiosulfate or bisulfite) into the deballast line, and the discharge TRO is checked before overboard – typically below about 0.1 mg/L (follow the certificate value).', show: ['dn'] }],
   keys: {
     bp: ['Ballast pump', 'Ballast flow through the filter to the tanks.'],
+    bp2: ['Ballast pump – deballasting', 'Drawn separately for clarity: usually the same ballast pumps, lined up by the remote valves to take suction from the tanks and discharge overboard.'],
     fl: ['Filter', 'Removes larger organisms; backflush to sea; dP monitoring.'],
     tk: ['Ballast tanks', 'TRO decays in the tanks with time and temperature.'],
-    tro: ['TRO sensor / analyser', 'Total Residual Oxidant after dosing and before discharge: reagent-based (e.g. DPD) or amperometric – reagents, calibration, sample pump.'],
+    tro: ['TRO sensor / analyser (uptake)', 'Total Residual Oxidant after dosing: reagent-based (e.g. DPD) or amperometric – reagents, calibration, sample pump.'],
+    tr2: ['TRO check at discharge', 'Confirms the discharge TRO is below the certificate limit after neutralisation, before the water goes overboard.'],
+    nu: ['Neutralisation unit', 'Doses a reducing agent (e.g. sodium thiosulfate or bisulfite) during deballasting, with mixing. Tank level, dosing pump and the TRO check at discharge are the ETO points.'],
     bs: ['Side-stream booster pump', 'Takes a small part of the ballast flow through the electrolyser; low-flow interlock.'],
     el: ['Electrolyser cells', 'Titanium electrodes; DC current produces hypochlorite from sea water. Cell voltage / current monitoring, scaling, coating wear.'],
     rec: ['Rectifier / DC supply', 'Thyristor or IGBT, transformer, cooling, harmonics, earth-fault monitoring of the DC circuit.'],
-    dg: ['Degas tank', 'Separates the hydrogen produced in electrolysis; the solution is dosed into the main line in proportion to ballast flow, to a TRO set-point (typically a few mg/L as Cl2, per type approval).'],
+    dg: ['Degas tank', 'Separates the hydrogen produced in electrolysis; the hypochlorite solution goes to the dosing line.'],
     fan: ['Dilution fans and H₂ detection', 'Fans, gas detectors and airflow switches – ventilation must be proven before the rectifier is energised.'] } }); };
   const S = [
     ['overview', '🌊', 'Overview & regulations', () =>

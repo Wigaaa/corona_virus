@@ -40,15 +40,16 @@
     D.hs('ev', `<rect x="316" y="240" width="148" height="96" rx="6" fill="color-mix(in srgb,#dc2626 10%,var(--card))" stroke="#dc2626"/>`) + D.t(390, 284, 'evaporator', 'lb') + D.t(390, 300, 'boils ~40–60 °C', 'bs') +
     D.box(20, 240, 150, 50, 'Engine jacket water', '70–85 °C typical', 'jw') + D.w('170,262 200,262') + D.box(200, 247, 60, 30, 'bypass', '', 'bp', '', 'alt') + D.pa('260,262 314,262', 'c2') +
     D.w('316,320 95,320 95,292') + D.pa('200,320 180,320', 'c2') + D.w('230,277 230,320') + D.dot(230, 320) + D.t(100, 338, 'back to engine', 'bs', 'start') +
-    D.pa('560,62 466,62', 'c3') + D.t(568, 66, 'SW cooling in', 'bs', 'start') + D.pa('466,110 560,110', 'c3') + D.t(568, 114, 'out / feed water', 'bs', 'start') +
-    D.pa('390,388 390,338', 'c3') + D.t(400, 384, 'feed + antiscale', 'bs', 'start') +
+    D.pa('560,110 466,110', 'c3') + D.t(568, 114, 'SW cooling in', 'bs', 'start') + D.t(568, 54, 'cooling out → feed', 'bs', 'start') +
+    D.w('466,62 820,62 820,372 390,372') + D.pa('600,62 640,62', 'c3') + D.pa('820,250 820,280', 'c3') + D.pa('390,372 390,340', 'c3') + D.t(610, 364, 'feed water + antiscale', 'bs') +
+    D.dot(780, 62) + D.pa('780,62 780,30', 'c3') + D.t(772, 28, 'excess overboard', 'bs', 'end') +
     D.w('482,140 590,140 590,182') + D.pa('590,182 598,182', '') + D.w('482,326 580,326 580,200') + D.pa('580,200 598,200', '') +
     D.box(600, 168, 140, 44, 'Brine / air ejector', 'creates the vacuum', 'ej') + D.pa('740,190 800,190', '') + D.t(770, 210, 'overboard', 'bs') +
     D.box(600, 270, 140, 44, 'Ejector pump', 'sea water', 'ep') + D.pa('670,270 670,214', '') +
     D.pa('298,132 272,132', '') + D.box(150, 112, 120, 40, 'Distillate pump', '', 'dp') + D.w('210,112 210,86') +
     D.box(150, 46, 120, 40, 'Salinometer', '+ dump solenoid', 'sal') + D.pa('150,66 40,66', '') + D.t(40, 56, 'to FW tank', 'bs', 'start') +
     D.w('210,46 210,16 390,16') + D.pa('390,16 390,28', 'c2') + D.t(300, 12, 'off-spec back', 'bs') +
-    D.t(500, 384, 'Vacuum typically about 90–95 %.', 'bs', 'start'),
+    D.t(20, 384, 'Vacuum typically about 90–95 %.', 'bs', 'start'),
   keys: {
     sh: ['Evaporator shell', 'Plate or shell-and-tube, under vacuum so sea water boils at a low temperature.'],
     cd: ['Condenser', 'Condenses the vapour with sea water cooling; its outlet often supplies the feed water.'],
