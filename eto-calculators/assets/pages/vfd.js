@@ -51,6 +51,30 @@
         }
       },
       {
+        fig: () => { const D = ETO.D; return ETO.fig({ id: 'cvd', title: 'VFD power stages – where the DC link and the braking chopper sit (6-pulse diode front end)', w: 860, h: 300, minw: 680,
+  svg: D.t(14, 118, 'supply', 'bs', 'start') + D.w('14,130 70,130') + D.w('14,140 70,140') + D.w('14,150 70,150') +
+    D.box(70, 90, 110, 100, 'Rectifier', '6 diodes', 'rec') + D.w('180,100 640,100', 'm') + D.w('180,180 640,180', 'm') + D.t(196, 92, 'DC +', 'bs', 'start') + D.t(196, 198, 'DC −', 'bs', 'start') +
+    D.dot(270, 100) + D.dot(270, 180) + D.hs('cap', D.w('270,100 270,134') + D.w('270,146 270,180') + `<line x1="252" y1="134" x2="288" y2="134" stroke="var(--ink-2)" stroke-width="3"/><line x1="252" y1="146" x2="288" y2="146" stroke="var(--ink-2)" stroke-width="3"/>`) + D.t(298, 145, 'C', 'lb', 'start') +
+    D.dot(360, 100) + D.dot(360, 180) + D.hs('vm', D.w('360,100 360,122') + D.w('360,158 360,180') + `<circle class="sym" cx="360" cy="140" r="18"/>` + D.t(360, 145, 'V', 'bl')) + D.t(384, 145, 'Vdc', 'lb', 'start') +
+    D.dot(480, 100) + D.dot(480, 180) + D.hs('res', D.w('480,100 480,108') + `<rect class="sym" x="470" y="108" width="20" height="34" rx="3"/>` + D.w('480,142 480,152')) + D.t(500, 130, 'braking resistor', 'bs', 'start') +
+    D.hs('ch', `<line x1="480" y1="152" x2="494" y2="170" stroke="var(--ink-2)" stroke-width="2.6"/>` + D.w('480,170 480,180')) + D.t(500, 172, 'chopper', 'bs', 'start') +
+    D.box(640, 90, 110, 100, 'Inverter', 'IGBTs', 'inv') + D.w('750,140 794,140') + D.mot(810, 140, '', 'mot') +
+    `<g data-v="m">` + D.pa('200,70 620,70', 'c1') + D.t(410, 60, 'motoring: power flows to the motor', 'lb') + `</g>` +
+    `<g data-v="g">` + D.pa('620,70 500,70', 'c1') + D.pa('466,124 440,124', 'c2') + D.t(436, 120, 'heat', 'bs', 'end') + D.t(560, 60, 'braking: the motor feeds energy back', 'lb', 'end') + D.t(410, 236, 'DC voltage rises → chopper switches the resistor in (≈ 1.3 × Vdc)', 'lb') + `</g>` +
+    `<g data-v="f">` + `<path d="M466 112l28 24M494 112l-28 24" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>` + D.t(410, 236, 'no braking path → DC keeps rising → over-voltage trip (≈ 1.38 × Vdc)', 'warn') + `</g>` +
+    D.t(410, 270, 'Nominal Vdc ≈ 1.35 × V line (e.g. 440 V → ≈ 594 V)', 'bs'),
+  steps: [
+    { t: 'Motoring', d: 'The diode rectifier charges the DC link to about 1.35 × the line voltage; the inverter builds the variable-frequency output for the motor.', show: ['m'] },
+    { t: 'Braking', d: 'When the load drives the motor (decelerating, lowering) energy flows back into the DC link and its voltage rises. A diode front end cannot return it to the supply, so the chopper switches the braking resistor across the DC link and burns it as heat.', show: ['g'] },
+    { t: 'Resistor or chopper fault', d: 'With no braking path (open resistor, failed chopper, resistor value too high) the DC voltage keeps rising until the drive trips on over-voltage. Check the resistor value, its thermal switch and the chopper.', show: ['f'] }],
+  keys: {
+    rec: ['Rectifier', '6-pulse diode bridge: power flows one way only, from the supply to the DC link.'],
+    cap: ['DC-link capacitors', 'Smooth the DC and store energy. Wait the discharge time and measure before work – stored energy remains after isolation.'],
+    vm: ['DC-link voltage', 'Measure between DC+ and DC− (CAT-rated meter, DC range). About 1.35 × V line when running.'],
+    res: ['Braking resistor', 'Sized for peak power (value) and for average power / pulse energy (rating); usually fitted with a thermal switch.'],
+    ch: ['Brake chopper', 'Transistor that connects the resistor when the DC voltage reaches its ON level.'],
+    inv: ['Inverter', 'IGBT bridge producing the variable voltage and frequency.'],
+    mot: ['Motor', 'Motoring when it drives the load; generating when the load drives it.'] } }); },
         id: 'dc', icon: '🔋', title: 'DC-link voltage levels', desc: 'Typical DC-bus and chopper levels for a 6-pulse diode front-end.',
         formula: 'Vdc = 1.35 × V_LL (average)    peak = 1.414 × V_LL    chopper ≈ 1.3×Vdc    OV trip ≈ 1.38×Vdc',
         inputs: [{ k: 'v', l: 'Line voltage', u: 'V', v: 440, min: 1 }, { k: 'c', l: 'DC-link capacitance', u: 'mF', v: 15, min: 0 }, { k: 'dv', l: 'Measured DC voltage', u: 'V', v: 590, min: 0 }],

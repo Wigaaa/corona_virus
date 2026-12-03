@@ -52,6 +52,34 @@
         }
       },
       {
+        fig: () => { const D = ETO.D; const arm = dx => `<rect x="${224 + dx}" y="70" width="18" height="180" rx="2" fill="#94a3b8" stroke="var(--ink-2)" stroke-width="2"/>`;
+const spr = y => `<path d="M268 ${y}l-4 -6l-4 12l-4 -12l-4 12l-4 -12l-4 12l-2 -6" fill="none" stroke="#d97706" stroke-width="2"/>`;
+return ETO.fig({ id: 'cbg', title: 'Spring-applied brake – where the air gap is measured (section, gap exaggerated)', w: 860, h: 320, minw: 620,
+  svg: `<line x1="90" y1="160" x2="420" y2="160" stroke="var(--ink-2)" stroke-width="10"/>` + D.t(96, 150, 'shaft', 'bs', 'start') +
+    D.hs('fl', `<rect x="174" y="60" width="18" height="200" fill="color-mix(in srgb,var(--mut) 25%,var(--card))" stroke="var(--ink-2)" stroke-width="2"/>`) +
+    D.hs('disc', `<rect x="198" y="80" width="20" height="160" rx="2" fill="color-mix(in srgb,var(--accent) 20%,var(--card))" stroke="var(--ink-2)" stroke-width="2"/><rect x="192" y="84" width="6" height="60" fill="#78350f"/><rect x="192" y="176" width="6" height="60" fill="#78350f"/><rect x="218" y="84" width="6" height="60" fill="#78350f"/><rect x="218" y="176" width="6" height="60" fill="#78350f"/>`) +
+    D.hs('mag', `<rect x="268" y="60" width="96" height="200" rx="4" fill="color-mix(in srgb,var(--mut) 25%,var(--card))" stroke="var(--ink-2)" stroke-width="2"/><rect x="292" y="82" width="46" height="40" fill="#b45309" opacity=".75"/><rect x="292" y="198" width="46" height="40" fill="#b45309" opacity=".75"/>` + D.t(315, 106, 'coil', 'bs') + D.t(315, 222, 'coil', 'bs')) +
+    `<g data-v="ap">` + D.hs('arm', arm(0)) + D.hs('gap', `<rect x="242" y="70" width="26" height="180" fill="#16a34a" opacity=".28"/>`) + D.hs('spr', spr(140) + spr(186)) +
+      `<rect x="249" y="10" width="12" height="96" rx="2" fill="#e2e8f0" stroke="var(--ink-2)" stroke-width="1.6" transform="rotate(6 255 106)"/>` + D.t(274, 26, 'feeler gauge', 'lb', 'start') + `</g>` +
+    `<g data-v="rl">` + D.hs('arm', arm(26)) + `<rect x="224" y="70" width="26" height="180" fill="#2563eb" opacity=".22"/>` + D.t(237, 64, 'free', 'bs') + `</g>` +
+    `<g data-v="wr">` + `<rect x="192" y="84" width="3" height="60" fill="var(--card)"/><rect x="192" y="176" width="3" height="60" fill="var(--card)"/><rect x="221" y="84" width="3" height="60" fill="var(--card)"/><rect x="221" y="176" width="3" height="60" fill="var(--card)"/>` + `</g>` +
+    
+    `<g data-v="apt">` + D.t(440, 130, 'APPLIED (coil off): springs clamp', 'lb', 'start') + D.t(440, 148, 'the disc – measure the air gap', 'lb', 'start') + D.t(440, 166, 'between armature and magnet body', 'lb', 'start') + D.t(440, 184, 'at several points around', 'bs', 'start') + `</g>` +
+    `<g data-v="rl">` + D.t(440, 130, 'RELEASED (coil on): armature pulled', 'lb', 'start') + D.t(440, 148, 'to the magnet, disc free to turn', 'lb', 'start') + `</g>` +
+    `<g data-v="wr">` + D.t(440, 130, 'Linings wear → armature travel and', 'warn', 'start') + D.t(440, 148, 'air gap grow. Beyond the maximum the', 'warn', 'start') + D.t(440, 166, 'brake may fail to release or to hold', 'warn', 'start') + D.t(440, 184, '→ adjust or replace the linings', 'warn', 'start') + `</g>` +
+    D.t(440, 236, 'Calculator defaults: nominal 0.4 mm, maximum 0.9 mm –', 'bs', 'start') + D.t(440, 252, 'the brake maker’s values govern', 'bs', 'start') +
+    D.t(214, 304, 'disc', 'bs') + D.t(240, 286, 'armature', 'bs') + D.t(316, 286, 'magnet body', 'bs') + D.t(183, 286, 'shield', 'bs'),
+  steps: [
+    { t: 'Brake applied – measure', d: 'With the coil de-energised the springs push the armature onto the friction disc. The air gap (green) between armature and magnet body is measured with a feeler gauge at several points around the circumference.', show: ['ap', 'apt'] },
+    { t: 'Brake released', d: 'With the coil energised the magnet pulls the armature across the air gap; the disc runs free between end shield and armature.', show: ['rl'] },
+    { t: 'Wear', d: 'As the linings wear the armature travels further and the air gap grows. Compare with the maker’s maximum: approaching it → adjust / plan lining replacement; beyond it the magnet may not pull in (brake drags or fails to release) or holding is lost.', show: ['ap', 'wr'] }],
+  keys: {
+    fl: ['End shield / flange', 'Fixed friction face on the motor side.'],
+    disc: ['Friction disc (rotor)', 'Turns with the shaft on a splined hub; linings on both faces.'],
+    arm: ['Armature plate', 'Moves axially: pushed by the springs to brake, pulled by the magnet to release.'],
+    gap: ['Air gap', 'Measured between armature and magnet body with the brake applied. Nominal / maximum values from the brake maker.'],
+    spr: ['Springs', 'Apply the brake when the coil is de-energised – fail-safe on power loss.'],
+    mag: ['Magnet body with coil', 'Fixed; when energised it pulls the armature in and releases the brake.'] } }); },
         id: 'gap', icon: '🔧', title: 'Brake air gap', desc: 'Check the measured air gap against the allowed wear range.',
         formula: 'Wear remaining = (gap_max − gap_measured) / (gap_max − gap_nominal)',
         inputs: [{ k: 'g0', l: 'Nominal air gap', u: 'mm', v: 0.4, min: 0.01, step: 0.01 }, { k: 'gm', l: 'Maximum permitted gap', u: 'mm', v: 0.9, min: 0.01, step: 0.01 }, { k: 'g', l: 'Measured gap', u: 'mm', v: 0.65, min: 0, step: 0.01 }],

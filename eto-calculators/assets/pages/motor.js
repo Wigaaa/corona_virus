@@ -33,6 +33,34 @@
         }
       },
       {
+        fig: () => { const D = ETO.D; const T = (x, y, n) => `<circle cx="${x}" cy="${y}" r="15" fill="var(--card)" stroke="var(--ink-2)" stroke-width="2.4"/>` + D.t(x, y + 4, n, 'bs');
+const bar = (pts) => `<polyline points="${pts}" fill="none" stroke="#d97706" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>`;
+const coil = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--mut)" stroke-width="2"/>`;
+return ETO.fig({ id: 'cyd', title: 'Star-delta starting – the same windings, connected two ways (terminal box view)', w: 860, h: 300, minw: 620,
+  svg: `<g data-v="y">` + D.hs('ys', `<polyline points="190,150 190,60" class="w"/><polyline points="190,150 112,195" class="w"/><polyline points="190,150 268,195" class="w"/>` + D.dot(190, 150)) +
+      D.t(190, 50, 'L1', 'lb') + D.t(100, 208, 'L2', 'lb') + D.t(282, 208, 'L3', 'lb') + D.t(190, 244, 'each winding: V / √3', 'bs') + `</g>` +
+    `<g data-v="d">` + D.hs('dl', `<polygon points="190,60 108,200 272,200" fill="none" class="w" style="stroke-width:2.4"/>` + D.dot(190, 60) + D.dot(108, 200) + D.dot(272, 200)) +
+      D.t(190, 50, 'L1', 'lb') + D.t(96, 214, 'L2', 'lb') + D.t(284, 214, 'L3', 'lb') + D.t(190, 244, 'each winding: full V', 'bs') + `</g>` +
+    `<g data-v="o">` + D.t(190, 140, 'windings disconnected', 'bs') + D.t(190, 158, 'for a short moment', 'bs') + `</g>` +
+    `<rect class="blk" x="430" y="40" width="340" height="200" rx="10"/>` + D.t(446, 230, 'terminal box', 'bs', 'start') +
+    D.w('500,10 500,86') + D.w('595,10 595,86') + D.w('690,10 690,86') + D.t(512, 22, 'L1', 'lb', 'start') + D.t(607, 22, 'L2', 'lb', 'start') + D.t(702, 22, 'L3', 'lb', 'start') +
+    D.hs('wd', coil(500, 100, 595, 180) + coil(595, 100, 690, 180) + coil(690, 100, 500, 180)) +
+    `<g data-v="y">` + D.hs('ky', bar('500,180 690,180')) + `</g>` +
+    `<g data-v="d">` + D.hs('kd', bar('500,100 500,180') + bar('595,100 595,180') + bar('690,100 690,180')) + `</g>` +
+    T(500, 100, 'U1') + T(595, 100, 'V1') + T(690, 100, 'W1') + T(500, 180, 'W2') + T(595, 180, 'U2') + T(690, 180, 'V2') +
+    `<g data-v="y">` + D.t(600, 272, 'Star: U2-V2-W2 joined → line current and torque ⅓ of DOL', 'lb') + `</g>` +
+    `<g data-v="o">` + D.t(600, 272, 'Changeover: star link opens, then delta closes', 'lb') + `</g>` +
+    `<g data-v="d">` + D.t(600, 272, 'Delta: U1–W2, V1–U2, W1–V2 → full voltage on each winding', 'lb') + `</g>`,
+  steps: [
+    { t: 'Start in star', d: 'The star contactor joins U2, V2 and W2. Each winding gets V / √3, so the line current and the torque are about ⅓ of a DOL start. The load must be light enough to accelerate on ⅓ torque.', show: ['y'] },
+    { t: 'Changeover', d: 'Near full speed the star contactor opens, then the delta contactor closes (they are interlocked). Open transition gives a short break and a current / torque peak on reconnection; closed transition avoids the break.', show: ['o'] },
+    { t: 'Run in delta', d: 'The delta contactor links U1–W2, V1–U2 and W1–V2 – the vertical links in a terminal box. Each winding now has the full line voltage: the motor must be rated delta at the supply voltage.', show: ['d'] }],
+  keys: {
+    ys: ['Star connection', 'Winding ends joined in one point; each winding has V / √3.'],
+    dl: ['Delta connection', 'Windings in a closed triangle; each winding has the full line voltage.'],
+    wd: ['Windings (inside the motor)', 'U1–U2, V1–V2, W1–W2. The terminal layout is staggered so that the delta links are straight.'],
+    ky: ['Star link / star contactor', 'Joins U2, V2 and W2 for starting.'],
+    kd: ['Delta links / delta contactor', 'Connect each winding end to the start of the next winding.'] } }); },
         id: 'meth', icon: '🔀', title: 'DOL vs Star-Delta vs Soft starter vs VFD', desc: 'Compare line current and torque for each starting method.',
         formula: 'Y-Δ: I=⅓, T=⅓    Auto-tx tap x: I=x², T=x²    Soft starter limit: I=x, T≈(x/Ilr)²',
         inputs: [
