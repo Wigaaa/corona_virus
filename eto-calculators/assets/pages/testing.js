@@ -30,6 +30,33 @@
         }
       },
       {
+        fig: () => { const D = ETO.D; const X = p => 100 + 7 * p, Rf = p => (4.8 + 0.02 * (p - 62)) * (1 - Math.exp(-p / 7)) + 3 * Math.exp((p - 100) / 6), Y = r => 140 - r * 11;
+let c = ''; for (let p = 0; p <= 99; p += 1) c += `${X(p)},${Math.max(30, Y(Rf(p)))} `;
+const SP = (x, g) => `<line x1="${x}" y1="226" x2="${x}" y2="262" stroke="var(--ink-2)" stroke-width="4" ${g ? 'stroke-dasharray="4 4" opacity=".45"' : ''}/>`;
+return ETO.fig({ id: 'cfp', title: 'Earth electrode test – fall-of-potential with the potential spike at 52, 62 and 72 %', w: 860, h: 360, minw: 680,
+  svg: `<polyline class="ax" points="100,30 100,140 800,140"/>` + D.t(108, 34, 'reading R, Ω (typical shape)', 'bs', 'start') + D.t(94, Y(5) + 4, '5', 'bs', 'end') + D.t(94, 144, '0', 'bs', 'end') +
+    D.hs('cv', `<polyline points="${c}" fill="none" stroke="#2563eb" stroke-width="2.6"/>`) + D.hs('pl', `<rect x="${X(52)}" y="${Y(5.25)}" width="${X(72) - X(52)}" height="${Y(4.4) - Y(5.25)}" fill="#16a34a" opacity=".15"/>`) +
+    [[52, 4.6], [62, 4.8], [72, 5.0]].map(([p, r]) => `<circle cx="${X(p)}" cy="${Y(r)}" r="5" fill="#16a34a"/>` + D.t(X(p), Y(r) - 10, r.toFixed(1), 'bs') + D.t(X(p), 156, p + ' %', 'bs')).join('') +
+    D.t(X(0), 156, 'E', 'lb') + D.t(X(100), 156, 'C', 'lb') + D.t(X(100) + 8, 50, 'rises near C', 'bs', 'end') +
+    D.hs('soil', `<rect x="20" y="230" width="820" height="90" fill="#a16207" opacity=".13"/><line x1="20" y1="230" x2="840" y2="230" stroke="#a16207" stroke-width="2"/>`) +
+    `<clipPath id="fpclip"><rect x="20" y="230" width="820" height="90"/></clipPath>` + D.hs('ra', `<g clip-path="url(#fpclip)"><ellipse cx="100" cy="230" rx="150" ry="58" fill="none" stroke="#a16207" stroke-width="1.4" stroke-dasharray="5 4"/><ellipse cx="800" cy="230" rx="150" ry="58" fill="none" stroke="#a16207" stroke-width="1.4" stroke-dasharray="5 4"/></g>`) +
+    D.hs('e', `<line x1="100" y1="222" x2="100" y2="306" stroke="var(--ink-2)" stroke-width="6"/>`) + D.t(112, 250, 'E – electrode under test', 'bs', 'start') +
+    D.hs('p', SP(X(62))) + SP(X(52), 1) + SP(X(72), 1) + D.t(X(62) + 8, 256, 'P', 'lb', 'start') +
+    D.hs('c', SP(X(100))) + D.t(X(100) - 8, 256, 'C', 'lb', 'end') +
+    D.box(140, 160, 120, 40, 'Earth tester', '', 'tst') +
+    D.w(`140,180 100,180 100,222`) + D.w(`215,200 215,222 ${X(62)},222 ${X(62)},226`) + D.w(`245,200 245,212 ${X(100)},212 ${X(100)},226`) + D.t(300, 208, 'C lead', 'bs') + D.t(X(62) - 10, 246, 'P lead', 'bs', 'end') +
+    `<line class="ar" x1="105" y1="278" x2="${X(62) - 3}" y2="278" marker-start="url(#ah)" marker-end="url(#ah)"/>` + D.t(X(31), 272, '0.62 × D', 'bs') +
+    `<line class="ar" x1="105" y1="312" x2="${X(100) - 5}" y2="312" marker-start="url(#ah)" marker-end="url(#ah)"/>` + D.t(X(50), 306, 'D = distance E to C', 'bs') +
+    D.t(430, 346, 'Defaults: mean 4.8 Ω, largest deviation 4.2 % (≤ 5 %) → valid test; 4.8 Ω ≤ 10 Ω required', 'lb'),
+  keys: {
+    tst: ['Earth tester (3-pole)', 'Drives a current from E to C and measures the voltage between E and P; R = V / I.'],
+    e: ['Electrode under test', 'Disconnected from the installation earth for the test where required by the procedure.'],
+    c: ['Current spike C', 'Far enough away that its resistance area does not overlap the electrode’s.'],
+    p: ['Potential spike P', 'Placed at 62 % of D, then moved to 52 % and 72 % (faded). The three readings must agree within ± 5 %.'],
+    ra: ['Resistance areas', 'The soil around each spike where most of the voltage drop happens. If they overlap there is no flat part and the readings at 52 / 62 / 72 % differ – move C further out.'],
+    cv: ['Reading vs P position', 'Typical shape, not to scale: low near E, flat in the middle, rising steeply near C. Drawn through the calculator default readings.'],
+    pl: ['Flat part', 'Where the true electrode resistance is read.'],
+    soil: ['Soil', 'Ground surface and soil.'] } }); },
         id: 'earthel', icon: '⛏️', title: 'Earth electrode – fall-of-potential (62 %)', desc: 'Validate a 3-pole earth test: readings with the potential spike at 52 %, 62 % and 72 % of the current-spike distance.',
         formula: 'R_E = average of the three readings; valid if each is within ±5 % of the mean',
         inputs: [{ k: 'a', l: 'R at 52 %', u: 'Ω', v: 4.6, min: 0 }, { k: 'b', l: 'R at 62 %', u: 'Ω', v: 4.8, min: 0 }, { k: 'c', l: 'R at 72 %', u: 'Ω', v: 5.0, min: 0 }, { k: 'tgt', l: 'Required maximum', u: 'Ω', v: 10, min: 0.01 }],
@@ -67,6 +94,24 @@
         }
       },
       {
+        fig: () => { const D = ETO.D; const CL = (x) => `<rect x="${x - 6}" y="142" width="12" height="10" rx="2" fill="#f59e0b" stroke="var(--ink-2)" stroke-width="1.2"/>`;
+return ETO.fig({ id: 'cdu', title: 'Contact resistance (ductor) – 4-wire connection on one breaker pole', w: 860, h: 300, minw: 640,
+  svg: D.box(330, 20, 200, 56, 'Micro-ohmmeter', 'DC 100 A', 'dm') + D.t(334, 92, 'C1', 'bs', 'end') + D.t(386, 92, 'P1', 'bs', 'start') + D.t(474, 92, 'P2', 'bs', 'end') + D.t(526, 92, 'C2', 'bs', 'start') +
+    D.hs('cl', D.w('340,76 340,100 255,100 255,142') + D.w('520,76 520,100 605,100 605,142')) +
+    D.hs('pl', D.w('380,76 380,112 285,112 285,142', '', 'dsh') + D.w('480,76 480,112 575,112 575,142', '', 'dsh')) +
+    D.hs('bar', `<rect x="230" y="152" width="150" height="16" fill="#b45309" opacity=".8"/><rect x="480" y="152" width="150" height="16" fill="#b45309" opacity=".8"/>`) +
+    D.hs('pole', `<rect x="300" y="128" width="260" height="70" rx="8" fill="none" stroke="var(--ink-2)" stroke-width="1.8" stroke-dasharray="6 4"/><rect x="372" y="146" width="116" height="10" rx="3" fill="#94a3b8" stroke="var(--ink-2)" stroke-width="1.4"/>`) + D.t(430, 192, 'breaker pole – closed contacts', 'bs') +
+    CL(255) + CL(605) + CL(285) + CL(575) +
+    D.pa('240,186 290,186', 'c1') + D.pa('570,186 620,186', 'c1') + D.t(265, 210, 'I in', 'bs') + D.t(595, 210, 'I out', 'bs') +
+    `<line class="ar" x1="290" y1="232" x2="570" y2="232" marker-start="url(#ah)" marker-end="url(#ah)"/>` + D.t(430, 226, 'V measured between P1 and P2 only', 'lb') +
+    D.t(430, 262, 'R = V / I: pole L3 71 µΩ at 100 A → 7.1 mV; heat 0.71 W at the test current', 'lb') +
+    D.t(430, 284, 'Current clamps (C) outside the potential clamps (P): clamp and lead resistance are not in the reading', 'bs'),
+  keys: {
+    dm: ['Micro-ohmmeter (ductor)', 'Drives a DC current (≥ 100 A for breakers per the card note) and measures the voltage drop.'],
+    cl: ['Current leads C1 / C2', 'Carry the test current. Clamped on the outside, furthest from the contacts.'],
+    pl: ['Potential leads P1 / P2', 'Sense the voltage; carry almost no current. Clamped inside the current clamps, as close to the contacts as possible.'],
+    bar: ['Terminals / busbar stubs', 'Line and load terminals of the pole.'],
+    pole: ['Contacts', 'Closed main contacts of one pole. Compare all three poles with each other and with the maker maximum (80 µΩ default).'] } }); },
         id: 'ductor', icon: '🔩', title: 'Breaker / contactor contact resistance', desc: 'Micro-ohm (ductor) readings per pole against the maker limit and against each other.',
         formula: 'Pass if R ≤ maker maximum and poles within ±50 % of their mean (typical guidance)',
         inputs: [{ k: 'a', l: 'Pole L1', u: 'µΩ', v: 42, min: 0 }, { k: 'b', l: 'Pole L2', u: 'µΩ', v: 45, min: 0 }, { k: 'c', l: 'Pole L3', u: 'µΩ', v: 71, min: 0 }, { k: 'mx', l: 'Maker maximum', u: 'µΩ', v: 80, min: 0.1 }, { k: 'i', l: 'Test current', u: 'A', v: 100, min: 1 }],
@@ -87,6 +132,26 @@
         }
       },
       {
+        fig: () => { const D = ETO.D; const RD = Math.PI / 180, P = (m, a) => [m * Math.cos(a * RD), m * Math.sin(a * RD)], add = (x, y) => [x[0] + y[0], x[1] + y[1]], rot = (x, d) => { const c = Math.cos(d * RD), s = Math.sin(d * RD); return [x[0] * c - x[1] * s, x[0] * s + x[1] * c]; }, sc = (x, k) => [x[0] * k, x[1] * k];
+const A = P(254, 0), B = P(250, -121), C = P(246, 119), V1 = sc(add(add(A, rot(B, 120)), rot(C, 240)), 1 / 3), V2 = sc(add(add(A, rot(B, 240)), rot(C, 120)), 1 / 3), V0 = sc(add(add(A, B), C), 1 / 3);
+const COL = ['var(--ink)', '#d97706', '#2563eb'], N = ['a', 'b', 'c'];
+const AR = (x1, y1, x2, y2, c) => { const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, bx = x2 - ux * 11, by = y2 - uy * 11; return `<line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" stroke="${c}" stroke-width="2.6"/><polygon points="${x2},${y2} ${bx - uy * 5},${by + ux * 5} ${bx + uy * 5},${by - ux * 5}" fill="${c}"/>`; };
+const ph = (cx, set, k, sub) => set.map((z, i) => { const x = cx + z[0] * k, y = 150 - z[1] * k, dx = z[0] * k, dy = -z[1] * k, L = Math.hypot(dx, dy) || 1; return AR(cx, 150, x, y, COL[i]) + D.t(x + dx / L * 14 + (sub && i ? (i === 1 ? 10 : -10) : 0), y + dy / L * 14 + 4, N[i] + sub, 'lb'); }).join('') + `<circle cx="${cx}" cy="150" r="3" fill="var(--ink-2)"/>`;
+const k = 0.315, m = 60, f = x => Math.hypot(x[0], x[1]).toFixed(1);
+return ETO.fig({ id: 'csc', title: 'Symmetrical components – the measured set split into three balanced sets (calculator defaults)', w: 860, h: 320, minw: 700,
+  svg: D.hs('m', ph(110, [A, B, C], k, '')) + D.t(110, 38, 'Measured', 'bl') + D.t(110, 262, '254 / 250 / 246 V', 'bs') + D.t(110, 278, '0° / −121° / 119°', 'bs') +
+    D.t(215, 100, '=', 'bl') +
+    D.hs('p1', ph(325, [V1, rot(V1, -120), rot(V1, 120)], k, '1')) + D.t(325, 38, 'Positive sequence', 'bl') + D.t(325, 262, 'V1 = ' + f(V1) + ' V', 'bs') + D.t(325, 278, 'a → b → c, the normal rotation', 'bs') +
+    D.t(435, 100, '+', 'bl') +
+    D.hs('n2', ph(545, [V2, rot(V2, 120), rot(V2, -120)], k * m, '2')) + D.t(545, 38, 'Negative sequence', 'bl') + D.t(545, 262, 'V2 = ' + f(V2) + ' V (enlarged 60 ×)', 'bs') + D.t(545, 278, 'a → c → b, reverse rotation', 'bs') +
+    D.t(655, 100, '+', 'bl') +
+    D.hs('z0', [0, 1, 2].map(i => { const y = 134 + i * 16; return AR(735, y, 735 + V0[0] * k * m, y - V0[1] * k * m, COL[i]); }).join('')) + D.t(800, 196, 'a0 = b0 = c0', 'lb') + D.t(760, 38, 'Zero sequence', 'bl') + D.t(760, 262, 'V0 = ' + f(V0) + ' V (enlarged 60 ×)', 'bs') + D.t(760, 278, 'all three in phase', 'bs') +
+    D.t(430, 308, 'Each phase = its positive + negative + zero part.  Unbalance V2 / V1 = ' + (Math.hypot(...V2) / Math.hypot(...V1) * 100).toFixed(2) + ' %', 'lb'),
+  keys: {
+    m: ['Measured phasors', 'The three phase voltages (or currents) as read. Drawn to scale.'],
+    p1: ['Positive sequence', 'Balanced set in the normal phase order. It is what drives a motor forward.'],
+    n2: ['Negative sequence', 'Balanced set in reverse order. In a motor it makes a field turning backwards: extra rotor heating. Drawn 60 × larger than the measured set.'],
+    z0: ['Zero sequence', 'Equal and in phase on all three phases. Zero-sequence current flows only through a neutral or earth path (residual current = 3 × I0). Drawn 60 × larger.'] } }); },
         id: 'symc', icon: '🧭', title: 'Symmetrical components / negative sequence', desc: 'Positive, negative and zero-sequence values from three phasors (voltages or currents). The IEC voltage unbalance factor is V2/V1.',
         formula: 'V1 = (Va + aVb + a²Vc)/3   V2 = (Va + a²Vb + aVc)/3   V0 = (Va + Vb + Vc)/3   a = 1∠120°',
         inputs: [{ k: 'ma', l: 'Phase A magnitude', v: 254, min: 0 }, { k: 'aa', l: 'Phase A angle', u: '°', v: 0 }, { k: 'mb', l: 'Phase B magnitude', v: 250, min: 0 }, { k: 'ab', l: 'Phase B angle', u: '°', v: -121 }, { k: 'mc', l: 'Phase C magnitude', v: 246, min: 0 }, { k: 'ac', l: 'Phase C angle', u: '°', v: 119 }],
