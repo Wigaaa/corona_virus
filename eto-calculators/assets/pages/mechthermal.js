@@ -25,12 +25,12 @@ const GR = (k, inner) => `<g class="shp sh-${k}">` + D.hs(k, inner) + `</g>`;
 const CSS = (id, key, ks) => `<style>#fg-${id} .shp{display:none}` + ks.map(k => `#fg-${id}[data-in-${key}="${k}"] .sh-${k}`).join(',') + `{display:inline}</style>`;
 const NOTE = D.t(20, 258, 'Letters match the input boxes – not to scale', 'bs', 'start');
 
-const GE = (cx, cy, r, n, fill) => { let p = ''; for (let i = 0; i < n * 4; i++) { const a = i / (n * 4) * 2 * Math.PI, rr = (i % 4 < 2) ? r + 4 : r - 4; p += `${cx + rr * Math.cos(a)},${cy + rr * Math.sin(a)} `; } return `<polygon points="${p}" fill="${fill}" stroke="var(--ink-2)" stroke-width="1.4"/>` + D.dot(cx, cy); };
+const GE = (cx, cy, r, n, fill, ph = 0) => { let p = ''; for (let i = 0; i < n * 4; i++) { const a = (i / 4 + ph) / n * 2 * Math.PI, rr = (i % 4 < 2) ? r + 4 : r - 4; p += `${cx + rr * Math.cos(a)},${cy + rr * Math.sin(a)} `; } return `<polygon points="${p}" fill="${fill}" stroke="var(--ink-2)" stroke-width="1.4"/>` + D.dot(cx, cy); };
 const g1 = 'color-mix(in srgb,#16a34a 22%,var(--card))', g2 = 'color-mix(in srgb,var(--accent) 18%,var(--card))', g3 = 'color-mix(in srgb,#f59e0b 28%,var(--card))';
 return ETO.fig({ id: 'ggr', title: 'Gear train – tooth counts from the calculator defaults (selected stages)', w: 600, h: 290, minw: 420,
   svg: CSS('ggr', 'st', ['1', '2']) +
-    D.hs('z2', GE(210, 140, 100, 80, g2)) + D.hs('z1', GE(85, 140, 25, 20, g1)) + D.t(85, 186, 'Z₁ 20', 'lb') + D.t(85, 202, 'driver', 'bs') + D.t(210, 262, 'Z₂ 80', 'lb') +
-    GR('2', GE(210, 140, 22.5, 18, g3) + D.hs('z4', GE(322.5, 140, 90, 72, g2)) + GE(210, 140, 22.5, 18, g3) + D.t(210, 128, 'Z₃', 'bs') + D.t(322.5, 252, 'Z₄ 72', 'lb') + D.t(430, 196, 'Z₃ and Z₄ turn in a', 'bs', 'start') + D.t(430, 212, 'second plane, in front', 'bs', 'start')) +
+    D.hs('z2', GE(210, 140, 100, 80, g2, 0.375)) + D.hs('z1', GE(85, 140, 25, 20, g1, -0.125)) + D.t(85, 186, 'Z₁ 20', 'lb') + D.t(85, 202, 'driver', 'bs') + D.t(210, 262, 'Z₂ 80', 'lb') +
+    GR('2', D.hs('z4', GE(322.5, 140, 90, 72, g2, 0.375)) + GE(210, 140, 22.5, 18, g3, -0.125) + D.t(210, 128, 'Z₃', 'bs') + D.t(322.5, 252, 'Z₄ 72', 'lb') + D.t(430, 196, 'Z₃ and Z₄ turn in a', 'bs', 'start') + D.t(430, 212, 'second plane, in front', 'bs', 'start')) +
     GR('1', D.t(430, 80, 'ratio = Z₂ / Z₁', 'lb', 'start') + D.t(430, 104, '= 80 / 20 = 4 : 1', 'lb', 'start') + D.t(430, 134, '1780 rpm → 445 rpm', 'bs', 'start') + D.t(430, 152, 'torque × 4 (less losses)', 'bs', 'start')) +
     GR('2', D.t(430, 60, 'Z₃ on the Z₂ shaft', 'bs', 'start') + D.t(430, 90, 'ratio = Z₂/Z₁ × Z₄/Z₃', 'lb', 'start') + D.t(430, 114, '= 4 × 4 = 16 : 1', 'lb', 'start') + D.t(430, 144, '1780 rpm → 111 rpm', 'bs', 'start') + D.t(430, 162, 'torque × 16 (less losses)', 'bs', 'start')),
   keys: { z1: ['Driver Z₁', 'Input gear (or pulley).'], z2: ['Driven Z₂', 'Ratio Z₂ / Z₁; speed falls and torque rises by the same ratio.'], z4: ['Stage 2 driven Z₄', 'Driven by Z₃, which is fixed on the Z₂ shaft.'], '2': ['Second stage', 'Stage ratios multiply.'], '1': ['Single stage', 'One gear pair.'] } }); },
@@ -91,7 +91,7 @@ const NOTE = D.t(20, 258, 'Letters match the input boxes – not to scale', 'bs'
 
 const th = 45 * Math.PI / 180, hk = [300, 40], L = 150, ex = L * Math.sin(th), ey = L * Math.cos(th);
 const leg = (dx, dash) => `<line x1="${hk[0]}" y1="${hk[1]}" x2="${hk[0] + dx}" y2="${hk[1] + ey}" stroke="var(--ink-2)" stroke-width="3" ${dash ? 'stroke-dasharray="6 5" opacity=".6"' : ''}/>`;
-const T = 2000 * G / 2 / Math.cos(th) / 1000;
+const Tl = n => 2000 * G / n / Math.cos(th) / 1000;
 return ETO.fig({ id: 'gsl', title: 'Multi-leg sling – leg angle measured from the vertical (side view)', w: 600, h: 280, minw: 420,
   svg: CSS('gsl', 'n', ['1', '2', '3', '4']) + `<circle cx="300" cy="30" r="10" fill="none" stroke="var(--ink-2)" stroke-width="3"/>` + D.t(316, 26, 'hook', 'bs', 'start') +
     D.hs('ld', `<rect x="${hk[0] - ex - 20}" y="${hk[1] + ey}" width="${2 * ex + 40}" height="60" rx="6" ${SF}/>`) + D.t(300, hk[1] + ey + 36, 'load W', 'bl') +
@@ -99,16 +99,17 @@ return ETO.fig({ id: 'gsl', title: 'Multi-leg sling – leg angle measured from 
     GR('2', leg(-ex) + leg(ex) + D.t(460, 80, '2 legs share the load', 'lb', 'start')) +
     GR('3', leg(-ex) + leg(ex) + leg(0, 1) + D.t(460, 80, '3 legs (one behind)', 'lb', 'start')) +
     GR('4', leg(-ex) + leg(ex) + leg(-ex * 0.5, 1) + leg(ex * 0.5, 1) + D.t(460, 80, '4 legs: only 3 assumed', 'lb', 'start') + D.t(460, 98, 'to carry the load', 'lb', 'start')) +
-    DL(300, 40, 300, hk[1] + ey) + D.hs('an', `<path d="M300 100A60 60 0 0 1 ${300 + 60 * Math.sin(th)} ${40 + 60 * Math.cos(th)}" fill="none" stroke="#dc2626" stroke-width="2"/>`) + D.t(318, 118, 'θ', 'lb', 'start') +
-    D.t(460, 130, 'T = W·g / (n·cos θ)', 'lb', 'start') + D.t(460, 156, 'Default 2 t, 2 legs, 45°:', 'bs', 'start') + D.t(460, 174, T.toFixed(2) + ' kN per leg', 'bs', 'start') +
-    D.t(460, 206, 'cos 45° = 0.71 → × 1.41', 'bs', 'start') + D.t(460, 224, 'cos 60° = 0.5 → × 2', 'bs', 'start'),
+    `<g class="shp sh-2 sh-3 sh-4">` + DL(300, 40, 300, hk[1] + ey) + D.hs('an', `<path d="M300 100A60 60 0 0 1 ${300 + 60 * Math.sin(th)} ${40 + 60 * Math.cos(th)}" fill="none" stroke="#dc2626" stroke-width="2"/>`) + D.t(318, 118, 'θ', 'lb', 'start') +
+    D.t(460, 130, 'T = W·g / (n·cos θ)', 'lb', 'start') + D.t(460, 206, 'cos 45° = 0.71 → × 1.41', 'bs', 'start') + D.t(460, 224, 'cos 60° = 0.5 → × 2', 'bs', 'start') + `</g>` +
+    `<g class="shp sh-1">` + D.t(460, 130, 'T = W·g (vertical,', 'lb', 'start') + D.t(460, 148, 'no angle factor)', 'lb', 'start') + `</g>` +
+    [['1', '2 t on 1 leg:', 2000 * G / 1000], ['2', '2 t, 2 legs, 45°:', Tl(2)], ['3', '2 t, 3 legs, 45°:', Tl(3)], ['4', '2 t, 4 legs (3 carry), 45°:', Tl(3)]].map(([k, a, t]) => `<g class="shp sh-${k}">` + D.t(460, 170, a, 'bs', 'start') + D.t(460, 188, t.toFixed(2) + (k === '1' ? ' kN' : ' kN per leg'), 'bs', 'start') + `</g>`).join(''),
   keys: { an: ['Leg angle θ', 'Measured from the vertical. The bigger the angle, the larger each leg’s tension: factor 1 / cos θ. Above 60° from vertical (120° included) most rigging rules do not allow the lift.'], ld: ['Load', 'Mass W; tension uses W·g.'], '1': ['Single leg', 'Vertical, carries the full load.'], '2': ['Two legs', 'Each carries W·g / (2 cos θ).'], '3': ['Three legs', 'Each carries W·g / (3 cos θ) if the load is shared equally.'], '4': ['Four legs', 'Rigging practice assumes only 3 legs carry, because the legs are seldom exactly equal.'] } }); },
         id: 'sling', icon: '🏗️', title: 'Sling / lifting tension', desc: 'Leg tension and the required working load limit (WLL) for multi-leg slings.',
         formula: 'T_leg = W·g / (n_eff · cosθ)     θ = angle of each leg from vertical',
-        inputs: [{ k: 'w', l: 'Load mass', u: 'kg', v: 2000, min: 1 }, { k: 'n', l: 'Number of legs', opts: [[1, '1'], [2, '2'], [3, '3'], [4, '4 (3 assumed to carry)']], v: 2 }, { k: 'a', l: 'Leg angle from vertical', u: '°', v: 45, min: 0, max: 89 }, { k: 'sf', l: 'Dynamic / safety factor', v: 1, min: 1, step: 0.05 }],
+        inputs: [{ k: 'w', l: 'Load mass', u: 'kg', v: 2000, min: 1 }, { k: 'n', l: 'Number of legs', opts: [[1, '1'], [2, '2'], [3, '3'], [4, '4 (3 assumed to carry)']], v: 2 }, { k: 'a', l: 'Leg angle from vertical', u: '°', v: 45, min: 0, max: 89, show: v => +v.n !== 1 }, { k: 'sf', l: 'Dynamic / safety factor', v: 1, min: 1, step: 0.05 }],
         run: v => {
-          const ne = Math.min(+v.n, 3), f = 1 / Math.cos(v.a * PI / 180), T = v.w * G * v.sf / ne * f, st = v.a <= 45 ? 'ok' : v.a <= 60 ? 'warn' : 'bad';
-          return { results: [R('Tension per leg', T / 1000, 'kN', 2, st, true), R('Required leg WLL', T / G, 'kg', 0, null, true), R('Angle factor 1/cosθ', f, '', 3, st), R('Legs assumed carrying', ne, '', 0)], verdict: { s: st, t: v.a <= 45 ? 'Leg angle acceptable.' : v.a <= 60 ? 'Leg angle above 45° – check sling rating chart.' : 'Leg angle above 60° from vertical (120° included) – not permitted by most rigging rules.' }, notes: ['Check against the sling\'s marked WLL at that angle, the shackle / hook / pad-eye ratings, and the lifting plan. Use the rigger\'s certified chart for the final decision.'] };
+          const ne = Math.min(+v.n, 3), aa = +v.n === 1 ? 0 : v.a, f = 1 / Math.cos(aa * PI / 180), T = v.w * G * v.sf / ne * f, st = aa <= 45 ? 'ok' : aa <= 60 ? 'warn' : 'bad';
+          return { results: [R('Tension per leg', T / 1000, 'kN', 2, st, true), R('Required leg WLL', T / G, 'kg', 0, null, true), R('Angle factor 1/cosθ', f, '', 3, st), R('Legs assumed carrying', ne, '', 0)], verdict: { s: st, t: +v.n === 1 ? 'Single leg hangs vertical – no angle factor.' : aa <= 45 ? 'Leg angle acceptable.' : aa <= 60 ? 'Leg angle above 45° – check sling rating chart.' : 'Leg angle above 60° from vertical (120° included) – not permitted by most rigging rules.' }, notes: ['Check against the sling\'s marked WLL at that angle, the shackle / hook / pad-eye ratings, and the lifting plan. Use the rigger\'s certified chart for the final decision.'] };
         }
       },
       {

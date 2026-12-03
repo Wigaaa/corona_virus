@@ -101,12 +101,12 @@ const f1 = (x, d = 1) => x.toFixed(d);
 const X = r => 120 + 175 * (Math.log10(r) - 1);
 const PT = x => `<rect x="${x - 16}" y="88" width="32" height="14" rx="2" fill="var(--card)" stroke="var(--ink-2)" stroke-width="2"/><line x1="${x - 20}" y1="106" x2="${x + 20}" y2="84" stroke="var(--ink-2)" stroke-width="1.6"/>`;
 const Z = (a, b, c, o) => `<rect x="${X(a)}" y="214" width="${X(b) - X(a)}" height="22" fill="${c}" opacity="${o}"/>`;
-return ETO.fig({ id: 'cpt', title: 'Motor PTC chain – three sensors in series to a thermistor relay', w: 860, h: 310, minw: 640,
+return ETO.fig({ id: 'cth', title: 'Motor PTC chain – three sensors in series to a thermistor relay', w: 860, h: 310, minw: 640,
   svg: `<rect class="blk" x="40" y="40" width="320" height="130" rx="10"/>` + D.t(56, 62, 'Motor (sensors in the windings)', 'bs', 'start') +
     D.w('70,95 94,95') + D.hs('pt', PT(110) + PT(200) + PT(290)) + D.w('126,95 184,95') + D.w('216,95 274,95') + D.w('306,95 330,95') + D.t(110, 124, 'U', 'bs') + D.t(200, 124, 'V', 'bs') + D.t(290, 124, 'W', 'bs') +
     D.w('330,95 400,95') + D.w('70,95 70,140 400,140') + TM(404, 95, 'T1') + TM(404, 140, 'T2') +
     D.w('409,95 520,95') + D.w('409,140 520,140') + D.box(520, 70, 160, 100, 'PTC relay', 'IEC 60947-8', 'rel') +
-    D.w('680,120 730,120') + D.ct(742, 120, 'k', '') + D.w('748,120 790,120') + D.t(742, 164, 'trip contact', 'bs') + D.t(800, 124, 'to starter', 'bs', 'start') +
+    D.w('680,120 730,120') + D.ct(742, 120, 'k', '', true) + D.w('748,120 790,120') + D.t(742, 164, 'trip contact', 'bs') + D.t(742, 180, 'closed = healthy', 'bs') + D.t(800, 124, 'to starter', 'bs', 'start') +
     D.t(464, 84, 'measure here:', 'bs') + D.t(462, 160, 'low-voltage meter', 'bs') +
     D.hs('sc', Z(10, 20, '#dc2626', .75) + Z(20, 750, '#16a34a', .7) + Z(750, 2700, '#f59e0b', .75) + Z(2700, 20000, '#dc2626', .65) + Z(20000, 100000, '#7f1d1d', .7)) +
     D.t(X(14), 208, 'short', 'bs') + D.t(X(122), 208, 'healthy cold (3 sensors)', 'bs') + D.t(X(1420), 208, 'warm', 'bs') + D.t(X(7350), 208, 'trip zone', 'bs') + D.t(X(44700), 208, 'open', 'bs') +
@@ -116,7 +116,7 @@ return ETO.fig({ id: 'cpt', title: 'Motor PTC chain – three sensors in series 
   keys: {
     pt: ['PTC sensors', 'One in each phase winding (DIN 44081/44082). Low resistance when cold; at the rated response temperature the resistance rises steeply.'],
     rel: ['PTC (thermistor) relay', 'Trips when the chain resistance rises past its trip level and resets when it falls back; many also detect a short circuit in the chain.'],
-    k: ['Trip contact', 'Opens the starter control circuit (or raises an alarm) on over-temperature.'],
+    k: ['Trip contact', 'Closed while the chain is healthy. Opens the starter control circuit (or raises an alarm) on over-temperature or an open chain.'],
     sc: ['Resistance zones', 'From the calculator: healthy cold ≤ 250 Ω per sensor (750 Ω for 3), near-trip above 1.5 kΩ, trip ≈ 2.7 kΩ, open circuit above 20 kΩ.'],
     rd: ['Example reading', 'The calculator default of 310 Ω for 3 sensors – healthy. Measure with a low-voltage ohmmeter only: never megger a PTC chain or apply more than 2.5 V.'] } }); },
         id: 'ptc', icon: '🧯', title: 'Motor PTC thermistor chain check', desc: 'Interpret a cold resistance reading of a motor PTC chain (DIN 44081/44082 sensors, IEC 60947-8 relays).',
