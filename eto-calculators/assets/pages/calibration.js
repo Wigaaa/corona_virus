@@ -7,6 +7,34 @@
     refs: ['IEC 61298', 'ISO/IEC 17025 (calibration practice)'],
     calcs: [
       {
+        fig: () => { const D = ETO.D; const AF = [4.02, 8.05, 12.09, 16.11, 20.14], AL = [4.00, 8.01, 12.00, 16.01, 20.00], E = (m, i) => (m - (4 + 4 * i)) / 16 * 100;
+const X = i => 500 + i * 75, Y = e => 160 - e * 100;
+const pts = (A, c, o) => A.map((m, i) => `<circle cx="${X(i)}" cy="${Y(E(m, i))}" r="6" fill="${c}" opacity="${o}"/>`).join('');
+const line = (A, c, o) => `<polyline points="${A.map((m, i) => X(i) + ',' + Y(E(m, i))).join(' ')}" fill="none" stroke="${c}" stroke-width="2" opacity="${o}"/>`;
+return ETO.fig({ id: 'ccl', title: '5-point transmitter calibration – set-up and as-found / as-left errors (calculator defaults)', w: 860, h: 320, minw: 680,
+  svg: D.box(20, 60, 100, 50, 'Hand pump', 'pressure source', 'pump') + D.hs('pl', `<polyline points="120,85 240,85" fill="none" stroke="#d97706" stroke-width="5"/><polyline points="190,85 190,66" fill="none" stroke="#d97706" stroke-width="5"/>`) + D.dot(190, 85) +
+    D.hs('gauge', `<circle class="sym" cx="190" cy="46" r="20"/><line x1="190" y1="46" x2="202" y2="34" stroke="var(--ink)" stroke-width="2"/>`) + D.t(216, 40, 'reference', 'bs', 'start') +
+    D.box(240, 60, 110, 50, 'PT-1201', '0–16 bar', 'tx') +
+    D.box(20, 150, 100, 50, 'Loop supply', '24 V DC', 'sup') + D.w('120,165 270,165 270,110') + D.w('310,110 310,240 228,240') + D.hs('ma', `<circle class="sym" cx="210" cy="240" r="18"/>`) + D.t(210, 245, 'mA', 'bl') + D.w('192,240 150,240 150,185 120,185') +
+    D.t(262, 130, '+', 'bs', 'end') + D.t(318, 130, '−', 'bs', 'start') + D.t(210, 274, 'reference mA meter in series', 'bs') +
+    D.hs('tol', `<rect x="480" y="110" width="340" height="100" fill="#16a34a" opacity=".12"/>`) + `<polyline class="ax" points="480,50 480,270"/><line x1="480" y1="160" x2="820" y2="160" stroke="var(--ink-2)" stroke-width="1.4"/>` +
+    [1, .5, 0, -.5, -1].map(e => D.t(474, Y(e) + 4, (e > 0 ? '+' : '') + e, 'bs', 'end')).join('') + [0, 25, 50, 75, 100].map((p, i) => D.t(X(i), 290, p + ' %', 'bs')).join('') +
+    D.t(486, 44, 'error, % of span (tolerance ± 0.5 %)', 'bs', 'start') + D.t(820, 306, 'input, % of span', 'bs', 'end') +
+    `<g data-v="af">` + D.hs('af', line(AF, '#dc2626', 1) + pts(AF, '#dc2626', 1)) + D.t(30, 306, 'As-found: max ' + E(20.14, 4).toFixed(2) + ' % – outside ± 0.5 % from 50 % up → FAIL, adjust', 'warn', 'start') + `</g>` +
+    `<g data-v="al">` + line(AF, '#dc2626', .3) + pts(AF, '#dc2626', .3) + D.hs('al', line(AL, '#16a34a', 1) + pts(AL, '#16a34a', 1)) + D.t(30, 306, 'As-left: max ' + E(8.01, 1).toFixed(2) + ' % → PASS', 'lb', 'start') + `</g>`,
+  steps: [
+    { t: 'As-found', d: 'Apply 0, 25, 50, 75 and 100 % of the range with the pump against the reference gauge and read the mA before touching anything. With the default readings the error grows with the input – a span error – and is outside ± 0.5 % from 50 % upwards.', show: ['af'] },
+    { t: 'Adjust, then as-left', d: 'Trim zero and span, then repeat all five points. The as-left errors are within tolerance. Both sets go on the record: an as-found failure may need past readings to be assessed.', show: ['al'] }],
+  keys: {
+    pump: ['Pressure source', 'Hand pump or calibrator pressure module.'],
+    pl: ['Pressure line', 'Tee to the reference gauge and the transmitter.'],
+    gauge: ['Reference gauge', 'Calibrated reference with a valid certificate, better accuracy than the transmitter tolerance.'],
+    tx: ['Transmitter under test', 'Default PT-1201, 0–16 bar → 4–20 mA.'],
+    sup: ['Loop supply', '24 V DC (often the calibrator itself).'],
+    ma: ['Reference mA meter', 'In series with the loop: expected 4, 8, 12, 16, 20 mA.'],
+    tol: ['Tolerance band', '± 0.5 % of span = ± 0.08 mA.'],
+    af: ['As-found errors', '0.13, 0.31, 0.56, 0.69, 0.88 % of span.'],
+    al: ['As-left errors', '0.00, 0.06, 0.00, 0.06, 0.00 % of span.'] } }); },
         id: 'cal5', icon: '✅', title: 'Transmitter calibration record (5-point)', report: true,
         desc: 'Apply the input at each point, record the output as-found (before adjustment) and as-left (after). Error is in % of span; compared with the tolerance.',
         formula: 'Expected = 4 + 16 × (input − LRV)/(URV − LRV) mA     error % span = (measured − expected)/16 × 100',
