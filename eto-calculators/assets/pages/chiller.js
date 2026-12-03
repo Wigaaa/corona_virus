@@ -6,6 +6,37 @@
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance for typical shipboard chiller and provision refrigeration plants. Maker manuals, refrigerant (F-gas / ozone) regulations, flag and class rules and the company SMS always govern. Values shown are typical only.</p>';
 
+  const NF1 = () => { const D = ETO.D; return ETO.fig({ id: 'cpd', title: 'Provision plant compressor on pump-down control (typical)', w: 860, h: 380, minw: 680,
+  svg: D.box(60, 260, 140, 50, 'Compressor', '', 'cp') + D.w('130,260 130,102') + D.pa('130,200 130,180', '') +
+    D.dot(130, 225) + D.w('130,225 104,225') + D.hs('hp', `<circle class="sym" cx="92" cy="225" r="12"/>`) + D.t(92, 229, 'HP', 'bs') +
+    D.box(60, 50, 140, 50, 'Condenser', 'sea water cooled', 'cd') + D.w('200,75 240,75') +
+    D.box(240, 55, 100, 40, 'Receiver', '', 'rc') + D.w('340,75 372,75') + D.box(372, 60, 80, 30, 'drier', '', 'fd') + D.w('452,75 490,75') +
+    D.box(490, 55, 110, 40, 'Liquid solenoid', '', 'sv', '', 'alt') + D.w('600,75 630,75') + D.box(630, 58, 60, 34, 'TXV', '', 'tx') + D.w('690,75 770,75') + D.pa('770,75 770,106', '') +
+    D.box(700, 108, 140, 110, 'Evaporator', 'room air cooler', 'ev') + D.w('770,218 770,285 202,285') + D.pa('500,285 470,285', '') +
+    D.dot(560, 285) + D.w('560,285 560,318') + D.hs('lp', `<circle class="sym" cx="560" cy="330" r="12"/>`) + D.t(560, 334, 'LP', 'bs') + D.pa('548,330 202,300', 'dash') +
+    D.box(480, 150, 150, 44, 'Room thermostat', '', 'th') + D.pa('545,150 545,97', 'dash') +
+    `<g data-v="sl"><rect x="470" y="22" width="140" height="22" rx="4" fill="var(--card)"/>` + D.t(540, 38, 'solenoid OPEN', 'lb') + `</g>` +
+    `<g data-v="sc"><rect x="470" y="22" width="140" height="22" rx="4" fill="var(--card)"/>` + D.t(540, 38, 'solenoid CLOSED', 'warn') + `</g>` +
+    `<g data-v="run">` + D.t(130, 340, 'RUNNING', 'lb') + `</g><g data-v="stp">` + D.t(130, 340, 'STOPPED (LP)', 'warn') + `</g><g data-v="sth">` + D.t(130, 340, 'STOPPED (HP)', 'warn') + `</g>` +
+    `<g data-v="pf">` + D.t(380, 276, 'suction pressure falling', 'warn') + `</g><g data-v="pr">` + D.t(380, 276, 'suction pressure rising', 'lb') + `</g>` +
+    `<g data-v="hpt">` + D.t(146, 240, 'HP trip – manual reset', 'warn', 'start') + `</g>`,
+  steps: [
+    { t: 'Room cooling', d: 'The room thermostat opens the liquid line solenoid; the compressor runs.', show: ['sl', 'run'] },
+    { t: 'Room at temperature', d: 'The thermostat closes the solenoid. The compressor keeps pumping refrigerant out of the evaporator.', show: ['sc', 'run', 'pf'] },
+    { t: 'Pump-down complete', d: 'When all room solenoids are closed the suction pressure falls and the LP switch stops the compressor.', show: ['sc', 'stp', 'pf'] },
+    { t: 'Restart', d: 'The room warms, the thermostat opens the solenoid, suction pressure rises and the LP switch restarts the compressor – an anti-short-cycle timer may delay the restart.', show: ['sl', 'run', 'pr'] },
+    { t: 'HP switch', d: 'Excessive discharge pressure (e.g. condenser cooling lost) trips the HP switch – usually manual reset. A stuck HP switch is a hidden failure: test it. Set-points are refrigerant- and maker-specific.', show: ['hpt', 'sth'] }],
+  keys: {
+    cp: ['Compressor', 'Raises pressure and temperature of the vapour. Motor thermistors, phase monitoring relay, oil pressure differential switch (reciprocating).'],
+    hp: ['HP switch', 'Stops the compressor on excessive discharge pressure; usually manual reset.'],
+    cd: ['Condenser', 'Rejects heat to sea water / fresh water; vapour condenses to liquid.'],
+    rc: ['Receiver', 'Stores high-pressure liquid.'],
+    fd: ['Filter drier / sight glass', 'Removes moisture and dirt; bubbles in the sight glass = possible shortage.'],
+    sv: ['Liquid line solenoid valve', 'One per room, opened by the room thermostat.'],
+    tx: ['Thermostatic expansion valve', 'Drops pressure and meters liquid into the evaporator, controlling superheat with a bulb on the suction line.'],
+    ev: ['Evaporator (air cooler)', 'Refrigerant boils and absorbs heat from the room air; fans and defrost heaters.'],
+    lp: ['LP switch', 'Pump-down control and low suction pressure protection – auto reset for pump-down.'],
+    th: ['Room thermostat', 'Opens / closes the solenoid; high temperature alarm, typically with delay.'] } }); };
   const S = [
     ['overview', '❄️', 'Overview & refrigeration cycle', () =>
       `<p>Ships carry two main refrigeration systems: the <b>HVAC chiller plant</b>, which produces chilled water (or direct-expansion cooling) for accommodation, control rooms and equipment spaces, and the <b>provision refrigeration plant</b>, which keeps cold rooms and freezer rooms for food stores. Both use the <b>vapour-compression cycle</b>; the ETO looks after motors, starters, controls, safety switches, sensors and alarms.</p>` +
@@ -102,7 +133,7 @@
         ['Solenoid valves', 'Liquid line, hot gas, unloaders', 'Open on coil energised (typical)'],
         ['Anti-short-cycle timer', 'Minimum off-time / starts per hour', 'Delays restart'],
         ['Phase monitoring relay', 'Phase loss, sequence, unbalance', 'Prevents start / stops compressor']]) +
-      H('Notes') + L([
+      NF1() + H('Notes') + L([
         'Set-points of pressure switches depend on the <b>refrigerant, application and maker</b> – always use the maker’s settings list; do not copy values from another plant.',
         'Pressure transducers (typical 4–20 mA or ratiometric) feed electronic controllers; check them against calibrated gauges.',
         'Temperature sensors are usually NTC, PTC or Pt100/Pt1000 – see ' + A('tempsensors.html', 'Temperature Sensors') + ' for resistance tables and checks.',

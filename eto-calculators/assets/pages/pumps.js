@@ -6,6 +6,50 @@
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance with typical values only. The maker’s manuals, the vessel’s drawings and procedures, flag requirements (SOLAS / MARPOL) and class rules always govern.</p>';
 
+  const NF1 = () => { const D = ETO.D; const X = (x, y) => `<path d="M${x - 8} ${y - 8}l16 16M${x + 8} ${y - 8}l-16 16" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>`;
+const nrv = (x, y) => D.hs('nrv', `<rect class="sym" x="${x - 12}" y="${y - 12}" width="24" height="24" rx="3"/><path d="M${x - 7} ${y + 6}L${x} ${y - 7}L${x + 7} ${y + 6}Z" fill="var(--accent)"/>`);
+return ETO.fig({ id: 'pds', title: 'Duty / standby pumps – automatic changeover (typical)', w: 860, h: 400, minw: 680,
+  svg: D.box(20, 256, 140, 48, 'Suction', 'tank / sea chest', 'sc') + D.w('160,280 470,280') + D.dot(270, 280) +
+    D.w('270,280 270,205 280,205') + D.box(280, 180, 140, 50, 'Pump 1', 'duty', 'p1') + D.w('470,280 470,205 500,205') +
+    D.box(500, 180, 140, 50, 'Pump 2', 'standby', 'p2') +
+    D.w('350,180 350,120') + nrv(350, 150) + D.w('570,180 570,120') + nrv(570, 150) + D.dot(570, 120) +
+    D.w('350,120 800,120') + D.pa('760,120 820,120', '') + D.t(820, 108, 'to consumers', 'lb', 'end') +
+    D.dot(720, 120) + D.w('720,120 720,80') + D.box(640, 30, 160, 50, 'Pressure switch', 'or transmitter', 'ps') +
+    D.box(280, 330, 360, 44, 'Starters / IAS', 'duty / standby select · time delay', 'st') + D.w('350,330 350,232') + D.w('570,330 570,232') +
+    D.pa('800,55 840,55 840,352 642,352', 'dash') +
+    `<g data-v="f1">` + D.pa('336,176 336,126', 'c1') + `</g><g data-v="f2">` + D.pa('556,176 556,126', 'c1') + `</g>` +
+    `<g data-v="x1">` + X(410, 186) + D.t(262, 172, 'trip / feedback lost', 'warn', 'end') + `</g>` +
+    `<g data-v="lp">` + D.t(640, 100, 'low pressure', 'warn', 'end') + `</g>` +
+    `<g data-v="al">` + D.t(460, 30, 'ALARM: standby pump started', 'warn') + `</g>`,
+  steps: [
+    { t: 'Duty pump running', d: 'One pump is duty, the other standby – selected on the starter panel or the IAS.', show: ['f1'] },
+    { t: 'Duty pump lost', d: 'The duty pump trips (overload / feedback lost), or discharge pressure or flow falls.', show: ['x1', 'lp'] },
+    { t: 'Standby starts', d: 'The standby pump starts automatically – on pressure, usually after a short time delay (a few seconds, typical) so short dips do not start it.', show: ['x1', 'f2'] },
+    { t: 'Alarm – find the cause', d: '"Standby pump started" is raised: investigate the cause, do not just acknowledge. Many systems also rotate duty automatically to equalise wear and prove the standby.', show: ['x1', 'f2', 'al'] }],
+  keys: {
+    sc: ['Suction', 'Interlocks may include suction valve position and tank low level.'],
+    p1: ['Pump 1 (duty)', 'Running pump for the service.'],
+    p2: ['Pump 2 (standby)', 'Starts on duty trip, low discharge pressure or low flow.'],
+    nrv: ['Non-return valve', 'On each pump discharge, so the running pump does not push back through the stopped one.'],
+    ps: ['Pressure switch / transmitter', 'On / off with differential, or 4–20 mA with set-points in the IAS.'],
+    st: ['Starters / IAS', 'Duty / standby selection, changeover logic and its time delay.'] } }); };
+  const NF2 = () => { const D = ETO.D; const bar = (x1, x2, y, c) => `<rect x="${x1}" y="${y - 9}" width="${x2 - x1}" height="18" rx="4" fill="${c}" opacity=".85"/>`;
+const rows = [['Group 1', 70], ['Group 2', 120], ['Group 3', 170], ['Cargo / ballast / transfer', 230]];
+return ETO.fig({ id: 'prs', title: 'Restart after blackout – sequential groups (typical, not to scale)', w: 860, h: 330, minw: 680,
+  svg: rows.map(r => D.t(20, r[1] + 5, r[0], 'lb', 'start')).join('') + D.t(20, 24, 'Essential pumps', 'zn', 'start') + D.t(20, 290, 'Switchboard', 'lb', 'start') +
+    `<path d="M300 40V300M420 40V300" stroke="var(--line-2)" stroke-dasharray="3 4"/>` + D.t(300, 318, 'blackout', 'bs') + D.t(420, 318, 'power restored', 'bs') +
+    D.hs('sw', `<polyline points="200,285 300,285 300,300 420,300 420,285 840,285" fill="none" stroke="#2563eb" stroke-width="2.8"/>`) +
+    rows.map(r => bar(200, 300, r[1], '#16a34a')).join('') +
+    `<g data-v="g1">${bar(420, 840, 70, '#16a34a')}</g>` +
+    `<g data-v="g2">${bar(480, 840, 120, '#16a34a')}${bar(540, 840, 170, '#16a34a')}` + D.pa('420,145 478,145', '') + D.t(450, 138, 'delay', 'bs') + D.pa('420,195 538,195', '') + D.t(480, 210, 'longer delay', 'bs') + `</g>` +
+    `<g data-v="g4">` + D.t(630, 236, 'stays stopped – operator restarts', 'warn') + `</g>`,
+  steps: [
+    { t: 'Blackout', d: 'All pumps stop with the switchboard.', show: [] },
+    { t: 'Group 1 restarts', d: 'When power is restored the first restart group starts at once (or after a short delay).', show: ['g1'] },
+    { t: 'Next groups after delays', d: 'Further groups follow after their delays (typical from 0 to some tens of seconds by priority), so the generators are not overloaded by simultaneous starts. Restart groups and delays are set in the starters (time relays) or in the PMS / IAS.', show: ['g1', 'g2'] },
+    { t: 'Non-essential pumps stay stopped', d: 'Pumps that should not restart automatically (e.g. cargo, ballast, transfer) stay stopped until an operator restarts them. After every blackout and test, check each pump restarted in its group and in the selected duty / standby mode.', show: ['g1', 'g2', 'g4'] }],
+  keys: {
+    sw: ['Switchboard voltage', 'Lost at the blackout, restored when a generator is back on the board.'] } }); };
   const S = [
     ['overview', '💧', 'Pumps overview', () =>
       `<p>Pumps are among the most numerous electrical consumers on any ship or offshore unit – from small sewage and hydrophore pumps to large ballast, cargo, fire and mud pumps. For the ETO a pump is a <b>motor + starter / drive + control + protection</b> system: most pump problems reported to the ETO are a mix of electrical, control and hydraulic causes.</p>` +
@@ -84,7 +128,7 @@
         'An alarm “standby pump started” is raised – the cause must be investigated, not just acknowledged.',
         'Many systems rotate duty automatically (e.g. weekly / running hours) to equalise wear and prove the standby.',
         'Pressure-based start usually has a time delay (a few seconds, typical) to avoid starts on short pressure dips.']) +
-      H('Pressure and level control') + L([
+      NF1() + H('Pressure and level control') + L([
         '<b>Pressure switches</b> (on / off with differential) or <b>transmitters</b> (4–20 mA) with set-points in the IAS.',
         'Hydrophore: pump starts at low pressure and stops at high pressure; the tank air cushion limits the number of starts per hour.',
         'Level control: float switches, conductive probes, radar / pressure level transmitters start and stop transfer, sewage and bilge pumps.',
@@ -94,7 +138,7 @@
         'Restart groups and delays are set in the starters (time relays) or in the PMS / IAS (typical delays from 0 to some tens of seconds by priority).',
         'Pumps that should <b>not</b> restart automatically (e.g. cargo, ballast, transfer pumps) must stay stopped until restarted by an operator.',
         'Check after every blackout and during tests that each pump restarts in its group and in the selected mode (duty / standby).']) +
-      H('Interlocks') + L(['Suction / discharge valve position, tank low level, oil mist, BWTS ready, sewage discharge permission, PMS heavy-consumer permission (large ballast / fire / thruster pumps).']) + NOTE
+      NF2() + H('Interlocks') + L(['Suction / discharge valve position, tank low level, oil mist, BWTS ready, sewage discharge permission, PMS heavy-consumer permission (large ballast / fire / thruster pumps).']) + NOTE
     ],
     ['protect', '🛡️', 'Protection & alarms', () =>
       TB(['Protection / alarm', 'Purpose', 'Typical device'], [

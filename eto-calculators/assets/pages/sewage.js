@@ -6,6 +6,48 @@
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only – values shown are typical. MARPOL Annex IV (current consolidated text and amendments), the maker’s manuals, the plant’s type-approval certificate and flag / class / port-state rules always govern.</p>';
 
+  const NF1 = () => { const D = ETO.D; const bub = Array.from({ length: 9 }, (_, i) => `<circle cx="${165 + i * 20}" cy="${290 - (i % 3) * 22}" r="3" fill="none" stroke="#2563eb"/>`).join('');
+return ETO.fig({ id: 'sst', title: 'Extended-aeration sewage treatment plant – flow order (typical)', w: 860, h: 380, minw: 680,
+  svg: D.box(20, 130, 100, 44, 'Screen /', 'macerator', 'mac') + D.pa('120,152 138,152', '') + D.t(20, 110, 'from toilets / collection tank', 'bs', 'start') +
+    D.hs('tank', `<rect x="140" y="120" width="500" height="200" rx="6" fill="color-mix(in srgb,#a16207 10%,var(--card))" stroke="var(--ink-2)" stroke-width="2"/><path d="M340 120V196M340 222V320M470 146V320" stroke="var(--ink-2)" stroke-width="2"/>`) +
+    D.t(275, 180, 'aeration', 'lb') + D.t(372, 180, 'settling', 'lb') + D.t(555, 236, 'disinfection', 'lb') +
+    D.box(160, 30, 140, 44, 'Blowers', 'duty / standby', 'bl') + D.w('230,74 230,300') + D.dot(230, 300) + D.w('160,300 330,300') + bub +
+    D.w('300,52 432,52 432,296 410,296') + D.hs('al', `<path d="M405 300V104" stroke="#d97706" stroke-width="3"/>`) + D.pa('405,104 320,104 320,150', 'c2') + D.t(398, 270, 'airlift', 'bs', 'end') +
+    D.pa('320,209 360,209', '') + D.pa('450,133 490,133', '') +
+    D.box(480, 30, 150, 44, 'Chlorination', 'or UV', 'ds') + D.pa('555,74 555,118', '') +
+    D.pa('642,272 678,272', '') + D.box(680, 250, 150, 44, 'Discharge pump', 'level controlled', 'dp') + D.w('830,272 850,272') + D.pa('850,272 850,206', '') + D.t(846, 196, 'overboard / holding tank', 'bs', 'end') +
+    D.t(140, 350, 'Excess sludge is removed periodically to the sludge / holding tank.', 'bs', 'start'),
+  keys: {
+    mac: ['Screen / macerator', 'Breaks up solids and rags; protects pumps. Motor with overload, sometimes a timer.'],
+    tank: ['Treatment tank', 'Aeration chamber → settling (clarification) chamber → disinfection / contact chamber.'],
+    bl: ['Blowers', 'Side-channel or rotary-lobe; air for aeration and the airlifts. Induction motors, DOL starters, often duty / standby with auto changeover. Diffuser blockage shows as higher blower pressure.'],
+    al: ['Return sludge airlift', 'Compressed air lifts settled sludge back to the aeration chamber; adjusted with valves. A skimmer airlift may return floating scum.'],
+    ds: ['Disinfection', 'Chlorination (tablets or dosing pump) in a contact chamber, or UV lamps in a flow-through reactor. With chlorine, dechlorination (sulphite / bisulphite) before discharge.'],
+    dp: ['Discharge (effluent) pump', 'Level controlled; discharges overboard or to the holding tank.'] } }); };
+  const NF2 = () => { const D = ETO.D; const X = (x, y) => `<path d="M${x - 8} ${y - 8}l16 16M${x + 8} ${y - 8}l-16 16" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>`;
+const wc = (x, k) => D.box(x, 20, 90, 36, 'Toilet', '', 'wc') + D.w(`${x + 45},56 ${x + 45},80`) + D.dot(x + 45, 80);
+return ETO.fig({ id: 'svc', title: 'Vacuum toilet system – control and the classic leak (typical)', w: 860, h: 360, minw: 680,
+  svg: wc(40) + wc(170) + wc(300) + D.w('85,80 538,80') + D.pa('500,80 536,80', '') + D.t(60, 104, 'vacuum piping', 'bs', 'start') +
+    D.box(540, 50, 140, 130, 'Collection tank', '', 'ct') +
+    D.w('680,70 720,70') + D.box(720, 50, 120, 40, 'Vacuum pump 1', '', 'vp') + D.w('680,130 720,130') + D.box(720, 110, 120, 40, 'Vacuum pump 2', '', 'vp') +
+    D.dot(470, 80) + D.w('470,80 470,140') + D.box(380, 140, 140, 40, 'Vacuum switch', 'or transmitter', 'ps') + D.pa('450,180 450,214 856,214 856,72 842,72', 'dash') +
+    D.w('610,180 610,250') + D.box(550, 250, 120, 40, 'Discharge pump', '', 'dp') + D.pa('670,270 718,270', '') + D.box(720, 250, 120, 40, 'STP / holding', '', 'stp') +
+    `<g data-v="fl">` + D.pa('215,64 215,76', 'c1') + D.pa('260,90 360,90', 'c1') + `</g>` +
+    `<g data-v="vr">` + D.t(780, 40, 'running', 'lb') + `</g>` +
+    `<g data-v="dc">` + D.pa('600,190 600,246', 'c1') + `</g>` +
+    `<g data-v="lk">` + X(345, 40) + D.t(345, 130, 'valve stuck open → vacuum lost', 'warn') + D.t(170, 300, 'too-frequent starts / low-vacuum alarm', 'warn', 'start') + `</g>`,
+  steps: [
+    { t: 'Flush', d: 'A flush opens the toilet discharge valve briefly; a small amount of water and the waste are sucked to the collection tank.', show: ['fl'] },
+    { t: 'Vacuum pumps', d: 'The vacuum switch / transmitter starts the pumps at low vacuum and stops them at the set vacuum (typical working range about −0.35 to −0.6 bar – check maker). Duty / standby rotation.', show: ['vr'] },
+    { t: 'Tank emptied', d: 'Level switches start the discharge pump, which empties the collection tank to the STP or holding tank.', show: ['dc'] },
+    { t: 'Leak – a toilet valve stuck open', d: 'The vacuum is lost through it: pumps run too often or cannot reach set vacuum, toilets will not flush. Listen for hissing and isolate section by section.', show: ['lk', 'vr'] }],
+  keys: {
+    wc: ['Toilet', 'Flush button and timer controller; pneumatic or electric (24 V) discharge valve. Blockages from wipes and rags are the most common call.'],
+    ct: ['Collection tank', 'High-level alarm; discharge pump controlled by level switches.'],
+    vp: ['Vacuum pumps', 'Liquid-ring or screw type; start / stop on vacuum, duty / standby.'],
+    ps: ['Vacuum switch / transmitter', 'A faulty switch or blocked sensing line gives wrong start / stop. Low-vacuum alarm after a delay.'],
+    dp: ['Discharge pump', 'Empties the tank to the STP.'],
+    stp: ['Sewage treatment plant / holding tank', 'Receives the collected sewage.'] } }); };
   const S = [
     ['overview', '🌍', 'Overview & regulations', () =>
       `<p>A <b>Sewage Treatment Plant (STP)</b> treats black water (toilets, urinals, hospital drains) and, on many ships, grey water (showers, galley, laundry) so that the effluent can be discharged in accordance with <b>MARPOL Annex IV</b>. For the ETO it is a small process plant: blowers, pumps, level switches, a PLC or timer panel, UV lamps or dosing pumps, heaters and alarms.</p>` +
@@ -51,7 +93,7 @@
         '<b>Dechlorination</b> (if chlorine is used) – sodium sulphite / bisulphite tablets or dosing to reduce residual chlorine before discharge.',
         '<b>Discharge (effluent) pump</b> – level controlled, discharges overboard or to the holding tank.',
         '<b>Sludge</b> – excess sludge is periodically removed to the sludge / holding tank and discharged ashore or at sea where permitted.']) +
-      H('Key components') + TB(['Component', 'Function', 'Typical electrical item'], [
+      NF1() + H('Key components') + TB(['Component', 'Function', 'Typical electrical item'], [
         ['Blower(s)', 'Air for aeration and airlifts', 'Induction motor, DOL starter, often duty / standby with auto change-over'],
         ['Diffusers', 'Fine or coarse bubble air distribution', 'None – but blockage shows as higher blower pressure'],
         ['Airlift pumps', 'Return sludge and scum', 'None – driven by blower air; adjusted with valves'],
@@ -67,7 +109,7 @@
         ['Vacuum pump + collection tank', 'Vacuum pumps keep a set vacuum in the piping / tank; discharge pumps empty the tank to the STP', 'Pressure switches / transmitters start-stop the pumps; duty / standby rotation'],
         ['Ejector unit (e.g. Vacuumarator style)', 'A circulation pump drives sewage through an ejector which creates vacuum and macerates', 'Pump motor, pressure switch, valves to STP / holding tank; ejector blockage common'],
         ['Gravity system', 'Conventional toilets drain by gravity to the STP', 'Higher flush water volume; no vacuum equipment']]) +
-      H('Typical controls and alarms') + L([
+      NF2() + H('Typical controls and alarms') + L([
         'Vacuum pressure switch or transmitter: pumps <b>start at low vacuum</b> and <b>stop at set vacuum</b> (typical working range about -0.35 to -0.6 bar, check maker).',
         'Low-vacuum alarm after a time delay – toilets will not flush.',
         'Pump running-time / too-frequent starts alarm – indicates a leak (a toilet valve stuck open).',

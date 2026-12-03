@@ -6,6 +6,53 @@
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only – values shown are typical. The maker’s manuals, the vessel’s drawings and procedures, SOLAS and class rules always govern.</p>';
 
+  const NF1 = () => { const D = ETO.D; const nrv = (x, y) => D.hs('nrv', `<rect class="sym" x="${x - 11}" y="${y - 10}" width="22" height="20" rx="3"/><path d="M${x - 5} ${y - 6}L${x + 6} ${y}L${x - 5} ${y + 6}Z" fill="var(--accent)"/>`);
+return ETO.fig({ id: 'aas', title: 'Compressed air systems – typical arrangement', w: 860, h: 380, minw: 680,
+  svg: D.box(20, 40, 140, 44, 'Air compressor 1', 'main / starting', 'c1') + D.box(20, 110, 140, 44, 'Air compressor 2', 'main / starting', 'c2') +
+    D.w('160,62 236,62') + nrv(190, 62) + D.w('160,132 236,132') + nrv(190, 132) + D.w('236,62 236,132') + D.dot(236, 62) + D.dot(236, 132) +
+    D.w('236,62 258,62') + D.w('236,132 258,132') +
+    D.box(260, 40, 140, 44, 'Air receiver 1', '25–30 bar typical', 'r1') + D.box(260, 110, 140, 44, 'Air receiver 2', '25–30 bar typical', 'r2') +
+    D.w('400,62 440,62') + D.w('400,132 440,132') + D.w('440,62 440,202') + D.dot(440, 62) + D.dot(440, 97) + D.dot(440, 132) +
+    D.pa('440,97 478,97', '') + D.box(480, 75, 170, 44, 'Engine starting', 'main and auxiliary engines', 'es') +
+    D.pa('440,202 478,202', '') + D.box(480, 180, 150, 44, 'Reducing station', 'often duplicated', 'rs') +
+    D.w('630,202 664,202') + D.dot(664, 202) + D.w('664,170 664,262') + D.pa('664,170 698,170', '') + D.box(700, 150, 140, 40, 'Service air', 'about 7–8 bar', 'sa') +
+    D.pa('664,262 698,262', '') + D.box(700, 242, 140, 40, 'Filters + dryer', '', 'dry') + D.pa('770,282 770,298', '') + D.box(700, 300, 140, 40, 'Control air', 'about 6–7 bar', 'ca') +
+    D.box(20, 300, 160, 44, 'Emergency compressor', 'hand diesel or ESB', 'ec', '', 'alt') + D.w('180,322 238,322') + nrv(210, 322) +
+    D.box(240, 300, 150, 44, 'Emergency receiver', 'kept charged', 'er', '', 'alt') + D.pa('390,322 478,322', '') +
+    D.box(480, 300, 180, 44, 'Aux / emergency engine', 'dead-ship start', 'de', '', 'alt'),
+  keys: {
+    c1: ['Main air compressors', 'Two or more charge two or more main air receivers. Lead / lag control, unloaded start and timed drains – see the Control tab.'],
+    c2: ['Main air compressor 2', 'Lead / lag with compressor 1; swapped periodically to equalise running hours.'],
+    nrv: ['Non-return valve on discharge', 'Prevents receiver air flowing back; a leaking one lets the compressor turn backwards or the unloaders blow continuously.'],
+    r1: ['Air receiver', 'Stores air for engine starts. Safety valve, pressure gauge, drain and inspection opening; drained regularly; periodic survey.'],
+    r2: ['Air receiver 2', 'Receiver relief capacity must cover the full compressor output.'],
+    es: ['Engine starting', 'Starting air 25–30 bar typical (some designs lower, e.g. 10–15 bar on smaller engines).'],
+    rs: ['Reducing station', 'Service and control air taken from the starting air receivers through reducing valves (or produced by separate compressors). Often duplicated, with a safety valve downstream.'],
+    sa: ['Service / working air', 'About 7–8 bar: tools, cleaning, deck services.'],
+    dry: ['Filters and dryer', 'Refrigerant or desiccant dryer, coalescing filters, auto drains – control air must be dry, oil-free and clean.'],
+    ca: ['Control / instrument air', 'About 6–7 bar, reduced locally for actuators and positioners.'],
+    ec: ['Emergency air compressor', 'Hand-started diesel, hand-operated, or electric from the emergency switchboard – check it is not on a load-shed group.'],
+    er: ['Emergency air receiver', 'Kept charged and isolated, with its isolating valve in the correct position.'],
+    de: ['Dead-ship start', 'First engine start without external help – per the class-approved drawings.'] } }); };
+  const NF2 = () => { const D = ETO.D; const bar = (x1, x2, y, c) => `<rect x="${x1}" y="${y - 9}" width="${x2 - x1}" height="18" rx="4" fill="${c}" opacity=".85"/>`;
+const ev = (x, a) => `<line x1="${x}" y1="40" x2="${x}" y2="330" stroke="var(--line-2)" stroke-dasharray="3 4"/>` + D.t(x, 346, a, 'bs');
+return ETO.fig({ id: 'alt', title: 'Lead / lag control of the starting air compressors (typical)', w: 860, h: 360, minw: 680,
+  svg: `<path class="ax" d="M140 30V230H840"/>` + D.t(130, 40, 'receiver', 'lb', 'end') + D.t(130, 56, 'pressure', 'lb', 'end') +
+    D.hs('sp', `<path d="M140 60H840M140 160H840" stroke="var(--mut)" stroke-width="1.2" stroke-dasharray="6 4"/><path d="M140 200H840" stroke="#d97706" stroke-width="1.2" stroke-dasharray="6 4"/>`) +
+    D.t(836, 54, 'stop ≈ 30 bar', 'bs', 'end') + D.t(836, 154, 'lead start ≈ 25 bar', 'bs', 'end') + D.t(836, 216, 'lag start (lower)', 'bs', 'end') +
+    D.hs('pr', `<polyline class="crv" points="160,60 260,160 330,200 420,184 600,60 840,96" stroke="#2563eb"/>`) +
+    D.t(20, 275, 'Lead', 'lb', 'start') + D.t(20, 315, 'Lag', 'lb', 'start') +
+    `<g data-v="l1">` + bar(260, 600, 270, '#16a34a') + `<rect x="260" y="261" width="34" height="18" rx="4" fill="#f59e0b"/>` + D.t(277, 300, 'unloaded', 'bs') + `</g>` +
+    `<g data-v="l2">` + bar(330, 600, 310, '#16a34a') + `</g>` +
+    ev(260, 'lead start') + ev(330, 'lag start') + ev(600, 'stop'),
+  steps: [
+    { t: 'Air used', d: 'Engine starts and consumers draw air: receiver pressure falls.', show: [] },
+    { t: 'Lead compressor starts', d: 'At the start set-point (typical starting air: start about 25 bar, stop about 30 bar; settings per vessel). Unloaded start: drain / unloader valves stay open for a set time, then close so the compressor loads.', show: ['l1'] },
+    { t: 'Lag starts if needed', d: 'If the lead cannot keep up, the lag (standby) compressor starts at a lower pressure.', show: ['l1', 'l2'] },
+    { t: 'Stop at the stop set-point', d: 'Both stop at the stop set-point. Lead and lag are swapped periodically (manually or automatically) to equalise running hours; a timer opens the auto drains at intervals while running and on stop.', show: ['l1', 'l2'] }],
+  keys: {
+    sp: ['Set-points', 'Pressure switches (or a transmitter to a controller / PLC) start and stop the compressors. Values per vessel.'],
+    pr: ['Receiver pressure', 'Qualitative curve.'] } }); };
   const S = [
     ['overview', '🌬️', 'Air systems on board', () =>
       `<p>Compressed air is an essential service on board: it starts the main and auxiliary engines, operates pneumatic valves and controls, and supplies tools and services. The ETO looks after the electrical side – motors, starters, VFDs, pressure switches and transmitters, controllers, alarms and safeties – and must understand the mechanical system well enough to fault-find it.</p>` +
@@ -15,7 +62,7 @@
         ['Control / instrument air', 'about 6–7 bar, reduced locally (e.g. 1.4 bar or 0.2–1 bar signal air)', 'Pneumatic valve actuators, positioners, controllers, quick-closing valves, level gauges'],
         ['Emergency air', 'Same as starting air (small receiver)', 'Dead-ship start of an auxiliary or emergency generator engine'],
         ['Other systems', 'Varies', 'Whistle / typhon air, soot blowing, boiler, fresh water hydrophore, tank gauging purge']]) +
-      H('Typical arrangement') + L([
+      NF1() + H('Typical arrangement') + L([
         'Two (or more) <b>main starting air compressors</b> charge two or more <b>main air receivers</b>.',
         'Service and control air are taken from the starting air receivers through <b>reducing valves</b>, or produced by separate <b>service / working air compressors</b> (often screw type) with their own receiver.',
         'Control air passes through <b>filters and an air dryer</b> before a dedicated control air receiver and distribution.',
@@ -93,7 +140,7 @@
         '<b>Periodic draining</b>: a timer opens the auto drains for a few seconds at intervals while running and on stop.',
         '<b>Auto-start / auto-restart</b> after blackout, typically with a staggered (sequential) delay so not all motors start together.',
         'Screw compressors: load / unload control or VFD pressure control, with run-on time before stopping to limit starts.']) +
-      H('Safeties and alarms (typical)') + TB(['Function', 'Typical action', 'Notes'], [
+      NF2() + H('Safeties and alarms (typical)') + TB(['Function', 'Typical action', 'Notes'], [
         ['High discharge air temperature', 'Alarm and trip', 'Each stage or final discharge; fouled cooler, leaking valves, no cooling water'],
         ['Low lube oil pressure', 'Trip (with start time delay)', 'Pressure-lubricated compressors; bypassed for the first seconds after start'],
         ['Low lube oil level', 'Alarm or start block', 'Splash-lubricated compressors'],

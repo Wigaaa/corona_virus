@@ -6,6 +6,56 @@
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only – all values are typical. The valve / actuator maker’s manuals, the vessel’s drawings and cause &amp; effect, flag requirements and class rules always govern.</p>';
 
+  const NF1 = () => { const D = ETO.D; const hw = Array.from({ length: 4 }, (_, i) => { const a = i * Math.PI / 4; return `M${(700 - 14 * Math.cos(a)).toFixed(1)} ${(225 - 14 * Math.sin(a)).toFixed(1)}L${(700 + 14 * Math.cos(a)).toFixed(1)} ${(225 + 14 * Math.sin(a)).toFixed(1)}`; }).join('');
+return ETO.fig({ id: 'vmo', title: 'Motor-operated valve actuator – inside the box (typical)', w: 860, h: 380, minw: 680,
+  svg: D.hs('enc', `<rect x="240" y="20" width="490" height="270" rx="12" fill="none" stroke="var(--line-2)" stroke-dasharray="6 5"/>`) + D.t(720, 40, 'ACTUATOR', 'zn', 'end') +
+    D.box(20, 26, 170, 50, 'PLC / IAS', 'open · close · feedback', 'plc') + D.box(20, 115, 170, 50, 'Switchboard / MCC', '3-phase supply', 'mcc') +
+    D.box(260, 40, 180, 50, 'Local controls', 'Local / Off / Remote', 'loc') + D.pa('190,50 258,50', 'dash') +
+    D.box(260, 115, 180, 50, 'Reversing contactors', 'open / close', 'rc') + D.w('190,140 258,140') + D.pa('350,90 350,113', 'dash') +
+    D.box(478, 115, 100, 50, 'Motor', 'PTC / thermostat', 'mot') + D.w('440,140 478,140') + D.w('528,165 528,200') +
+    D.box(478, 200, 182, 50, 'Worm gear', 'self-locking', 'wg') + D.w('660,225 686,225') + D.hs('hw', `<circle class="sym" cx="700" cy="225" r="14"/><path d="${hw}" stroke="var(--accent)" stroke-width="1.6"/>`) + D.t(700, 262, 'handwheel', 'bs') +
+    D.box(260, 200, 180, 50, 'Limit + torque switches', 'end positions · overload', 'lts') + D.pa('350,200 350,167', 'dash') + D.w('440,225 478,225', '', 'dsh') +
+    D.pa('300,250 300,306 205,306 205,66 192,66', 'dash') + D.t(212, 300, 'end-position feedback', 'bs', 'start') +
+    D.w('569,250 569,318') + D.hs('vv', `<path d="M470 330H545M593 330H680" class="w"/><path class="sym" d="M545 316L593 344V316L545 344Z"/>`) + D.t(569, 364, 'valve', 'lb'),
+  keys: {
+    enc: ['Actuator housing', 'Holds motor, gear, switches and local controls; a space heater (often left energised) prevents condensation.'],
+    plc: ['PLC / IAS', 'Sends open / close commands (maintained or pulsed – know which) and reads the end positions.'],
+    mcc: ['Supply', 'Usually 3-phase 400 / 440 V AC; small units single-phase or 24 V DC. Phase rotation matters: wrong rotation runs the valve the wrong way and bypasses the limit switches.'],
+    loc: ['Local controls', 'Local / Off / Remote selector and Open / Stop / Close buttons.'],
+    rc: ['Reversing contactors', 'Select open or close direction (non-intrusive actuators have integral starters).'],
+    mot: ['Motor', 'Thermal protection by thermostat / PTC in the winding.'],
+    wg: ['Worm gear', 'Self-locking – holds the valve in position without power (fail-as-is).'],
+    hw: ['Handwheel', 'Manual operation via the declutch lever; the motor normally re-engages when it starts.'],
+    lts: ['Limit and torque switches', 'Limit switches stop the motor at fully open / closed and give end-position signals. Torque switches stop it when output torque exceeds the setting (often used to seat gate / globe valves). Settings by the maker / commissioning engineer only.'],
+    vv: ['Valve', 'Quarter-turn (butterfly, ball) or multi-turn (gate, globe).'] } }); };
+  const NF2 = () => { const D = ETO.D; const X = (x, y) => `<path d="M${x - 8} ${y - 8}l16 16M${x + 8} ${y - 8}l-16 16" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>`;
+const spring = x => { let d = `M${x + 14} 85`; const n = 10, w = (796 - x - 14) / n; for (let i = 1; i <= n; i++) d += `L${(x + 14 + i * w).toFixed(1)} ${i % 2 ? 60 : 110}`; return `<path d="${d}" fill="none" stroke="var(--ink-2)" stroke-width="2"/>`; };
+const pst = (x, k) => `<g data-v="${k}"><rect x="${x}" y="44" width="14" height="82" fill="var(--accent)"/>${spring(x)}<path d="M${x + 7} 126V170" stroke="var(--ink-2)" stroke-width="4"/><circle cx="${x + 7}" cy="176" r="6" fill="var(--accent)"/></g>`;
+return ETO.fig({ id: 'vfs', title: 'Spring-return pneumatic actuator – why it fails safe (fail-closed shown)', w: 860, h: 360, minw: 680,
+  svg: D.box(20, 63, 140, 44, 'Instrument air', 'dry · clean', 'air') + D.w('160,85 200,85') +
+    D.box(200, 63, 110, 44, 'Filter-regulator', '', 'fr') + D.w('310,85 350,85') +
+    D.box(350, 63, 130, 44, '3/2 solenoid', '24 V DC', 'sv') + D.w('480,85 560,85') +
+    D.hs('cyl', `<rect x="560" y="40" width="240" height="90" rx="6" fill="none" stroke="var(--ink-2)" stroke-width="2.4"/>`) + D.t(680, 30, 'actuator', 'lb') +
+    pst(740, 'po') + pst(600, 'pc') +
+    D.hs('sc', `<path d="M600 180H750" stroke="var(--mut)" stroke-width="2"/>`) + D.t(600, 202, 'closed', 'bs') + D.t(750, 202, 'open', 'bs') +
+    D.box(350, 180, 130, 44, 'PLC output', '', 'plc') + D.pa('415,180 415,109', 'dash') +
+    `<g data-v="fa">` + D.pa('170,72 196,72', 'c1') + D.pa('320,72 346,72', 'c1') + D.pa('490,72 556,72', 'c1') + `</g>` +
+    `<g data-v="ex">` + D.pa('550,98 490,98', 'c2') + D.pa('455,110 455,150', 'c2') + D.t(464, 150, 'vented', 'bs', 'start') + `</g>` +
+    `<g data-v="xs">` + X(415, 146) + `</g><g data-v="xa">` + X(180, 85) + `</g>` +
+    `<g data-v="vo">` + D.t(680, 250, 'VALVE OPEN', 'lb') + `</g><g data-v="vc">` + D.t(680, 250, 'VALVE CLOSED (safe position)', 'warn') + `</g>` +
+    D.t(20, 300, 'Fail closed (FC) shown. Fail open (FO): spring on the other side. Double-acting, no spring: fail-as-is on air loss.', 'bs', 'start') +
+    D.t(20, 318, 'The fail mode is set by the designer, approved by class and listed in the cause & effect / valve list.', 'bs', 'start'),
+  steps: [
+    { t: 'Normal – coil energised', d: 'The PLC energises the 3/2 solenoid, air fills the actuator, the piston compresses the spring and the valve opens.', show: ['fa', 'po', 'vo'] },
+    { t: 'Signal or power lost', d: 'The coil drops out, the solenoid vents the actuator and the spring drives the valve to its safe (closed) position.', show: ['xs', 'ex', 'pc', 'vc'] },
+    { t: 'Air lost', d: 'With no air the spring wins as well – same safe position. That is why spring-return actuators are used where a fail-safe position is required.', show: ['xa', 'pc', 'vc'] }],
+  keys: {
+    air: ['Instrument air', 'Must be dry, oil-free and clean – water and oil cause sticky solenoid valves and positioners.'],
+    fr: ['Filter-regulator', 'Removes water / particles and sets the supply pressure (typically around 5–7 bar instrument air – check the actuator rating).'],
+    sv: ['3/2 solenoid valve', 'For single-acting actuators; 5/2 for double-acting. NAMUR mounting is common; 24 V DC coils typical. Must be Ex-certified in hazardous areas.'],
+    cyl: ['Spring-return actuator', 'Air drives one way, the spring the other. Needs more air and is larger for the same torque because the air also compresses the spring.'],
+    sc: ['Valve position', 'Limit switch box on the actuator reports open / closed.'],
+    plc: ['PLC output', 'Energise-to-open in this example.'] } }); };
   const S = [
     ['overview', '🚰', 'Overview', () =>
       `<p>A <b>remote control valve system</b> lets the crew open and close valves in tanks, pump rooms and machinery spaces from a central position (ECR, cargo control room, bridge or ballast control station) instead of going to each valve. It consists of the valves, their <b>actuators</b> (electric, hydraulic or pneumatic), the power source for the actuators, <b>position feedback</b> and a <b>control system</b> (PLC / IAS with mimic pages).</p>` +
@@ -51,7 +101,7 @@
         ['Handwheel', 'Manual operation via declutch lever – motor normally re-engages automatically when it starts'],
         ['Position transmitter', 'Optional potentiometer or 4–20 mA output for continuous indication'],
         ['Space heater', 'Prevents condensation inside the housing – often left energised permanently']]) +
-      H('Variants') + L([
+      NF1() + H('Variants') + L([
         '<b>Fail-as-is (fail last position)</b> – the standard electric actuator; on power loss the valve stays where it is.',
         '<b>Spring-return electric</b> – a spring is wound up during opening; on power loss a brake / clutch releases and the spring drives the valve to its safe position.',
         '<b>Battery / super-capacitor back-up</b> – internal storage drives the valve to a safe position (or allows a few strokes) after power loss.',
@@ -126,7 +176,7 @@
         ['Fail closed (FC)', 'Valve closes on loss of power / air / hydraulic pressure / signal', 'Fuel tank outlets, cargo isolation, sea water inlets where flooding risk exists'],
         ['Fail open (FO)', 'Valve opens on failure', 'Cooling water to essential consumers, fire main, vents, some relief duties'],
         ['Fail last position (FL / fail-as-is)', 'Valve stays where it was', 'Ballast and general transfer where an unexpected movement is worse than no movement']]) +
-      H('Choosing the fail mode') + L([
+      NF2() + H('Choosing the fail mode') + L([
         'The fail mode is defined by the designer, approved by class and recorded in the <b>cause &amp; effect</b> / valve list – the ETO must know it, not change it.',
         'Ask: what happens to the ship and the process if this valve moves (or does not move) after a failure? Flooding, loss of cooling, fuel spill or loss of stability decide the answer.',
         'Remember all failure sources: electric power, control signal (PLC output), air / hydraulic pressure, network loss, and the operator’s emergency stop.',

@@ -6,6 +6,55 @@
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only – values are typical. The separator / fuel-module maker’s manuals, SOLAS, MARPOL, flag and class rules and the vessel’s SMS always govern.</p>';
 
+  const NF1 = () => { const D = ETO.D; return ETO.fig({ id: 'fsy', title: 'Fuel separator system – oil, water and sludge paths (typical)', w: 860, h: 360, minw: 680,
+  svg: D.box(20, 40, 140, 60, 'Settling tank', '', 'stt') + D.w('160,70 200,70') +
+    D.box(200, 52, 110, 36, 'Feed pump', '', 'fp') + D.pa('310,70 348,70', '') +
+    D.box(350, 52, 120, 36, 'Heater', 'temp. control', 'ht') + D.pa('470,70 508,70', '') +
+    D.box(510, 52, 120, 36, 'Three-way valve', '', 'tw', '', 'alt') + D.pa('630,70 678,70', '') +
+    D.w('570,52 570,20 90,20') + D.pa('90,20 90,38', 'c2') + D.t(330, 14, 'recirculation (not ready / alarm)', 'bs') +
+    D.box(680, 30, 140, 120, 'Separator', 'bowl · disc stack', 'sep') +
+    D.w('800,30 800,14 850,14 850,292') + D.pa('850,292 842,292', '') + D.hs('wt', `<circle class="sym" cx="850" cy="200" r="9"/>`) + D.t(836, 204, 'water transducer', 'bs', 'end') +
+    D.box(740, 272, 100, 40, 'Service tank', '', 'svt') +
+    D.box(380, 180, 170, 40, 'Operating water', 'solenoid valves', 'ow') + D.w('550,200 664,200 664,132') + D.pa('664,132 678,132', '') +
+    D.w('720,150 720,300') + D.pa('720,300 662,300', 'c2') + D.box(520, 280, 140, 40, 'Sludge tank', '', 'sl') + D.t(726, 236, 'sludge', 'bs', 'start') + D.t(726, 250, 'discharge', 'bs', 'start'),
+  keys: {
+    stt: ['Settling tank', 'Feed for the separator; recirculated oil returns here.'],
+    fp: ['Feed pump', 'Separate electric pump or attached gear pump.'],
+    ht: ['Heater', 'Steam, thermal-oil or electric, with temperature control to separation temperature (HFO typically about 98 °C).'],
+    tw: ['Three-way (feed / recirculation) valve', 'Sends oil to the separator, or back to the tank when not ready or on alarm – dirty oil is not sent to the service tank.'],
+    sep: ['Separator', 'Bowl and disc stack; sliding bowl bottom opened by operating water for sludge discharge; paring discs pump clean oil out. Bowl must be at full speed before feed is opened.'],
+    wt: ['Water transducer', 'Capacitive sensor in the clean-oil outlet (ALCAP-type systems): water reaching it triggers a discharge or drain.'],
+    svt: ['Service tank', 'Receives the clean oil.'],
+    ow: ['Operating water', 'Fresh water at a stated minimum pressure (typical 2–8 bar, see manual); solenoid valves for opening, closing, seal and displacement water. Low or unstable pressure is a classic cause of failed discharge and oil loss.'],
+    sl: ['Sludge tank', 'Receives discharged sludge and water.'] } }); };
+  const NF2 = () => { const D = ETO.D; return ETO.fig({ id: 'fpd', title: 'Sludge discharge sequence (typical)', w: 860, h: 360, minw: 680,
+  svg: D.box(20, 80, 120, 44, 'Feed', 'heated oil', 'fd') + D.w('140,102 200,102') +
+    D.box(200, 80, 120, 44, 'Three-way valve', '', 'tw', '', 'alt') + D.w('320,102 436,102') + D.w('260,124 260,180 80,180 80,126') +
+    D.hs('bw', `<path d="M440 70H600L620 200H420Z" class="blk"/><path d="M450 100H590M455 130H585M460 160H580" stroke="var(--mut)" stroke-width="1.2"/>`) + D.t(510, 56, 'bowl', 'lb', 'end') +
+    `<g data-v="cl"><rect x="420" y="204" width="200" height="8" fill="var(--accent)"/></g><g data-v="op"><rect x="420" y="224" width="200" height="8" fill="var(--accent)"/>` + D.pa('430,214 400,250', 'c2') + D.pa('610,214 640,250', 'c2') + `</g>` +
+    D.w('520,70 520,20 678,20') + D.box(680, 4, 160, 34, 'Clean oil', '', 'co') +
+    D.box(680, 120, 160, 44, 'Displacement water', 'solenoid valve', 'dw') + D.w('680,142 609,142') +
+    D.box(440, 290, 160, 40, 'Sludge tank', '', 'sl') + D.w('520,212 520,288') +
+    D.box(680, 230, 160, 80, '', '', 'cur') + D.t(690, 248, 'motor current', 'bs', 'start') + `<path d="M690 290H830" stroke="var(--line-2)"/>` +
+    `<g data-v="i0"><polyline points="690,280 830,280" fill="none" stroke="#2563eb" stroke-width="2.4"/></g>` +
+    `<g data-v="i1"><polyline points="690,280 750,280 756,262 764,262 770,280 830,280" fill="none" stroke="#2563eb" stroke-width="2.4"/></g>` +
+    `<g data-v="f">` + D.pa('330,94 420,94', 'c1') + `</g><g data-v="r">` + D.pa('250,132 250,170 90,170 90,134', 'c2') + `</g>` +
+    `<g data-v="d">` + D.pa('672,152 616,152', 'c3') + `</g>`,
+  steps: [
+    { t: 'Separating', d: 'Heated oil is fed to the bowl; the sliding bowl bottom is closed.', show: ['f', 'cl', 'i0'] },
+    { t: 'Feed to recirculation', d: 'Before discharge the oil feed is stopped – the three-way valve sends the oil back to recirculation.', show: ['r', 'cl', 'i0'] },
+    { t: 'Displacement water', d: 'Displacement water may be added to push the oil out of the bowl, so less oil is lost with the sludge.', show: ['r', 'd', 'cl', 'i0'] },
+    { t: 'Bowl opens', d: 'Operating water drops the sliding bowl bottom briefly: sludge and water are discharged to the sludge tank (partial or total discharge, at timed intervals or triggered by the water transducer).', show: ['r', 'op', 'i0'] },
+    { t: 'Discharge confirmed', d: 'A short motor current rise or a speed dip / sludge outlet sensor confirms the discharge, depending on the system. Repeated discharge failure stops the separator.', show: ['r', 'cl', 'i1'] },
+    { t: 'Back to separating', d: 'The bowl closes and the three-way valve returns the feed to the separator.', show: ['f', 'cl', 'i0'] }],
+  keys: {
+    fd: ['Feed', 'From the feed pump and heater.'],
+    tw: ['Three-way valve', 'Feed or recirculation. On most alarms it goes to recirculation.'],
+    bw: ['Bowl and disc stack', 'Rotating at high speed; water and solids move outward, clean oil inward.'],
+    co: ['Clean oil outlet', 'Paring disc pumps clean oil out under pressure.'],
+    dw: ['Displacement water', 'From the operating water system, controlled by the control unit.'],
+    sl: ['Sludge tank', 'Receives the discharge.'],
+    cur: ['Motor current', 'A short rise confirms a successful discharge on many systems.'] } }); };
   const S = [
     ['overview', '⛽', 'Fuel oil system overview', () =>
       `<p>The <b>fuel oil system</b> takes fuel from the bunker tanks, cleans it and delivers it at the right pressure, temperature and viscosity to main engines, generators and boilers. The ETO is mainly concerned with the <b>pumps, heaters, separators, level and temperature instrumentation, alarms, remote stops and quick-closing valves</b>.</p>` +
@@ -97,7 +146,7 @@
         ['Three-way (feed / recirculation) valve', 'Pneumatic or electric valve: directs oil to the separator or back to the tank (recirculation) when not ready or on alarm'],
         ['Back-pressure / regulating valve', 'Sets clean oil outlet pressure to keep the interface stable'],
         ['Sludge tank connection', 'Discharged sludge and water to sludge tank']]) +
-      H('Operating water') + L([
+      NF1() + H('Operating water') + L([
         'Fresh water, often from a dedicated header tank or the hydrophore, at a stated minimum pressure (typical 2–8 bar, see manual).',
         'Solenoid valves (opening water, closing water, seal water, displacement water) are controlled by the control unit.',
         'Low or unstable operating water pressure is a classic cause of failed or incomplete sludge discharge and oil loss.']) +
@@ -117,7 +166,7 @@
         ['Water outlet / sludge sensors', 'Detect oil in water outlet or confirm discharge', 'Water seal broken / discharge failure alarm'],
         ['Operating water pressure switch', 'Confirms water supply', 'Low operating water pressure alarm'],
         ['Motor current transmitter', 'Load supervision; can detect discharge', 'Overload; discharge confirmation']]) +
-      H('Typical alarm handling') + L([
+      NF2() + H('Typical alarm handling') + L([
         'On most alarms the <b>three-way valve goes to recirculation</b> so dirty oil is not sent to the service tank.',
         'Serious alarms (vibration, overspeed, repeated discharge failure) stop the separator.',
         'Common alarm outputs go to the engine room alarm system (AMS); some have individual alarms.',

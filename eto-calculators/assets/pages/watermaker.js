@@ -6,6 +6,60 @@
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only – all values are typical. The maker’s manuals, potable-water regulations (WHO guidance, MLC 2006, flag-State and port-health rules), the company SMS and class rules always govern.</p>';
 
+  const NF1 = () => { const D = ETO.D; return ETO.fig({ id: 'wro', title: 'Reverse osmosis plant – flow path (typical)', w: 860, h: 400, minw: 680,
+  svg: D.box(20, 40, 120, 44, 'Feed pump', 'sea water', 'fp') + D.pa('140,62 168,62', '') +
+    D.box(170, 40, 120, 44, 'Media filter', 'backwashed', 'mf') + D.pa('290,62 318,62', '') +
+    D.box(320, 40, 130, 44, 'Cartridge filters', '20 µm → 5 µm typical', 'cf') + D.w('450,62 518,62') +
+    D.box(320, 120, 130, 40, 'Antiscalant', 'dosing pump', 'as') + D.w('450,140 470,140') + D.pa('470,140 470,66', '') + D.dot(470, 62) +
+    D.dot(497, 62) + D.w('497,62 497,40') + D.hs('lp', `<circle class="sym" cx="497" cy="30" r="10"/>`) + D.t(512, 34, 'LP switch', 'bs', 'start') +
+    D.box(520, 40, 130, 44, 'HP pump', '55–70 bar typical', 'hp') + D.w('650,62 740,62') + D.pa('740,62 740,128', '') +
+    D.box(640, 130, 200, 56, 'Membrane vessels', 'spiral-wound elements', 'mem') +
+    D.w('800,186 800,236') + D.box(740, 236, 120, 36, 'Brine valve', 'never close fully', 'bv', '', 'alt') + D.pa('800,272 800,306', 'c3') + D.t(800, 322, 'brine overboard', 'bs') +
+    D.w('680,186 680,332') + D.pa('680,332 632,332', '') + D.t(686, 260, 'permeate', 'bs', 'start') +
+    D.box(490, 312, 140, 40, 'Salinometer', '', 'sal') + D.pa('490,332 472,332', '') +
+    D.box(340, 312, 130, 40, 'Dump valve', 'off-spec → drain', 'dv', '', 'alt') + D.pa('405,352 405,384', 'c2') + D.t(412, 384, 'drain', 'bs', 'start') + D.pa('340,332 312,332', '') +
+    D.box(180, 312, 130, 40, 'Post-treatment', 'rehardening · UV · Cl', 'pt') + D.pa('180,332 152,332', '') +
+    D.box(20, 312, 130, 40, 'Potable tanks', '', 'tk'),
+  keys: {
+    fp: ['Feed pump', 'Supplies sea water at low pressure (a few bar) to pre-treatment.'],
+    mf: ['Multimedia / sand filter', 'Removes suspended solids; backwashed by differential pressure or time.'],
+    cf: ['Cartridge filters', 'Fine filtration before the membranes; change on differential pressure.'],
+    as: ['Antiscalant dosing', 'Small diaphragm pump, proportional to feed flow – prevents scale and fouling.'],
+    lp: ['Low-pressure switch', 'Trips the HP pump if feed pressure is too low – dry-running protection.'],
+    hp: ['High-pressure pump', 'Typically 55–70 bar for sea water; plunger / piston or multistage centrifugal, often on a VFD.'],
+    mem: ['Membrane pressure vessels', 'Pressure above the osmotic pressure (about 25–27 bar for normal sea water) reverses the flow. Recovery typically 20–45 %. Damaged by chlorine, oil and pressure shocks; never let them dry out.'],
+    bv: ['Brine regulating valve', 'Sets back-pressure on the membranes and so the permeate flow. Never close fully.'],
+    sal: ['Salinometer', 'Measures permeate salinity and controls the dump valve.'],
+    dv: ['Dump valve', 'Three-way solenoid or pneumatic valve – off-spec permeate to drain.'],
+    pt: ['Post-treatment', 'Rehardening, UV, chlorination before the potable tanks.'],
+    tk: ['Potable water tanks', 'Receive the treated permeate.'] } }); };
+  const NF2 = () => { const D = ETO.D; return ETO.fig({ id: 'wev', title: 'Single-stage vacuum evaporator (typical)', w: 860, h: 400, minw: 680,
+  svg: D.hs('sh', `<rect x="300" y="30" width="180" height="320" rx="14" class="blk"/>`) +
+    D.hs('cd', `<rect x="316" y="44" width="148" height="80" rx="6" fill="color-mix(in srgb,#2563eb 14%,var(--card))" stroke="#2563eb"/>`) + D.t(390, 88, 'condenser', 'lb') +
+    D.hs('dm', `<rect x="316" y="150" width="148" height="18" fill="none" stroke="var(--mut)" stroke-dasharray="4 3"/>`) + D.t(390, 186, 'demister', 'bs') +
+    D.hs('ev', `<rect x="316" y="240" width="148" height="96" rx="6" fill="color-mix(in srgb,#dc2626 10%,var(--card))" stroke="#dc2626"/>`) + D.t(390, 284, 'evaporator', 'lb') + D.t(390, 300, 'boils ~40–60 °C', 'bs') +
+    D.box(20, 240, 150, 50, 'Engine jacket water', '70–85 °C typical', 'jw') + D.w('170,262 200,262') + D.box(200, 247, 60, 30, 'bypass', '', 'bp', '', 'alt') + D.pa('260,262 314,262', 'c2') +
+    D.w('316,320 95,320 95,292') + D.pa('200,320 180,320', 'c2') + D.w('230,277 230,320') + D.dot(230, 320) + D.t(100, 338, 'back to engine', 'bs', 'start') +
+    D.pa('560,62 466,62', 'c3') + D.t(568, 66, 'SW cooling in', 'bs', 'start') + D.pa('466,110 560,110', 'c3') + D.t(568, 114, 'out / feed water', 'bs', 'start') +
+    D.pa('390,388 390,338', 'c3') + D.t(400, 384, 'feed + antiscale', 'bs', 'start') +
+    D.w('482,140 590,140 590,182') + D.pa('590,182 598,182', '') + D.w('482,326 580,326 580,200') + D.pa('580,200 598,200', '') +
+    D.box(600, 168, 140, 44, 'Brine / air ejector', 'creates the vacuum', 'ej') + D.pa('740,190 800,190', '') + D.t(770, 210, 'overboard', 'bs') +
+    D.box(600, 270, 140, 44, 'Ejector pump', 'sea water', 'ep') + D.pa('670,270 670,214', '') +
+    D.pa('298,132 272,132', '') + D.box(150, 112, 120, 40, 'Distillate pump', '', 'dp') + D.w('210,112 210,86') +
+    D.box(150, 46, 120, 40, 'Salinometer', '+ dump solenoid', 'sal') + D.pa('150,66 40,66', '') + D.t(40, 56, 'to FW tank', 'bs', 'start') +
+    D.w('210,46 210,16 390,16') + D.pa('390,16 390,28', 'c2') + D.t(300, 12, 'off-spec back', 'bs') +
+    D.t(500, 384, 'Vacuum typically about 90–95 %.', 'bs', 'start'),
+  keys: {
+    sh: ['Evaporator shell', 'Plate or shell-and-tube, under vacuum so sea water boils at a low temperature.'],
+    cd: ['Condenser', 'Condenses the vapour with sea water cooling; its outlet often supplies the feed water.'],
+    dm: ['Separator / demister', 'Wire mesh that removes droplets (salt carry-over); fouling or high boiling causes carry-over.'],
+    ev: ['Evaporator section', 'Jacket water heats the feed until it boils, typically around 40–60 °C at the plant vacuum. Below roughly 40 °C the distillate is not pasteurised – disinfect before drinking.'],
+    jw: ['Engine jacket water', 'Waste heat at typically 70–85 °C. Start only with the engine at stable load and normal jacket temperature.'],
+    bp: ['Jacket-water bypass / control valve', 'Sets the heat input and protects engine cooling temperature – taking too much heat can over-cool the engine.'],
+    ej: ['Combined brine / air ejector', 'Creates the vacuum and removes brine and non-condensable gases.'],
+    ep: ['Ejector pump', 'Sea water pump driving the ejector (and often feed and cooling) – the main electrical consumer of the plant.'],
+    dp: ['Distillate pump', 'Extracts fresh water from the condenser; a leaking mechanical seal can draw air – check vacuum.'],
+    sal: ['Salinometer + dump solenoid', 'Returns off-spec distillate to the evaporator or drain; alarm typically in the range 2–10 ppm.'] } }); };
   const S = [
     ['overview', '🚿', 'Overview', () =>
       `<p>A <b>fresh water maker</b> (FWG – fresh water generator) produces technical and potable water from seawater. Two principles are used on board: <b>reverse osmosis (RO)</b>, which pushes seawater through semi-permeable membranes at high pressure, and <b>evaporators / vacuum distillation</b>, which boil seawater at low pressure using waste heat (usually main-engine jacket cooling water) and condense the vapour.</p>` +
@@ -37,7 +91,7 @@
         ['Energy recovery device', 'Recovers pressure from the brine (larger plants)', 'Pressure exchanger or turbine'],
         ['Salinometer / dump valve', 'Sends off-spec permeate to drain', 'Three-way solenoid or pneumatic valve'],
         ['Post-treatment', 'Rehardening, UV, chlorination', 'Then to the potable-water tanks']]) +
-      H('Key points') + L([
+      NF1() + H('Key points') + L([
         'Membrane rejection falls with <b>higher feed temperature</b> and rises with pressure; permeate flow rises with temperature (roughly a few % per °C) – plants are rated at a reference temperature, typically 25 °C.',
         'Membranes are damaged by <b>chlorine</b> and other oxidisers, oil, and pressure shocks (water hammer) – feed must be dechlorinated if chlorinated water is used for flushing.',
         'Never let membranes dry out; stored membranes are flushed and preserved (typically with a preservative solution) per maker.',
@@ -55,7 +109,7 @@
         ['Feed water treatment', 'Antiscale chemical dosed into the feed', 'Reduces scale on heating surfaces'],
         ['Jacket-water bypass / control valve', 'Sets heat input; protects engine cooling temperature', 'Three-way valve, manual or thermostatic'],
         ['Salinometer + dump solenoid', 'Returns off-spec distillate to the evaporator or bilge / drain', 'Alarm typically in the range 2–10 ppm']]) +
-      H('Operating notes') + L([
+      NF2() + H('Operating notes') + L([
         'Start only when the engine is at stable load and jacket water is at normal temperature; maker usually sets a minimum distance from shore and a minimum engine load.',
         'Watch the <b>engine jacket-water temperature</b> – taking too much heat can over-cool the engine; the bypass valve must work.',
         'Low boiling temperature (below roughly 40 °C, typical) does <b>not</b> pasteurise – distillate must still be disinfected before drinking.',
