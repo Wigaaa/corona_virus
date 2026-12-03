@@ -6,6 +6,26 @@
   const PRE = t => `<pre style="white-space:pre-wrap;background:var(--field);color:var(--ink);border:1px solid var(--line);padding:12px;border-radius:10px;font-size:13px;overflow-x:auto">${esc(t)}</pre>`;
   const NOTE = '<p>Follow the company SMS forms and procedures – these tips complement them.</p>';
 
+  const NF1 = () => { const D = ETO.D; const ys = [90, 130, 170, 210];
+const yt = (x, y, t) => `<text x="${x}" y="${y}" text-anchor="middle" style="fill:#78350f;font-size:11.5px;font-weight:600">${t}</text>`;
+const strip = (x, k) => D.hs(k, ys.map((y, i) => `<rect x="${x}" y="${y - 12}" width="26" height="24" rx="3" fill="var(--card)" stroke="var(--ink-2)" stroke-width="1.8"/>` + D.t(x + 13, y + 5, String(i + 1), 'lb')).join(''));
+const sl = (x, y, n) => `<rect x="${x - 10}" y="${y - 8}" width="20" height="16" rx="4" fill="#fde68a" stroke="#d97706" stroke-width="1.4"/>` + yt(x, y + 4, n);
+const tag = (x, k) => D.hs(k, D.w(`${x + 35},116 ${x + 35},126`) + `<rect x="${x}" y="94" width="70" height="22" rx="4" fill="#fde68a" stroke="#d97706" stroke-width="1.6"/>` + yt(x + 35, 109, 'cable no.'));
+return ETO.fig({ id: 'hlb', title: 'Labelling – cable number at both ends, every core sleeved (typical)', w: 860, h: 290, minw: 680,
+  svg: `<rect class="blk" x="20" y="40" width="200" height="220" rx="9"/>` + D.t(36, 62, 'Panel / board', 'lb', 'start') +
+    `<rect class="blk" x="640" y="40" width="200" height="220" rx="9"/>` + D.t(824, 62, 'Junction box / consumer', 'lb', 'end') +
+    strip(168, 'ts') + strip(666, 'ts') +
+    D.hs('sp', D.t(156, 215, 'SPARE', 'lb', 'end') + D.t(704, 215, 'SPARE', 'lb', 'start')) +
+    [0, 1, 2].map(i => D.w(`194,${ys[i]} 250,${ys[i]} 300,${126 + i * 4}`) + D.w(`580,${126 + i * 4} 630,${ys[i]} 666,${ys[i]}`)).join('') +
+    `<line x1="300" y1="130" x2="580" y2="130" stroke="var(--ink-2)" stroke-width="12" stroke-linecap="round"/>` +
+    D.hs('cs', [0, 1, 2].map(i => sl(226, ys[i], String(i + 1)) + sl(646, ys[i] - 0, String(i + 1))).join('')) +
+    tag(320, 'tag') + tag(490, 'tag') + D.t(440, 160, 'multicore cable', 'bs') +
+    D.t(440, 272, 'Same number on the drawing, the cable schedule and both labels', 'bs'),
+  keys: {
+    tag: ['Cable label – both ends', 'The cable number from the cable schedule / drawing, at both ends. Printed labels – hand-written ones fade.'],
+    cs: ['Core sleeves', 'Every core / wire labelled with its terminal or wire number – printed heat-shrink sleeves are durable.'],
+    ts: ['Terminal strip', 'Numbered as on the drawing.'],
+    sp: ['Spare way', 'Labelled “SPARE”. Disconnected cables made safe: insulated, labelled, coiled.'] } }); };
   const S = [
     ['note', '📝', 'A good handover note', () =>
       `<p>The handover note is the most important document you leave for your relief. A good one lets the incoming ETO work safely from the first hour without calling you.</p>` +
@@ -93,7 +113,7 @@ Signed (outgoing): ______   Signed (incoming): ______`) +
         'Spare ways labelled “SPARE”; disconnected cables made safe (insulated, labelled, coiled).',
         'Warning labels: multiple supplies, capacitors, back-feed, high voltage, UPS outputs.',
         'Replace labels damaged by heat, UV or cleaning.',
-        'Use a label printer – hand-written labels fade and are hard to read.']) + NOTE
+        'Use a label printer – hand-written labels fade and are hard to read.']) + NF1() + NOTE
     ],
     ['backup', '💾', 'Digital backups (PLC, VFD, relays)', () =>
       L([

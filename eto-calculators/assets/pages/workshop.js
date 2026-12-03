@@ -5,6 +5,23 @@
   const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const NOTE = '<p>Adapt the list to the vessel type, voltage levels and equipment makers on board. Tools used in hazardous areas need a permit or Ex-suitable design.</p>';
 
+  const NF1 = () => { const D = ETO.D; const P = (x, ie, cs, k, ok, l1, l2) => D.hs(k,
+  `<rect x="${x + 10}" y="80" width="${ie - 10}" height="30" rx="6" fill="color-mix(in srgb,var(--accent) 18%,var(--card))" stroke="var(--accent)" stroke-width="1.8"/>` +
+  `<rect x="${x + cs}" y="88" width="${190 - cs}" height="14" fill="#d97706"/>` +
+  `<rect x="${x + 110}" y="76" width="80" height="38" rx="4" fill="color-mix(in srgb,var(--mut) 16%,transparent)" stroke="var(--ink-2)" stroke-width="2"/>` +
+  `<path d="M${x + 135} 77v36M${x + 165} 77v36" stroke="var(--ink-2)" stroke-width="2.4"/>` +
+  `<path d="M${x + 190} 82h46a13 13 0 0 1 0 26h-46z" fill="color-mix(in srgb,var(--mut) 16%,transparent)" stroke="var(--ink-2)" stroke-width="2"/><circle cx="${x + 234}" cy="95" r="6" fill="var(--card)" stroke="var(--ink-2)" stroke-width="1.6"/>`) +
+  D.t(x + 150, 64, 'barrel', 'bs') + D.t(x + 50, 64, 'insulation', 'bs') +
+  D.t(x + 130, 150, (ok ? '✓ ' : '✗ ') + l1, ok ? 'lb' : 'warn') + D.t(x + 130, 168, l2, 'bs');
+return ETO.fig({ id: 'wcr', title: 'Crimped lug – strip length must equal the barrel length (typical)', w: 860, h: 214, minw: 680,
+  svg: P(10, 110, 110, 'ok', true, 'Correct', 'strip length = barrel length') +
+    P(290, 90, 90, 'lg', false, 'Strip too long', 'bare conductor outside the barrel') +
+    P(570, 130, 130, 'sh', false, 'Strip too short', 'insulation inside the barrel') +
+    D.t(430, 202, 'Matching lug, die and conductor size · full ratchet cycle · pull-test every crimp by hand', 'bs'),
+  keys: {
+    ok: ['Correct crimp', 'Lug size matches the conductor (never fold extra strands or cut strands off). Insulation ends at the barrel, conductor fills the barrel. Tinned copper lugs in marine environment.'],
+    lg: ['Strip too long', 'Bare conductor outside the barrel – exposed live copper and a weak point. Strip length = barrel length.'],
+    sh: ['Strip too short', 'Insulation inside the barrel – the crimp grips insulation, not copper: poor contact, heating, pull-out.'] } }); };
   const S = [
     ['hand', '🪛', 'Hand tools', () =>
       TB(['Tool', 'Notes'], [
@@ -30,7 +47,7 @@
         ['Heat gun & heat-shrink assortment', 'Insulation, sealing, identification sleeves'],
         ['Connector tools', 'RJ45 crimper, M12 field-attachable tools, D-sub pin crimper, punch-down tool, coax tools'],
         ['Pin extraction tools', 'For multi-pin connectors (Harting, D-sub, Deutsch)']]) +
-      H('Good crimping practice') + L(['Use the lug / ferrule size matching the conductor size – never fold extra strands or cut strands off.', 'Strip length = barrel length; no bare conductor outside the barrel, no insulation inside.', 'Use the matching die and complete the full ratchet cycle.', '<b>Pull test</b> every crimp by hand.', 'Use ferrules on fine-stranded conductors in screw terminals.', 'Use tinned copper lugs in marine environment.']) + NOTE
+      H('Good crimping practice') + L(['Use the lug / ferrule size matching the conductor size – never fold extra strands or cut strands off.', 'Strip length = barrel length; no bare conductor outside the barrel, no insulation inside.', 'Use the matching die and complete the full ratchet cycle.', '<b>Pull test</b> every crimp by hand.', 'Use ferrules on fine-stranded conductors in screw terminals.', 'Use tinned copper lugs in marine environment.']) + NF1() + NOTE
     ],
     ['solder', '🔥', 'Soldering & electronics bench', () =>
       L(['Temperature-controlled soldering station with assorted tips.',
