@@ -6,18 +6,19 @@
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only. SOLAS, the flag Administration, class rules, the IMO performance standards, the type-approval documents and the maker’s manuals always govern. Items labelled “common practice” must be confirmed with the maker / company procedure.</p>';
 
-  const NF1 = () => { const D = ETO.D; const ins = [['Bridge microphones', 'workstations', 'mic'], ['Sensor data', 'GNSS · gyro · log · AIS …', 'sen'], ['Radar / ECDIS', 'screen images', 'img']];
+  const NF1 = () => { const D = ETO.D; const ins = [['Bridge microphones', 'workstations', 'mic'], ['Sensor data', 'GNSS · gyro · log · AIS …', 'sen'], ['Radar / ECDIS', 'screen images', 'img'], ['VHF audio', 'radiotelephone', 'vhf']];
 const outs = [['Fixed capsule', 'survives with the wreck', 'fix', 'alt'], ['Float-free capsule', 'floats free if she sinks', 'ff', 'alt'], ['Long-term medium', 'internal · longer period', 'lt', ''], ['Playback / download', 'network / USB', 'pb', ''], ['Bridge panel', 'status · alarms · save', 'pnl', 'grn']];
-return ETO.fig({ id: 'vdc', title: 'VDR – inputs, main unit, capsules and power', w: 860, h: 390, minw: 680,
-  svg: ins.map((o, i) => { const c = 130 + i * 45; return D.box(20, c - 20, 200, 40, o[0], o[1], o[2]) + D.pa(`220,${c} 298,${c}`); }).join('') +
-    D.box(300, 110, 200, 130, 'Main unit', 'collects · time-stamps · writes', 'mu') +
-    D.box(20, 268, 200, 44, 'Ship supply', 'main / UPS / emergency (design)', 'sup', '', 'alt') + D.w('220,290 380,290 380,240') +
-    D.box(20, 326, 200, 44, 'Reserve battery', 'dedicated · 2 h bridge audio', 'res', '', 'alt') + D.w('220,348 420,348 420,240') +
-    D.w('500,175 560,175') + D.dot(560, 175) + D.w('560,44 560,324') + outs.map((o, i) => { const c = 44 + i * 70; return D.pa(`560,${c} 608,${c}`) + (i > 0 && i < 4 ? D.dot(560, c) : '') + D.box(610, c - 24, 220, 48, o[0], o[1], o[2], '', o[3]); }).join(''),
+return ETO.fig({ id: 'vdc', title: 'VDR – inputs, main unit, capsules and power', w: 860, h: 400, minw: 680,
+  svg: ins.map((o, i) => { const c = 110 + i * 46; return D.box(20, c - 20, 200, 40, o[0], o[1], o[2]) + D.pa(`220,${c} 300,${c}`); }).join('') +
+    D.box(300, 86, 200, 168, 'Main unit', 'collects · time-stamps · writes', 'mu') +
+    D.box(20, 284, 200, 44, 'Ship supply', 'main / UPS / emergency (design)', 'sup', '', 'alt') + D.w('220,306 380,306 380,254') +
+    D.box(20, 342, 200, 44, 'Reserve battery', 'dedicated · 2 h bridge audio', 'res', '', 'alt') + D.w('220,364 420,364 420,254') +
+    D.w('500,175 560,175') + D.dot(560, 175) + D.w('560,44 560,324') + outs.map((o, i) => { const c = 44 + i * 70; return D.pa(`560,${c} 610,${c}`) + (i > 0 && i < 4 ? D.dot(560, c) : '') + D.box(610, c - 24, 220, 48, o[0], o[1], o[2], '', o[3]); }).join(''),
   keys: {
     mic: ['Bridge microphones', 'Placed so that conversation at the workstations is recorded.'],
     sen: ['Sensor data', 'Navigation and ship data from the bridge equipment – see the data tab.'],
     img: ['Radar / ECDIS images', 'Screen images recorded from the radar and ECDIS.'],
+    vhf: ['VHF audio – radiotelephone', 'Audio of VHF communications is recorded. At the annual test check the level and that the channel is alive.'],
     mu: ['Main / concentrator unit', 'Collects sensor data, audio and images; time-stamps them and writes to the storage media in a rolling loop.'],
     sup: ['Ship supply', 'The main VDR supply may come from a UPS or emergency board – installation design.'],
     res: ['Dedicated reserve source', 'Battery that keeps the VDR recording bridge audio for 2 hours after loss of ship’s power. Separate from the bridge UPS; replacement date marked by the maker.'],
@@ -31,16 +32,16 @@ return ETO.fig({ id: 'vdp', title: 'VDR power – ship supply and the 2-hour res
   svg: D.box(20, 40, 170, 50, 'Ship supply', 'main / UPS / emergency', 'sup', 'sup', 'alt') + D.w('190,65 300,65', 'sup') +
     D.box(20, 170, 170, 50, 'Reserve battery', 'dedicated to the VDR', 'res', 'res', 'alt') + D.w('190,195 300,195', 'res') +
     D.box(300, 40, 170, 180, 'VDR main unit', '', 'mu', 'mu') +
-    ap('470,70 548,70', 'aud') + D.box(550, 46, 200, 48, 'Bridge audio', 'microphones', 'aud', 'aud', 'grn') +
-    ap('470,130 548,130', 'dat') + D.box(550, 106, 200, 48, 'Sensor data', '', 'dat', 'dat', 'grn') +
-    ap('470,190 548,190', 'dat') + D.box(550, 166, 200, 48, 'Radar / ECDIS images', '', 'img', 'dat', 'grn') +
+    ap('470,70 550,70', 'aud') + D.box(550, 46, 200, 48, 'Bridge audio', 'microphones', 'aud', 'aud', 'grn') +
+    ap('470,130 550,130', 'dat') + D.box(550, 106, 200, 48, 'Sensor data', '', 'dat', 'dat', 'grn') +
+    ap('470,190 550,190', 'dat') + D.box(550, 166, 200, 48, 'Radar / ECDIS images', '', 'img', 'dat', 'grn') +
     `<g data-v="b c"><rect x="300" y="250" width="${'170'}" height="20" rx="4" style="fill:color-mix(in srgb,#d97706 25%,var(--card));stroke:#d97706"/>` + D.t(385, 265, '2 h reserve', 'bs') + `</g>` +
     `<g data-v="c">` + D.t(560, 262, 'recording stops automatically', 'warn', 'start') + `</g>` +
     `<g data-v="d">` + D.t(510, 262, 'check: normal recording, no power alarm', 'lb', 'start') + `</g>`,
   steps: [
     { t: 'Normal', d: 'The VDR runs from the ship’s supply and records bridge audio, sensor data and radar / ECDIS images.', live: ['sup', 'mu', 'aud', 'dat'] },
     { t: 'Ship’s power lost', d: 'The dedicated reserve source takes over and keeps the VDR recording bridge audio (IMO VDR performance standard). It is separate from the bridge UPS.', live: ['res', 'mu', 'aud'], show: ['b'] },
-    { t: 'After 2 hours', d: 'Recording stops automatically when the 2-hour reserve period ends.', live: ['res'], show: ['c'] },
+    { t: 'After 2 hours', d: 'Recording stops automatically when the 2-hour reserve period ends. The exhausted reserve no longer feeds anything.', live: [], show: ['c'] },
     { t: 'Power restored', d: 'After a blackout, check that the VDR has come back to normal recording and has no power alarm. Check the reserve battery replacement date at rounds and at the annual test.', live: ['sup', 'mu', 'aud', 'dat'], show: ['d'] }],
   keys: {
     sup: ['Ship supply', 'Main VDR supply – may itself come from a UPS or emergency board (installation design). See the MSB & ESB and Battery & UPS guides.'],
@@ -58,11 +59,11 @@ return ETO.fig({ id: 'vds', title: 'Saving VDR data after an incident', w: 860, 
     `<g data-v="b c d e">` + D.hs('sv', seg(-90, 0, 'stroke="#16a34a" stroke-width="18"')) + D.t(cx - 92, cy - 96, 'saved', 'lb', 'end') + `</g>` +
     ''+
     D.box(360, 20, 220, 50, 'Incident', 'collision · grounding · fire …', 'inc', 'a', 'red') +
-    ap('470,70 470,98', 'b') + D.box(360, 100, 220, 50, 'SAVE / data-protect', 'bridge panel · master decides', 'sv2', 'b', 'grn') +
-    ap('470,150 470,178', 'c') + D.box(360, 180, 220, 50, 'Keep powered & recording', 'no switch-off · reset · reboot', 'kp', 'c', 'alt') +
-    ap('470,230 470,258', 'd') + D.box(360, 260, 220, 50, 'Backup copy', 'maker software · log who / when', 'bk', 'd') +
-    ap('580,285 628,285', 'e') + D.box(630, 260, 210, 50, 'Authority / company', 'per flag & investigation rules', 'au', 'e') +
-    D.box(630, 100, 210, 50, 'VDR clock', 'check against GNSS time', 'clk', 'd', 'alt') + `<polyline class="ar dash" data-p="d" points="735,150 735,240 582,276" marker-end="url(#ah)"/>`,
+    ap('470,70 470,100', 'b') + D.box(360, 100, 220, 50, 'SAVE / data-protect', 'bridge panel · master decides', 'sv2', 'b', 'grn') +
+    ap('470,150 470,180', 'c') + D.box(360, 180, 220, 50, 'Keep powered & recording', 'no switch-off · reset · reboot', 'kp', 'c', 'alt') +
+    ap('470,230 470,260', 'd') + D.box(360, 260, 220, 50, 'Backup copy', 'maker software · log who / when', 'bk', 'd') +
+    ap('580,285 630,285', 'e') + D.box(630, 260, 210, 50, 'Authority / company', 'per flag & investigation rules', 'au', 'e') +
+    D.box(630, 100, 210, 50, 'VDR clock', 'check against GNSS time', 'clk', 'd', 'alt') + `<polyline class="ar dash" data-p="d" points="735,150 735,240 580,276" marker-end="url(#ah)"/>`,
   steps: [
     { t: 'Incident', d: 'The VDR records in a rolling loop – older data is overwritten. After an incident (or a near miss if company procedure requires) the data must be saved promptly.', live: ['a'], show: ['a'] },
     { t: 'Save', d: 'Use the VDR’s save / data-protect function (often a key-switch or button on the bridge panel) as the master’s / company emergency procedure says. The master decides; the ETO assists.', live: ['b'], show: ['b'] },

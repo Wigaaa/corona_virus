@@ -39,18 +39,20 @@ return ETO.fig({ id: 'rbd', title: 'X-band and S-band – wavelength and rain (q
   const NF3 = () => { const D = ETO.D; return ETO.fig({ id: 'ris', title: 'Two radars and an interswitch – either display on either transceiver', w: 840, h: 370, minw: 680,
   svg: D.hs('xa', `<rect class="sym" x="40" y="22" width="130" height="10" rx="4"/>`) + D.w('105,32 105,40') + D.box(40, 40, 130, 56, 'X-band (9 GHz)', 'turning unit + TX/RX', 'xtu') +
     D.hs('sa', `<rect class="sym" x="30" y="144" width="150" height="10" rx="4"/>`) + D.w('105,154 105,162') + D.box(40, 162, 130, 56, 'S-band (3 GHz)', 'turning unit + TX/RX', 'stu') +
-    D.box(40, 290, 130, 50, 'Power supplies', 'TX/RX · motor', 'psu', '', 'alt') + D.w('40,315 22,315 22,68 40,68') + D.w('22,190 40,190') + D.dot(22, 190) +
+    D.box(40, 290, 130, 50, 'Supply – X-band', 'TX/RX · motor', 'psu', '', 'alt') + D.w('40,315 22,315 22,68 40,68') +
+    D.box(190, 290, 140, 50, 'Supply – S-band', 'TX/RX · motor', 'psu2', '', 'alt') + D.w('260,290 260,252 105,252 105,218') +
     D.w('170,68 290,68') + D.w('170,190 290,190') +
     D.hs('is', `<rect class="blk" x="290" y="40" width="160" height="178" rx="9"/><path d="M290 68H450M290 190H450" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M300 68L440 190M300 190L440 68" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="5 4"/>`) + D.t(370, 236, 'Interswitch', 'bl') +
     D.w('450,68 560,68') + D.w('450,190 560,190') +
     D.box(560, 40, 160, 56, 'Display 1', 'normally on X-band', 'd1') + D.box(560, 162, 160, 56, 'Display 2', 'normally on S-band', 'd2') +
-    D.box(560, 290, 160, 50, 'Sensors', 'heading · speed · posn · AIS', 'sen') + D.w('720,315 770,315 770,68') + D.pa('770,68 722,68') + D.pa('770,190 722,190') + D.dot(770, 190),
+    D.box(560, 290, 160, 50, 'Sensors', 'heading · speed · posn · AIS', 'sen') + D.w('720,315 770,315 770,68') + D.pa('770,68 720,68') + D.pa('770,190 720,190') + D.dot(770, 190),
   keys: {
     xa: ['X-band antenna', 'Slotted waveguide array – length sets the horizontal beamwidth. Keep the radiating face clean and unpainted.'],
     xtu: ['X-band turning unit', 'Motor, gearbox, rotary joint, azimuth encoder and heading-marker switch; often houses the transceiver (up-mast).'],
     sa: ['S-band antenna', 'Longer than the X-band antenna for the same beamwidth.'],
     stu: ['S-band turning unit', 'Transceiver up-mast or down-mast with waveguide / coax to the antenna (maker). Waveguide must be dry and undamaged.'],
-    psu: ['Power supplies', 'Ship supply to the radar internal supplies – often separate supplies for the turning-unit motor and the transceiver.'],
+    psu: ['Supply – X-band radar', 'Its own ship supply to the radar internal supplies – often separate supplies for the turning-unit motor and the transceiver. Separate from the S-band so one fault does not take out both radars.'],
+    psu2: ['Supply – S-band radar', 'Its own ship supply, independent of the X-band (installation design / class).'],
     is: ['Interswitch', 'Solid lines: normal paths. Dashed: cross paths – X-band picture on display 2 or S-band on display 1. Test every path, not just the normal one. Configuration and cabling are maker work.'],
     d1: ['Display 1', 'After switching, check which transceiver is selected, the heading line and range, and that sensor inputs are still valid.'],
     d2: ['Display 2', 'Run the performance monitor regularly and log readings with date and TX hours – a falling trend points to the magnetron, tuning, waveguide or a dirty antenna.'],
@@ -59,16 +61,16 @@ return ETO.fig({ id: 'rbd', title: 'X-band and S-band – wavelength and rain (q
 const L = (a, b, c, k, cls, st = '') => D.hs(k, `<line class="crv ${cls}" style="stroke-width:2.8${st}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" marker-end="url(#ah)"/><line class="hitp" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`);
 const ship = (x, y, c) => `<circle cx="${x}" cy="${y}" r="9" style="fill:var(--card);stroke:${c};stroke-width:2.6"/>`;
 return ETO.fig({ id: 'rtt', title: 'Target tracking – true and relative vectors, CPA and TCPA', w: 860, h: 380, minw: 680,
-  svg: D.hs('own', ship(O[0], O[1], 'var(--accent)')) + D.t(O[0] + 16, O[1] + 18, 'own ship', 'lb', 'start') + L([O[0], O[1] - 10], [O[0], O[1] - 90], '', 'ov', 'c3') + D.t(O[0] + 8, O[1] - 60, 'own vector', 'bs', 'start') +
-    D.hs('tg', ship(P[0], P[1], '#d97706')) + D.t(P[0] + 14, P[1] + 4, 'target', 'lb', 'start') +
-    L([P[0] - 10, P[1] - 1], [P[0] + Vt[0], P[1] + Vt[1]], '', 'tv', 'c2') + D.t(P[0] - 64, P[1] - 18, 'true vector', 'bs', 'middle') +
+  svg: L([O[0], O[1]], [O[0], O[1] - 90], '', 'ov', 'c3') + D.hs('own', ship(O[0], O[1], 'var(--accent)')) + D.t(O[0] + 16, O[1] + 18, 'own ship', 'lb', 'start') + D.t(O[0] + 8, O[1] - 60, 'own vector', 'bs', 'start') +
+    L([P[0], P[1]], [P[0] + Vt[0], P[1] + Vt[1]], '', 'tv', 'c2') + D.t(P[0] - 64, P[1] - 18, 'true vector', 'bs', 'middle') +
     D.hs('rl', `<line x1="${P[0]}" y1="${P[1]}" x2="${C[0] - 0.85 * 90}" y2="${C[1] + 0.52 * 90}" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 5"/><line class="hitp" x1="${P[0]}" y1="${P[1]}" x2="${C[0] - 77}" y2="${C[1] + 47}"/>`) +
-    L([P[0] - 8, P[1] + 5], [P[0] + Vr[0], P[1] + Vr[1]], '', 'rv', '', ';stroke:#dc2626') + D.t(P[0] - 40, P[1] + 70, 'relative vector', 'bs', 'start') +
+    L([P[0], P[1]], [P[0] + Vr[0], P[1] + Vr[1]], '', 'rv', '', ';stroke:#dc2626') + D.t(P[0] - 40, P[1] + 70, 'relative vector', 'bs', 'start') +
+    D.hs('tg', ship(P[0], P[1], '#d97706')) + D.t(P[0] + 14, P[1] + 4, 'target', 'lb', 'start') +
     D.hs('cpa', `<circle cx="${C[0]}" cy="${C[1]}" r="6" fill="#dc2626"/><line x1="${O[0]}" y1="${O[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#dc2626" stroke-width="2.4"/>`) + D.t(C[0] - 10, C[1] - 8, 'CPA', 'warn', 'end') +
     D.hs('tcpa', `<path d="M${P[0]} ${P[1] + 22}L${C[0] + 14} ${C[1] + 20}" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#ah)" marker-start="url(#ah)" opacity=".7"/><line class="hitp" x1="${P[0]}" y1="${P[1] + 22}" x2="${C[0] + 14}" y2="${C[1] + 20}"/>`) + D.t(330, 214, 'TCPA = time to reach CPA', 'bs', 'start') +
     `<line x1="560" y1="20" x2="560" y2="360" stroke="currentColor" stroke-dasharray="4 6" opacity=".45"/>` +
     D.box(600, 30, 220, 44, 'Heading', 'gyro – accuracy & stability', 'ih') + D.box(600, 90, 220, 44, 'Own speed', 'STW (sea) or SOG (ground)', 'is') + D.box(600, 150, 220, 44, 'Radar picture', 'clean, tuned · CCRP offsets', 'ip') +
-    D.w('600,52 580,52 580,285') + D.w('600,112 580,112') + D.w('600,172 580,172') + D.dot(580, 112) + D.dot(580, 172) + D.pa('580,285 598,285') +
+    D.w('600,52 580,52 580,285') + D.w('600,112 580,112') + D.w('600,172 580,172') + D.dot(580, 112) + D.dot(580, 172) + D.pa('580,285 600,285') +
     D.box(600, 260, 220, 50, 'Tracker (TT / ARPA)', 'course · speed · CPA · TCPA', 'trk', '', 'grn'),
   keys: {
     own: ['Own ship', 'At the centre of a relative-motion display.'],

@@ -75,7 +75,7 @@ return ETO.fig({ id: 'cmp', title: 'Compass, magnetic and true heading', w: 800,
     D.hs('cn', `<path class="crv c3" style="stroke-width:2.6" d="${ln(-24, 150)}"/><path class="hitp" d="${ln(-24, 150)}"/>`) + D.t(P(164, -25)[0], P(164, -25)[1], 'CN', 'lb') +
     D.hs('var', `<path class="crv c2" style="stroke-width:5" d="${arc(118, -12, 0)}"/><path class="hitp" d="${arc(118, -12, 0)}"/>`) +
     D.hs('dev', `<path class="crv c3" style="stroke-width:5" d="${arc(118, -24, -12)}"/><path class="hitp" d="${arc(118, -24, -12)}"/>`) +
-    D.t(212, 72, 'variation', 'bs', 'start') + D.t(112, 96, 'deviation', 'bs', 'end') +
+    D.t(16, 24, 'angles exaggerated', 'bs', 'start') + D.t(16, 40, '– not to scale', 'bs', 'start') + D.t(212, 72, 'variation', 'bs', 'start') + D.t(112, 96, 'deviation', 'bs', 'end') +
     D.hs('sh', `<path class="crv" style="stroke:var(--ink);stroke-width:3.4" d="${ln(60, 140)}" marker-end="url(#ah)"/><path class="hitp" d="${ln(60, 140)}"/>`) + D.t(P(150, 60)[0], +P(150, 60)[1] - 8, 'ship’s head', 'lb', 'start') +
     D.hs('th', `<path class="crv c1" style="stroke-width:2" d="${arc(62, 0, 60)}"/><path class="hitp" d="${arc(62, 0, 60)}"/>`) + D.t(198, 128, 'true heading', 'bs', 'start') +
     `<circle cx="${cx}" cy="${cy}" r="4" fill="currentColor"/>` +

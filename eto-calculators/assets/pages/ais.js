@@ -15,7 +15,7 @@ return ETO.fig({ id: 'aisd', title: 'AIS VHF data link – two channels, time sl
     D.hs('a1', lane(40, 1, oth) + `<rect class="hit" x="${X0}" y="40" width="${N * SW}" height="28"/>`) + D.t(190, 52, 'AIS 1 – 161.975 MHz', 'lb', 'end') + D.t(190, 66, 'ch 87B', 'bs', 'end') +
     D.hs('a2', lane(90, 2, oth2) + `<rect class="hit" x="${X0}" y="90" width="${N * SW}" height="28"/>`) + D.t(190, 102, 'AIS 2 – 162.025 MHz', 'lb', 'end') + D.t(190, 116, 'ch 88B', 'bs', 'end') +
     D.hs('res', `<path d="M${X0 + 3 * SW + 8} 40C${X0 + 3 * SW + 8} 24 ${X0 + 19 * SW + 8} 24 ${X0 + 19 * SW + 8} 38" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#ah)" style="color:#16a34a"/>`) +
-    `<g class="sweep"><line x1="${X0}" y1="34" x2="${X0}" y2="124" stroke="var(--ink)" stroke-width="2" opacity=".55"/></g>` +
+    `<g class="sweep"><line x1="${X0}" y1="34" x2="${X0}" y2="124" stroke="var(--ink)" stroke-width="2" opacity=".55"/></g>` + D.t(X0 + N * SW, 132, 'time →', 'bs', 'end') +
     D.hs('own', `<rect x="${X0}" y="134" width="14" height="14" rx="3" fill="#16a34a"/>`) + D.t(X0 + 20, 146, 'own ship – alternates AIS 1 / AIS 2', 'bs', 'start') +
     D.hs('oth', `<rect x="${X0 + 270}" y="134" width="14" height="14" rx="3" style="fill:color-mix(in srgb,#d97706 45%,var(--card))"/>`) + D.t(X0 + 290, 146, 'other stations', 'bs', 'start') +
     D.hs('utc', `<rect class="blk" x="20" y="134" width="150" height="40" rx="8"/>` + D.t(95, 152, 'GNSS UTC timing', 'lb') + D.t(95, 166, 'keeps slots in step', 'bs')) +

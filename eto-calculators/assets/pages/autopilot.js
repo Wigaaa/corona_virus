@@ -32,10 +32,10 @@
 const u1 = nrm([W2[0] - W1[0], W2[1] - W1[1]]), u2 = nrm([W3[0] - W2[0], W3[1] - W2[1]]), n1 = [-u1[1], u1[0]];
 const th = Math.acos(u1[0] * u2[0] + u1[1] * u2[1]), R = 300, d = R * Math.tan(th / 2);
 const WO = [W2[0] - u1[0] * d, W2[1] - u1[1] * d], E = [W2[0] + u2[0] * d, W2[1] + u2[1] * d], WR = [W2[0] - u1[0] * (d + 80), W2[1] - u1[1] * (d + 80)];
-const f = p => p.map(v => v.toFixed(1)).join(' '), off = (p, k) => [p[0] + n1[0] * k, p[1] + n1[1] * k];
+const f = p => p.map(v => v.toFixed(1)).join(' '), off = (p, k) => [p[0] + n1[0] * k, p[1] + n1[1] * k], n2 = [-u2[1], u2[0]], off2 = (p, k) => [p[0] + n2[0] * k, p[1] + n2[1] * k]; const W3e = [W3[0] - u2[0] * 50, W3[1] - u2[1] * 50];
 const S = [W1[0] + u1[0] * 150, W1[1] + u1[1] * 150], Sh = off(S, 22);
 return ETO.fig({ id: 'apt', title: 'Track control – planned track, cross-track error and turns', w: 820, h: 350, minw: 640,
-  svg: D.hs('lim', `<path d="M${f(off(W1, -30))}L${f(off(WO, -30))}M${f(off(W1, 30))}L${f(off(WO, 30))}" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6 5"/>`) + D.t(off(W1, 30)[0] + 4, off(W1, 30)[1] + 22, 'off-track limit', 'warn', 'start') +
+  svg: D.hs('lim', `<path d="M${f(off(W1, -30))}L${f(off(WO, -30))}M${f(off(W1, 30))}L${f(off(WO, 30))}M${f(off2(E, -30))}L${f(off2(W3e, -30))}M${f(off2(E, 30))}L${f(off2(W3e, 30))}" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6 5"/>`) + D.t(off(W1, 30)[0] + 4, off(W1, 30)[1] + 22, 'off-track limit', 'warn', 'start') +
     D.hs('trk', `<path d="M${f(W1)}L${f(WO)}A${R} ${R} 0 0 1 ${f(E)}L${f(W3)}" fill="none" stroke="var(--accent)" stroke-width="3"/><path class="hitp" d="M${f(W1)}L${f(WO)}A${R} ${R} 0 0 1 ${f(E)}L${f(W3)}"/>`) +
     `<path d="M${f(WO)}L${f(W2)}L${f(E)}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 4" opacity=".6"/>` +
     D.hs('wp', [W1, W2, W3].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="7" style="fill:var(--card);stroke:var(--accent);stroke-width:2.6"/>`).join('')) + D.t(W1[0] - 14, W1[1] + 5, 'WP 1', 'lb', 'end') + D.t(W2[0], W2[1] - 16, 'WP 2', 'lb') + D.t(W3[0] - 6, W3[1] + 26, 'WP 3', 'lb') +
@@ -44,16 +44,16 @@ return ETO.fig({ id: 'apt', title: 'Track control – planned track, cross-track
     D.hs('ship', `<path d="M${Sh[0]} ${Sh[1]}m-6 6l6-16 6 16z" class="sym" transform="rotate(68 ${Sh[0]} ${Sh[1]})"/>`) +
     D.hs('xte', `<line x1="${S[0].toFixed(1)}" y1="${S[1].toFixed(1)}" x2="${Sh[0].toFixed(1)}" y2="${Sh[1].toFixed(1)}" stroke="#dc2626" stroke-width="2.6"/><line class="hitp" x1="${S[0]}" y1="${S[1]}" x2="${Sh[0]}" y2="${Sh[1]}"/>`) + D.t(Sh[0] + 14, Sh[1] + 18, 'cross-track error', 'lb', 'start') +
     D.hs('env', `<line class="ar c3" x1="${Sh[0] - 10}" y1="${Sh[1] + 60}" x2="${Sh[0] - 2}" y2="${Sh[1] + 16}" marker-end="url(#ah)"/>`) + D.t(Sh[0] + 4, Sh[1] + 70, 'wind / current', 'bs', 'start') +
-    D.box(460, 270, 130, 48, 'ECDIS', 'route · XTE · posn', 'ec') + `<line class="ar" x1="590" y1="287" x2="658" y2="287" marker-end="url(#ah)"/><line class="ar dash" x1="660" y1="301" x2="592" y2="301" marker-end="url(#ah)"/>` +
+    D.box(460, 270, 130, 48, 'ECDIS', 'route · XTE · posn', 'ec') + `<line class="ar" x1="590" y1="287" x2="660" y2="287" marker-end="url(#ah)"/><line class="ar dash" x1="660" y1="301" x2="590" y2="301" marker-end="url(#ah)"/>` +
     D.box(660, 270, 140, 48, 'Autopilot', 'track control', 'ap') + D.t(625, 322, 'alarms back', 'bs'),
   keys: {
     trk: ['Planned track', 'Route between waypoints from the ECDIS. The system keeps the ship on it, correcting the cross-track error caused by wind and current.'],
-    wp: ['Waypoints', 'Turns are made at the waypoints from the route data.'],
+    wp: ['Waypoints', 'Define the legs of the route. The turn does not start at the waypoint – it starts at the wheel-over point before each waypoint, using the turn radius from the route data.'],
     wo: ['Wheel-over', 'Where the turn starts so that the ship follows the curved track to the next leg.'],
     warn: ['Turn warning', 'The officer is warned before each waypoint turn; turns are acknowledged as the system requires.'],
     ship: ['Own ship', 'Pushed off the track by wind and current.'],
     xte: ['Cross-track error (XTE)', 'Distance from the planned track – the system steers to reduce it.'],
-    lim: ['Off-track limit', 'Off-track alarm when the cross-track error exceeds the set limit.'],
+    lim: ['Off-track limit', 'Set for each leg from the route data. Off-track alarm when the cross-track error exceeds the limit.'],
     env: ['Wind and current', 'Cause the cross-track error.'],
     ec: ['ECDIS', 'Supplies route, waypoints, position and cross-track data. Track control depends on a valid GNSS position – a position failure must give an alarm.'],
     ap: ['Autopilot (TCS)', 'On loss of ECDIS or position data it falls back to heading control or demands manual takeover (maker) – test at commissioning and after software changes. Alarms go back to ECDIS / BAM.'] } }); };

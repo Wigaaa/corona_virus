@@ -9,7 +9,7 @@
   const NF1 = () => { const D = ETO.D; const pr = [['Emergency alarm', 'immediate danger to life / ship', '#b91c1c', 'pe'], ['Alarm', 'immediate attention and action', '#dc2626', 'pa'], ['Warning', 'precaution – may become hazardous', '#d97706', 'pw'], ['Caution', 'awareness', '#ca8a04', 'pc']];
 const ct = [['A', 'Handled at the task station', 'e.g. collision (radar), grounding (ECDIS)', 'ca'], ['B', 'Handled at the CAM-HMI', 'most equipment and sensor alerts', 'cb'], ['C', 'Information only on the bridge', 'e.g. certain engine-room alerts', 'cc']];
 return ETO.fig({ id: 'bmp', title: 'BAM – priorities and categories (MSC.302(87))', w: 860, h: 320, minw: 680,
-  svg: D.t(200, 24, 'PRIORITY', 'zn') + pr.map((p, i) => { const w = 180 + i * 50, y = 40 + i * 64; return D.hs(p[3], `<rect x="${200 - w / 2}" y="${y}" width="${w}" height="54" rx="8" style="fill:color-mix(in srgb,${p[2]} 16%,var(--card));stroke:${p[2]};stroke-width:2"/>` + D.t(200, y + 24, p[0], 'bl') + D.t(200, y + 42, p[1], 'bs')); }).join('') +
+  svg: D.t(200, 24, 'PRIORITY', 'zn') + pr.map((p, i) => { const w = 300, y = 40 + i * 64; return D.hs(p[3], `<rect x="${200 - w / 2}" y="${y}" width="${w}" height="54" rx="8" style="fill:color-mix(in srgb,${p[2]} 16%,var(--card));stroke:${p[2]};stroke-width:2"/>` + D.t(200, y + 24, p[0], 'bl') + D.t(200, y + 42, p[1], 'bs')); }).join('') +
     `<line class="ar" x1="20" y1="290" x2="20" y2="44" marker-end="url(#ah)"/>` + D.t(28, 300, 'higher priority ↑', 'bs', 'start') +
     `<line x1="420" y1="20" x2="420" y2="300" stroke="currentColor" stroke-dasharray="4 6" opacity=".45"/>` + D.t(640, 24, 'CATEGORY – where it is handled', 'zn') +
     ct.map((c, i) => { const y = 42 + i * 88; return D.hs(c[3], `<rect class="blk${i === 2 ? ' alt' : ''}" x="450" y="${y}" width="390" height="72" rx="9"/><circle cx="488" cy="${y + 36}" r="22" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4"/>` + D.t(488, y + 43, c[0], 'sy') + D.t(524, y + 32, c[1], 'bl', 'start') + D.t(524, y + 52, c[2], 'bs', 'start')); }).join(''),
@@ -48,11 +48,11 @@ return ETO.fig({ id: 'bmh', title: 'Alert states – silence, acknowledge, trans
   const NF3 = () => { const D = ETO.D; const src = [['Radar', 'A', 'ra'], ['ECDIS', 'A', 'ec'], ['Gyro / GNSS', 'B', 'se'], ['Autopilot', 'B', 'ap'], ['Engine room', 'C', 'er']];
 return ETO.fig({ id: 'bmc', title: 'Central alert management (CAM-HMI) – alerts in, commands out', w: 860, h: 370, minw: 680,
   svg: src.map((s, i) => { const y = 30 + i * 66, c = y + 22; return D.box(20, y, 170, 44, s[0], '', s[2], '', s[1] === 'C' ? 'alt' : '') + `<circle cx="210" cy="${c}" r="13" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>` + D.t(210, c + 5, s[1], 'lb') +
-      `<line class="ar" x1="224" y1="${c - 4}" x2="428" y2="${c - 4}" marker-end="url(#ah)"/>` + (s[1] !== 'C' ? `<line class="ar dash" x1="428" y1="${c + 6}" x2="226" y2="${c + 6}" marker-end="url(#ah)"/>` : ''); }).join('') +
-    D.t(326, 46, 'alerts →', 'bs') + D.t(326, 76, '← silence · ack · transfer', 'bs') + D.t(326, 306, 'information only', 'bs') +
+      `<line class="ar" x1="224" y1="${c - 4}" x2="430" y2="${c - 4}" marker-end="url(#ah)"/>` + (s[1] !== 'C' ? `<line class="ar dash" x1="428" y1="${c + 6}" x2="223" y2="${c + 6}" marker-end="url(#ah)"/>` : ''); }).join('') +
+    D.t(326, 46, 'alerts →', 'bs') + D.t(326, 84, '← silence · transfer (no ack)', 'bs') + D.t(326, 220, '← silence · ack', 'bs') + D.t(326, 306, 'information only', 'bs') +
     D.hs('cam', `<rect class="blk" x="430" y="30" width="190" height="300" rx="10"/>`) + D.t(525, 60, 'CAM-HMI', 'bl') +
     ['active alert list', 'priority · category', 'source · time', 'central silence', 'acknowledge cat. B', 'cat. A → at source', 'cat. C → information', 'alert history', 'source link monitoring'].map((t, i) => D.t(525, 92 + i * 26, t, 'bs')).join('') +
-    D.box(660, 150, 180, 60, 'OOW', 'one overview of all alerts', 'oow', '', 'grn') + D.pa('620,180 658,180') +
+    D.box(660, 150, 180, 60, 'OOW', 'one overview of all alerts', 'oow', '', 'grn') + D.pa('620,180 660,180') +
     `<line class="ar dash" x1="620" y1="280" x2="660" y2="280"/>` + D.box(660, 250, 180, 60, 'Configuration', 'backup + interface docs', 'cfg', '', 'alt'),
   keys: {
     ra: ['Radar – category A example', 'Danger of collision needs the radar picture: acknowledged at the radar.'],

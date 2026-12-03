@@ -24,17 +24,18 @@ return ETO.fig({ id: 'nlc', title: 'COLREG Rule 21 arcs (plan view, ranges not t
     st: ['Sternlight', 'White, 135° aft. Vessel ≥ 50 m: 3 nm. (A towing light is yellow over the same arc.)'],
     ship: ['Own ship', 'Bow up. A lantern out of level or turned on its bracket shows the wrong sectors; shipyard screens and mountings set the sectors – do not modify them.'],
     rng: ['Ranges', 'Minimum visibility for vessels of 50 m or more (Rule 22). Smaller vessels have shorter required ranges. Annex I covers positions, sectors, colour and intensity.'] } }); };
-  const NF2 = () => { const D = ETO.D; const rows = [['Masthead', 'mh'], ['Sidelight stbd', 'sl'], ['Sidelight port', 'sp'], ['Sternlight', 'sn'], ['Anchor / signal', 'an']];
-return ETO.fig({ id: 'nlp', title: 'Navigation light panel – two supplies, one circuit per light, failure alarm', w: 860, h: 400, minw: 680,
+  const NF2 = () => { const D = ETO.D; const rows = [['Masthead', 'mh'], ['Sidelight stbd', 'sl'], ['Sidelight port', 'sp'], ['Sternlight', 'sn'], ['Anchor light(s)', 'an']];
+return ETO.fig({ id: 'nlp', title: 'Navigation light panel – two supplies, one circuit per light, failure alarm', w: 860, h: 424, minw: 680,
   svg: D.box(20, 40, 130, 44, 'MSB supply', 'main', 'msb', '', 'alt') + D.box(20, 110, 130, 44, 'ESB supply', 'emergency', 'esb', '', 'alt') +
     D.w('150,62 175,62 175,88 198,88') + D.w('150,132 175,132 175,104 198,104') + D.box(200, 66, 110, 60, 'Changeover', 'auto / manual', 'co') +
-    D.w('310,96 360,96') + D.hs('bus', `<rect class="hit" x="351" y="40" width="18" height="290"/><line class="bus" x1="360" y1="40" x2="360" y2="330"/>`) + D.t(360, 30, 'panel', 'zn') +
-    rows.map((r, i) => { const y = 66 + i * 64; return D.hbrk(360, 430, y, 'cb') + D.w(`430,${y} 470,${y}`) + D.hs('cm', `<rect x="470" y="${y - 14}" width="50" height="28" rx="5" style="fill:var(--card);stroke:currentColor;stroke-width:1.8"/>`) + D.t(495, y + 5, 'I', 'lb') +
+    D.w('310,96 360,96') + D.hs('bus', `<rect class="hit" x="351" y="40" width="18" height="312"/><line class="bus" x1="360" y1="40" x2="360" y2="352"/>`) + D.t(360, 30, 'panel', 'zn') +
+    rows.map((r, i) => { const y = 66 + i * 56; return D.hbrk(360, 430, y, 'cb') + D.w(`430,${y} 470,${y}`) + D.hs('cm', `<rect x="470" y="${y - 14}" width="50" height="28" rx="5" style="fill:var(--card);stroke:currentColor;stroke-width:1.8"/>`) + D.t(495, y + 5, 'I', 'lb') +
       (i === 0 ? D.w(`520,${y} 560,${y}`) + D.hs('dbl', `<line x1="560" y1="${y}" x2="588" y2="${y - 12}" stroke="currentColor" stroke-width="2.2"/><circle cx="592" cy="${y - 14}" r="3" fill="currentColor"/><circle cx="592" cy="${y + 14}" r="3" fill="currentColor"/>`) + D.w(`592,${y - 14} 650,${y - 14}`) + D.w(`592,${y + 14} 650,${y + 14}`) +
         D.hs(r[1], `<circle class="sym" cx="664" cy="${y - 14}" r="12"/><circle class="sym" cx="664" cy="${y + 14}" r="12"/>`) + D.t(684, y - 10, 'primary', 'bs', 'start') + D.t(684, y + 18, 'spare', 'bs', 'start') + D.t(740, y + 4, r[0], 'lb', 'start')
        : D.w(`520,${y} 650,${y}`) + D.hs(r[1], `<circle class="sym" cx="664" cy="${y}" r="12"/>`) + D.t(684, y + 5, r[0], 'lb', 'start')) +
-      (i < 4 ? `<line x1="495" y1="${y + 14}" x2="495" y2="${y + 50}" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 4"/>` : ''); }).join('') +
-    `<polyline class="ar fp" points="495,336 495,360 255,360 255,312" marker-end="url(#ah)"/>` + D.t(380, 378, 'lamp / circuit failure', 'bs') +
+      (i < 4 ? `<line x1="495" y1="${y + 14}" x2="495" y2="${y + 42}" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 4"/>` : ''); }).join('') +
+    D.hbrk(360, 430, 346, 'cb') + D.w('430,346 470,346') + D.box(470, 324, 370, 44, 'Signal lights – NUC / RAM', 'each lantern on its own circuit · see Signal lights tab', 'sig') +
+    `<polyline class="ar fp" points="495,304 495,316 850,316 850,398 255,398 255,312" marker-end="url(#ah)"/>` + D.t(560, 414, 'lamp / circuit failure', 'bs') +
     `<polyline class="ar fp" points="255,126 255,248" marker-end="url(#ah)"/>` + D.t(262, 190, 'supply failure', 'bs', 'start') +
     D.box(180, 250, 150, 60, 'Failure alarm', 'audible + visual', 'al', '', 'red'),
   keys: {
@@ -47,26 +48,28 @@ return ETO.fig({ id: 'nlp', title: 'Navigation light panel – two supplies, one
     dbl: ['Primary / spare selector', 'Double lanterns are selected primary or spare from the panel.'],
     mh: ['Masthead lanterns (double)', 'Primary and spare lantern, selected from the panel.'],
     sl: ['Starboard sidelight', 'Own circuit and failure alarm.'], sp: ['Port sidelight', 'Own circuit and failure alarm.'], sn: ['Sternlight', 'Own circuit and failure alarm.'],
-    an: ['Anchor and signal lights', 'Switched from the panel or an adjacent signal light panel.'],
+    an: ['Anchor light(s)', 'Own circuit, switch and failure indication – forward and, depending on vessel size, aft (Rule 30).'],
+    sig: ['Signal lights (NUC / RAM)', 'Each all-round signal lantern on its own circuit, switched from this panel or an adjacent signal light panel – see the Signal lights tab and figure.'],
     al: ['Failure alarm', 'Audible and visual on the bridge, for each main navigation light circuit; loss of a panel supply is normally also alarmed (panel design / class).'] } }); };
   const NF3 = () => { const D = ETO.D; const L = (x, y, col, v, sk = col) => `<circle cx="${x}" cy="${y}" r="11" style="fill:var(--card);stroke:var(--mut);stroke-width:2"/><g data-v="${v}"><circle cx="${x}" cy="${y}" r="17" style="fill:${sk};opacity:.25"/><circle cx="${x}" cy="${y}" r="11" style="fill:${col};stroke:${sk};stroke-width:2"/></g>`;
 return ETO.fig({ id: 'nls', title: 'Signal lights – vertical all-round lights (positions qualitative)', w: 820, h: 340, minw: 640,
   svg: D.hs('hull', `<path class="blk" d="M40 270H700L660 320H90Z"/><rect class="blk" x="480" y="200" width="160" height="70" rx="4"/>`) + D.t(380, 300, 'side view', 'bs') +
     D.hs('mast', `<rect x="536" y="40" width="8" height="160" fill="currentColor" opacity=".55"/>`) +
-    D.hs('r1', L(562, 70, '#dc2626', 'n r')) + D.hs('w1', L(562, 110, '#fefce8', 'r', '#ca8a04')) + D.hs('r2', L(562, 150, '#dc2626', 'n r')) +
+    D.hs('r1', L(562, 70, '#dc2626', 'n r g')) + D.hs('w1', L(562, 110, '#fefce8', 'r', '#ca8a04')) + D.hs('r2', L(562, 150, '#dc2626', 'n r g')) +
     D.t(584, 74, 'red', 'bs', 'start') + D.t(584, 114, 'white', 'bs', 'start') + D.t(584, 154, 'red', 'bs', 'start') +
-    D.hs('fm', `<rect x="116" y="130" width="6" height="140" fill="currentColor" opacity=".55"/>`) + D.hs('af', L(119, 120, '#fefce8', 'a', '#ca8a04')) + D.t(140, 124, 'anchor (fwd)', 'bs', 'start') +
-    D.hs('aa', L(670, 190, '#fefce8', 'a', '#ca8a04')) + D.t(690, 194, 'anchor (aft)', 'bs', 'start') +
+    D.hs('fm', `<rect x="116" y="130" width="6" height="140" fill="currentColor" opacity=".55"/>`) + D.hs('af', L(119, 120, '#fefce8', 'a g', '#ca8a04')) + D.t(140, 124, 'anchor (fwd)', 'bs', 'start') +
+    D.hs('aa', L(670, 190, '#fefce8', 'a g', '#ca8a04')) + D.t(690, 194, 'anchor (aft)', 'bs', 'start') +
     D.box(240, 60, 200, 60, 'Signal light panel', 'switches + indication', 'pnl') + D.w('440,90 548,90') + D.w('240,90 119,90 119,104') + D.w('340,60 340,24 670,24 670,174') +
     D.box(240, 160, 200, 50, 'Signalling lamp', 'own battery on many ships', 'ml', '', 'alt'),
   steps: [
     { t: 'Not under command (NUC)', d: 'Two all-round red lights in a vertical line (COLREG Rule 27), switched from the panel. Rarely used – test regularly so they work when needed.', show: ['n'] },
     { t: 'Restricted in ability to manoeuvre (RAM)', d: 'All-round red – white – red in a vertical line (COLREG Rule 27), switched from the panel.', show: ['r'] },
-    { t: 'At anchor', d: 'All-round white anchor light(s) (COLREG Rule 30) – forward and, depending on vessel size, aft.', show: ['a'] }],
+    { t: 'At anchor', d: 'All-round white anchor light(s) (COLREG Rule 30) – forward and, depending on vessel size, aft.', show: ['a'] },
+    { t: 'Aground', d: 'Anchor light(s) plus two all-round red lights in a vertical line (COLREG Rule 30(d)) – the same two-red arrangement as NUC.', show: ['g'] }],
   keys: {
     hull: ['Ship', 'Side view – exact positions follow COLREG Annex I and the ship’s drawings.'],
     mast: ['Signal mast', 'Carries the vertical all-round signal lights.'],
-    r1: ['Upper red', 'Used for NUC and RAM.'], w1: ['White', 'Middle light of RAM (red – white – red).'], r2: ['Lower red', 'Used for NUC and RAM.'],
+    r1: ['Upper red', 'Used for NUC, RAM and aground.'], w1: ['White', 'Middle light of RAM (red – white – red).'], r2: ['Lower red', 'Used for NUC, RAM and aground.'],
     fm: ['Foremast', 'Carries the forward anchor light.'],
     af: ['Forward anchor light', 'All-round white (Rule 30).'], aa: ['Aft anchor light', 'All-round white, lower than the forward one (Rule 30).'],
     pnl: ['Signal light panel', 'The navigation light panel or an adjacent signal panel switches the signal lights, plus canal, whistle and other special lights as fitted.'],
@@ -127,6 +130,7 @@ return ETO.fig({ id: 'nls', title: 'Signal lights – vertical all-round lights 
         ['Not under command (NUC)', 'Two all-round red lights in a vertical line (COLREG Rule 27); switched from the panel'],
         ['Restricted in ability to manoeuvre (RAM)', 'All-round red – white – red in a vertical line (COLREG Rule 27); switched from the panel'],
         ['Anchor light(s)', 'All-round white (COLREG Rule 30)'],
+        ['Aground', 'Anchor light(s) plus two all-round red lights in a vertical line (COLREG Rule 30(d))'],
         ['Morse / daylight signalling lamp', 'Independent battery supply on many ships; check lamp and battery'],
         ['Signal mast lights', 'Other all-round signal lights as fitted for the vessel’s trade'],
         ['Suez / Panama canal lights', 'Special lights required by the canal authorities, as fitted'],
@@ -223,7 +227,7 @@ return ETO.fig({ id: 'nls', title: 'Signal lights – vertical all-round lights 
     ],
     ['refs', '📚', 'References', () =>
       TB(['Document', 'What this guide uses it for'], [
-        ['COLREG – International Regulations for Preventing Collisions at Sea, Rules (Part C)', 'Which lights are shown, arcs (Rule 21), visibility ranges (Rule 22), NUC / RAM lights (Rule 27), anchor lights (Rule 30)'],
+        ['COLREG – International Regulations for Preventing Collisions at Sea, Rules (Part C)', 'Which lights are shown, arcs (Rule 21), visibility ranges (Rule 22), NUC / RAM lights (Rule 27), anchor and aground lights (Rule 30)'],
         ['COLREG Annex I – Positioning and technical details of lights and shapes', 'Positioning, horizontal and vertical sectors, colour specification and intensity of lights'],
         ['SOLAS Chapter II-1 – emergency source of electrical power', 'Navigation lights among the services supplied by the emergency source']]) +
       `<p>Class rules give the requirements for the navigation light panel, its supplies, changeover and failure alarms. The lantern type approval and the panel and lantern makers’ manuals give the actual values for each vessel.</p>` + NOTE

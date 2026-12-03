@@ -12,7 +12,7 @@
     D.hs('hull1', `<line x1="30" y1="90" x2="400" y2="90" stroke="currentColor" stroke-width="5"/>`) + D.t(40, 82, 'hull', 'bs', 'start') +
     D.hs('fld', `<path d="M175 92a40 34 0 0 0 80 0M150 92a65 60 0 0 0 130 0" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5 4"/>`) + D.t(300, 150, 'magnetic field', 'bs', 'start') +
     D.hs('sen', `<rect class="sym" x="195" y="82" width="40" height="12" rx="3"/>`) +
-    D.hs('el', `<circle cx="200" cy="96" r="4" fill="#d97706"/><circle cx="230" cy="96" r="4" fill="#d97706"/>`) + D.t(140, 108, 'electrodes', 'bs', 'end') +
+    D.hs('el', `<circle cx="215" cy="100" r="6" style="fill:var(--card);stroke:#d97706;stroke-width:2"/><path d="M211 96l8 8M219 96l-8 8" stroke="#d97706" stroke-width="1.8"/>`) + D.t(144, 112, 'electrode pair', 'bs', 'end') + D.t(144, 126, 'athwartship (into page)', 'bs', 'end') +
     D.w('215,82 215,70') + D.box(150, 30, 130, 40, 'Signal unit', 'voltage ∝ speed', 'su') +
     D.hs('flow', [200, 240, 280].map(y => `<line class="ar" x1="360" y1="${y}" x2="80" y2="${y}" marker-end="url(#ah)"/>`).join('')) + D.t(220, 300, 'water flows past the hull → STW', 'bs') +
     D.hs('hull2', `<line x1="460" y1="90" x2="830" y2="90" stroke="currentColor" stroke-width="5"/>`) +
@@ -25,7 +25,7 @@
     hull1: ['Hull', 'The EM sensor is flush in the hull or a retractable rodmeter through a sea valve.'],
     sen: ['EM sensor (coil)', 'A coil creates a magnetic field in the water close to the hull.'],
     fld: ['Magnetic field', 'Only water very close to the hull (boundary layer) is measured – calibration for the hull form and sensor position is essential.'],
-    el: ['Electrodes', 'Moving seawater induces a small voltage between them, proportional to speed (Faraday’s law). Fouling, air bubbles, paint or fresh water reduce accuracy.'],
+    el: ['Electrode pair', 'Mounted athwartship (one each side of the sensor, across the flow). Moving seawater induces a small voltage between them, proportional to speed (Faraday’s law). Fouling, air bubbles, paint or fresh water reduce accuracy.'],
     su: ['Signal unit', 'Converts the electrode voltage to STW – normally fore-and-aft only (some sensors have a second electrode pair).'],
     flow: ['Water flow', 'Relative to the ship – so an EM log gives speed through the water (STW).'],
     hull2: ['Hull', 'Transducer in the hull, behind a window or in a tank (per maker).'],
@@ -35,13 +35,13 @@
     aft: ['Aft beam', 'Echo returns at a lower frequency. Fore and aft beams (and port / starboard on dual-axis units) reduce pitch and roll errors.'],
     wl: ['Water track', 'Echoes from a water layer below the hull give STW.'],
     sb: ['Bottom track', 'Echoes from the seabed give SOG – only while the depth is within the maker’s bottom-track range. Independent of GNSS.'] } }); };
-  const NF2 = () => { const D = ETO.D; const ship = `<path d="M90 236l9 14v22h-18v-22z" class="sym"/>`;
+  const NF2 = () => { const D = ETO.D; const ship = `<path d="M90 236l9 14v22h-18v-22z" class="sym" transform="rotate(50 90 256)"/>`;
 return ETO.fig({ id: 'sog', title: 'STW, current and SOG – and what dual-axis adds', w: 820, h: 350, minw: 640,
   svg: `<line x1="40" y1="70" x2="40" y2="34" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/>` + D.t(40, 26, 'N', 'zn') +
     D.hs('own', ship) +
-    D.hs('stw', `<line class="crv c3" x1="90" y1="260" x2="228" y2="144" marker-end="url(#ah)"/><line class="hitp" x1="90" y1="260" x2="228" y2="144"/>`) + D.t(150, 186, 'heading + STW', 'lb', 'end') +
-    D.hs('cur', `<line class="crv c2" x1="228" y1="144" x2="262" y2="226" marker-end="url(#ah)"/><line class="hitp" x1="228" y1="144" x2="262" y2="226"/>`) + D.t(252, 166, 'current / tidal stream', 'lb', 'start') +
-    D.hs('sg', `<line class="crv c1" x1="90" y1="260" x2="258" y2="230" marker-end="url(#ah)"/><line class="hitp" x1="90" y1="260" x2="258" y2="230"/>`) + D.t(176, 268, 'COG + SOG', 'lb') +
+    D.hs('stw', `<line class="crv c3" x1="90" y1="256" x2="228" y2="140" marker-end="url(#ah)"/><line class="hitp" x1="90" y1="256" x2="228" y2="140"/>`) + D.t(150, 186, 'heading + STW', 'lb', 'end') +
+    D.hs('cur', `<line class="crv c2" x1="228" y1="140" x2="262" y2="226" marker-end="url(#ah)"/><line class="hitp" x1="228" y1="140" x2="262" y2="226"/>`) + D.t(252, 166, 'current / tidal stream', 'lb', 'start') +
+    D.hs('sg', `<line class="crv c1" x1="90" y1="256" x2="262" y2="226" marker-end="url(#ah)"/><line class="hitp" x1="90" y1="256" x2="262" y2="226"/>`) + D.t(176, 268, 'COG + SOG', 'lb') +
     D.t(30, 306, 'Sea-stabilised radar / ARPA, dead reckoning: heading + STW', 'bs', 'start') + D.t(30, 326, 'Ground-stabilised display, ECDIS track, ETA: COG + SOG', 'bs', 'start') +
     `<line x1="440" y1="20" x2="440" y2="330" stroke="currentColor" stroke-dasharray="4 6" opacity=".45"/>` + D.t(630, 30, 'DUAL-AXIS (plan view)', 'zn') +
     D.hs('hull', `<path class="blk" d="M630 56C662 92 664 116 664 150V310H596V150C596 116 598 92 630 56Z"/>`) + D.t(630, 328, 'stern', 'bs') + D.t(630, 48, 'bow', 'bs') +
