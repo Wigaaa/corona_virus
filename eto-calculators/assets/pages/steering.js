@@ -7,6 +7,106 @@
   const NOTE = '<p>General guidance only. SOLAS, the flag Administration, class rules, the approved drawings, the maker’s manuals and the company SMS always govern. Items labelled “common practice” must be confirmed with the maker / company procedure.</p>';
 
 
+  const NF1 = () => { const D = ETO.D; const cyl = (x, y, p, rx) => `<rect class="sym" data-p="${p}" x="${x}" y="${y - 10}" width="70" height="20" rx="3"/>` + D.w(`${rx[0]},${y} ${rx[1]},${y}`, p);
+const iv = (x, y) => `<path d="M${x - 9} ${y - 7}v14l18-14v14z" fill="var(--card)" stroke="var(--ink-2)" stroke-width="1.8"/>`;
+const ivc = (x, y) => `<path d="M${x - 9} ${y - 7}v14l18-14v14z" fill="#dc2626" stroke="#dc2626" stroke-width="1.8"/>`;
+return ETO.fig({ id: 'sgr', title: 'Electro-hydraulic ram gear – two power units, automatic isolation (typical 4-ram)', w: 860, h: 320, minw: 680,
+  svg: D.box(30, 60, 170, 60, 'Power unit 1', 'motor + pump', 'pu', 's1') + D.box(30, 200, 170, 60, 'Power unit 2', 'motor + pump', 'pu', 's2') +
+    D.w('200,90 340,90', 's1') + D.w('340,90 440,90', 's1') + D.dot(380, 90) + D.w('380,90 380,40 740,40 740,90 690,90', 's1') +
+    D.w('200,230 340,230', 's2') + D.w('340,230 440,230', 's2') + D.dot(380, 230) + D.w('380,230 380,280 740,280 740,230 690,230', 's2') +
+    D.hs('iv', iv(320, 90) + iv(320, 230)) + D.t(320, 76, 'isolation valve', 'bs') +
+    D.hs('ram', cyl(440, 90, 's1', [510, 554]) + cyl(620, 90, 's1', [620, 566]) + cyl(440, 230, 's2', [510, 554]) + cyl(620, 230, 's2', [620, 566])) +
+    D.hs('til', `<line x1="560" y1="84" x2="560" y2="236" stroke="var(--ink-2)" stroke-width="7" stroke-linecap="round"/><circle cx="560" cy="160" r="18" fill="var(--card)" stroke="var(--ink-2)" stroke-width="3"/>`) + D.t(600, 165, 'rudder stock', 'bs', 'start') +
+    D.hs('ls', `<rect x="160" y="124" width="40" height="16" rx="3" fill="#fde68a" stroke="#d97706"/>` + `<text x="180" y="136" text-anchor="middle" style="fill:#78350f;font-size:10.5px;font-weight:700">LS</text>`) + D.t(156, 136, 'level switch', 'bs', 'end') +
+    `<g data-v="iso">` + ivc(320, 90) + D.t(400, 130, 'system 1 isolated', 'warn') + `</g>` +
+    `<g data-v="a">` + D.t(400, 312, 'single failure in piping or one power unit can be isolated', 'lb') + `</g>` +
+    `<g data-v="b">` + D.t(400, 312, 'low level → hydraulic-lock alarm, system 2 keeps steering', 'warn') + `</g>` +
+    `<g data-v="c">` + D.t(400, 312, 'find the leak, top up from the storage tank, test the level switches', 'lb') + `</g>`,
+  steps: [
+    { t: 'Two identical power units', d: 'Each power unit (motor + pump) feeds its own pair of rams on the tiller. SOLAS II-1/29 allows this instead of an auxiliary gear when a single failure in piping or one power unit can be isolated and steering maintained or speedily regained.', live: ['s1', 's2'], show: ['a'] },
+    { t: 'Low oil level – automatic isolation', d: 'The isolation / hydraulic-lock system separates the two circuits on low oil level: the isolation valves close system 1 and system 2 keeps steering. Its level switches and solenoid valves are the ETO’s scope.', live: ['s2'], show: ['iso', 'b'] },
+    { t: 'Restore and test', d: 'Find the leak (external or between circuits), isolate the affected circuit per maker, top up from the storage tank and test the level switches. Never bypass the alarm.', live: ['s2'], show: ['iso', 'c'] }],
+  keys: {
+    pu: ['Power unit', 'Electric motor plus its pump. Constant-delivery pump with directional solenoid valves, or variable-delivery pump with servo / torque-motor stroke control.'],
+    iv: ['Isolation valves', 'Close automatically on low level to separate the hydraulic circuits.'],
+    ram: ['Rams', 'Hydraulic cylinders push on the tiller via a crosshead / Rapson slide.'],
+    til: ['Tiller and rudder stock', 'Turned by the rams; the rudder feedback unit is linked to the stock.'],
+    ls: ['Level switch', 'Low-level alarm on each reservoir (bridge and machinery space) and trigger for the automatic isolation.'] } }); };
+  const NF2 = () => { const D = ETO.D; const c = 160, cx = 230, P = (r, a) => `${(cx + r * Math.cos(a * Math.PI / 180)).toFixed(1)},${(c + r * Math.sin(a * Math.PI / 180)).toFixed(1)}`;
+const sec = (a1, a2, f) => `<path d="M${P(36, a1)}L${P(96, a1)}A96 96 0 0 1 ${P(96, a2)}L${P(36, a2)}A36 36 0 0 0 ${P(36, a1)}Z" fill="${f}"/>`;
+const HP = 'color-mix(in srgb,#f59e0b 45%,var(--card))', LP = 'color-mix(in srgb,#2563eb 18%,var(--card))';
+const vane = a => `<line x1="${P(36, a).split(',')[0]}" y1="${P(36, a).split(',')[1]}" x2="${P(96, a).split(',')[0]}" y2="${P(96, a).split(',')[1]}" stroke="var(--ink-2)" stroke-width="7"/>`;
+const abut = a => `<path d="M${P(100, a - 9)}L${P(38, a - 3)}L${P(38, a + 3)}L${P(100, a + 9)}Z" fill="#94a3b8" stroke="var(--ink-2)" stroke-width="1.6"/>`;
+const V = [-90, 30, 150], AB = [-30, 90, 210];
+return ETO.fig({ id: 'srv', title: 'Rotary vane steering gear – cross-section (typical 3-vane)', w: 860, h: 320, minw: 680,
+  svg: D.hs('ch', V.map(v => sec(v, v + 60, HP) + sec(v - 60, v, LP)).join('')) +
+    D.hs('st', `<circle cx="${cx}" cy="${c}" r="100" fill="none" stroke="var(--ink-2)" stroke-width="6"/>` + AB.map(abut).join('')) +
+    D.hs('vn', V.map(vane).join('') + `<circle cx="${cx}" cy="${c}" r="36" fill="color-mix(in srgb,var(--accent) 18%,var(--card))" stroke="var(--ink-2)" stroke-width="2.4"/><circle cx="${cx}" cy="${c}" r="16" fill="var(--ink-2)"/>`) +
+    `<path d="M${P(122, -80)}A122 122 0 0 0 ${P(122, -120)}" fill="none" class="ar c2" marker-end="url(#ah)"/>` +
+    `<rect x="440" y="70" width="22" height="16" rx="3" fill="${HP}"/>` + D.t(472, 83, 'oil pressure – pushes the vanes', 'lb', 'start') +
+    `<rect x="440" y="100" width="22" height="16" rx="3" fill="${LP}"/>` + D.t(472, 113, 'return side', 'lb', 'start') +
+    D.t(440, 160, 'Vanes on the rotor are fixed to the rudder stock.', 'bs', 'start') + D.t(440, 180, 'Pressure between vane and stator abutment', 'bs', 'start') +
+    D.t(440, 198, 'turns the stock directly – no tiller, no rams.', 'bs', 'start') + D.t(440, 228, 'Same electrical scope as a ram gear: pump motors,', 'bs', 'start') +
+    D.t(440, 246, 'valve solenoids, rudder feedback.', 'bs', 'start'),
+  keys: {
+    ch: ['Oil chambers', 'Between each vane and the fixed abutments; pressure on one side, return on the other. Swap them to turn the other way.'],
+    st: ['Stator housing and abutments', 'Fixed to the ship; leakage across vanes or abutments reduces performance.'],
+    vn: ['Rotor with vanes', 'Keyed to the rudder stock – the vanes turn it directly.'] } }); };
+  const NF3 = () => { const D = ETO.D; const P = (cx, cy, r, a) => `${(cx + r * Math.sin(a * Math.PI / 180)).toFixed(1)},${(cy + r * Math.cos(a * Math.PI / 180)).toFixed(1)}`;
+const ln = (cx, cy, a, d) => `<line x1="${cx}" y1="${cy}" x2="${P(cx, cy, 150, a).split(',')[0]}" y2="${P(cx, cy, 150, a).split(',')[1]}" stroke="var(--ink-2)" stroke-width="2.4" ${d ? 'stroke-dasharray="6 4"' : ''}/>`;
+const lb = (cx, cy, a, t) => { const p = P(cx, cy, 170, a).split(','); return D.t(+p[0], +p[1] + 4, t, 'lb'); };
+const arc = (cx, cy, a1, a2) => `<path d="M${P(cx, cy, 118, a1)}A118 118 0 0 0 ${P(cx, cy, 118, a2)}" fill="none" class="ar c1" style="stroke-width:2.6" marker-end="url(#ah)"/>`;
+const pan = (cx, ls, k) => D.hs(k, `<circle cx="${cx}" cy="40" r="9" fill="var(--ink-2)"/><line x1="${cx}" y1="40" x2="${cx}" y2="196" stroke="var(--mut)" stroke-width="1.4" stroke-dasharray="3 4"/>` + ls);
+return ETO.fig({ id: 'sra', title: 'SOLAS II-1/29 rudder movement – main and auxiliary steering gear', w: 860, h: 300, minw: 680,
+  svg: pan(220, ln(220, 40, -35) + ln(220, 40, 35) + ln(220, 40, 30, true) + arc(220, 40, -35, 30), 'mn') +
+    lb(220, 40, -35, '35° P') + lb(220, 40, 35, '35° S') + D.t(318, 156, '30°', 'lb', 'start') + D.t(220, 196, '≤ 28 s', 'warn') +
+    D.t(220, 236, 'Main: 35° one side → 30° other side', 'bl') + D.t(220, 256, 'deepest seagoing draught,', 'bs') + D.t(220, 272, 'maximum ahead service speed', 'bs') +
+    pan(640, ln(640, 40, -15) + ln(640, 40, 15) + arc(640, 40, -15, 15), 'ax') +
+    lb(640, 40, -15, '15°') + lb(640, 40, 15, '15°') + D.t(640, 196, '≤ 60 s', 'warn') +
+    D.t(640, 236, 'Auxiliary: 15° one side → 15° other side', 'bl') + D.t(640, 256, 'deepest seagoing draught, ½ max ahead', 'bs') + D.t(640, 272, 'service speed or 7 kn, whichever is greater', 'bs'),
+  keys: {
+    mn: ['Main steering gear', 'From 35° on one side to 35° on the other at deepest seagoing draught and maximum ahead service speed, and under the same conditions from 35° on either side to 30° on the other in not more than 28 s (SOLAS II-1/29).'],
+    ax: ['Auxiliary steering gear', 'From 15° on one side to 15° on the other in not more than 60 s at deepest seagoing draught and one half of maximum ahead service speed or 7 knots, whichever is greater (SOLAS II-1/29).'] } }); };
+  const NF4 = () => { const D = ETO.D; const AR = (pts, p) => `<polyline class="ar" data-p="${p}" points="${pts}" marker-end="url(#ah)"/>`;
+return ETO.fig({ id: 'sfu', title: 'Steering control modes – follow-up, non-follow-up and autopilot (typical)', w: 860, h: 300, minw: 680,
+  svg: D.box(20, 20, 150, 56, 'Autopilot', 'heading vs gyro', 'ap', 'ap') + AR('170,48 315,48 315,98', 'ap') + D.t(244, 40, 'rudder order', 'bs') +
+    D.box(20, 112, 150, 56, 'Helm', 'rudder order (FU)', 'hm', 'hm') + AR('170,140 238,140', 'hm') +
+    D.box(240, 100, 150, 80, 'FU control', 'order vs feedback', 'fu', 'fu') + AR('390,140 458,140', 'fu') +
+    D.box(430, 10, 190, 50, 'NFU tiller', 'port / stbd while pressed', 'nfu', 'nf') + AR('525,60 525,110', 'nf') +
+    D.box(460, 112, 130, 56, 'Valves / pump', 'solenoids or stroke', 'vp', 'fu nf') + AR('590,140 658,140', 'fu nf') +
+    D.box(660, 112, 170, 56, 'Rams → rudder', '', 'rd', 'fu nf') + AR('745,168 745,228', 'fu') +
+    D.box(660, 230, 170, 50, 'Rudder feedback unit', '', 'fb', 'fu') + AR('660,255 315,255 315,182', 'fu') + D.t(490, 247, 'actual rudder angle', 'bs'),
+  steps: [
+    { t: 'Follow-up (FU)', d: 'The helm order is a rudder angle; the control system compares it with the rudder feedback and drives the gear until they match. Depends on the feedback unit – check its zero and linkage.', live: ['hm', 'fu'] },
+    { t: 'Non-follow-up (NFU)', d: 'The tiller / push buttons drive the rudder port or starboard while pressed – no angle comparison. Back-up mode if FU or the feedback fails; acts directly on the valve solenoids or pump control.', live: ['nf'] },
+    { t: 'Autopilot', d: 'Heading set-point compared with the gyro; the output is a rudder order to the FU system. Changeover from automatic to manual steering must be possible immediately (SOLAS V/24).', live: ['ap', 'fu'] }],
+  keys: {
+    ap: ['Autopilot (heading control)', 'Interfaces: heading input, rudder feedback, alarms (off-heading, power failure).'],
+    hm: ['Helm (FU)', 'Gives a rudder-angle order.'],
+    fu: ['FU control', 'Amplifier / control card comparing order and feedback. If the rudder works in NFU but not FU, suspect the feedback or this card.'],
+    nfu: ['NFU tiller', 'Direct port / starboard command, no feedback needed.'],
+    vp: ['Valves / pump control', 'Directional solenoid valves (constant-delivery pump) or pump stroke control (variable-delivery pump).'],
+    rd: ['Rams and rudder', 'The steering gear moves the rudder.'],
+    fb: ['Rudder feedback unit', 'Potentiometer / synchro / transmitter linked to the stock. The bridge rudder angle indicator is independent of the control system.'] } }); };
+  const NF5 = () => { const D = ETO.D; return ETO.fig({ id: 'sps', title: 'Steering gear supply – two exclusive circuits (typical, SOLAS II-1/30)', w: 860, h: 330, minw: 680,
+  svg: D.bush(30, 330, 80, 'msb', 'm', 'Main switchboard') + D.bush(440, 760, 80, 'esb', 'e', 'Emergency switchboard') +
+    D.gen(700, 30, '', 'eg') + D.t(728, 35, 'Em. gen.', 'lb', 'start') + D.brk(700, 49, 80, 'egb') + D.dot(700, 80) +
+    D.dot(280, 80) + D.brk(280, 80, 130, 'tie', '', 'm') + D.w('280,130 480,130 480,80', 'm') + D.dot(480, 80) + D.t(380, 122, 'feeder to ESB', 'bs') +
+    D.dot(110, 80) + D.brk(110, 80, 160, 'c1', '', 'm') + D.box(25, 160, 170, 60, 'Starter 1', 'SC prot. · overload ALARM', 'st', 'm') + D.w('110,220 110,254', 'm') + D.mot(110, 270, 'Power unit 1', 'pu', 'm') +
+    D.dot(580, 80) + D.brk(580, 80, 160, 'c2', '', 'm') + D.box(495, 160, 170, 60, 'Starter 2', 'SC prot. · overload ALARM', 'st', 'm') + D.w('580,220 580,254', 'm') + D.mot(580, 270, 'Power unit 2', 'pu', 'm') +
+    D.hs('al', `<rect x="250" y="180" width="200" height="66" rx="9" fill="none" stroke="var(--mut)" stroke-dasharray="5 4"/>` + D.t(350, 200, 'Alarms & indications', 'lb') + D.t(350, 218, 'bridge and machinery control', 'bs') + D.t(350, 234, 'position', 'bs')) +
+    D.t(110, 316, 'circuit 1 – exclusive', 'bs') + D.t(580, 316, 'circuit 2 – may pass through the ESB', 'bs'),
+  keys: {
+    msb: ['Main switchboard', 'Two exclusive circuits for each electric or electro-hydraulic steering gear come from the main switchboard (SOLAS II-1/30).'],
+    esb: ['Emergency switchboard', 'One of the two circuits may pass through it. Where the rudder stock is over 230 mm in way of the tiller, an alternative power supply must be provided automatically within 45 s (SOLAS II-1/29).'],
+    eg: ['Emergency generator', 'Emergency source – the alternative supply for ≥ 30 min (ships ≥ 10,000 GT) or ≥ 10 min (other ships), or an independent source in the steering gear compartment.'],
+    egb: ['Emergency generator breaker', 'Closes automatically on loss of main power.'],
+    tie: ['Feeder MSB → ESB', 'Normally feeds the emergency switchboard from the main switchboard.'],
+    c1: ['Circuit 1 breaker', 'Short-circuit protection; rated for all motors that may run simultaneously.'],
+    c2: ['Circuit 2 breaker', 'Separate route – power circuits, control systems, cables and pipes separated as far as practicable.'],
+    st: ['Steering starter', 'Short-circuit protection and an overload ALARM – not a normal overload trip, the steering function takes priority. Excess-current protection, if fitted, for not less than twice full-load current. Phase-failure alarm on three-phase supplies.'],
+    pu: ['Power unit motor', 'Restarts automatically when power is restored; can be started from the bridge; running indication on the bridge and at the machinery control position.'],
+    al: ['Alarms and indications', 'Power failure of a power unit and of a bridge control system, low hydraulic level (bridge); overload and phase failure (machinery space / control room); motors running (bridge and machinery control position).'] } }); };
   const S = [
     ['overview', '🧭', 'Overview', () =>
       `<p>The <b>steering gear</b> turns the rudder on command from the bridge. It is an essential service: SOLAS Chapter II-1 Regulations 29 and 30 set its design, power supply, control and alarm requirements, and SOLAS Chapter V Regulation 26 requires checks, tests and drills in service.</p>` +
@@ -25,12 +125,12 @@
         ['Rotary vane', 'Vanes on a rotor fixed to the rudder stock rotate inside a stator housing; oil pressure between vanes and stator turns the stock directly', 'Compact; same electrical scope – pump motors, valve solenoids, feedback; leakage across vanes affects performance'],
         ['Electric (all-electric)', 'Electric motor drives the rudder mechanically', 'Mostly small craft; motor drive and limit switches'],
         ['Power unit types', 'Constant-delivery pump with directional solenoid valves, or variable-delivery pump (e.g. tilting swash plate) controlled by a servo / torque motor or floating lever', 'Know which design is fitted – it decides what “follow-up” acts on: valve solenoids or the pump stroke control']]) +
-      H('Power units and redundancy') + L([
+      NF2() + H('Power units and redundancy') + L([
         'A <b>power unit</b> is the electric motor plus its pump (SOLAS II-1/29 uses the terms power unit and power actuating system).',
         'SOLAS II-1/29 allows the auxiliary steering gear to be omitted where the main steering gear has <b>two or more identical power units</b> arranged so that a single failure in piping or in one power unit can be isolated and steering maintained or speedily regained.',
         'Tankers, chemical tankers and gas carriers of 10,000 GT and upwards and every other ship of 70,000 GT and upwards must have a main steering gear with two or more identical power units (SOLAS II-1/29).',
         'Many gears have an automatic <b>isolation / hydraulic-lock</b> system that separates the two hydraulic circuits on low oil level – its level switches and solenoid valves are part of the ETO’s scope.',
-        'Motor and starter calculations: see ' + A('motor.html', 'Motors') + '. Pump principles: see ' + A('pumps.html', 'Pumps guide') + '.']) + NOTE
+        'Motor and starter calculations: see ' + A('motor.html', 'Motors') + '. Pump principles: see ' + A('pumps.html', 'Pumps guide') + '.']) + NF1() + NOTE
     ],
     ['solas', '📜', 'SOLAS steering requirements', () =>
       `<p>Summary of key requirements as stated in SOLAS Chapter II-1 (Regulations 29 and 30). Always read the consolidated SOLAS text and class rules for the full wording, exemptions and ship-type details.</p>` +
@@ -60,7 +160,7 @@
         ['Relaxation of the two-circuit rule for certain ships of less than 1,600 GT', 'SOLAS II-1/30']]) +
       L([
         'Note the overload <b>alarm</b>: steering motors are not simply tripped on overload – the steering function takes priority, and short-circuit protection remains.',
-        'Class rules add detail (e.g. hydraulic design, testing, type approval) – check the vessel’s class notation and rules.']) + NOTE
+        'Class rules add detail (e.g. hydraulic design, testing, type approval) – check the vessel’s class notation and rules.']) + NF3() + NOTE
     ],
     ['control', '🎛️', 'Steering control & alarms', () =>
       H('Control modes') + TB(['Mode', 'How it works', 'Points for the ETO'], [
@@ -78,7 +178,7 @@
         ['Hydraulic reservoir low level (bridge and machinery space)', 'SOLAS II-1/29'],
         ['Motor overload (machinery space / control room)', 'SOLAS II-1/30'],
         ['Phase failure on three-phase supply (machinery space / control room)', 'SOLAS II-1/30'],
-        ['Hydraulic lock, filter clogged, oil temperature high, off-heading, feedback failure', 'Class rules / maker – depends on design']]) + NOTE
+        ['Hydraulic lock, filter clogged, oil temperature high, off-heading, feedback failure', 'Class rules / maker – depends on design']]) + NF4() + NOTE
     ],
     ['tests', '🧪', 'Steering tests & drills', () =>
       H('Before departure (SOLAS V/26)') + L([
@@ -104,7 +204,7 @@
         'Why steering motors have an overload <b>alarm</b> rather than a normal overload trip, and how the starter is protected.',
         'The changeover block diagram and how to change steering system, power unit and mode (autopilot / FU / NFU) – and how to steer from the steering gear compartment.',
         'The SOLAS V/26 pre-departure test list, the 3-monthly emergency steering drill and the record-keeping.',
-        'Rudder feedback units and indicator calibration – indicators must match the actual rudder angle.']) + NOTE
+        'Rudder feedback units and indicator calibration – indicators must match the actual rudder angle.']) + NF5() + NOTE
     ],
     ['maint', '🛠️', 'Maintenance & testing', () =>
       TB(['Interval', 'Task'], [

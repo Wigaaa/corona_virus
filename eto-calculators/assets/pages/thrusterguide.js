@@ -6,6 +6,130 @@
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General, maker-independent guidance with typical values only. The maker’s manuals, class rules, the vessel’s FMEA / operating documents and the safety management system always govern.</p>';
 
+  const NF1 = () => { const D = ETO.D; const FL = 'color-mix(in srgb,var(--accent) 14%,var(--card))';
+const bx = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${FL}" stroke="var(--ink-2)" stroke-width="2"/>`;
+const M = (x, y) => bx(x - 22, y - 16, 44, 32) + D.t(x, y + 5, 'M', 'lb');
+const sh = pts => `<polyline points="${pts}" fill="none" stroke="var(--ink-2)" stroke-width="4"/>`;
+const pr = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="5" ry="22" fill="#94a3b8" stroke="var(--ink-2)" stroke-width="1.6"/>`;
+const gr = (x, y) => `<rect x="${x - 7}" y="${y - 7}" width="14" height="14" fill="#f59e0b" stroke="#d97706"/>`;
+const pod = (x, y, w) => `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="16" fill="${FL}" stroke="var(--ink-2)" stroke-width="2"/>`;
+const hl = (x0, y) => `<line x1="${x0 + 10}" y1="${y}" x2="${x0 + 190}" y2="${y}" stroke="#2563eb" stroke-width="2" stroke-dasharray="2 4"/>`;
+return ETO.fig({ id: 'tht', title: 'Thruster families – where the motor sits (typical, not to scale)', w: 860, h: 250, minw: 680,
+  svg: D.hs('tun', `<rect x="30" y="50" width="160" height="140" rx="10" fill="none" stroke="var(--ink-2)" stroke-width="2"/><rect x="30" y="140" width="160" height="34" fill="var(--card)" stroke="var(--ink-2)" stroke-width="2"/>` + M(110, 80) + sh('110,96 110,157') + gr(110, 157) + pr(124, 157)) +
+      D.t(110, 34, 'Tunnel', 'bl') + D.pa('110,212 40,212', 'c1') + D.pa('110,212 180,212', 'c1') + D.t(110, 236, 'side force only', 'bs') +
+    D.hs('ld', `<line x1="240" y1="110" x2="400" y2="110" stroke="var(--ink-2)" stroke-width="3"/>` + M(320, 70) + sh('320,86 320,160') + gr(320, 160) + sh('354,160 360,160') + pod(320, 160, 34) + pr(362, 160)) +
+      D.t(320, 34, 'L-drive (azimuth)', 'bl') + D.t(410, 104, 'hull', 'bs', 'end') + D.t(320, 236, 'vertical input shaft · 360°', 'bs') +
+    D.hs('zd', `<line x1="450" y1="110" x2="610" y2="110" stroke="var(--ink-2)" stroke-width="3"/>` + M(482, 70) + sh('504,70 530,70 530,160') + gr(530, 70) + gr(530, 160) + sh('564,160 570,160') + pod(530, 160, 34) + pr(572, 160)) +
+      D.t(530, 34, 'Z-drive (azimuth)', 'bl') + D.t(530, 236, 'horizontal input · two bevel gears', 'bs') +
+    D.hs('pd', `<line x1="660" y1="90" x2="820" y2="90" stroke="var(--ink-2)" stroke-width="3"/>` + sh('740,90 740,144') + pod(740, 160, 56) + D.t(740, 165, 'M', 'lb') + pr(804, 160)) +
+      D.t(740, 34, 'Pod', 'bl') + D.t(740, 236, 'motor inside the pod', 'bs'),
+  keys: {
+    tun: ['Tunnel thruster', 'Propeller in a transverse hull tunnel, right-angle gear, motor above on a vertical shaft. Side force only; loses effect quickly with vessel speed.'],
+    ld: ['L-drive azimuth', 'Vertical input shaft with the motor directly on top of the unit; the unit rotates 360° for thrust in any direction.'],
+    zd: ['Z-drive azimuth', 'Horizontal input shaft and two bevel gear sets; common on tugs and OSVs, diesel or electric input.'],
+    pd: ['Pod', 'Electric motor inside the underwater pod driving the propeller directly – slip rings carry the full motor power; pod cooling, shaft seals and bearing monitoring are critical.'] } }); };
+  const NF2 = () => { const D = ETO.D; const FL = 'color-mix(in srgb,var(--accent) 14%,var(--card))';
+return ETO.fig({ id: 'taz', title: 'Azimuth thruster – main parts (typical, CP shown)', w: 860, h: 320, minw: 680,
+  svg: D.box(230, 14, 140, 50, 'Main motor', '', 'mot') + `<polyline points="300,64 300,250" fill="none" stroke="var(--ink-2)" stroke-width="5"/>` +
+    D.hs('cpl', `<rect x="288" y="72" width="24" height="12" rx="2" fill="#f59e0b" stroke="#d97706"/>`) + D.t(318, 82, 'coupling', 'bs', 'start') +
+    D.box(80, 92, 130, 40, 'Slip ring unit', 'signals', 'sr') + D.w('210,112 296,112') + D.box(390, 92, 130, 40, 'OD box', 'pitch oil (CP)', 'od') + D.w('390,112 304,112') +
+    D.hs('slw', `<rect x="236" y="142" width="128" height="14" rx="3" fill="${FL}" stroke="var(--ink-2)" stroke-width="2"/>`) + D.t(372, 176, 'slewing bearing', 'bs', 'start') +
+    D.box(80, 140, 120, 36, 'Steering motor', '', 'stm') + D.w('200,150 236,150') + D.box(560, 140, 120, 36, 'Steering motor', '', 'stm') + D.w('560,150 364,150') +
+    `<line x1="40" y1="186" x2="820" y2="186" stroke="var(--ink-2)" stroke-width="3"/>` + D.t(816, 180, 'hull', 'bs', 'end') +
+    D.hs('lg', `<ellipse cx="300" cy="256" rx="70" ry="22" fill="${FL}" stroke="var(--ink-2)" stroke-width="2"/><rect x="284" y="186" width="32" height="50" fill="${FL}" stroke="var(--ink-2)" stroke-width="2"/>`) + D.t(300, 262, 'lower gearbox', 'bs') +
+    D.hs('sl', `<rect x="368" y="248" width="10" height="16" fill="#2563eb"/>`) + D.w('378,256 410,256') +
+    D.hs('pp', `<ellipse cx="416" cy="256" rx="6" ry="34" fill="#94a3b8" stroke="var(--ink-2)" stroke-width="1.6"/><rect x="398" y="214" width="40" height="84" rx="6" fill="none" stroke="var(--ink-2)" stroke-width="2.4"/>`) + D.t(452, 236, 'propeller & nozzle', 'bs', 'start') + D.t(372, 290, 'seal', 'bs', 'end') +
+    D.hs('sn', D.box(610, 200, 220, 86, 'Sensors', 'azimuth · pitch · rpm', 'sn') + D.t(720, 274, 'oil temp · water-in-oil', 'bs')),
+  keys: {
+    mot: ['Main motor', 'With coupling, input shaft and possibly a clutch on the upper (motor) deck.'],
+    cpl: ['Coupling', 'Between motor and input shaft.'],
+    sr: ['Slip ring unit', 'Transfers signals (for pods also the main power) to the rotating part. Worn brushes, contamination or moisture give intermittent signals.'],
+    od: ['Hydraulic oil distribution (OD) box', 'CP units: feeds pitch oil to the hub through the shaft. Leakage here makes the pitch drift.'],
+    slw: ['Slewing bearing', 'The unit turns on it; driven by pinions.'],
+    stm: ['Steering motors', 'Electric (often VFD) or hydraulic motors driving the slewing ring through pinions; azimuth feedback via encoders / resolvers.'],
+    lg: ['Lower gearbox', 'Bevel gears to the propeller shaft.'],
+    sl: ['Shaft seal', 'Propeller shaft and steering seals keep seawater out and oil in; header tank and water-in-oil sensor monitor them.'],
+    pp: ['Propeller and nozzle', 'CP: blade pitch varied hydraulically; FP: speed varied by the drive.'],
+    sn: ['Sensors', 'Azimuth angle, pitch, rpm, oil level / pressure / temperature, bearing temperature, water-in-oil.'] } }); };
+  const NF3 = () => { const D = ETO.D; const ch = (bs, p) => bs.map((b, i, a) => D.box(b[0], 90, b[1], 64, b[2], b[3], b[4], p) + (i < a.length - 1 ? D.w(`${b[0] + b[1]},122 ${a[i + 1][0]},122`, p) : '')).join('');
+const fp = [[20, 100, 'MV breaker', 'switchboard', 'cb'], [138, 100, 'Transformer', '12 / 24-pulse', 'tr'], [256, 90, 'Pre-charge', 'inrush limit', 'pc'], [364, 160, 'VFD', 'front end · DC · inverter', 'vfd'], [542, 80, 'Motor', 'IM or PM', 'm'], [640, 80, 'Gearbox', '', 'gb'], [738, 100, 'FP propeller', 'speed varied', 'fpp']];
+const cp = [[20, 100, 'MV breaker', 'switchboard', 'cb'], [160, 150, 'Starter', 'DOL · Y-Δ · soft', 'st'], [350, 110, 'Motor', 'constant speed', 'm'], [500, 100, 'Gearbox', '', 'gb'], [640, 120, 'CP propeller', 'pitch varied', 'cpp']];
+return ETO.fig({ id: 'tpw', title: 'Electric thruster power train – FP with VFD vs CP at constant speed (typical)', w: 860, h: 260, minw: 680,
+  svg: `<g data-v="f">` + ch(fp, 'f') + D.t(430, 190, 'smooth ramp from zero, low inrush · zero thrust = propeller stopped', 'lb') + D.t(430, 210, 'source of harmonics → multi-pulse transformer or AFE; VFD cooling is part of readiness', 'bs') + `</g>` +
+    `<g data-v="c">` + ch(cp, 'c') + D.box(640, 196, 120, 44, 'Pitch hydraulics', '', 'hpu') + D.pa('700,196 700,156', 'c2') +
+      D.t(330, 196, 'high starting current unless soft-start / Y-Δ', 'lb') + D.t(330, 216, 'zero-pitch losses: motor runs at full speed at zero pitch', 'bs') + `</g>`,
+  steps: [
+    { t: 'FP – fixed pitch with VFD', d: 'Propeller speed and direction are varied by the VFD (diode multi-pulse front end or AFE, DC link, inverter). Transformer energising causes inrush – pre-charge / pre-magnetisation limits it.', live: ['f'], show: ['f'] },
+    { t: 'CP – controllable pitch', d: 'The motor runs at constant speed; blade pitch is varied hydraulically from ahead to astern. PMS must reserve power for the start; pitch at zero before starting (zero-pitch interlock).', live: ['c'], show: ['c'] }],
+  keys: {
+    cb: ['Main switchboard breaker', 'Often MV (e.g. 6.6 kV or 11 kV) on larger vessels; isolation point with earthing switch.'],
+    tr: ['Drive transformer', 'Phase-shifted secondaries (12- or 24-pulse) reduce harmonics; or a single winding feeding an AFE.'],
+    pc: ['Pre-charge / pre-magnetisation', 'Limits inrush when energising the transformer or the DC link.'],
+    vfd: ['VFD', 'Diode front end (multi-pulse) or Active Front End, DC link, inverter. DC link stores energy – wait and measure before touching.'],
+    m: ['Motor', 'Induction or permanent-magnet; winding and bearing temperature sensors, anti-condensation heaters. VFD-fed: watch for bearing currents.'],
+    gb: ['Coupling / gearbox', 'Right-angle or bevel gears to the propeller.'],
+    fpp: ['FP propeller', 'Very low losses at zero thrust – the propeller is stopped.'],
+    st: ['Starter', 'Direct-on-line, star-delta, auto-transformer or soft starter for the constant-speed motor.'],
+    cpp: ['CP propeller', 'Fast response – pitch changed by hydraulics.'],
+    hpu: ['Pitch hydraulics', 'Pitch valve, OD box and pitch feedback – failures: pitch drift, wrong pitch.'] } }); };
+  const NF4 = () => { const D = ETO.D; const cs = [['breaker', 'VFD ready', 'r1'], ['aux pumps', 'pressure OK', 'r2'], ['cooling', 'flow · temp', 'r3'], ['no trip', 'no E-stop', 'r4'], ['brake off', 'locked down', 'r5'], ['zero pitch', '(CP start)', 'r6'], ['PMS', 'permission', 'r7'], ['control', 'stn · feedback', 'r8']];
+const xs = cs.map((c, i) => 200 + i * 66);
+return ETO.fig({ id: 'trd', title: 'Thruster readiness chain – every condition must be true (typical)', w: 860, h: 220, minw: 680,
+  svg: D.box(20, 80, 140, 60, 'Start request', 'bridge · DP · PMS', 'req') +
+    D.w(`160,110 ${xs[0] - 6},110`) + cs.map((c, i) => D.ct(xs[i], 110, c[2], '') + (i % 2 ? D.t(xs[i], 72, c[0], 'lb') + D.t(xs[i], 88, c[1], 'bs') : D.t(xs[i], 140, c[0], 'lb') + D.t(xs[i], 156, c[1], 'bs')) + D.w(`${xs[i] + 6},110 ${i < cs.length - 1 ? xs[i + 1] - 6 : 720},110`)).join('') +
+    D.box(720, 80, 120, 60, 'Thruster', 'READY', 'rdy', '', 'grn') + D.t(430, 200, 'Find the first condition that is not made – status page, I/O, then the field device', 'bs'),
+  keys: {
+    req: ['Start request', 'Heavy-consumer request to the PMS – it may start another generator first.'],
+    r1: ['Breaker / VFD', 'Main breaker available and closed, VFD energised and ready.'],
+    r2: ['Auxiliary pumps', 'Lube, hydraulic and steering pumps running with pressure established.'],
+    r3: ['Cooling', 'Cooling water flow and temperature OK (deionised water conductivity on drive cooling).'],
+    r4: ['No trip, no E-stop', 'Active trip or emergency stop blocks the start.'],
+    r5: ['Brake / lock-down', 'Brake released; retractable unit fully down and locked.'],
+    r6: ['Zero pitch (CP)', 'Zero-pitch start interlock – never bypass it.'],
+    r7: ['PMS permission', 'Start allowed only when enough power is available.'],
+    r8: ['Control station and feedback', 'Control location selected and command / feedback healthy.'],
+    rdy: ['Thruster READY', 'Then control can be transferred to bridge, joystick or DP.'] } }); };
+  const NF5 = () => { const D = ETO.D; const hr = (x, k) => D.hs(k, D.dot(x - 26, 110) + D.w(`${x - 26},110 ${x - 26},70 ${x - 14},70`) + `<rect x="${x - 14}" y="63" width="28" height="14" rx="3" class="sym"/>` + D.w(`${x + 14},70 ${x + 26},70 ${x + 26},110`) + D.dot(x + 26, 110));
+const bt = [[300, 'Bridge'], [470, 'Wing'], [640, 'Local']];
+return ETO.fig({ id: 'tes', title: 'Thruster emergency stop – hard-wired, line-monitored loop (typical)', w: 860, h: 300, minw: 680,
+  svg: D.box(20, 90, 150, 110, 'E-stop', 'line monitoring', 'mon', 'lp') +
+    D.w(`170,110 ${bt[0][0] - 6},110`, 'lp') + bt.map((b, i) => D.ct(b[0], 110, 'es', b[1], true, true) + hr(b[0], 'rp') + D.w(`${b[0] + 6},110 ${i < 2 ? bt[i + 1][0] - 6 : 760},110`, 'lp')).join('') +
+    D.w('760,110 760,124', 'lp') + D.res(760, 124, 176, 'eol') + D.t(776, 154, 'end of line', 'bs', 'start') + D.w('760,176 760,190 170,190', 'lp') +
+    D.pa('95,200 95,236') + D.box(20, 238, 150, 44, 'Drive stop / trip', '', 'trp') +
+    `<g data-v="a">` + D.t(480, 232, 'normal loop current – healthy', 'lb') + `</g>` +
+    `<g data-v="b">` + D.t(300, 50, 'pressed', 'warn') + D.t(480, 232, 'current through the resistor only → STOP', 'warn') + `</g>` +
+    `<g data-v="c"><path d="M542 180l16 20M558 180l-16 20" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>` + D.t(480, 232, 'wire break: no current → loop fault alarm', 'warn') + `</g>` +
+    `<g data-v="d"><line x1="550" y1="110" x2="550" y2="190" stroke="#dc2626" stroke-width="3.2"/>` + D.dot(550, 110) + D.dot(550, 190) + D.t(480, 232, 'short circuit: high current → loop fault alarm', 'warn') + `</g>`,
+  steps: [
+    { t: 'Healthy loop', d: 'Hard-wired and independent of the control system; it stops the drive / trips the breaker. The monitoring unit sees a normal loop current.', live: ['lp'], show: ['a'] },
+    { t: 'E-stop pressed', d: 'The contact opens and the current falls to the value set by the resistor across it – the monitor recognises a real stop.', live: ['lp'], show: ['b'] },
+    { t: 'Wire break', d: 'No current at all – a loop fault alarm, so a broken E-stop circuit is found before it is needed.', show: ['c'] },
+    { t: 'Short circuit', d: 'Too high a current – also a loop fault alarm. Check terminals and the end-of-line component; test the stop from every station regularly.', live: ['lp'], show: ['d'] }],
+  keys: {
+    mon: ['Line monitoring', 'Measures the loop current: normal, stop, wire break or short. Typical on DP vessels; the exact scheme is maker-specific.'],
+    es: ['Emergency stop push-button', 'Normally closed; at every control station. Verify the stop works from every station.'],
+    rp: ['Monitoring resistor', 'Across the contact so a pressed button can be told apart from a broken wire.'],
+    eol: ['End-of-line component', 'Sets the normal loop current; a failed one gives a loop fault alarm.'],
+    trp: ['Drive stop / breaker trip', 'The emergency stop action.'] } }); };
+  const NF6 = () => { const D = ETO.D; return ETO.fig({ id: 'twm', title: 'Windmilling – an isolated PM-motor thruster can still be live (typical)', w: 860, h: 250, minw: 680,
+  svg: D.pa('20,80 80,80', 'c3') + D.pa('20,180 80,180', 'c3') + D.t(20, 64, 'water flow', 'bs', 'start') +
+    D.hs('pp', `<ellipse cx="110" cy="130" rx="8" ry="42" fill="#94a3b8" stroke="var(--ink-2)" stroke-width="1.6"/>`) +
+    `<polyline points="118,130 300,130" fill="none" stroke="var(--ink-2)" stroke-width="5"/>` +
+    D.hs('br', `<rect x="196" y="112" width="40" height="36" rx="4" class="sym"/>`) + D.t(216, 172, 'shaft brake / lock', 'bs') +
+    D.box(300, 100, 130, 60, 'PM motor', 'magnets on rotor', 'pm') + D.w('430,130 560,130', 'gv') + D.box(560, 100, 130, 60, 'Drive', 'DC link', 'drv', 'gv') +
+    D.w('690,130 720,130') + D.hbrk(720, 800, 130, 'cb', 'CB', '', true) + D.w('800,130 830,130') + D.t(760, 172, 'main breaker open', 'bs') +
+    `<g data-v="a">` + `<path d="M96 76a26 26 0 0 1 30 0" fill="none" stroke="#d97706" stroke-width="2.4" marker-end="url(#ah)" style="color:#d97706"/>` + D.t(140, 74, 'turning', 'lb', 'start') +
+      D.t(495, 120, 'voltage!', 'warn') + D.t(430, 222, 'isolated – but the rotating PM motor generates voltage', 'warn') + `</g>` +
+    `<g data-v="b">` + `<path d="M196 112l40 36M236 112l-40 36" stroke="#16a34a" stroke-width="3"/>` + D.t(430, 222, 'brake / lock applied – no rotation; then prove dead', 'lb') + `</g>`,
+  steps: [
+    { t: 'Isolated but turning', d: 'Water flow can turn the propeller (windmilling) and drive the motor as a generator – PM motors generate voltage whenever they rotate, even with the main breaker open.', live: ['gv'], open: ['CB'], show: ['a'] },
+    { t: 'Brake / lock applied', d: 'Apply the shaft brake / lock as specified before working on the motor, coupling or in the tunnel; wait the DC-link discharge time and measure. Never rely on control interlocks alone.', open: ['CB'], show: ['b'] }],
+  keys: {
+    pp: ['Propeller', 'Turned by water flow – current, vessel movement or another thruster’s wash.'],
+    br: ['Shaft brake / lock', 'Holds the propeller still for maintenance.'],
+    pm: ['Permanent-magnet motor', 'Generates voltage whenever it rotates – the magnets cannot be switched off.'],
+    drv: ['Drive', 'The DC link can be charged from the motor side and stores energy.'],
+    cb: ['Main breaker', 'Isolates the supply side only.'] } }); };
   const S = [
     ['overview', '🌀', 'Thruster overview', () =>
       `<p><b>Thrusters</b> give a vessel transverse and/or vectored thrust for manoeuvring, station keeping and Dynamic Positioning. On many offshore vessels the thrusters are the largest electrical consumers on board – often several MW each – so the thruster system is as much an electrical system as a mechanical one.</p>` +
@@ -22,7 +146,7 @@
         'Thrusters link the power plant, PMS, DP system, drives, hydraulics and controls – faults appear anywhere in that chain.',
         'Large thruster starts and load steps stress generators; PMS heavy-consumer logic and power limitation protect against blackout.',
         'Thruster failures (especially failure to full thrust or wrong direction) are DP-critical.']) +
-      `<p>Related pages: ${A('thruster.html', 'Thruster calculations')}, ${A('dpsystem.html', 'DP System guide')}, ${A('vfd.html', 'VFD / Drives')}, ${A('motor.html', 'Motors')}.</p>` + NOTE
+      `<p>Related pages: ${A('thruster.html', 'Thruster calculations')}, ${A('dpsystem.html', 'DP System guide')}, ${A('vfd.html', 'VFD / Drives')}, ${A('motor.html', 'Motors')}.</p>` + NF1() + NOTE
     ],
     ['types', '🏗️', 'Types & components', () =>
       TB(['Type', 'Features', 'ETO-relevant points'], [
@@ -40,7 +164,7 @@
         '<b>Hydraulic oil distribution box (CP)</b> – feeds pitch oil to the hub through the shaft.',
         '<b>Lower gearbox / pod</b> – bevel gears or motor, propeller shaft, nozzle.',
         '<b>Seals</b> – propeller shaft seals and steering seals keeping seawater out and oil in.',
-        '<b>Sensors</b> – azimuth angle, pitch, rpm, oil level / pressure / temperature, bearing temperature, water-in-oil.']) + NOTE
+        '<b>Sensors</b> – azimuth angle, pitch, rpm, oil level / pressure / temperature, bearing temperature, water-in-oil.']) + NF2() + NOTE
     ],
     ['power', '⚡', 'Power & drive train', () =>
       H('Typical power train (electric FP thruster)') + L([
@@ -61,7 +185,7 @@
         'VFD cooling (often water-cooled with deionised water) is part of the readiness chain.',
         'Motor cables from VFDs need shielded / symmetrical construction and correct EMC glanding.',
         'Bearing currents in VFD-driven motors – insulated bearings or shaft grounding where fitted.',
-        'Check THD limits on the switchboard with all thrusters running (class limits apply).']) + NOTE
+        'Check THD limits on the switchboard with all thrusters running (class limits apply).']) + NF3() + NOTE
     ],
     ['aux', '🎛️', 'Auxiliaries & control', () =>
       H('Auxiliary systems') + TB(['System', 'Purpose', 'Typical monitoring'], [
@@ -79,7 +203,7 @@
         'CP: pitch at zero before start (zero-pitch start interlock).',
         'PMS start permission granted (heavy-consumer request).',
         'Control location selected and command / feedback healthy → <b>Thruster Ready</b>.']) +
-      H('Control locations') + L([
+      NF4() + H('Control locations') + L([
         '<b>Local</b> – at the thruster room / drive; used for testing and emergency.',
         '<b>Bridge levers / panels</b> – manual control from main and wing consoles with command transfer.',
         '<b>Joystick (IJS)</b> – combined control of several thrusters, independent of DP computers.',
@@ -91,7 +215,7 @@
         'Test regularly; verify the stop works from every station.']) +
       H('Power limitation') + L([
         'Thruster load is reduced by available power signals from PMS, frequency drop or phase-back commands.',
-        'Fast load reduction prevents blackout when a generator trips.']) + NOTE
+        'Fast load reduction prevents blackout when a generator trips.']) + NF5() + NOTE
     ],
     ['protection', '🛡️', 'Protection & alarms', () =>
       TB(['Protection / alarm', 'Typical action'], [
@@ -197,7 +321,7 @@
       H('Hydraulics and stored energy') + L([
         'Release hydraulic pressure and accumulators before opening lines.',
         'Retractable units: mechanically secure the unit before work under or around it.',
-        'Springs in brakes, heaters and capacitors in drives are other stored-energy sources.']) + NOTE
+        'Springs in brakes, heaters and capacitors in drives are other stored-energy sources.']) + NF6() + NOTE
     ],
     ['lessons', '📚', 'Common failures & lessons', () =>
       H('Common failures') + L([
