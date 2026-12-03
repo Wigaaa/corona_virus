@@ -7,10 +7,11 @@
   const NOTE = '<p>General guidance only – values are typical. The jacking system maker’s manuals, the unit’s operations / marine operations manual, site-specific assessment and class rules always govern.</p>';
 
   const NF1 = () => { const D = ETO.D; const teeth = Array.from({ length: 23 }, (_, i) => `M150 ${30 + i * 14}h9l-3 7h-6`).join('');
+const gear = Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6, c = Math.cos(a), s = Math.sin(a); return `M${(186 + 20 * c).toFixed(1)} ${(200 + 20 * s).toFixed(1)}L${(186 + 27 * c).toFixed(1)} ${(200 + 27 * s).toFixed(1)}`; }).join('');
 return ETO.fig({ id: 'jrp', title: 'One electric jacking unit – pinion on the chord rack (side view)', w: 860, h: 380, minw: 680,
   svg: `<rect x="40" y="14" width="660" height="340" rx="12" fill="none" stroke="var(--line-2)" stroke-dasharray="6 5"/>` + D.t(690, 344, 'jack-house / leg well', 'zn', 'end') +
     D.hs('rack', `<rect class="blk" x="110" y="20" width="40" height="330"/><path class="w" d="${teeth}"/>`) + D.t(130, 12, 'leg chord + rack', 'lb') +
-    D.hs('pin', `<circle class="sym" cx="186" cy="200" r="26"/><circle cx="186" cy="200" r="5" fill="currentColor"/>`) + D.t(186, 248, 'pinion', 'lb') +
+    D.hs('pin', `<path d="${gear}" stroke="var(--accent)" stroke-width="6"/><circle class="sym" cx="186" cy="200" r="21"/><circle cx="186" cy="200" r="5" fill="currentColor"/>`) + D.t(186, 248, 'pinion', 'lb') +
     D.w('212,200 230,200') + D.box(230, 160, 130, 80, 'Gearbox', 'planetary reduction', 'gb') +
     D.w('360,200 380,200') + D.box(380, 170, 120, 60, 'AC motor', 'induction', 'mot') +
     D.w('500,200 512,200') + D.box(512, 175, 80, 50, 'Brake', 'NDE', 'brk', '', 'alt') +
@@ -38,7 +39,7 @@ const yoke = (y, k) => D.hs(k, `<rect class="blk alt" x="60" y="${y - 12}" width
 const rods = yk => `<path class="w" d="M72 252V${yk + 12}M188 252V${yk + 12}"/>`;
 const mk = y => `<rect x="100" y="${y}" width="60" height="8" fill="#2563eb" opacity=".75"/>`;
 return ETO.fig({ id: 'jpy', title: 'Pin-and-yoke jacking – one stroke cycle (hull fixed in this view)', w: 860, h: 400, minw: 680,
-  svg: D.hs('leg', `<rect class="blk" x="100" y="20" width="60" height="350"/>` + [112, 212, 312].map(slot).join('')) + D.t(130, 390, 'leg', 'lb') +
+  svg: D.hs('leg', `<rect class="blk" x="100" y="20" width="60" height="350"/>` + [112, 212, 312].map(slot).join('')) + D.t(94, 30, 'leg', 'lb', 'end') +
     `<g data-v="mk1">${mk(160)}</g><g data-v="mk2">${mk(60)}</g>` + D.t(170, 30, 'leg mark', 'bs', 'start') +
     D.hs('cyl', `<rect class="sym" x="64" y="252" width="16" height="48"/><rect class="sym" x="180" y="252" width="16" height="48"/>`) +
     `<g data-v="y1">${rods(212)}${yoke(212, 'my')}</g><g data-v="y2">${rods(112)}${yoke(112, 'my')}</g>` +
@@ -47,16 +48,16 @@ return ETO.fig({ id: 'jpy', title: 'Pin-and-yoke jacking – one stroke cycle (h
     `<g data-v="fi">${pin(312, 1)}</g><g data-v="fo">${pin(312, 0)}</g>` +
     `<g data-v="ar">` + D.pa('230,212 230,118', 'c2') + D.t(240, 170, 'stroke', 'lb', 'start') + `</g>` +
     D.box(330, 40, 170, 48, 'HPU', 'duty / standby pumps', 'hpu') + D.w('415,88 415,140') +
-    D.box(330, 140, 170, 48, 'Valves', 'directional / proportional', 'vlv') + D.w('330,164 240,164 240,276 196,276') + D.dot(196, 276) +
+    D.box(330, 140, 170, 48, 'Valves', 'directional / proportional', 'vlv') + D.w('330,164 240,164 240,276 196,276') + D.dot(196, 276) + D.dot(240, 276) + D.w('240,276 240,384 14,384 14,276 64,276') + D.dot(64, 276) +
     D.t(250, 290, 'counterbalance valve', 'bs', 'start') + D.t(250, 304, 'on each cylinder', 'bs', 'start') +
     D.box(600, 40, 200, 48, 'Sequence PLC', 'at least one pin set in', 'plc') + D.pa('598,164 502,164', 'dash') + D.w('700,88 700,164 598,164', '', 'dsh') +
     D.box(600, 250, 200, 48, 'Pin-in / pin-out sensors', 'on every pin', 'sns', '', 'alt') + D.pa('760,250 760,92', 'dash') +
     D.w('600,312 202,312', '', 'dsh') + D.dot(202, 312) +
-    D.t(330, 360, 'Stroke direction depends on the operation (jack up / down) and the design.', 'bs', 'start'),
+    D.t(330, 360, 'As drawn: the leg moves up relative to the hull = jack down (hull lowering) or leg raising.', 'bs', 'start'),
   steps: [
     { t: 'Moving pins in', d: 'With the fixed pins holding the leg, the moving-yoke pins are inserted into the next pin-hole.', show: ['y1', 'm1i', 'fi', 'mk1'] },
     { t: 'Fixed pins out', d: 'Only after the moving pins prove "in" may the fixed pins be withdrawn – the PLC checks the pin sensors.', show: ['y1', 'm1i', 'fo', 'mk1'] },
-    { t: 'Stroke', d: 'The cylinders stroke: hull and leg move relative to each other by one stroke (see the leg mark). Counterbalance valves hold the load if pressure is lost.', show: ['y2', 'm2i', 'fo', 'mk2', 'ar'] },
+    { t: 'Stroke', d: 'The cylinders stroke: hull and leg move relative to each other by one stroke (see the leg mark). As drawn this is the jack-down direction; for jack up the stroke is reversed. Counterbalance valves hold the load if pressure is lost.', show: ['y2', 'm2i', 'fo', 'mk2', 'ar'] },
     { t: 'Fixed pins in', d: 'The fixed pins engage the hole now level with the fixed yoke.', show: ['y2', 'm2i', 'fi', 'mk2'] },
     { t: 'Moving pins out', d: 'With the fixed pins proven in, the moving pins are withdrawn.', show: ['y2', 'm2o', 'fi', 'mk2'] },
     { t: 'Yoke returns', d: 'The cylinders return the empty yoke to the next hole, ready for the next cycle. Leg position is counted in pin-hole steps plus cylinder stroke.', show: ['y1', 'm1o', 'fi', 'mk2'] }],
@@ -103,7 +104,7 @@ return ETO.fig({ id: 'jrg', title: 'Where the energy goes – jacking up and jac
     D.w('420,230 420,290') + D.dot(420, 230) + D.box(370, 290, 100, 46, 'Chopper', 'IGBT', 'chp') + D.w('470,313 530,313') +
     D.box(530, 290, 140, 46, 'Braking resistor', 'air / water cooled', 'res', '', 'alt') +
     `<g data-v="m">` + D.pa('170,150 710,150', 'c1') + D.t(430, 140, 'energy to the motors (motoring)', 'lb') + `</g>` +
-    `<g data-v="r">` + D.pa('740,270 740,280 600,280 600,288', 'c2') + D.pa('440,236 440,288', 'c2') + D.t(600, 360, 'regenerated energy → heat', 'lb') + D.pa('724,184 724,150 488,150', 'c2') + `</g>` +
+    `<g data-v="r">` + D.pa('472,302 528,302', 'c2') + D.pa('440,236 440,288', 'c2') + D.t(600, 360, 'regenerated energy → heat', 'lb') + D.pa('724,184 724,150 488,150', 'c2') + `</g>` +
     `<g data-v="d">` + `<polyline class="fp" fill="none" points="388,150 350,150"/>` + X(368, 150) + D.t(270, 140, 'diode: no way back', 'bs') + `</g>` +
     `<g data-v="f">` + X(500, 313) + D.t(420, 380, 'DC bus over-voltage → drive trips, brakes apply, lowering stops', 'warn') + `</g>` +
     `<g data-v="a">` + D.pa('710,150 172,150', 'c2') + D.t(430, 140, 'energy returned to the switchboard (AFE)', 'lb') + D.t(200, 40, 'reverse power risk', 'warn', 'start') + D.t(200, 56, 'at low ship load → PMS', 'bs', 'start') + `</g>`,
@@ -125,7 +126,7 @@ return ETO.fig({ id: 'jrg', title: 'Where the energy goes – jacking up and jac
 return ETO.fig({ id: 'jrpd', title: 'Rack phase difference and hull level – what the jacking PLC watches', w: 860, h: 400, minw: 680,
   svg: `<path d="M170 20V250" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 5"/>` + D.t(176, 16, 'chord C (behind)', 'bs', 'start') +
     D.hs('chd', `<path class="w" d="M100 20V250M240 20V250${brace}"/>`) + D.t(92, 30, 'A', 'lb', 'end') + D.t(250, 30, 'B', 'lb', 'start') +
-    D.hs('rpd', `<path d="M88 120h24M228 146h24" stroke="#dc2626" stroke-width="4"/><path d="M112 120H300M252 146H300" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4 3"/>` + D.pa('300,133 300,122', 'fp') + D.pa('300,133 300,144', 'fp')) + D.t(308, 138, 'RPD', 'warn', 'start') +
+    D.hs('rpd', `<path d="M88 120h24M228 146h24" stroke="#dc2626" stroke-width="4"/><path d="M112 120H300M252 146H300" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4 3"/>` + D.pa('300,133 300,120', 'fp') + D.pa('300,133 300,146', 'fp')) + D.t(308, 138, 'RPD', 'warn', 'start') +
     D.hs('hull', `<rect class="blk" x="40" y="250" width="290" height="70" rx="8"/>`) + D.t(185, 300, 'hull / jack-house', 'bl') +
     `<circle class="sym" cx="100" cy="268" r="10"/><circle class="sym" cx="240" cy="268" r="10"/>` +
     D.pa('330,268 360,268 360,180 398,180', 'dash') + D.pa('330,306 380,306 380,286 398,286', 'dash') +
@@ -157,7 +158,7 @@ return ETO.fig({ id: 'jops', title: 'Jack-up operation sequence (side view, not 
     sc('s1', 180, 290, D.pa('300,250 300,300', 'c2') + D.pa('660,250 660,300', 'c2')) +
     sc('s2', 180, 330, D.t(430, 290, 'touch-down: load increase', 'lb')) +
     sc('s3', 150, 356, D.t(430, 236, 'preload · hold · watch penetration', 'lb') + D.pa('430,110 430,146', 'c2')) +
-    sc('s4', 60, 356, D.pa('720,150 720,64', 'c1') + D.t(730, 110, 'air gap', 'lb', 'start')) +
+    sc('s4', 60, 356, D.pa('720,150 720,102', '') + D.pa('720,150 720,198', '') + D.t(730, 155, 'air gap', 'lb', 'start')) +
     sc('s5', 60, 356, lk(60)) +
     sc('s6', 180, 356, D.pa('720,66 720,176', 'c2') + D.t(730, 120, 'regeneration', 'lb', 'start')) +
     sc('s7', 180, 326, jet(326) + D.pa('300,330 300,290', 'c1') + D.pa('660,330 660,290', 'c1') + D.t(430, 290, 'hull buoyancy pulls · jetting', 'lb')),

@@ -7,23 +7,27 @@
   const NOTE = '<p>General guidance only – values are typical and vary widely between units. The unit’s operations manual (jacking / preload / leg extraction procedures), site-specific assessment, maker manuals and class rules always govern.</p>';
 
   const NF1 = () => { const D = ETO.D; const vlv = (x, y, k) => D.hs(k, `<path class="sym" d="M${x - 10} ${y - 8}L${x + 10} ${y + 8}V${y - 8}L${x - 10} ${y + 8}Z"/>`);
-const cv = (x, y) => D.hs('cv', `<circle class="sym" cx="${x}" cy="${y}" r="8"/><path d="M${x - 4} ${y - 3}l4 6 4-6" fill="none" stroke="var(--accent)" stroke-width="1.8"/>`);
+const cv = (x, y, k = 'cv') => D.hs(k, `<circle class="sym" cx="${x}" cy="${y}" r="8"/><path d="M${x - 4} ${y - 3}l4 6 4-6" fill="none" stroke="var(--accent)" stroke-width="1.8"/>`);
 return ETO.fig({ id: 'jst', title: 'Jetting system – supply to the spud-can nozzles (one leg shown)', w: 860, h: 400, minw: 680,
-  svg: D.box(20, 160, 140, 44, 'Sea water supply', 'raw water / sea chest', 'sws') + D.w('160,182 186,182') + D.dot(186, 182) + D.w('186,152 186,212') + D.w('186,152 210,152') + D.w('186,212 210,212') +
+  svg: D.box(20, 90, 140, 44, 'Sea water supply', 'raw water / sea chest', 'sws') + D.pa('90,134 90,162', '') + D.box(20, 164, 140, 36, 'Strainer', '', 'stn') + D.w('160,182 186,182') + D.dot(186, 182) + D.w('186,152 186,212') + D.w('186,152 210,152') + D.w('186,212 210,212') +
     D.box(210, 130, 140, 44, 'Jetting pump 1', '', 'jp') + D.box(210, 190, 140, 44, 'Jetting pump 2', '', 'jp') +
-    D.w('350,152 376,152 376,212 350,212') + D.dot(376, 182) + D.w('376,182 400,182') +
-    D.box(400, 100, 120, 180, 'Manifold', 'valves · PT · relief', 'man') +
-    D.w('520,140 640,140 640,300') + vlv(570, 140, 'lv') + D.t(570, 126, 'top', 'bs') +
-    D.w('520,200 670,200 670,318') + vlv(570, 200, 'lv') + D.t(570, 186, 'bottom', 'bs') +
+    D.w('350,152 376,152 376,212 350,212') + cv(363, 152, 'pcv') + cv(363, 212, 'pcv') + D.dot(376, 182) + D.pa('376,182 398,182', '') +
+    D.box(400, 100, 120, 180, 'Manifold', 'isolation per leg', 'man') + D.w('440,100 440,90') + D.hs('ptx', `<circle class="sym" cx="440" cy="78" r="12"/>`) + D.t(440, 82, 'PT', 'bs') + D.w('490,100 490,92') + D.hs('rv', `<rect class="sym" x="480" y="70" width="20" height="22" rx="2"/><path d="M484 88l12-14" stroke="var(--accent)" stroke-width="1.8"/>`) + D.t(506, 84, 'relief', 'bs', 'start') +
+    D.w('520,140 640,140 640,300') + D.pa('596,140 616,140', '') + vlv(570, 140, 'lv') + D.t(570, 126, 'top', 'bs') +
+    D.w('520,200 670,200 670,318') + D.pa('596,200 616,200', '') + vlv(570, 200, 'lv') + D.t(570, 186, 'bottom', 'bs') +
     D.pa('520,256 560,256', '') + D.t(524, 274, 'to legs 2, 3 …', 'bs', 'start') +
     `<rect x="0" y="290" width="860" height="110" fill="color-mix(in srgb,#a16207 20%,var(--field))"/><path d="M0 290H860" stroke="#a16207" stroke-width="1.6"/>` + D.t(850, 284, 'seabed', 'bs', 'end') +
     D.hs('leg', `<rect x="620" y="60" width="100" height="250" fill="none" stroke="var(--mut)" stroke-width="1.6" stroke-dasharray="6 5"/>`) + D.t(730, 74, 'leg 1 (piping in chord', 'bs', 'start') + D.t(730, 88, 'or hoses on reels)', 'bs', 'start') +
     D.hs('can', `<path d="M590 330H750L730 360H610Z" fill="color-mix(in srgb,var(--accent) 22%,var(--card))" stroke="var(--accent)" stroke-width="1.8"/>`) + D.t(760, 352, 'spud-can', 'lb', 'start') +
     D.w('640,300 640,330') + cv(640, 300) + D.w('670,318 670,360') + cv(670, 318) +
-    D.hs('nz', `<path d="M640 326l-12-16M640 326l12-16" stroke="#2563eb" stroke-width="2.2"/><path d="M670 362l-12 16M670 362v20M670 362l12 16" stroke="#2563eb" stroke-width="2.2"/>`) +
+    D.hs('nz', `<path d="M640 330l-12-16M640 330l12-16" stroke="#2563eb" stroke-width="2.2"/><path d="M670 362l-12 16M670 362v20M670 362l12 16" stroke="#2563eb" stroke-width="2.2"/>`) +
     D.t(560, 316, 'top nozzles', 'bs', 'end') + D.t(560, 386, 'bottom nozzles', 'bs', 'end') + D.w('562,382 652,374', '', 'dsh'),
   keys: {
     sws: ['Sea water supply', 'Sea chest / raw water tower or submersible raw water pumps, with strainers. May share pumps with the fire main – jetting must not reduce fire main capacity below requirements.'],
+    stn: ['Suction strainer', 'Protects the pumps and nozzles from debris.'],
+    pcv: ['Pump discharge check valves', 'Where fitted: stop a running pump pushing water back through a stopped one.'],
+    ptx: ['Pressure gauge / transmitter', 'Jetting pressure indication on the header; confirm it during the test-run.'],
+    rv: ['Relief valve', 'Protects the header and leg piping from over-pressure.'],
     jp: ['Jetting pumps', 'Electric-driven centrifugal or multistage pumps (sometimes diesel); often two or more for redundancy. Heavy consumers – start via PMS.'],
     man: ['Jetting manifold', 'Main header with an isolation valve per leg, pressure gauges / transmitters and a relief valve.'],
     lv: ['Leg valves', 'Select leg and nozzle group (top / bottom). Manual, hydraulic or electric actuated, with remote position indication on larger units. Each leg usually has its own set – legs rarely come free together.'],
@@ -40,17 +44,17 @@ const sc = (k, ca, cb, extra) => `<g data-v="${k}">${leg(250, ca)}${leg(610, cb)
 return ETO.fig({ id: 'jex', title: 'Leg extraction with jetting (side view, not to scale)', w: 860, h: 400, minw: 680,
   svg: `<rect x="0" y="200" width="860" height="140" fill="color-mix(in srgb,#2563eb 12%,var(--field))"/><path d="M0 200H860" stroke="#2563eb" stroke-width="1.6"/>` + D.t(850, 194, 'sea level', 'bs', 'end') +
     `<rect x="0" y="340" width="860" height="60" fill="color-mix(in srgb,#a16207 22%,var(--field))"/><path d="M0 340H860" stroke="#a16207" stroke-width="1.6"/>` + D.t(850, 390, 'seabed', 'bs', 'end') +
-    sc('s1', 362, 362, soil(250) + soil(610) + D.pa('720,150 720,186', 'c2') + D.t(850, 120, 'jack down to draft', 'lb', 'end') + D.t(850, 136, 'buoyancy = pull-out force', 'bs', 'end')) +
+    sc('s1', 362, 362, soil(250) + soil(610) + D.pa('720,150 720,186', 'c2') + D.t(850, 136, 'jack down to draft', 'lb', 'end')) +
     sc('s2', 362, 362, soil(250) + soil(610) + bot(250) + bot(610) + D.t(430, 300, 'bottom nozzles: break suction', 'lb')) +
     sc('s3', 362, 362, soil(250) + soil(610) + bot(250) + bot(610) + top(250) + top(610) + D.t(430, 300, 'top nozzles: loosen overburden', 'lb')) +
-    sc('s4', 362, 362, bot(250) + bot(610) + top(250) + top(610) + D.pa('300,330 300,290', 'c1') + D.pa('660,330 660,290', 'c1') + D.t(430, 300, 'pull with jacking while jetting', 'lb')) +
+    sc('s4', 362, 362, bot(250) + bot(610) + top(250) + top(610) + D.pa('300,330 300,290', 'c1') + D.pa('660,330 660,290', 'c1') + D.t(430, 300, 'pull with jacking while jetting', 'lb') + D.pa('400,256 400,224', 'c3') + D.pa('460,256 460,224', 'c3') + D.t(470, 254, 'buoyancy', 'bs', 'start')) +
     sc('s5', 322, 362, bot(610) + top(610) + D.pa('300,290 300,260', 'c1') + D.t(430, 140, 'one leg frees first → loads shift, hull heel / trim', 'warn') + D.t(430, 300, 'adjust jetting and pull per leg', 'lb')) +
     sc('s6', 300, 300, D.t(430, 262, 'stop pumps · flush lines · close valves · record', 'lb')),
   steps: [
     { t: 'Jack down to draft', d: 'Enough generators online first (jetting pumps and jacking are both heavy consumers). Jack the hull down to the water to the required draft – hull buoyancy provides the main pull-out force.', show: ['s1'] },
     { t: 'Bottom nozzles', d: 'Often the bottom nozzles first, to break the suction under the cans.', show: ['s2'] },
     { t: 'Top nozzles', d: 'Top nozzles loosen and lift the soil lying on top of the cans (back-flow soil).', show: ['s3'] },
-    { t: 'Pull while jetting', d: 'Pull the legs with the jacking system while jetting; monitor leg loads, jacking motor current / brake status, pressures and hull trim / heel.', show: ['s4'] },
+    { t: 'Pull while jetting', d: 'Hull buoyancy (blue) gives the main pull-out force; pull the legs with the jacking system while jetting; monitor leg loads, jacking motor current / brake status, pressures and hull trim / heel.', show: ['s4'] },
     { t: 'Legs free one at a time', d: 'A leg that frees suddenly shifts load to the others and can heel / trim the hull. Adjust jetting and pulling per leg to keep the hull level and loads within limits.', show: ['s5'] },
     { t: 'After extraction', d: 'Continue jetting / flushing briefly, stop the pumps, flush the lines, close the valves and record times, pressures and loads.', show: ['s6'] }] }); };
   const S = [
