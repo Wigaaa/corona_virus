@@ -6,6 +6,103 @@
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only. The company’s safety management system (SMS) and cyber security plan, the class rules and the system makers’ documentation always govern. Items labelled “common practice” must be confirmed with the maker / company procedure. Never change OT network, firewall or control-system settings without authorisation and change management.</p>';
 
+  const NF1 = () => { const D = ETO.D; const cd = pts => `<polyline class="w dsh" points="${pts}"/>`;
+return ETO.fig({ id: 'czc', title: 'Zones and conduits – how the ship network is divided', w: 860, h: 470, minw: 680,
+  svg: D.box(330, 20, 200, 44, 'Shore / internet', 'untrusted (WAN)', 'wan', '', 'alt') + D.w('430,64 430,84') +
+    D.box(330, 84, 200, 44, 'Satcom link', 'VSAT · LEO · L-band', 'sat', '', 'alt') + D.w('430,128 430,150') +
+    D.box(330, 150, 200, 52, 'Ship firewall', 'default: deny all', 'fw') +
+    cd('330,164 276,164 276,126 220,126') + D.box(20, 104, 200, 44, 'Crew / welfare', 'internet only · isolated', 'crew') +
+    cd('330,190 276,190 276,198 220,198') + D.box(20, 176, 200, 44, 'Office IT', 'internet · no route to OT', 'off') +
+    D.hs('cnd', cd('530,176 640,176') + `<rect class="hit" x="530" y="166" width="110" height="20"/>`) + D.t(585, 168, 'conduit', 'bs') +
+    D.box(640, 150, 200, 52, 'DMZ / ship-shore', 'remote access · updates · export', 'dmz') + cd('740,202 740,252') +
+    D.box(640, 252, 200, 48, 'OT firewall / gateway', 'the way into OT', 'otg') + cd('640,276 530,276') +
+    D.box(330, 252, 200, 48, 'Monitoring – ICMS / IAS', 'alarm stations · historians', 'mon') + D.t(430, 234, '✕ no direct route', 'warn') +
+    cd('740,300 740,350') + D.box(640, 350, 200, 52, 'Navigation / bridge', 'ECDIS · radar · autopilot · VDR', 'nav') +
+    D.w('110,350 110,322 430,322 430,300', '', 'dsh') + D.w('310,322 310,350', '', 'dsh') + D.dot(310, 322) +
+    D.box(20, 350, 180, 52, 'Power & propulsion', 'PMS · switchboards · drives', 'pwr') + D.box(220, 350, 180, 52, 'DP control', 'controllers · operator stations', 'dp') +
+    D.box(420, 350, 190, 52, 'Safety systems', 'ESD · fire & gas', 'sfy', '', 'red') +
+    D.hs('ow', `<polyline class="ar fp" points="515,350 515,302" marker-end="url(#ah)"/><rect class="hit" x="505" y="302" width="20" height="48"/>`) + D.t(524, 332, 'one-way', 'bs', 'start') +
+    D.t(20, 432, 'Dashed line = conduit: a firewall or gateway with documented rules.', 'bs', 'start') + D.t(20, 452, 'Each control zone keeps its own redundant networks (e.g. DP network A and B).', 'bs', 'start'),
+  keys: {
+    wan: ['Shore / internet', 'Untrusted. Shore connections end in the DMZ – never directly in an OT zone.'],
+    sat: ['Satcom link', 'VSAT, LEO or L-band terminals – see the Ship Networks & Satcom guide.'],
+    fw: ['Ship firewall', 'Controls every crossing between zones: “deny all” by default, then only the specific hosts, ports and directions needed, each with a recorded reason.'],
+    crew: ['Crew / welfare', 'Crew Wi-Fi and entertainment. Internet only; fully isolated from all other zones.'],
+    off: ['Office IT', 'Master / admin PCs, e-mail, planned-maintenance software. Internet via the satcom firewall; no route to OT.'],
+    cnd: ['Conduit', 'Every link between zones is a conduit with a firewall or gateway and a documented rule set (IACS UR E26 zones and conduits).'],
+    dmz: ['DMZ / ship-shore', 'Remote-access gateway, data export server, update server – the only place where shore connections terminate.'],
+    otg: ['OT firewall / gateway', 'Controlled conduit between the DMZ and the OT zones. Common practice – confirm the actual design with the maker / drawings.'],
+    mon: ['Monitoring – ICMS / IAS', 'Reads data from the control zones; exports to shore only through the DMZ / firewall. No direct route from office or crew networks.'],
+    nav: ['Navigation / bridge', 'Separate zone; chart and update traffic via a controlled path.'],
+    pwr: ['Control – power and propulsion', 'PMS, generator and switchboard controllers, propulsion / thruster drives. Own redundant control networks; link to ICMS via a defined gateway; no direct internet.'],
+    dp: ['Control – DP', 'DP controllers, operator stations, position reference and sensor interfaces. Own redundant network; data to monitoring / logging via a controlled conduit. Cyber hardening must not reduce redundancy.'],
+    sfy: ['Safety systems', 'ESD, fire & gas, emergency shutdown logic. Ideally standalone.'],
+    ow: ['One-way / read-only link', 'At most a one-way or read-only link from the safety systems to monitoring, through a defined conduit.'] } }); };
+  const NF2 = () => { const D = ETO.D; const ap = (pts, p, c = '') => `<polyline class="ar ${c}" data-p="${p}" points="${pts}" marker-end="url(#ah)"/>`;
+return ETO.fig({ id: 'cra', title: 'Maker remote access – one controlled, logged, time-limited session', w: 860, h: 330, minw: 680,
+  svg: D.box(20, 40, 150, 50, 'Maker / service', 'ashore', 'mk', 'mk', 'alt') + ap('170,65 200,65', 'pth') +
+    D.box(200, 40, 140, 50, 'Satcom', 'internet', 'st', 'pth') + ap('340,65 370,65', 'pth') +
+    D.box(370, 40, 150, 50, 'Ship firewall', '', 'fw', 'pth') + ap('520,65 550,65', 'pth') +
+    D.box(550, 40, 150, 50, 'DMZ gateway', 'remote access', 'gw', 'pth') + ap('700,65 720,65', 'pth') +
+    D.box(720, 40, 130, 50, 'OT system', 'e.g. PMS', 'ot', 'pth') +
+    `<g data-v="off">` + D.t(590, 110, 'disabled', 'warn', 'end') + `</g><g data-v="on">` + D.t(590, 110, 'enabled · agreed time', 'lb', 'end') + `</g>` +
+    ap('95,90 95,148', 'rq') + D.box(20, 150, 180, 50, 'Request in advance', 'what · which system · when', 'rq', 'rq') +
+    ap('200,175 248,175', 'au') + D.box(250, 150, 200, 50, 'Authorise on board', 'Master / CE / ETO per SMS', 'au', 'au', 'grn') +
+    ap('450,175 600,175 600,90', 'au', 'dash') +
+    ap('650,90 650,240', 'wr', 'dash') + D.box(470, 240, 240, 50, 'Watch & record', 'who · when · system · what changed', 'wr', 'wr') +
+    D.box(720, 150, 130, 60, 'Modem / 4G', 'never on OT', 'bad', '', 'red') + `<polyline class="ar fp" points="785,150 785,90" marker-end="url(#ah)"/>` + D.t(800, 128, '✕', 'warn', 'start') +
+    `<g data-v="cl">` + D.t(590, 314, 'session closed · log kept', 'lb') + `</g>`,
+  steps: [
+    { t: 'Request', d: 'The maker requests the session in advance: purpose, which system, when and how long.', live: ['mk', 'rq'], show: ['off'] },
+    { t: 'Authorise', d: 'Authorised on board by the Master / Chief Engineer / ETO as the SMS says. Until then the remote-access path stays disabled.', live: ['au'], show: ['off'] },
+    { t: 'Open for the agreed time', d: 'The session uses the designed path only – satcom, firewall, DMZ gateway, individual account, strong authentication – and is opened for the agreed time only.', live: ['mk', 'pth'], show: ['on'] },
+    { t: 'Watch and record', d: 'Someone on board watches the session where practical and records who, when, which system and what was changed. Any change follows the same change management and testing as an on-board change – especially on PMS and DP.', live: ['mk', 'pth', 'wr'], show: ['on'] },
+    { t: 'Close', d: 'Close the session and disable the connection – not just leave it idle. Remote access is never permanent.', live: ['wr'], show: ['off', 'cl'] }],
+  keys: {
+    mk: ['Maker / service engineer', 'Works ashore and connects only through the designed path.'],
+    st: ['Satcom', 'The ship’s internet link – untrusted.'],
+    fw: ['Ship firewall', 'Lets the session through only to the DMZ gateway, only while it is authorised.'],
+    gw: ['DMZ remote-access gateway', 'Individual accounts and strong authentication; enabled for the agreed time, then disabled. Logs the session.'],
+    ot: ['OT system', 'The one system agreed for this session – e.g. PMS. No other OT system is reachable.'],
+    rq: ['Request in advance', 'Purpose, system, time window and who will connect.'],
+    au: ['Authorise on board', 'Master / Chief Engineer / ETO as the SMS says.'],
+    wr: ['Watch and record', 'Who, when, which system, what was changed. Remote changes follow normal change management and testing.'],
+    bad: ['Never: modem, 4G router or ad-hoc tools', 'No ad-hoc remote-desktop tools, no modem or 4G / satcom router on the OT network, no permanently open connection.'] } }); };
+  const NF3 = () => { const D = ETO.D; const ap = (pts, p, c = '') => `<polyline class="ar ${c}" data-p="${p}" points="${pts}" marker-end="url(#ah)"/>`;
+const X = (x, y) => `<path d="M${x - 8} ${y - 8}l16 16M${x + 8} ${y - 8}l-16 16" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>`;
+return ETO.fig({ id: 'cin', title: 'Cyber incident on board – safe, isolate, record, report, recover', w: 860, h: 370, minw: 680,
+  svg: D.box(20, 30, 150, 48, 'Shore / internet', '', 'sh') + D.w('170,54 230,54', '', 'dsh') +
+    D.box(230, 30, 160, 48, 'Firewall / DMZ', '', 'fw') + D.w('390,54 470,54', '', 'dsh') +
+    D.box(470, 30, 170, 48, 'OT monitoring', 'ICMS / IAS', 'mon') + D.w('310,78 310,130', '', 'dsh') +
+    D.box(230, 130, 160, 48, 'Office PC', 'infected', 'pc', '', 'red') +
+    D.w('555,78 555,130', 'ct', 'dsh') + D.box(470, 130, 170, 48, 'Critical control', 'PMS · DP · propulsion', 'crit', 'ct') +
+    D.w('640,154 700,154', 'loc') + D.box(700, 130, 140, 48, 'Local / back-up', 'manual · standby', 'loc', 'loc', 'alt') +
+    `<g data-v="x">` + X(200, 54) + X(430, 54) + X(310, 104) + `</g>` +
+    `<g data-v="s">` + D.t(770, 198, 'safe mode', 'lb') + `</g>` +
+    ap('310,178 310,226 95,226 95,258', 'rp', 'dash') + D.t(200, 220, 'alert', 'bs') +
+    D.box(20, 260, 150, 52, 'Recognise & report', 'OOW · DPO · CE · Master', 'rp', 'rp') + D.pa('170,286 200,286') +
+    D.box(200, 260, 150, 52, 'Record', 'timeline · photos · actions', 'rc', 'rc') + D.pa('350,286 380,286') +
+    D.box(380, 260, 160, 52, 'Report ashore', 'company DPA · maker', 'ra', 'ra') + D.pa('540,286 570,286') +
+    D.box(570, 260, 270, 52, 'Recover', 'known-good backup · reconnect one by one', 'rv', 'rv', 'grn') +
+    D.t(20, 350, 'Do not power-cycle blindly – isolate the network first and keep the evidence.', 'warn', 'start'),
+  steps: [
+    { t: 'Recognise and report', d: 'Tell the OOW / DPO / Chief Engineer / Master immediately. Is anything safety-critical affected – propulsion, DP, power, steering, ESD / F&G, navigation?', live: ['rp'] },
+    { t: 'Make safe', d: 'Put affected critical functions into a safe mode: manual / local control, independent back-up systems, standby generators, DP to a safe operating mode or stop the operation per the DP operations manual and the Master’s decision.', live: ['loc'], show: ['s'] },
+    { t: 'Isolate', d: 'Disconnect the affected zone from the others and from shore – open the conduits (remote-access gateway, satcom link to OT, the infected PC’s network cable) in a controlled way that does not drop a running critical process.', live: ['loc', 'ct'], show: ['x', 's'] },
+    { t: 'Record – do not power-cycle blindly', d: 'A reboot can destroy evidence and may not come back up. Record the timeline, symptoms, photos of screens, what was disconnected and who did what.', live: ['rc'], show: ['x', 's'] },
+    { t: 'Report', d: 'Report per SMS to the company (DPA / designated cyber contact) and the maker; external reporting as required by the company procedure.', live: ['ra'], show: ['x', 's'] },
+    { t: 'Recover', d: 'Recover only from known-good backups or maker media after the cause is removed. Change exposed passwords, test functions before return to service, reconnect zones one at a time and monitor.', live: ['rv', 'ct'] }],
+  keys: {
+    sh: ['Shore / internet', 'Disconnect the link to OT if the infection could spread or be controlled from outside.'],
+    fw: ['Firewall / DMZ', 'Where conduits are opened (disconnected) in a controlled way.'],
+    mon: ['OT monitoring', 'Watch for spread to other zones.'],
+    pc: ['Infected device', 'Example: an office PC. Isolate its network cable – do not power it off blindly.'],
+    crit: ['Critical control', 'PMS, DP, propulsion. Keep the running process safe – do not drop it while isolating.'],
+    loc: ['Local / back-up control', 'Manual or local control, independent back-up systems, standby generators.'],
+    rp: ['Recognise and report', 'Treat unexplained OT behaviour as a possible technical fault and a possible cyber event.'],
+    rc: ['Record', 'Timeline, symptoms, screenshots or photos, what was disconnected, who did what.'],
+    ra: ['Report ashore', 'Company DPA / designated cyber contact and the maker; external reporting per company procedure.'],
+    rv: ['Recover', 'Known-good backups or maker media; change exposed passwords; test before return to service (for DP and PMS per FMEA, company procedure and class); reconnect zones one at a time; update the risk assessment.'] } }); };
   const S = [
     ['overview', '🔐', 'Overview & IT vs OT', () =>
       `<p>Modern ships and offshore units are full of <b>computer-based systems (CBS)</b>: power management (PMS), dynamic positioning (DP), integrated control and monitoring (ICMS / IAS), ESD and fire &amp; gas, propulsion and thruster drives, navigation, cargo and ballast control, and the office, crew-welfare and satcom networks. A cyber incident on board is not just “an IT problem” – it can stop a generator, freeze a DP console or disable alarms. This guide is the practical ETO view: what the rules expect, how the network should be built, and what to do on board day to day and when something goes wrong.</p>` +
@@ -74,7 +171,7 @@
         ['DMZ / ship-shore', 'Remote-access gateway, data export server, update server', 'The only place where shore connections terminate'],
         ['Office IT', 'Master / admin PCs, e-mail, PMS-planned-maintenance software', 'Internet via satcom firewall; no route to OT'],
         ['Crew / welfare', 'Crew Wi-Fi, entertainment', 'Internet only; fully isolated from all other zones']]) +
-      H('Practical rules') + L([
+      NF1() + H('Practical rules') + L([
         'Every link between zones is a <b>conduit with a firewall or gateway</b> and a documented rule set: “deny all” by default, then only the specific hosts, ports and directions needed.',
         'No <b>dual-homed PCs</b> (one PC with one NIC on IT and one on OT) and no “temporary” cables patched between networks.',
         'Keep <b>unused switch ports disabled</b> or physically blocked, and network cabinets locked.',
@@ -96,7 +193,7 @@
         'Use the designed remote-access path (DMZ / gateway, individual accounts, strong authentication) – never ad-hoc remote-desktop tools or a modem on the OT network.',
         'Someone on board watches the session where practical and records what was done (who, when, which system, what was changed).',
         'Any change made remotely follows the same change management and testing as an on-board change – especially on PMS and DP.']) +
-      H('User accounts & passwords') + L([
+      NF2() + H('User accounts & passwords') + L([
         'Change <b>default passwords</b> on switches, firewalls, controllers and operator stations at commissioning; keep them in the company-approved password store, not on a label on the console.',
         '<b>Individual accounts</b> where the system supports it; separate operator, engineer and administrator levels (least privilege).',
         'Remove or disable accounts of people who have left the vessel and temporary maker accounts after use.',
@@ -135,7 +232,7 @@
         '<b>Do not power-cycle blindly</b>: a reboot can destroy evidence (memory, logs) and may not come back up. Isolate the network first; restart only when needed for safety or agreed with company / maker.',
         '<b>Record</b>: time line, symptoms, screenshots / photos of screens, what was disconnected, who did what.',
         '<b>Report</b> per SMS to the company (DPA / designated cyber contact) and the maker; external reporting (flag, class, authorities) as required by the company procedure.']) +
-      H('Recovery') + L([
+      NF3() + H('Recovery') + L([
         'Recover only from known-good backups or maker-supplied media, after the cause is understood and removed.',
         'Change passwords that may have been exposed; check other systems for the same infection path (e.g. the same USB stick).',
         'Test functions before return to service – for DP and PMS the appropriate tests / trials per FMEA, company procedure and class.',
