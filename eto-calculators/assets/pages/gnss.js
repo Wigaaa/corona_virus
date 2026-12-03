@@ -6,6 +6,106 @@
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only. SOLAS Chapter V as amended, the flag State, the classification society, the equipment type approval and the makers’ manuals always govern. Values labelled “common practice” must be confirmed with the maker / company procedure.</p>';
 
+  const NF1 = () => { const D = ETO.D; const sat = (x, y, c = 'sym') => `<rect class="${c}" x="${x - 7}" y="${y - 6}" width="14" height="12" rx="2"/><rect class="${c}" x="${x - 24}" y="${y - 4}" width="14" height="8"/><rect class="${c}" x="${x + 10}" y="${y - 4}" width="14" height="8"/>`;
+const ant = (x, y) => `<path class="sym" d="M${x - 16} ${y}a16 13 0 0 1 32 0z"/><line x1="${x}" y1="${y}" x2="${x}" y2="${y + 12}" stroke="currentColor" stroke-width="3"/>`;
+
+const sx = [230, 330, 430, 530];
+return ETO.fig({ id: 'gsys', title: 'GNSS – satellites, augmentation and outputs', w: 860, h: 350, minw: 660,
+  svg: D.hs('sat', sx.map(x => sat(x, 50)).join('') + `<rect class="hit" x="200" y="30" width="360" height="40"/>`) + D.t(380, 26, 'GPS · GLONASS · Galileo · BeiDou', 'lb') +
+    sx.map(x => `<line class="ar dash" x1="${x}" y1="60" x2="${410 + (x - 380) / 10}" y2="190"/>`).join('') +
+    D.hs('sbas', sat(720, 50, 'blk alt')) + D.t(720, 26, 'SBAS (geostationary)', 'lb') + D.t(730, 88, 'corrections + integrity', 'bs') +
+    `<line class="ar dash c3" x1="704" y1="62" x2="428" y2="192"/>` +
+    D.hs('ant', ant(410, 206) + `<rect class="hit" x="390" y="186" width="40" height="34"/>`) + D.t(436, 204, 'antenna', 'bs', 'start') + D.w('410,218 410,272') +
+    D.box(330, 272, 160, 50, 'GNSS receiver', 'multi-constellation', 'rx') +
+    D.pa('330,297 262,297') + D.box(40, 272, 220, 50, 'ECDIS · AIS · VDR · others', 'position · fix quality · UTC time', 'out') +
+    D.box(560, 272, 150, 50, 'Beacon receiver', 'or combined antenna', 'bcn', '', 'alt') + D.pa('560,297 492,297') + D.t(526, 288, 'corrections', 'bs') +
+    D.box(720, 170, 125, 50, 'Reference stn.', 'shore – DGNSS', 'ref', '', 'alt') +
+    `<line class="ar dash c2" x1="720" y1="195" x2="635" y2="195"/>` + `<polyline class="ar dash c2" points="635,195 635,270" marker-end="url(#ah)"/>` + D.t(642, 236, 'MF radiobeacon', 'bs', 'start'),
+  keys: {
+    sat: ['GNSS satellites', 'GPS (USA), GLONASS (Russia), Galileo (EU) and BeiDou (China). Modern receivers track several constellations at once – check which ones are enabled.'],
+    sbas: ['SBAS', 'Satellite-based augmentation (e.g. WAAS, EGNOS, MSAS, GAGAN): corrections and integrity from geostationary satellites on the GNSS frequency – no extra antenna. Coverage is regional.'],
+    ant: ['GNSS antenna', 'Usually active (built-in amplifier), powered with DC through the coax.'],
+    rx: ['GNSS receiver', 'Computes position, SOG / COG and time; applies corrections when set to use them and shows differential / autonomous status. RAIM checks the satellite measurements against each other. Output datum WGS 84.'],
+    out: ['Users', 'Position with fix quality / mode (no fix, autonomous, differential, estimated) must be passed on to ECDIS and AIS. UTC time is often used for bridge clocks, VDR and GMDSS.'],
+    bcn: ['Beacon receiver', 'Receives DGNSS corrections from MF radiobeacons. A wrong or distant station gives poorer corrections; some services have been reduced or withdrawn – check current lists of radio signals.'],
+    ref: ['Shore reference station', 'Compares its known position with GNSS and broadcasts corrections.'] } }); };
+  const NF2 = () => { const D = ETO.D; const sat = (x, y, c = 'sym') => `<rect class="${c}" x="${x - 7}" y="${y - 6}" width="14" height="12" rx="2"/><rect class="${c}" x="${x - 24}" y="${y - 4}" width="14" height="8"/><rect class="${c}" x="${x + 10}" y="${y - 4}" width="14" height="8"/>`;
+const ant = (x, y) => `<path class="sym" d="M${x - 16} ${y}a16 13 0 0 1 32 0z"/><line x1="${x}" y1="${y}" x2="${x}" y2="${y + 12}" stroke="currentColor" stroke-width="3"/>`;
+
+const sky = (cx, pts, blk) => `<circle cx="${cx}" cy="130" r="90" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="${cx}" cy="130" r="45" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity=".6"/>` + (blk || '') + pts.map(p => `<circle cx="${cx + p[0]}" cy="${130 + p[1]}" r="8" class="sym"/>`).join('') + `<circle cx="${cx}" cy="130" r="4" fill="currentColor"/>`;
+return ETO.fig({ id: 'hdop', title: 'Satellite geometry and HDOP (qualitative)', w: 760, h: 290, minw: 560,
+  svg: D.hs('good', sky(190, [[0, -70], [66, -20], [40, 62], [-50, 55], [-68, -30], [10, 20]]) + `<rect class="hit" x="100" y="40" width="180" height="180"/>`) +
+    D.t(190, 32, 'N', 'zn') + D.t(190, 248, 'Spread round the sky', 'lb') + D.t(190, 266, 'low HDOP – good', 'bs') +
+    D.hs('bad', sky(560, [[40, -60], [60, -40], [70, -15], [28, -38]], `<path d="M560 130L470 130A90 90 0 0 0 560 220Z" fill="color-mix(in srgb,#dc2626 16%,transparent)" stroke="#dc2626" stroke-dasharray="5 4"/>`) + `<rect class="hit" x="470" y="40" width="180" height="180"/>`) +
+    D.t(560, 32, 'N', 'zn') + D.t(500, 196, 'blocked', 'warn') + D.t(560, 248, 'Bunched in one part', 'lb') + D.t(560, 266, 'high HDOP – poorer accuracy', 'bs') +
+    D.t(375, 120, 'sky plot', 'bs') + D.t(375, 136, '(seen from above)', 'bs'),
+  keys: {
+    good: ['Good geometry', 'Satellites spread round the sky give a low HDOP and a better position.'],
+    bad: ['Poor geometry', 'Satellites bunched in one part of the sky give a high HDOP – poorer accuracy even with several satellites. Masts, funnels, cranes and cargo blocking part of the sky raise HDOP: a siting issue, not a receiver fault.'] } }); };
+  const NF3 = () => { const D = ETO.D; const sat = (x, y, c = 'sym') => `<rect class="${c}" x="${x - 7}" y="${y - 6}" width="14" height="12" rx="2"/><rect class="${c}" x="${x - 24}" y="${y - 4}" width="14" height="8"/><rect class="${c}" x="${x + 10}" y="${y - 4}" width="14" height="8"/>`;
+const ant = (x, y) => `<path class="sym" d="M${x - 16} ${y}a16 13 0 0 1 32 0z"/><line x1="${x}" y1="${y}" x2="${x}" y2="${y + 12}" stroke="currentColor" stroke-width="3"/>`;
+
+return ETO.fig({ id: 'gant', title: 'GNSS antenna siting and cabling', w: 820, h: 410, minw: 640,
+  svg: `<line x1="20" y1="380" x2="800" y2="380" stroke="currentColor" stroke-width="2"/>` +
+    D.hs('wh', `<rect class="blk" x="60" y="250" width="320" height="130" rx="6"/>`) + D.t(330, 372, 'wheelhouse', 'bs') +
+    D.hs('mast', `<rect x="196" y="100" width="8" height="150" fill="currentColor" opacity=".55"/>`) +
+    D.hs('ant', ant(200, 86)) + D.t(60, 96, 'GNSS antenna', 'lb', 'start') +
+    D.hs('sky', `<polyline class="crv c1 dsh" style="stroke-width:2" points="40,60 200,80 360,60"/><polyline class="hitp" points="40,60 200,80 360,60"/>`) + D.t(380, 46, 'clear sky view down to low elevation', 'bs', 'end') +
+    D.hs('rad', `<rect class="sym" x="150" y="160" width="100" height="10" rx="4"/><path d="M250 165L470 135V195Z" fill="color-mix(in srgb,#dc2626 14%,transparent)" stroke="#dc2626" stroke-dasharray="5 4"/>`) + D.t(360, 222, 'radar beam – keep out', 'warn') +
+    D.hs('vsat', `<path class="sym" d="M560 230a34 34 0 0 1 68 0z"/><rect class="sym" x="586" y="230" width="16" height="150"/>`) + D.t(594, 196, 'satcom dome', 'lb') +
+    D.hs('hf', `<line x1="720" y1="40" x2="720" y2="380" stroke="currentColor" stroke-width="3"/>`) + D.t(728, 50, 'HF whip', 'lb', 'start') +
+    D.hs('sep', `<line class="ar" x1="232" y1="100" x2="552" y2="218" marker-end="url(#ah)" marker-start="url(#ah)"/><line class="ar" x1="232" y1="92" x2="712" y2="92" marker-end="url(#ah)" marker-start="url(#ah)"/>`) + D.t(470, 86, 'maker’s minimum separation', 'bs') + D.t(506, 180, 'separation', 'bs', 'start') +
+    D.hs('coax', `<path class="w" d="M208 98C224 104 224 118 208 122V250"/><rect class="hit" x="200" y="96" width="26" height="154"/>`) +
+    D.hs('con', `<rect x="203" y="124" width="10" height="12" rx="2" fill="#d97706"/>`) + D.t(160, 132, 'sealed connector', 'bs', 'end') + D.t(160, 112, 'drip loop', 'bs', 'end') +
+    D.w('208,250 208,300') + D.box(130, 300, 150, 48, 'GNSS receiver', 'DC up the coax', 'rx'),
+  keys: {
+    ant: ['GNSS antenna', 'Highest clear position, rigidly mounted. Record its position relative to the conning position / reference point – ECDIS and AIS need the offsets. For GNSS compasses the antenna baseline and alignment to the centre line are critical.'],
+    sky: ['Sky view', 'Clear view of the sky down to low elevation all round. Masts, funnels and large structures shadow the antenna; nearby structures and the sea cause reflections (multipath).'],
+    mast: ['Mast', 'Vibration and a loose mast top give noisy positions.'],
+    wh: ['Wheelhouse', 'Receiver and displays inside.'],
+    rad: ['Radar scanner and beam', 'Keep the GNSS antenna out of the radar beam.'],
+    vsat: ['Satcom antenna', 'VSAT / Inmarsat / L-band – keep the maker’s minimum separation.'],
+    hf: ['HF whip', 'Keep the maker’s minimum separation from HF transmitting aerials.'],
+    sep: ['Minimum separation', 'Follow the separation distances in the makers’ installation manuals – they are not the same for every antenna.'],
+    coax: ['Coax cable', 'Loss rises with length and frequency – use the cable type and maximum length allowed by the maker; avoid sharp bends and crushed cable. Add a drip loop.'],
+    con: ['Outdoor connector', 'Water ingress is the commonest fault: correct connector, self-amalgamating tape plus outer protection.'],
+    rx: ['Receiver', 'Feeds DC to the active antenna through the coax. With a splitter only one receiver may pass DC (the others DC-blocked), per maker. Lightning / surge protection and bonding per maker.'] } }); };
+  const NF4 = () => { const D = ETO.D; const sat = (x, y, c = 'sym') => `<rect class="${c}" x="${x - 7}" y="${y - 6}" width="14" height="12" rx="2"/><rect class="${c}" x="${x - 24}" y="${y - 4}" width="14" height="8"/><rect class="${c}" x="${x + 10}" y="${y - 4}" width="14" height="8"/>`;
+const ant = (x, y) => `<path class="sym" d="M${x - 16} ${y}a16 13 0 0 1 32 0z"/><line x1="${x}" y1="${y}" x2="${x}" y2="${y + 12}" stroke="currentColor" stroke-width="3"/>`;
+
+const chk = [['Radar', 'range & bearing', 'cr'], ['Echo sounder', 'depth vs chart', 'ce'], ['Gyro', 'heading vs COG', 'cg'], ['Log', 'speed vs SOG', 'cl']];
+const ship = (x, y, c) => `<path d="M${x} ${y - 12}l7 10v12h-14v-12z" style="fill:${c};stroke:${c}"/>`;
+return ETO.fig({ id: 'gjam', title: 'Normal, jammed and spoofed GNSS', w: 860, h: 360, minw: 680,
+  svg: D.hs('sat', [70, 160, 250].map(x => sat(x, 40)).join('')) +
+    [70, 160, 250].map(x => `<line class="ar dash" data-p="sig" x1="${x}" y1="50" x2="${200 + (x - 160) / 8}" y2="140"/>`).join('') +
+    D.hs('ant', ant(200, 156)) + D.w('200,168 200,190', 'rx') + D.box(120, 190, 160, 48, 'GNSS receiver', '', 'rx', 'rx') +
+    `<polyline class="ar" data-p="rx" points="280,214 548,214" marker-end="url(#ah)"/>` + D.t(414, 206, 'position', 'bs') +
+    `<g data-v="j">` + D.hs('jam', `<path d="M400 120l-10 40h20z" fill="#dc2626"/><path d="M386 108a20 20 0 0 1 28 0M378 98a32 32 0 0 1 44 0" fill="none" stroke="#dc2626" stroke-width="2.4"/>`) + D.t(424, 150, 'jammer – noise', 'warn', 'start') + `<path class="fp" style="fill:none;stroke-width:2.4" d="M390 128C330 120 270 140 222 152"/>` + `</g>` +
+    `<g data-v="s x">` + D.hs('spf', sat(400, 112, 'blk red')) + D.t(400, 140, 'spoofer – false signals', 'warn') + `<path class="fp" style="fill:none;stroke-width:2.4" d="M380 118C320 126 270 140 222 152"/>` + `</g>` +
+    D.hs('ecd', `<rect class="blk" x="550" y="30" width="290" height="210" rx="8"/><path d="M700 30H840V150C800 140 760 110 740 90S700 60 700 30Z" style="fill:color-mix(in srgb,#d97706 22%,var(--card));stroke:#d97706"/>`) + D.t(560, 52, 'ECDIS', 'zn', 'start') + D.t(790, 60, 'land', 'bs') +
+    `<g data-v="n">` + ship(640, 180, '#16a34a') + D.t(660, 186, 'GNSS fix correct', 'lb', 'start') + `</g>` +
+    `<g data-v="j">` + ship(640, 180, '#94a3b8') + D.t(660, 186, 'NO FIX – alarm', 'warn', 'start') + `</g>` +
+    `<g data-v="s x">` + ship(640, 180, 'none') + `<path d="M640 168l7 10v12h-14v-12z" fill="none" stroke="currentColor" stroke-dasharray="3 3"/>` + D.t(654, 200, 'true position', 'bs', 'start') + ship(780, 104, '#dc2626') + D.t(770, 130, '“valid” fix – wrong', 'warn', 'end') + `</g>` +
+    `<g data-v="x">` + `<circle cx="740" cy="50" r="5" fill="currentColor"/><line class="ar c3" x1="740" y1="50" x2="650" y2="166" marker-end="url(#ah)"/>` + D.t(686, 100, 'radar range / bearing', 'bs', 'end') + `</g>` +
+    chk.map((c, i) => D.box(20 + i * 130, 290, 120, 48, c[0], c[1], c[2], 'chk')).join('') +
+    `<polyline class="ar" data-p="chk" points="540,314 588,314" marker-end="url(#ah)"/>` + D.box(590, 290, 150, 48, 'OOW / Master', 'informed · report', 'oow', 'chk', 'grn') + D.t(20, 278, 'CROSS-CHECKS', 'zn', 'start'),
+  steps: [
+    { t: 'Normal', d: 'The receiver tracks the real satellites; the position on ECDIS agrees with radar, depth, heading and log.', live: ['sig', 'rx'], show: ['n'] },
+    { t: 'Jamming', d: 'Interference overpowers the very weak satellite signals: signal-to-noise falls, the fix is lost and “no position” alarms come up – often on several receivers at once. First check the source is not on board (a faulty or new transmitter near the antenna).', live: [], show: ['j'] },
+    { t: 'Spoofing', d: 'False signals give a fix that looks valid but is wrong: position jumps (inland, at an airport), sudden SOG / COG or time jumps, AIS targets clustering. Everything using GNSS – AIS, ECDIS, GNSS compass, gyro corrections, DP, VDR – is affected together.', live: ['rx'], show: ['s'] },
+    { t: 'Cross-check and act', d: 'Compare with radar ranges / bearings, echo sounder against the chart, gyro heading against COG and log speed against SOG. Inform the OOW / Master, navigate by radar, visual and dead reckoning, report and record the event; afterwards check recovery and time.', live: ['chk'], show: ['x'] }],
+  keys: {
+    sat: ['GNSS satellites', 'Signals arrive at very low power – easy to overpower.'],
+    ant: ['Antenna', 'Picks up the real signals – and any interference or false signals.'],
+    rx: ['GNSS receiver', 'RAIM integrity monitoring helps, but a good spoofer can still produce a “valid” fix.'],
+    jam: ['Jammer', 'Accidental (faulty onboard equipment, nearby transmitters) or deliberate.'],
+    spf: ['Spoofer', 'Transmits false GNSS-like signals so the receiver computes a wrong position or time.'],
+    ecd: ['ECDIS', 'Wrong or lost own-ship position and route-monitoring alarms.'],
+    cr: ['Radar', 'Ranges and bearings of charted objects give an independent position.'],
+    ce: ['Echo sounder', 'Measured depth against the charted depth.'],
+    cg: ['Gyro', 'Heading against GNSS COG.'],
+    cl: ['Speed log', 'Log speed against GNSS SOG.'],
+    oow: ['OOW / Master', 'Must be informed; report interference per flag / company procedure.'] } }); };
   const S = [
     ['overview', '🛰️', 'Overview', () =>
       `<p>A <b>GNSS receiver</b> measures ranges to satellites and computes position, velocity (speed and course over ground, SOG / COG) and very accurate <b>time</b>. On most ships it is the primary position source for ECDIS, AIS, GMDSS equipment, the VDR and many other systems. The navigating officers use the position; the <b>ETO</b> normally looks after the receivers, antennas, cables, set-up, interfaces and power supplies.</p>` +
@@ -36,7 +136,7 @@
     ],
     ['systems', '🌐', 'Constellations & augmentation', () =>
       `<p>Ships use <b>GPS</b> (USA), <b>GLONASS</b> (Russia), <b>Galileo</b> (EU) and <b>BeiDou</b> (China). Modern receivers track several constellations at once.</p>` +
-      H('Key concepts') + TB(['Concept', 'What it means for the ETO'], [
+      NF1() + H('Key concepts') + TB(['Concept', 'What it means for the ETO'], [
         ['Multi-constellation', 'More satellites in view gives better geometry, availability and integrity; check which constellations are enabled in the receiver set-up'],
         ['DGNSS (beacon)', 'Corrections from shore reference stations broadcast on MF radiobeacons, received by a beacon receiver or combined antenna; some administrations have reduced or withdrawn beacon services – check current lists of radio signals'],
         ['SBAS', 'Satellite-based augmentation (e.g. WAAS, EGNOS, MSAS, GAGAN) broadcasts corrections and integrity from geostationary satellites on the GNSS frequency – no extra antenna'],
@@ -50,7 +150,7 @@
         'When corrections are lost the receiver normally falls back to autonomous mode with an indication – not an error in itself, but it must be visible.',
         'A beacon receiver needs the right station (automatic or manual selection); a wrong or distant station gives poorer corrections.',
         'SBAS coverage is regional – outside a service area SBAS mode adds nothing.']) +
-      H('HDOP in practice') + L([
+      NF2() + H('HDOP in practice') + L([
         'HDOP depends on <b>geometry</b>: satellites spread round the sky give low HDOP; satellites bunched in one part of the sky give high HDOP.',
         'Masts, funnels, cranes and cargo can block part of the sky and raise HDOP – a siting issue, not a receiver fault.',
         'HDOP and position-loss alarm limits are set in the receiver / ECDIS per maker and company procedure.']) + NOTE
@@ -62,7 +162,7 @@
         'Mount rigidly – vibration and a loose mast top give noisy positions. For GNSS compasses the antenna baseline and alignment to the ship’s centre line are critical.',
         'Record the antenna position relative to the conning position / reference point – ECDIS and AIS need these offsets (AIS internal and external antenna positions).',
         'Reflections from nearby structures and the sea (<b>multipath</b>) degrade accuracy – higher, clearer positions are better.']) +
-      H('Cables and connectors') + L([
+      NF3() + H('Cables and connectors') + L([
         'Most antennas are <b>active</b> (built-in low-noise amplifier) and are powered with DC <b>through the coax</b>; a short or open cable shows as “antenna fault” or “no satellites”.',
         'Coax loss rises with length and frequency – use the cable type and maximum length allowed by the maker; avoid sharp bends and crushed cable.',
         'Water ingress in outdoor connectors is the commonest fault: use correct connectors, seal with self-amalgamating tape (and outer protection), add drip loops.',
@@ -76,7 +176,7 @@
     ],
     ['jam', '⚠️', 'Jamming & spoofing', () =>
       `<p>GNSS signals arrive at very low power, so they are easy to overpower. Interference may be accidental (faulty onboard equipment, nearby transmitters) or deliberate.</p>` +
-      H('Recognising it') + L([
+      NF4() + H('Recognising it') + L([
         '<b>Jamming</b> (interference) causes loss of fix, falling signal-to-noise, “no position” alarms – often on several receivers at once.',
         '<b>Spoofing</b> (false signals) is more dangerous: the receiver keeps a “valid” fix that is wrong – position jumps, ship shown inland or at an airport, sudden SOG/COG changes, time jumps, AIS targets all clustering.',
         'A GNSS compass or anything else that uses GNSS (time, heading, SOG) is affected at the same time.']) +

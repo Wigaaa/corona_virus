@@ -6,6 +6,56 @@
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only. SOLAS Chapter V as amended, the flag State, the classification society, the equipment type approval and the makers’ manuals always govern. Values labelled “common practice” must be confirmed with the maker / company procedure.</p>';
 
+  const NF1 = () => { const D = ETO.D; return ETO.fig({ id: 'slt', title: 'EM log and Doppler log – how they measure', w: 860, h: 330, minw: 680,
+  svg: D.t(215, 24, 'EM LOG', 'zn') + D.t(645, 24, 'DOPPLER LOG', 'zn') + `<line x1="430" y1="14" x2="430" y2="320" stroke="currentColor" stroke-dasharray="4 6" opacity=".45"/>` +
+    D.t(400, 52, 'ship →', 'bs', 'end') + D.t(830, 52, 'ship →', 'bs', 'end') +
+    D.hs('hull1', `<line x1="30" y1="90" x2="400" y2="90" stroke="currentColor" stroke-width="5"/>`) + D.t(40, 82, 'hull', 'bs', 'start') +
+    D.hs('fld', `<path d="M175 92a40 34 0 0 0 80 0M150 92a65 60 0 0 0 130 0" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5 4"/>`) + D.t(300, 150, 'magnetic field', 'bs', 'start') +
+    D.hs('sen', `<rect class="sym" x="195" y="82" width="40" height="12" rx="3"/>`) +
+    D.hs('el', `<circle cx="200" cy="96" r="4" fill="#d97706"/><circle cx="230" cy="96" r="4" fill="#d97706"/>`) + D.t(140, 108, 'electrodes', 'bs', 'end') +
+    D.w('215,82 215,70') + D.box(150, 30, 130, 40, 'Signal unit', 'voltage ∝ speed', 'su') +
+    D.hs('flow', [200, 240, 280].map(y => `<line class="ar" x1="360" y1="${y}" x2="80" y2="${y}" marker-end="url(#ah)"/>`).join('')) + D.t(220, 300, 'water flows past the hull → STW', 'bs') +
+    D.hs('hull2', `<line x1="460" y1="90" x2="830" y2="90" stroke="currentColor" stroke-width="5"/>`) +
+    D.hs('tdr', `<path class="sym" d="M625 90h40l-8 12h-24z"/>`) + D.w('645,90 645,70') + D.box(570, 30, 150, 40, 'Processor', 'Doppler shift → speed', 'pr') +
+    D.hs('fwd', `<line class="crv c3" style="stroke-width:2.4" x1="652" y1="102" x2="780" y2="276"/><line class="hitp" x1="652" y1="102" x2="780" y2="276"/>`) + D.t(742, 200, 'forward beam', 'lb', 'start') + D.t(742, 216, 'echo: higher f', 'bs', 'start') +
+    D.hs('aft', `<line class="crv c3" style="stroke-width:2.4" x1="638" y1="102" x2="510" y2="276"/><line class="hitp" x1="638" y1="102" x2="510" y2="276"/>`) + D.t(548, 200, 'aft beam', 'lb', 'end') + D.t(548, 216, 'echo: lower f', 'bs', 'end') +
+    D.hs('wl', `<rect x="460" y="150" width="370" height="26" style="fill:color-mix(in srgb,#2563eb 10%,transparent);stroke:#2563eb;stroke-dasharray:4 4"/>`) + D.t(712, 168, 'water layer → STW', 'bs', 'start') +
+    D.hs('sb', `<path d="M460 286q30-10 60 0t60 0 60 0 60 0 60 0 60 0 10 0" fill="none" stroke="#d97706" stroke-width="3"/>`) + D.t(645, 314, 'seabed → bottom track (SOG, within range)', 'bs'),
+  keys: {
+    hull1: ['Hull', 'The EM sensor is flush in the hull or a retractable rodmeter through a sea valve.'],
+    sen: ['EM sensor (coil)', 'A coil creates a magnetic field in the water close to the hull.'],
+    fld: ['Magnetic field', 'Only water very close to the hull (boundary layer) is measured – calibration for the hull form and sensor position is essential.'],
+    el: ['Electrodes', 'Moving seawater induces a small voltage between them, proportional to speed (Faraday’s law). Fouling, air bubbles, paint or fresh water reduce accuracy.'],
+    su: ['Signal unit', 'Converts the electrode voltage to STW – normally fore-and-aft only (some sensors have a second electrode pair).'],
+    flow: ['Water flow', 'Relative to the ship – so an EM log gives speed through the water (STW).'],
+    hull2: ['Hull', 'Transducer in the hull, behind a window or in a tank (per maker).'],
+    tdr: ['Doppler transducer', 'Transmits acoustic beams downwards at an angle.'],
+    pr: ['Processor', 'Converts the frequency shift to speed, compensated for the speed of sound (e.g. temperature sensor – per maker). Indicates water or bottom track.'],
+    fwd: ['Forward beam', 'Echo returns at a higher frequency when the ship moves forward.'],
+    aft: ['Aft beam', 'Echo returns at a lower frequency. Fore and aft beams (and port / starboard on dual-axis units) reduce pitch and roll errors.'],
+    wl: ['Water track', 'Echoes from a water layer below the hull give STW.'],
+    sb: ['Bottom track', 'Echoes from the seabed give SOG – only while the depth is within the maker’s bottom-track range. Independent of GNSS.'] } }); };
+  const NF2 = () => { const D = ETO.D; const ship = `<path d="M90 236l9 14v22h-18v-22z" class="sym"/>`;
+return ETO.fig({ id: 'sog', title: 'STW, current and SOG – and what dual-axis adds', w: 820, h: 350, minw: 640,
+  svg: `<line x1="40" y1="70" x2="40" y2="34" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/>` + D.t(40, 26, 'N', 'zn') +
+    D.hs('own', ship) +
+    D.hs('stw', `<line class="crv c3" x1="90" y1="260" x2="228" y2="144" marker-end="url(#ah)"/><line class="hitp" x1="90" y1="260" x2="228" y2="144"/>`) + D.t(150, 186, 'heading + STW', 'lb', 'end') +
+    D.hs('cur', `<line class="crv c2" x1="228" y1="144" x2="262" y2="226" marker-end="url(#ah)"/><line class="hitp" x1="228" y1="144" x2="262" y2="226"/>`) + D.t(252, 166, 'current / tidal stream', 'lb', 'start') +
+    D.hs('sg', `<line class="crv c1" x1="90" y1="260" x2="258" y2="230" marker-end="url(#ah)"/><line class="hitp" x1="90" y1="260" x2="258" y2="230"/>`) + D.t(176, 268, 'COG + SOG', 'lb') +
+    D.t(30, 306, 'Sea-stabilised radar / ARPA, dead reckoning: heading + STW', 'bs', 'start') + D.t(30, 326, 'Ground-stabilised display, ECDIS track, ETA: COG + SOG', 'bs', 'start') +
+    `<line x1="440" y1="20" x2="440" y2="330" stroke="currentColor" stroke-dasharray="4 6" opacity=".45"/>` + D.t(630, 30, 'DUAL-AXIS (plan view)', 'zn') +
+    D.hs('hull', `<path class="blk" d="M630 56C662 92 664 116 664 150V310H596V150C596 116 598 92 630 56Z"/>`) + D.t(630, 328, 'stern', 'bs') + D.t(630, 48, 'bow', 'bs') +
+    D.hs('lon', `<line class="crv c3" x1="630" y1="230" x2="630" y2="110" marker-end="url(#ah)"/><line class="hitp" x1="630" y1="230" x2="630" y2="110"/>`) + D.t(624, 160, 'longitudinal', 'lb', 'end') +
+    D.hs('trv', `<line class="crv c2" x1="630" y1="230" x2="740" y2="230" marker-end="url(#ah)"/><line class="hitp" x1="630" y1="230" x2="740" y2="230"/>`) + D.t(686, 220, 'transverse', 'lb') + D.t(752, 234, '± stbd / port', 'bs', 'start') +
+    D.t(470, 286, 'single-axis:', 'bs', 'start') + D.t(470, 302, 'longitudinal only', 'bs', 'start'),
+  keys: {
+    own: ['Own ship', 'Pointing along her heading.'],
+    stw: ['Speed through the water (STW)', 'Speed relative to the surrounding water, along the heading – from the log (EM, or Doppler water track).'],
+    cur: ['Current / tidal stream', 'The water itself moving over the ground. It is the difference between STW and SOG.'],
+    sg: ['Speed and course over the ground (SOG / COG)', 'Relative to the earth – normally from GNSS, or Doppler bottom track (independent of GNSS – a useful cross-check).'],
+    hull: ['Ship (plan view)', 'Dual-axis logs measure two components of the ship’s motion.'],
+    lon: ['Longitudinal speed', 'Fore-and-aft – what a single-axis log gives. Used for navigation, gyro speed correction, ARPA, ECDIS and VDR.'],
+    trv: ['Transverse speed', 'Athwartship and signed (port / starboard) – check every consumer reads the sign the same way. SOLAS V/19: speed over the ground forward and athwartship on ships of 50 000 GT and upwards; used for berthing and drift monitoring. Some installations measure it at bow and stern (per maker).'] } }); };
   const S = [
     ['overview', '🚤', 'Overview', () =>
       `<p>The <b>speed and distance measuring device</b> – the <b>speed log</b> – tells the bridge how fast the ship is moving and how far it has gone. Most logs measure <b>speed through the water (STW)</b>; some Doppler logs can also measure <b>speed over the ground (SOG)</b> when the seabed is within range. The navigating officers use the information; the <b>ETO</b> normally looks after the sensor, the electronics, the calibration settings, the power supply and the distribution of speed data to the other bridge systems.</p>` +
@@ -43,7 +93,7 @@
         'Beams pointing forward and aft (and port and starboard on dual-axis units) reduce errors from pitch and roll; the arrangement is per maker.',
         'The speed of sound in water affects the Doppler calculation; makers compensate (e.g. with a temperature sensor) – per maker.',
         'Most logs switch automatically between bottom and water track and indicate which is in use – that indication must reach the consumers.']) +
-      H('Comparison') + TB(['Item', 'EM log', 'Doppler log'], [
+      NF1() + H('Comparison') + TB(['Item', 'EM log', 'Doppler log'], [
         ['Speed measured', 'STW', 'STW (water track); SOG (bottom track, within range)'],
         ['Axes', 'Usually longitudinal only', 'Single- or dual-axis (longitudinal and transverse)'],
         ['Main sensitivities', 'Fouling, air, hull boundary layer, low-conductivity water', 'Aeration, depth limit for bottom track, transducer fouling, acoustic interference'],
@@ -57,7 +107,7 @@
         'ECDIS track monitoring and ETA use SOG/COG (normally from GNSS); dead reckoning uses heading and STW.',
         'True-wind calculation uses heading and speed – which speed is used changes the result; see ' + A('anemometer.html', 'Anemometer &amp; Wind Sensors') + '.',
         'Many consumers let the operator select the speed source (log STW, log SOG, GNSS SOG, manual). The ETO should know which source each consumer is set to and make sure the type of speed is indicated.']) +
-      H('Single-axis vs dual-axis') + TB(['Configuration', 'What it gives', 'Where it matters'], [
+      NF2() + H('Single-axis vs dual-axis') + TB(['Configuration', 'What it gives', 'Where it matters'], [
         ['Single-axis', 'Longitudinal (fore-and-aft) speed only', 'Normal navigation, gyro speed correction, ARPA, ECDIS, VDR'],
         ['Dual-axis', 'Longitudinal and transverse (athwartship) speed', 'Large ships: SOLAS V/19 requirement for speed over the ground forward and athwartship on ships of 50 000 GT and upwards; berthing and drift monitoring'],
         ['Dual-axis at bow and stern (some installations)', 'Transverse speed at each end', 'Shows turning and sideways movement during berthing (per maker)']]) +

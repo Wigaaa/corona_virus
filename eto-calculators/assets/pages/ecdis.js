@@ -6,6 +6,69 @@
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only. SOLAS, the flag Administration, class, the company safety management system, the chart distributor and the ECDIS maker’s manuals and bulletins always govern. Values labelled “common practice” must be confirmed with the maker / company procedure.</p>';
 
+  const NF1 = () => { const D = ETO.D; const ins = [['GNSS', 'position', 'gn'], ['Gyro', 'heading', 'gy'], ['Log', 'speed', 'lg'], ['AIS', 'targets', 'ai'], ['Radar', 'overlay / targets', 'ra'], ['Echo sounder', 'depth', 'es']];
+const outs = [['Autopilot', 'track control', 'ap'], ['VDR', 'recording', 'vd'], ['Alerts', 'to BAM', 'bm']];
+return ETO.fig({ id: 'ecs', title: 'ECDIS – sensors in, functions, outputs', w: 860, h: 400, minw: 680,
+  svg: ins.map((o, i) => { const c = 52 + i * 56; return D.box(20, c - 22, 150, 44, o[0], o[1], o[2]) + D.w(`170,${c} 200,${c}`) + (i > 0 && i < 5 ? D.dot(200, c) : ''); }).join('') +
+    D.w('200,52 200,332') + D.dot(200, 192) + D.pa('200,192 288,192') +
+    D.box(290, 70, 220, 60, 'Supply', 'ship supply via UPS', 'ups', '', 'alt') + D.w('400,130 400,140') +
+    D.hs('ecd', `<rect class="blk" x="290" y="140" width="220" height="130" rx="10"/>`) + D.t(400, 166, 'ECDIS (master)', 'bl') +
+    D.t(400, 190, 'ENC · route planning & checking', 'bs') + D.t(400, 208, 'route monitoring · alarms', 'bs') + D.t(400, 226, 'track & chart recording', 'bs') + D.t(400, 244, 'S-52 presentation', 'bs') +
+    `<line class="ar dash" x1="400" y1="270" x2="400" y2="318" marker-end="url(#ah)" marker-start="url(#ah)"/>` + D.t(408, 300, 'LAN', 'bs', 'start') +
+    D.box(290, 320, 220, 50, 'Back-up ECDIS', 'see Back-up tab', 'bk') +
+    D.w('510,205 600,205') + D.dot(600, 205) + D.w('600,120 600,290') + outs.map((o, i) => { const c = 120 + i * 85; return D.pa(`600,${c} 648,${c}`) + D.box(650, c - 24, 180, 48, o[0], o[1], o[2], '', i === 2 ? 'red' : ''); }).join(''),
+  keys: {
+    gn: ['GNSS', 'Own-ship position. Must be WGS 84 – otherwise the “different geodetic datum” alert. Loss gives “positioning system failure”.'],
+    gy: ['Gyro', 'Heading for the ship symbol, vector and radar overlay. Loss gives a heading sensor alert.'],
+    lg: ['Speed log', 'Speed for vector and dead reckoning.'],
+    ai: ['AIS', 'Target display.'],
+    ra: ['Radar', 'Radar overlay and target data.'],
+    es: ['Echo sounder', 'Depth.'],
+    ups: ['Supply', 'From the ship’s supplies as required by SOLAS / class, commonly via a UPS so that a supply changeover does not stop the system.'],
+    ecd: ['ECDIS workstation', 'Route planning and checking against the safety contour and safety depth, route monitoring, S-52 display categories and palettes, recording of the voyage track and chart cells used. Alarm settings are the navigators’ decisions; the ETO makes sure the alarms work.'],
+    bk: ['Back-up ECDIS', 'Second workstation with its own processor, monitor and interfaces; LAN for route, chart and permit synchronisation (part of the OT network).'],
+    ap: ['Autopilot / track control', 'Receives the route for track control where fitted.'],
+    vd: ['VDR', 'Records ECDIS screen / data.'],
+    bm: ['Alerts', 'Crossing safety contour, off route, positioning system failure, approach to critical point, different datum, special area, sensor failure, chart not up to date – must reach the bridge alert system.'] } }); };
+  const NF2 = () => { const D = ETO.D; const ap = (pts, p) => `<polyline class="ar" data-p="${p}" points="${pts}" marker-end="url(#ah)"/>`;
+return ETO.fig({ id: 'ecu', title: 'ENC permits and updates – from distributor to both ECDIS', w: 860, h: 300, minw: 680,
+  svg: D.box(20, 40, 150, 60, 'Chart distributor', 'cell permits · ENCs', 'd', 's1') + ap('170,70 208,70', 's1') +
+    D.box(210, 40, 150, 60, 'Transfer', 'email · satellite · media', 't', 's1') + ap('360,70 398,70', 's2') +
+    D.box(400, 40, 150, 60, 'Virus scan', 'dedicated media only', 'v', 's2', 'alt') + ap('550,70 588,70', 's3') +
+    D.box(590, 40, 190, 60, 'ECDIS (master)', 'permits → base → updates', 'm', 's3') +
+    `<g data-v="f">` + ['.000', '.001', '.002'].map((f, i) => `<rect x="${592 + i * 46}" y="116" width="38" height="22" rx="4" style="fill:var(--card);stroke:#16a34a;stroke-width:1.8"/>` + D.t(611 + i * 46, 131, f, 'bs')).join('') + D.t(592, 156, 'in sequence', 'bs', 'start') + `</g>` +
+    `<polyline class="ar dash" data-p="s4" points="745,100 745,198" marker-end="url(#ah)"/>` + D.t(753, 150, 'LAN / same data', 'bs', 'start') +
+    D.box(590, 200, 190, 60, 'ECDIS (back-up)', 'same permits, cells, routes', 'b', 's4') + ap('590,230 552,230', 's4') +
+    D.box(400, 200, 150, 60, 'Update log', 'what · when · who · errors', 'lg', 's4', 'grn') +
+    D.t(20, 150, 'User permit: identifies the ECDIS', 'bs', 'start') + D.t(20, 168, 'SA certificate: verifies cell signatures', 'bs', 'start') + D.t(20, 186, 'Updates: usually weekly with NtMs', 'bs', 'start'),
+  steps: [
+    { t: 'Permits and updates issued', d: 'The distributor issues cell permits (each with an expiry) for the ECDIS user permit, plus base cells and updates – by email, satellite download or physical media, usually weekly in line with Notices to Mariners (company procedure).', live: ['s1'] },
+    { t: 'Scan', d: 'Use dedicated, scanned media only – see the Cyber hygiene tab.', live: ['s1', 's2'] },
+    { t: 'Load on the master ECDIS', d: 'Load permits first, then base cells (.000) and updates (.001, .002 …) in sequence. The SA certificate must be current or signature errors appear. Check the update report and the chart status “up to date”.', live: ['s2', 's3'], show: ['f'] },
+    { t: 'Back-up and log', d: 'Load the same data on the back-up (or synchronise via LAN as the maker intends) and record what was loaded, when, by whom and any errors – auditors and PSC ask for the log.', live: ['s3', 's4'] }],
+  keys: {
+    d: ['Chart distributor', 'Issues the permit file for the cells licensed to this ECDIS’s user permit.'],
+    t: ['Transfer', 'Email, satellite download or physical media.'],
+    v: ['Virus scan', 'Dedicated, scanned media only.'],
+    m: ['Master ECDIS', 'Holds the user permit and the scheme administrator (SA) certificate. Updates must be applied in sequence.'],
+    b: ['Back-up ECDIS', 'Must have the same charts, permits and routes.'],
+    lg: ['Update log', 'What was loaded, when, by whom and errors.'] } }); };
+  const NF3 = () => { const D = ETO.D; const col = (x, n, c) => D.box(x, 30, 180, 44, 'Supply ' + c, n === 1 ? 'e.g. UPS / main' : 'independent', 'p' + n, '', 'alt') + D.w(`${x + 90},74 ${x + 90},110`) +
+  D.box(x, 110, 180, 70, 'ECDIS ' + n, n === 1 ? 'master' : 'back-up', 'e' + n) + D.pa(`${x + 90},250 ${x + 90},182`) + D.box(x, 250, 180, 44, 'GNSS ' + n, 'where required', 'g' + n);
+return ETO.fig({ id: 'ebk', title: 'ECDIS back-up – two independent units', w: 760, h: 380, minw: 600,
+  svg: col(40, 1, 'A') + col(540, 2, 'B') +
+    `<line class="ar dash" x1="222" y1="134" x2="538" y2="134" marker-end="url(#ah)" marker-start="url(#ah)"/>` + D.t(380, 124, 'LAN – routes, charts, permits', 'bs') +
+    D.box(290, 170, 180, 60, 'Shared sensors', 'gyro · log · AIS · radar', 'sh') + D.pa('290,200 222,200') + D.pa('470,200 538,200') +
+    D.box(170, 320, 420, 44, 'or: folio of up-to-date paper charts', 'as accepted by the flag Administration', 'pc', '', 'alt'),
+  keys: {
+    p1: ['Supply A', 'Power for the master unit from the ship’s supplies, commonly via a UPS.'],
+    p2: ['Supply B', 'Independent supply for the back-up where the flag / class require it – confirm against the ship’s approved documentation.'],
+    e1: ['Master ECDIS', 'The unit normally used for navigation.'],
+    e2: ['Back-up ECDIS', 'Kept up to date with the same charts, permits and routes, and tested regularly. Know how the bridge changes over and that routes and alarms are available there.'],
+    g1: ['GNSS 1', 'Position source for the master.'],
+    g2: ['GNSS 2', 'Independent position source where the flag / class require it.'],
+    sh: ['Shared sensors', 'Gyro, log, AIS and radar commonly feed both units. Re-test interfaces (autopilot, VDR, alert system) after any software change on either unit.'],
+    pc: ['Paper chart back-up', 'SOLAS V/19 requires an appropriate back-up arrangement; a second independent ECDIS or an appropriate folio of up-to-date paper charts, as accepted by the flag.'] } }); };
   const S = [
     ['overview', '🗺️', 'Overview', () =>
       `<p>An <b>ECDIS</b> (Electronic Chart Display and Information System) shows official <b>ENC</b> charts with own-ship position, supports route planning and route monitoring, and gives alarms. It is only an ECDIS when it is <b>type-approved</b> (IMO ECDIS performance standard MSC.232(82), tested to IEC 61174) and runs <b>official ENCs</b> that are kept up to date. A chart plotter, or an ECDIS displaying non-official data, does not satisfy SOLAS chart carriage.</p>` +
@@ -25,7 +88,7 @@
         'Connections to GNSS, gyro, log, AIS, radar (overlay / target data), echo sounder and, often, the autopilot / track control system and the VDR.',
         'LAN between workstations for route, chart and permit synchronisation – part of the vessel’s OT network, see the ' + A('cyber.html', 'Cyber &amp; OT Security guide') + '.',
         'Power from the ship’s supplies as required by SOLAS / class, commonly via a UPS so that a supply changeover does not stop the system.']) +
-      H('Key functions') + L([
+      NF1() + H('Key functions') + L([
         'Route planning and route checking against the safety contour and safety depth set by the navigator.',
         'Route monitoring with own-ship position, vector, past track and the route.',
         'Display base / standard / all information categories, day / dusk / night palettes – per IHO S-52 presentation.',
@@ -53,7 +116,7 @@
         'The chart distributor issues <b>cell permits</b> (a permit file) for the cells licensed for that user permit, each with an expiry.',
         'The ECDIS must hold the current <b>scheme administrator (SA) certificate / public key</b> to verify cell signatures; if it is outdated, signature errors appear.',
         'Cells are delivered as base cells (.000) with sequential update files (.001, .002 …); updates must be applied in sequence.']) +
-      H('Update routine – ETO / navigator interface') + L([
+      NF2() + H('Update routine – ETO / navigator interface') + L([
         'Updates arrive by email, satellite download, or physical media from the distributor – usually weekly in line with Notices to Mariners (common practice – confirm with company procedure).',
         'Load permits first, then base cells / updates; check the update report for errors and the chart status for “up to date”.',
         'Load the same data on both ECDIS units (or synchronise via LAN as the maker intends).',
@@ -62,7 +125,7 @@
         'Keep the update log (what was loaded, when, by whom, errors) – auditors and PSC ask for it.']) + NOTE
     ],
     ['backup', '🔁', 'Back-up & software maintenance', () =>
-      H('Back-up arrangements') + L([
+      NF3() + H('Back-up arrangements') + L([
         'SOLAS V/19 requires an <b>appropriate back-up arrangement</b> where ECDIS is used to meet the chart carriage requirement. The most common arrangements are a <b>second, independent ECDIS</b> or an <b>appropriate folio of up-to-date paper charts</b>, as accepted by the flag Administration.',
         'A second ECDIS used as back-up should have an independent power supply and independent GNSS position source where the flag / class require it – confirm against the ship’s approved documentation.',
         'The back-up must be kept up to date with the same charts, permits and routes as the master unit, and tested regularly.',

@@ -6,6 +6,79 @@
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only. SOLAS Chapter V as amended, the flag State, the classification society, the equipment type approval and the makers’ manuals always govern. Values labelled “common practice” must be confirmed with the maker / company procedure.</p>';
 
+  const NF1 = () => { const D = ETO.D; const arc = (y, up) => `<path d="M200 ${y}q30 ${up ? -14 : 14} 60 0M190 ${y + (up ? 10 : -10)}q40 ${up ? -18 : 18} 80 0" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/>`;
+return ETO.fig({ id: 'esp', title: 'Echo sounder – pulse, echo and depth', w: 820, h: 340, minw: 640,
+  svg: D.hs('sea', `<path d="M20 60q20-6 40 0t40 0M400 60q20-6 30 0t30 0" fill="none" stroke="#2563eb" stroke-width="2"/>`) + D.t(24, 52, 'sea surface', 'bs', 'start') +
+    D.hs('hull', `<path class="blk" d="M100 40H400V96Q400 112 380 112H120Q100 112 100 96Z"/>`) + D.t(130, 84, 'hull', 'bs', 'start') +
+    D.hs('tdr', `<path class="sym" d="M212 112h36l-6 10h-24z"/>`) +
+    D.hs('beam', `<path d="M222 122L170 300H290L238 122Z" style="fill:color-mix(in srgb,#2563eb 8%,transparent);stroke:#2563eb;stroke-dasharray:4 5"/>`) +
+    D.hs('bed', `<path d="M20 304q25-8 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0" fill="none" stroke="#d97706" stroke-width="3"/>`) + D.t(30, 326, 'seabed', 'bs', 'start') +
+    `<g data-v="a">` + arc(140, false) + `<line class="ar" style="color:#16a34a" x1="230" y1="156" x2="230" y2="196" marker-end="url(#ah)"/>` + D.t(290, 150, 'pulse down', 'lb', 'start') + `</g>` +
+    `<g data-v="b">` + arc(282, false) + D.t(300, 284, 'reflects', 'lb', 'start') + `</g>` +
+    `<g data-v="c">` + arc(150, true) + `<line class="ar" style="color:#16a34a" x1="230" y1="200" x2="230" y2="160" marker-end="url(#ah)"/>` + D.t(290, 160, 'echo up', 'lb', 'start') + `</g>` +
+    D.hs('dep', `<line class="ar" x1="370" y1="122" x2="370" y2="300" marker-end="url(#ah)" marker-start="url(#ah)"/>`) + D.t(378, 222, 'depth below', 'bs', 'start') + D.t(378, 236, 'transducer', 'bs', 'start') +
+    D.w('230,112 230,24 470,24 470,40') + D.box(470, 40, 320, 110, '', '', 'pr') + D.t(630, 66, 'Transceiver / processor', 'bl') + D.t(630, 92, 'depth = speed of sound × t ÷ 2', 'lb') +
+    `<g data-v="d">` + D.t(630, 120, '1500 m/s × 0.02 s ÷ 2 = 15 m', 'lb') + D.t(630, 138, '(example from this guide)', 'bs') + `</g>` +
+    `<path class="ax" d="M480 250H790"/>` + D.t(790, 272, 'time →', 'bs', 'end') +
+    `<g data-v="a b c d"><line x1="500" y1="250" x2="500" y2="200" stroke="#16a34a" stroke-width="4"/>` + D.t(500, 192, 'transmit', 'bs') + `</g>` +
+    `<g data-v="c d"><line x1="740" y1="250" x2="740" y2="214" stroke="#16a34a" stroke-width="4"/>` + D.t(740, 206, 'echo', 'bs') + `<line class="ar" x1="502" y1="286" x2="738" y2="286" marker-end="url(#ah)" marker-start="url(#ah)"/>` + D.t(620, 304, 'two-way travel time t', 'lb') + `</g>`,
+  steps: [
+    { t: 'Transmit', d: 'The transducer sends a short acoustic pulse vertically downwards and the timer starts.', show: ['a'] },
+    { t: 'Reflection', d: 'The pulse reflects from the seabed. The beam has a width: on a sloping or rough seabed the first echo comes from the nearest point within the beam, not necessarily straight below.', show: ['b'] },
+    { t: 'Echo received', d: 'The echo returns to the transducer. The processor measures the two-way travel time t.', show: ['c'] },
+    { t: 'Depth calculated', d: 'Depth below transducer = speed of sound × t ÷ 2. The speed of sound in seawater is about 1500 m/s and varies with temperature, salinity and pressure – the sounder uses a fixed or set value.', show: ['d'] }],
+  keys: {
+    sea: ['Sea surface', 'Depth below surface needs the draft offset – see the depth reference drawing.'],
+    hull: ['Hull', 'The transducer is fitted in the bottom plating, in a tank or behind a window (per maker).'],
+    tdr: ['Transducer', 'Converts the electrical pulse to sound and the echo back to an electrical signal. Common frequencies are in the tens to hundreds of kHz.'],
+    beam: ['Beam', 'Lower frequency reaches deeper water; higher frequency gives better shallow-water resolution (common practice – confirm with maker).'],
+    bed: ['Seabed', 'A hard bottom gives a strong echo; soft mud gives a weak or thick echo.'],
+    dep: ['Depth below transducer', 'What the sounder actually measures.'],
+    pr: ['Transceiver / processor', 'Sets pulse length, gain and range (automatically or by the operator). Too much gain shows noise and false echoes; too little loses a soft bottom.'] } }); };
+  const NF2 = () => { const D = ETO.D; const dim = (x, y1, y2, k, lab, c) => D.hs(k, `<line class="crv ${c}" style="stroke-width:2.6" x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" marker-end="url(#ah)" marker-start="url(#ah)"/><line class="hitp" x1="${x}" y1="${y1}" x2="${x}" y2="${y2}"/>`) + D.t(x, y2 + 22, lab, 'lb');
+return ETO.fig({ id: 'eso', title: 'Depth references – surface, transducer and keel (cross-section)', w: 760, h: 400, minw: 600,
+  svg: D.hs('wl', `<line x1="20" y1="80" x2="700" y2="80" stroke="#2563eb" stroke-width="2.4"/>`) + D.t(700, 72, 'waterline', 'bs', 'end') +
+    D.hs('hull', `<path class="blk" d="M120 30V190Q140 222 240 252Q340 222 360 190V30"/>`) + D.t(240, 140, 'hull', 'bs') +
+    D.hs('tdr', `<path class="sym" d="M316 214l20-8v10l-20 8z"/>`) + D.t(312, 238, 'transducer', 'bs', 'start') +
+    D.hs('keel', `<circle cx="240" cy="252" r="5" fill="currentColor"/>`) + D.t(232, 272, 'keel', 'bs', 'end') +
+    `<line x1="336" y1="212" x2="700" y2="212" stroke="currentColor" stroke-dasharray="4 5" opacity=".55"/><line x1="240" y1="252" x2="700" y2="252" stroke="currentColor" stroke-dasharray="4 5" opacity=".55"/>` +
+    D.hs('bed', `<path d="M20 340q25-8 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0" fill="none" stroke="#d97706" stroke-width="3"/>`) + D.t(24, 364, 'seabed', 'bs', 'start') +
+    dim(500, 82, 336, 'dbs', 'DBS', 'c2') + dim(580, 214, 336, 'dbt', 'DBT', 'c3') + dim(660, 254, 336, 'dbk', 'DBK', 'c1') +
+    D.hs('ow', `<line class="crv c2" style="stroke-width:2.6" x1="400" y1="82" x2="400" y2="210" marker-end="url(#ah)" marker-start="url(#ah)"/><line class="hitp" x1="400" y1="82" x2="400" y2="210"/>`) + D.t(408, 150, '+ offset', 'lb', 'start') +
+    D.hs('ok', `<line class="crv c1" style="stroke-width:2.6" x1="428" y1="214" x2="428" y2="250" marker-end="url(#ah)" marker-start="url(#ah)"/><line class="hitp" x1="428" y1="214" x2="428" y2="250"/>`) + D.t(442, 238, '− offset', 'lb', 'start') +
+    D.t(500, 388, 'surface', 'bs') + D.t(580, 388, 'transducer', 'bs') + D.t(660, 388, 'keel', 'bs'),
+  keys: {
+    wl: ['Waterline', 'Moves with loading, so the waterline-to-transducer distance changes with draft.'],
+    hull: ['Hull', 'Trim, squat and hull shape mean the clearance at the bow or stern can be less than at the transducer.'],
+    tdr: ['Transducer', 'Measures depth below the transducer only.'],
+    keel: ['Keel', 'Lowest point of the hull – what under-keel clearance is measured from.'],
+    bed: ['Seabed', 'All three depths are measured to here.'],
+    dbs: ['Depth below surface (DBS)', 'DBT plus the waterline-to-transducer distance (positive offset). Changes with loading – the offset must be updated with the draft.'],
+    dbt: ['Depth below transducer (DBT)', 'The raw measurement, offset 0.'],
+    dbk: ['Depth below keel (DBK)', 'DBT minus the transducer-to-keel distance (negative offset). What the bridge normally wants for under-keel clearance – a keel offset left at zero shows more water than there is.'],
+    ow: ['Positive offset', 'In the DPT sentence a positive offset is the distance from transducer to waterline.'],
+    ok: ['Negative offset', 'In the DPT sentence a negative offset is the distance from transducer to keel – fixed by hull geometry. Check and record offsets after docking, transducer or display replacement and software resets.'] } }); };
+  const NF3 = () => { const D = ETO.D; let r = 7; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+const bedPts = [], dblPts = []; for (let x = 60; x <= 580; x += 10) { const y = 160 + 12 * Math.sin(x / 55); bedPts.push([x, y]); dblPts.push([x, 60 + 2 * (y - 60)]); }
+const seg = (pts, a, b) => pts.filter(p => p[0] >= a && p[0] <= b).map(p => p.join(',')).join(' ');
+const noise = [...Array(70)].map(() => `<circle cx="${(470 + rnd() * 100).toFixed(0)}" cy="${(70 + rnd() * 270).toFixed(0)}" r="1.6" fill="currentColor"/>`).join('');
+return ETO.fig({ id: 'esi', title: 'Echo history – what false echoes look like (qualitative)', w: 800, h: 380, minw: 620,
+  svg: `<rect x="50" y="50" width="540" height="300" rx="6" style="fill:var(--card);stroke:var(--line-2)"/>` + `<line x1="50" y1="60" x2="590" y2="60" stroke="currentColor" opacity=".5"/>` + D.t(54, 44, 'transducer', 'bs', 'start') + D.t(590, 374, '← older        time        newer →', 'bs', 'end') + D.t(40, 200, 'depth ↓', 'bs', 'end') +
+    D.hs('bed', `<polyline class="crv" style="stroke:#d97706;stroke-width:5" points="${seg(bedPts, 60, 290)}"/><polyline class="crv" style="stroke:#d97706;stroke-width:5" points="${seg(bedPts, 350, 580)}"/><polyline class="hitp" points="${seg(bedPts, 60, 580)}"/>`) + D.t(70, 140, 'seabed', 'lb', 'start') +
+    D.hs('dbl', `<polyline class="crv" style="stroke:#d97706;stroke-width:3;opacity:.55" points="${seg(dblPts, 60, 290)}"/><polyline class="hitp" points="${seg(dblPts, 60, 290)}"/>`) + D.t(70, 300, 'second echo – twice the depth', 'lb', 'start') +
+    D.hs('aer', `<rect x="294" y="62" width="52" height="286" style="fill:color-mix(in srgb,#dc2626 10%,transparent);stroke:#dc2626;stroke-dasharray:4 4"/>`) + D.t(320, 230, 'aeration', 'warn') + D.t(320, 246, 'lost bottom', 'bs') +
+    D.hs('fish', `<ellipse cx="160" cy="104" rx="8" ry="4" fill="currentColor"/><ellipse cx="184" cy="112" rx="7" ry="4" fill="currentColor"/><ellipse cx="200" cy="98" rx="6" ry="3" fill="currentColor"/><path d="M380 112q30-6 60 0" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/>`) + D.t(180, 86, 'fish / thermocline', 'bs') +
+    D.hs('str', [400, 430, 460].map(x => `<line x1="${x}" y1="64" x2="${x}" y2="346" stroke="#2563eb" stroke-width="2" stroke-dasharray="3 6"/>`).join('')) + D.t(430, 44, 'stripes – other sounder / log', 'bs') +
+    D.hs('nz', noise + `<rect class="hit" x="470" y="64" width="104" height="282"/>`) + D.t(522, 230, 'electrical', 'bs') + D.t(522, 244, 'noise', 'bs') +
+    D.box(620, 150, 160, 60, 'Echo sounder', 'gain · range · freq.', 'es') + D.w('590,180 620,180'),
+  keys: {
+    bed: ['Seabed echo', 'The real bottom trace. Never ignore a sudden change in depth near the coast – treat it as real until proved false.'],
+    dbl: ['Multiple echo', 'In shallow water the echo bounces hull–seabed twice and shows a second trace at twice the depth. Reduce gain / range; read the first echo.'],
+    aer: ['Aeration', 'Air bubbles from the bow, propeller wash, manoeuvring or heavy weather: lost bottom, intermittent depth. Compare at steady speed; check transducer siting.'],
+    fish: ['Mid-water echoes', 'Fish, thermoclines or suspended sediment. Interpret with the seabed trace; adjust gain.'],
+    str: ['Acoustic interference', 'A second sounder, Doppler log or sonar at a similar frequency gives regular stripes or spikes. Switch the other unit off briefly to confirm; synchronise or use different frequencies per maker.'],
+    nz: ['Electrical noise', 'Noise across the picture from bad screens or earthing, VFDs or thrusters. Check screens and earthing; separate from power cables.'],
+    es: ['Settings', 'Soft (mud) bottom gives a weak or thick echo – adjust gain, use lower frequency where available. A fouled or painted transducer or air in the tank gives weak echoes everywhere.'] } }); };
   const S = [
     ['overview', '🌊', 'Overview', () =>
       `<p>The <b>echo sounder</b> (echo-sounding device) measures and displays the depth of water under the ship. It is the bridge team’s direct check against grounding and a cross-check of the ship’s position against the chart. The navigating officers use the information; the <b>ETO</b> normally looks after the transducer, transceiver, display, offsets, alarms, power supply and distribution of depth data.</p>` +
@@ -32,7 +105,7 @@
     ['principle', '🔊', 'Principle', () =>
       `<p>The transducer sends a short acoustic pulse vertically downwards. The pulse reflects from the seabed and returns. The equipment measures the <b>two-way travel time</b> <i>t</i> and calculates:</p>` +
       `<p><b>depth below transducer = speed of sound in water × t ÷ 2</b></p>` +
-      L([
+      NF1() + L([
         'The speed of sound in seawater is about 1500 m/s and varies with temperature, salinity and pressure; the sounder uses a fixed or set value, so very warm, cold or fresh water gives a small error (per maker).',
         'Example: an echo returning after 0.02 s with 1500 m/s gives 1500 × 0.02 ÷ 2 = 15 m below the transducer.',
         'Frequency: common frequencies are in the tens to hundreds of kHz – lower frequency reaches deeper water, higher frequency gives better shallow-water resolution (common practice – confirm with maker).',
@@ -58,7 +131,7 @@
         ['Depth below transducer (DBT)', 'Raw measurement, offset 0', 'No'],
         ['Depth below keel (DBK)', 'DBT minus the vertical distance from transducer to keel (negative offset)', 'No – the transducer-to-keel distance is fixed by the hull geometry (trim and hull shape aside)'],
         ['Depth below surface (DBS)', 'DBT plus the distance from waterline to transducer (positive offset)', 'Yes – the waterline-to-transducer distance changes with draft, so the offset must be updated']]) +
-      L([
+      NF2() + L([
         'In the NMEA <b>DPT</b> sentence, depth is given relative to the transducer plus an <b>offset field</b>: positive = distance from transducer to waterline, negative = distance from transducer to keel. Consumers that use DPT must apply the offset correctly.',
         'Older sentences <b>DBT</b>, <b>DBK</b> and <b>DBS</b> each carry one reference.',
         'For under-keel clearance the bridge normally wants <b>depth below keel</b>. A keel offset set to zero shows more water than there really is under the keel.',
@@ -80,7 +153,7 @@
         'The VDR records depth – see ' + A('vdr.html', 'VDR / S-VDR') + '.']) + NOTE
     ],
     ['interference', '📡', 'False echoes & interference', () =>
-      TB(['Cause', 'What you see', 'What to do'], [
+      NF3() + TB(['Cause', 'What you see', 'What to do'], [
         ['Aeration (air bubbles) from bow, propeller wash, manoeuvring, heavy weather', 'Lost bottom, intermittent depth', 'Compare at steady speed; check transducer siting; note conditions'],
         ['Second sounder, Doppler log or sonar at a similar frequency', 'Regular stripes or spikes on the echo history', 'Switch off the other unit briefly to confirm; use synchronisation or different frequencies per maker'],
         ['Multiple echoes in shallow water', 'Second echo at twice the depth', 'Reduce gain / range; read the first echo'],

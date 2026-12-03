@@ -6,6 +6,54 @@
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only. SOLAS, the flag Administration, the radio / safety equipment surveyor, the company safety management system and the equipment makers’ manuals always govern. Values labelled “common practice” must be confirmed with the maker / company procedure.</p>';
 
+  const NF1 = () => { const D = ETO.D; const X0 = 200, SW = 19, N = 32, own = { 3: 1, 11: 2, 19: 1, 27: 2 }, oth = [1, 5, 8, 14, 16, 22, 24, 29, 30], oth2 = [2, 6, 9, 13, 17, 21, 25, 31];
+const lane = (y, ch, others) => [...Array(N)].map((_, i) => { const o = own[i] === ch, b = others.includes(i); return `<rect x="${X0 + i * SW}" y="${y}" width="${SW - 3}" height="28" rx="3" style="fill:${o ? '#16a34a' : b ? 'color-mix(in srgb,#d97706 45%,var(--card))' : 'var(--card)'};stroke:${o ? '#15803d' : 'var(--line-2)'}"/>`; }).join('');
+const rows = [['At anchor / moored (≤ 3 kn)', 180, 'every 3 min'], ['0–14 kn', 10, 'every 10 s'], ['14–23 kn', 6, 'every 6 s'], ['Over 23 kn', 2, 'every 2 s']];
+const T0 = 260, PX = 16;
+return ETO.fig({ id: 'aisd', title: 'AIS VHF data link – two channels, time slots and report rate', w: 860, h: 400, minw: 680,
+  svg: D.t(X0, 14, 'PART OF A 1-MINUTE FRAME (2,250 slots per channel)', 'zn', 'start') +
+    D.hs('a1', lane(40, 1, oth) + `<rect class="hit" x="${X0}" y="40" width="${N * SW}" height="28"/>`) + D.t(190, 52, 'AIS 1 – 161.975 MHz', 'lb', 'end') + D.t(190, 66, 'ch 87B', 'bs', 'end') +
+    D.hs('a2', lane(90, 2, oth2) + `<rect class="hit" x="${X0}" y="90" width="${N * SW}" height="28"/>`) + D.t(190, 102, 'AIS 2 – 162.025 MHz', 'lb', 'end') + D.t(190, 116, 'ch 88B', 'bs', 'end') +
+    D.hs('res', `<path d="M${X0 + 3 * SW + 8} 40C${X0 + 3 * SW + 8} 24 ${X0 + 19 * SW + 8} 24 ${X0 + 19 * SW + 8} 38" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#ah)" style="color:#16a34a"/>`) +
+    `<g class="sweep"><line x1="${X0}" y1="34" x2="${X0}" y2="124" stroke="var(--ink)" stroke-width="2" opacity=".55"/></g>` +
+    D.hs('own', `<rect x="${X0}" y="134" width="14" height="14" rx="3" fill="#16a34a"/>`) + D.t(X0 + 20, 146, 'own ship – alternates AIS 1 / AIS 2', 'bs', 'start') +
+    D.hs('oth', `<rect x="${X0 + 270}" y="134" width="14" height="14" rx="3" style="fill:color-mix(in srgb,#d97706 45%,var(--card))"/>`) + D.t(X0 + 290, 146, 'other stations', 'bs', 'start') +
+    D.hs('utc', `<rect class="blk" x="20" y="134" width="150" height="40" rx="8"/>` + D.t(95, 152, 'GNSS UTC timing', 'lb') + D.t(95, 166, 'keeps slots in step', 'bs')) +
+    D.t(20, 214, 'CLASS A DYNAMIC REPORT INTERVAL – 30-second window (ITU-R M.1371)', 'zn', 'start') +
+    `<path class="ax" d="M${T0} 372H${T0 + 30 * PX}"/>` + [0, 10, 20, 30].map(s => D.t(T0 + s * PX, 390, s + ' s', 'bs')).join('') +
+    rows.map((r, i) => { const y = 244 + i * 36; let t = ''; for (let s = 0; s <= 30; s += r[1]) t += `<line x1="${T0 + s * PX}" y1="${y - 12}" x2="${T0 + s * PX}" y2="${y + 8}" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>`; return D.hs('r' + i, `<rect class="hit" x="20" y="${y - 16}" width="${T0 + 30 * PX + 130 - 20}" height="30"/>` + D.t(240, y + 2, r[0], 'lb', 'end') + `<line x1="${T0}" y1="${y + 8}" x2="${T0 + 30 * PX}" y2="${y + 8}" stroke="currentColor" opacity=".3"/>` + t + D.t(T0 + 30 * PX + 14, y + 2, r[2], 'bs', 'start')); }).join(''),
+  keys: {
+    a1: ['AIS 1 (channel 87B, 161.975 MHz)', 'Default AIS channel. Each channel is divided into 1-minute frames of 2,250 slots; GMSK at 9,600 bit/s.'],
+    a2: ['AIS 2 (channel 88B, 162.025 MHz)', 'Default AIS channel. The transponder transmits alternately on AIS 1 and AIS 2 and receives on both at once. A base station can assign other channels in some areas.'],
+    res: ['SOTDMA reservation', 'Class A stations announce the slots they will use next, so other stations avoid them.'],
+    own: ['Own-ship transmissions', 'Nominal 12.5 W (high) or 1 W (low).'],
+    oth: ['Other stations', 'Every station keeps its own map of which slots are taken.'],
+    utc: ['UTC timing', 'Exact UTC timing – normally from the internal GNSS receiver – keeps the slot map synchronised. After a power break the unit must regain timing before it transmits.'],
+    r0: ['At anchor or moored', 'Not moving faster than 3 knots: dynamic report every 3 minutes.'],
+    r1: ['0–14 knots', 'Every 10 seconds (3 1/3 s when changing course).'],
+    r2: ['14–23 knots', 'Every 6 seconds (2 s when changing course).'],
+    r3: ['Over 23 knots', 'Every 2 seconds. The interval is chosen automatically from SOG, rate of turn / heading change and navigational status – static and voyage data every 6 minutes or on change / request.'] } }); };
+  const NF2 = () => { const D = ETO.D; return ETO.fig({ id: 'aisi', title: 'AIS transponder – antennas, inputs and outputs', w: 860, h: 380, minw: 680,
+  svg: D.hs('vhf', `<line x1="380" y1="20" x2="380" y2="96" stroke="currentColor" stroke-width="4"/><circle cx="380" cy="20" r="4" fill="currentColor"/>`) + D.t(372, 30, 'VHF antenna (dedicated)', 'lb', 'end') + D.t(372, 46, 'separated from other VHF', 'bs', 'end') + D.w('380,96 380,150') +
+    D.hs('gant', `<path class="sym" d="M464 70a16 13 0 0 1 32 0z"/><line x1="480" y1="70" x2="480" y2="82" stroke="currentColor" stroke-width="3"/>`) + D.t(504, 60, 'internal GNSS antenna', 'lb', 'start') + D.t(504, 76, 'clear sky view', 'bs', 'start') + D.w('480,82 480,150') +
+    D.box(330, 150, 200, 90, 'AIS transponder', 'Class A', 'tp') +
+    D.box(40, 146, 180, 48, 'External GNSS', 'posn · COG · SOG · UTC', 'eg') + D.pa('220,170 328,170') +
+    D.box(40, 206, 180, 48, 'Gyro / THD', 'heading · ROT', 'gy') + D.pa('220,230 328,230') + D.t(274, 162, 'IEC 61162-1', 'bs') +
+    D.box(40, 290, 180, 48, 'Power', 'main + emergency source', 'pw', '', 'alt') + D.w('220,314 430,314 430,240') +
+    D.w('530,170 590,170') + D.dot(590, 170) + D.dot(590, 204) + D.w('590,134 590,274') +
+    D.pa('590,134 648,134') + D.box(650, 110, 180, 48, 'MKD', 'alarms · own data · targets', 'mkd') +
+    D.pa('590,204 648,204') + D.box(650, 180, 180, 48, 'Pilot plug', 'near conning position', 'pp') +
+    D.pa('590,274 648,274') + D.box(650, 250, 180, 48, 'ECDIS · radar · VDR', 'IEC 61162-2', 'out') + D.t(740, 318, 'power outlet nearby for the PPU', 'bs'),
+  keys: {
+    vhf: ['VHF antenna', 'Dedicated to AIS, separated from the other VHF transmitting antennas and away from large obstructions (IMO SN/Circ.227 and maker). High VSWR or water in a connector reduces range.'],
+    gant: ['Internal GNSS antenna', 'Separate antenna for the transponder’s own receiver: UTC timing and slot synchronisation, and fallback position.'],
+    tp: ['AIS transponder', 'Selects the best position source in the fixed priority (external DGNSS, external GNSS, internal GNSS) and shows which it uses. Static data and installation settings are password-protected.'],
+    eg: ['External GNSS', 'Normal source of the transmitted position, COG and SOG – usually the same as the bridge uses. If it fails the unit switches to the internal GNSS with an indication on the MKD.'],
+    gy: ['Heading and ROT', 'From the gyro or THD. A missing heading is a common survey finding.'],
+    pw: ['Power supply', 'Ship’s main supply with a supply from the emergency source as required by SOLAS II-1 and class – check the emergency load list and drawings.'],
+    mkd: ['Minimum keyboard and display', 'Shows alarms, own data and a target list; must stay on and accessible to the watch.'],
+    pp: ['Pilot plug', 'Pilot input / output port near the conning position for the pilot’s portable pilot unit (IEC 61993-2, SN/Circ.227). Test with a laptop and serial adapter: VDM / VDO sentences should be present.'],
+    out: ['Outputs', 'High-speed IEC 61162-2 to ECDIS, radar and VDR (common practice 38,400 bit/s – confirm with maker).'] } }); };
   const S = [
     ['overview', '📶', 'Overview', () =>
       `<p>The <b>Automatic Identification System (AIS)</b> lets ships and shore stations exchange identity, position, course, speed and voyage information automatically on a <b>VHF data link</b>. SOLAS ships carry a <b>class A</b> transponder, type-approved to <b>IEC 61993-2</b> against the IMO AIS performance standard, using the radio technique defined in <b>ITU-R M.1371</b>. The navigating officers use it for collision avoidance and situational awareness; the ETO keeps it <b>correctly configured, interfaced, tested and ready for survey</b>.</p>` +
@@ -37,7 +85,7 @@
         'Modulation is GMSK at <b>9,600 bit/s</b>; each channel is divided into frames of <b>1 minute</b> with <b>2,250 slots</b> per frame (ITU-R M.1371).',
         'Class A uses <b>SOTDMA</b> (self-organising time-division multiple access): each station announces the slots it will use next, so others avoid them. Exact UTC timing – normally from the internal GNSS receiver – is what keeps the slot map synchronised.',
         'Transmit power: nominal <b>12.5 W</b> high setting and <b>1 W</b> low setting (ITU-R M.1371 / IEC 61993-2).']) +
-      H('Class A reporting intervals (ITU-R M.1371)') + TB(['Ship condition', 'Dynamic report interval'], [
+      NF1() + H('Class A reporting intervals (ITU-R M.1371)') + TB(['Ship condition', 'Dynamic report interval'], [
         ['At anchor or moored and not moving faster than 3 knots', '3 minutes'],
         ['0–14 knots', '10 seconds (3 1/3 s when changing course)'],
         ['14–23 knots', '6 seconds (2 s when changing course)'],
@@ -82,7 +130,7 @@
         'IMO guidance on operational use (IMO Res. A.1106(29), Revised guidelines for the onboard operational use of shipborne AIS) reminds the bridge to check static data and update voyage data and navigational status.']) + NOTE
     ],
     ['install', '🔧', 'Installation: GNSS, sensors & pilot plug', () =>
-      H('Internal vs external GNSS') + TB(['Source', 'Used for', 'If it fails'], [
+      NF2() + H('Internal vs external GNSS') + TB(['Source', 'Used for', 'If it fails'], [
         ['Internal GNSS receiver (in the transponder, with its own antenna)', 'UTC timing and slot synchronisation; fallback position source if the external position is lost or invalid', 'Timing may fall back to other stations’ transmissions (ITU-R M.1371); position may become unavailable'],
         ['External ship’s GNSS (via IEC 61162)', 'Normal source of the transmitted position, COG and SOG – usually the same position the bridge uses', 'Unit switches to the internal GNSS automatically, with an alarm / indication on the MKD']]) +
       L([

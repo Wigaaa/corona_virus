@@ -6,6 +6,71 @@
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only. SOLAS, the flag Administration, class rules, IMO Res. MSC.128(75), the type-approval documents and the maker’s manuals always govern. Items labelled “common practice” must be confirmed with the maker / company procedure.</p>';
 
+  const NF1 = () => { const D = ETO.D; const P = (a, r = 40) => [(170 + r * Math.sin(a * Math.PI / 180)).toFixed(1), (130 - r * Math.cos(a * Math.PI / 180)).toFixed(1)];
+const ptr = (a, v) => `<g data-v="${v}"><line class="ptr" x1="170" y1="130" x2="${P(a, 34)[0]}" y2="${P(a, 34)[1]}"/></g>`;
+const st = (v, txt, c) => `<g data-v="${v}">` + D.t(580, 186, txt, c) + `</g>`;
+return ETO.fig({ id: 'bnm', title: 'BNWAS operating modes', w: 760, h: 300, minw: 600,
+  svg: D.hs('sw', `<circle class="sym" cx="170" cy="130" r="50"/>` + [-50, 0, 50].map(a => `<circle cx="${P(a, 42)[0]}" cy="${P(a, 42)[1]}" r="4" fill="currentColor"/>`).join('')) +
+    D.t(P(-50, 66)[0], P(-50, 66)[1], 'AUTO', 'zn') + D.t(P(0, 66)[0], P(0, 66)[1], 'ON', 'zn') + D.t(P(50, 66)[0], P(50, 66)[1], 'OFF', 'zn') +
+    ptr(-50, 'a h') + ptr(0, 'o') + ptr(50, 'f') + `<circle cx="170" cy="130" r="6" fill="currentColor"/>` +
+    D.hs('key', `<rect x="150" y="196" width="40" height="30" rx="5" style="fill:var(--card);stroke:currentColor;stroke-width:2"/><path d="M160 196v-10a10 10 0 0 1 20 0v10" fill="none" stroke="currentColor" stroke-width="2.4"/>`) + D.t(170, 248, 'key / password (master)', 'bs') +
+    `<polyline class="ar" data-p="sw" points="220,130 298,130" marker-end="url(#ah)"/>` + D.box(300, 100, 130, 60, 'Mode logic', '', 'lg', 'sw') +
+    D.box(290, 220, 150, 48, 'Autopilot', 'engaged?', 'ap', 'ap') + `<polyline class="ar" data-p="ap" points="365,220 365,162" marker-end="url(#ah)"/>` +
+    `<polyline class="ar" data-p="out" points="430,130 488,130" marker-end="url(#ah)"/>` + D.box(490, 96, 180, 68, 'BNWAS', 'dormant period & alarms', 'bn', 'out') +
+    st('a o', 'ACTIVE', 'lb') + st('h', 'INHIBITED – not protecting', 'warn') + st('f', 'OFF – no protection', 'warn'),
+  steps: [
+    { t: 'Automatic – autopilot engaged', d: 'In automatic mode the BNWAS becomes active when the heading or track control system is engaged.', live: ['sw', 'ap', 'out'], show: ['a'] },
+    { t: 'Automatic – hand steering', d: 'With the autopilot not engaged, automatic mode inhibits the BNWAS. SOLAS V/19 requires the BNWAS in operation whenever the ship is underway at sea – so hand steering at sea in AUTO leaves the bridge unprotected.', live: ['sw'], show: ['h'] },
+    { t: 'Manual ON', d: 'The BNWAS operates constantly, whatever the steering mode. Many companies require Manual ON at sea – the master decides per company procedure.', live: ['sw', 'out'], show: ['o'] },
+    { t: 'Manual OFF', d: 'The BNWAS does not operate under any circumstances – for alongside or at anchor where the master permits. Left in Manual OFF at sea is a common audit / PSC finding.', live: ['sw'], show: ['f'] }],
+  keys: {
+    sw: ['Mode selector', 'Automatic, Manual ON, Manual OFF (MSC.128(75)). The current mode should be clear to the OOW at the BNWAS panel.'],
+    key: ['Protected setting', 'Only the master (or someone authorised by the master) can change the mode and dormant period – typically by key or password.'],
+    lg: ['Mode logic', 'Decides whether the BNWAS runs from the selected mode and the autopilot status.'],
+    ap: ['Autopilot status', '“Heading / track control engaged” signal from the autopilot – used only in automatic mode. The ETO makes sure each mode actually works.'],
+    bn: ['BNWAS', 'When active: dormant period, reset and alarm stages – see the next tab.'] } }); };
+  const NF2 = () => { const D = ETO.D; const X = [40, 420, 520, 620, 800], seg = (i, p, c) => `<rect class="blk ${c}" data-p="${p}" x="${X[i]}" y="136" width="${X[i + 1] - X[i]}" height="28" rx="4"/>`;
+const ev = (x, y, t, s, a = 'middle') => D.t(x, y, t, 'lb', a) + D.t(x, y + 15, s, 'bs', a);
+return ETO.fig({ id: 'bns', title: 'Dormant period and alarm stages (MSC.128(75)) – not to scale', w: 860, h: 300, minw: 680,
+  svg: D.hs('dp', seg(0, 'd', 'grn')) + D.t(230, 155, 'Dormant period: 3–12 min (adjustable)', 'bl') +
+    D.hs('s1v', seg(1, 'v', 'alt')) + D.t(470, 155, '15 s', 'lb') + D.hs('s1a', seg(2, 'a', 'alt')) + D.t(570, 155, '15 s', 'lb') +
+    D.hs('s2', seg(3, 'b', 'red')) + D.t(710, 155, '90 s (up to 3 min)', 'lb') + D.t(810, 155, '…', 'lb', 'start') +
+    `<line x1="${X[1]}" y1="124" x2="${X[1]}" y2="176" stroke="currentColor"/><line x1="${X[2]}" y1="124" x2="${X[2]}" y2="176" stroke="currentColor"/><line x1="${X[3]}" y1="124" x2="${X[3]}" y2="176" stroke="currentColor"/><line x1="${X[4]}" y1="124" x2="${X[4]}" y2="176" stroke="currentColor"/>` +
+    ev(X[1], 200, 'Stage 1 visual', 'bridge', 'middle') + ev(X[2], 236, 'Stage 1 audible', 'bridge', 'middle') + ev(X[3], 200, 'Stage 2', 'back-up officer / master', 'middle') + ev(X[4] - 4, 236, 'Stage 3', 'further crew', 'end') +
+    D.hs('rst', `<path d="M470 124C470 60 40 60 40 124" fill="none" stroke="#16a34a" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#ah)" style="color:#16a34a"/>`) + D.t(255, 58, 'reset by the OOW → dormant period restarts', 'lb') +
+    `<g data-v="d"><circle cx="160" cy="150" r="5" fill="var(--ink)"/></g><g data-v="v"><circle cx="440" cy="150" r="5" fill="var(--ink)"/></g><g data-v="a"><circle cx="540" cy="150" r="5" fill="var(--ink)"/></g><g data-v="b"><circle cx="640" cy="150" r="5" fill="var(--ink)"/></g><g data-v="c"><circle cx="816" cy="150" r="5" fill="var(--ink)"/></g>`,
+  steps: [
+    { t: 'Dormant period', d: 'The BNWAS repeats a cycle: the OOW must show activity (reset) within the dormant period, adjustable from 3 to 12 minutes and set by the master. A very long setting reduces the protection.', live: ['d'], show: ['d'] },
+    { t: 'Stage 1 – visual', d: 'At the end of the dormant period a visual indication shows on the bridge. A reset now restarts the dormant period.', live: ['v'], show: ['v'] },
+    { t: 'Stage 1 – audible', d: '15 s after the visual indication, the first-stage audible alarm sounds on the bridge.', live: ['a'], show: ['a'] },
+    { t: 'Stage 2', d: '15 s after the first-stage audible alarm, the remote audible alarm sounds at the back-up officer’s and/or master’s location.', live: ['b'], show: ['b'] },
+    { t: 'Stage 3', d: '90 s after the second-stage alarm, the remote alarm sounds at the locations of further crew able to take corrective action. On larger vessels this delay may be set at installation up to 3 min.', live: [], show: ['c'] }],
+  keys: {
+    dp: ['Dormant period', 'Adjustable 3–12 min (MSC.128(75)), protected setting.'],
+    s1v: ['Stage 1 visual → audible', 'Visual indication on the bridge; audible bridge alarm 15 s later.'],
+    s1a: ['Stage 1 audible → stage 2', 'Stage 2 follows 15 s after the first-stage audible alarm.'],
+    s2: ['Stage 2 → stage 3', '90 s, or longer up to 3 min on larger vessels – an installation setting, not changed by watchkeepers.'],
+    rst: ['Reset', 'Activity by the OOW (reset device) restarts the dormant period. Exact indicators and tones per the type-approved equipment.'] } }); };
+  const NF3 = () => { const D = ETO.D; const spk = (x, y, c, k) => D.hs(k, `<path d="M${x - 8} ${y - 5}h6l8-7v24l-8-7h-6z" style="fill:${c};stroke:${c}"/><path d="M${x + 10} ${y - 6}q6 6 0 12" fill="none" stroke="${c}" stroke-width="2"/>`);
+return ETO.fig({ id: 'bnr', title: 'Where the BNWAS alarms sound (accommodation, side view)', w: 780, h: 350, minw: 620,
+  svg: [[30, 'Bridge', 'brg'], [100, 'Master / officers', 'off'], [170, 'Crew cabins', 'crw'], [240, 'Mess / public', 'mes']].map((d, i) => D.hs(d[2], `<rect class="blk" x="${140 - i * 15}" y="${d[0]}" width="${560 + i * 30}" height="64" rx="4"/>`) + D.t(124 - i * 15, d[0] + 38, d[1], 'lb', 'end')).join('') +
+    D.box(170, 42, 130, 40, 'BNWAS panel', 'stage 1 here', 'pnl', '', 'alt') + D.box(330, 42, 140, 40, 'Back-up officer', 'selector', 'sel') + D.w('300,62 330,62') +
+    D.w('470,62 690,62 690,130 600,130') + D.w('235,42 235,20 730,20 730,270 600,270') + D.w('730,200 600,200') + D.dot(730, 200) +
+    spk(240, 132, '#d97706', 'm') + D.t(240, 160, 'Master', 'bs') + spk(360, 132, '#d97706', 'o1') + D.t(360, 160, 'Officer', 'bs') + spk(480, 132, '#d97706', 'o2') + D.t(480, 160, 'Officer', 'bs') +
+    D.w('600,130 252,130') + spk(320, 202, '#dc2626', 'c1') + D.t(320, 230, 'cabins (as set)', 'bs') + D.w('600,200 332,200') +
+    spk(320, 272, '#dc2626', 'ms') + D.t(320, 296, 'mess room', 'bs') + spk(480, 272, '#dc2626', 'ms2') + D.t(480, 296, 'day room', 'bs') + D.w('600,270 332,270') +
+    D.hs('lg2', `<rect x="140" y="326" width="12" height="12" rx="2" fill="#d97706"/>`) + D.t(158, 336, 'stage 2', 'bs', 'start') + D.hs('lg3', `<rect x="230" y="326" width="12" height="12" rx="2" fill="#dc2626"/>`) + D.t(248, 336, 'stage 3', 'bs', 'start') +
+    '',
+  keys: {
+    brg: ['Bridge', 'Stage 1 visual and audible alarms; reset devices.'],
+    pnl: ['BNWAS panel', 'Mode, dormant period, stage 1 indication and alarm.'],
+    sel: ['Back-up officer selector', 'Chooses which officer’s cabin gets the stage 2 alarm (common practice – confirm with maker / company procedure). Test each position.'],
+    off: ['Master / officers deck', 'Stage 2: location of the back-up officer and/or the master (MSC.128(75)).'],
+    m: ['Master’s cabin', 'Stage 2 unit.'], o1: ['Officer’s cabin', 'Stage 2 unit when this officer is selected.'], o2: ['Officer’s cabin', 'Stage 2 unit when this officer is selected.'],
+    crw: ['Crew cabins', 'Stage 3 where set at installation.'], c1: ['Cabin unit', 'Stage 3 – further crew members capable of taking corrective action.'],
+    mes: ['Mess / public spaces', 'Typical stage 3 locations (common practice – confirm with maker / company procedure).'],
+    ms: ['Mess room unit', 'Must be audible with normal background noise – doors closed, ventilation running.'], ms2: ['Day room unit', 'Not muted, covered or disconnected; volume controls must not allow silencing.'],
+    lg2: ['Stage 2 units', 'Amber in this sketch.'], lg3: ['Stage 3 units', 'Red in this sketch. Check cable routes after refits or cabin changes.'] } }); };
   const S = [
     ['overview', '⏰', 'Overview', () =>
       `<p>The <b>bridge navigational watch alarm system (BNWAS)</b> monitors bridge activity and detects operator disability that could lead to marine accidents. It first alerts the officer of the watch (OOW) and, if he or she does not respond, alerts the master or another qualified officer, and then further crew members. Performance standard: <b>IMO Resolution MSC.128(75)</b>; test standard for type approval: <b>IEC 62616</b>.</p>` +
@@ -30,7 +95,7 @@
         ['Automatic', 'BNWAS becomes active automatically when the heading or track control system is engaged, and is inhibited when it is not'],
         ['Manual ON', 'BNWAS is in operation constantly'],
         ['Manual OFF', 'BNWAS does not operate under any circumstances']]) +
-      H('Protection of settings') + L([
+      NF1() + H('Protection of settings') + L([
         'The mode selector and the dormant-period setting should be protected so that only the master (or someone authorised by the master) can change them – typically by key or password.',
         'The current mode should be clear to the OOW at the BNWAS panel.']) +
       H('Choosing the mode – practical points') + L([
@@ -46,7 +111,7 @@
         ['Stage 1 – audible', 'First-stage audible alarm on the bridge if not reset', '15 s after the visual indication'],
         ['Stage 2', 'Remote audible alarm in the back-up officer’s and/or master’s location', '15 s after the first-stage audible alarm'],
         ['Stage 3', 'Remote audible alarm at the locations of further crew members capable of taking corrective action', '90 s after the second-stage alarm; on larger vessels it may be set at installation to a longer value, up to 3 min']]) +
-      H('Points to remember') + L([
+      NF2() + H('Points to remember') + L([
         'A reset during stage 1 restarts the dormant period.',
         'The dormant period is set by the master (protected setting) within the 3 to 12 min range of MSC.128(75); a very long setting reduces the protection the system gives.',
         'The longer stage 3 delay is an installation setting for larger vessels, decided when the system is fitted – not a setting the watchkeepers change.',
@@ -69,7 +134,7 @@
       H('Stage 2 and stage 3 locations') + TB(['Stage', 'Where it sounds (MSC.128(75))', 'Practical notes'], [
         ['Stage 2', 'Location of the back-up officer and/or the master', 'Often the master’s cabin and officers’ cabins, with a selector on the bridge to choose the back-up officer on duty (common practice – confirm with maker / company procedure)'],
         ['Stage 3', 'Locations of further crew members capable of taking corrective action', 'Typically public spaces such as mess rooms and other cabins as set at installation (common practice – confirm with maker / company procedure)']]) +
-      H('ETO checks') + L([
+      NF3() + H('ETO checks') + L([
         'Every remote unit is audible in the space where it is fitted, including with normal background noise (doors closed, ventilation running).',
         'The back-up officer selector actually routes the stage 2 alarm to the selected cabin – test each position.',
         'Remote units are not muted, covered or disconnected; volume controls, where fitted, cannot be turned down to silence.',

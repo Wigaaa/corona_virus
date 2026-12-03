@@ -6,6 +6,71 @@
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only. COLREG, SOLAS, the flag Administration, class rules, the lantern type approval and the panel and lantern makers’ manuals always govern. Items labelled “common practice” must be confirmed with the maker / company procedure.</p>';
 
+  const NF1 = () => { const D = ETO.D; const cx = 300, cy = 200, P = (r, a) => [(cx + r * Math.sin(a * Math.PI / 180)).toFixed(1), (cy - r * Math.cos(a * Math.PI / 180)).toFixed(1)];
+const sec = (r, a1, a2, col, k) => { const s = P(r, a1), e = P(r, a2); return D.hs(k, `<path d="M${cx} ${cy}L${s[0]} ${s[1]}A${r} ${r} 0 ${a2 - a1 > 180 ? 1 : 0} 1 ${e[0]} ${e[1]}Z" style="fill:color-mix(in srgb,${col} 20%,transparent);stroke:${col};stroke-width:2"/>`); };
+const lbl = (r, a, t, s) => D.t(P(r, a)[0], P(r, a)[1], t, 'lb') + D.t(P(r, a)[0], +P(r, a)[1] + 15, s, 'bs');
+return ETO.fig({ id: 'nlc', title: 'COLREG Rule 21 arcs (plan view, ranges not to scale)', w: 820, h: 400, minw: 620,
+  svg: sec(180, -112.5, 112.5, '#94a3b8', 'mh') + sec(110, 0, 112.5, '#16a34a', 'sb') + sec(110, -112.5, 0, '#dc2626', 'pt') + sec(110, 112.5, 247.5, '#64748b', 'st') +
+    `<line x1="${P(196, 90)[0]}" y1="${cy}" x2="${P(196, -90)[0]}" y2="${cy}" stroke="currentColor" stroke-dasharray="3 5" opacity=".5"/>` + D.t(P(200, 90)[0], cy - 6, 'beam', 'bs', 'start') +
+    D.hs('ship', `<path class="sym" d="M${cx} ${cy - 40}C${cx + 14} ${cy - 24} ${cx + 14} ${cy - 6} ${cx + 14} ${cy + 10}V${cy + 36}H${cx - 14}V${cy + 10}C${cx - 14} ${cy - 6} ${cx - 14} ${cy - 24} ${cx} ${cy - 40}Z"/>`) +
+    lbl(150, 0, 'Masthead', 'white 225°') + lbl(76, 60, 'Starboard', 'green 112.5°') + lbl(76, -60, 'Port', 'red 112.5°') + lbl(80, 180, 'Stern', 'white 135°') +
+    D.t(P(170, 112.5)[0], +P(170, 112.5)[1] + 22, '22.5° abaft the beam', 'bs', 'middle') +
+    D.box(560, 60, 240, 130, '', '', 'rng') + D.t(680, 86, 'Vessel ≥ 50 m (Rule 22)', 'bl') + D.t(680, 112, 'Masthead – 6 nm', 'lb') + D.t(680, 134, 'Sidelights – 3 nm', 'lb') + D.t(680, 156, 'Sternlight – 3 nm', 'lb') + D.t(680, 178, 'All-round – 3 nm', 'lb') +
+    D.t(680, 240, 'Annex I: positions, horizontal', 'bs') + D.t(680, 256, 'and vertical sectors, colour,', 'bs') + D.t(680, 272, 'intensity – type-approved', 'bs') + D.t(680, 288, 'lantern, filter and mounting', 'bs'),
+  keys: {
+    mh: ['Masthead light', 'White, 225° – from right ahead to 22.5° abaft the beam on either side. Vessel ≥ 50 m: 6 nm (Rule 22).'],
+    sb: ['Starboard sidelight', 'Green, 112.5° – from right ahead to 22.5° abaft the beam on the starboard side. Vessel ≥ 50 m: 3 nm.'],
+    pt: ['Port sidelight', 'Red, 112.5° – from right ahead to 22.5° abaft the beam on the port side. Vessel ≥ 50 m: 3 nm.'],
+    st: ['Sternlight', 'White, 135° aft. Vessel ≥ 50 m: 3 nm. (A towing light is yellow over the same arc.)'],
+    ship: ['Own ship', 'Bow up. A lantern out of level or turned on its bracket shows the wrong sectors; shipyard screens and mountings set the sectors – do not modify them.'],
+    rng: ['Ranges', 'Minimum visibility for vessels of 50 m or more (Rule 22). Smaller vessels have shorter required ranges. Annex I covers positions, sectors, colour and intensity.'] } }); };
+  const NF2 = () => { const D = ETO.D; const rows = [['Masthead', 'mh'], ['Sidelight stbd', 'sl'], ['Sidelight port', 'sp'], ['Sternlight', 'sn'], ['Anchor / signal', 'an']];
+return ETO.fig({ id: 'nlp', title: 'Navigation light panel – two supplies, one circuit per light, failure alarm', w: 860, h: 400, minw: 680,
+  svg: D.box(20, 40, 130, 44, 'MSB supply', 'main', 'msb', '', 'alt') + D.box(20, 110, 130, 44, 'ESB supply', 'emergency', 'esb', '', 'alt') +
+    D.w('150,62 175,62 175,88 198,88') + D.w('150,132 175,132 175,104 198,104') + D.box(200, 66, 110, 60, 'Changeover', 'auto / manual', 'co') +
+    D.w('310,96 360,96') + D.hs('bus', `<rect class="hit" x="351" y="40" width="18" height="290"/><line class="bus" x1="360" y1="40" x2="360" y2="330"/>`) + D.t(360, 30, 'panel', 'zn') +
+    rows.map((r, i) => { const y = 66 + i * 64; return D.hbrk(360, 430, y, 'cb') + D.w(`430,${y} 470,${y}`) + D.hs('cm', `<rect x="470" y="${y - 14}" width="50" height="28" rx="5" style="fill:var(--card);stroke:currentColor;stroke-width:1.8"/>`) + D.t(495, y + 5, 'I', 'lb') +
+      (i === 0 ? D.w(`520,${y} 560,${y}`) + D.hs('dbl', `<line x1="560" y1="${y}" x2="588" y2="${y - 12}" stroke="currentColor" stroke-width="2.2"/><circle cx="592" cy="${y - 14}" r="3" fill="currentColor"/><circle cx="592" cy="${y + 14}" r="3" fill="currentColor"/>`) + D.w(`592,${y - 14} 650,${y - 14}`) + D.w(`592,${y + 14} 650,${y + 14}`) +
+        D.hs(r[1], `<circle class="sym" cx="664" cy="${y - 14}" r="12"/><circle class="sym" cx="664" cy="${y + 14}" r="12"/>`) + D.t(684, y - 10, 'primary', 'bs', 'start') + D.t(684, y + 18, 'spare', 'bs', 'start') + D.t(740, y + 4, r[0], 'lb', 'start')
+       : D.w(`520,${y} 650,${y}`) + D.hs(r[1], `<circle class="sym" cx="664" cy="${y}" r="12"/>`) + D.t(684, y + 5, r[0], 'lb', 'start')) +
+      (i < 4 ? `<line x1="495" y1="${y + 14}" x2="495" y2="${y + 50}" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 4"/>` : ''); }).join('') +
+    `<polyline class="ar fp" points="495,336 495,360 255,360 255,312" marker-end="url(#ah)"/>` + D.t(380, 378, 'lamp / circuit failure', 'bs') +
+    `<polyline class="ar fp" points="255,126 255,248" marker-end="url(#ah)"/>` + D.t(262, 190, 'supply failure', 'bs', 'start') +
+    D.box(180, 250, 150, 60, 'Failure alarm', 'audible + visual', 'al', '', 'red'),
+  keys: {
+    msb: ['Supply from the MSB', 'One of typically two independent supplies – class rules govern.'],
+    esb: ['Supply from the ESB', 'Navigation lights are among the services the emergency source must supply (SOLAS II-1).'],
+    co: ['Changeover', 'Automatic or manual. Test it: with the main supply off, all lights must stay lit or be restored as the panel design intends.'],
+    bus: ['Navigation light panel', 'Dedicated panel on the bridge controlling the COLREG lights.'],
+    cb: ['Circuit switch / protection', 'Each light has its own circuit with switch, protection and status indication.'],
+    cm: ['Current monitor', 'Detects lamp / circuit failure by current monitoring and raises the failure alarm. Prove it by actually disconnecting a lantern – the panel test only proves indicators and buzzer.'],
+    dbl: ['Primary / spare selector', 'Double lanterns are selected primary or spare from the panel.'],
+    mh: ['Masthead lanterns (double)', 'Primary and spare lantern, selected from the panel.'],
+    sl: ['Starboard sidelight', 'Own circuit and failure alarm.'], sp: ['Port sidelight', 'Own circuit and failure alarm.'], sn: ['Sternlight', 'Own circuit and failure alarm.'],
+    an: ['Anchor and signal lights', 'Switched from the panel or an adjacent signal light panel.'],
+    al: ['Failure alarm', 'Audible and visual on the bridge, for each main navigation light circuit; loss of a panel supply is normally also alarmed (panel design / class).'] } }); };
+  const NF3 = () => { const D = ETO.D; const L = (x, y, col, v, sk = col) => `<circle cx="${x}" cy="${y}" r="11" style="fill:var(--card);stroke:var(--mut);stroke-width:2"/><g data-v="${v}"><circle cx="${x}" cy="${y}" r="17" style="fill:${sk};opacity:.25"/><circle cx="${x}" cy="${y}" r="11" style="fill:${col};stroke:${sk};stroke-width:2"/></g>`;
+return ETO.fig({ id: 'nls', title: 'Signal lights – vertical all-round lights (positions qualitative)', w: 820, h: 340, minw: 640,
+  svg: D.hs('hull', `<path class="blk" d="M40 270H700L660 320H90Z"/><rect class="blk" x="480" y="200" width="160" height="70" rx="4"/>`) + D.t(380, 300, 'side view', 'bs') +
+    D.hs('mast', `<rect x="536" y="40" width="8" height="160" fill="currentColor" opacity=".55"/>`) +
+    D.hs('r1', L(562, 70, '#dc2626', 'n r')) + D.hs('w1', L(562, 110, '#fefce8', 'r', '#ca8a04')) + D.hs('r2', L(562, 150, '#dc2626', 'n r')) +
+    D.t(584, 74, 'red', 'bs', 'start') + D.t(584, 114, 'white', 'bs', 'start') + D.t(584, 154, 'red', 'bs', 'start') +
+    D.hs('fm', `<rect x="116" y="130" width="6" height="140" fill="currentColor" opacity=".55"/>`) + D.hs('af', L(119, 120, '#fefce8', 'a', '#ca8a04')) + D.t(140, 124, 'anchor (fwd)', 'bs', 'start') +
+    D.hs('aa', L(670, 190, '#fefce8', 'a', '#ca8a04')) + D.t(690, 194, 'anchor (aft)', 'bs', 'start') +
+    D.box(240, 60, 200, 60, 'Signal light panel', 'switches + indication', 'pnl') + D.w('440,90 548,90') + D.w('240,90 119,90 119,104') + D.w('340,60 340,24 670,24 670,174') +
+    D.box(240, 160, 200, 50, 'Signalling lamp', 'own battery on many ships', 'ml', '', 'alt'),
+  steps: [
+    { t: 'Not under command (NUC)', d: 'Two all-round red lights in a vertical line (COLREG Rule 27), switched from the panel. Rarely used – test regularly so they work when needed.', show: ['n'] },
+    { t: 'Restricted in ability to manoeuvre (RAM)', d: 'All-round red – white – red in a vertical line (COLREG Rule 27), switched from the panel.', show: ['r'] },
+    { t: 'At anchor', d: 'All-round white anchor light(s) (COLREG Rule 30) – forward and, depending on vessel size, aft.', show: ['a'] }],
+  keys: {
+    hull: ['Ship', 'Side view – exact positions follow COLREG Annex I and the ship’s drawings.'],
+    mast: ['Signal mast', 'Carries the vertical all-round signal lights.'],
+    r1: ['Upper red', 'Used for NUC and RAM.'], w1: ['White', 'Middle light of RAM (red – white – red).'], r2: ['Lower red', 'Used for NUC and RAM.'],
+    fm: ['Foremast', 'Carries the forward anchor light.'],
+    af: ['Forward anchor light', 'All-round white (Rule 30).'], aa: ['Aft anchor light', 'All-round white, lower than the forward one (Rule 30).'],
+    pnl: ['Signal light panel', 'The navigation light panel or an adjacent signal panel switches the signal lights, plus canal, whistle and other special lights as fitted.'],
+    ml: ['Morse / daylight signalling lamp', 'Independent battery supply on many ships – battery and charger are easy to forget; include them in the PMS.'] } }); };
   const S = [
     ['overview', '💡', 'Overview', () =>
       `<p>The navigation lights required by <b>COLREG</b> show the vessel’s type, size, status and aspect to other vessels at night and in restricted visibility. The Rules (Part C) say which lights are shown; <b>COLREG Annex I</b> (Positioning and technical details of lights and shapes) gives their positioning, vertical and horizontal sectors, colour specification and intensity. Light characteristics must therefore come from COLREG and the lantern type approval – never from guesswork.</p>` +
@@ -29,7 +94,7 @@
         ['Sternlight', 'White, 135° aft', '3 nautical miles'],
         ['Towing light', 'Yellow, 135° aft', '3 nautical miles'],
         ['All-round light (e.g. anchor, NUC, RAM)', 'White, red or green as required, 360°', '3 nautical miles']]) +
-      `<p>Smaller vessels have shorter required ranges (COLREG Rule 22). Exact cut-off angles, vertical sector requirements and intensity calculation are in Annex I.</p>` +
+      NF1() + `<p>Smaller vessels have shorter required ranges (COLREG Rule 22). Exact cut-off angles, vertical sector requirements and intensity calculation are in Annex I.</p>` +
       H('COLREG Annex I – what it covers (qualitative)') + L([
         '<b>Positioning and spacing</b> of lights on the vessel – vertical and horizontal positions of masthead lights, sidelights and all-round lights.',
         '<b>Horizontal sectors</b> – how sharply the light must cut off at the edges of its arc, so another vessel sees the correct aspect.',
@@ -47,7 +112,7 @@
         'COLREG lights (masthead, sidelights, stern, anchor, NUC / RAM, towing, etc.) are controlled from a dedicated <b>navigation light control panel</b> on the bridge.',
         'Each light has its own circuit with switch, protection and status indication on the panel.',
         'Double lanterns are selected primary / spare from the panel – see the lanterns tab.']) +
-      H('Two supplies and changeover') + L([
+      NF2() + H('Two supplies and changeover') + L([
         'Typically <b>two independent supplies</b>: one from the MSB and one from the ESB (or main + emergency), with automatic or manual changeover – class rules govern.',
         'Navigation lights are among the services the emergency source of power must supply (SOLAS Chapter II-1 emergency source requirements) – see the ' + A('switchboards.html', 'MSB &amp; ESB guide') + '.',
         'Test the changeover periodically: with the main supply off, all lights must stay lit or be restored as the panel design intends.']) +
@@ -66,7 +131,7 @@
         ['Signal mast lights', 'Other all-round signal lights as fitted for the vessel’s trade'],
         ['Suez / Panama canal lights', 'Special lights required by the canal authorities, as fitted'],
         ['Whistle lights and other special signals', 'As fitted']]) +
-      H('ETO points') + L([
+      NF3() + H('ETO points') + L([
         'NUC and RAM lights are rarely used – test them regularly so they work when needed.',
         'Signalling lamp battery and charger are easy to forget; include them in the PMS.',
         'Helideck and obstruction lights: ' + A('lightingguide.html', 'Lighting Systems guide (helideck &amp; obstruction lights)') + '.']) + NOTE

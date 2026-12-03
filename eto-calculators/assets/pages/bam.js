@@ -6,6 +6,63 @@
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only. SOLAS, the flag Administration, class rules, the IMO performance standards, the type-approval documents and the makers’ manuals and interface descriptions always govern. Items labelled “common practice” must be confirmed with the maker / company procedure.</p>';
 
+  const NF1 = () => { const D = ETO.D; const pr = [['Emergency alarm', 'immediate danger to life / ship', '#b91c1c', 'pe'], ['Alarm', 'immediate attention and action', '#dc2626', 'pa'], ['Warning', 'precaution – may become hazardous', '#d97706', 'pw'], ['Caution', 'awareness', '#ca8a04', 'pc']];
+const ct = [['A', 'Handled at the task station', 'e.g. collision (radar), grounding (ECDIS)', 'ca'], ['B', 'Handled at the CAM-HMI', 'most equipment and sensor alerts', 'cb'], ['C', 'Information only on the bridge', 'e.g. certain engine-room alerts', 'cc']];
+return ETO.fig({ id: 'bmp', title: 'BAM – priorities and categories (MSC.302(87))', w: 860, h: 320, minw: 680,
+  svg: D.t(200, 24, 'PRIORITY', 'zn') + pr.map((p, i) => { const w = 180 + i * 50, y = 40 + i * 64; return D.hs(p[3], `<rect x="${200 - w / 2}" y="${y}" width="${w}" height="54" rx="8" style="fill:color-mix(in srgb,${p[2]} 16%,var(--card));stroke:${p[2]};stroke-width:2"/>` + D.t(200, y + 24, p[0], 'bl') + D.t(200, y + 42, p[1], 'bs')); }).join('') +
+    `<line class="ar" x1="20" y1="290" x2="20" y2="44" marker-end="url(#ah)"/>` + D.t(28, 300, 'higher priority ↑', 'bs', 'start') +
+    `<line x1="420" y1="20" x2="420" y2="300" stroke="currentColor" stroke-dasharray="4 6" opacity=".45"/>` + D.t(640, 24, 'CATEGORY – where it is handled', 'zn') +
+    ct.map((c, i) => { const y = 42 + i * 88; return D.hs(c[3], `<rect class="blk${i === 2 ? ' alt' : ''}" x="450" y="${y}" width="390" height="72" rx="9"/><circle cx="488" cy="${y + 36}" r="22" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4"/>` + D.t(488, y + 43, c[0], 'sy') + D.t(524, y + 32, c[1], 'bl', 'start') + D.t(524, y + 52, c[2], 'bs', 'start')); }).join(''),
+  keys: {
+    pe: ['Emergency alarm', 'Highest priority: immediate danger to human life or to the ship and its machinery, requiring immediate action.'],
+    pa: ['Alarm', 'Requires immediate attention and action by the bridge team to maintain safe navigation.'],
+    pw: ['Warning', 'No immediate attention or action needed – given for precaution; changed conditions not immediately hazardous but which may become so.'],
+    pc: ['Caution', 'Lowest priority: awareness of a condition which still deserves attention beyond ordinary consideration.'],
+    ca: ['Category A', 'Graphical decision-support information at the task station is needed – e.g. danger of collision on radar, danger of grounding on ECDIS. Acknowledged there, not only centrally.'],
+    cb: ['Category B', 'No extra decision-support information needed beyond the CAM-HMI – most equipment and sensor alerts.'],
+    cc: ['Category C', 'Cannot be acknowledged on the bridge, but the bridge needs status information – e.g. certain engine-room alerts. Priority and category of each alert come from the equipment standard and type approval – not chosen on board.'] } }); };
+  const NF2 = () => { const D = ETO.D; const st = [[20, 'Active', 'unacknowledged · audible', 'A', 'act'], [230, 'Silenced', 'still active · unacknowledged', 'S', 'sil'], [440, 'Acknowledged', 'displayed until rectified', 'K', 'ack'], [650, 'Rectified', 'condition cleared', 'R', 'rec']];
+const ap = (pts, p, d = '') => `<polyline class="ar${d}" data-p="${p}" points="${pts}" marker-end="url(#ah)"/>`;
+return ETO.fig({ id: 'bmh', title: 'Alert states – silence, acknowledge, transfer (concept)', w: 860, h: 320, minw: 680,
+  svg: st.map(s => D.box(s[0], 90, 180, 60, s[1], s[2], s[4], s[3], s[3] === 'A' ? 'red' : s[3] === 'R' ? 'grn' : 'alt')).join('') +
+    ap('200,112 228,112', 'S') + D.t(214, 82, 'silence', 'bs') + ap('410,112 438,112', 'K') + D.t(424, 82, 'ack', 'bs') + ap('620,120 648,120', 'R') + D.t(634, 82, 'cleared', 'bs') +
+    ap('130,150 130,180 530,180 530,152', 'K') + D.t(320, 196, 'acknowledge (without silencing first)', 'bs') +
+    D.hs('esc', `<path class="ar" data-p="E" d="M60 90C60 30 160 30 160 88" marker-end="url(#ah)"/>`) + D.t(110, 26, 'not acknowledged in time → repeated / higher priority', 'bs', 'start') +
+    ap('70,150 70,238', 'T', ' dash') + D.box(20, 240, 380, 56, 'Responsibility transfer', 'CAM-HMI → task station where the information is shown', 'tr', 'T') +
+    D.box(450, 240, 390, 56, 'Acknowledged but still active?', 'stays displayed – a “quiet but red” list = open defects', 'qr', 'K'),
+  steps: [
+    { t: 'Active – unacknowledged', d: 'A new alert: audible signal and visual indication. Its priority and category come from the equipment standard.', live: ['A'] },
+    { t: 'Silenced', d: 'Silence temporarily stops the audible signal without acknowledging – the alert stays active and visible.', live: ['S'] },
+    { t: 'Acknowledged', d: 'The operator confirms having noticed it. The alert stays displayed until the condition is rectified. Category A alerts are acknowledged where the decision-support information is shown (radar, ECDIS); category B normally at the CAM-HMI.', live: ['K'] },
+    { t: 'Rectified', d: 'The cause is cleared and the alert disappears from the active list.', live: ['R'] },
+    { t: 'Escalation', d: 'An alert not acknowledged in time is repeated or raised to a higher priority, as the performance standard allows for that alert.', live: ['A', 'E'] },
+    { t: 'Responsibility transfer', d: 'Moves responsibility for handling an alert from the CAM-HMI / other station to the equipment where the information needed to deal with it is presented.', live: ['T'] }],
+  keys: {
+    act: ['Active – unacknowledged', 'Audible and visual. The exact rules per priority and category are in MSC.302(87) and the test standard – this drawing is conceptual.'],
+    sil: ['Silenced', 'Audible signal stopped for a time; still unacknowledged.'],
+    ack: ['Acknowledged', 'Noticed by the operator; still active and displayed.'],
+    rec: ['Rectified', 'Condition cleared. State symbols on BAM-compliant equipment are standard – learn them from the maker’s manual.'],
+    esc: ['Escalation', 'Repeated or raised priority when not acknowledged in time.'],
+    tr: ['Responsibility transfer', 'Handling passes to the task station that shows the information needed.'],
+    qr: ['Acknowledged but active', 'A long list of acknowledged-but-active alerts is a sign of unresolved defects.'] } }); };
+  const NF3 = () => { const D = ETO.D; const src = [['Radar', 'A', 'ra'], ['ECDIS', 'A', 'ec'], ['Gyro / GNSS', 'B', 'se'], ['Autopilot', 'B', 'ap'], ['Engine room', 'C', 'er']];
+return ETO.fig({ id: 'bmc', title: 'Central alert management (CAM-HMI) – alerts in, commands out', w: 860, h: 370, minw: 680,
+  svg: src.map((s, i) => { const y = 30 + i * 66, c = y + 22; return D.box(20, y, 170, 44, s[0], '', s[2], '', s[1] === 'C' ? 'alt' : '') + `<circle cx="210" cy="${c}" r="13" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>` + D.t(210, c + 5, s[1], 'lb') +
+      `<line class="ar" x1="224" y1="${c - 4}" x2="428" y2="${c - 4}" marker-end="url(#ah)"/>` + (s[1] !== 'C' ? `<line class="ar dash" x1="428" y1="${c + 6}" x2="226" y2="${c + 6}" marker-end="url(#ah)"/>` : ''); }).join('') +
+    D.t(326, 46, 'alerts →', 'bs') + D.t(326, 76, '← silence · ack · transfer', 'bs') + D.t(326, 306, 'information only', 'bs') +
+    D.hs('cam', `<rect class="blk" x="430" y="30" width="190" height="300" rx="10"/>`) + D.t(525, 60, 'CAM-HMI', 'bl') +
+    ['active alert list', 'priority · category', 'source · time', 'central silence', 'acknowledge cat. B', 'cat. A → at source', 'cat. C → information', 'alert history', 'source link monitoring'].map((t, i) => D.t(525, 92 + i * 26, t, 'bs')).join('') +
+    D.box(660, 150, 180, 60, 'OOW', 'one overview of all alerts', 'oow', '', 'grn') + D.pa('620,180 658,180') +
+    `<line class="ar dash" x1="620" y1="280" x2="660" y2="280"/>` + D.box(660, 250, 180, 60, 'Configuration', 'backup + interface docs', 'cfg', '', 'alt'),
+  keys: {
+    ra: ['Radar – category A example', 'Danger of collision needs the radar picture: acknowledged at the radar.'],
+    ec: ['ECDIS – category A example', 'Danger of grounding needs the chart: acknowledged at the ECDIS.'],
+    se: ['Sensors – category B', 'Sensor alerts can normally be handled at the CAM-HMI.'],
+    ap: ['Autopilot – category B', 'Equipment alerts handled centrally.'],
+    er: ['Engine room – category C', 'Shown on the bridge for information; cannot be acknowledged there.'],
+    cam: ['CAM-HMI', 'Dedicated BAM display, part of an INS workstation, or a function on a multifunction display. Loss of communication with a source equipment is itself an alert.'],
+    oow: ['Officer of the watch', 'Gets one overview of all alerts from connected equipment.'],
+    cfg: ['Configuration', 'Know which equipment is connected and which still uses separate panels or dry contacts. After software or equipment changes check that alerts still appear with the right priority and can be acknowledged where expected. Keep the configuration backup.'] } }); };
   const S = [
     ['overview', '🔔', 'Overview', () =>
       `<p><b>Bridge alert management (BAM)</b> is the IMO concept for harmonised handling of alerts on the bridge, set out in the <b>IMO performance standards for bridge alert management, Res. MSC.302(87)</b>. Its aim is to reduce alarm overload and give the officer of the watch (OOW) a consistent way to see, prioritise, acknowledge and silence alerts coming from many different pieces of equipment.</p>` +
@@ -25,7 +82,7 @@
         ['Alarm', 'A condition requiring immediate attention and action by the bridge team to maintain safe navigation'],
         ['Warning', 'A condition requiring no immediate attention or action, given for precaution – changed conditions not immediately hazardous but which may become so'],
         ['Caution', 'Lowest priority: awareness of a condition which still deserves attention beyond ordinary consideration of the situation']]) +
-      H('Categories (MSC.302(87))') + TB(['Category', 'Meaning (summary)', 'Typical example'], [
+      NF1() + H('Categories (MSC.302(87))') + TB(['Category', 'Meaning (summary)', 'Typical example'], [
         ['Category A', 'Graphical information at the task station directly assigned to the function generating the alert is needed for decision support', 'Danger of collision on radar, danger of grounding on ECDIS'],
         ['Category B', 'No extra decision-support information is needed beyond what can be shown at the CAM-HMI', 'Most equipment and sensor alerts'],
         ['Category C', 'Alerts that cannot be acknowledged on the bridge, but for which the bridge needs information about status and treatment', 'Certain alerts from the engine room']]) +
@@ -40,7 +97,7 @@
         ['Acknowledge', 'The operator confirms he or she has noticed the alert; the alert stays displayed until the condition is rectified'],
         ['Responsibility transfer', 'Moves responsibility for handling an alert from the CAM-HMI / other station to the equipment (task station) where the information needed to deal with it is presented'],
         ['Escalation', 'An alert not acknowledged in time is repeated or raised to a higher priority, as the performance standard allows for that alert']]) +
-      H('Practical consequences') + L([
+      NF2() + H('Practical consequences') + L([
         'Category A alerts are acknowledged where the decision-support information is shown (e.g. at the radar or ECDIS), not only at a central panel.',
         'Category B alerts can normally be handled at the CAM-HMI.',
         'An alert that is acknowledged but still active remains displayed until the cause is cleared – a “quiet but red” alert list is a sign of unresolved defects.',
@@ -54,7 +111,7 @@
         'Indication of which alerts must be dealt with at their source equipment (category A).',
         'Display of category C alerts (e.g. from the engine room) for information.',
         'Monitoring of the connection to each source – loss of communication with a source equipment is itself an alert.']) +
-      H('ETO points') + L([
+      NF3() + H('ETO points') + L([
         'Know which equipment is connected to the CAM-HMI and which still uses separate alarm panels or dry contacts.',
         'After software updates or equipment changes, check that alerts from each source still appear with the right priority and can be acknowledged where expected.',
         'Keep the configuration backup and interface documents from the maker / system integrator.']) + NOTE

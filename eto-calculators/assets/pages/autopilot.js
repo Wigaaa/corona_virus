@@ -6,6 +6,82 @@
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only. SOLAS, the flag Administration, class rules, the IMO performance standards, the type-approval documents and the maker’s manuals always govern. Items labelled “common practice” must be confirmed with the maker / company procedure.</p>';
 
+  const NF1 = () => { const D = ETO.D; return ETO.fig({ id: 'aph', title: 'Heading control – a closed loop', w: 880, h: 330, minw: 700,
+  svg: D.box(20, 100, 130, 48, 'Set heading', 'officer', 'set') + D.pa('150,124 192,124') +
+    D.hs('sum', `<circle class="sym" cx="210" cy="124" r="17"/>`) + D.t(210, 130, 'Σ', 'sy') + D.t(186, 114, '+', 'lb') + D.t(222, 158, '−', 'lb') +
+    D.pa('227,124 268,124') + D.t(248, 116, 'error', 'bs') +
+    D.box(270, 90, 170, 68, 'Autopilot', 'gain · counter-rudder', 'ctl') + D.pa('440,124 498,124') + D.t(470, 96, 'rudder order', 'bs') +
+    D.box(500, 100, 140, 48, 'Steering gear', 'control + power units', 'sg') + D.pa('640,124 698,124') +
+    D.box(700, 100, 160, 48, 'Rudder → ship', 'heading changes', 'sh') + D.pa('780,148 780,248') +
+    D.box(700, 250, 160, 48, 'Gyro / THD', 'actual heading', 'gy') + D.hs('act', D.w('700,274 210,274') + D.pa('210,274 210,143') + `<polyline class="hitp" points="700,274 210,274 210,143"/>`) + D.t(450, 266, 'actual heading', 'bs') +
+    D.hs('fbk', D.w('570,148 570,205 380,205') + D.pa('380,205 380,160') + `<polyline class="hitp" points="570,148 570,205 380,205 380,160"/>`) + D.t(476, 222, 'rudder feedback (angle transmitter)', 'bs') +
+    D.box(270, 10, 170, 44, 'Speed · ROT', 'log / GNSS · gyro', 'spd', '', 'alt') + D.pa('355,54 355,88') +
+    D.w('430,90 430,32 468,32') + D.pa('468,32 488,32') + D.box(490, 10, 200, 44, 'Status & alarms', 'BAM · BNWAS · VDR', 'al', '', 'red'),
+  keys: {
+    set: ['Set heading', 'Entered by the officer; course changes are made on the autopilot panel.'],
+    sum: ['Comparison', 'Heading error = set heading − actual heading.'],
+    ctl: ['Autopilot controller', 'Rudder (proportional gain), counter-rudder (derivative), weather / yaw band, rudder limit and ROT or radius limit – names vary with maker. Adaptive autopilots tune these from speed and ship response.'],
+    sg: ['Steering gear', 'Receives the rudder order (analogue signal, solenoid valve commands or serial bus, depending on maker). Poor settings give excessive rudder activity and wear.'],
+    sh: ['Rudder and ship', 'The rudder turns the ship and the heading changes.'],
+    gy: ['Heading sensor', 'Gyro or THD; a heading monitor compares two sources where fitted. Heading sensor failure – officer takes over.'],
+    spd: ['Speed and ROT inputs', 'Speed (log or GNSS) adapts the rudder gain to the ship’s speed; ROT from the gyro / ROT sensor or calculated internally.'],
+    fbk: ['Rudder feedback', 'Rudder angle transmitter (follow-up unit) back to the autopilot – independent of the SOLAS rudder angle indicator. A misaligned feedback unit gives a standing rudder offset.'],
+    act: ['Actual heading', 'Fed back and compared with the set heading – the loop is closed through the ship itself.'],
+    al: ['Status and alarms', 'Off-heading alarm (limit set by the navigators – monitoring only, it does not take control), heading monitor, power / system failure, rudder feedback failure. “Autopilot in use” often goes to BNWAS and VDR.'] } }); };
+  const NF2 = () => { const D = ETO.D; const W1 = [60, 260], W2 = [460, 100], W3 = [800, 180], nrm = v => { const l = Math.hypot(v[0], v[1]); return [v[0] / l, v[1] / l]; };
+const u1 = nrm([W2[0] - W1[0], W2[1] - W1[1]]), u2 = nrm([W3[0] - W2[0], W3[1] - W2[1]]), n1 = [-u1[1], u1[0]];
+const th = Math.acos(u1[0] * u2[0] + u1[1] * u2[1]), R = 300, d = R * Math.tan(th / 2);
+const WO = [W2[0] - u1[0] * d, W2[1] - u1[1] * d], E = [W2[0] + u2[0] * d, W2[1] + u2[1] * d], WR = [W2[0] - u1[0] * (d + 80), W2[1] - u1[1] * (d + 80)];
+const f = p => p.map(v => v.toFixed(1)).join(' '), off = (p, k) => [p[0] + n1[0] * k, p[1] + n1[1] * k];
+const S = [W1[0] + u1[0] * 150, W1[1] + u1[1] * 150], Sh = off(S, 22);
+return ETO.fig({ id: 'apt', title: 'Track control – planned track, cross-track error and turns', w: 820, h: 350, minw: 640,
+  svg: D.hs('lim', `<path d="M${f(off(W1, -30))}L${f(off(WO, -30))}M${f(off(W1, 30))}L${f(off(WO, 30))}" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6 5"/>`) + D.t(off(W1, 30)[0] + 4, off(W1, 30)[1] + 22, 'off-track limit', 'warn', 'start') +
+    D.hs('trk', `<path d="M${f(W1)}L${f(WO)}A${R} ${R} 0 0 1 ${f(E)}L${f(W3)}" fill="none" stroke="var(--accent)" stroke-width="3"/><path class="hitp" d="M${f(W1)}L${f(WO)}A${R} ${R} 0 0 1 ${f(E)}L${f(W3)}"/>`) +
+    `<path d="M${f(WO)}L${f(W2)}L${f(E)}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 4" opacity=".6"/>` +
+    D.hs('wp', [W1, W2, W3].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="7" style="fill:var(--card);stroke:var(--accent);stroke-width:2.6"/>`).join('')) + D.t(W1[0] - 14, W1[1] + 5, 'WP 1', 'lb', 'end') + D.t(W2[0], W2[1] - 16, 'WP 2', 'lb') + D.t(W3[0] - 6, W3[1] + 26, 'WP 3', 'lb') +
+    D.hs('wo', `<circle cx="${WO[0].toFixed(1)}" cy="${WO[1].toFixed(1)}" r="6" fill="#16a34a"/>`) + D.t(WO[0] - 8, WO[1] - 14, 'wheel-over', 'lb', 'end') +
+    D.hs('warn', `<circle cx="${WR[0].toFixed(1)}" cy="${WR[1].toFixed(1)}" r="6" fill="#d97706"/>`) + D.t(WR[0] - 10, WR[1] - 12, 'turn warning', 'bs', 'end') +
+    D.hs('ship', `<path d="M${Sh[0]} ${Sh[1]}m-6 6l6-16 6 16z" class="sym" transform="rotate(68 ${Sh[0]} ${Sh[1]})"/>`) +
+    D.hs('xte', `<line x1="${S[0].toFixed(1)}" y1="${S[1].toFixed(1)}" x2="${Sh[0].toFixed(1)}" y2="${Sh[1].toFixed(1)}" stroke="#dc2626" stroke-width="2.6"/><line class="hitp" x1="${S[0]}" y1="${S[1]}" x2="${Sh[0]}" y2="${Sh[1]}"/>`) + D.t(Sh[0] + 14, Sh[1] + 18, 'cross-track error', 'lb', 'start') +
+    D.hs('env', `<line class="ar c3" x1="${Sh[0] - 10}" y1="${Sh[1] + 60}" x2="${Sh[0] - 2}" y2="${Sh[1] + 16}" marker-end="url(#ah)"/>`) + D.t(Sh[0] + 4, Sh[1] + 70, 'wind / current', 'bs', 'start') +
+    D.box(460, 270, 130, 48, 'ECDIS', 'route · XTE · posn', 'ec') + `<line class="ar" x1="590" y1="287" x2="658" y2="287" marker-end="url(#ah)"/><line class="ar dash" x1="660" y1="301" x2="592" y2="301" marker-end="url(#ah)"/>` +
+    D.box(660, 270, 140, 48, 'Autopilot', 'track control', 'ap') + D.t(625, 322, 'alarms back', 'bs'),
+  keys: {
+    trk: ['Planned track', 'Route between waypoints from the ECDIS. The system keeps the ship on it, correcting the cross-track error caused by wind and current.'],
+    wp: ['Waypoints', 'Turns are made at the waypoints from the route data.'],
+    wo: ['Wheel-over', 'Where the turn starts so that the ship follows the curved track to the next leg.'],
+    warn: ['Turn warning', 'The officer is warned before each waypoint turn; turns are acknowledged as the system requires.'],
+    ship: ['Own ship', 'Pushed off the track by wind and current.'],
+    xte: ['Cross-track error (XTE)', 'Distance from the planned track – the system steers to reduce it.'],
+    lim: ['Off-track limit', 'Off-track alarm when the cross-track error exceeds the set limit.'],
+    env: ['Wind and current', 'Cause the cross-track error.'],
+    ec: ['ECDIS', 'Supplies route, waypoints, position and cross-track data. Track control depends on a valid GNSS position – a position failure must give an alarm.'],
+    ap: ['Autopilot (TCS)', 'On loss of ECDIS or position data it falls back to heading control or demands manual takeover (maker) – test at commissioning and after software changes. Alarms go back to ECDIS / BAM.'] } }); };
+  const NF3 = () => { const D = ETO.D; const ptr = (x, y, v) => `<g data-v="${v}"><line class="ptr" x1="270" y1="134" x2="${x}" y2="${y}"/></g>`;
+return ETO.fig({ id: 'aps', title: 'Steering modes – who commands the rudder', w: 860, h: 330, minw: 680,
+  svg: D.box(30, 30, 150, 48, 'Autopilot', 'heading / track', 'ap', 'ap') + D.box(30, 110, 150, 48, 'Hand (FU)', 'wheel / tiller', 'fu', 'fu') + D.box(30, 190, 150, 48, 'NFU', 'push-buttons / lever', 'nfu', 'nfu') +
+    D.w('180,54 205,54 205,114 246,114', 'ap') + D.w('180,134 240,134', 'fu') + D.w('180,214 205,214 205,154 246,154', 'nfu') +
+    D.hs('sel', `<circle class="sym" cx="270" cy="134" r="32"/><circle cx="246" cy="114" r="3.5" fill="currentColor"/><circle cx="240" cy="134" r="3.5" fill="currentColor"/><circle cx="246" cy="154" r="3.5" fill="currentColor"/>`) +
+    ptr(248, 116, 'pa') + ptr(242, 134, 'pf') + ptr(248, 152, 'pn') + `<circle cx="270" cy="134" r="5" fill="currentColor"/>` + D.t(270, 186, 'mode selector', 'lb') +
+    D.w('302,134 350,134', 'ctl') + D.box(350, 110, 170, 48, 'Steering control', 'system 1 / 2', 'sc', 'ctl') + D.w('520,134 580,134', 'ctl') +
+    D.box(580, 110, 150, 48, 'Steering gear', 'power units', 'sg', 'g') + D.w('730,134 760,134', 'g') + D.box(760, 110, 80, 48, 'Rudder', '', 'rd', 'g') +
+    D.hs('fb', D.w('800,158 800,290 12,290 12,54', 'fb') + `<polyline class="hitp" points="800,158 800,290 12,290 12,54"/>`) + `<polyline class="ar" data-p="fb" points="12,54 28,54" marker-end="url(#ah)"/><polyline class="ar" data-p="fb" points="12,134 28,134" marker-end="url(#ah)"/>` + D.dot(12, 134) + D.t(406, 284, 'rudder feedback (follow-up) – not used by NFU', 'bs') +
+    D.box(580, 200, 150, 48, 'Local control', 'steering gear room', 'loc', 'loc', 'alt') + `<polyline class="ar" data-p="loc" points="655,200 655,160" marker-end="url(#ah)"/>`,
+  steps: [
+    { t: 'Autopilot', d: 'The autopilot computes the rudder order from heading / track error and drives the steering gear via follow-up control, using rudder feedback.', live: ['ap', 'ctl', 'g', 'fb'], show: ['pa'] },
+    { t: 'Hand – follow-up (FU)', d: 'The helmsman sets a rudder angle with the wheel or tiller; the system moves the rudder to that angle using rudder feedback. SOLAS V/24: it must be possible to establish manual control immediately.', live: ['fu', 'ctl', 'g', 'fb'], show: ['pf'] },
+    { t: 'Non-follow-up (NFU)', d: 'Push-buttons or lever run the rudder port / starboard directly while held – no angle feedback in the loop. The back-up mode.', live: ['nfu', 'ctl', 'g'], show: ['pn'] },
+    { t: 'Local / emergency', d: 'Control from the steering gear compartment (SOLAS II-1/29), independent of the bridge. Emergency steering drills at least once every three months (SOLAS V/26).', live: ['loc', 'g'] }],
+  keys: {
+    ap: ['Autopilot', 'Heading or track control.'],
+    fu: ['Hand steering (FU)', 'Follow-up: wheel or tiller sets the rudder angle.'],
+    nfu: ['Non-follow-up', 'Rudder moves while the button / lever is held.'],
+    sel: ['Mode selector switch', 'Worn contacts can leave the autopilot “in command” but with no rudder output, or block NFU. Override / takeover function where fitted – test as part of steering checks. Changeover by, or under supervision of, a responsible officer.'],
+    sc: ['Steering control system', 'Usually two systems; separate supplies for autopilot and steering control with failure alarms on each. Check which system the autopilot drives and that it works on both.'],
+    sg: ['Steering gear', 'Power units / pumps. SOLAS V/25: more than one power unit running in areas needing special caution, where they can run together.'],
+    rd: ['Rudder', 'Its angle is fed back by the rudder angle transmitter.'],
+    fb: ['Rudder feedback', 'Rudder angle transmitter back to the autopilot and follow-up control; NFU works without it.'],
+    loc: ['Local / emergency control', 'From the steering gear compartment – see the Steering Gear guide.'] } }); };
   const S = [
     ['overview', '🎯', 'Overview', () =>
       `<p>The <b>autopilot</b> is formally a <b>heading control system (HCS)</b> or a <b>track control system (TCS)</b>. It automatically keeps the ship on a set heading or along a planned straight track by sending rudder orders to the steering gear control system. The navigating officers decide when and how it is used; the ETO keeps it, its sensor inputs and its interface to the steering gear working and makes sure the changeover to manual steering always works.</p>` +
@@ -26,7 +102,7 @@
     ],
     ['hcs', '🧭', 'Heading control', () =>
       `<p>In <b>heading control</b> the officer sets a heading; the autopilot compares it with the actual heading from the gyro / THD and moves the rudder to remove the error. Course changes are made by the officer on the autopilot panel.</p>` +
-      H('Inputs and outputs (generic)') + L([
+      NF1() + H('Inputs and outputs (generic)') + L([
         '<b>Heading</b> – gyro or transmitting heading device (THD); a heading monitor compares two heading sources where fitted.',
         '<b>Speed</b> – speed log or GNSS speed; used to adapt rudder gain to the ship’s speed.',
         '<b>Rate of turn</b> – from the gyro / ROT sensor or calculated internally (maker).',
@@ -49,7 +125,7 @@
     ],
     ['tcs', '🛤️', 'Track control', () =>
       `<p>In <b>track control</b> the system keeps the ship on a planned track between waypoints, correcting for cross-track error caused by wind and current, and makes the turns at the waypoints from the route data. The route and position normally come from the ECDIS – see ${A('ecdis.html', 'ECDIS')}.</p>` +
-      H('Heading control vs track control') + TB(['Item', 'Heading control (HCS)', 'Track control (TCS)'], [
+      NF2() + H('Heading control vs track control') + TB(['Item', 'Heading control (HCS)', 'Track control (TCS)'], [
         ['Controls', 'Ship’s heading to a set course', 'Ship’s position along a planned track (cross-track error) and heading'],
         ['Main inputs', 'Heading (gyro / THD), speed (for adaptive gain), rudder feedback', 'As HCS plus position (GNSS via ECDIS), route / waypoints, cross-track data from ECDIS'],
         ['Course changes', 'Set by the officer on the autopilot', 'Follows the planned route; turns at waypoints per the route data (with warning before the turn)'],
@@ -64,7 +140,7 @@
     ],
     ['steering', '🔁', 'Steering interface & changeover', () =>
       `<p>The autopilot is one of several steering control modes selected on the bridge steering console. The steering gear itself, its power units and SOLAS II-1 requirements are in the ${A('steering.html', 'Steering Gear guide')}.</p>` +
-      H('Steering modes (generic)') + TB(['Mode', 'How the rudder is commanded'], [
+      NF3() + H('Steering modes (generic)') + TB(['Mode', 'How the rudder is commanded'], [
         ['Autopilot (heading / track)', 'Autopilot computes the rudder order from heading / track error and drives the steering gear via follow-up control'],
         ['Hand (follow-up, FU)', 'Helmsman sets a rudder angle with the wheel or tiller; the system moves the rudder to that angle using rudder feedback'],
         ['Non-follow-up (NFU)', 'Push-buttons or lever run the rudder port / starboard directly while held; no angle feedback in the loop – the backup mode'],

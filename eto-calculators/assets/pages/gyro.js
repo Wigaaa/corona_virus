@@ -6,6 +6,114 @@
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only. SOLAS Chapter V as amended, the flag State, the classification society, the equipment type approval and the makers’ manuals always govern. Values labelled “common practice” must be confirmed with the maker / company procedure.</p>';
 
+  const NF1 = () => { const D = ETO.D; const cx = 690, cy = 170, sp = k => { let p = []; for (let i = 0; i <= 240; i++) { const a = i / 240 * 6 * Math.PI, e = Math.exp(-k * a); p.push((cx + 130 * e * Math.cos(a)).toFixed(1) + ',' + (cy - 60 * e * Math.sin(a)).toFixed(1)); } return p.join(' '); };
+const und = sp(0), dmp = sp(0.159);
+return ETO.fig({ id: 'gyp', title: 'Mechanical gyrocompass – how it settles on the meridian', w: 900, h: 330, minw: 680,
+  svg: D.box(20, 110, 100, 44, 'Ship’s AC', 'main supply', 'ac', 'pw') + D.box(20, 190, 100, 44, 'DC back-up', 'battery', 'dc', 'dc') +
+    D.w('120,132 145,132 145,157', 'pw') + D.w('120,212 145,212 145,157', 'dc') + D.dot(145, 157) + `<polyline class="ar" data-p="pw dc" points="145,157 170,157" marker-end="url(#ah)"/>` +
+    D.hs('se', `<circle class="sym" data-p="pw dc" cx="215" cy="157" r="42"/><ellipse cx="215" cy="157" rx="26" ry="10" fill="none" stroke="currentColor" stroke-width="2"/><line x1="183" y1="157" x2="247" y2="157" stroke="currentColor" stroke-width="2.4"/>`) +
+    D.t(215, 222, 'Sensitive element', 'lb') + D.t(215, 238, 'rotor in fluid', 'bs') +
+    `<polyline class="ar" data-p="pw dc" points="257,157 298,157" marker-end="url(#ah)"/>` +
+    D.box(300, 130, 160, 54, 'Electronics', 'follow-up · corrections', 'el', 'el') +
+    `<polyline class="ar" data-p="el" points="380,130 380,80" marker-end="url(#ah)"/>` + D.box(300, 30, 160, 48, 'Heading outputs', 'card · repeaters · HDT / ROT', 'out', 'el') +
+    `<polyline class="ar" data-p="cor" points="380,240 380,186" marker-end="url(#ah)"/>` + D.box(300, 240, 160, 48, 'Speed & latitude', 'log / GNSS or manual', 'cor', 'cor') +
+    D.t(690, 24, 'PATH OF THE SPIN-AXIS NORTH END (shape only)', 'zn') +
+    D.hs('mer', `<line class="ax" x1="${cx}" y1="44" x2="${cx}" y2="300"/><rect class="hit" x="${cx - 8}" y="44" width="16" height="256"/>`) + D.t(cx + 6, 56, 'meridian (true N)', 'bs', 'start') +
+    `<line class="ax" x1="520" y1="${cy}" x2="870" y2="${cy}"/>` + D.t(520, cy + 26, 'west of meridian', 'bs', 'start') + D.t(880, cy + 26, 'east of meridian', 'bs', 'end') +
+    D.t(cx - 6, 56, 'N end tilted up', 'bs', 'end') + D.t(cx - 6, 296, 'N end tilted down', 'bs', 'end') +
+    `<g data-v="s1 s2 s3">` + D.hs('start', `<circle cx="820" cy="${cy}" r="6" fill="#d97706"/>`) + D.t(826, cy - 10, 'switch-on', 'lb', 'start') + `</g>` +
+    `<g data-v="s2">` + D.hs('und', `<polyline class="crv c2 dsh" points="${und}"/><polyline class="hitp" points="${und}"/>`) + D.t(612, 112, 'undamped', 'lb', 'end') + `</g>` +
+    `<g data-v="s3 s4">` + D.hs('dmp', `<polyline class="crv c3" style="stroke-width:2.4" points="${dmp}"/><polyline class="hitp" points="${dmp}"/>`) + D.t(612, 112, 'damped', 'lb', 'end') + `</g>` +
+    `<g data-v="s4">` + D.hs('set', `<circle cx="${cx}" cy="${cy}" r="7" fill="#16a34a"/>`) + `<line class="ax" x1="${cx + 5}" y1="${cy + 5}" x2="752" y2="250"/>` + D.t(756, 258, 'settled', 'lb', 'start') + `</g>`,
+  steps: [
+    { t: 'Switch-on', d: 'The rotor runs up to speed. Rigidity in space keeps its spin axis pointing wherever it happened to be – not yet north. Heading must not be used.', live: ['pw'], show: ['s1'] },
+    { t: 'Gravity control – swings about the meridian', d: 'Gravity control turns the earth’s rotation into a precession that drives the spin axis towards the meridian. Without damping it would overshoot and keep swinging about the meridian.', live: ['pw'], show: ['s2'] },
+    { t: 'Damping – the swing dies away', d: 'Damping makes each swing smaller, so the spin axis spirals in towards the meridian. This takes time – usually several hours for a mechanical gyro (the maker’s manual gives the real figure).', live: ['pw'], show: ['s3'] },
+    { t: 'Settled – true heading', d: 'The spin axis is in the meridian. The follow-up system drives the card and outputs; the electronics apply the speed and latitude corrections. Keep the DC back-up healthy – a power break means settling again.', live: ['pw', 'el', 'cor'], show: ['s4'] }],
+  keys: {
+    ac: ['Ship’s AC supply', 'Normal supply to the gyro.'],
+    dc: ['DC back-up', 'Many gyros keep running from a DC back-up when ship’s AC fails, to avoid a long re-settle.'],
+    se: ['Sensitive element', 'The fast-spinning rotor in a sealed element (often a sphere) floating in a supporting fluid.'],
+    el: ['Electronics and follow-up', 'The follow-up system keeps in line with the sensitive element and drives the card and outputs. Speed and latitude corrections are applied here.'],
+    out: ['Heading outputs', 'Compass card, repeaters and serial heading (HDT / THS) and rate of turn (ROT).'],
+    cor: ['Correction inputs', 'Speed (steaming) error needs ship speed; latitude (damping) error needs latitude. Manual entry or automatic from the log / GNSS – check the input is valid.'],
+    mer: ['Meridian', 'The true north–south line. A settled gyro’s spin axis lies in it, so the gyro shows true heading.'],
+    start: ['Start position', 'At switch-on the spin axis can point anywhere.'],
+    und: ['Undamped path', 'With gravity control only, the spin axis would keep oscillating about the meridian.'],
+    dmp: ['Damped path', 'Damping makes the oscillation die away so the axis settles. A damped gyro settles slightly off the meridian by an amount that depends on latitude – the latitude correction removes it.'],
+    set: ['Settled', 'Rely on the heading only when the gyro reports settled.'] } }); };
+  const NF2 = () => { const D = ETO.D; const outs = [['Radar / ARPA', 'HDT · ROT, fast serial', 'rad'], ['ECDIS', 'heading', 'ecd'], ['AIS', 'heading · ROT', 'ais'], ['Autopilot', 'heading · ROT', 'ap'], ['VDR', 'recorded', 'vdr'], ['Repeaters', 'steering · bearing · emerg.', 'rep']];
+return ETO.fig({ id: 'gyd', title: 'Heading distribution – one source, many users', w: 730, h: 390, minw: 600,
+  svg: D.box(20, 70, 150, 48, 'Gyro 1', 'gyrocompass', 'g1') + D.box(20, 150, 150, 48, 'Gyro 2', 'where fitted', 'g2') + D.box(20, 230, 150, 48, 'THD', 'transmitting compass', 'thd', '', 'alt') +
+    D.pa('170,94 248,94') + D.pa('170,174 248,174') + D.pa('170,254 248,254') +
+    D.box(250, 10, 170, 40, 'Supply', 'AC + DC back-up', 'sup', '', 'alt') + D.w('335,50 335,70') +
+    D.box(250, 70, 170, 210, 'Distribution unit', 'changeover · comparator', 'du') +
+    D.pa('335,280 335,328', 'fp') + D.box(250, 330, 170, 44, 'Alerts', 'to BAM / alarm panel', 'bam', '', 'red') +
+    D.w('420,175 470,175') + D.dot(470, 175) + D.w('470,40 470,320') + outs.map((o, i) => { const c = 40 + i * 56; return D.pa(`470,${c} 518,${c}`) + (i > 0 && i < 5 ? D.dot(470, c) : '') + D.box(520, c - 22, 195, 44, o[0], o[1], o[2]); }).join(''),
+  keys: {
+    g1: ['Gyro 1', 'Main heading source (true heading).'],
+    g2: ['Gyro 2', 'Second gyro where fitted (e.g. larger ships, DP).'],
+    thd: ['Transmitting heading device', 'Usual fall-back heading for radar and AIS. Magnetic – must be corrected for deviation and variation.'],
+    sup: ['Supply', 'A single distribution unit can be a common point of failure – know its supply and where its spare outputs / cards are.'],
+    du: ['Heading distribution unit', 'Takes one or more gyros (often the THD too) and gives many isolated outputs. On two-gyro systems: manual or automatic changeover and a heading comparison alarm when the sources differ by more than a set limit.'],
+    bam: ['Alerts', 'Power failure, gyro / follow-up failure, not settled, heading deviation, speed or latitude input invalid, output or repeater fault – handled per the bridge alert management standard on newer bridges.'],
+    rad: ['Radar / ARPA', 'Heading for target vectors; high-speed serial (IEC 61162-2) where required.'],
+    ecd: ['ECDIS', 'Heading for the ship symbol and radar overlay.'],
+    ais: ['AIS', 'Heading and rate of turn in the position report.'],
+    ap: ['Autopilot', 'Must follow the selected source after a gyro changeover.'],
+    vdr: ['VDR', 'Records heading with the other sensor data.'],
+    rep: ['Repeaters', 'Steering repeater at the helm, bearing repeaters on the wings, heading repeater at the emergency steering position (if provided), digital repeaters in cabins / ECR. Step-type repeaters must be realigned after a supply interruption.'] } }); };
+  const NF3 = () => { const D = ETO.D; const cx = 190, cy = 200, P = (r, a) => [(cx + r * Math.sin(a * Math.PI / 180)).toFixed(1), (cy - r * Math.cos(a * Math.PI / 180)).toFixed(1)];
+const arc = (r, a1, a2) => { const p = P(r, a1), q = P(r, a2); return `M${p[0]} ${p[1]}A${r} ${r} 0 0 1 ${q[0]} ${q[1]}`; };
+const ln = (a, r) => { const q = P(r, a); return `M${cx} ${cy}L${q[0]} ${q[1]}`; };
+const tk = [...Array(12)].map((_, i) => { const p = P(150, i * 30), q = P(142, i * 30); return `M${p[0]} ${p[1]}L${q[0]} ${q[1]}`; }).join('');
+return ETO.fig({ id: 'cmp', title: 'Compass, magnetic and true heading', w: 800, h: 380, minw: 620,
+  svg: `<circle cx="${cx}" cy="${cy}" r="150" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="${tk}" stroke="currentColor" stroke-width="1.6"/>` +
+    D.t(352, 205, 'E', 'zn') + D.t(cx, 368, 'S', 'zn') + D.t(28, 205, 'W', 'zn') +
+    D.hs('tn', `<path class="crv c1" style="stroke-width:2.6" d="${ln(0, 150)}"/><path class="hitp" d="${ln(0, 150)}"/>`) + D.t(cx, 40, 'TN', 'lb') +
+    D.hs('mn', `<path class="crv c2" style="stroke-width:2.6" d="${ln(-12, 150)}"/><path class="hitp" d="${ln(-12, 150)}"/>`) + D.t(P(162, -12)[0], P(162, -12)[1], 'MN', 'lb') +
+    D.hs('cn', `<path class="crv c3" style="stroke-width:2.6" d="${ln(-24, 150)}"/><path class="hitp" d="${ln(-24, 150)}"/>`) + D.t(P(164, -25)[0], P(164, -25)[1], 'CN', 'lb') +
+    D.hs('var', `<path class="crv c2" style="stroke-width:5" d="${arc(118, -12, 0)}"/><path class="hitp" d="${arc(118, -12, 0)}"/>`) +
+    D.hs('dev', `<path class="crv c3" style="stroke-width:5" d="${arc(118, -24, -12)}"/><path class="hitp" d="${arc(118, -24, -12)}"/>`) +
+    D.t(212, 72, 'variation', 'bs', 'start') + D.t(112, 96, 'deviation', 'bs', 'end') +
+    D.hs('sh', `<path class="crv" style="stroke:var(--ink);stroke-width:3.4" d="${ln(60, 140)}" marker-end="url(#ah)"/><path class="hitp" d="${ln(60, 140)}"/>`) + D.t(P(150, 60)[0], +P(150, 60)[1] - 8, 'ship’s head', 'lb', 'start') +
+    D.hs('th', `<path class="crv c1" style="stroke-width:2" d="${arc(62, 0, 60)}"/><path class="hitp" d="${arc(62, 0, 60)}"/>`) + D.t(198, 128, 'true heading', 'bs', 'start') +
+    `<circle cx="${cx}" cy="${cy}" r="4" fill="currentColor"/>` +
+    D.box(440, 30, 230, 48, 'Compass heading', 'read on the compass / THD', 'ch', '', 'alt') +
+    D.pa('555,78 555,136') + D.t(567, 104, 'deviation (E +, W −)', 'lb', 'start') + D.t(567, 120, 'from the deviation card', 'bs', 'start') +
+    D.box(440, 138, 230, 48, 'Magnetic heading', '', 'mh', '', 'alt') +
+    D.pa('555,186 555,244') + D.t(567, 212, 'variation (E +, W −)', 'lb', 'start') + D.t(567, 228, 'from the chart / GNSS model', 'bs', 'start') +
+    D.box(440, 246, 230, 48, 'True heading', '', 'thb', '', 'grn') +
+    D.t(440, 326, 'THD sentence HDG: heading + deviation + variation fields', 'bs', 'start') + D.t(440, 346, 'HDT / THS: true heading', 'bs', 'start'),
+  keys: {
+    tn: ['True north (TN)', 'The geographic meridian – what a settled gyrocompass points to.'],
+    mn: ['Magnetic north (MN)', 'Direction of the earth’s magnetic field at the ship’s position.'],
+    cn: ['Compass north (CN)', 'Where the compass card actually points: magnetic north disturbed by the ship’s own magnetism.'],
+    var: ['Variation', 'Angle between true and magnetic north – depends on position; taken from the chart or the GNSS receiver’s model. A wrong variation shifts the “true” heading by the same amount.'],
+    dev: ['Deviation', 'Angle between magnetic and compass north – caused by the ship’s own magnetism and changes with heading. Reduced by the compass adjuster; the residual is on the deviation card. Respect every equipment’s compass safe distance (IEC 60945).'],
+    sh: ['Ship’s head', 'The direction the ship is heading.'],
+    th: ['True heading', 'Angle from true north to the ship’s head.'],
+    ch: ['Compass heading', 'What the standard magnetic compass (or a THD on it) indicates.'],
+    mh: ['Magnetic heading', 'Compass heading corrected for deviation.'],
+    thb: ['True heading', 'Magnetic heading corrected for variation. Only this may be fed to equipment that expects true heading (HDT / THS).'] } }); };
+  const NF4 = () => { const D = ETO.D; return ETO.fig({ id: 'rot', title: 'Rate of turn – derived from the change of heading', w: 880, h: 340, minw: 640,
+  svg: `<path class="ax" d="M60 24V150H460"/>` + D.t(54, 34, 'heading', 'bs', 'end') +
+    `<path class="ax" d="M60 190V320M60 262H460"/>` + D.t(54, 200, 'ROT', 'bs', 'end') + D.t(460, 336, 'time →', 'bs', 'end') +
+    `<line x1="180" y1="30" x2="180" y2="318" stroke="currentColor" stroke-dasharray="3 5" opacity=".45"/><line x1="340" y1="30" x2="340" y2="318" stroke="currentColor" stroke-dasharray="3 5" opacity=".45"/>` +
+    D.hs('hdg', `<polyline class="crv c3" points="60,130 180,130 340,50 460,50"/><polyline class="hitp" points="60,130 180,130 340,50 460,50"/>`) +
+    D.t(120, 122, 'steady', 'bs') + D.t(262, 76, 'turning to starboard', 'bs', 'end') + D.t(400, 42, 'new heading', 'bs') +
+    D.hs('rv', `<polyline class="crv c1" points="60,262 180,262 196,218 324,218 340,262 460,262"/><polyline class="hitp" points="60,262 180,262 196,218 324,218 340,262 460,262"/>`) +
+    D.t(260, 210, 'constant rate', 'bs') + D.t(66, 254, '+ starboard', 'bs', 'start') + D.t(66, 282, '− port', 'bs', 'start') +
+    D.hs('ind', `<path class="sym" d="M520 150A90 90 0 0 1 700 150Z"/><path d="M610 66v10M546 86l7 7M674 86l-7 7M528 150h10M692 150h-10" stroke="currentColor" stroke-width="2"/><line class="ptr" x1="610" y1="150" x2="660" y2="86"/><circle cx="610" cy="150" r="6" fill="currentColor"/>`) +
+    D.t(610, 58, '0', 'lb') + D.t(530, 170, 'PORT', 'zn', 'start') + D.t(690, 170, 'STBD', 'zn', 'end') + D.t(610, 188, 'ROT indicator', 'lb') +
+    D.box(530, 250, 160, 48, 'Gyro / FOG', 'ROT sentence', 'src') + D.pa('610,250 610,198') +
+    D.pa('690,274 728,274') + D.box(730, 250, 140, 48, 'Other users', 'autopilot · AIS · VDR', 'usr'),
+  keys: {
+    hdg: ['Heading', 'Steady, then changing during the turn, then steady on the new heading.'],
+    rv: ['Rate of turn', 'Rate of change of heading in degrees per minute: zero while the heading is steady, positive turning to starboard, negative turning to port.'],
+    ind: ['ROT indicator', 'Analogue or digital, often at the conning position and bridge wings. Required on ships of 50 000 GT and upwards (SOLAS V/19). A steady reading while the heading is steady points at a zero offset or a frozen input.'],
+    src: ['ROT source', 'Usually derived from the gyro or FOG and sent in the ROT sentence.'],
+    usr: ['Other users', 'Autopilot / track control (turns at a set rate or radius), AIS (rate-of-turn field), VDR (recorded) and some radars (heading stabilisation, per maker).'] } }); };
   const S = [
     ['overview', '🧭', 'Overview', () =>
       `<p><b>Heading</b> is the one sensor value that almost every bridge system needs: radar and ARPA, ECDIS, AIS, the autopilot, the VDR, satcom antennas and (on DP vessels) the DP system. This guide covers the heading sensors – <b>gyrocompass</b> (mechanical and fibre-optic), <b>magnetic compass and transmitting heading device (THD)</b> – plus the <b>rate-of-turn</b> indicator and the repeaters and distribution units that carry heading round the ship. The navigating officers use the heading; the <b>ETO</b> normally looks after the sensors, their power supplies, interfaces and distribution.</p>` +
@@ -39,7 +147,7 @@
     ],
     ['gyro', '🌀', 'Gyrocompass principle', () =>
       `<p>A mechanical gyrocompass uses a fast-spinning rotor whose spin axis is made <b>north-seeking</b> by gravity control and damping, so that it settles in the meridian and indicates <b>true</b> heading – not affected by the ship’s magnetism.</p>` +
-      H('Principle and settling') + L([
+      NF1() + H('Principle and settling') + L([
         'Two gyroscopic properties are used: <b>rigidity in space</b> (a free spinning rotor keeps its axis pointing in a fixed direction in space) and <b>precession</b> (a torque applied to the spin axis makes it turn at right angles to the torque).',
         '<b>Gravity control</b> converts the earth’s rotation into a precession that drives the spin axis towards the meridian; <b>damping</b> makes the resulting oscillation about the meridian die away so that the axis settles.',
         'In most marine gyros the rotor sits in a sealed <b>sensitive element</b> (often a sphere) floating in a supporting fluid, kept in line with the follow-up system that drives the compass card and the outputs.',
@@ -56,7 +164,7 @@
         'Gyro error (the difference between gyro heading and true) is found by the navigating officers from bearings and azimuths and recorded; a growing or changing error is the ETO’s cue to investigate.']) + NOTE
     ],
     ['outputs', '🔁', 'Repeaters, outputs & alarms', () =>
-      H('Outputs') + TB(['Output', 'Notes'], [
+      NF2() + H('Outputs') + TB(['Output', 'Notes'], [
         ['Serial heading (IEC 61162-1 / NMEA 0183)', 'True heading sentences (e.g. HDT, THS) and rate of turn (ROT); several independent isolated outputs for radar, ECDIS, AIS, autopilot, VDR'],
         ['High-speed serial (IEC 61162-2)', 'Faster update rate for radar / ARPA, autopilot and DP where required'],
         ['Step-by-step output', 'Older repeaters and radars; a defined number of steps per degree (commonly 1/6° per step – confirm with maker); repeaters must be aligned to the master after any interruption'],
@@ -86,7 +194,7 @@
         'Deviation changes after structural work, cargo of magnetic material, new electrical equipment or cables near the compass. Every equipment maker states a <b>compass safe distance</b> (marked per IEC 60945) – respect it when installing anything on the bridge or monkey island.',
         'Compass lighting is often from the emergency supply – a classic defect item.',
         'The spare magnetic compass (150 GT and upwards and passenger ships, SOLAS V/19) must be interchangeable with the standard compass – keep it stowed and protected.']) +
-      H('Transmitting heading device (THD)') + L([
+      NF3() + H('Transmitting heading device (THD)') + L([
         'A THD transmits heading electronically (IEC 61162 output). A <b>transmitting magnetic compass</b> uses a sensor (e.g. fluxgate or optical pick-up) on the standard compass; its heading is magnetic and must be corrected for deviation and variation before use as true heading.',
         'Smaller ships use the THD to feed radar, plotting aid and AIS where no gyro is required (300 GT and upwards, SOLAS V/19). The IMO performance standard for THDs covers accuracy and outputs.',
         'The magnetic heading sentence HDG carries heading with deviation and variation fields; HDT / THS carry true heading – check which one each consumer expects.',
@@ -118,7 +226,7 @@
         'SOLAS V/19 requires a rate-of-turn indicator (or other means) on ships of <b>50 000 GT and upwards</b>; the IMO performance standard for rate-of-turn indicators covers display and accuracy.',
         'It is displayed on a ROT indicator (analogue or digital, often at the conning position and bridge wings), used by autopilot / track control for turns and sent to AIS (where available) and the VDR.',
         'A ROT indicator that reads a steady value while the heading is steady points at a zero offset or a stale / frozen input – compare with the heading trend.']) +
-      H('Where ROT goes') + TB(['Consumer', 'Use of ROT'], [
+      NF4() + H('Where ROT goes') + TB(['Consumer', 'Use of ROT'], [
         ['ROT indicator', 'Displays rate of turn to the conning officer'],
         ['Autopilot / track control', 'Controls turns at a set rate or radius; damping of heading control'],
         ['AIS', 'Rate of turn field in the position report (where a ROT source is connected)'],
