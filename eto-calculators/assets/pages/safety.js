@@ -76,6 +76,8 @@ return ETO.fig({ id: 'sdc', title: 'DC-link discharge – the guide example: 9.4
     [0, 5, 10, 15, 20, 25].map(t => `<line x1="${tx(t)}" y1="300" x2="${tx(t)}" y2="306" stroke="var(--ink-2)"/>` + D.t(tx(t), 320, t, 'bs')).join('') + D.t(820, 338, 'time after isolation (min)', 'bs', 'end') +
     [0, 200, 400, 600].map(v => `<line x1="74" y1="${vy(v)}" x2="80" y2="${vy(v)}" stroke="var(--ink-2)"/>` + D.t(70, vy(v) + 4, v, 'bs', 'end')).join('') + D.t(80, 30, 'V DC', 'bs') +
     D.hs('sf', `<line x1="80" y1="${vy(50)}" x2="820" y2="${vy(50)}" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>` + D.t(826, vy(50) + 4, '50 V', 'warn', 'start')) +
+    D.hs('en', `<rect class="hit" x="560" y="64" width="270" height="20"/>` + D.t(820, 78, 'stored energy ½CV² ≈ 2 kJ at 650 V', 'lb', 'end')) +
+    D.hs('bp', `<rect class="hit" x="560" y="86" width="270" height="22"/>` + D.t(820, 98, 'bleed resistor ≈ 9 W, continuously while running', 'bs', 'end')) +
     D.hs('cv', `<polyline class="hitp" points="${pts}"/><polyline class="crv" points="${pts}" stroke="var(--accent)"/>`) + D.t(92, 56, '650 V', 'lb', 'start') +
     D.hs('tau', `<circle cx="${tx(tau)}" cy="${vy(vt)}" r="5" fill="var(--accent)"/>` + D.t(tx(tau) + 10, vy(vt) - 8, 'τ = R·C ≈ 7.4 min → 37 % (≈ 239 V)', 'bs', 'start')) +
     D.hs('v15', `<circle cx="${tx(15)}" cy="${vy(v15)}" r="5" fill="#dc2626"/>` + D.t(tx(15) + 8, vy(v15) - 18, '≈ 85 V at 15 min – still not safe', 'warn', 'start')) +
@@ -86,6 +88,8 @@ return ETO.fig({ id: 'sdc', title: 'DC-link discharge – the guide example: 9.4
     sf: ['Safe level (example)', '50 V used in the guide example. t = R·C·ln(V₀ / V_safe) = 442 s × ln(650 / 50) ≈ 19 min.'],
     wt: ['Drive-label wait time', 'Wait the time on the drive label (typically 5–15 min), then measure DC+ to DC−.'],
     v15: ['Not discharged at 15 min', 'This example still has about 85 V after 15 minutes – a failed or high-value bleed resistor makes it far longer. Always measure, never assume.'],
+    en: ['Stored energy', 'E = ½CV² = ½ × 9.4 mF × 650² ≈ 2 kJ – enough to cause serious burns and a dangerous shock.'],
+    bp: ['Bleed-resistor power', 'P = V² / R = 650² / 47 kΩ ≈ 9 W. The resistor sits across the DC link all the time, so it dissipates this continuously while the drive runs – that sets its rating. Replace like-for-like (same resistance and power rating, per the drive maker); a higher resistance makes the discharge longer.'],
     t50: ['≈ 19 min to 50 V', 'From the guide example – the time depends on the capacitance and the bleed resistor.'] } }); };
   const S = [
     ['hazards', '⚡', 'Electrical hazards on board', () =>

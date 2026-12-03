@@ -43,7 +43,7 @@ return ETO.fig({ id: 'fvt', title: 'Gas detection voting – 1ooN alarm, 2ooN co
     D.pa('610,190 634,190 634,230 658,230', 'dash') + D.t(628, 228, '2ooN', 'lb', 'end') + D.box(660, 200, 180, 60, 'Executive actions', 'ESD · ISC · deluge · HVAC', 'ex') +
     `<g data-v="h">` + D.t(200, 284, 'all detectors at zero (4 mA)', 'lb') + `</g>` +
     `<g data-v="a1">${red(90, 110)}</g><g data-v="a2">${red(200, 200)}</g>` +
-    `<g data-v="f3">${X(310, 110)}` + D.t(310, 168, 'fault', 'warn') + `</g>` +
+    `<g data-v="f3"><circle cx="310" cy="110" r="20" fill="none" stroke="#d97706" stroke-width="3"/>${X(310, 110)}` + `<text x="310" y="168" text-anchor="middle" style="fill:#d97706;font-weight:700">fault = vote</text>` + `</g>` +
     `<g data-v="oa"><rect x="660" y="50" width="180" height="50" rx="9" fill="none" stroke="#dc2626" stroke-width="3"/>` + D.t(750, 120, 'ALARM', 'warn') + `</g>` +
     `<g data-v="ox"><rect x="660" y="200" width="180" height="60" rx="9" fill="none" stroke="#dc2626" stroke-width="3"/>` + D.t(750, 282, 'CONFIRMED – actions run', 'warn') + `</g>`,
   steps: [
@@ -62,24 +62,28 @@ const band = (a, b, c, k) => D.hs(k, `<rect x="${X(a)}" y="120" width="${X(b) - 
 const ld = p => `<polyline class="ar" points="${p}"/>`;
 const tk = Array.from({ length: 23 }, (_, m) => `<line x1="${X(m)}" y1="112" x2="${X(m)}" y2="120" stroke="var(--ink-2)"/>` + (m % 2 ? '' : D.t(X(m), 106, m, 'bs'))).join('');
 return ETO.fig({ id: 'fma', title: '4–20 mA detector signal – status codes (typical, vendor-specific)', w: 860, h: 344, minw: 680,
-  svg: D.t(474, 56, 'gas detector example', 'bs') + D.w(`${X(4)},86 ${X(20)},86`) + `<path class="w" d="M${X(4)} 80v12M${X(12)} 80v12M${X(20)} 80v12"/>` +
+  svg: `<defs><pattern id="fma-hx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#f59e0b"/><rect width="3.5" height="7" fill="#dc2626"/></pattern></defs>` +
+    D.t(474, 56, 'gas detector example', 'bs') + D.w(`${X(4)},86 ${X(20)},86`) + `<path class="w" d="M${X(4)} 80v12M${X(12)} 80v12M${X(20)} 80v12"/>` +
     D.t(X(4), 74, '0 % LEL', 'bs') + D.t(X(12), 74, '50 % LEL', 'bs') + D.t(X(20), 74, '100 % LEL', 'bs') +
     tk + D.t(836, 106, 'mA', 'bs', 'start') +
-    band(0, 1.5, '#dc2626', 'flt') + band(1.5, 2, '#f59e0b', 'inh') + band(2, 3, '#fbbf24', 'bb') + band(4, 20, '#16a34a', 'mv') + band(20.5, 22, '#dc2626', 'ov') +
+    band(0, 1, '#dc2626', 'flt') + band(1, 2, 'url(#fma-hx)', 'ovl') + band(2, 3, '#fbbf24', 'bb') + band(4, 20, '#16a34a', 'mv') + band(20.5, 22, '#dc2626', 'ov') +
     `<rect x="60" y="120" width="760" height="40" fill="none" stroke="var(--ink-2)" stroke-width="1.5"/>` + D.t(X(12), 145, '4–20 mA – measured value', 'lb') +
     D.hs('zero', `<line x1="${X(4)}" y1="114" x2="${X(4)}" y2="166" stroke="var(--ink)" stroke-width="3"/>`) +
-    D.hs('open', ld('60,160 60,300 220,300') + D.t(226, 304, '0 mA – loop open / power lost', 'bs', 'start')) +
-    D.hs('flt', ld('86,160 86,270 220,270') + D.t(226, 274, '< 1–2 mA – detector fault', 'bs', 'start')) +
-    D.hs('inh', ld('120,160 120,240 220,240') + D.t(226, 244, '≈ 1.5–2 mA – inhibit / calibration mode', 'bs', 'start')) +
-    D.hs('bb', ld('146,160 146,210 220,210') + D.t(226, 214, '≈ 2–3 mA – beam block (open-path) / dirty optics', 'bs', 'start')) +
+    D.hs('open', ld('60,160 60,295 220,295') + D.t(226, 299, '0 mA – loop open / power lost', 'bs', 'start')) +
+    D.hs('flt', ld('77,160 77,270 220,270') + D.t(226, 274, '< 1–2 mA – detector fault', 'bs', 'start')) +
+    D.hs('ovl', ld('112,160 112,245 220,245') + D.t(226, 249, '1–2 mA – fault or inhibit (≈ 1.5–2 mA): vendor-specific', 'bs', 'start')) +
+    D.hs('bb', ld('146,160 146,220 220,220') + D.t(226, 224, '≈ 2–3 mA – beam block (open-path) / dirty optics', 'bs', 'start')) +
+    D.hs('gap', ld('181,160 181,200 220,200') + D.t(226, 204, '3–4 mA – no code in the guide table', 'bs', 'start')) +
     D.hs('zero', ld('198,166 198,180 220,180') + D.t(226, 184, '4 mA – zero (no gas / no fire)', 'bs', 'start')) +
+    D.hs('gap', ld('760,160 760,186 700,186') + D.t(694, 190, '20–20.5 mA – no code in the guide table', 'bs', 'end')) +
     D.hs('ov', ld('794,160 794,214') + D.t(840, 232, '> 20.5–21 mA – over-range / fault', 'bs', 'end')) +
     D.t(20, 334, 'Codes are vendor-specific – check the detector manual and the logic solver configuration.', 'bs', 'start'),
   keys: {
     open: ['0 mA', 'Loop open or power lost.'],
     flt: ['Detector fault', 'Below about 1–2 mA (vendor-specific).'],
-    inh: ['Inhibit / calibration mode', 'About 1.5–2 mA on many detectors – the logic solver must not treat it as zero gas.'],
+    ovl: ['Fault or inhibit – vendor-specific', 'The guide table gives “< 1–2 mA” for a detector fault and “≈ 1.5–2 mA” for inhibit / calibration mode – the ranges overlap, so the detector manual decides which it is. The logic solver must not treat either as zero gas.'],
     bb: ['Beam block / dirty optics', 'About 2–3 mA – open-path beam blocked or optics need cleaning.'],
+    gap: ['No code in the guide table', 'The guide table gives no meaning for this range – check the detector manual.'],
     zero: ['4 mA – zero', 'No gas / no fire. Gas detector example: 4 mA = 0 % LEL.'],
     mv: ['4–20 mA – measured value', 'Gas detector example: 0–100 % LEL across 4–20 mA, so 12 mA = 50 % LEL.'],
     ov: ['Over-range / fault', 'Above about 20.5–21 mA.'] } }); };
@@ -100,7 +104,7 @@ return ETO.fig({ id: 'flp', title: 'Fire detection wiring – addressable loop a
     D.w('810,160 810,170') + D.res(810, 170, 200, 'eol', 'EOL') + D.w('810,200 810,210') +
     `<g data-v="n">` + D.pa('160,40 390,40', 'c1') + D.t(210, 362, 'devices polled; return end monitored', 'lb') + `</g>` +
     `<g data-v="br">` + X(318, 60) + D.pa('160,40 300,40', 'c1') + D.pa('160,320 412,320 412,40 336,40', 'c1') + D.t(210, 362, 'break: fed from both ends – no device lost', 'warn') + `</g>` +
-    `<g data-v="sc">` + `<path d="M305 46l10 8-8 4 10 8" stroke="#dc2626" stroke-width="3" fill="none"/>` + red(230, 60) + red(340, 60) + `<circle cx="285" cy="60" r="15" fill="none" stroke="#dc2626" stroke-width="3"/>` + D.t(210, 362, 'short: isolators open – only this section lost', 'warn') + `</g>` +
+    `<g data-v="sc">` + `<path d="M300 34l10 10-8 4 14 12" stroke="#dc2626" stroke-width="3" fill="none"/>` + red(230, 60) + red(340, 60) + `<circle cx="285" cy="60" r="15" fill="none" stroke="#dc2626" stroke-width="3"/>` + D.t(210, 362, 'short: isolators open – only this section lost', 'warn') + `</g>` +
     `<g data-v="ca">` + `<circle cx="690" cy="185" r="16" fill="none" stroke="#dc2626" stroke-width="3"/>` + D.t(650, 290, 'detector operates → current ↑ → ALARM', 'warn') + `</g>` +
     `<g data-v="co">` + X(740, 160) + D.t(650, 290, 'open circuit → no EOL current → FAULT', 'warn') + `</g>`,
   steps: [
@@ -120,12 +124,12 @@ return ETO.fig({ id: 'flp', title: 'Fire detection wiring – addressable loop a
 return ETO.fig({ id: 'fgp', title: 'Gas detector placement – light gas high, heavy gas low (typical)', w: 860, h: 350, minw: 680,
   svg: D.hs('mod', `<rect x="40" y="40" width="520" height="290" rx="6" fill="var(--card)" stroke="var(--ink-2)" stroke-width="2"/>`) + D.t(54, 62, 'ENCLOSED MODULE', 'zn', 'start') +
     `<ellipse cx="300" cy="78" rx="150" ry="24" fill="color-mix(in srgb,#f59e0b 24%,transparent)" stroke="#d97706" stroke-dasharray="4 3"/>` +
-    `<ellipse cx="300" cy="316" rx="170" ry="12" fill="color-mix(in srgb,#f59e0b 30%,transparent)" stroke="#d97706" stroke-dasharray="4 3"/>` +
-    D.w('140,200 460,200', '', 'thick') + D.hs('lk', `<rect class="hit" x="284" y="184" width="32" height="32"/><path class="w" d="M296 188v24M304 188v24"/>`) + D.t(300, 230, 'leak source', 'bs') +
+    `<ellipse cx="300" cy="314" rx="170" ry="14" fill="color-mix(in srgb,#f59e0b 30%,transparent)" stroke="#d97706" stroke-dasharray="4 3"/>` +
+    D.w('140,200 460,200', '', 'thick') + D.hs('lk', `<rect class="hit" x="284" y="184" width="32" height="32"/><path class="w" d="M296 188v24M304 188v24"/>`) + D.t(320, 232, 'leak source', 'bs', 'start') +
     D.pa('288,186 288,108', 'c2') + D.t(170, 120, 'light gas rises', 'lb') + D.t(170, 136, 'methane, hydrogen', 'bs') +
     D.pa('312,214 312,298', 'c2') + D.t(430, 262, 'heavy gas sinks', 'lb') + D.t(430, 278, 'propane, H₂S, condensate vapour', 'bs') +
     D.w('440,40 440,60') + gd(440, 74, 'hi') + D.t(440, 110, 'detector high', 'bs') +
-    D.w('150,310 150,330') + gd(150, 296, 'lo') + D.t(150, 268, 'detector low', 'bs') +
+    D.w('150,326 150,330') + gd(150, 312, 'lo') + D.t(150, 288, 'detector low', 'bs') +
     `<path class="w" d="M562 72H760M562 108H760"/>` + D.pa('840,90 706,90', 'c3') + D.pa('674,90 566,90', 'c3') + gd(690, 90, 'ai') +
     D.t(842, 66, 'outside air', 'bs', 'end') + D.t(660, 60, 'HVAC air inlet', 'lb') + D.t(700, 132, 'gas here → fans stop, dampers close', 'bs') +
     D.hs('ds', `<rect class="hit" x="596" y="190" width="250" height="90"/>` + D.t(606, 210, 'Placement follows the', 'lb', 'start') + D.t(606, 228, 'gas-detection layout /', 'bs', 'start') + D.t(606, 246, 'dispersion study: leak sources,', 'bs', 'start') + D.t(606, 264, 'air inlets, enclosed modules.', 'bs', 'start')),

@@ -194,6 +194,181 @@
   ];
   const list = arr => '<ol class="steps">' + arr.map(x => `<li>${esc(x)}</li>`).join('') + '</ol>';
   const FAMHTML = `<h3>5 · Drive fault families (maker-independent)</h3><p>Almost every drive maker uses the same fault families under different codes. Find the family from the fault text in the drive manual, then use these causes and first checks.</p><table class="rt"><thead><tr><th>Fault family</th><th>Meaning</th><th>Common causes</th><th>First checks</th></tr></thead><tbody>${FAM.map(r => `<tr><td><b>${esc(r[0])}</b></td>${r.slice(1).map(x => `<td><span class="kb">${esc(x)}</span></td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  // "where to measure" drawings – one per equipment, shown between the check sequence and the measurements
+  const TP = (D, x, y, n, k) => D.hs(k, `<circle cx="${x}" cy="${y}" r="11" fill="#2563eb"/><text x="${x}" y="${y + 4}" text-anchor="middle" style="fill:#fff;font-size:12px;font-weight:800">${n}</text>`);
+  const ZZ = (x, y, v) => v ? `<path d="M${x} ${y}l-9 6 18 8-18 8 9 6" stroke="#dc2626" stroke-width="3" fill="none"/>` : `<path d="M${x} ${y}l6-8 8 16 8-16 6 8" stroke="#dc2626" stroke-width="3" fill="none"/>`;
+  const TF = {
+    gen: () => { const D = ETO.D; return ETO.fig({ id: 'tgn', title: 'Brushless generator – excitation path and test points (typical)', w: 860, h: 350, minw: 680,
+      svg: D.box(20, 120, 140, 50, 'PMG', 'if fitted – feeds AVR', 'pmg') + D.pa('90,170 90,248', '') +
+        D.box(20, 250, 140, 60, 'AVR', 'fuses · LEDs', 'avr') + D.pa('160,280 218,280', '') + D.box(220, 250, 140, 60, 'Exciter field', 'stator · F+ / F−', 'exf') +
+        D.hs('rot', `<rect x="210" y="40" width="430" height="170" rx="12" fill="none" stroke="var(--mut)" stroke-dasharray="6 4"/>`) + D.t(224, 62, 'ROTOR – turns with the engine', 'zn', 'start') +
+        D.pa('290,250 290,162', '') + D.t(298, 232, 'induces', 'bs', 'start') +
+        D.box(230, 110, 120, 50, 'Exciter armature', 'AC', 'exa') + D.pa('350,135 378,135', '') + D.box(380, 110, 110, 50, 'Rotating diodes', '+ varistor', 'rd') + D.pa('490,135 518,135', '') +
+        D.box(520, 110, 100, 50, 'Main field', 'DC', 'mf') + D.pa('620,135 668,135', '') + D.t(644, 124, 'induces', 'bs') +
+        D.box(670, 110, 160, 50, 'Main stator', 'output windings', 'ms') + D.pa('750,160 750,248', '') + D.box(670, 250, 160, 60, 'Terminals', 'U · V · W → breaker', 'term') +
+        D.pa('750,310 750,334 90,334 90,312', 'dash') + D.t(420, 328, 'voltage sensing', 'bs') +
+        TP(D, 656, 280, 1, 't1') + TP(D, 60, 226, 2, 't2') + TP(D, 190, 262, 3, 't3') + TP(D, 846, 280, 4, 't4') + TP(D, 435, 96, 5, 't5') + TP(D, 374, 280, 6, 't6'),
+      keys: {
+        t1: ['① Speed / frequency', 'Check first that the engine runs at rated speed – frequency rated ±0.5 % steady state.'],
+        t2: ['② AVR fuses, LEDs, alarms', 'A blown AVR fuse or a failed AVR gives no excitation.'],
+        t3: ['③ Exciter field F+ / F−', 'Several V DC with the set running. Exciter field resistance per datasheet (typically 10–40 Ω, measured isolated).'],
+        t4: ['④ Residual voltage at the terminals', 'With the AVR disconnected: ≈ 2–5 % of rated at rated speed. None → loss of residual magnetism (after long standstill, an insulation test or reverse polarity).'],
+        t5: ['⑤ Rotating diodes and varistor', 'Stopped and isolated: forward ≈ 0.4–0.7 V (diode test), reverse open. Replace the diode bridge / varistor as a set.'],
+        t6: ['⑥ Field flash', 'Only per the maker procedure – battery, correct polarity, short time.'],
+        pmg: ['PMG (if fitted)', 'Permanent-magnet generator on the shaft – supplies the AVR. It gives output whenever the engine turns.'],
+        avr: ['AVR', 'Compares the sensed voltage with the set-point and drives the exciter field current.'],
+        exf: ['Exciter field (stator)', 'DC from the AVR (F+ / F−). Open circuit or loose AVR wiring → no excitation.'],
+        rot: ['Rotor', 'Exciter armature, rotating diodes and main field all turn with the shaft – no brushes.'],
+        exa: ['Exciter armature', 'AC induced by the exciter field.'],
+        rd: ['Rotating rectifier', 'Diodes turn the exciter AC into DC for the main field; a varistor protects them. Failed short or open → low or no voltage.'],
+        mf: ['Main field', 'DC field on the rotor that induces the output voltage in the main stator.'],
+        ms: ['Main stator', 'Output windings. Earth fault: stator IR (corrected) > (kV + 1) MΩ, PI ≥ 2.'],
+        term: ['Generator terminals', 'Live whenever the engine turns with excitation. Lock out the engine start AND the generator breaker; beware of residual magnetism and PMG output.'] } }); },
+
+    swbd: () => { const D = ETO.D; const cs = [['racked in', 'service position', 'rk'], ['spring', 'charged', 'sp'], ['UV release', 'energised', 'uv'], ['no shunt', 'trip active', 'st'], ['trip unit', 'reset · ready', 'tu'], ['interlocks', 'bus-tie · shore', 'il']];
+      const xs = cs.map((c, i) => 220 + i * 80), seg = [170, ...xs.flatMap(x => [x - 6, x + 6]), 700];
+      return ETO.fig({ id: 'tsw', title: 'ACB will not close – every condition in the closing chain must be true (typical)', w: 860, h: 290, minw: 680,
+      svg: D.box(20, 90, 150, 60, 'Close command', 'PMS · synchroniser · local', 'cmd') +
+        seg.filter((_, i) => i % 2 === 0).map((a, i) => D.w(`${a},120 ${seg[i * 2 + 1]},120`)).join('') +
+        cs.map((c, i) => D.ct(xs[i], 120, c[2], c[0]) + D.t(xs[i], 166, c[1], 'bs')).join('') +
+        D.box(700, 90, 140, 60, 'Closing coil', 'supply on close', 'cc') +
+        D.box(240, 220, 160, 50, 'Charging motor', 'limit switch · supply', 'cm') + D.pa('300,220 300,178', '') +
+        TP(D, 300, 82, 1, 't1') + TP(D, 380, 82, 2, 't2') + TP(D, 540, 82, 3, 't3') + TP(D, 620, 82, 4, 't4') + TP(D, 770, 74, 5, 't5'),
+      keys: {
+        t1: ['① “Spring charged” / “ready to close”', 'Check these indicators first – they show most of the chain.'],
+        t2: ['② UV coil voltage', 'Rated ±10 %. An under-voltage release that is not energised holds the breaker open.'],
+        t3: ['③ Reset button / trip indicator', 'Trip unit “ready” contact not made → tripped, needs reset.'],
+        t4: ['④ Interlocks and PMS / synchroniser command', 'Mechanical or electrical interlock (bus-tie, shore, generator). Clear the cause – do not bypass permissives.'],
+        t5: ['⑤ Closing coil supply', 'Measure when close is commanded; closing coil resistance finite, per datasheet. Attempt a manual (mechanical) close only if the procedure allows.'],
+        cmd: ['Close command', 'From the PMS, synchroniser or local push-button.'],
+        rk: ['Racked in', 'Breaker not fully racked in (test / disconnected position) will not close.'],
+        sp: ['Closing spring charged', 'Charged by the motor; check the motor, limit switch and supply.'],
+        uv: ['Under-voltage release', 'Must be energised before the breaker can close.'],
+        st: ['Shunt trip', 'Permanently energised by a protection relay / trip circuit → breaker trips free.'],
+        tu: ['Trip unit', 'After a protection trip it must be reset before the breaker is ready.'],
+        il: ['Interlocks', 'Bus-tie, shore and generator interlocks; PMS / synchroniser permissives.'],
+        cc: ['Closing coil', 'Releases the charged spring. Failed coil → no close although every condition is made.'],
+        cm: ['Spring-charging motor', 'Runs and stops at the limit switch. Racked-out ACBs still have charged springs – discharge before handling.'] } }); },
+
+    motor: () => { const D = ETO.D; return ETO.fig({ id: 'tmo', title: 'DOL starter – power and control circuit test points (typical)', w: 860, h: 334, minw: 680,
+      svg: D.bus(40, 360, 40, 'b', '440 V 3~ supply') + D.brk(120, 40, 110, 'cb') + D.w('120,110 120,130') + D.box(96, 130, 48, 36, 'K', '', 'k') + D.w('120,166 120,200') +
+        D.box(96, 200, 48, 32, 'OL', '', 'ol') + D.w('120,232 120,274') + D.mot(120, 290, 'Motor 3~', 'mot') +
+        D.dot(320, 40) + D.w('320,40 320,60') + D.box(260, 60, 120, 44, 'Control TX', '+ control fuse', 'ctx') +
+        D.w('380,82 420,82 420,150 454,150') + D.ct(460, 150, 'es', 'E-stop', true, true) + D.w('466,150 524,150') + D.ct(530, 150, 'sp', 'Stop', true, true) +
+        D.w('536,150 594,150') + D.dot(570, 150) + D.ct(600, 150, 'sb', 'Start', false, true) + D.w('606,150 674,150') + D.dot(630, 150) +
+        D.ct(680, 150, 'il', 'Interlocks') + D.w('686,150 744,150') + D.ct(750, 150, 'olc', 'OL', true) + D.w('756,150 796,150') +
+        D.hs('coil', `<circle class="sym" cx="810" cy="150" r="14"/>` + D.t(810, 155, 'K', 'lb')) + D.t(810, 186, 'coil', 'bs') +
+        D.w('824,150 840,150 840,270 340,270 340,104') + D.w('570,150 570,200 594,200') + D.ct(600, 200, 'sl', 'K aux') + D.w('606,200 630,200 630,150') +
+        TP(D, 60, 216, 1, 't1') + TP(D, 152, 116, 2, 't2') + TP(D, 810, 120, 3, 't3') + TP(D, 495, 118, 4, 't4') + TP(D, 152, 184, 5, 't5') + TP(D, 152, 290, 6, 't6'),
+      keys: {
+        t1: ['① Alarm / fault history', 'On the starter, PLC and VFD. Overload relay tripped and not reset?'],
+        t2: ['② Incoming voltage – line side', 'All three phases L1-L2 / L2-L3 / L3-L1: nominal ±10 %, balanced within 1–2 %.'],
+        t3: ['③ Control voltage at the coil', 'When start is commanded: coil rating ±10 % (e.g. 230 VAC / 24 VDC). Isolated: coil resistance finite – open = failed coil.'],
+        t4: ['④ Walk the control circuit', 'E-stop, stop push-buttons, local / remote selector, permissives, OL contact – find where the voltage stops.'],
+        t5: ['⑤ Load side T1–T3', 'If the contactor pulls in, measure here. During start: ≥ 85 % of rated at the terminals.'],
+        t6: ['⑥ Motor winding', 'Isolated: winding resistance phase-phase within ±2 %; IR winding-earth > 5 MΩ for an LV motor (corrected to 40 °C), PI ≥ 2.'],
+        cb: ['Feeder breaker / fuses', 'No supply – feeder breaker / fuse open or tripped.'],
+        k: ['Main contactor', 'Coil open-circuit or contactor mechanically stuck. Contact resistance per pole within maker value, poles similar.'],
+        ol: ['Overload relay', 'Running current ≤ nameplate FLC (× service factor). Repeated trips: check current and voltage unbalance, winding balance.'],
+        mot: ['Motor', 'Phase currents during start: all three ≈ equal – one ≈ 0 A = single phasing.'],
+        ctx: ['Control transformer and fuse', 'Control circuit dead – control fuse, control transformer, 24 V supply.'],
+        es: ['Emergency stop', 'Normally closed – an open E-stop circuit stops everything.'],
+        sp: ['Stop push-button', 'Normally closed.'],
+        sb: ['Start push-button', 'Momentary; the K auxiliary contact holds the coil in after release.'],
+        il: ['Interlocks / permissives', 'PLC, pressure, level, door, brake, lube; also the local / remote selector.'],
+        olc: ['Overload contact', 'Normally closed – opens when the overload relay trips.'],
+        sl: ['K auxiliary (seal-in)', 'Keeps the coil energised after the start button is released.'],
+        coil: ['Contactor coil', 'Energised → main contacts close.'] } }); },
+
+    vfd: () => { const D = ETO.D; return ETO.fig({ id: 'tvf', title: 'VFD power stage – test points (typical)', w: 860, h: 280, minw: 680,
+      svg: D.t(20, 142, '440 V 3~', 'lb', 'start') + D.w('20,150 60,150') + D.box(60, 125, 70, 50, 'Fuses', '', 'fu') + D.w('130,150 170,150') +
+        D.box(170, 90, 120, 120, 'Rectifier', 'diodes', 'rec') + D.w('290,100 470,100') + D.w('290,200 470,200') + D.t(300, 92, 'DC+', 'bs', 'start') + D.t(300, 218, 'DC−', 'bs', 'start') +
+        D.dot(330, 100) + D.w('330,100 330,144') + D.hs('cap', `<rect class="hit" x="312" y="136" width="36" height="28"/><path class="w" d="M316 144h28M316 156h28"/>`) + D.w('330,156 330,200') + D.dot(330, 200) +
+        D.dot(410, 100) + D.w('410,100 410,108') + D.res(410, 108, 140, 'br') + D.w('410,140 410,158') + D.box(392, 158, 36, 24, 'Ch', '', 'ch') + D.w('410,182 410,200') + D.dot(410, 200) +
+        D.box(470, 90, 120, 120, 'Inverter', 'IGBTs', 'inv') + D.w('590,150 744,150') + D.t(667, 170, 'motor cable', 'bs') + D.mot(760, 150, 'Motor', 'mot') +
+        D.t(20, 262, 'DC link stays charged after isolation – wait the label time (typically 5–15 min), then measure DC+ / DC− < 50 V.', 'warn', 'start') +
+        TP(D, 150, 128, 1, 't1') + TP(D, 370, 150, 2, 't2') + TP(D, 440, 124, 3, 't3') + TP(D, 620, 128, 4, 't4') + TP(D, 700, 128, 5, 't5') + TP(D, 530, 74, 6, 't6'),
+      keys: {
+        t1: ['① Input phase voltages', 'All three phases: rated ±10 %, balanced. Check the input fuses and contactor.'],
+        t2: ['② DC bus', '≈ 1.35 × V_LL (≈ 594 V DC on a 440 V supply), low ripple. High on deceleration → over-voltage trip; low → supply dip, phase loss or pre-charge fault.'],
+        t3: ['③ Brake resistor', 'Isolated: within ±10 % of nameplate. A failed resistor or chopper gives over-voltage trips during deceleration or lowering.'],
+        t4: ['④ Output current', '≤ motor FLC continuous (drive I²t overload).'],
+        t5: ['⑤ Motor cable + motor IR', 'Disconnect the motor cable at the drive and megger cable and motor separately – NOT the drive. > 1 MΩ, typically ≫ 100 MΩ.'],
+        t6: ['⑥ Temperatures', 'Cabinet ambient within the drive rating (often 40 °C, derate above); heat-sink below the warning level.'],
+        fu: ['Input fuses', 'Blown fuse / phase loss → DC-bus under-voltage trip.'],
+        rec: ['Rectifier', 'Diode bridge with pre-charge circuit – a pre-charge or rectifier fault stops the DC link charging.'],
+        cap: ['DC-link capacitors', 'Aged capacitors → high ripple and under-voltage trips. Hold dangerous voltage after isolation.'],
+        br: ['Brake resistor', 'Absorbs regenerated energy (hoist lowering, jacking, fan coasting).'],
+        ch: ['Braking chopper', 'Switches the resistor across the DC link; failed or not enabled → over-voltage trip.'],
+        inv: ['Inverter', 'IGBTs build the variable-frequency output.'],
+        mot: ['Motor', 'Motor winding balance and IR are checked with the cable disconnected at the drive.'] } }); },
+
+    ups: () => { const D = ETO.D; return ETO.fig({ id: 'tup', title: 'Double-conversion UPS – normal, battery and bypass paths (typical)', w: 860, h: 330, minw: 680,
+      svg: D.t(20, 164, 'Mains in', 'lb', 'start') + D.w('20,180 80,180', 'm') + D.dot(80, 180) + D.w('80,180 120,180', 'in') +
+        D.box(120, 155, 120, 50, 'Rectifier', 'charger', 'rec', 'in') + D.w('240,180 380,180', 'dc') + D.dot(310, 180) + D.w('310,180 310,240', 'bt') + D.box(260, 240, 100, 50, 'Battery', '', 'bat', 'bt') +
+        D.box(380, 155, 120, 50, 'Inverter', '', 'inv', 'inv') + D.w('500,180 560,180', 'inv') +
+        D.w('80,180 80,110', 'mv1') + D.dot(80, 110) + D.w('80,110 610,110 610,140', 'byp') + D.t(330, 102, 'static bypass', 'bs') +
+        D.box(560, 140, 100, 80, 'Static', 'switch', 'ss', 'ss') + D.w('660,180 700,180', 'out') + D.dot(700, 180) + D.w('700,180 760,180', 'ld') + D.box(760, 155, 80, 50, 'Load', '', 'ld', 'ld') +
+        D.w('80,110 80,50 388,50', 'mv2') + D.hs('msw', `<rect class="hit" x="384" y="30" width="32" height="28"/><circle class="jn" cx="388" cy="50" r="3"/><circle class="jn" cx="412" cy="50" r="3"/>` +
+          `<g data-v="mo"><line class="w" x1="388" y1="50" x2="410" y2="36"/></g><g data-v="mc">` + D.w('388,50 412,50', 'mbp') + `</g>`) +
+        D.w('412,50 700,50 700,180', 'mbp') + D.t(400, 26, 'maintenance bypass switch', 'bs') +
+        `<g data-v="x"><path d="M44 173l14 14M58 173l-14 14" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>` + D.pa('322,236 322,208', 'c2') + D.t(310, 308, 'discharging', 'warn') + `</g>` +
+        `<g data-v="sb">` + D.t(440, 228, 'inverter overload / fault', 'warn') + `</g>`,
+      steps: [
+        { t: 'Normal – double conversion', d: 'Mains → rectifier / charger → DC → inverter → static switch → load. The charger keeps the battery charged.', live: ['m', 'in', 'dc', 'bt', 'inv', 'ss', 'out', 'ld'], show: ['mo'] },
+        { t: 'Mains lost – on battery', d: 'The battery feeds the inverter with no break; autonomy depends on the battery condition. A UPS output stays live on battery after the input is isolated.', live: ['dc', 'bt', 'inv', 'ss', 'out', 'ld'], show: ['mo', 'x'] },
+        { t: 'On static bypass', d: 'Inverter overload / over-temperature, inverter fault, or an output short circuit cleared on bypass: the static switch transfers the load to the bypass supply. Read the event log, check load % (≤ 80 % recommended) and ambient temperature.', live: ['m', 'in', 'dc', 'bt', 'mv1', 'byp', 'ss', 'out', 'ld'], show: ['mo', 'sb'] },
+        { t: 'Maintenance bypass selected', d: 'The manual switch feeds the load directly from the mains – check its position when the UPS reports bypass. Before work inside: isolate input, output, bypass AND battery, and check for back-feed.', live: ['m', 'mv1', 'mv2', 'mbp', 'ld'], show: ['mc'] }],
+      keys: {
+        rec: ['Rectifier / charger', 'Input voltage within the UPS input window.'],
+        bat: ['Battery', 'VRLA block float ≈ 13.5–13.8 V (12 V block) at 20–25 °C; room 20–25 °C for battery life.'],
+        inv: ['Inverter', 'Overload, over-temperature or fault → transfer to bypass.'],
+        ss: ['Static switch', 'Transfers the load between inverter and bypass without a break.'],
+        msw: ['Maintenance bypass switch', 'Manual bypass for maintenance – a “manual bypass selected” UPS stays on bypass.'],
+        ld: ['Critical load', 'Keep ≤ 80 % of the UPS rating (recommended).'] } }); },
+
+    batt: () => { const D = ETO.D; const fd = [[470, 'solenoids'], [610, 'relays · sensors'], [750, 'deck JBs']];
+      return ETO.fig({ id: 'tbe', title: 'DC earth fault – read which pole, then isolate feeders one at a time (24 V example)', w: 860, h: 314, minw: 680,
+      svg: D.box(20, 110, 110, 100, 'Battery /', 'charger 24 V DC', 'src') + D.w('75,110 75,70', 'pp') + D.bus(75, 820, 70, 'pp', '+ 24 V') + D.w('75,210 75,250', 'nn') + D.bus(75, 820, 250, 'nn') + D.t(75, 272, '0 V (−)', 'lb', 'start') +
+        D.dot(220, 70) + D.w('220,70 220,90') + D.res(220, 90, 140, 'efd') + D.w('220,140 220,180') + D.dot(220, 160) + D.res(220, 180, 230, 'efd') + D.w('220,230 220,250') + D.dot(220, 250) +
+        D.w('220,160 264,160') + D.hs('efm', `<circle class="sym" cx="280" cy="160" r="16"/>` + D.t(280, 164, 'EF', 'bs')) + D.w('280,176 280,196') + D.earth(280, 196) +
+        fd.map((f, i) => D.dot(f[0], 70) + D.brk(f[0], 70, 120, 'fb', 'F' + (i + 1), 'f' + (i + 1)) + D.w(`${f[0]},120 ${f[0]},150`, 'f' + (i + 1)) + D.box(f[0] - 45, 150, 90, 50, 'Feeder ' + (i + 1), f[1], 'fd', 'f' + (i + 1)) + D.w(`${f[0]},200 ${f[0]},250`, 'f' + (i + 1)) + D.dot(f[0], 250)).join('') +
+        `<g data-v="fl">` + D.dot(610, 136) + D.w('610,136 626,136') + ZZ(626, 136) + D.w('654,136 664,136 664,140') + D.earth(664, 140) + D.t(640, 290, 'earth fault on F2 (+ side)', 'warn') + `</g>` +
+        `<g data-v="h">` + D.t(310, 104, '+ pole → earth ≈ +12 V', 'lb', 'start') + D.t(310, 226, '− pole → earth ≈ −12 V', 'lb', 'start') + `</g>` +
+        `<g data-v="fv">` + D.t(310, 104, '+ pole → earth ≈ 0 V', 'warn', 'start') + D.t(310, 226, '− pole → earth ≈ −24 V', 'warn', 'start') + `</g>` +
+        `<g data-v="n1">` + D.t(400, 306, 'no change → restore F1', 'lb') + `</g><g data-v="n2">` + D.t(400, 306, 'alarm clears → F2 is the faulty circuit', 'lb') + `</g>`,
+      steps: [
+        { t: 'Healthy (fault not yet present)', d: 'The detector resistors split the battery: each pole sits at about half the system voltage to earth.', live: ['pp', 'nn', 'f1', 'f2', 'f3'], show: ['h'] },
+        { t: 'Earth fault – which pole?', d: 'Moisture in a junction box or solenoid valve, damaged deck cable or a leaking device: here the + side of F2 is earthed, so + → earth falls to ≈ 0 V and − → earth reads the full −24 V. Read the earth-fault meter: + or − pole to earth?', live: ['pp', 'nn', 'f1', 'f2', 'f3'], show: ['fl', 'fv'] },
+        { t: 'Isolate feeders one at a time', d: 'With permission (some DC feeders are critical) open one feeder and watch the meter. F1 off – no change: restore it before the next one.', live: ['pp', 'nn', 'f2', 'f3'], open: ['F1'], show: ['fl', 'fv', 'n1'] },
+        { t: 'Alarm clears – feeder found', d: 'F2 off – the poles return to ≈ half voltage each: F2 is the faulty circuit. Megger it with the electronics disconnected to find the device or cable.', live: ['pp', 'nn', 'f1', 'f3'], open: ['F2'], show: ['fl', 'h', 'n2'] }],
+      keys: {
+        src: ['Battery / charger', '24 V DC example. The same method applies to 110 V DC.'],
+        efd: ['Earth-fault detector resistors', 'Equal resistors from each pole to a centre point; the meter reads centre point to earth.'],
+        efm: ['Earth-fault meter', 'Healthy: both poles ≈ half the system voltage to earth. A pole near 0 V to earth is the faulted pole.'],
+        fb: ['Feeder breaker', 'Open one at a time, with permission, and watch the meter.'],
+        fd: ['DC feeder', 'Moisture in junction boxes / solenoid valves, damaged deck cable or a failed device with leakage to earth are the usual causes.'] } }); },
+
+    earth: () => { const D = ETO.D; const fd = [[320, 'Galley'], [460, 'Deck lighting'], [600, 'Laundry'], [740, 'Heaters']];
+      return ETO.fig({ id: 'tie', title: 'Insulation alarm on an IT bus – find the feeder by switching off one at a time (typical)', w: 860, h: 330, minw: 680,
+      svg: D.bus(40, 820, 70, 'b', '440 V switchboard (IT)') + D.dot(120, 70) + D.w('120,70 120,150') + D.box(40, 150, 160, 50, 'Insulation monitor', 'IMD', 'imd') + D.w('120,200 120,290') + D.dot(120, 290) +
+        D.hs('hull', `<line class="hull" x1="20" y1="290" x2="840" y2="290"/><rect class="hit" x="20" y="282" width="820" height="16"/>`) + D.t(30, 310, 'hull', 'bs', 'start') +
+        fd.map((f, i) => D.brk(f[0], 70, 140, 'fb', 'F' + (i + 1), 'f' + (i + 1)) + D.w(`${f[0]},140 ${f[0]},170`, 'f' + (i + 1)) + D.box(f[0] - 60, 170, 120, 50, f[1], 'non-essential', 'ld', 'f' + (i + 1))).join('') +
+        D.w('460,220 460,236') + ZZ(460, 236, 1) + D.w('460,264 460,290') + D.dot(460, 290) + D.t(474, 258, 'earth fault', 'warn', 'start') +
+        `<g data-v="lo">` + D.t(110, 236, 'LOW – alarm', 'warn', 'end') + `</g><g data-v="ok">` + D.t(110, 236, 'normal', 'lb', 'end') + `</g>` +
+        `<g data-v="n1">` + D.t(320, 318, 'no change → restore', 'lb') + `</g><g data-v="n2">` + D.t(460, 318, 'reading recovers → feeder found', 'lb') + `</g>` +
+        `<g data-v="mg">` + D.t(460, 318, 'isolate, then megger each consumer', 'lb') + `</g>`,
+      steps: [
+        { t: 'Alarm – note the reading', d: 'Note the insulation reading and time; did it change with weather or equipment switching? Check whether one phase voltage to earth is low (the faulted phase). Use the insulation-monitor locator or a portable fault finder if fitted.', live: ['b', 'f1', 'f2', 'f3', 'f4'], show: ['lo'] },
+        { t: 'Switch off one feeder at a time', d: 'Otherwise, with permission, switch off non-essential feeders one at a time and watch the reading. No change → restore that feeder before trying the next.', live: ['b', 'f2', 'f3', 'f4'], open: ['F1'], show: ['lo', 'n1'] },
+        { t: 'Reading recovers – feeder found', d: 'When the faulty feeder is off the insulation reading returns to normal.', live: ['b', 'f1', 'f3', 'f4'], open: ['F2'], show: ['ok', 'n2'] },
+        { t: 'Megger each consumer', d: 'Keep the feeder isolated and megger each consumer on it: feeder IR > 1 MΩ (ship circuits). Typical culprits: moisture in deck equipment after rain or wash-down, damaged cable, heating elements, galley / laundry equipment.', live: ['b', 'f1', 'f3', 'f4'], open: ['F2'], show: ['ok', 'mg'] }],
+      keys: {
+        imd: ['Insulation monitor', 'Reads the insulation resistance of the whole IT bus to hull and alarms – it does not trip.'],
+        hull: ['Hull', 'Earth reference of the IT system.'],
+        fb: ['Feeder breaker', 'Switch off one at a time, with permission – non-essential feeders first.'],
+        ld: ['Feeder', 'Moisture / condensation in deck equipment after rain or wash-down, damaged cable, heating elements and galley / laundry equipment are the usual causes.'] } }); }
+  };
   // order follows the power flow on board: generator → switchboard → motor → drive → UPS → battery → IT earth fault
   const calcs = ['gen', 'swbd', 'motor', 'vfd', 'ups', 'batt', 'earth'].map(id => {
     const e = KB[id];
@@ -208,6 +383,7 @@
         const s = e.sym[v.sym];
         let h = `<h3 style="font-size:17px;text-transform:none;letter-spacing:0;color:var(--ink)">${esc(s.t)}</h3>`;
         h += `<h3>1 · Most likely causes</h3>${list(s.c)}<h3>2 · Check sequence</h3>${list(s.k)}`;
+        if (TF[id]) h += TF[id]();
         h += `<h3>3 · Measurements & expected values</h3><table class="rt"><thead><tr><th>Measurement</th><th>Expected / healthy</th></tr></thead><tbody>${s.m.map(r => `<tr><td><span class="kb">${esc(r[0])}</span></td><td><span class="kb">${esc(r[1])}</span></td></tr>`).join('')}</tbody></table>`;
         h += `<h3>4 · Corrective actions</h3>${list(s.a)}`;
         if (id === 'vfd') h += FAMHTML;

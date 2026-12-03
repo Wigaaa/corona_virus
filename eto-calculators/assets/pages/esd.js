@@ -26,17 +26,18 @@ return ETO.fig({ id: 'ehl', title: 'ESD hierarchy – each level includes all th
     esc: ['Escalation upward only', 'A higher level always includes all actions of the levels below it. A PSD may escalate to ESD, never the opposite automatically.'],
     lat: ['Latching', 'Once tripped, a shutdown stays active until a deliberate, manual reset at the right level.'],
     ess: ['Essential services kept', 'Emergency power, fire pumps, emergency lighting, PA / GA, F&G, ESD itself, navigation lights and comms.'] } }); };
-  const NF2 = () => { const D = ETO.D; return ETO.fig({ id: 'ear', title: 'ESD system architecture (typical)', w: 860, h: 360, minw: 680,
-  svg: D.hs('hw', `<polyline class="hitp" points="100,95 100,78 780,78 780,90"/>` + D.w('100,95 100,78 780,78', '', 'dsh') + D.pa('780,78 780,88', 'dash')) + D.t(440, 70, 'hardwired ESD / APS backup loop (many installations)', 'bs') +
-    D.box(20, 95, 160, 44, 'ESD push-buttons', 'monitored · EOL', 'pb') + D.box(20, 150, 160, 44, 'Safety transmitters', 'process trips · 2oo3', 'tx') + D.box(20, 205, 160, 44, 'Fire & Gas', 'confirmed fire / gas', 'fg') +
+  const NF2 = () => { const D = ETO.D; return ETO.fig({ id: 'ear', title: 'ESD system architecture (typical)', w: 860, h: 380, minw: 680,
+  svg: D.hs('hw', `<polyline class="hitp" points="100,249 100,350 780,350 780,256"/>` + D.w('100,249 100,350 780,350', '', 'dsh') + D.pa('780,350 780,256', 'dash')) + D.t(440, 368, 'hardwired ESD / APS backup loop (many installations)', 'bs') +
+    D.box(20, 95, 160, 44, 'Fire & Gas', 'confirmed fire / gas', 'fg') + D.box(20, 150, 160, 44, 'Safety transmitters', 'process trips · 2oo3', 'tx') + D.box(20, 205, 160, 44, 'ESD push-buttons', 'monitored · EOL', 'pb') +
     D.pa('180,117 218,117', 'dash') + D.pa('180,172 218,172', 'dash') + D.pa('180,227 218,227', 'dash') +
     D.box(220, 90, 100, 160, 'Safety I/O', 'inputs', 'sin') + D.pa('320,170 368,170', 'dash') +
     D.box(370, 120, 150, 100, 'Logic solver', 'safety PLC · SIL', 'ls') + D.t(445, 204, 'redundant CPUs', 'bs') + D.pa('520,170 558,170', 'dash') +
     D.box(560, 90, 100, 160, 'Safety I/O', 'outputs', 'sout') +
-    [['ESDVs / BDVs', 'solenoid valves', 'fe'], ['Shunt trips', 'ISC · generators', 'st'], ['HVAC', 'dampers · fans', 'hv'], ['PA / GA', 'alarms · beacons', 'pa']].map((b, i) => D.pa(`660,${109 + i * 42} 708,${109 + i * 42}`, 'dash') + D.box(710, 90 + i * 42, 140, 38, b[0], b[1], b[2])).join('') +
-    D.w('380,220 380,300') + D.box(250, 300, 140, 44, 'ESD UPS', 'redundant · 24 V DC', 'ups') +
-    `<polyline class="ar dash" points="460,220 460,300"/>` + D.box(420, 300, 140, 44, 'Safety HMI', 'CCR · ESD panel', 'hmi') +
-    D.pa('510,220 510,262 680,262 680,298', 'dash') + D.box(600, 300, 160, 44, 'PCS / IAS', 'status · first-out only', 'pcs'),
+    [['PA / GA', 'alarms · beacons', 'pa'], ['HVAC', 'dampers · fans', 'hv'], ['Shunt trips', 'ISC · generators', 'st'], ['ESDVs / BDVs', 'solenoid valves', 'fe']].map((b, i) => D.pa(`660,${109 + i * 42} 708,${109 + i * 42}`, 'dash') + D.box(710, 90 + i * 42, 140, 38, b[0], b[1], b[2])).join('') +
+    D.hs('ups', D.w('270,270 610,270') + D.w('270,270 270,250') + D.w('445,270 445,220') + D.w('610,270 610,250') + D.w('320,270 320,290')) + D.dot(320, 270) + D.dot(445, 270) + D.t(530, 262, '24 V DC', 'bs') +
+    D.box(250, 290, 140, 44, 'ESD UPS', 'redundant · 24 V DC', 'ups') +
+    D.box(300, 20, 140, 44, 'Safety HMI', 'CCR · ESD panel', 'hmi') + `<polyline class="ar dash" points="400,66 400,118" marker-start="url(#ah)" marker-end="url(#ah)"/>` +
+    D.box(470, 20, 160, 44, 'PCS / IAS', 'status · first-out only', 'pcs') + D.pa('500,120 500,66', 'dash'),
   keys: {
     pb: ['Manual ESD push-buttons', 'Protected (break-glass / flap cover), colour coded, monitored circuit (end-of-line resistors detect open and short circuit). Located at the CCR, escape routes, lifeboat stations, helideck.'],
     tx: ['Field transmitters & switches', 'Process trip initiators – dedicated safety transmitters separate from the control ones, often 2oo3 voted.'],
@@ -50,7 +51,7 @@ return ETO.fig({ id: 'ehl', title: 'ESD hierarchy – each level includes all th
     pa: ['PA / GA', 'Automatic alarm tones per level, status lights, beacons.'],
     hw: ['Hardwired backup', 'Many installations have hardwired ESD / APS loops directly de-energising solenoids or tripping breakers in addition to the PLC.'],
     ups: ['ESD power supply', 'Redundant UPS (typically 30 min to several hours autonomy per spec), dual 24 V DC supplies with decoupling – feeds the logic solver and the I/O. Normally independent from the PCS UPS; loss of one 24 V supply must not cause a trip.'],
-    hmi: ['Operator interface', 'Safety HMI / matrix panel in the CCR, hardwired ESD panel with lamps and push-buttons – alarms, status, mimic, overrides.'],
+    hmi: ['Operator interface', 'Safety HMI / matrix panel in the CCR, hardwired ESD panel with lamps and push-buttons. Two-way: alarms, status and mimic up to the operator; overrides, resets and inhibits back to the logic solver.'],
     pcs: ['Process control (PCS / IAS)', 'Receives ESD status and first-out alarms. ESD is separate from process control – the PCS cannot override ESD.'] } }); };
   const NF3 = () => { const D = ETO.D; const vh = 'M238 251L262 269V251L238 269Z', vv = 'M511 141L529 165H511L529 141Z';
 return ETO.fig({ id: 'evb', title: 'Fail-safe ESD valve and blowdown valve – de-energise to trip (typical)', w: 860, h: 360, minw: 680,
@@ -61,14 +62,14 @@ return ETO.fig({ id: 'evb', title: 'Fail-safe ESD valve and blowdown valve – d
     D.w('250,251 250,232') + D.hs('act', `<rect class="sym" x="232" y="198" width="36" height="34" rx="4"/><path class="w" d="M240 204l20 4-20 4 20 4-20 4 20 4"/>`) +
     D.w('250,188 250,198') + D.hs('sov', `<rect class="sym" x="236" y="162" width="28" height="26" rx="3"/>` + D.t(250, 180, 'S', 'lb')) + D.pa('300,175 266,175', 'c3') + D.t(304, 179, 'air', 'bs', 'start') +
     D.box(380, 210, 200, 100, 'Process segment', 'hydrocarbon inventory', 'ps') + D.pa('580,260 652,260', '') + D.t(660, 264, 'to next segment', 'bs', 'start') +
-    D.w('520,210 520,165') + D.hs('bdv', `<path class="sym" d="${vv}"/>`) + D.w('520,141 520,96') + D.t(500, 150, 'BDV', 'lb', 'end') +
+    D.w('520,210 520,165') + D.hs('bdv', `<path class="sym" d="${vv}"/>`) + D.w('520,141 520,96') + D.t(496, 150, 'BDV', 'lb', 'end') +
     D.w('529,153 540,153') + D.hs('act', `<rect class="sym" x="540" y="136" width="36" height="34" rx="4"/><path class="w" d="M546 142l4 22 4-22 4 22 4-22 4 22"/>`) +
     D.w('576,153 584,153') + D.hs('sov', `<rect class="sym" x="584" y="140" width="26" height="26" rx="3"/>` + D.t(597, 158, 'S', 'lb')) + D.pa('650,153 612,153', 'c3') + D.t(654, 157, 'air', 'bs', 'start') +
-    `<g data-v="n">` + `<path d="${vv}" fill="var(--ink-2)"/>` + D.t(250, 308, 'open', 'lb') + D.t(500, 166, 'closed', 'bs', 'end') + D.t(420, 28, 'energised', 'lb') +
+    `<g data-v="n">` + `<path d="${vv}" fill="var(--ink-2)"/>` + D.t(250, 308, 'open', 'lb') + D.t(496, 166, 'closed', 'bs', 'end') + D.t(420, 28, 'energised', 'lb') +
       D.pa('40,248 226,248', 'c1') + D.pa('274,248 372,248', 'c1') + `</g>` +
-    `<g data-v="t">` + `<path d="${vh}" fill="#dc2626"/>` + D.t(250, 308, 'closed', 'warn') + D.t(500, 166, 'open', 'bs', 'end') + D.t(420, 28, 'de-energised', 'warn') +
+    `<g data-v="t">` + `<path d="${vh}" fill="#dc2626"/>` + D.t(250, 308, 'closed', 'warn') + D.t(496, 166, 'open', 'bs', 'end') + D.t(420, 28, 'de-energised', 'warn') +
       D.pa('236,175 206,175', 'c2') + D.t(202, 179, 'vents', 'bs', 'end') + D.pa('597,168 597,196', 'c2') + D.t(603, 192, 'vents', 'bs', 'start') +
-      D.pa('506,204 506,104', 'c2') + D.t(498, 196, 'blowdown', 'bs', 'end') + `</g>` +
+      D.pa('508,204 508,104', 'c2') + D.t(496, 196, 'blowdown', 'bs', 'end') + `</g>` +
     `<g data-v="r">` + D.t(480, 340, 'latched – reset only permits a restart', 'warn') + `</g>`,
   steps: [
     { t: 'Normal operation', d: 'The ESD output is energised: the solenoid valves pass instrument air, which holds the ESDV open and the BDV closed against their springs.', show: ['n'] },
@@ -91,9 +92,9 @@ return ETO.fig({ id: 'eic', title: 'Ignition source control – shunt-trip group
     D.t(300, 264, 'ISC GROUP 1', 'zn') + D.t(300, 282, 'non-Ex, area at risk', 'bs') + D.t(460, 264, 'ISC GROUP 2', 'zn') + D.t(460, 282, 'non-essential', 'bs') +
     D.t(710, 264, 'ESSENTIAL', 'zn') + D.t(710, 282, 'stays on – Ex certified', 'bs') +
     D.box(20, 300, 200, 44, 'ESD / F&G logic', 'ISC outputs', 'lg') + D.w('220,322 530,322', '', 'dsh') + D.dot(370, 322) +
-    D.pa('370,322 370,100 346,100', 'dash') + D.pa('530,322 530,100 506,100', 'dash') +
-    `<g data-v="g1">` + D.pa('370,322 370,100 346,100', 'c2') + D.t(300, 304, 'confirmed gas', 'warn') + `</g>` +
-    `<g data-v="g2">` + D.pa('530,322 530,100 506,100', 'c2') + D.t(460, 304, 'ESD level up', 'warn') + `</g>`,
+    D.pa('370,322 370,100 344,100', 'dash') + D.pa('530,322 530,100 504,100', 'dash') +
+    `<g data-v="g1">` + D.pa('370,322 370,100 344,100', 'c2') + D.t(300, 304, 'confirmed gas', 'warn') + `</g>` +
+    `<g data-v="g2">` + D.pa('530,322 530,100 504,100', 'c2') + D.t(460, 304, 'ESD level up', 'warn') + `</g>`,
   steps: [
     { t: 'Normal', d: 'All consumers supplied. Each ISC group is fed through breakers or contactors with a shunt-trip coil driven by the ESD / F&G logic.', live: ['b', 'fa', 'fb', 'fc1', 'fc2'] },
     { t: 'Confirmed gas in an area', d: 'Equipment that could ignite the gas is de-energised first: non-Ex equipment in the area that may become hazardous.', live: ['b', 'fb', 'fc1', 'fc2'], open: ['A'], show: ['g1'] },
