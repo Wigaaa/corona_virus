@@ -35,6 +35,23 @@
         }
       },
       {
+        fig: () => { const D = ETO.D; const SF = `fill="color-mix(in srgb,var(--accent) 16%,var(--card))" stroke="var(--ink-2)" stroke-width="2.2"`;
+const SN = `fill="none" stroke="var(--ink-2)" stroke-width="2.2"`;
+const DL = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--mut)" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+const DM = (x1, y1, x2, y2, t, tx, ty, a = 'middle') => `<line class="ar" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-start="url(#ah)" marker-end="url(#ah)"/>` + (t ? D.t(tx, ty, t, 'lb', a) : '');
+const GR = (k, inner) => `<g class="shp sh-${k}">` + D.hs(k, inner) + `</g>`;
+const CSS = (id, key, ks) => `<style>#fg-${id} .shp{display:none}` + ks.map(k => `#fg-${id}[data-in-${key}="${k}"] .sh-${k}`).join(',') + `{display:inline}</style>`;
+const NOTE = D.t(20, 258, 'Letters match the input boxes – not to scale', 'bs', 'start');
+
+const vo = 24 * 4700 / 14700, i = 24 / 14700 * 1000;
+return ETO.fig({ id: 'gvd', title: 'Voltage divider – calculator defaults (24 V, 10 kΩ, 4.7 kΩ)', w: 600, h: 280, minw: 420,
+  svg: D.hs('src', `<circle class="sym" cx="90" cy="140" r="26"/>` + D.t(90, 136, '+', 'bl') + D.t(90, 156, '−', 'bl')) + D.t(56, 144, 'Vin 24 V', 'lb', 'end') +
+    D.w('90,114 90,40 260,40 260,60') + D.res(260, 60, 120, 'r1', 'R1 10 kΩ') + D.w('260,120 260,160') + D.dot(260, 140) + D.res(260, 160, 220, 'r2', 'R2 4.7 kΩ') + D.w('260,220 260,250 90,250 90,166') + D.dot(260, 250) +
+    D.w('260,140 420,140') + D.w('260,250 420,250') + `<circle cx="424" cy="140" r="4.5" fill="var(--card)" stroke="var(--ink-2)" stroke-width="2"/><circle cx="424" cy="250" r="4.5" fill="var(--card)" stroke="var(--ink-2)" stroke-width="2"/>` +
+    `<line class="ar" x1="444" y1="146" x2="444" y2="244" marker-start="url(#ah)" marker-end="url(#ah)"/>` + D.t(454, 190, 'Vout ' + vo.toFixed(2) + ' V', 'lb', 'start') + D.t(454, 208, '(no load)', 'bs', 'start') +
+    D.hs('rl', D.w('360,140 360,170', '', 'dsh') + `<rect x="350" y="170" width="20" height="50" rx="3" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 4"/>` + D.w('360,220 360,250', '', 'dsh')) + D.dot(360, 140) + D.dot(360, 250) + D.t(376, 200, 'RL', 'bs', 'start') +
+    D.pa('242,70 242,100', 'c1') + D.t(286, 32, 'I = ' + i.toFixed(2) + ' mA', 'bs', 'start'),
+  keys: { src: ['Input voltage', 'Vin across the whole divider.'], r1: ['R1 (top)', 'Drops Vin − Vout.'], r2: ['R2 (bottom)', 'Vout = Vin · R2 / (R1 + R2).'], rl: ['Load (optional)', 'A load in parallel with R2 lowers Vout: R2 is replaced by R2‖RL. Keep RL much larger than R2 for a stiff output.'] } }); },
         id: 'div', icon: '➗', title: 'Voltage divider (with optional load)', desc: 'Output voltage of a two-resistor divider.',
         formula: 'Vout = Vin·R2 / (R1 + R2)    with load: R2 → R2‖RL',
         inputs: [{ k: 'vin', l: 'Input voltage', u: 'V', v: 24, min: 0 }, { k: 'r1', l: 'R1 (top)', u: 'Ω', v: 10000, min: 0.001 }, { k: 'r2', l: 'R2 (bottom)', u: 'Ω', v: 4700, min: 0.001 }, { k: 'rl', l: 'Load RL (0 = none)', u: 'Ω', v: 0, min: 0 }],
@@ -68,6 +85,23 @@
         run: v => ({ results: [R('XL', 2 * PI * v.f * v.l * 1e-3, 'Ω', 'auto', null, true), R('XC', 1 / (2 * PI * v.f * v.c * 1e-6), 'Ω', 'auto', null, true), R('Capacitor kVAR at 440 V (3-ph, Δ)', 3 * (2 * PI * v.f * v.c * 1e-6) * 440 ** 2 / 1000, 'kVAR', 'auto'), R('Angular frequency ω', 2 * PI * v.f, 'rad/s', 'auto')] })
       },
       {
+        fig: () => { const D = ETO.D; const SF = `fill="color-mix(in srgb,var(--accent) 16%,var(--card))" stroke="var(--ink-2)" stroke-width="2.2"`;
+const SN = `fill="none" stroke="var(--ink-2)" stroke-width="2.2"`;
+const DL = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--mut)" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+const DM = (x1, y1, x2, y2, t, tx, ty, a = 'middle') => `<line class="ar" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-start="url(#ah)" marker-end="url(#ah)"/>` + (t ? D.t(tx, ty, t, 'lb', a) : '');
+const GR = (k, inner) => `<g class="shp sh-${k}">` + D.hs(k, inner) + `</g>`;
+const CSS = (id, key, ks) => `<style>#fg-${id} .shp{display:none}` + ks.map(k => `#fg-${id}[data-in-${key}="${k}"] .sh-${k}`).join(',') + `{display:inline}</style>`;
+const NOTE = D.t(20, 258, 'Letters match the input boxes – not to scale', 'bs', 'start');
+
+const RS = (p, q, lab, lx, ly, a) => { const mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, ang = Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI; return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="var(--ink-2)" stroke-width="2.2"/><rect class="sym" x="${mx - 22}" y="${my - 8}" width="44" height="16" rx="3" transform="rotate(${ang} ${mx} ${my})"/>` + D.t(lx, ly, lab, 'lb', a); };
+const T = (p, n, dx, dy) => D.dot(p[0], p[1]) + D.t(p[0] + dx, p[1] + dy, n, 'bl');
+const A1 = [150, 40], B1 = [55, 205], C1 = [245, 205], A2 = [460, 40], B2 = [365, 205], C2 = [555, 205], N = [460, 145];
+return ETO.fig({ id: 'gds', title: 'Star ↔ delta – the same three terminals A, B, C, two equivalent networks', w: 600, h: 270, minw: 420,
+  svg: D.t(150, 252, 'DELTA (Δ)', 'zn') + D.hs('dl', RS(A1, B1, 'R_AB', 88, 118, 'end') + RS(B1, C1, 'R_BC', 150, 228) + RS(C1, A1, 'R_CA', 212, 118, 'start')) + T(A1, 'A', 0, -10) + T(B1, 'B', -14, 4) + T(C1, 'C', 14, 4) +
+    D.t(305, 130, '⇄', 'bl') +
+    D.t(460, 252, 'STAR (Y)', 'zn') + D.hs('st', RS(N, A2, 'R_A', 472, 92, 'start') + RS(N, B2, 'R_B', 398, 160, 'end') + RS(N, C2, 'R_C', 522, 160, 'start')) + D.dot(N[0], N[1]) + T(A2, 'A', 0, -10) + T(B2, 'B', -14, 4) + T(C2, 'C', 14, 4) +
+    D.t(300, 180, 'equal: R_Y = R_Δ / 3', 'bs'),
+  keys: { dl: ['Delta', 'Each resistor sits between two terminals: R_AB, R_BC, R_CA.'], st: ['Star', 'Each resistor runs from one terminal to the common star point: R_A, R_B, R_C. R_A = R_AB·R_CA / (R_AB + R_BC + R_CA).'] } }); },
         id: 'ds', icon: '🔺', title: 'Star ↔ delta conversion', desc: 'Transform a three-terminal delta network to star (or reverse).',
         formula: 'Δ→Y: R_A = R_AB·R_CA/Σ  etc., Σ = R_AB+R_BC+R_CA     Y→Δ: R_AB = (R_AR_B+R_BR_C+R_CR_A)/R_C',
         inputs: [{ k: 'm', l: 'Convert', opts: [['dy', 'Delta → Star'], ['yd', 'Star → Delta']], v: 'dy' }, { k: 'x', l: 'R_AB (delta) / R_A (star)', u: 'Ω', v: 30, min: 0.000001 }, { k: 'y', l: 'R_BC (delta) / R_B (star)', u: 'Ω', v: 30, min: 0.000001 }, { k: 'z', l: 'R_CA (delta) / R_C (star)', u: 'Ω', v: 30, min: 0.000001 }],
@@ -77,6 +111,28 @@
         }
       },
       {
+        fig: () => { const D = ETO.D; const SF = `fill="color-mix(in srgb,var(--accent) 16%,var(--card))" stroke="var(--ink-2)" stroke-width="2.2"`;
+const SN = `fill="none" stroke="var(--ink-2)" stroke-width="2.2"`;
+const DL = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--mut)" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+const DM = (x1, y1, x2, y2, t, tx, ty, a = 'middle') => `<line class="ar" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-start="url(#ah)" marker-end="url(#ah)"/>` + (t ? D.t(tx, ty, t, 'lb', a) : '');
+const GR = (k, inner) => `<g class="shp sh-${k}">` + D.hs(k, inner) + `</g>`;
+const CSS = (id, key, ks) => `<style>#fg-${id} .shp{display:none}` + ks.map(k => `#fg-${id}[data-in-${key}="${k}"] .sh-${k}`).join(',') + `{display:inline}</style>`;
+const NOTE = D.t(20, 258, 'Letters match the input boxes – not to scale', 'bs', 'start');
+
+const WD = (p, q) => { const mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, ang = Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI; return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="var(--ink-2)" stroke-width="2.2"/><rect class="sym" x="${mx - 24}" y="${my - 9}" width="48" height="18" rx="4" transform="rotate(${ang} ${mx} ${my})"/>`; };
+const L = (p, q, n) => `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="var(--ink-2)" stroke-width="2.2"/>` + D.dot(p[0], p[1]) + D.t(q[0] + (q[0] > p[0] ? 8 : q[0] < p[0] ? -8 : 0), q[1] + (q[1] < p[1] ? -6 : 16), n, 'lb', q[0] > p[0] ? 'start' : q[0] < p[0] ? 'end' : 'middle');
+const N = [170, 140], P1 = [170, 50], P2 = [92, 185], P3 = [248, 185];
+const T1 = [170, 50], T2 = [80, 205], T3 = [260, 205];
+return ETO.fig({ id: 'glp', title: 'Line and phase quantities – the selected connection (calculator defaults 440 V, 100 A)', w: 600, h: 270, minw: 420,
+  svg: CSS('glp', 'c', ['y', 'd']) +
+    GR('y', WD(N, P1) + WD(N, P2) + WD(N, P3) + D.dot(N[0], N[1]) + D.t(182, 130, 'N', 'bs', 'start') + L(P1, [170, 22], 'L1') + L(P2, [52, 207], 'L2') + L(P3, [288, 207], 'L3') +
+      D.pa('190,46 190,28', 'c1') + D.t(198, 42, 'I_L', 'bs', 'start') + D.t(130, 100, 'V_ph', 'lb', 'end') + `<line class="ar dash" x1="70" y1="225" x2="270" y2="225" marker-start="url(#ah)" marker-end="url(#ah)"/>` + D.t(170, 245, 'V_L between two lines', 'bs') +
+      D.t(340, 70, 'Star (Y)', 'bl', 'start') + D.t(340, 100, 'V_ph = V_L / √3 = 254 V', 'lb', 'start') + D.t(340, 124, 'I_ph = I_L = 100 A', 'lb', 'start') + D.t(340, 148, 'one winding sees the phase voltage', 'bs', 'start')) +
+    GR('d', WD(T1, T2) + WD(T2, T3) + WD(T3, T1) + L(T1, [170, 22], 'L1') + L(T2, [48, 225], 'L2') + L(T3, [292, 225], 'L3') +
+      D.pa('190,46 190,28', 'c1') + D.t(198, 42, 'I_L', 'bs', 'start') + D.t(98, 118, 'V_ph = V_L', 'lb', 'end') +
+      D.t(340, 70, 'Delta (Δ)', 'bl', 'start') + D.t(340, 100, 'V_ph = V_L = 440 V', 'lb', 'start') + D.t(340, 124, 'I_ph = I_L / √3 = 57.7 A', 'lb', 'start') + D.t(340, 148, 'each line current feeds two windings', 'bs', 'start')) +
+    D.t(340, 190, 'S = √3 · V_L · I_L in both', 'lb', 'start'),
+  keys: { y: ['Star connection', 'Windings from each line to the star point N. Line voltage = √3 × winding voltage; line current = winding current.'], d: ['Delta connection', 'Each winding between two lines. Winding voltage = line voltage; line current = √3 × winding current.'] } }); },
         id: 'lp', icon: '🔱', title: 'Line / phase quantities (star & delta)', desc: 'Relationship between line and phase voltage / current for 3-phase connections.',
         formula: 'Star: V_L = √3·V_ph, I_L = I_ph     Delta: V_L = V_ph, I_L = √3·I_ph     S = √3·V_L·I_L',
         inputs: [{ k: 'c', l: 'Connection', opts: [['y', 'Star (Y)'], ['d', 'Delta (Δ)']], v: 'y' }, { k: 'vl', l: 'Line voltage', u: 'V', v: 440, min: 1 }, { k: 'il', l: 'Line current', u: 'A', v: 100, min: 0 }, { k: 'pf', l: 'Power factor', v: 0.85, min: 0.05, max: 1, step: 0.01 }],

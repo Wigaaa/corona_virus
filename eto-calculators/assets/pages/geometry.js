@@ -10,6 +10,29 @@
     refs: ['Plane & solid geometry'],
     calcs: [
       {
+        fig: () => { const D = ETO.D; const SF = `fill="color-mix(in srgb,var(--accent) 16%,var(--card))" stroke="var(--ink-2)" stroke-width="2.2"`;
+const SN = `fill="none" stroke="var(--ink-2)" stroke-width="2.2"`;
+const DL = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--mut)" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+const DM = (x1, y1, x2, y2, t, tx, ty, a = 'middle') => `<line class="ar" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-start="url(#ah)" marker-end="url(#ah)"/>` + (t ? D.t(tx, ty, t, 'lb', a) : '');
+const GR = (k, inner) => `<g class="shp sh-${k}">` + D.hs(k, inner) + `</g>`;
+const CSS = (id, key, ks) => `<style>#fg-${id} .shp{display:none}` + ks.map(k => `#fg-${id}[data-in-${key}="${k}"] .sh-${k}`).join(',') + `{display:inline}</style>`;
+const NOTE = D.t(20, 258, 'Letters match the input boxes – not to scale', 'bs', 'start');
+
+const sec = (() => { const r = 150, a = 60 * Math.PI / 180; return `M200 210L${200 + r} 210A${r} ${r} 0 0 0 ${200 + r * Math.cos(a)} ${210 - r * Math.sin(a)}Z`; })();
+const hex = Array.from({ length: 6 }, (_, i) => { const a = Math.PI / 6 + i * Math.PI / 3; return `${300 + 95 * Math.cos(a)},${130 + 95 * Math.sin(a)}`; }).join(' ');
+return ETO.fig({ id: 'gar', title: 'The selected 2-D shape and its dimensions', w: 600, h: 270, minw: 400,
+  svg: CSS('gar', 's', ['circle', 'rect', 'tri', 'tri3', 'trap', 'para', 'ell', 'ring', 'sect', 'poly']) +
+    GR('circle', `<circle cx="300" cy="125" r="95" ${SF}/>` + D.dot(300, 125) + `<line x1="300" y1="125" x2="395" y2="125" stroke="var(--ink-2)" stroke-width="2"/>` + D.t(348, 117, 'r', 'lb')) +
+    GR('rect', `<rect x="190" y="50" width="220" height="140" ${SF}/>` + DM(190, 212, 410, 212, 'w', 300, 234) + DM(432, 50, 432, 190, 'h', 444, 125, 'start')) +
+    GR('tri', `<polygon points="170,200 430,200 340,50" ${SF}/>` + DL(340, 50, 340, 200) + D.t(350, 130, 'h', 'lb', 'start') + DM(170, 222, 430, 222, 'w (base)', 300, 244)) +
+    GR('tri3', `<polygon points="170,200 430,200 340,50" ${SF}/>` + D.t(300, 222, 'c', 'lb') + D.t(244, 118, 'a', 'lb') + D.t(398, 118, 'b', 'lb')) +
+    GR('trap', `<polygon points="160,200 440,200 370,70 230,70" ${SF}/>` + D.t(300, 60, 'a', 'lb') + D.t(300, 222, 'b', 'lb') + DL(300, 70, 300, 200) + D.t(310, 140, 'h', 'lb', 'start') + D.t(170, 130, 'legs (sum)', 'bs', 'end')) +
+    GR('para', `<polygon points="160,200 380,200 440,70 220,70" ${SF}/>` + DL(220, 70, 220, 200) + D.t(210, 140, 'h', 'lb', 'end') + D.t(270, 222, 'w', 'lb') + D.t(424, 140, 'slant', 'lb', 'start')) +
+    GR('ell', `<ellipse cx="300" cy="125" rx="160" ry="85" ${SF}/>` + D.dot(300, 125) + `<line x1="300" y1="125" x2="460" y2="125" stroke="var(--ink-2)" stroke-width="2"/><line x1="300" y1="125" x2="300" y2="40" stroke="var(--ink-2)" stroke-width="2"/>` + D.t(380, 117, 'a', 'lb') + D.t(290, 85, 'b', 'lb', 'end')) +
+    GR('ring', `<circle cx="300" cy="125" r="100" ${SF}/><circle cx="300" cy="125" r="55" fill="var(--card)" stroke="var(--ink-2)" stroke-width="2.2"/>` + D.dot(300, 125) + `<line x1="300" y1="125" x2="400" y2="125" stroke="var(--ink-2)" stroke-width="2"/><line x1="300" y1="125" x2="261" y2="86" stroke="var(--ink-2)" stroke-width="2"/>` + D.t(406, 129, 'r (outer)', 'lb', 'start') + D.t(256, 82, 'inner', 'lb', 'end')) +
+    GR('sect', `<path d="${sec}" ${SF}/>` + D.t(280, 228, 'r', 'lb') + `<path d="M240 210A40 40 0 0 0 220 175.4" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/>` + D.t(250, 196, 'angle', 'bs', 'start')) +
+    GR('poly', `<polygon points="${hex}" ${SF}/>` + D.t(300, 244, 'side length (here n = 6)', 'lb')) + NOTE,
+  keys: { circle: ['Circle', 'A = πr², circumference 2πr.'], rect: ['Rectangle', 'A = w·h, perimeter 2(w + h).'], tri: ['Triangle (base, height)', 'A = ½·w·h; h is square to the base.'], tri3: ['Triangle (three sides)', 'Heron: A = √(s(s−a)(s−b)(s−c)), s = half the perimeter.'], trap: ['Trapezoid', 'A = ½(a + b)·h; a and b are the parallel sides.'], para: ['Parallelogram', 'A = w·h (height, not the slant side).'], ell: ['Ellipse', 'A = πab; a and b are the semi-axes.'], ring: ['Ring', 'A = π(R² − r²).'], sect: ['Sector', 'A = πr²·angle / 360.'], poly: ['Regular polygon', 'A = n·s² / (4·tan(180°/n)).'] } }); },
         id: 'area', icon: '⬛', title: 'Area & perimeter (2-D shapes)', desc: 'Pick a shape and enter its dimensions (any consistent unit).',
         formula: 'Circle πr²   Rectangle w·h   Triangle ½b·h   Trapezoid ½(a+b)h   Ellipse πab   Ring π(R²−r²)',
         inputs: [{ k: 's', l: 'Shape', opts: [['circle', 'Circle'], ['rect', 'Rectangle'], ['tri', 'Triangle (base, height)'], ['tri3', 'Triangle (three sides)'], ['trap', 'Trapezoid'], ['para', 'Parallelogram'], ['ell', 'Ellipse'], ['ring', 'Ring / annulus'], ['sect', 'Circular sector'], ['poly', 'Regular polygon']], v: 'circle' },
@@ -37,6 +60,29 @@
         }
       },
       {
+        fig: () => { const D = ETO.D; const SF = `fill="color-mix(in srgb,var(--accent) 16%,var(--card))" stroke="var(--ink-2)" stroke-width="2.2"`;
+const SN = `fill="none" stroke="var(--ink-2)" stroke-width="2.2"`;
+const DL = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--mut)" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+const DM = (x1, y1, x2, y2, t, tx, ty, a = 'middle') => `<line class="ar" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-start="url(#ah)" marker-end="url(#ah)"/>` + (t ? D.t(tx, ty, t, 'lb', a) : '');
+const GR = (k, inner) => `<g class="shp sh-${k}">` + D.hs(k, inner) + `</g>`;
+const CSS = (id, key, ks) => `<style>#fg-${id} .shp{display:none}` + ks.map(k => `#fg-${id}[data-in-${key}="${k}"] .sh-${k}`).join(',') + `{display:inline}</style>`;
+const NOTE = D.t(20, 258, 'Letters match the input boxes – not to scale', 'bs', 'start');
+
+const E = (cx, cy, rx, ry, back) => back ? `<path d="M${cx - rx} ${cy}A${rx} ${ry} 0 0 1 ${cx + rx} ${cy}" fill="none" stroke="var(--ink-2)" stroke-width="1.6" stroke-dasharray="5 4"/><path d="M${cx - rx} ${cy}A${rx} ${ry} 0 0 0 ${cx + rx} ${cy}" fill="none" stroke="var(--ink-2)" stroke-width="2.2"/>` : `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" ${SF}/>`;
+const side = (x1, y1, x2, y2, x3, y3, x4, y4) => `<polygon points="${x1},${y1} ${x2},${y2} ${x3},${y3} ${x4},${y4}" fill="color-mix(in srgb,var(--accent) 10%,var(--card))" stroke="none"/><line x1="${x1}" y1="${y1}" x2="${x4}" y2="${y4}" stroke="var(--ink-2)" stroke-width="2.2"/><line x1="${x2}" y1="${y2}" x2="${x3}" y2="${y3}" stroke="var(--ink-2)" stroke-width="2.2"/>`;
+const R = (x1, y, x2, t) => `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="var(--ink-2)" stroke-width="1.8"/>` + D.dot(x1, y) + D.t((x1 + x2) / 2, y - 6, t, 'lb');
+return ETO.fig({ id: 'gvo', title: 'The selected solid and its dimensions', w: 600, h: 270, minw: 400,
+  svg: CSS('gvo', 's', ['cyl', 'cone', 'sph', 'hem', 'box', 'fru', 'pyr', 'tor', 'pipe']) +
+    GR('cyl', side(220, 60, 380, 60, 380, 210, 220, 210) + E(300, 210, 80, 20, 1) + E(300, 60, 80, 20) + R(300, 60, 380, 'r') + DM(410, 60, 410, 210, 'h', 420, 140, 'start')) +
+    GR('cone', `<polygon points="300,40 210,210 390,210" fill="color-mix(in srgb,var(--accent) 10%,var(--card))" stroke="none"/><line x1="300" y1="40" x2="210" y2="210" stroke="var(--ink-2)" stroke-width="2.2"/><line x1="300" y1="40" x2="390" y2="210" stroke="var(--ink-2)" stroke-width="2.2"/>` + E(300, 210, 90, 22, 1) + DL(300, 40, 300, 210) + R(300, 210, 390, 'r') + D.t(292, 130, 'h', 'lb', 'end')) +
+    GR('sph', `<circle cx="300" cy="125" r="95" ${SF}/>` + `<path d="M205 125A95 24 0 0 0 395 125" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><path d="M205 125A95 24 0 0 1 395 125" fill="none" stroke="var(--mut)" stroke-width="1.4" stroke-dasharray="5 4"/>` + R(300, 125, 395, 'r')) +
+    GR('hem', `<path d="M205 190A95 95 0 0 1 395 190" ${SF}/>` + E(300, 190, 95, 24, 1) + R(300, 190, 395, 'r')) +
+    GR('box', `<polygon points="190,90 370,90 370,210 190,210" ${SF}/><polygon points="190,90 240,50 420,50 370,90" ${SF}/><polygon points="370,90 420,50 420,170 370,210" ${SF}/>` + D.t(280, 230, 'l', 'lb') + D.t(408, 200, 'w', 'lb', 'start') + D.t(178, 155, 'h', 'lb', 'end')) +
+    GR('fru', side(250, 70, 350, 70, 400, 210, 200, 210) + E(300, 210, 100, 24, 1) + E(300, 70, 50, 13) + R(300, 70, 350, 'r₂') + R(300, 210, 400, 'r₁') + DM(430, 70, 430, 210, 'h', 440, 140, 'start')) +
+    GR('pyr', `<polygon points="210,200 330,220 400,180 280,165" fill="color-mix(in srgb,var(--accent) 10%,var(--card))" stroke="var(--ink-2)" stroke-width="1.6" stroke-dasharray="5 4"/><polygon points="305,40 210,200 330,220" ${SF}/><polygon points="305,40 330,220 400,180" ${SF}/>` + DL(305, 40, 305, 192) + D.t(296, 120, 'h', 'lb', 'end') + D.t(268, 232, 'a', 'lb')) +
+    GR('tor', `<ellipse cx="300" cy="130" rx="170" ry="70" ${SF}/><ellipse cx="300" cy="130" rx="70" ry="24" fill="var(--card)" stroke="var(--ink-2)" stroke-width="2.2"/>` + D.dot(300, 130) + `<line x1="300" y1="130" x2="420" y2="130" stroke="var(--ink-2)" stroke-width="1.8"/>` + D.t(376, 150, 'R (centre to tube)', 'bs', 'start') + DM(420, 182, 470, 182, '', 0, 0) + D.t(445, 204, 'tube r', 'lb')) +
+    GR('pipe', side(220, 60, 380, 60, 380, 210, 220, 210) + E(300, 210, 80, 20, 1) + E(300, 60, 80, 20) + `<ellipse cx="300" cy="60" rx="56" ry="14" fill="var(--card)" stroke="var(--ink-2)" stroke-width="2"/>` + R(300, 60, 380, '') + D.t(392, 50, 'r (outer)', 'lb', 'start') + D.t(300, 92, 'inner radius', 'bs') + DM(410, 60, 410, 210, 'h', 420, 140, 'start')) + NOTE,
+  keys: { cyl: ['Cylinder', 'V = πr²h.'], cone: ['Cone', 'V = ⅓πr²h.'], sph: ['Sphere', 'V = 4/3·πr³.'], hem: ['Hemisphere', 'V = 2/3·πr³.'], box: ['Box', 'V = l·w·h.'], fru: ['Cone frustum', 'V = ⅓πh(r₁² + r₁r₂ + r₂²).'], pyr: ['Square pyramid', 'V = ⅓·a²·h.'], tor: ['Torus', 'V = 2π²·R·r²; enter r as the radius and R as the large radius.'], pipe: ['Pipe wall', 'V = π(r² − inner²)·h.'] } }); },
         id: 'vol', icon: '🧊', title: 'Volume & surface area (solids)', desc: 'Cylinder, cone, sphere, box, pipe wall and more. Results in the cube of your input unit; litres shown for metre inputs.',
         formula: 'Cylinder πr²h   Cone ⅓πr²h   Sphere 4/3πr³   Frustum ⅓πh(r₁²+r₁r₂+r₂²)   Torus 2π²Rr²',
         inputs: [{ k: 's', l: 'Solid', opts: [['cyl', 'Cylinder'], ['cone', 'Cone'], ['sph', 'Sphere'], ['hem', 'Hemisphere'], ['box', 'Rectangular box'], ['fru', 'Cone frustum'], ['pyr', 'Square pyramid'], ['tor', 'Torus'], ['pipe', 'Hollow cylinder (pipe)']], v: 'cyl' },
@@ -65,6 +111,24 @@
         run: v => { const r = v.g === 'd' ? v.x / 2 : v.g === 'r' ? v.x : v.g === 'c' ? v.x / (2 * PI) : Math.sqrt(v.x / PI); return { results: [R('Diameter', 2 * r, '', 'auto', null, true), R('Radius', r, '', 'auto'), R('Circumference', 2 * PI * r, '', 'auto'), R('Area', PI * r * r, '', 'auto')] }; }
       },
       {
+        fig: () => { const D = ETO.D; const SF = `fill="color-mix(in srgb,var(--accent) 16%,var(--card))" stroke="var(--ink-2)" stroke-width="2.2"`;
+const SN = `fill="none" stroke="var(--ink-2)" stroke-width="2.2"`;
+const DL = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--mut)" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+const DM = (x1, y1, x2, y2, t, tx, ty, a = 'middle') => `<line class="ar" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-start="url(#ah)" marker-end="url(#ah)"/>` + (t ? D.t(tx, ty, t, 'lb', a) : '');
+const GR = (k, inner) => `<g class="shp sh-${k}">` + D.hs(k, inner) + `</g>`;
+const CSS = (id, key, ks) => `<style>#fg-${id} .shp{display:none}` + ks.map(k => `#fg-${id}[data-in-${key}="${k}"] .sh-${k}`).join(',') + `{display:inline}</style>`;
+const NOTE = D.t(20, 258, 'Letters match the input boxes – not to scale', 'bs', 'start');
+
+const cx = 200, cy = 160, r = 115, a1 = 40 * Math.PI / 180, a2 = 140 * Math.PI / 180, p1 = [cx + r * Math.cos(a1), cy - r * Math.sin(a1)], p2 = [cx + r * Math.cos(a2), cy - r * Math.sin(a2)];
+return ETO.fig({ id: 'gsg', title: 'Circle segment – chord, arc, segment height and central angle', w: 600, h: 290, minw: 420,
+  svg: `<circle cx="${cx}" cy="${cy}" r="${r}" ${SN}/>` + D.hs('sg', `<path d="M${p2[0]} ${p2[1]}A${r} ${r} 0 0 1 ${p1[0]} ${p1[1]}Z" fill="#f59e0b" opacity=".35"/>`) +
+    D.hs('ch', `<line x1="${p2[0]}" y1="${p2[1]}" x2="${p1[0]}" y2="${p1[1]}" stroke="var(--ink-2)" stroke-width="2.6"/>`) + D.t(cx, p1[1] + 18, 'chord', 'lb') +
+    D.hs('arc', `<path d="M${p2[0]} ${p2[1]}A${r} ${r} 0 0 1 ${p1[0]} ${p1[1]}" fill="none" stroke="#dc2626" stroke-width="3"/>`) + D.t(cx, cy - r - 10, 'arc', 'lb') +
+    `<line x1="${cx}" y1="${cy}" x2="${p1[0]}" y2="${p1[1]}" stroke="var(--ink-2)" stroke-width="1.8"/><line x1="${cx}" y1="${cy}" x2="${p2[0]}" y2="${p2[1]}" stroke="var(--ink-2)" stroke-width="1.8"/>` + D.dot(cx, cy) + D.t(cx + 72, cy - 34, 'r', 'lb') +
+    D.hs('th', `<path d="M${cx + 30 * Math.cos(a1)} ${cy - 30 * Math.sin(a1)}A30 30 0 0 0 ${cx + 30 * Math.cos(a2)} ${cy - 30 * Math.sin(a2)}" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/>`) + D.t(cx, cy - 38, 'θ', 'lb') +
+    D.hs('ht', DM(cx + 4, p1[1], cx + 4, cy - r, '', 0, 0)) + D.t(cx + 12, (p1[1] + cy - r) / 2 + 4, 'h', 'lb', 'start') +
+    D.t(360, 80, 'chord = 2r·sin(θ/2)', 'lb', 'start') + D.t(360, 104, 'arc = r·θ (θ in radians)', 'lb', 'start') + D.t(360, 128, 'h = r·(1 − cos(θ/2))', 'lb', 'start') + D.t(360, 152, 'segment = r²(θ − sin θ)/2', 'lb', 'start') + D.t(360, 182, 'Drawn with θ = 100°', 'bs', 'start'),
+  keys: { sg: ['Segment', 'The area between the chord and the arc (shaded).'], ch: ['Chord', 'Straight line joining the ends of the arc.'], arc: ['Arc', 'The curved edge; length r·θ.'], th: ['Central angle θ', 'Angle at the centre between the two radii.'], ht: ['Segment height (sagitta)', 'From the middle of the chord to the arc.'] } }); },
         id: 'seg', icon: '🌙', title: 'Circle segment, chord & arc', desc: 'Chord length, arc length and segment area from the radius and one more value.',
         formula: 'chord = 2r·sin(θ/2)    arc = rθ    segment area = r²(θ − sinθ)/2',
         inputs: [{ k: 'r', l: 'Radius', v: 10, min: 0.0001 }, { k: 'by', l: 'Second value is', opts: [['ang', 'Central angle (°)'], ['ch', 'Chord length'], ['ht', 'Segment height (sagitta)']], v: 'ang' }, { k: 'x', l: 'Value', v: 60, min: 0.0001 }],
@@ -76,6 +140,23 @@
         }
       },
       {
+        fig: () => { const D = ETO.D; const SF = `fill="color-mix(in srgb,var(--accent) 16%,var(--card))" stroke="var(--ink-2)" stroke-width="2.2"`;
+const SN = `fill="none" stroke="var(--ink-2)" stroke-width="2.2"`;
+const DL = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--mut)" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+const DM = (x1, y1, x2, y2, t, tx, ty, a = 'middle') => `<line class="ar" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-start="url(#ah)" marker-end="url(#ah)"/>` + (t ? D.t(tx, ty, t, 'lb', a) : '');
+const GR = (k, inner) => `<g class="shp sh-${k}">` + D.hs(k, inner) + `</g>`;
+const CSS = (id, key, ks) => `<style>#fg-${id} .shp{display:none}` + ks.map(k => `#fg-${id}[data-in-${key}="${k}"] .sh-${k}`).join(',') + `{display:inline}</style>`;
+const NOTE = D.t(20, 258, 'Letters match the input boxes – not to scale', 'bs', 'start');
+
+const r = 90, cx = 150, cy = 150, hp = r * 2 * 0.9 / 2.4, yl = cy + r - hp, hw = Math.sqrt(r * r - (yl - cy) ** 2);
+const x = (r - hp) / r, fr = (Math.acos(x) - x * Math.sqrt(1 - x * x)) / Math.PI;
+const seg = `M${cx - hw} ${yl}A${r} ${r} 0 0 0 ${cx + hw} ${yl}Z`;
+return ETO.fig({ id: 'ght', title: 'Horizontal cylindrical tank – end view drawn to the defaults (Ø 2.4 m, sounding 0.9 m)', w: 600, h: 285, minw: 420,
+  svg: D.t(150, 18, 'END VIEW', 'zn') + D.hs('liq', `<path d="${seg}" fill="#2563eb" opacity=".3"/><line x1="${cx - hw}" y1="${yl}" x2="${cx + hw}" y2="${yl}" stroke="#2563eb" stroke-width="2"/>`) + `<circle cx="${cx}" cy="${cy}" r="${r}" ${SN}/>` +
+    DM(cx + r + 18, yl, cx + r + 18, cy + r, 'h', cx + r + 26, (yl + cy + r) / 2 + 4, 'start') + DM(cx - r, cy - r - 12, cx + r, cy - r - 12, 'D', cx, cy - r - 18) +
+    D.t(420, 18, 'SIDE VIEW', 'zn') + `<rect x="310" y="60" width="220" height="180" rx="10" ${SN}/>` + `<rect x="311" y="${yl}" width="218" height="${cy + r - yl - 1}" fill="#2563eb" opacity=".3"/>` + DM(310, 256, 530, 256, 'L (flat ends)', 420, 276) +
+    D.t(420, 110, 'volume ≈ ' + (fr * 100).toFixed(1) + ' % full', 'lb') + D.t(420, 128, 'at 37.5 % of the height', 'bs'),
+  keys: { liq: ['Liquid', 'At 0.9 m in a 2.4 m tank: 37.5 % of the height but only ' + (fr * 100).toFixed(1) + ' % of the volume – the tank is narrow at the bottom, so volume is not proportional to the sounding.'] } }); },
         id: 'hcyl', icon: '🛢️', title: 'Horizontal cylindrical tank – partial volume', desc: 'Volume at a measured liquid level (sounding), or the level for a given fill percentage. Flat ends assumed.',
         formula: 'V = L·[r²·acos((r−h)/r) − (r−h)·√(2rh − h²)]',
         inputs: [{ k: 'm', l: 'Calculate', opts: [['v', 'Volume from liquid height'], ['h', 'Height from fill %']], v: 'v' }, { k: 'dia', l: 'Tank diameter', u: 'm', v: 2.4, min: 0.01 }, { k: 'len', l: 'Tank length', u: 'm', v: 6, min: 0.01 }, { k: 'h', l: 'Liquid height', u: 'm', v: 0.9, min: 0, show: v => v.m === 'v' }, { k: 'p', l: 'Fill', u: '%', v: 40, min: 0, max: 100, show: v => v.m === 'h' }],
@@ -87,6 +168,20 @@
         }
       },
       {
+        fig: () => { const D = ETO.D; const SF = `fill="color-mix(in srgb,var(--accent) 16%,var(--card))" stroke="var(--ink-2)" stroke-width="2.2"`;
+const SN = `fill="none" stroke="var(--ink-2)" stroke-width="2.2"`;
+const DL = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--mut)" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+const DM = (x1, y1, x2, y2, t, tx, ty, a = 'middle') => `<line class="ar" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-start="url(#ah)" marker-end="url(#ah)"/>` + (t ? D.t(tx, ty, t, 'lb', a) : '');
+const GR = (k, inner) => `<g class="shp sh-${k}">` + D.hs(k, inner) + `</g>`;
+const CSS = (id, key, ks) => `<style>#fg-${id} .shp{display:none}` + ks.map(k => `#fg-${id}[data-in-${key}="${k}"] .sh-${k}`).join(',') + `{display:inline}</style>`;
+const NOTE = D.t(20, 258, 'Letters match the input boxes – not to scale', 'bs', 'start');
+
+return ETO.fig({ id: 'gvt', title: 'Upright tank – the selected shape', w: 600, h: 270, minw: 400,
+  svg: CSS('gvt', 't', ['c', 'b']) +
+    GR('c', `<rect x="220" y="50" width="160" height="170" fill="none" stroke="none"/><path d="M220 50V210A80 18 0 0 0 380 210V50" ${SN}/><rect x="221" y="116" width="158" height="94" fill="#2563eb" opacity=".25"/><ellipse cx="300" cy="116" rx="80" ry="18" fill="#2563eb" opacity=".25" stroke="#2563eb" stroke-width="1.6"/><ellipse cx="300" cy="50" rx="80" ry="18" ${SN}/>` + DM(220, 24, 380, 24, 'D', 300, 18)) +
+    GR('b', `<polygon points="200,70 360,70 360,220 200,220" ${SN}/><polygon points="200,70 250,40 410,40 360,70" ${SN}/><polygon points="360,70 410,40 410,190 360,220" ${SN}/><polygon points="201,130 359,130 359,219 201,219" fill="#2563eb" opacity=".25"/><polygon points="360,130 409,100 409,189 360,219" fill="#2563eb" opacity=".18"/>` + D.t(280, 240, 'L', 'lb') + D.t(396, 222, 'W', 'lb', 'start')) +
+    DM(160, 50, 160, 220, 'H', 150, 140, 'end') + DM(450, 125, 450, 220, 'h (liquid)', 460, 178, 'start') + D.t(20, 258, 'Letters match the input boxes – not to scale', 'bs', 'start'),
+  keys: { c: ['Vertical cylinder', 'V = π(D/2)²·h.'], b: ['Box tank', 'V = L·W·h.'] } }); },
         id: 'vtank', icon: '🗄️', title: 'Vertical cylindrical & rectangular tank', desc: 'Contents and fill level of upright round tanks or box tanks.',
         formula: 'Cylinder: V = π(D/2)²·h     Box: V = L·W·h',
         inputs: [{ k: 't', l: 'Tank shape', opts: [['c', 'Vertical cylinder'], ['b', 'Rectangular box']], v: 'c' }, { k: 'dia', l: 'Diameter', u: 'm', v: 3, min: 0.01, show: v => v.t === 'c' }, { k: 'l', l: 'Length', u: 'm', v: 4, min: 0.01, show: v => v.t === 'b' }, { k: 'w', l: 'Width', u: 'm', v: 3, min: 0.01, show: v => v.t === 'b' }, { k: 'H', l: 'Tank height', u: 'm', v: 4, min: 0.01 }, { k: 'h', l: 'Liquid height', u: 'm', v: 2.5, min: 0 }, { k: 'd', l: 'Liquid density (for mass)', u: 'kg/L', v: 0.85, min: 0.1, step: 0.01 }],

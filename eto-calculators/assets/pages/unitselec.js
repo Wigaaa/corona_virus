@@ -33,6 +33,29 @@
       },
       U({ id: 'kcmil', icon: '📎', title: 'kcmil / MCM ↔ mm²', v: 500, from: 'kcmil', to: 'mm2', units: [['mm2', 'mm²', 1], ['kcmil', 'kcmil (MCM)', 0.5067075], ['cmil', 'circular mil', 0.0005067075]] }),
       {
+        fig: () => { const D = ETO.D; const SF = `fill="color-mix(in srgb,var(--accent) 16%,var(--card))" stroke="var(--ink-2)" stroke-width="2.2"`;
+const SN = `fill="none" stroke="var(--ink-2)" stroke-width="2.2"`;
+const DL = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--mut)" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+const DM = (x1, y1, x2, y2, t, tx, ty, a = 'middle') => `<line class="ar" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-start="url(#ah)" marker-end="url(#ah)"/>` + (t ? D.t(tx, ty, t, 'lb', a) : '');
+const GR = (k, inner) => `<g class="shp sh-${k}">` + D.hs(k, inner) + `</g>`;
+const CSS = (id, key, ks) => `<style>#fg-${id} .shp{display:none}` + ks.map(k => `#fg-${id}[data-in-${key}="${k}"] .sh-${k}`).join(',') + `{display:inline}</style>`;
+const NOTE = D.t(20, 258, 'Letters match the input boxes – not to scale', 'bs', 'start');
+
+const X0 = 60, W = 400, Y0 = 135, A = 90;
+const path = f => { let s = ''; for (let k = 0; k <= 200; k++) { const t = k / 200; s += `${X0 + t * W},${Y0 - A * f(t)} `; } return s; };
+const sine = t => Math.sin(2 * Math.PI * t), sq = t => (t < 0.5 ? 1 : -1), tri = t => (t < 0.25 ? 4 * t : t < 0.75 ? 2 - 4 * t : 4 * t - 4);
+const W1 = (k, f, rms, avg, pk) => GR(k, `<polyline points="${path(f)}" fill="none" stroke="#2563eb" stroke-width="3"/>` +
+  `<line x1="${X0}" y1="${Y0 - A * rms}" x2="${X0 + W}" y2="${Y0 - A * rms}" stroke="#16a34a" stroke-width="2" stroke-dasharray="7 5"/>` + `<line x1="${X0}" y1="${Y0 - A * avg}" x2="${X0 + W}" y2="${Y0 - A * avg}" stroke="#d97706" stroke-width="2" stroke-dasharray="3 4"/>` +
+  (rms === 1 ? D.t(X0 + W + 8, Y0 - A + 18, 'peak = RMS =', 'lb', 'start') + D.t(X0 + W + 8, Y0 - A + 36, 'avg = 440 V', 'lb', 'start') :
+  D.t(X0 + W + 8, Y0 - A * rms - 2, 'RMS 440 V', 'lb', 'start') + D.t(X0 + W + 8, Y0 - A * avg + 14, 'avg ' + (440 * avg / rms).toFixed(1) + ' V', 'lb', 'start') +
+  D.t(X0 + W + 8, Y0 - A - 6, 'peak ' + (440 / rms).toFixed(1) + ' V', 'lb', 'start')) + D.t(X0 + W + 8, 250, 'pk-pk ' + (880 / rms).toFixed(1) + ' V', 'bs', 'start'));
+return ETO.fig({ id: 'gwv', title: 'Waveform values for the selected shape – 440 V RMS (calculator default)', w: 600, h: 270, minw: 420,
+  svg: CSS('gwv', 'w', ['sine', 'sq', 'tri']) + `<polyline class="ax" points="${X0},30 ${X0},240"/><line x1="${X0}" y1="${Y0}" x2="${X0 + W}" y2="${Y0}" stroke="var(--ink-2)" stroke-width="1.4"/>` +
+    `<line x1="${X0 - 8}" y1="${Y0 - A}" x2="${X0 + W}" y2="${Y0 - A}" stroke="var(--mut)" stroke-width="1"/>` + `<line x1="${X0 - 8}" y1="${Y0 + A}" x2="${X0 + W}" y2="${Y0 + A}" stroke="var(--mut)" stroke-width="1"/>` +
+    `<line class="ar" x1="${X0 - 22}" y1="${Y0 - A}" x2="${X0 - 22}" y2="${Y0 + A}" marker-start="url(#ah)" marker-end="url(#ah)"/>` + D.t(X0 - 28, Y0 + 4, 'pk-pk', 'bs', 'end') +
+    W1('sine', sine, Math.SQRT1_2, 2 / Math.PI, 1) + W1('sq', sq, 1, 1, 1) + W1('tri', tri, 1 / Math.sqrt(3), 0.5, 1) +
+    D.t(X0 + W, 262, 'one cycle', 'bs', 'end'),
+  keys: { sine: ['Sine', 'RMS = peak / √2, average (rectified) = 2·peak / π.'], sq: ['Square', 'RMS = average = peak.'], tri: ['Triangle', 'RMS = peak / √3, average = peak / 2.'] } }); },
         id: 'wave', icon: '🌊', title: 'Waveform values (RMS / peak / average)', desc: 'Convert between peak, RMS, average and peak-to-peak for standard waveforms.',
         formula: 'Sine: Vrms = Vpk/√2, Vavg = 2·Vpk/π, Vpp = 2·Vpk     Square: Vrms = Vpk     Triangle: Vrms = Vpk/√3',
         inputs: [{ k: 'w', l: 'Waveform', opts: [['sine', 'Sine'], ['sq', 'Square'], ['tri', 'Triangle']], v: 'sine' }, { k: 'x', l: 'Value', v: 440, min: 0 }, { k: 'q', l: 'This value is the…', opts: [['rms', 'RMS'], ['pk', 'Peak'], ['pp', 'Peak-to-peak'], ['avg', 'Average (rectified)']], v: 'rms' }],

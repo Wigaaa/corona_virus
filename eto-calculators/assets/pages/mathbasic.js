@@ -78,6 +78,21 @@
         }
       },
       {
+        fig: () => { const D = ETO.D; const SF = `fill="color-mix(in srgb,var(--accent) 16%,var(--card))" stroke="var(--ink-2)" stroke-width="2.2"`;
+const SN = `fill="none" stroke="var(--ink-2)" stroke-width="2.2"`;
+const DL = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--mut)" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+const DM = (x1, y1, x2, y2, t, tx, ty, a = 'middle') => `<line class="ar" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-start="url(#ah)" marker-end="url(#ah)"/>` + (t ? D.t(tx, ty, t, 'lb', a) : '');
+const GR = (k, inner) => `<g class="shp sh-${k}">` + D.hs(k, inner) + `</g>`;
+const CSS = (id, key, ks) => `<style>#fg-${id} .shp{display:none}` + ks.map(k => `#fg-${id}[data-in-${key}="${k}"] .sh-${k}`).join(',') + `{display:inline}</style>`;
+const NOTE = D.t(20, 258, 'Letters match the input boxes – not to scale', 'bs', 'start');
+
+const A = [80, 220], C = [320, 220], B = [320, 40];
+return ETO.fig({ id: 'grt', title: 'Right-angled triangle – sides named from angle A (drawn 3-4-5)', w: 600, h: 260, minw: 400,
+  svg: `<polygon points="${A} ${C} ${B}" ${SF}/>` + `<path d="M${C[0] - 16} ${C[1]}v-16h16" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/>` +
+    `<path d="M${A[0] + 44} ${A[1]}A44 44 0 0 0 ${A[0] + 44 * 0.8} ${A[1] - 44 * 0.6}" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/>` + D.t(A[0] + 54, A[1] - 10, 'A', 'lb', 'start') + D.t(B[0] - 12, B[1] + 40, 'B', 'lb', 'end') +
+    D.hs('a', D.t(334, 134, 'a (opposite A)', 'lb', 'start')) + D.hs('b', D.t(200, 242, 'b (adjacent A)', 'lb')) + D.hs('c', D.t(180, 118, 'c (hypotenuse)', 'lb', 'end')) +
+    D.t(430, 70, 'c² = a² + b²', 'lb', 'start') + D.t(430, 94, 'sin A = a / c', 'lb', 'start') + D.t(430, 118, 'cos A = b / c', 'lb', 'start') + D.t(430, 142, 'tan A = a / b', 'lb', 'start') + D.t(430, 166, 'A + B = 90°', 'lb', 'start'),
+  keys: { a: ['Side a', 'Opposite angle A.'], b: ['Side b', 'Next to angle A (not the hypotenuse).'], c: ['Hypotenuse c', 'Opposite the right angle – always the longest side.'] } }); },
         id: 'rtri', icon: '📐', title: 'Right-angled triangle', desc: 'Solve a right triangle from any two known values (sides a, b opposite/adjacent to angle A, hypotenuse c).',
         formula: 'c² = a² + b²     sin A = a/c     cos A = b/c     tan A = a/b',
         inputs: [{ k: 'm', l: 'Known', opts: [['ab', 'Legs a and b'], ['ac', 'Leg a and hypotenuse c'], ['aA', 'Leg a and angle A'], ['bA', 'Leg b and angle A'], ['cA', 'Hypotenuse c and angle A']], v: 'ab' },
@@ -91,6 +106,21 @@
         }
       },
       {
+        fig: () => { const D = ETO.D; const SF = `fill="color-mix(in srgb,var(--accent) 16%,var(--card))" stroke="var(--ink-2)" stroke-width="2.2"`;
+const SN = `fill="none" stroke="var(--ink-2)" stroke-width="2.2"`;
+const DL = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--mut)" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+const DM = (x1, y1, x2, y2, t, tx, ty, a = 'middle') => `<line class="ar" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-start="url(#ah)" marker-end="url(#ah)"/>` + (t ? D.t(tx, ty, t, 'lb', a) : '');
+const GR = (k, inner) => `<g class="shp sh-${k}">` + D.hs(k, inner) + `</g>`;
+const CSS = (id, key, ks) => `<style>#fg-${id} .shp{display:none}` + ks.map(k => `#fg-${id}[data-in-${key}="${k}"] .sh-${k}`).join(',') + `{display:inline}</style>`;
+const NOTE = D.t(20, 258, 'Letters match the input boxes – not to scale', 'bs', 'start');
+
+const a = 7, b = 8, c = 9, k = 30, cA = (b * b + c * c - a * a) / (2 * b * c), sA = Math.sqrt(1 - cA * cA), A = [100, 230], B = [100 + c * k, 230], C = [100 + b * k * cA, 230 - b * k * sA];
+const mid = (p, q, dx, dy) => [(p[0] + q[0]) / 2 + dx, (p[1] + q[1]) / 2 + dy];
+const m1 = mid(B, C, 14, 0), m2 = mid(A, C, -14, 0), m3 = mid(A, B, 0, 20);
+return ETO.fig({ id: 'gt3', title: 'Any triangle – each side is named after the opposite angle (drawn 7-8-9)', w: 600, h: 260, minw: 400,
+  svg: `<polygon points="${A} ${B} ${C}" ${SF}/>` + D.t(A[0] - 10, A[1] + 4, 'A', 'bl', 'end') + D.t(B[0] + 10, B[1] + 4, 'B', 'bl', 'start') + D.t(C[0], C[1] - 10, 'C', 'bl') +
+    D.t(m1[0], m1[1], 'a', 'lb', 'start') + D.t(m2[0], m2[1], 'b', 'lb', 'end') + D.t(m3[0], m3[1], 'c', 'lb') +
+    D.t(430, 80, 'a / sin A = b / sin B', 'lb', 'start') + D.t(450, 100, '= c / sin C', 'lb', 'start') + D.t(430, 130, 'c² = a² + b² − 2ab·cos C', 'lb', 'start') + D.t(430, 160, 'Area = ½·a·b·sin C', 'lb', 'start') + D.t(430, 190, 'A + B + C = 180°', 'lb', 'start') } ); },
         id: 'tri3', icon: '🔺', title: 'Any triangle (sine & cosine rule)', desc: 'Solve oblique triangles from three sides (SSS), two sides + included angle (SAS) or two angles + side (ASA).',
         formula: 'c² = a² + b² − 2ab·cos C     a/sin A = b/sin B = c/sin C     Area = ½ab·sin C',
         inputs: [{ k: 'm', l: 'Known', opts: [['sss', 'Three sides (SSS)'], ['sas', 'Sides a, b and included angle C (SAS)'], ['asa', 'Angles A, B and side c (ASA)']], v: 'sss' },
