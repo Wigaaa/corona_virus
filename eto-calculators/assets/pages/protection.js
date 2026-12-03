@@ -62,6 +62,33 @@
         }
       },
       {
+        fig: () => { const D = ETO.D; const RA = pts => `<polyline class="ar" style="stroke:#dc2626;color:#dc2626" points="${pts}" marker-end="url(#ah)"/>`;
+const RZ = (x, y1, y2, c = '#dc2626') => `<polyline points="${x},${y1} ${x},${y1 + 40} ${x - 12},${y1 + 50} ${x + 12},${y1 + 62} ${x - 12},${y1 + 74} ${x + 12},${y1 + 86} ${x},${y1 + 96} ${x},${y2}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>`;
+const HALO = (x, y1, y2) => `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="var(--card)" stroke-width="9"/>`;
+const CAP = (x, yl, yp, yh, k) => D.hs(k, D.w(`${x},${yl} ${x},${yp}`) + `<line x1="${x - 16}" y1="${yp}" x2="${x + 16}" y2="${yp}" stroke="var(--ink-2)" stroke-width="3"/><line x1="${x - 16}" y1="${yp + 10}" x2="${x + 16}" y2="${yp + 10}" stroke="var(--ink-2)" stroke-width="3"/>` + D.w(`${x},${yp + 10} ${x},${yh}`)) + D.t(x + 22, yp + 9, 'C', 'lb', 'start');
+const FP = pts => `<polyline class="w fp" points="${pts}"/>`;
+
+return ETO.fig({ id: 'ctn', title: 'Earth-fault loop in a TN system – the path that must carry enough current to trip', w: 860, h: 300, minw: 640,
+  svg: D.box(20, 60, 130, 120, 'Source', 'transformer – Ze', 'src') +
+    D.w('150,90 200,90') + D.hbrk(200, 250, 90, 'cb', 'cb') + D.t(225, 68, 'MCCB / fuse', 'bs') + D.w('250,90 370,90') +
+    D.hs('r1', `<rect class="sym" x="370" y="82" width="60" height="16" rx="3"/>`) + D.t(400, 72, 'R1 – phase conductor', 'lb') + D.w('430,90 645,90') +
+    D.box(620, 50, 170, 150, 'Load', 'metal frame', 'ld') +
+    `<g data-v="f">` + RZ(645, 90, 200) + `</g><g data-v="o">` + RZ(645, 90, 200, 'var(--mut)') + `</g>` + D.t(657, 82, 'earth fault', 'warn', 'start') +
+    D.dot(705, 200) + D.w('705,200 705,240 430,240') + D.hs('r2', `<rect class="sym" x="370" y="232" width="60" height="16" rx="3"/>`) + D.t(400, 266, 'R2 – protective conductor (PE)', 'lb') +
+    D.w('370,240 85,240 85,180') + D.dot(85, 240) + `<path class="w" d="M85 240v12M75 252h20M79 256h12M83 260h4"/>` + D.t(98, 262, 'star point earthed', 'bs', 'start') +
+    `<g data-v="f">` + FP('150,90 370,90') + FP('430,90 620,90') + FP('705,200 705,240 430,240') + FP('370,240 85,240 85,180') +
+      RA('290,80 330,80') + RA('560,250 520,250') + RA('250,250 210,250') + RA('73,215 73,195') +
+      D.t(430, 292, 'Zs = Ze + R1 + R2   →   Ief = U0 / Zs   must be ≥ Ia', 'lb') + `</g>` +
+    `<g data-v="o">` + D.t(430, 292, 'Ief ≥ Ia → the device opens in time and the frame is no longer live', 'lb') + `</g>`,
+  steps: [
+    { t: 'Earth fault', d: 'The phase touches the metal frame. Current flows round the loop: source → phase conductor (R1) → fault → protective conductor (R2) → back to the earthed star point. The loop impedance Zs = Ze + R1 + R2 sets the current Ief = U0 / Zs.', show: ['f'] },
+    { t: 'Disconnection', d: 'If Ief is at least Ia (the current that operates the device within the required time, e.g. the MCCB instantaneous setting or the fuse current for 0.4 s / 5 s) the device opens and the frame is no longer live. If Ief is lower, the frame stays live for too long – larger earth conductor, shorter cable, or an earth-fault relay / RCD.', show: ['o'], open: ['cb'] }],
+  keys: {
+    src: ['Source and Ze', 'Supply transformer or generator with the star point earthed (TN). Ze is the loop impedance up to the origin of the circuit; the neutral conductor is not drawn.'],
+    cb: ['Protective device', 'MCCB or fuse. Ia is the current that makes it operate within the required disconnection time.'],
+    r1: ['R1 – phase conductor', 'Resistance of the phase conductor from the device to the fault (the calculator uses copper at 70 °C).'],
+    r2: ['R2 – protective conductor', 'Resistance of the earth / PE conductor back to the source. A small PE conductor raises Zs and lowers the fault current.'],
+    ld: ['Load frame', 'Exposed conductive part, bonded to PE. During the fault it rises to a dangerous touch voltage until the device opens.'] } }); },
         id: 'eftn', icon: '⏚', title: 'Earth-fault loop (TN) disconnection', desc: 'Is the earth-fault current large enough to trip the protective device within the required time?',
         formula: 'Zs = Ze + (R1 + R2)    Ief = U0 / Zs    Ief ≥ Ia',
         inputs: [
@@ -154,6 +181,25 @@
         }
       },
       {
+        fig: () => { const D = ETO.D; return ETO.fig({ id: 'cct', title: 'Protection CT burden – the leads are part of the load on the CT', w: 860, h: 290, minw: 640,
+  svg: D.hs('pri', `<line class="bus" x1="110" y1="20" x2="110" y2="270"/>`) + D.arrow(84, 40, 84, 84) + D.t(76, 66, 'Ip', 'lb', 'end') +
+    D.hs('ctk', `<circle class="sym tr" cx="110" cy="150" r="26"/>`) + D.t(92, 118, 'P1', 'bs', 'end') + D.t(92, 192, 'P2', 'bs', 'end') +
+    D.w('134,140 191,140') + D.w('134,160 191,160') + `<circle cx="196" cy="140" r="5" fill="var(--card)" stroke="var(--ink-2)" stroke-width="2"/><circle cx="196" cy="160" r="5" fill="var(--card)" stroke="var(--ink-2)" stroke-width="2"/>` +
+    D.t(196, 128, 'S1', 'bs') + D.t(196, 180, 'S2', 'bs') +
+    D.w('201,140 400,140') + D.w('450,140 640,140') + D.w('201,160 400,160') + D.w('450,160 640,160') +
+    D.hs('rl', `<rect class="sym" x="400" y="133" width="50" height="14" rx="3"/><rect class="sym" x="400" y="153" width="50" height="14" rx="3"/>`) + D.t(425, 124, 'lead out', 'bs') + D.t(425, 184, 'lead back', 'bs') +
+    D.dot(240, 160) + D.hs('ear', D.earth(240, 160)) + D.t(256, 182, 'one-point earth', 'bs', 'start') +
+    `<line class="ar" x1="206" y1="98" x2="635" y2="98" marker-start="url(#ah)" marker-end="url(#ah)"/>` + D.t(420, 88, 'lead length L (one way) – the current goes out and back', 'lb') +
+    D.pa('290,132 330,132', 'c1') + D.pa('330,168 290,168', 'c1') + D.t(140, 206, 'winding Rct', 'bs', 'start') +
+    D.box(640, 100, 180, 100, 'Relay', 'burden in VA', 'rel') +
+    D.t(300, 252, 'S = Isn² × (R_leads + R_relay)', 'lb') + D.t(560, 252, 'R_leads = 2 × L × ρ / A', 'lb') +
+    D.t(430, 274, 'Same leads: a 5 A CT sees 5² / 1² = 25 × the lead burden of a 1 A CT', 'bs'),
+  keys: {
+    pri: ['Primary conductor', 'Carries the primary current Ip through the CT window (P1 → P2).'],
+    ctk: ['Protection CT', 'Class e.g. 5P10: accurate (5 % composite error) up to 10 × rated current at rated burden. Its own winding resistance Rct also adds to the load at high current.'],
+    rl: ['Leads', 'Both leads carry the secondary current, so the loop resistance is 2 × L × ρ / A. Long, thin leads on a 5 A CT can use up the whole rated burden.'],
+    ear: ['Secondary earth', 'CT secondary circuits are earthed at one point only.'],
+    rel: ['Relay', 'Relay burden in VA at rated secondary current; R_relay = VA / Isn².'] } }); },
         id: 'ct', icon: '🧲', title: 'CT burden & accuracy-limit factor', desc: 'Is the protection CT big enough for the connected burden (relay + leads) and the maximum fault current?',
         formula: 'S_actual = I_sn²·(R_leads + R_relay)     ALF′ = ALF × (S_ct + S_rated)/(S_ct + S_actual)     S_ct = I_sn²·R_ct',
         inputs: [{ k: 'ip', l: 'CT primary', u: 'A', v: 1000, min: 1 }, { k: 'is', l: 'CT secondary', opts: [[1, '1 A'], [5, '5 A']], v: 5 }, { k: 'va', l: 'Rated burden', u: 'VA', v: 15, min: 0.1 }, { k: 'alf', l: 'Accuracy-limit factor (e.g. 5P10 → 10)', v: 10, min: 1 }, { k: 'rct', l: 'CT secondary winding resistance', u: 'Ω', v: 0.3, min: 0 }, { k: 'rel', l: 'Relay burden', u: 'VA', v: 0.5, min: 0 }, { k: 'l', l: 'Lead length (one way)', u: 'm', v: 30, min: 0 }, { k: 's', l: 'Lead size', u: 'mm²', v: 2.5, min: 0.5 }, { k: 'if', l: 'Maximum fault current (primary)', u: 'A', v: 25000, min: 0 }],
