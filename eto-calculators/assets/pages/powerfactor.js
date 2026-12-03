@@ -7,6 +7,19 @@
     refs: ['IEC 60831', 'IEC 60092-301'],
     calcs: [
       {
+        fig: () => { const D = ETO.D; const L = (x1, y1, x2, y2, c) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="5" stroke-linecap="round"/><line class="hit" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="22"/>`;
+return ETO.fig({ id: 'cpt', title: 'Power triangle – P, Q, S and the angle φ', w: 860, h: 270, minw: 560,
+  svg: D.hs('p', L(220, 220, 600, 220, '#2563eb') + D.t(410, 248, 'P – active power (kW)', 'bl')) +
+    D.hs('q', L(600, 220, 600, 50, '#d97706') + D.t(616, 140, 'Q – reactive power (kVAR)', 'bl', 'start')) +
+    D.hs('s', L(220, 220, 600, 50, 'var(--ink-2)') + D.t(380, 116, 'S – apparent power (kVA)', 'bl', 'end')) +
+    D.hs('phi', `<path d="M290 220A70 70 0 0 0 284 191" fill="none" stroke="var(--ink-2)" stroke-width="2"/>` + D.t(306, 208, 'φ', 'bl', 'start')) +
+    `<rect x="584" y="204" width="16" height="16" fill="none" stroke="var(--mut)" stroke-width="1.5"/>` +
+    D.t(30, 60, 'PF = cos φ = P / S', 'lb', 'start') + D.t(30, 82, 'S² = P² + Q²', 'lb', 'start') + D.t(30, 104, 'Q = P · tan φ', 'lb', 'start'),
+  keys: {
+    p: ['P – active power (kW)', 'The power that does work (shaft power, heat). Measured with a wattmeter or the switchboard kW meter.'],
+    q: ['Q – reactive power (kVAR)', 'Magnetising power for motors and transformers. It loads generators and cables but does no work. Inductive loads draw lagging kVAR; capacitors supply it.'],
+    s: ['S – apparent power (kVA)', 'What the generator, transformer and cable must carry: S = √3 · V · I. Ratings are in kVA because current heats the windings whatever the PF.'],
+    phi: ['Angle φ', 'Angle between voltage and current. PF = cos φ: a smaller angle means a higher PF and less current for the same kW.'] } }); },
         id: 'tri', icon: '📐', title: 'Power triangle', desc: 'Enter any two quantities to get the rest.',
         formula: 'S² = P² + Q²    PF = P/S    Q = P·tanφ',
         inputs: [
@@ -31,6 +44,22 @@
         }
       },
       {
+        fig: () => { const D = ETO.D; const L = (x1, y1, x2, y2, c, d) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="5" stroke-linecap="round" ${d ? 'stroke-dasharray="9 7"' : ''}/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="22"/>`;
+return ETO.fig({ id: 'cpc', title: 'PF correction – capacitors supply part of Q, P stays the same', w: 860, h: 280, minw: 560,
+  svg: D.hs('p', L(160, 240, 560, 240, '#2563eb') + D.t(360, 266, 'P (kW) – unchanged', 'bl')) +
+    `<g data-v="a">` + D.hs('s1', L(160, 240, 560, 30, 'var(--ink-2)') + D.t(330, 120, 'S1 before', 'bl', 'end')) + D.hs('q1', L(560, 240, 560, 30, '#d97706') + D.t(560, 18, 'Q1 – load kVAR', 'lb')) + `</g>` +
+    `<g data-v="b">` + D.hs('qc', L(586, 30, 586, 150, '#16a34a') + `<polyline class="ar c1" points="586,40 586,146" marker-end="url(#ah)"/>` + D.t(602, 96, 'Qc – capacitor kVAR', 'lb', 'start')) +
+      D.hs('s2', L(160, 240, 560, 150, '#16a34a') + D.t(420, 214, 'S2 after – smaller', 'lb')) + D.t(576, 176, 'Q2 = Q1 − Qc', 'lb', 'start') + `</g>` +
+    D.t(30, 30, 'Qc = P × (tan φ1 − tan φ2)', 'lb', 'start'),
+  steps: [
+    { t: 'Before correction', d: 'The load draws P and Q1 from the generator; S1 (and the current) is large because the PF is low.', show: ['a'] },
+    { t: 'Capacitor bank added', d: 'The capacitors supply Qc locally, so the supply only carries Q2 = Q1 − Qc. P is unchanged; S and the line current fall. Do not over-correct – a leading PF can cause AVR instability.', show: ['a', 'b'] }],
+  keys: {
+    p: ['P – active power', 'The capacitor bank does not change the kW taken by the load.'],
+    s1: ['S1 – before', 'Apparent power at the existing PF.'],
+    q1: ['Q1 – load kVAR', 'Lagging reactive power of the load (motors, transformers).'],
+    qc: ['Qc – capacitor bank', 'Leading kVAR from the bank: Qc = P × (tan φ1 − tan φ2). With VFDs and generators use detuned reactors.'],
+    s2: ['S2 – after', 'Smaller apparent power at the target PF – less current in the cables and generator.'] } }); },
         id: 'pfc', icon: '🔧', title: 'PF correction capacitors', desc: 'Capacitor bank needed to raise power factor; gives kVAR, µF per phase and current reduction.',
         formula: 'Qc = P × (tanφ1 − tanφ2)    C(Δ) = Qc / (3·ω·V²)    C(Y) = Qc / (ω·V²)',
         inputs: [
@@ -50,6 +79,21 @@
         }
       },
       {
+        fig: () => { const D = ETO.D; const W = (x, y, k, n) => D.hs(k, `<rect class="sym" x="${x - 34}" y="${y - 14}" width="68" height="28" rx="5"/>` + D.t(x, y + 5, n, 'bl'));
+return ETO.fig({ id: 'cww', title: 'Two-wattmeter method – connections (3-wire balanced load)', w: 860, h: 260, minw: 600,
+  svg: D.t(40, 50, 'L1', 'lb', 'end') + D.t(40, 135, 'L2', 'lb', 'end') + D.t(40, 220, 'L3', 'lb', 'end') +
+    D.w('50,45 266,45') + D.w('334,45 700,45') + D.w('50,130 700,130') + D.w('50,215 486,215') + D.w('554,215 700,215') +
+    W(300, 45, 'w1', 'W1') + W(520, 215, 'w2', 'W2') +
+    D.hs('v1', D.w('300,59 300,130', '', 'dsh') + D.dot(300, 130)) + D.t(310, 100, 'voltage coil L1–L2', 'bs', 'start') +
+    D.hs('v2', D.w('520,201 520,130', '', 'dsh') + D.dot(520, 130)) + D.t(530, 170, 'voltage coil L3–L2', 'bs', 'start') +
+    D.t(300, 26, 'current coil in L1', 'bs') + D.t(520, 248, 'current coil in L3', 'bs') +
+    D.box(700, 30, 140, 200, 'Load', 'balanced, 3-wire', 'ld') + D.t(150, 175, 'P = W1 + W2', 'lb') + D.t(150, 195, 'Q = √3 (W1 − W2)', 'lb'),
+  keys: {
+    w1: ['Wattmeter W1', 'Current coil in series with L1; voltage coil between L1 and L2.'],
+    w2: ['Wattmeter W2', 'Current coil in series with L3; voltage coil between L3 and L2.'],
+    v1: ['Voltage coil W1', 'Connected L1 to L2 – the line without a current coil is the common reference.'],
+    v2: ['Voltage coil W2', 'Connected L3 to L2.'],
+    ld: ['Load', 'Valid for balanced 3-wire loads. If one wattmeter reads negative (PF < 0.5), enter it as negative.'] } }); },
         id: 'ww', icon: '🧮', title: 'Two-wattmeter method', desc: 'Total 3-phase power and PF from two wattmeter readings (balanced load).',
         formula: 'P = W1 + W2    Q = √3 (W1 − W2)    PF = cos(atan(Q/P))',
         inputs: [{ k: 'w1', l: 'Wattmeter W1', u: 'kW', v: 250 }, { k: 'w2', l: 'Wattmeter W2', u: 'kW', v: 120 }],

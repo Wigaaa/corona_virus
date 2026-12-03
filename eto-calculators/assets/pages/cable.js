@@ -40,6 +40,18 @@
     refs: ['IEC 60092-352', 'IEC 60092-201', 'IEC 60364-5-52', 'IEC 60364-5-54', 'IEC 60364-4-43'],
     calcs: [
       {
+        fig: () => { const D = ETO.D; const C = (x, y, h) => `<circle cx="${x}" cy="${y}" r="15" fill="${h ? 'color-mix(in srgb,#dc2626 30%,var(--card))' : 'color-mix(in srgb,#d97706 22%,var(--card))'}" stroke="var(--ink-2)" stroke-width="2"/>`;
+const ht = (x, y) => [[0, -1], [1, 0], [0, 1], [-1, 0]].map(([a, b]) => D.pa(`${x + a * 20},${y + b * 20} ${x + a * 38},${y + b * 38}`, 'c2')).join('');
+return ETO.fig({ id: 'cgr', title: 'Grouping – bunched cables cannot shed their heat (IEC 60364-5-52 bunched factors)', w: 860, h: 250, minw: 600,
+  svg: D.hs('g1', C(140, 110) + ht(140, 110)) + D.t(140, 192, '1 circuit', 'bl') + D.t(140, 212, 'factor 1.00', 'bs') +
+    D.hs('g2', C(415, 110) + C(445, 110) + D.pa('400,90 386,68', 'c2') + D.pa('460,90 474,68', 'c2')) + D.t(430, 192, '2 circuits bunched', 'bl') + D.t(430, 212, 'factor 0.80', 'bs') +
+    D.hs('g6', C(690, 95) + C(720, 95, true) + C(750, 95) + C(690, 125) + C(720, 125, true) + C(750, 125) + D.pa('680,78 668,58', 'c2') + D.pa('760,78 772,58', 'c2')) +
+    D.t(720, 192, '6 circuits bunched', 'bl') + D.t(720, 212, 'factor 0.57', 'bs') +
+    D.t(430, 240, 'Derated capacity = table rating × temperature factor × grouping factor', 'bs'),
+  keys: {
+    g1: ['Single circuit', 'Heat escapes on all sides – full table rating (factor 1.00).'],
+    g2: ['Two circuits bunched', 'Each cable heats its neighbour – factor 0.80.'],
+    g6: ['Six circuits bunched', 'The middle cables (red) run hottest – factor 0.57. Use the vessel cable table where specified.'] } }); },
         id: 'amp', icon: '🔥', title: 'Ampacity check', desc: 'Is the cable large enough after temperature and grouping corrections?',
         formula: 'Iz = It × Ct × Cg × n   with   Ct = √((θmax − θamb)/(θmax − θref))   →   Iz ≥ Ib',
         inputs: [

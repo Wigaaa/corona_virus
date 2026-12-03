@@ -71,6 +71,22 @@
         }
       },
       {
+        fig: () => { const D = ETO.D; const B = (x, y) => D.hs('blk', `<rect class="sym" x="${x}" y="${y - 25}" width="90" height="50" rx="6"/>` + D.t(x + 45, y - 2, '12 V', 'bl') + D.t(x + 45, y + 15, '200 Ah', 'bs') + D.t(x + 10, y - 30, '+', 'lb') + D.t(x + 80, y - 30, '−', 'lb'));
+return ETO.fig({ id: 'cbt', title: 'Series for voltage, parallel for capacity (example: the default values)', w: 860, h: 290, minw: 600,
+  svg: B(190, 85) + B(340, 85) + B(190, 205) + B(340, 205) +
+    D.hs('ser', D.w('280,85 340,85') + D.w('280,205 340,205')) + D.t(310, 140, 'series links', 'bs') +
+    D.hs('pos', D.w('150,85 150,205') + D.w('150,85 190,85') + D.w('150,205 190,205') + D.dot(150, 85)) +
+    D.hs('neg', D.w('480,85 480,205') + D.w('430,85 480,85') + D.w('430,205 480,205') + D.dot(480, 205)) +
+    D.w('150,85 150,30 700,30 700,110') + D.w('480,205 480,262 700,262 700,170') +
+    D.box(640, 110, 120, 60, 'DC load', '24 V', 'ld') + D.t(560, 24, '+', 'lb') + D.t(560, 256, '−', 'lb') +
+    D.t(530, 90, 'string 1: 2 × 12 V = 24 V', 'bs', 'start') + D.t(530, 210, 'string 2: 2 × 12 V = 24 V', 'bs', 'start') +
+    D.t(315, 284, '2 strings × 200 Ah = 400 Ah at 24 V', 'lb'),
+  keys: {
+    blk: ['Battery block', 'Example 12 V 200 Ah block. Use blocks of the same type, age and capacity.'],
+    ser: ['Series link', 'Block − to next block + : voltages add, capacity stays 200 Ah.'],
+    pos: ['Positive bus', 'Joins the + ends of the parallel strings: capacities add, voltage stays 24 V.'],
+    neg: ['Negative bus', 'Joins the − ends of the strings.'],
+    ld: ['DC load', 'Limit parallel strings to 3–4 and keep strings identical so they share the current.'] } }); },
         id: 'num', icon: '🧱', title: 'Number of batteries (series / parallel)', desc: 'Series and parallel blocks to reach the system voltage and Ah.',
         formula: 'N_series = V_sys / V_block    N_parallel = Ah_req / Ah_block',
         inputs: [{ k: 'vs', l: 'System voltage', u: 'V', v: 24, min: 1 }, { k: 'ah', l: 'Required capacity', u: 'Ah', v: 400, min: 1 }, { k: 'vb', l: 'Block voltage', opts: [[2, '2 V cell'], [6, '6 V'], [12, '12 V'], [24, '24 V']], v: 12 }, { k: 'ab', l: 'Block capacity', u: 'Ah', v: 200, min: 1 }],

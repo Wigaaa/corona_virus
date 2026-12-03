@@ -131,7 +131,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2026.12.23';
+  const VERSION = '2026.12.24';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -358,7 +358,7 @@
       panel.innerHTML = '';
       const card = el('div', { class: 'card' });
       card.innerHTML = `<h2><span class="ti">${c.icon || ''}</span>${esc(c.title)}</h2><p class="desc">${c.desc || ''}</p>` +
-        (c.formula ? `<div class="formula">${esc(c.formula)}</div>` : '');
+        (c.formula ? `<div class="formula">${esc(c.formula)}</div>` : '') + (c.fig ? c.fig() : '');
       const grid = el('div', { class: 'grid' });
       const flds = [];
       c.inputs.forEach(i => {
