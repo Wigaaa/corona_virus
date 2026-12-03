@@ -9,8 +9,8 @@
   const NF1 = () => { const D = ETO.D; const tint = c => `fill:color-mix(in srgb,${c} 16%,var(--card));stroke:${c};stroke-width:1.4`;
 const rows = [['A1', 'VHF DSC installation', 'SOLAS IV/7 – IV/8', 'a1', '#16a34a'], ['A2', '+ MF radiotelephony & MF DSC', 'SOLAS IV/9', 'a2', '#2563eb'], ['A3', '+ satellite SES or MF/HF DSC', 'SOLAS IV/10', 'a3', '#d97706'], ['A4', '+ MF/HF DSC', 'SOLAS IV/11', 'a4', '#64748b']];
 return ETO.fig({ id: 'gsa', title: 'GMDSS sea areas and what each adds (qualitative – not to scale)', w: 860, h: 380, minw: 680,
-  svg: D.hs('a4', `<rect x="50" y="20" width="450" height="40" style="${tint('#64748b')}"/>`) + D.t(275, 45, 'A4 – outside A1, A2 and A3', 'lb') +
-    D.hs('a3', `<path d="M50 80V60H500V330H300A250 250 0 0 0 50 80Z" style="${tint('#d97706')}"/>`) + D.t(400, 250, 'A3', 'sy') +
+  svg: D.hs('a4', `<rect x="50" y="14" width="460" height="316" style="${tint('#64748b')}"/>`) + D.t(500, 40, 'A4', 'sy', 'end') + D.t(500, 300, 'outside', 'bs', 'end') + D.t(500, 314, 'A1–A3', 'bs', 'end') +
+    D.hs('a3', `<path d="M50 80V60C200 36 390 46 450 120C480 190 470 280 440 330H300A250 250 0 0 0 50 80Z" style="${tint('#d97706')}"/>`) + D.t(390, 250, 'A3', 'sy') +
     D.hs('a2', `<path d="M50 210V80A250 250 0 0 1 300 330H170A120 120 0 0 0 50 210Z" style="${tint('#2563eb')}"/>`) + D.t(178, 206, 'A2', 'sy') +
     D.hs('a1', `<path d="M50 330V210A120 120 0 0 1 170 330Z" style="${tint('#16a34a')}"/>`) + D.t(96, 296, 'A1', 'sy') +
     D.hs('land', `<rect x="10" y="20" width="40" height="340" style="fill:color-mix(in srgb,#a16207 22%,var(--card));stroke:#a16207"/>`) +
@@ -23,14 +23,14 @@ return ETO.fig({ id: 'gsa', title: 'GMDSS sea areas and what each adds (qualitat
     a1: ['Sea area A1', 'Within radiotelephone coverage of at least one VHF coast station with continuous DSC alerting, as defined by a Contracting Government. Needs the VHF DSC installation (SOLAS IV/7 and IV/8).'],
     a2: ['Sea area A2', 'Excluding A1, within coverage of at least one MF coast station with continuous DSC alerting. Adds MF radiotelephony and MF DSC (SOLAS IV/9).'],
     a3: ['Sea area A3', 'Excluding A1 and A2, within coverage of a recognised mobile satellite service supported by the ship earth station carried, with continuous alerting. Adds a ship earth station of a recognised mobile satellite service, or MF/HF with DSC, as SOLAS IV/10 allows.'],
-    a4: ['Sea area A4', 'An area outside A1, A2 and A3. Adds MF/HF with DSC (SOLAS IV/11). Polar coverage depends on the satellite service used – geostationary services do not cover the high polar latitudes.'],
+    a4: ['Sea area A4', 'Anywhere outside A1, A2 and A3 – not a band of its own; drawn here as the area around them. Adds MF/HF with DSC (SOLAS IV/11). Polar coverage depends on the satellite service used – geostationary services do not cover the high polar latitudes.'],
     land: ['Coast', 'Actual coast station coverage is published by the coastal states (ITU and IMO GMDSS publications / Master Plan).'],
     cs: ['Coast station', 'VHF (A1) and MF (A2) coast stations with continuous DSC watch. The ship may only rely on an area if its equipment fits that area.'],
     sat: ['Recognised mobile satellite service', 'Since 1 January 2024 A3 is defined by the coverage of a recognised mobile satellite service – IMO has recognised services of Inmarsat and Iridium.'] } }); };
   const NF2 = () => { const D = ETO.D; const cu = 'stroke:#b45309;stroke-width:6;fill:none;stroke-linecap:round';
 return ETO.fig({ id: 'gmf', title: 'Radio antennas, coax, RF earth and position input', w: 860, h: 410, minw: 680,
   svg: `<line x1="20" y1="230" x2="840" y2="230" stroke="currentColor" stroke-width="5"/>` + D.t(24, 222, 'deck', 'bs', 'start') +
-    `<line x1="20" y1="378" x2="840" y2="378" stroke="currentColor" stroke-width="5"/>` +
+    `<line x1="20" y1="378" x2="840" y2="378" stroke="currentColor" stroke-width="5"/>` + D.t(40, 396, 'deck below (steel)', 'bs', 'start') +
     D.hs('whp', `<line x1="120" y1="40" x2="120" y2="186" stroke="currentColor" stroke-width="3"/><line class="hitp" x1="120" y1="40" x2="120" y2="186"/>`) + D.t(130, 48, 'MF/HF whip', 'lb', 'start') +
     D.box(80, 186, 80, 40, 'ATU', '', 'atu') + D.hs('rfe', `<polyline points="160,214 180,214 180,230" style="${cu}"/><polyline points="40,330 28,330 28,378" style="${cu}"/>`) + D.t(188, 212, 'RF earth', 'bs', 'start') +
     D.w('120,226 120,300') + D.box(40, 300, 170, 52, 'MF/HF transceiver', 'DSC · radiotelephony', 'trx') +
@@ -70,10 +70,10 @@ return ETO.fig({ id: 'gpw', title: 'GMDSS power – main, emergency and the rese
     `<g data-v="c">` + D.t(20, 345, 'Reserve source: at least 1 h (full-compliance emergency source) – otherwise at least 6 h', 'lb', 'start') + `</g>` +
     `<g data-v="d">` + D.t(20, 345, 'Automatic charger: back to the minimum capacity within 10 h', 'lb', 'start') + `</g>`,
   steps: [
-    { t: 'Normal', d: 'The radio installations are supplied from the main source through the power supply / charger, which keeps the reserve battery charged.', live: ['m', 'ps', 'bus', 'chg'] },
-    { t: 'Main source lost', d: 'The emergency source supplies the radio installations: SOLAS II-1/43 lists VHF, MF, MF/HF and the ship earth station for 18 hours on cargo ships; II-1/42 gives 36 hours for passenger ships.', live: ['e', 'ps', 'bus', 'chg'], show: ['b'] },
+    { t: 'Normal', d: 'The radio installations are supplied from the main source through the power supply / charger, which keeps the reserve battery charged.', live: ['m', 'ps', 'bus', 'chg', 'lt'] },
+    { t: 'Main source lost', d: 'The emergency source supplies the radio installations: SOLAS II-1/43 lists VHF, MF, MF/HF and the ship earth station for 18 hours on cargo ships; II-1/42 gives 36 hours for passenger ships.', live: ['e', 'ps', 'bus', 'chg', 'lt'], show: ['b'] },
     { t: 'Main and emergency lost', d: 'The reserve source supplies the radio installations for distress and safety communications (SOLAS IV/13): at least 1 hour where the emergency source fully complies with II-1/42 or 43, otherwise at least 6 hours. It need not supply independent HF and MF installations at the same time.', live: ['res', 'bus', 'lt'], show: ['c'] },
-    { t: 'Power restored', d: 'The automatic charger must be able to recharge the battery to the minimum capacity within 10 hours. Check the charger and alarms, and record readings in the radio log.', live: ['m', 'ps', 'bus', 'chg'], show: ['d'] }],
+    { t: 'Power restored', d: 'The automatic charger must be able to recharge the battery to the minimum capacity within 10 hours. Check the charger and alarms, and record readings in the radio log.', live: ['m', 'ps', 'bus', 'chg', 'lt'], show: ['d'] }],
   keys: {
     msb: ['Main switchboard', 'Normal supply to the radio installations.'],
     esb: ['Emergency switchboard', 'Supplies the radio installations when the main source fails – see the MSB & ESB guide.'],
@@ -113,7 +113,7 @@ return ETO.fig({ id: 'gep', title: 'Float-free EPIRB – from release to rescue'
     rcc: ['Rescue co-ordination centre', 'Uses the registration data – it must match the ship (checked at survey and in the annual test).'],
     sar: ['Search and rescue units', 'Home in on the 121.5 MHz signal.'] } }); };
   const NF5 = () => { const D = ETO.D; const cx = 190, cy = 175, b = 50 * Math.PI / 180, P = r => [cx + r * Math.sin(b), cy - r * Math.cos(b)];
-const dots = [...Array(10)].map((_, i) => { const p = P(80 + i * 7); return `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.6" fill="#16a34a"/>`; }).join('');
+const dots = [...Array(12)].map((_, i) => { const p = P(80 + i * 6); return `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.6" fill="#16a34a"/>`; }).join('');
 const S = P(80);
 return ETO.fig({ id: 'gsr', title: 'How a SART and an AIS-SART appear on the displays (qualitative)', w: 860, h: 340, minw: 640,
   svg: D.t(190, 18, 'RADAR (9 GHz X-band)', 'zn') + D.hs('ppi', `<circle cx="${cx}" cy="${cy}" r="150" style="fill:color-mix(in srgb,#16a34a 6%,var(--card));stroke:currentColor;stroke-width:1.6"/>`) +
@@ -129,7 +129,7 @@ return ETO.fig({ id: 'gsr', title: 'How a SART and an AIS-SART appear on the dis
   keys: {
     ppi: ['Radar display', 'A radar SART replies when it is interrogated by a 9 GHz X-band radar.'],
     own: ['Own ship', 'Centre of the display.'],
-    dots: ['SART reply', 'A series of dots leading outward from the SART position along its bearing.'],
+    dots: ['SART reply', 'A line of 12 dots leading outward from the SART position along its bearing.'],
     sp: ['SART position', 'The SART is at the dot nearest own ship.'],
     own2: ['Own ship', 'On the AIS display or ECDIS.'],
     as: ['AIS-SART', 'Transmits position and identity on the AIS channels; reported as an AIS-SART on AIS displays and ECDIS.'] } }); };

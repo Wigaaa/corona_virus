@@ -6,6 +6,97 @@
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only – values are typical. The crane maker’s manual, the certification body / class, flag state and the applicable standard (e.g. API 2C, EN 13852, LOLER) always govern.</p>';
 
+  const NF1 = () => { const D = ETO.D; return ETO.fig({ id: 'chy', title: 'Electro-hydraulic crane – power and control paths (simplified)', w: 860, h: 400, minw: 680,
+  svg: D.box(20, 30, 150, 44, 'Starter', 'star-delta / soft', 'st') + D.w('95,74 95,110') +
+    D.mot(95, 126, '', 'hm') + D.t(122, 130, 'HPU motor', 'lb', 'start') + D.w('95,142 95,170') +
+    D.box(20, 170, 150, 50, 'Pump', 'variable displacement', 'pu') + D.w('170,195 260,195') + D.t(226, 188, 'pressure', 'bs') +
+    D.box(20, 290, 150, 60, 'Tank · filters', 'cooler · heater', 'tk', '', 'alt') + D.w('95,290 95,220') +
+    D.box(260, 150, 170, 90, 'Proportional', 'valves (per motion)', 'pv') +
+    D.w('430,175 560,175') + D.box(560, 150, 130, 50, 'Hoist motor', 'hydraulic', 'hoist') + D.box(706, 150, 120, 50, 'Brake', 'spring-applied', 'brk', '', 'alt') + D.w('690,175 706,175') +
+    D.box(470, 136, 70, 30, 'CBV', '', 'cbv', '', 'alt') + D.dot(505, 175) + D.w('505,166 505,175') +
+    D.w('430,215 560,215 560,250') + D.dot(560, 215) + D.box(500, 250, 120, 40, 'Slew motors', '', 'slw') + D.w('560,215 700,215 700,250') + D.box(650, 250, 150, 40, 'Luff cylinder', '', 'luf') +
+    D.box(260, 30, 170, 50, 'Crane PLC', 'often safety PLC', 'plc') + D.pa('345,80 345,148', 'dash') + D.t(352, 120, 'valve signals', 'bs', 'start') +
+    D.box(500, 30, 150, 50, 'Joysticks', 'cab or radio remote', 'joy') + D.pa('500,55 432,55', 'dash') +
+    D.pa('170,320 190,320 190,66 258,66', 'dash') + D.t(198, 270, 'level · temp ·', 'bs', 'start') + D.t(198, 284, 'filter switches', 'bs', 'start') +
+    D.pa('258,42 200,42 200,52 172,52', 'dash') + D.t(186, 24, 'start permit', 'bs') +
+    D.t(260, 380, 'Brakes are released by hydraulic pressure – loss of pressure applies them (fail-safe).', 'bs', 'start'),
+  keys: {
+    st: ['HPU motor starter', 'Star-delta or soft starter limits inrush; the pumps are unloaded (destroked) during start. Start interlock typical: oil level and temperature OK, no E-stop, control system healthy.'],
+    hm: ['HPU motor', 'Squirrel-cage induction motor at constant speed. Protection: overload, thermistors / PTC, earth fault; space heater when stopped.'],
+    pu: ['Pump', 'Axial piston, variable displacement with pressure / load-sensing control – the pump varies flow and pressure, not the motor speed.'],
+    tk: ['Tank, filters, cooler, heater', 'Level and temperature switches, filter clog indicators, cooler fan / circulation pump – all interlocked to the control system.'],
+    pv: ['Proportional / servo valves', 'Operated by joystick signals via the PLC (electro-hydraulic) or by pilot pressure (hydraulic joysticks).'],
+    hoist: ['Hoist motor', 'Hydraulic motor driving the hoist winch.'],
+    cbv: ['Counterbalance / load-holding valve', 'Prevents the load from dropping on hose failure.'],
+    brk: ['Winch brake', 'Spring-applied, hydraulically released – applies on loss of pressure.'],
+    slw: ['Slew drive', 'Hydraulic motors on the slewing ring, with brakes.'],
+    luf: ['Luff / knuckle cylinders', 'Raise and lower the boom; load-holding valves on the cylinders.'],
+    plc: ['Crane PLC', 'Reads joysticks, sensors and limits and commands the valves.'],
+    joy: ['Joysticks', 'Proportional joysticks in the cab, or a radio remote belly-box with E-stop.'] } }); };
+  const NF2 = () => { const D = ETO.D; const X = (x, y) => `<path d="M${x - 8} ${y - 8}l16 16M${x + 8} ${y - 8}l-16 16" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>`;
+const drv = (x, a, k, mk) => D.w(`${x + 60},150 ${x + 60},200`) + D.dot(x + 60, 150) + D.box(x, 200, 120, 44, 'Inverter', '', 'inv') + D.w(`${x + 60},244 ${x + 60},270`) + D.mot(x + 60, 286, '', mk) + D.t(x + 60, 332, a, 'lb');
+return ETO.fig({ id: 'cel', title: 'All-electric crane – common DC bus and lowering energy', w: 860, h: 400, minw: 680,
+  svg: D.box(20, 20, 150, 44, 'Switchboard', 'via slip rings', 'swb') + D.w('95,64 95,90') +
+    D.box(20, 90, 150, 44, 'Rectifier', 'diode or AFE', 'rec') + D.w('95,134 95,150') + D.dot(95, 150) +
+    D.hs('dc', `<rect class="hit" x="60" y="141" width="760" height="18"/>` + D.bus(60, 800, 150, '', '')) + D.t(200, 140, 'common DC bus', 'lb', 'start') +
+    drv(220, 'hoist', 'inv', 'hoi') + drv(420, 'slew', 'inv', 'slw') + drv(620, 'luff', 'inv', 'luf') +
+    D.w('120,150 120,200') + D.dot(120, 150) + D.box(60, 200, 120, 44, 'Chopper', '', 'chp') + D.w('120,244 120,270') + D.box(60, 270, 120, 44, 'Resistor', '', 'res', '', 'alt') +
+    `<g data-v="m">` + D.pa('300,158 300,198', 'c1') + D.t(280, 368, 'hoisting: energy from the switchboard', 'lb', 'start') + D.pa('186,70 186,128', 'c1') + `</g>` +
+    `<g data-v="s">` + D.pa('330,198 330,174 470,174 470,198', 'c2') + D.t(280, 368, 'lowering energy from the hoist feeds slew / luff', 'lb', 'start') + `</g>` +
+    `<g data-v="r">` + D.pa('330,198 330,174 150,174 150,198', 'c2') + D.t(280, 368, 'surplus → resistor (heat) or AFE → switchboard', 'lb', 'start') + D.pa('186,128 186,70', 'c2') + D.t(198, 76, 'AFE: reverse power', 'warn', 'start') + D.t(198, 92, 'risk at low ship load', 'bs', 'start') + `</g>` +
+    D.t(20, 392, 'Mechanical brakes: spring-applied, electrically released; the drive proves torque before releasing.', 'bs', 'start'),
+  steps: [
+    { t: 'Hoisting', d: 'The hoist motor draws energy from the switchboard through the rectifier and the common DC bus.', show: ['m'] },
+    { t: 'Lowering while slewing', d: 'Lowering a load (or braking a slew) makes the motor a generator. On a common DC bus the lowering energy feeds the other drives first.', show: ['s'] },
+    { t: 'Surplus energy', d: 'What the other drives cannot use goes to the brake chopper and resistor (check resistor temperature, cooling and chopper alarms) or, with an AFE, back to the switchboard – where the generators may see reverse power if ship load is low. Some cranes smooth peaks with supercapacitors or batteries.', show: ['r'] }],
+  keys: {
+    swb: ['Switchboard supply', 'From the ship / platform switchboard via the slip ring.'],
+    rec: ['Rectifier', '6-pulse rectifiers produce harmonics; AFE, 12/18-pulse or filters reduce THD.'],
+    dc: ['Common DC bus', 'Links the drives so lowering energy from the hoist can feed slew and luff.'],
+    inv: ['Inverter', 'Closed-loop vector control; Safe Torque Off (STO) for emergency stop, overspeed monitoring, brake supervision and torque proving.'],
+    hoi: ['Hoist motor', 'Induction or PM motor with encoder; holding brake controlled by the drive.'],
+    slw: ['Slew motors', 'Several motors with gearboxes on the slewing ring, load-sharing between drives.'],
+    luf: ['Luff drive', 'Luffing winch (lattice boom) or electric actuators, with brake and limit supervision.'],
+    chp: ['Brake chopper', 'Switches surplus DC bus energy into the resistor.'],
+    res: ['Brake resistor', 'Burns the energy as heat – check temperature, cooling and chopper alarms.'] } }); };
+  const NF3 = () => { const D = ETO.D; return ETO.fig({ id: 'csr', title: 'From fixed pedestal to rotating crane – what passes the slewing joint', w: 860, h: 380, minw: 680,
+  svg: D.hs('rot', `<rect x="300" y="14" width="540" height="160" rx="12" fill="none" stroke="var(--line-2)" stroke-dasharray="6 5"/>`) + D.t(830, 34, 'ROTATING', 'zn', 'end') +
+    D.hs('fix', `<rect x="300" y="236" width="540" height="130" rx="12" fill="none" stroke="var(--line-2)" stroke-dasharray="6 5"/>`) + D.t(830, 356, 'FIXED PEDESTAL', 'zn', 'end') +
+    D.box(330, 182, 230, 46, 'Electrical slip ring', 'power · signal · FO joint', 'sr', '', 'alt') + D.box(600, 182, 180, 46, 'Hydraulic swivel', '', 'sw', '', 'alt') +
+    D.box(330, 40, 150, 50, 'Crane MCC', 'HPU / drives', 'mcc') + D.box(520, 40, 150, 50, 'Crane PLC', 'cab · display', 'plc') +
+    D.w('405,90 405,182') + D.w('545,90 545,182', '', 'dsh') + D.t(553, 140, 'fieldbus / signals', 'bs', 'start') +
+    D.box(700, 40, 120, 50, 'Winches', 'cylinders', 'wi') + D.w('760,90 760,182') +
+    D.box(20, 270, 170, 46, 'Switchboard', 'main / emergency', 'swb') + D.w('190,293 405,293 405,228') +
+    D.box(20, 120, 170, 60, 'Ship / platform', 'control system', 'scs') + D.w('190,150 250,150 250,205 328,205', '', 'dsh') +
+    D.t(20, 222, 'status · alarms · E-stop · gas / ESD stop', 'bs', 'start'),
+  keys: {
+    rot: ['Rotating upper structure', 'Crane house, cab, MCC, PLC, winches and boom.'],
+    fix: ['Fixed pedestal', 'Everything from the ship / platform arrives here.'],
+    sr: ['Electrical slip ring', 'Power rings, signal rings and sometimes a fibre-optic rotary joint. Typical faults: worn brushes, carbon dust causing earth faults, moisture ingress, loose connections, noise on signal rings. Check brush wear, cleanliness, insulation resistance, heater and seals. Some cranes have limited slew with a cable loop instead.'],
+    sw: ['Hydraulic swivel', 'Passes hydraulic oil between the fixed and the rotating part where the system needs it.'],
+    wi: ['Winches and cylinders', 'Hoist, luff and slew machinery on the rotating part.'],
+    mcc: ['Crane MCC', 'HPU motor starters or crane drives.'],
+    plc: ['Crane PLC and cab', 'Joysticks, operator display (load, radius, angle, alarms), E-stop, mode selectors. Fieldbus (CANbus, Profibus / Profinet) between cab, PLC and drives.'],
+    swb: ['Ship / platform switchboard', 'Main supply; supply from two boards is possible on some cranes.'],
+    scs: ['Ship / platform control system', 'Receives crane status, alarms and E-stop; sends gas detection / ESD signals that stop the crane (platform philosophy).'] } }); };
+  const NF4 = () => { const D = ETO.D; return ETO.fig({ id: 'clm', title: 'LMI / SLI – actual load compared with the load chart (qualitative)', w: 860, h: 380, minw: 680,
+  svg: `<path class="ax" d="M60 30V320H460"/>` + D.t(260, 350, 'radius →', 'lb') + D.t(30, 175, 'load', 'lb') + D.t(30, 191, '↑', 'lb') +
+    D.hs('ch', `<path class="crv hitp" d="M80 60C160 66 230 120 290 190S400 280 450 292"/><path class="crv" d="M80 60C160 66 230 120 290 190S400 280 450 292" stroke="#16a34a"/>`) + D.t(200, 70, 'load chart (100 %)', 'lb', 'start') +
+    D.hs('wn', `<path class="crv hitp" d="M80 90C160 95 230 144 290 207S400 288 450 298"/><path class="crv" d="M80 90C160 95 230 144 290 207S400 288 450 298" stroke="#f59e0b" stroke-dasharray="7 5"/>`) + D.t(90, 240, 'dashed: warning (about 90 %)', 'lb', 'start') +
+    D.hs('pt', `<circle cx="170" cy="170" r="8" fill="#dc2626"/>`) + D.t(182, 176, 'actual', 'lb', 'start') +
+    D.box(500, 30, 160, 46, 'Load cell / pressure', '', 'ls') + D.box(500, 90, 160, 46, 'Boom angle', 'inclinometer', 'ba') + D.box(500, 150, 160, 46, 'Slew position', 'encoder / cams', 'sl') +
+    D.w('660,53 700,53 700,163') + D.w('660,113 700,113') + D.w('660,173 700,173 700,163') + D.dot(700, 113) + D.dot(700, 163) + D.pa('700,173 700,218', 'dash') +
+    D.box(600, 220, 200, 50, 'LMI computer', 'load vs chart at radius', 'lmi') +
+    D.pa('700,270 700,298', 'dash') + D.box(560, 300, 280, 50, 'Cut out moment-increasing', 'motions at 100 % (typical)', 'cut', '', 'red'),
+  keys: {
+    ch: ['Load chart', 'Allowed load at each radius for the crane configuration – from the certified load chart.'],
+    wn: ['Warning', 'Typically at about 90 % of the chart load.'],
+    pt: ['Actual load at actual radius', 'Radius is calculated from boom angle (and slew position on some cranes).'],
+    ls: ['Load measurement', 'Load cell or pressure transducers. After sensor replacement, re-calibration and a check with a test weight is typical.'],
+    ba: ['Boom angle sensor', 'Inclinometer; also used for the boom angle limits.'],
+    sl: ['Slew position', 'Encoder or cam switches; also used for restricted slew sectors.'],
+    lmi: ['LMI / SLI computer', 'Compares the actual load with the load chart at the current radius. Bypass only under procedure, key switch and logging.'],
+    cut: ['Cut-out', 'At 100 % (typical) motions that increase the load moment are stopped; motions that reduce it remain available.'] } }); };
   const S = [
     ['overview', '🏗️', 'Overview & crane types', () =>
       `<p>Ships and offshore units use cranes for provisions, hose handling, cargo, deck equipment, subsea work and personnel transfer. For the ETO a crane is a complete system: a <b>prime mover</b> (electric motor or diesel engine), a <b>drive</b> (hydraulic or electric), a <b>control and safety system</b> (PLC, LMI, limits) and its <b>power supply</b> from the ship’s switchboard or its own engine.</p>` +
@@ -50,7 +141,7 @@
         '<b>Counterbalance / load-holding valves</b> on cylinders and hoist motors prevent the load from dropping on hose failure.',
         '<b>Brakes</b>: spring-applied, hydraulically released – fail-safe (brake applies on loss of pressure).',
         'Oil tank, filters (pressure / return, clog indicators), oil cooler (air or sea-water), heater, level and temperature switches.']) +
-      H('Electro-hydraulic – electrical points') + L([
+      NF1() + H('Electro-hydraulic – electrical points') + L([
         'HPU motor starter: <b>star-delta or soft starter</b> typical to limit inrush; pumps unloaded (destroked) during start.',
         'Motor protection: overload, thermistors / PTC, earth fault; space heater when stopped.',
         'Auxiliaries: oil cooler fan / circulation pump, tank heater, filter clog switches, level and temperature switches – all interlocked to the control system.',
@@ -73,7 +164,7 @@
         ['Braking energy', 'Brake chopper + resistor, or Active Front End (AFE) returning power to the grid'],
         ['Mechanical brakes', 'Spring-applied, electrically released; drive proves torque before releasing (brake test / torque proving)'],
         ['Harmonics', '6-pulse rectifiers produce harmonics; AFE, 12/18-pulse or filters reduce THD']]) +
-      H('Regeneration') + L([
+      NF2() + H('Regeneration') + L([
         'When <b>lowering a load</b> or braking a slew, the motor acts as a generator and energy flows back to the DC bus.',
         '<b>Brake resistors</b>: energy burnt as heat – check resistor temperature, cooling and chopper alarms.',
         '<b>AFE</b>: energy returned to the switchboard – the generators may see <b>reverse power</b> if ship load is low; PMS / generator reverse-power protection must be considered.',
@@ -93,7 +184,7 @@
         'Power, control and signals pass from the fixed pedestal to the rotating crane through an <b>electrical slip ring</b> (power rings, signal rings, sometimes fibre-optic rotary joint) and a <b>hydraulic swivel</b>.',
         'Typical faults: worn brushes, carbon dust causing earth faults, moisture ingress, loose connections, noise on signal rings.',
         'Check: brush wear, cleanliness, insulation resistance, heater, seals; some cranes have limited slew with cable loop instead of slip ring.']) +
-      H('Communication & interfaces') + L([
+      NF3() + H('Communication & interfaces') + L([
         'Crane status, alarms and E-stop to the ship / platform control system.',
         'Gas detection / ESD signals to stop the crane (platform philosophy).',
         'Talk-back / radio between crane operator and banksman; CCTV on hook and winches.',
@@ -113,7 +204,7 @@
         ['Emergency lowering / EOPS', 'Bring a suspended load down after loss of power or prime mover', 'Accumulator, hand pump, manual brake release with controlled lowering, or emergency power pack'],
         ['Wind speed', 'Stop operations above allowed wind', 'Anemometer at boom head / cab; alarm and display'],
         ['Heave compensation (AHC / PHC)', 'Reduce relative motion of load and seabed / vessel', 'Active (MRU-controlled winch) or passive (gas-spring cylinder) systems']]) +
-      H('Key points') + L([
+      NF4() + H('Key points') + L([
         'Bypass or override of limits / LMI is allowed only under procedure, with key switch control and logging – many incidents begin with a bypass.',
         'Limit switches and E-stops are <b>fail-safe</b>: wire break must stop the motion.',
         'LMI accuracy depends on calibration – after sensor replacement a re-calibration and check with test weight is typical.',

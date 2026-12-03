@@ -7,7 +7,7 @@
   const NOTE = '<p>General guidance only. The company’s safety management system (SMS) and cyber security plan, the class rules and the system makers’ documentation always govern. Items labelled “common practice” must be confirmed with the maker / company procedure. Never change OT network, firewall or control-system settings without authorisation and change management.</p>';
 
   const NF1 = () => { const D = ETO.D; const cd = pts => `<polyline class="w dsh" points="${pts}"/>`;
-return ETO.fig({ id: 'czc', title: 'Zones and conduits – how the ship network is divided', w: 860, h: 470, minw: 680,
+return ETO.fig({ id: 'czc', title: 'Zones and conduits – how the ship network is divided', w: 860, h: 490, minw: 680,
   svg: D.box(330, 20, 200, 44, 'Shore / internet', 'untrusted (WAN)', 'wan', '', 'alt') + D.w('430,64 430,84') +
     D.box(330, 84, 200, 44, 'Satcom link', 'VSAT · LEO · L-band', 'sat', '', 'alt') + D.w('430,128 430,150') +
     D.box(330, 150, 200, 52, 'Ship firewall', 'default: deny all', 'fw') +
@@ -16,20 +16,21 @@ return ETO.fig({ id: 'czc', title: 'Zones and conduits – how the ship network 
     D.hs('cnd', cd('530,176 640,176') + `<rect class="hit" x="530" y="166" width="110" height="20"/>`) + D.t(585, 168, 'conduit', 'bs') +
     D.box(640, 150, 200, 52, 'DMZ / ship-shore', 'remote access · updates · export', 'dmz') + cd('740,202 740,252') +
     D.box(640, 252, 200, 48, 'OT firewall / gateway', 'the way into OT', 'otg') + cd('640,276 530,276') +
-    D.box(330, 252, 200, 48, 'Monitoring – ICMS / IAS', 'alarm stations · historians', 'mon') + D.t(430, 234, '✕ no direct route', 'warn') +
+    D.box(330, 252, 200, 48, 'Monitoring – ICMS / IAS', 'alarm stations · historians', 'mon') + `<polyline class="fp" points="430,202 430,224" fill="none" stroke-width="2"/><path d="M424 226l12 12M436 226l-12 12" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>` + D.t(444, 237, 'no direct route', 'warn', 'start') +
     cd('740,300 740,350') + D.box(640, 350, 200, 52, 'Navigation / bridge', 'ECDIS · radar · autopilot · VDR', 'nav') +
-    D.w('110,350 110,322 430,322 430,300', '', 'dsh') + D.w('310,322 310,350', '', 'dsh') + D.dot(310, 322) +
+    D.w('110,350 110,322 340,322', '', 'dsh') + D.w('400,322 430,322 430,300', '', 'dsh') + D.w('310,322 310,350', '', 'dsh') + D.dot(310, 322) +
+    D.hs('gw2', `<rect x="340" y="312" width="60" height="20" rx="4" class="sym"/>`) + D.t(370, 326, 'gateway', 'bs') +
     D.box(20, 350, 180, 52, 'Power & propulsion', 'PMS · switchboards · drives', 'pwr') + D.box(220, 350, 180, 52, 'DP control', 'controllers · operator stations', 'dp') +
     D.box(420, 350, 190, 52, 'Safety systems', 'ESD · fire & gas', 'sfy', '', 'red') +
     D.hs('ow', `<polyline class="ar fp" points="515,350 515,302" marker-end="url(#ah)"/><rect class="hit" x="505" y="302" width="20" height="48"/>`) + D.t(524, 332, 'one-way', 'bs', 'start') +
-    D.t(20, 432, 'Dashed line = conduit: a firewall or gateway with documented rules.', 'bs', 'start') + D.t(20, 452, 'Each control zone keeps its own redundant networks (e.g. DP network A and B).', 'bs', 'start'),
+    D.t(20, 432, 'Every link between zones is a conduit – the firewall / gateway on it carries documented rules.', 'bs', 'start') + D.t(20, 452, 'Target security level (SL 1–4) for each zone: from the risk assessment (IEC 62443-3-2).', 'bs', 'start') + D.t(20, 472, 'Each control zone keeps its own redundant networks (e.g. DP network A and B).', 'bs', 'start'),
   keys: {
     wan: ['Shore / internet', 'Untrusted. Shore connections end in the DMZ – never directly in an OT zone.'],
     sat: ['Satcom link', 'VSAT, LEO or L-band terminals – see the Ship Networks & Satcom guide.'],
     fw: ['Ship firewall', 'Controls every crossing between zones: “deny all” by default, then only the specific hosts, ports and directions needed, each with a recorded reason.'],
     crew: ['Crew / welfare', 'Crew Wi-Fi and entertainment. Internet only; fully isolated from all other zones.'],
     off: ['Office IT', 'Master / admin PCs, e-mail, planned-maintenance software. Internet via the satcom firewall; no route to OT.'],
-    cnd: ['Conduit', 'Every link between zones is a conduit with a firewall or gateway and a documented rule set (IACS UR E26 zones and conduits).'],
+    cnd: ['Conduit', 'Every link between zones is a conduit with a firewall or gateway and a documented rule set (IACS UR E26 zones and conduits). Each zone gets a target security level (SL 1–4) from the risk assessment (IEC 62443-3-2) – not chosen from a drawing.'],
     dmz: ['DMZ / ship-shore', 'Remote-access gateway, data export server, update server – the only place where shore connections terminate.'],
     otg: ['OT firewall / gateway', 'Controlled conduit between the DMZ and the OT zones. Common practice – confirm the actual design with the maker / drawings.'],
     mon: ['Monitoring – ICMS / IAS', 'Reads data from the control zones; exports to shore only through the DMZ / firewall. No direct route from office or crew networks.'],
@@ -37,6 +38,7 @@ return ETO.fig({ id: 'czc', title: 'Zones and conduits – how the ship network 
     pwr: ['Control – power and propulsion', 'PMS, generator and switchboard controllers, propulsion / thruster drives. Own redundant control networks; link to ICMS via a defined gateway; no direct internet.'],
     dp: ['Control – DP', 'DP controllers, operator stations, position reference and sensor interfaces. Own redundant network; data to monitoring / logging via a controlled conduit. Cyber hardening must not reduce redundancy.'],
     sfy: ['Safety systems', 'ESD, fire & gas, emergency shutdown logic. Ideally standalone.'],
+    gw2: ['Gateway – control zones to monitoring', 'Defined gateway between the power / propulsion and DP control networks and ICMS – a conduit with documented rules like every other zone crossing.'],
     ow: ['One-way / read-only link', 'At most a one-way or read-only link from the safety systems to monitoring, through a defined conduit.'] } }); };
   const NF2 = () => { const D = ETO.D; const ap = (pts, p, c = '') => `<polyline class="ar ${c}" data-p="${p}" points="${pts}" marker-end="url(#ah)"/>`;
 return ETO.fig({ id: 'cra', title: 'Maker remote access – one controlled, logged, time-limited session', w: 860, h: 330, minw: 680,
@@ -50,7 +52,7 @@ return ETO.fig({ id: 'cra', title: 'Maker remote access – one controlled, logg
     ap('200,175 248,175', 'au') + D.box(250, 150, 200, 50, 'Authorise on board', 'Master / CE / ETO per SMS', 'au', 'au', 'grn') +
     ap('450,175 600,175 600,90', 'au', 'dash') +
     ap('650,90 650,240', 'wr', 'dash') + D.box(470, 240, 240, 50, 'Watch & record', 'who · when · system · what changed', 'wr', 'wr') +
-    D.box(720, 150, 130, 60, 'Modem / 4G', 'never on OT', 'bad', '', 'red') + `<polyline class="ar fp" points="785,150 785,90" marker-end="url(#ah)"/>` + D.t(800, 128, '✕', 'warn', 'start') +
+    D.box(720, 150, 130, 60, 'Modem / 4G', 'never on OT', 'bad', '', 'red') + `<polyline class="fp" points="785,150 785,114" fill="none" stroke-width="2"/><path d="M779 96l12 12M791 96l-12 12" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>` +
     `<g data-v="cl">` + D.t(590, 314, 'session closed · log kept', 'lb') + `</g>`,
   steps: [
     { t: 'Request', d: 'The maker requests the session in advance: purpose, which system, when and how long.', live: ['mk', 'rq'], show: ['off'] },
@@ -71,15 +73,16 @@ return ETO.fig({ id: 'cra', title: 'Maker remote access – one controlled, logg
   const NF3 = () => { const D = ETO.D; const ap = (pts, p, c = '') => `<polyline class="ar ${c}" data-p="${p}" points="${pts}" marker-end="url(#ah)"/>`;
 const X = (x, y) => `<path d="M${x - 8} ${y - 8}l16 16M${x + 8} ${y - 8}l-16 16" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>`;
 return ETO.fig({ id: 'cin', title: 'Cyber incident on board – safe, isolate, record, report, recover', w: 860, h: 370, minw: 680,
-  svg: D.box(20, 30, 150, 48, 'Shore / internet', '', 'sh') + D.w('170,54 230,54', '', 'dsh') +
-    D.box(230, 30, 160, 48, 'Firewall / DMZ', '', 'fw') + D.w('390,54 470,54', '', 'dsh') +
-    D.box(470, 30, 170, 48, 'OT monitoring', 'ICMS / IAS', 'mon') + D.w('310,78 310,130', '', 'dsh') +
-    D.box(230, 130, 160, 48, 'Office PC', 'infected', 'pc', '', 'red') +
-    D.w('555,78 555,130', 'ct', 'dsh') + D.box(470, 130, 170, 48, 'Critical control', 'PMS · DP · propulsion', 'crit', 'ct') +
-    D.w('640,154 700,154', 'loc') + D.box(700, 130, 140, 48, 'Local / back-up', 'manual · standby', 'loc', 'loc', 'alt') +
-    `<g data-v="x">` + X(200, 54) + X(430, 54) + X(310, 104) + `</g>` +
+  svg: D.box(20, 30, 130, 48, 'Shore / internet', '', 'sh') + D.w('150,54 185,54', '', 'dsh') +
+    D.box(185, 30, 150, 48, 'Firewall / DMZ', '', 'fw') + D.w('335,54 360,54', '', 'dsh') +
+    D.box(360, 30, 120, 48, 'OT gateway', '', 'otg') + D.w('480,54 520,54', '', 'dsh') +
+    D.box(520, 30, 150, 48, 'OT monitoring', 'ICMS / IAS', 'mon') + D.w('260,78 260,130', '', 'dsh') +
+    D.box(180, 130, 160, 48, 'Office PC', 'infected', 'pc', '', 'red') +
+    D.w('595,78 595,130', 'ct', 'dsh') + D.box(520, 130, 150, 48, 'Critical control', 'PMS · DP · propulsion', 'crit', 'ct') +
+    D.w('670,154 700,154', 'loc') + D.box(700, 130, 140, 48, 'Local / back-up', 'manual · standby', 'loc', 'loc', 'alt') +
+    `<g data-v="x">` + X(167, 54) + X(347, 54) + X(260, 104) + `</g>` +
     `<g data-v="s">` + D.t(770, 198, 'safe mode', 'lb') + `</g>` +
-    ap('310,178 310,226 95,226 95,258', 'rp', 'dash') + D.t(200, 220, 'alert', 'bs') +
+    ap('260,178 260,226 95,226 95,258', 'rp', 'dash') + D.t(178, 220, 'alert', 'bs') +
     D.box(20, 260, 150, 52, 'Recognise & report', 'OOW · DPO · CE · Master', 'rp', 'rp') + D.pa('170,286 200,286') +
     D.box(200, 260, 150, 52, 'Record', 'timeline · photos · actions', 'rc', 'rc') + D.pa('350,286 380,286') +
     D.box(380, 260, 160, 52, 'Report ashore', 'company DPA · maker', 'ra', 'ra') + D.pa('540,286 570,286') +
@@ -95,6 +98,7 @@ return ETO.fig({ id: 'cin', title: 'Cyber incident on board – safe, isolate, r
   keys: {
     sh: ['Shore / internet', 'Disconnect the link to OT if the infection could spread or be controlled from outside.'],
     fw: ['Firewall / DMZ', 'Where conduits are opened (disconnected) in a controlled way.'],
+    otg: ['OT gateway', 'The conduit into the OT zones – the same arrangement as in the zones and conduits figure. Open (disconnect) it to isolate OT from the office and shore.'],
     mon: ['OT monitoring', 'Watch for spread to other zones.'],
     pc: ['Infected device', 'Example: an office PC. Isolate its network cable – do not power it off blindly.'],
     crit: ['Critical control', 'PMS, DP, propulsion. Keep the running process safe – do not drop it while isolating.'],

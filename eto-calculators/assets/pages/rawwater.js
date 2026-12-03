@@ -6,6 +6,97 @@
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance with typical values only. The pump and motor maker’s manuals, the unit’s operations manual, drawings and procedures, flag requirements and class rules always govern.</p>';
 
+  const NF1 = () => { const D = ETO.D; const clamps = [110, 160, 210].map(y => `<rect x="332" y="${y}" width="27" height="7" rx="2" fill="var(--mut)"/>`).join('');
+return ETO.fig({ id: 'rwc', title: 'Electric submersible pump in a caisson (section, not to scale)', w: 860, h: 400, minw: 680,
+  svg: `<rect x="0" y="170" width="860" height="215" fill="color-mix(in srgb,#2563eb 11%,var(--field))"/>` +
+    D.hs('wl', `<path d="M0 170H860M0 214H860" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="7 5"/>`) + D.t(850, 164, 'highest operating water level', 'bs', 'end') + D.t(850, 230, 'lowest operating water level', 'bs', 'end') +
+    D.hs('hull', `<rect class="blk" x="20" y="84" width="270" height="50" rx="6"/>`) + D.t(155, 114, 'hull (elevated)', 'bl') +
+    D.hs('cai', `<path d="M300 84V372M380 84V372" stroke="var(--ink-2)" stroke-width="5"/><rect x="300" y="372" width="80" height="10" fill="none" stroke="var(--ink-2)" stroke-dasharray="3 3"/>`) + D.t(390, 120, 'caisson', 'lb', 'start') +
+    D.hs('scr', `<rect class="hit" x="296" y="366" width="88" height="20"/>`) + D.t(390, 384, 'intake screen', 'lb', 'start') +
+    D.hs('hp', `<rect x="290" y="76" width="100" height="10" fill="var(--ink-2)"/>`) + D.t(286, 72, 'head plate', 'bs', 'end') +
+    D.hs('ris', `<rect class="sym" x="334" y="40" width="12" height="210"/>`) + clamps +
+    D.hs('pmp', `<rect class="blk" x="322" y="250" width="36" height="44" rx="4"/>`) + D.t(296, 276, 'pump', 'lb', 'end') +
+    `<path d="M322 300h36M322 306h36" stroke="var(--ink-2)" stroke-width="2" stroke-dasharray="3 3"/>` + D.t(296, 308, 'intake', 'bs', 'end') +
+    D.hs('mot', `<rect class="blk alt" x="322" y="312" width="36" height="52" rx="4"/>`) + D.t(296, 344, 'motor', 'lb', 'end') +
+    D.hs('cab', `<path d="M352 312V60H452" fill="none" stroke="#16a34a" stroke-width="2.6"/>`) + D.t(390, 142, 'cable + clamps', 'bs', 'start') +
+    D.box(452, 40, 110, 40, 'Deck JB', '', 'jb') + D.w('562,60 610,60') + D.box(610, 40, 170, 40, 'Starter / MPR', '', 'st') +
+    D.w('340,40 340,24 262,24') + D.dot(340, 24) + D.hs('nrv', `<rect class="sym" x="222" y="14" width="40" height="20" rx="3"/><path d="M232 18l12 6-12 6z" fill="var(--accent)"/>`) + D.t(242, 50, 'NRV', 'lb') +
+    D.w('222,24 182,24') + D.box(62, 6, 120, 36, 'Strainer', '', 'str') + D.pa('62,24 20,24 20,74', 'c3') + D.t(26, 66, 'to SW / fire main', 'bs', 'start') +
+    D.pa('430,214 430,248', '') + D.pa('430,248 430,214', '') + D.t(440, 236, 'submergence', 'bs', 'start') + D.t(440, 250, '(maker data)', 'bs', 'start'),
+  keys: {
+    wl: ['Operating water levels', 'Tide, surge and air gap change the water level in the caisson. The maximum water depth / air gap at which the pump is still submerged must be known.'],
+    hull: ['Hull', 'Caissons are fixed to the hull side or pass through the hull; some designs put pumps inside or on the legs.'],
+    cai: ['Caisson (sea water tower)', 'Vertical steel tube reaching below the lowest operating water level; protects pump and cable from waves, current and debris. Open bottom or slots near the bottom.'],
+    scr: ['Intake screen', 'Keeps out fish, jellyfish, plastic and debris. A blocked intake gives low suction head, cavitation, motor overheating and dry-run trips.'],
+    hp: ['Head plate', 'The pump hangs from it; riser sections are flanged and lowered one by one.'],
+    ris: ['Riser pipe', 'Carries the discharge to deck. Guide rails or centralisers stop the pump swinging and chafing the cable on the caisson wall.'],
+    pmp: ['Pump section', 'Submergence above the intake must avoid vortex and air drawing (maker data).'],
+    mot: ['Submersible motor', 'Cooled by the water flowing past it – many makers need a minimum flow velocity or a shroud / cooling sleeve.'],
+    cab: ['Submersible cable', 'Clamped to the riser. Insulation and seals are the weak points of an ESP.'],
+    jb: ['Deck junction box', 'Where motor and cable can be separated to find which is faulty when testing insulation.'],
+    st: ['Starter and motor protection relay', 'See the Protection tab.'],
+    nrv: ['Non-return valve', 'Holds the column full and prevents reverse rotation on stop.'],
+    str: ['Deck strainer', 'Duplex or self-cleaning; high differential pressure alarm indicates blockage.'] } }); };
+  const NF2 = () => { const D = ETO.D; return ETO.fig({ id: 'rwp', title: 'Protection of a submersible pump motor – where each function sits', w: 860, h: 400, minw: 680,
+  svg: D.bus(40, 300, 40, '', '') + D.t(40, 28, 'switchboard (IT system)', 'lb', 'start') +
+    D.w('120,40 120,80') + D.dot(120, 40) + D.box(60, 80, 120, 40, 'Breaker / fuses', '', 'brk') +
+    D.w('120,120 120,150') + D.box(60, 150, 120, 50, 'Starter', 'DOL / soft / VFD', 'st') +
+    D.box(220, 150, 170, 50, 'Motor protection relay', 'overload · underload · phase', 'mpr', '', 'alt') + D.pa('218,175 182,175', 'dash') +
+    D.w('300,40 455,40 455,74') + D.dot(300, 40) + D.box(360, 74, 190, 40, 'IMD', 'earth fault / insulation', 'imd') +
+    D.w('120,200 120,260 300,260') + D.box(300, 240, 110, 40, 'Deck JB', 'motor / cable split', 'jb') +
+    `<rect x="560" y="214" width="290" height="166" rx="10" fill="color-mix(in srgb,#2563eb 11%,var(--field))"/>` + D.t(840, 372, 'in sea water', 'bs', 'end') +
+    D.w('410,260 598,260') + D.t(480, 252, 'submersible cable', 'bs') +
+    D.box(600, 230, 160, 60, 'Submersible motor', 'water-cooled', 'mot') +
+    D.box(600, 300, 160, 34, 'Seal / oil chamber', '', 'seal', '', 'alt') +
+    D.pa('680,228 680,175 392,175', 'dash') + D.t(560, 168, 'PTC / PT100 – extra cores', 'bs') +
+    D.pa('600,317 520,317 520,334', 'dash') + D.box(400, 334, 160, 40, 'Seal monitoring relay', '', 'slr') + D.t(606, 350, 'moisture probe', 'bs', 'start') +
+    D.pa('400,354 240,354 240,202', 'dash') + D.t(248, 346, 'trip / alarm', 'bs', 'start'),
+  keys: {
+    brk: ['Short circuit protection', 'Breaker or fuses coordinated with the starter, for cable or motor faults.'],
+    st: ['Starter', 'Restart lockout / starts-per-hour limit per maker – repeated starts overheat the motor.'],
+    mpr: ['Motor protection relay', 'Overload / thermal model set to nameplate (motor cooled only by water flow); underload / dry-run (low kW or cos phi, flow switch or low discharge pressure with delay); phase loss / unbalance – single phasing destroys a submersible motor in minutes.'],
+    imd: ['Insulation monitoring', 'IMD on an IT system, or an earth-fault relay. Offline monitors in the starter can measure IR every time the motor stops and block a start below a set level.'],
+    jb: ['Deck junction box', 'IR of motor + cable is measured here, phase to earth, with the motor isolated and leads disconnected from the starter; separate motor and cable to find which is faulty. Compare trends, not single values.'],
+    mot: ['Submersible motor', 'Insulation breakdown in sea water is the typical end of life – a falling IR trend is the early warning to pull the pump.'],
+    seal: ['Seal / oil chamber', 'Water entering through the shaft seal is detected here before it reaches the windings.'],
+    slr: ['Seal monitoring relay', 'Reads the moisture or conductivity probe in the seal / oil chamber.'] } }); };
+  const NF3 = () => { const D = ETO.D; const X = (x, y) => `<path d="M${x - 8} ${y - 8}l16 16M${x + 8} ${y - 8}l-16 16" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>`;
+const pu = (x, w, a, b, k, pk, px, cl) => D.box(x, 250, w, 44, a, b, k, '', cl) + D.w(`${x + w / 2},294 ${x + w / 2},330`) + D.box(x, 330, w, 36, pk, '', px) + D.w(`${x + w / 2},250 ${x + w / 2},200`) + D.dot(x + w / 2, 200);
+const fl = (x, k) => `<g data-v="${k}">` + D.pa(`${x},246 ${x},206`, 'c1') + `</g>`;
+return ETO.fig({ id: 'rwf', title: 'Fire water on an elevated jack-up – redundancy (typical, qualitative)', w: 860, h: 400, minw: 680,
+  svg: D.box(60, 40, 170, 44, 'Hydrants / hoses', '', 'hy') + D.w('145,84 145,200') + D.dot(145, 200) +
+    D.box(300, 40, 170, 44, 'Deluge', '', 'dl') + D.w('385,84 385,200') + D.dot(385, 200) +
+    D.box(540, 40, 180, 44, 'Helideck protection', '', 'hd') + D.w('630,84 630,200') + D.dot(630, 200) +
+    D.hs('fm', `<rect class="hit" x="40" y="190" width="800" height="20"/>` + D.bus(40, 820, 200, '', '')) + D.t(250, 192, 'fire main (ring)', 'lb', 'start') +
+    D.box(740, 120, 100, 40, 'Pressure', 'switch / tx', 'ps') + D.w('790,160 790,200') + D.dot(790, 200) +
+    pu(80, 150, 'Main fire pump 1', 'caisson A', 'p1', 'MSB section A', 'sa') +
+    pu(270, 150, 'Main fire pump 2', 'caisson B', 'p2', 'MSB section B', 'sb') +
+    pu(460, 170, 'Emergency fire pump', 'independent', 'ep', 'Emergency SWB / diesel', 'es', 'alt') +
+    pu(670, 130, 'Jockey pump', 'keeps pressure', 'jp', 'MSB', 'sj') +
+    fl(175, 'f1') + fl(365, 'f2') + fl(565, 'fe') + fl(755, 'fj') +
+    `<g data-v="dm">` + D.pa('165,196 165,88', 'c3') + D.t(172, 150, 'demand', 'bs', 'start') + `</g>` +
+    `<g data-v="x1">` + X(222, 256) + D.t(155, 238, 'caisson / pump lost', 'warn') + `</g>` +
+    `<g data-v="xp">` + X(222, 336) + X(412, 336) + D.t(250, 390, 'main power lost', 'warn') + `</g>` +
+    D.t(840, 390, 'Fire pump cables routed separately.', 'bs', 'end'),
+  steps: [
+    { t: 'Standby', d: 'The jockey pump keeps the ring main pressurised – no water hammer, immediate water when a valve opens.', show: ['fj'] },
+    { t: 'Demand', d: 'A hydrant or deluge valve opens, the pressure falls and a main fire pump starts automatically (or from a remote start station).', show: ['dm', 'f1'] },
+    { t: 'One caisson or pump lost', d: 'Main pumps in separate caissons / locations: one fire or one damaged caisson does not remove all fire water. The other main pump supplies the main.', show: ['dm', 'x1', 'f2'] },
+    { t: 'Main power lost', d: 'The emergency fire pump, independent of the main machinery space (diesel-driven, diesel-hydraulic or fed from the emergency switchboard), supplies the main.', show: ['dm', 'xp', 'fe'] }],
+  keys: {
+    hy: ['Hydrants and hoses', 'On an elevated jack-up the raw water pumps are the fire pumps (or feed them).'],
+    dl: ['Deluge', 'Losing raw water means losing fire fighting, deluge and helideck protection.'],
+    hd: ['Helideck protection', 'Supplied from the same fire main.'],
+    fm: ['Fire main', 'Know the required fire main pressure and the pumps needed to maintain it. Jetting may share pumps – it must not reduce fire main capacity below requirements.'],
+    ps: ['Pressure switch / transmitter', 'Low main pressure starts the duty fire pump (arrangement per unit).'],
+    p1: ['Main fire pump 1', 'Each main pump can supply the required fire main pressure and flow.'],
+    p2: ['Main fire pump 2', 'In a separate caisson / location from pump 1.'],
+    ep: ['Emergency fire pump', 'Independent of the main machinery space: e.g. diesel-driven lineshaft or diesel-hydraulic submersible, or electric from the emergency switchboard.'],
+    jp: ['Jockey pump', 'Small pump that keeps the main pressurised.'],
+    sa: ['MSB section A', 'Supplies main fire pump 1.'],
+    sb: ['MSB section B', 'Supplies main fire pump 2 – a different section from pump 1.'],
+    es: ['Emergency source', 'Emergency switchboard / generator or the pump’s own diesel engine.'],
+    sj: ['Jockey pump supply', 'From the main switchboard.'] } }); };
   const S = [
     ['overview', '🌊', 'Why jack-ups need raw water pumps', () =>
       `<p>A <b>jack-up</b> floats like a barge when moving, but when on location its legs stand on the seabed and the hull is jacked clear of the sea – often tens of metres above the water. Once elevated, the normal <b>sea chests and hull suctions are in the air</b> and cannot supply water. All sea water the unit needs must then be <b>lifted from the sea</b> by raw water pumps that reach down to below the lowest expected water level.</p>` +
@@ -37,7 +128,7 @@
         'The caisson bottom is open (or has an intake screen / strainer basket); slots or holes near the bottom let water in.',
         'Pump is usually suspended from a <b>head plate</b> at the top of the caisson; riser pipe sections are flanged and lowered one by one.',
         'Guide rails or centralisers keep the pump from swinging and chafing the cable against the caisson wall.']) +
-      H('Intake screens and strainers') + L([
+      NF1() + H('Intake screens and strainers') + L([
         'Intake screens at the caisson bottom keep out fish, jellyfish, plastic and debris; deck strainers (duplex or self-cleaning) protect heat exchangers and nozzles.',
         'Differential pressure across strainers is a good indicator of blockage – an alarm on high DP is common on cooling systems.',
         'Blocked intakes lead to low suction head, cavitation, overheating of the motor (reduced flow past it) and dry-run trips.']) +
@@ -77,7 +168,7 @@
         ['Earth fault / insulation monitoring', 'Insulation breakdown of motor or cable in sea water', 'IMD on IT system, earth-fault relay; some relays measure IR offline when the motor is stopped'],
         ['Short circuit', 'Cable or motor faults', 'Breaker / fuses coordinated with starter'],
         ['Restart lockout / starts per hour', 'Repeated starts overheat the motor', 'Start counter / anti-restart timer per maker']]) +
-      H('Insulation monitoring of submersible motors') + L([
+      NF2() + H('Insulation monitoring of submersible motors') + L([
         'Insulation resistance (IR) of motor + cable is measured from the deck junction box or starter, phase to earth, with the motor isolated and leads disconnected from the starter.',
         'Use the test voltage the maker allows (often 500 V or 1000 V DC for LV motors, typical) – check the manual for submersible motors and VFD outputs (disconnect drives before testing).',
         'Readings fall with cable length and water temperature – compare <b>trends</b> under similar conditions rather than single values.',
@@ -112,7 +203,7 @@
         'Some units can cross-connect raw water and fire main systems through valves – know the line-up.',
         'Jockey pump keeps the ring main pressurised to avoid water hammer and give immediate water.',
         'When afloat (moving), sea chest fire pumps may be used instead – know which pumps are available in each mode.']) +
-      H('Redundancy for other services') + L([
+      NF3() + H('Redundancy for other services') + L([
         'Cooling water: duty / standby pumps; loss of cooling to generators may cause a blackout – common-mode risks include shared caisson, shared strainer, shared switchboard section.',
         'Preload: several pumps in parallel to fill preload tanks quickly; a failed pump slows preloading but should not create an unsafe condition.',
         'Jetting supply: may share pumps with fire main – check that jetting use does not reduce fire main capacity below requirements.']) +

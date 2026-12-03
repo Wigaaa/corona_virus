@@ -71,7 +71,7 @@ return ETO.fig({ id: 'sbk', title: 'Blockage zones and the RF hazard zone (plan 
   svg: D.hs('bz1', wedge(A1, 190, '#64748b')) + D.hs('bz2', wedge(A2, 190, '#9333ea')) +
     D.hs('hull', `<path class="blk" d="M60 220V120Q60 100 90 100H600Q700 100 790 170Q700 240 600 240H90Q60 240 60 220Z" style="fill-opacity:.55"/>`) + D.t(760, 174, 'bow', 'bs', 'end') +
     D.hs('fun', `<rect x="${fun[0]}" y="${fun[1]}" width="${fun[2]}" height="${fun[3]}" rx="6" style="fill:color-mix(in srgb,#475569 45%,var(--card));stroke:#475569;stroke-width:1.8"/>`) + D.t(250, 210, 'funnel', 'bs') +
-    D.hs('rf', `<path d="M${A1[0]} ${A1[1]}L452 44A160 160 0 0 1 468 92Z" style="fill:#f59e0b;opacity:.3;stroke:#d97706"/>`) + D.t(476, 70, 'RF hazard zone', 'lb', 'start') + D.t(476, 86, '(maker’s figures)', 'bs', 'start') +
+    D.hs('rf', `<path d="M${A1[0]} ${A1[1]}L452 44A160 160 0 0 1 468 92Z" style="fill:#f59e0b;opacity:.3;stroke:#d97706"/><path d="M${A2[0]} ${A2[1]}L452 148A160 160 0 0 1 468 196Z" style="fill:#f59e0b;opacity:.3;stroke:#d97706"/>`) + D.t(476, 70, 'RF hazard zone', 'lb', 'start') + D.t(476, 86, '(maker’s figures)', 'bs', 'start') +
     D.hs('a1', `<circle cx="${A1[0]}" cy="${A1[1]}" r="9" class="sym"/>`) + D.t(326, 124, 'antenna 1', 'lb', 'start') +
     D.hs('a2', `<circle cx="${A2[0]}" cy="${A2[1]}" r="9" class="sym"/>`) + D.t(326, 228, 'antenna 2', 'lb', 'start') +
     D.t(100, 30, 'grey: blocked for antenna 1', 'bs', 'start') + D.t(100, 318, 'purple: blocked for antenna 2', 'bs', 'start') +
@@ -82,7 +82,7 @@ return ETO.fig({ id: 'sbk', title: 'Blockage zones and the RF hazard zone (plan 
     bz1: ['Blockage zone – antenna 1', 'Programmed in the ACU so the antenna mutes transmission in this sector; on dual-antenna installations it hands over to antenna 2.'],
     bz2: ['Blockage zone – antenna 2', 'A different sector – each antenna covers the other’s blocked sector.'],
     a1: ['Antenna 1', 'Above-deck unit.'], a2: ['Antenna 2', 'Second above-deck unit on dual-antenna installations.'],
-    rf: ['RF radiation hazard zone', 'In front of the transmitting antenna. Use the maker’s figures – no generic distance applies. Before working aloft near any transmitting antenna, get it muted or switched off and tagged under the permit-to-work / aloft procedure.'] } }); };
+    rf: ['RF radiation hazard zones', 'In front of each transmitting antenna – both point at the same satellite, so the zones are parallel. Use the maker’s figures – no generic distance applies. Before working aloft near any transmitting antenna, get it muted or switched off and tagged under the permit-to-work / aloft procedure.'] } }); };
   const NF4 = () => { const D = ETO.D; const X = (x, y) => `<path d="M${x - 8} ${y - 8}l16 16M${x + 8} ${y - 8}l-16 16" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>`;
 const ap = (pts, p) => `<polyline class="ar" data-p="${p}" points="${pts}" marker-end="url(#ah)"/>`;
 return ETO.fig({ id: 'sfo', title: 'Link failover – which link carries which traffic', w: 860, h: 300, minw: 680,
@@ -133,13 +133,13 @@ return ETO.fig({ id: 'sph', title: 'Voice systems on board – which still work 
     D.box(20, 58, 220, 44, 'IP-PABX', 'LAN · PoE switch · UPS', 'ip', 'ip') + D.w('240,80 750,80', 'ip') + D.hs('iph', st.map(s => ph(s[1], 80, 'ip')).join('')) +
     D.box(20, 148, 220, 44, 'Talk-back / intercom', 'supply per ship drawings', 'tb', 'tb') + D.w('240,170 470,170', 'tb') + D.hs('tbs', ph(330, 170, 'tb') + ph(470, 170, 'tb')) +
     D.box(20, 238, 220, 44, 'Sound-powered telephones', 'no ship power needed', 'sp', 'sp', 'grn') + D.w('240,260 750,260', 'sp') + D.hs('sps', st.map(s => ph(s[1], 260, 'sp')).join('')) +
-    `<g data-v="b">` + D.t(130, 124, '✕ LAN / UPS lost', 'warn') + `</g>` +
+    `<g data-v="c"><polyline points="240,170 470,170" style="fill:none;stroke:#d97706;stroke-width:3;stroke-dasharray:7 5"/></g>` + `<g data-v="b">` + D.t(130, 124, '✕ LAN / UPS lost', 'warn') + `</g>` +
     `<g data-v="c">` + D.t(130, 214, 'only if its supply survives', 'lb') + D.t(130, 304, 'still works', 'lb') + `</g>` +
     D.t(20, 330, 'Each ship’s approved arrangement (SOLAS II-1/29 and II-1/37) is set by flag / class.', 'bs', 'start'),
   steps: [
     { t: 'Normal', d: 'Several independent voice systems run side by side so orders can still be passed when one fails.', live: ['ip', 'tb', 'sp'] },
     { t: 'LAN or UPS failure', d: 'An IP-PABX runs on the ship LAN – it depends on the switches, PoE and the UPS, so it is not a replacement for the independent systems.', live: ['tb', 'sp'], show: ['b'] },
-    { t: 'Loss of ship power', d: 'Sound-powered telephones generate their own speech signal and work without any ship power supply. Talk-back works only if its supply (often the emergency switchboard or a battery) survives – check the drawings for each ship.', live: ['sp'], show: ['b', 'c'] }],
+    { t: 'Loss of all ship power', d: 'Sound-powered telephones generate their own speech signal and work without any ship power supply. Talk-back works only if its supply (often the emergency switchboard or a battery) survives – shown amber dashed; check the drawings for each ship.', live: ['sp'], show: ['b', 'c'] }],
   keys: {
     ip: ['IP-PABX', 'Connects cabins, offices, bridge, ECR and workshops; may route calls to satcom lines. Runs on the voice VLAN with PoE phones.'],
     iph: ['IP phones', 'Powered over the LAN (PoE).'],

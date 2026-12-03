@@ -15,11 +15,13 @@ return ETO.fig({ id: 'irs', title: 'RS-485 multidrop – a daisy chain terminate
     D.t(150, 94, 'A', 'lb') + D.t(150, 134, 'B', 'lb') + D.t(180, 166, '0 V common', 'bs', 'start') +
     term(40) + term(820) + D.t(40, 88, '120 Ω', 'bs') + D.t(820, 88, '120 Ω', 'bs') +
     dv.map(d => { const x = d[0]; return D.w(`${x - 12},100 ${x - 12},210`) + D.w(`${x},140 ${x},210`) + D.w(`${x + 12},172 ${x + 12},210`) + D.dot(x - 12, 100) + D.dot(x, 140) + D.dot(x + 12, 172) + D.box(x - 75, 210, 150, 50, d[1], d[2], d[3], '', d[3] === 'ms' ? 'grn' : ''); }).join('') +
-    D.box(580, 20, 170, 44, 'Star / long stub', 'avoid', 'bad', '', 'red') + `<polyline class="fp" points="665,64 665,100" fill="none" stroke-width="2"/>` + D.t(676, 86, '✕', 'warn', 'start') +
+    D.box(580, 20, 170, 44, 'Star / long stub', 'avoid', 'bad', '', 'red') + `<polyline class="fp" points="659,64 659,100" fill="none" stroke-width="2"/><polyline class="fp" points="671,64 671,140" fill="none" stroke-width="2"/>` + D.dot(659, 100) + D.dot(671, 140) + D.t(682, 86, '✕', 'warn', 'start') +
+    D.hs('scr', `<rect x="56" y="88" width="748" height="64" rx="10" fill="none" stroke="currentColor" stroke-dasharray="3 5" opacity=".55"/>`) + D.t(250, 84, 'screen – earth per maker / class', 'bs', 'start') +
     D.t(20, 296, 'Power OFF, measure A–B: ≈ 60 Ω = two terminators · 120 Ω = one missing · ≈ 40 Ω = three fitted', 'bs', 'start') +
     D.t(20, 316, 'Power ON, idle: differential voltage > 200 mV = biasing present', 'bs', 'start'),
   keys: {
     pa: ['Differential pair A / B', 'One twisted pair, daisy-chained from device to device. Wire A / B consistently – makers label A and B (or D− / D+) differently; if nothing works, swap the pair at one device.'],
+    scr: ['Cable screen', 'Shielded twisted-pair cable. Terminate the screen with 360° glands; where and how it is earthed follows the maker / class – one end or both is not a free choice.'],
     cm: ['Signal common (0 V)', 'Connect the reference / common wire as well as the screen – a floating common causes errors and damaged ports.'],
     rt: ['Termination 120 Ω', 'One at each end of the line only. Check with a resistance measurement, power off.'],
     ms: ['Master', 'Polls the slaves in turn. Biasing (fail-safe) is commonly at the master – maker.'],
@@ -54,14 +56,15 @@ const Y = v => 330 - v * 30, seg = [[80, 180, 0], [180, 260, 1], [260, 340, 0], 
 const hP = seg.map(s => `${s[0]},${Y(s[2] ? 3.5 : 2.5)} ${s[1]},${Y(s[2] ? 3.5 : 2.5)}`).join(' '), lP = seg.map(s => `${s[0]},${Y(s[2] ? 1.5 : 2.5)} ${s[1]},${Y(s[2] ? 1.5 : 2.5)}`).join(' ');
 return ETO.fig({ id: 'icn', title: 'CAN bus – terminated backbone and signal levels', w: 860, h: 350, minw: 680,
   svg: D.hs('bus', `<line x1="60" y1="90" x2="800" y2="90" stroke="#2563eb" stroke-width="2.6"/><line x1="60" y1="120" x2="800" y2="120" stroke="#d97706" stroke-width="2.6"/><rect class="hit" x="60" y="82" width="740" height="46"/>`) +
-    D.t(90, 84, 'CAN_H', 'lb', 'start') + D.t(90, 138, 'CAN_L', 'lb', 'start') + term(60) + term(800) + D.t(60, 74, '120 Ω', 'bs') + D.t(800, 74, '120 Ω', 'bs') +
-    [[240, 'Engine ECU', 'J1939', 'n1'], [400, 'Drive', 'CANopen', 'n2'], [560, 'Battery system', '', 'n3'], [700, 'Sensor', '', 'n4']].map(n => D.w(`${n[0] - 6},90 ${n[0] - 6},150`) + D.w(`${n[0] + 6},120 ${n[0] + 6},150`) + D.dot(n[0] - 6, 90) + D.dot(n[0] + 6, 120) + D.box(n[0] - 60, 150, 120, 44, n[1], n[2], n[3])).join('') +
+    D.t(90, 84, 'CAN_H', 'lb', 'start') + D.t(90, 114, 'CAN_L', 'lb', 'start') + D.hs('gnd', `<line x1="80" y1="140" x2="780" y2="140" stroke="currentColor" stroke-width="1.8" stroke-dasharray="2 4"/>`) + D.t(780, 136, 'CAN_GND', 'bs', 'end') + term(60) + term(800) + D.t(60, 74, '120 Ω', 'bs') + D.t(800, 74, '120 Ω', 'bs') +
+    [[240, 'Engine ECU', 'J1939', 'n1'], [400, 'Drive', 'CANopen', 'n2'], [560, 'Battery system', '', 'n3'], [700, 'Sensor', '', 'n4']].map(n => D.w(`${n[0] - 6},90 ${n[0] - 6},150`) + D.w(`${n[0] + 6},120 ${n[0] + 6},150`) + D.w(`${n[0] + 18},140 ${n[0] + 18},150`) + D.dot(n[0] - 6, 90) + D.dot(n[0] + 6, 120) + D.dot(n[0] + 18, 140) + D.box(n[0] - 60, 150, 120, 44, n[1], n[2], n[3])).join('') +
     D.t(130, 214, 'recessive', 'bs') + D.t(220, 214, 'dominant', 'bs') +
     D.hs('lv', `<path class="ax" d="M80 220V330H500"/><polyline points="${hP}" fill="none" stroke="#2563eb" stroke-width="2.6"/><polyline points="${lP}" fill="none" stroke="#d97706" stroke-width="2.6"/><rect class="hit" x="80" y="220" width="420" height="110"/>`) +
     D.t(74, Y(3.5) + 4, '3.5 V', 'bs', 'end') + D.t(74, Y(2.5) + 4, '2.5 V', 'bs', 'end') + D.t(74, Y(1.5) + 4, '1.5 V', 'bs', 'end') +
     D.t(540, 250, 'Power OFF: CAN_H – CAN_L ≈ 60 Ω', 'lb', 'start') + D.t(540, 274, 'Power ON, idle: both ≈ 2.5 V', 'lb', 'start') + D.t(540, 298, 'Keep drop cables short', 'lb', 'start'),
   keys: {
-    bus: ['CAN_H / CAN_L', 'Differential pair plus ground, twisted shielded 120 Ω cable (ISO 11898).'],
+    gnd: ['CAN_GND', 'Signal ground conductor carried with the pair to every node.'],
+    bus: ['CAN_H / CAN_L', 'Differential pair plus ground (CAN_GND), twisted shielded 120 Ω cable (ISO 11898).'],
     rt: ['Termination 120 Ω', 'At both ends of the backbone only. Missing or extra terminators cause error frames and bus-off.'],
     n1: ['Engine ECU (J1939)', 'Most modern diesel engines. Fault codes: SPN = the parameter, FMI = the failure type – look them up in the engine maker’s list.'],
     n2: ['Drive (CANopen)', 'Each node needs a unique node ID and the same bit rate.'],
