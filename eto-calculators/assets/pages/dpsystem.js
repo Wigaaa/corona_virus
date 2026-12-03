@@ -35,14 +35,15 @@
 return ETO.fig({ id: 'dar', title: 'DP architecture – everything split into redundancy groups (typical DP2)', w: 860, h: 348, minw: 680,
   svg: D.hs('net', `<polyline class="w dsh" points="40,66 820,66"/><polyline class="w dsh" points="40,80 820,80"/>`) + D.t(36, 60, 'DP networks A and B', 'bs', 'start') + D.t(826, 70, 'A', 'bs', 'start') + D.t(826, 84, 'B', 'bs', 'start') +
     D.box(330, 8, 200, 44, 'Operator stations', 'bridge consoles', 'os') + D.w('400,52 400,66') + D.dot(400, 66) + D.w('460,52 460,80') + D.dot(460, 80) +
-    D.box(600, 8, 200, 44, 'Back-up DP station', 'DP3 – other fire zone', 'bk') + D.w('700,52 700,66') + D.dot(700, 66) +
+    D.box(560, 8, 180, 44, 'Back-up DP station', 'DP3 – other fire zone', 'bk') + D.w('630,52 630,66') + D.dot(630, 66) + D.w('690,52 690,80') + D.dot(690, 80) + D.box(762, 8, 70, 44, 'UPS C', 'sensors', 'bu') + D.w('740,30 762,30') +
     grp(0, 'A') + grp(430, 'B') +
     D.bush(40, 390, 280, 'swa', '', '') + D.bush(470, 820, 280, 'swb', '', '') + D.hbrk(390, 470, 280, 'bt') + D.t(430, 338, 'bus-tie', 'bs') +
     D.t(215, 306, 'switchboard section A – generators', 'bs') + D.t(645, 306, 'switchboard section B – generators', 'bs'),
   keys: {
     net: ['DP network A / B', 'Dual network linking controllers, consoles, I/O and thruster interfaces. A failed switch or cable on one network must not stop DP.'],
     os: ['Operator stations', 'DPO interface – modes, set-points, alarms; two or more on the bridge. An independent joystick (IJS) with auto-heading is required as the fallback, independent of the DP computers.'],
-    bk: ['Back-up DP station (DP3)', 'Separate DP control in another fire zone (A60) – takes over if the main bridge is lost; it has its own UPS and sensor connections.'],
+    bk: ['Back-up DP station (DP3)', 'Separate DP control in another fire zone (A60) – takes over if the main bridge is lost. Connected to both networks.'],
+    bu: ['Back-up station UPS and sensors', 'The back-up station has its own UPS and its own sensor / reference connections, so the loss of the main bridge area does not take them with it.'],
     ctl: ['DP controllers', 'DP1 single, DP2 dual, DP3 triple + back-up.'],
     io: ['I/O and serial interfaces', 'Sensor and reference inputs, thruster commands / feedback – split per redundancy group.'],
     thr: ['Thrusters of the group', 'Each thruster belongs to one redundancy group – power, auxiliaries and control follow the same split.'],
@@ -57,7 +58,7 @@ return ETO.fig({ id: 'dsv', title: 'Why three sensors – median voting (example
     D.pa('490,140 598,140') + D.box(600, 110, 220, 60, 'Heading to DP', '', 'out') +
     `<g data-v="a">` + D.t(405, 172, 'differ by 4.7°', 'bs') + D.t(710, 196, 'alarm – but which one is wrong?', 'warn') + `</g>` +
     `<g data-v="b">` + vb(190, 'Gyro 3', '120.4°', 'g') + D.w('200,215 260,215 260,160 318,160') + D.t(405, 172, 'median', 'bs') +
-      D.t(710, 196, '120.4° – gyro 2 rejected', 'lb') + `<path d="M212 126l14 14M226 126l-14 14" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>` + D.t(204, 100, 'rejected', 'warn', 'end') + `</g>`,
+      D.t(710, 196, '120.4° – gyro 2 rejected', 'lb') + `<path d="M172 128l14 14M186 128l-14 14" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>` + `<rect x="40" y="110" width="160" height="50" rx="9" fill="none" stroke="#dc2626" stroke-width="2.6"/>` + D.t(120, 104, 'rejected', 'warn') + `</g>`,
   steps: [
     { t: 'Two sensors', d: 'With two sensors the DP can only see that they disagree – it cannot know which one is wrong.', show: ['a'] },
     { t: 'Three sensors – median voting', d: 'With three, the DP compares them and rejects the one that differs. This is why DP2 / DP3 normally have three gyros and three MRUs when the system depends on them – one per redundancy group, with separate power supplies.', show: ['b'] }],

@@ -7,31 +7,49 @@
   const NOTE = '<p>General guidance only. SOLAS, the flag Administration, class rules, the approved drawings, the maker’s manuals and the company SMS always govern. Items labelled “common practice” must be confirmed with the maker / company procedure.</p>';
 
 
-  const NF1 = () => { const D = ETO.D; const cyl = (x, y, p, rx) => `<rect class="sym" data-p="${p}" x="${x}" y="${y - 10}" width="70" height="20" rx="3"/>` + D.w(`${rx[0]},${y} ${rx[1]},${y}`, p);
-const iv = (x, y) => `<path d="M${x - 9} ${y - 7}v14l18-14v14z" fill="var(--card)" stroke="var(--ink-2)" stroke-width="1.8"/>`;
-const ivc = (x, y) => `<path d="M${x - 9} ${y - 7}v14l18-14v14z" fill="#dc2626" stroke="#dc2626" stroke-width="1.8"/>`;
-return ETO.fig({ id: 'sgr', title: 'Electro-hydraulic ram gear – two power units, automatic isolation (typical 4-ram)', w: 860, h: 320, minw: 680,
-  svg: D.box(30, 60, 170, 60, 'Power unit 1', 'motor + pump', 'pu', 's1') + D.box(30, 200, 170, 60, 'Power unit 2', 'motor + pump', 'pu', 's2') +
-    D.w('200,90 340,90', 's1') + D.w('340,90 440,90', 's1') + D.dot(380, 90) + D.w('380,90 380,40 740,40 740,90 690,90', 's1') +
-    D.w('200,230 340,230', 's2') + D.w('340,230 440,230', 's2') + D.dot(380, 230) + D.w('380,230 380,280 740,280 740,230 690,230', 's2') +
-    D.hs('iv', iv(320, 90) + iv(320, 230)) + D.t(320, 76, 'isolation valve', 'bs') +
-    D.hs('ram', cyl(440, 90, 's1', [510, 554]) + cyl(620, 90, 's1', [620, 566]) + cyl(440, 230, 's2', [510, 554]) + cyl(620, 230, 's2', [620, 566])) +
-    D.hs('til', `<line x1="560" y1="84" x2="560" y2="236" stroke="var(--ink-2)" stroke-width="7" stroke-linecap="round"/><circle cx="560" cy="160" r="18" fill="var(--card)" stroke="var(--ink-2)" stroke-width="3"/>`) + D.t(600, 165, 'rudder stock', 'bs', 'start') +
-    D.hs('ls', `<rect x="160" y="124" width="40" height="16" rx="3" fill="#fde68a" stroke="#d97706"/>` + `<text x="180" y="136" text-anchor="middle" style="fill:#78350f;font-size:10.5px;font-weight:700">LS</text>`) + D.t(156, 136, 'level switch', 'bs', 'end') +
-    `<g data-v="iso">` + ivc(320, 90) + D.t(400, 130, 'system 1 isolated', 'warn') + `</g>` +
-    `<g data-v="a">` + D.t(400, 312, 'single failure in piping or one power unit can be isolated', 'lb') + `</g>` +
-    `<g data-v="b">` + D.t(400, 312, 'low level → hydraulic-lock alarm, system 2 keeps steering', 'warn') + `</g>` +
-    `<g data-v="c">` + D.t(400, 312, 'find the leak, top up from the storage tank, test the level switches', 'lb') + `</g>`,
+  const NF1 = () => { const D = ETO.D; const PR = '#d97706', RT = '#2563eb';
+const ln = (pts, c) => `<polyline points="${pts}" fill="none" stroke="${c}" stroke-width="4.2" stroke-linejoin="round"/>`;
+const ram = (x, y, rod) => `<rect class="sym" x="${x}" y="${y - 11}" width="70" height="22" rx="3"/>` + `<line x1="${rod[0]}" y1="${y}" x2="${rod[1]}" y2="${y}" stroke="var(--ink-2)" stroke-width="8"/>`;
+const iv = (x, y, c) => `<path d="M${x - 9} ${y - 7}v14l18-14v14z" fill="${c || 'var(--card)'}" stroke="${c || 'var(--ink-2)'}" stroke-width="1.8"/>`;
+// system rows: y = ram / straight-line level, yr = routed line level, yv = valve top, ret = return path
+const sys = (n, y, yr, by) => D.box(20, by, 110, 50, 'Reservoir ' + n, 'level switch LS', 'res') + D.box(160, by, 120, 50, 'Pump unit ' + n, 'motor + pump', 'pu') + D.box(300, by, 118, 50, 'Direction valve', 'solenoids', 'dv') +
+  D.w(`130,${y} 160,${y}`) + D.w(`280,${y} 300,${y}`) + D.w(`418,${y} 520,${y}`) + D.w(`380,${by + (n === 1 ? 0 : 50)} 380,${yr} 780,${yr} 780,${y} 760,${y}`) +
+  D.w(n === 1 ? `360,${by + 50} 360,${by + 70} 75,${by + 70} 75,${by + 50}` : `360,${by} 360,${by - 20} 75,${by - 20} 75,${by}`);
+const flow = (n, y, yr, by, swap) => {
+  const s = ln(`418,${y} 520,${y}`, swap ? RT : PR) + ln(`380,${by + (n === 1 ? 0 : 50)} 380,${yr} 780,${yr} 780,${y} 760,${y}`, swap ? PR : RT) + ln(`280,${y} 300,${y}`, PR) +
+    ln(n === 1 ? `360,${by + 50} 360,${by + 70} 75,${by + 70} 75,${by + 50}` : `360,${by} 360,${by - 20} 75,${by - 20} 75,${by}`, RT);
+  return s;
+};
+const rot = cw => `<path d="${cw ? 'M666 148A34 34 0 0 1 666 192' : 'M666 192A34 34 0 0 0 666 148'}" fill="none" class="ar c1" style="stroke-width:2.6" marker-end="url(#ah)"/>`;
+return ETO.fig({ id: 'sgr', title: 'Electro-hydraulic ram gear – two independent systems, automatic isolation (typical 4-ram, plunger rams)', w: 860, h: 380, minw: 700,
+  svg: D.hs('st', `<rect class="blk" x="20" y="6" width="110" height="34" rx="7"/>` + D.t(75, 28, 'Storage tank', 'lb')) + D.w('20,23 8,23 8,245 20,245') + D.w('75,40 75,70') +
+    sys(1, 95, 45, 70) + sys(2, 245, 295, 220) +
+    `<g data-v="p">` + flow(1, 95, 45, 70, false) + flow(2, 245, 295, 220, true) + rot(true) + `</g>` +
+    `<g data-v="q">` + flow(1, 95, 45, 70, true) + flow(2, 245, 295, 220, false) + rot(false) + `</g>` +
+    `<g data-v="o">` + flow(2, 245, 295, 220, true) + rot(true) + `</g>` +
+    D.hs('iv', iv(460, 95) + iv(460, 45) + iv(460, 245) + iv(460, 295)) + D.t(460, 74, 'isolation valves', 'bs') + D.t(460, 274, 'isolation valves', 'bs') +
+    `<g data-v="iso">` + iv(460, 95, '#dc2626') + iv(460, 45, '#dc2626') + D.t(540, 140, 'system 1 isolated', 'warn') + `</g>` +
+    D.t(496, 88, 'A', 'lb') + D.t(496, 38, 'B', 'lb') + D.t(496, 238, 'B', 'lb') + D.t(496, 288, 'A', 'lb') +
+    D.hs('ram', ram(520, 95, [590, 637]) + ram(690, 95, [643, 690]) + ram(520, 245, [590, 637]) + ram(690, 245, [643, 690])) +
+    D.hs('til', `<line x1="640" y1="84" x2="640" y2="256" stroke="var(--ink-2)" stroke-width="7" stroke-linecap="round"/><circle cx="640" cy="170" r="18" fill="var(--card)" stroke="var(--ink-2)" stroke-width="3"/>`) + D.t(612, 178, 'rudder stock', 'bs', 'end') +
+    `<rect x="640" y="322" width="22" height="6" fill="${PR}"/>` + D.t(668, 329, 'pressure', 'bs', 'start') + `<rect x="740" y="322" width="22" height="6" fill="${RT}"/>` + D.t(768, 329, 'return', 'bs', 'start') +
+    `<g data-v="m1">` + D.t(310, 340, 'A pressurised, B to return: rams on one side push, the opposite rams are pushed back', 'lb') + `</g>` +
+    `<g data-v="m2">` + D.t(310, 340, 'Valves switched: B pressurised, A to return – the rudder turns the other way', 'lb') + `</g>` +
+    `<g data-v="m3">` + D.t(310, 340, 'Low level → both lines of system 1 closed, hydraulic-lock alarm – system 2 keeps steering', 'warn') + `</g>` +
+    `<g data-v="m4">` + D.t(310, 340, 'Find the leak, top up from the storage tank, test the level switches and isolation', 'lb') + `</g>`,
   steps: [
-    { t: 'Two identical power units', d: 'Each power unit (motor + pump) feeds its own pair of rams on the tiller. SOLAS II-1/29 allows this instead of an auxiliary gear when a single failure in piping or one power unit can be isolated and steering maintained or speedily regained.', live: ['s1', 's2'], show: ['a'] },
-    { t: 'Low oil level – automatic isolation', d: 'The isolation / hydraulic-lock system separates the two circuits on low oil level: the isolation valves close system 1 and system 2 keeps steering. Its level switches and solenoid valves are the ETO’s scope.', live: ['s2'], show: ['iso', 'b'] },
-    { t: 'Restore and test', d: 'Find the leak (external or between circuits), isolate the affected circuit per maker, top up from the storage tank and test the level switches. Never bypass the alarm.', live: ['s2'], show: ['iso', 'c'] }],
+    { t: 'Rudder one way', d: 'Each pump unit has its own direction valve and two lines, A and B, one to each ram of its pair. A is pressurised and B is connected to return: one ram pushes the tiller, the opposite ram is pushed back and its oil returns to the reservoir.', show: ['p', 'm1'] },
+    { t: 'Rudder the other way', d: 'The steering control switches the direction-valve solenoids: B is pressurised and A returns. (With a variable-delivery pump the pump stroke reverses the flow instead of a direction valve.)', show: ['q', 'm2'] },
+    { t: 'Low oil level – automatic isolation', d: 'The isolation / hydraulic-lock system closes BOTH lines of the affected system on low level and gives the alarm; system 2 keeps steering. SOLAS II-1/29 allows two such systems instead of an auxiliary gear when a single failure in piping or one power unit can be isolated and steering maintained or speedily regained.', show: ['o', 'iso', 'm3'] },
+    { t: 'Restore and test', d: 'Find the leak (external or between circuits), isolate the affected circuit per maker, top up from the storage tank and test the level switches and the isolation. Never bypass the alarm. The level switches and solenoid valves are the ETO’s scope.', show: ['iso', 'm4'] }],
   keys: {
-    pu: ['Power unit', 'Electric motor plus its pump. Constant-delivery pump with directional solenoid valves, or variable-delivery pump with servo / torque-motor stroke control.'],
-    iv: ['Isolation valves', 'Close automatically on low level to separate the hydraulic circuits.'],
-    ram: ['Rams', 'Hydraulic cylinders push on the tiller via a crosshead / Rapson slide.'],
-    til: ['Tiller and rudder stock', 'Turned by the rams; the rudder feedback unit is linked to the stock.'],
-    ls: ['Level switch', 'Low-level alarm on each reservoir (bridge and machinery space) and trigger for the automatic isolation.'] } }); };
+    st: ['Storage tank', 'Permanent oil storage to top up the reservoirs.'],
+    res: ['Reservoir with level switch', 'Each system has its own reservoir. The level switch gives the low-level alarm (bridge and machinery space) and triggers the automatic isolation.'],
+    pu: ['Pump unit', 'Electric motor plus pump. Constant-delivery pump with a direction valve, or variable-delivery pump with servo / torque-motor stroke control.'],
+    dv: ['Direction valve', 'Solenoid-operated from the steering control: sends pump flow to line A or B and connects the other line to return.'],
+    iv: ['Isolation valves', 'On both lines of each system – closing only one would not isolate it. They close automatically on low level.'],
+    ram: ['Plunger rams', 'Single-acting: pressure pushes the plunger against the tiller / crosshead; the opposite ram of the pair is pushed back and its oil returns.'],
+    til: ['Tiller and rudder stock', 'Turned by the rams; the rudder feedback unit is linked to the stock.'] } }); };
   const NF2 = () => { const D = ETO.D; const c = 160, cx = 230, P = (r, a) => `${(cx + r * Math.cos(a * Math.PI / 180)).toFixed(1)},${(c + r * Math.sin(a * Math.PI / 180)).toFixed(1)}`;
 const sec = (a1, a2, f) => `<path d="M${P(36, a1)}L${P(96, a1)}A96 96 0 0 1 ${P(96, a2)}L${P(36, a2)}A36 36 0 0 0 ${P(36, a1)}Z" fill="${f}"/>`;
 const HP = 'color-mix(in srgb,#f59e0b 45%,var(--card))', LP = 'color-mix(in srgb,#2563eb 18%,var(--card))';
@@ -69,13 +87,13 @@ return ETO.fig({ id: 'sra', title: 'SOLAS II-1/29 rudder movement – main and a
     ax: ['Auxiliary steering gear', 'From 15° on one side to 15° on the other in not more than 60 s at deepest seagoing draught and one half of maximum ahead service speed or 7 knots, whichever is greater (SOLAS II-1/29).'] } }); };
   const NF4 = () => { const D = ETO.D; const AR = (pts, p) => `<polyline class="ar" data-p="${p}" points="${pts}" marker-end="url(#ah)"/>`;
 return ETO.fig({ id: 'sfu', title: 'Steering control modes – follow-up, non-follow-up and autopilot (typical)', w: 860, h: 300, minw: 680,
-  svg: D.box(20, 20, 150, 56, 'Autopilot', 'heading vs gyro', 'ap', 'ap') + AR('170,48 315,48 315,98', 'ap') + D.t(244, 40, 'rudder order', 'bs') +
-    D.box(20, 112, 150, 56, 'Helm', 'rudder order (FU)', 'hm', 'hm') + AR('170,140 238,140', 'hm') +
-    D.box(240, 100, 150, 80, 'FU control', 'order vs feedback', 'fu', 'fu') + AR('390,140 458,140', 'fu') +
-    D.box(430, 10, 190, 50, 'NFU tiller', 'port / stbd while pressed', 'nfu', 'nf') + AR('525,60 525,110', 'nf') +
-    D.box(460, 112, 130, 56, 'Valves / pump', 'solenoids or stroke', 'vp', 'fu nf') + AR('590,140 658,140', 'fu nf') +
-    D.box(660, 112, 170, 56, 'Rams → rudder', '', 'rd', 'fu nf') + AR('745,168 745,228', 'fu') +
-    D.box(660, 230, 170, 50, 'Rudder feedback unit', '', 'fb', 'fu') + AR('660,255 315,255 315,182', 'fu') + D.t(490, 247, 'actual rudder angle', 'bs'),
+  svg: D.box(20, 20, 150, 56, 'Autopilot', 'heading vs gyro', 'ap', 'ap') + AR('170,48 315,48 315,100', 'ap') + D.t(244, 40, 'rudder order', 'bs') +
+    D.box(20, 112, 150, 56, 'Helm', 'rudder order (FU)', 'hm', 'hm') + AR('170,140 240,140', 'hm') +
+    D.box(240, 100, 150, 80, 'FU control', 'order vs feedback', 'fu', 'fu') + AR('390,140 460,140', 'fu') +
+    D.box(430, 10, 190, 50, 'NFU tiller', 'port / stbd while pressed', 'nfu', 'nf') + AR('525,60 525,112', 'nf') +
+    D.box(460, 112, 130, 56, 'Valves / pump', 'solenoids or stroke', 'vp', 'fu nf') + AR('590,140 660,140', 'fu nf') +
+    D.box(660, 112, 170, 56, 'Rams → rudder', '', 'rd', 'fu nf') + AR('745,168 745,230', 'fu') +
+    D.box(660, 230, 170, 50, 'Rudder feedback unit', '', 'fb', 'fu') + AR('660,255 315,255 315,180', 'fu') + D.t(490, 247, 'actual rudder angle', 'bs'),
   steps: [
     { t: 'Follow-up (FU)', d: 'The helm order is a rudder angle; the control system compares it with the rudder feedback and drives the gear until they match. Depends on the feedback unit – check its zero and linkage.', live: ['hm', 'fu'] },
     { t: 'Non-follow-up (NFU)', d: 'The tiller / push buttons drive the rudder port or starboard while pressed – no angle comparison. Back-up mode if FU or the feedback fails; acts directly on the valve solenoids or pump control.', live: ['nf'] },

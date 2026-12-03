@@ -32,7 +32,7 @@ return ETO.fig({ id: 'tht', title: 'Thruster families – where the motor sits (
 return ETO.fig({ id: 'taz', title: 'Azimuth thruster – main parts (typical, CP shown)', w: 860, h: 320, minw: 680,
   svg: D.box(230, 14, 140, 50, 'Main motor', '', 'mot') + `<polyline points="300,64 300,250" fill="none" stroke="var(--ink-2)" stroke-width="5"/>` +
     D.hs('cpl', `<rect x="288" y="72" width="24" height="12" rx="2" fill="#f59e0b" stroke="#d97706"/>`) + D.t(318, 82, 'coupling', 'bs', 'start') +
-    D.box(80, 92, 130, 40, 'Slip ring unit', 'signals', 'sr') + D.w('210,112 296,112') + D.box(390, 92, 130, 40, 'OD box', 'pitch oil (CP)', 'od') + D.w('390,112 304,112') +
+    D.box(80, 92, 130, 40, 'Slip ring unit', 'signals', 'sr') + D.w('210,112 300,112') + D.box(390, 92, 130, 40, 'OD box', 'pitch oil (CP)', 'od') + D.w('390,112 300,112') +
     D.hs('slw', `<rect x="236" y="142" width="128" height="14" rx="3" fill="${FL}" stroke="var(--ink-2)" stroke-width="2"/>`) + D.t(372, 176, 'slewing bearing', 'bs', 'start') +
     D.box(80, 140, 120, 36, 'Steering motor', '', 'stm') + D.w('200,150 236,150') + D.box(560, 140, 120, 36, 'Steering motor', '', 'stm') + D.w('560,150 364,150') +
     `<line x1="40" y1="186" x2="820" y2="186" stroke="var(--ink-2)" stroke-width="3"/>` + D.t(816, 180, 'hull', 'bs', 'end') +
@@ -56,7 +56,7 @@ const fp = [[20, 100, 'MV breaker', 'switchboard', 'cb'], [138, 100, 'Transforme
 const cp = [[20, 100, 'MV breaker', 'switchboard', 'cb'], [160, 150, 'Starter', 'DOL · Y-Δ · soft', 'st'], [350, 110, 'Motor', 'constant speed', 'm'], [500, 100, 'Gearbox', '', 'gb'], [640, 120, 'CP propeller', 'pitch varied', 'cpp']];
 return ETO.fig({ id: 'tpw', title: 'Electric thruster power train – FP with VFD vs CP at constant speed (typical)', w: 860, h: 260, minw: 680,
   svg: `<g data-v="f">` + ch(fp, 'f') + D.t(430, 190, 'smooth ramp from zero, low inrush · zero thrust = propeller stopped', 'lb') + D.t(430, 210, 'source of harmonics → multi-pulse transformer or AFE; VFD cooling is part of readiness', 'bs') + `</g>` +
-    `<g data-v="c">` + ch(cp, 'c') + D.box(640, 196, 120, 44, 'Pitch hydraulics', '', 'hpu') + D.pa('700,196 700,156', 'c2') +
+    `<g data-v="c">` + ch(cp, 'c') + D.box(640, 196, 120, 44, 'Pitch hydraulics', '', 'hpu') + D.pa('700,196 700,154', 'c2') +
       D.t(330, 196, 'high starting current unless soft-start / Y-Δ', 'lb') + D.t(330, 216, 'zero-pitch losses: motor runs at full speed at zero pitch', 'bs') + `</g>`,
   steps: [
     { t: 'FP – fixed pitch with VFD', d: 'Propeller speed and direction are varied by the VFD (diode multi-pulse front end or AFE, DC link, inverter). Transformer energising causes inrush – pre-charge / pre-magnetisation limits it.', live: ['f'], show: ['f'] },
