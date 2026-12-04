@@ -79,6 +79,27 @@
     emb: ['Emergency services feeder', 'Fed from the ESB – stays supplied through the whole blackout once the EDG is on line.'],
     em: ['Emergency services', 'Emergency lighting, fire pump, steering (part), radio and alarm systems.'] } }); };
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
+  const SYF = () => { const D = ETO.D, cx = 200, cy = 190, r = 120, rd = Math.PI / 180;
+    const P = (a, rr = r) => [cx + rr * Math.sin(a * rd), cy - rr * Math.cos(a * rd)].map(n => n.toFixed(1));
+    const ptr = a => { const [x, y] = P(a, r - 14); return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="9" fill="var(--ink)"/>`; };
+    const arc = (a1, a2) => { const [x1, y1] = P(a1, r + 22), [x2, y2] = P(a2, r + 22); return `<path class="ar" d="M${x1} ${y1}A${r + 22} ${r + 22} 0 0 ${a2 > a1 ? 1 : 0} ${x2} ${y2}" marker-end="url(#ah)"/>`; };
+    const [w1x, w1y] = P(-10), [w2x, w2y] = P(10);
+    const ticks = Array.from({ length: 12 }, (_, i) => { const [x1, y1] = P(i * 30, r - 8), [x2, y2] = P(i * 30, r); return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink-2)" stroke-width="2"/>`; }).join('');
+    const pane = (t1, t2, t3, t4, cls) => D.t(430, 96, t1, 'lb', 'start') + D.t(430, 124, t2, 'lb', 'start') + D.t(430, 152, t3, 'lb', 'start') + D.t(430, 196, t4, cls || 'bl', 'start');
+    return ETO.fig({ id: 'psy', title: 'Synchroscope – bringing the incoming generator into the closing window (typical values)', w: 860, h: 380, minw: 680,
+      svg: D.hs('dial', `<circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--card)" stroke="var(--ink-2)" stroke-width="2.4"/>` + `<path d="M${cx} ${cy}L${w1x} ${w1y}A${r} ${r} 0 0 1 ${w2x} ${w2y}Z" fill="color-mix(in srgb,#2563eb 22%,var(--card))"/>` + ticks) +
+        D.t(cx, cy - r - 54, 'in phase (12 o’clock)', 'bs') + D.t(cx - r - 10, cy + 5, 'SLOW', 'lb', 'end') + D.t(cx + r + 10, cy + 5, 'FAST', 'lb', 'start') + D.t(cx, cy + 50, 'closing window ±10°', 'bs') +
+        D.t(430, 60, 'INCOMING GENERATOR vs BUS (EXAMPLE)', 'zn', 'start') +
+        `<g data-v="a">` + ptr(-110) + arc(-60, -100) + pane('Δf = −0.5 Hz (incoming slower)', 'ΔV = 3 %', 'Pointer turns anticlockwise', 'Raise speed (governor)') + `</g>` +
+        `<g data-v="b">` + ptr(-60) + arc(-100, -60) + pane('Δf = +0.2 Hz (incoming slightly faster)', 'ΔV = 2 %', 'Pointer turns slowly clockwise', 'Good – wait for 12 o’clock') + `</g>` +
+        `<g data-v="c">` + ptr(-7) + arc(-40, -10) + pane('Δf = +0.2 Hz → 72 °/s', 'Breaker closing time 0.1 s → 7°', 'Close command just before 12', 'CLOSE now', 'warn') + `</g>` +
+        `<g data-v="d">` + ptr(0) + pane('Breaker closed', 'Pointer stops at 12 o’clock', 'Generator picks up load', 'Share load – then check kW / kVAr') + `</g>`,
+      steps: [
+        { t: 'Incoming too slow', d: 'The pointer turns anticlockwise (SLOW): the incoming generator frequency is below the bus. Raise its speed with the governor.', show: ['a'] },
+        { t: 'Slightly fast – right direction', d: 'Turn the speed so the pointer moves slowly clockwise (FAST). The guide’s typical window is about 0.1–0.3 Hz with the incoming set slightly faster, so it picks up load after closing, and a voltage difference of about 2–5 %.', show: ['b'] },
+        { t: 'Close just before 12 o’clock', d: 'Give the close command a little before 12 o’clock to allow for the breaker closing time. Example arithmetic: 0.2 Hz slip = 0.2 × 360 = 72° per second; with 0.1 s closing time the pointer moves 7.2°, so close about 7° before 12. The check-synchronising relay blocks closing outside its limits.', show: ['c'] },
+        { t: 'Closed', d: 'The pointer stops at 12 o’clock. The new set takes some load; share kW with the governors and check that kVAr and current are shared too.', show: ['d'] }],
+      keys: { dial: ['Synchroscope', 'Shows the phase angle between incoming generator and bus. Rotation speed = slip frequency; clockwise = incoming faster (FAST). The blue sector shows a ±10° closing window as an example – use the settings on board.'] } }); };
   const NOTE = '<p>General guidance only – values shown are typical. The PMS maker’s manuals and settings lists, the vessel’s FMEA and operating documents (incl. DP FMEA / ASOG where applicable) and class rules always govern.</p>';
 
   const S = [
@@ -143,6 +164,7 @@
         ['Voltage difference', 'Approx. 2–5 % of nominal'],
         ['Phase angle at close', 'Approx. within 5–10 electrical degrees'],
         ['Sync time-out', 'Typically 30–120 s, then alarm “synchronising failure”']]) +
+      SYF() +
       H('Active power (kW) sharing') + L([
         '<b>Isochronous load sharing</b> – genset controllers or load-sharing units communicate (analogue sharing lines or network) and hold frequency constant while sharing kW equally or in proportion to rating.',
         '<b>Droop</b> – each governor reduces speed with load (typically 3–5 % droop); sets share in proportion to their droop settings. PMS may trim frequency back to nominal by shifting all droop lines (frequency control).',
