@@ -281,6 +281,16 @@ Object.assign(window.ETO_QUIZ, {
     ['For a ship of 10,000 GT and upwards, the steering gear alternative power supply must last at least…', ['10 minutes', '30 minutes', '1 hour', '18 hours'], 1, 'MSC.1/Circ.1416: 30 minutes for 10,000 GT and upwards, 10 minutes for others.'],
     ['In emergency (local) steering, what must be in place?', ['Autopilot engaged', 'Communication with the bridge', 'Both pumps stopped', 'Shore power'], 1, 'Local steering is done on orders from the bridge.']
   ],
+  cablefault: [
+    ['What are the three stages of cable fault finding?', ['Locate, test, repair', 'Test, locate, pinpoint', 'Pinpoint, test, locate', 'Isolate, trace, replace'], 1, 'Test to classify the fault, locate roughly, then pinpoint.'],
+    ['One core reads open end to end while the others are low. What fault is it?', ['Earth fault', 'Short circuit', 'Open circuit', 'Healthy cable'], 2, 'No continuity on one core = open circuit (broken core or loose termination).'],
+    ['Which test finds a short between two cores?', ['Continuity end to end', 'Insulation test between cores', 'Voltage test', 'Phase rotation test'], 1, 'An insulation test between cores shows low resistance.'],
+    ['Why disconnect electronics before the insulation test?', ['To save time', 'The test voltage can damage them and they spoil the reading', 'Class requires it only for HV', 'To make the cable lighter'], 1, 'The test should see only the cable.'],
+    ['What must you do after every insulation test on a long cable?', ['Nothing', 'Discharge it', 'Re-energise it at once', 'Cut it'], 1, 'Long cables hold charge.'],
+    ['How does a tone tracer identify a cable?', ['By measuring its resistance', 'The transmitter injects a signal that the receiver detects without contact', 'By heating the cable', 'By reading its insulation'], 1, 'Transmitter on the cable, non-contact receiver follows it; coded signals identify the circuit.'],
+    ['A TDR trace shows a negative (downward) reflection. This points to…', ['An open circuit', 'A short circuit', 'The healthy cable end', 'A wrong velocity factor'], 1, 'Open = positive reflection, short = negative (Megger).'],
+    ['How do you set an unknown velocity factor on a TDR?', ['Use 1.0', 'Test a cable of known length and adjust until the length reads correctly', 'Ask the bridge', 'Use the cable cross-section'], 1, 'Megger: adjust VF on a known length.']
+  ],
   thrusterguide: [
     ["How is thrust varied on a CP (controllable pitch) thruster?", ["By varying the motor speed with a VFD", "The motor runs at constant speed and blade pitch is varied hydraulically", "By changing the azimuth angle of the unit only", "By switching the motor between star and delta"], 1, "On CP thrusters the motor runs at constant speed and pitch is changed hydraulically."],
     ["Which is a key disadvantage of a constant-speed CP thruster compared with FP on a VFD?", ["Slow response because pitch changes are limited by the drive", "Large harmonic distortion during normal running", "Significant losses at zero thrust because the motor runs at full speed", "It cannot be started without an active front end"], 2, "At zero pitch the CP motor still runs at full speed, giving significant zero-thrust losses."],
