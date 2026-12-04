@@ -30,6 +30,7 @@
     { f: 'indcomms.html', n: 'Industrial Communications', i: '🔗', c: '#4f46e5', lvl: 4, d: 'Serial (RS-232/422/485), Modbus, PROFIBUS, PROFINET, EtherNet/IP, CAN/J1939, NMEA 0183/2000, HART, EtherCAT, AS-i/IO-Link, troubleshooting & comparison' },
     { f: 'network.html', n: 'Network & Serial Calculators', i: '🌐', c: '#4f46e5', lvl: 4, d: 'IPv4 subnet, RS-485 / Modbus RTU timing, NMEA 0183 & AIS decoder, PoE budget' },
     { f: 'troubleshoot.html', n: 'Troubleshooting Assistant', i: '🩺', c: '#dc2626', lvl: 5, d: 'Equipment → symptom → likely causes → ordered checks → measurements → corrective action for motors, generators, VFDs, UPS, switchboards, batteries, earth faults – plus maker-independent drive fault families' },
+    { f: 'earthfault.html', n: 'Earth Fault Hunting (Guide)', i: '🔎', c: '#16a34a', lvl: 3, d: 'IT / TN / HV earthing, first and second faults, feeder-by-feeder hunt, DC pole check, tools and intermittent faults' },
     { f: 'testing.html', n: 'Testing & Commissioning', i: '🔬', c: '#0369a1', lvl: 5, d: 'Winding resistance balance, 3-phase IR, earth electrode, loop / PFC, RCD timing, TTR ratio, breaker contact resistance, battery internal resistance, symmetrical components' },
     { f: 'maintenance.html', n: 'Preventive Maintenance Guide', i: '🛠️', c: '#16a34a', lvl: 5, d: 'Recommended PM steps & intervals for motors, generators, switchboards, VFDs, UPS, batteries, emergency generator, transformers, lighting, cables & deck equipment' },
     { f: 'energyeff.html', n: 'SEEMP & Energy Efficiency (Guide)', i: '🌱', c: '#15803d', lvl: 3, d: 'SEEMP Parts I–III, EEXI & power limitation, CII, IMO DCS, EU ETS & FuelEU, electrical saving measures and a drive saving estimate' },
@@ -112,7 +113,7 @@
   };
 
   // page type: knowledge guides vs calculators (badge + home filter)
-  const GUIDES = ['pmsguide', 'iasplc', 'energyeff', 'shaftgen', 'cathodic', 'upsguide', 'hvsystems', 'protrelays', 'starters', 'hybrid', 'steering', 'deckmach', 'cyber', 'gmdss', 'shipnet', 'gyro', 'gnss', 'speedlog', 'anemometer', 'echosounder', 'radar', 'ecdis', 'ais', 'autopilot', 'bnwas', 'bam', 'vdr', 'navlights', 'lightingguide', 'rawwater', 'jetting', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'bwms', 'dpsystem', 'thrusterguide', 'thrustertunnel', 'thrusterazimuth', 'thrusterpod', 'thrustervsp', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'pumps', 'craneguide', 'chiller', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'instruments', 'metertricks', 'workshop', 'handover', 'survey', 'interview', 'glossary'];
+  const GUIDES = ['pmsguide', 'earthfault', 'iasplc', 'energyeff', 'shaftgen', 'cathodic', 'upsguide', 'hvsystems', 'protrelays', 'starters', 'hybrid', 'steering', 'deckmach', 'cyber', 'gmdss', 'shipnet', 'gyro', 'gnss', 'speedlog', 'anemometer', 'echosounder', 'radar', 'ecdis', 'ais', 'autopilot', 'bnwas', 'bam', 'vdr', 'navlights', 'lightingguide', 'rawwater', 'jetting', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'bwms', 'dpsystem', 'thrusterguide', 'thrustertunnel', 'thrusterazimuth', 'thrusterpod', 'thrustervsp', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'pumps', 'craneguide', 'chiller', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'instruments', 'metertricks', 'workshop', 'handover', 'survey', 'interview', 'glossary'];
   PAGES.forEach(p => { p.t = GUIDES.includes(p.f.slice(0, -5)) ? 'guide' : 'calc'; });
 
   // home layout: 'A' = two sections (Calculators | Guides) with groups (chosen); 'B' = 8 levels
@@ -133,14 +134,14 @@
     ['guide', '5', 'Jack-up & Offshore Systems', 'Jacking, raw water pumps, jetting, cranes', '#0e7490', 'jackingguide rawwater jetting craneguide'],
     ['guide', '6', 'Auxiliary & Marine Systems', 'Deck machinery & hydraulics, pumps, remote valves, air, fuel & purifiers, fresh water, sewage, ballast water, chillers, cathodic protection & antifouling', '#0f766e', 'deckmach pumps valves aircomp fuelpurifier watermaker sewage bwms chiller cathodic'],
     ['guide', '7', 'Safety Systems & Hazardous Areas', 'ESD, fire & gas, electrical safety & isolation, Ex / hazardous areas', '#ea580c', 'esd firegas safety hazardous'],
-    ['guide', '8', 'Operations', 'Troubleshooting assistant, preventive maintenance, SEEMP & energy efficiency', '#16a34a', 'troubleshoot maintenance energyeff'],
+    ['guide', '8', 'Operations', 'Troubleshooting assistant, earth fault hunting, preventive maintenance, SEEMP & energy efficiency', '#16a34a', 'troubleshoot earthfault maintenance energyeff'],
     ['guide', '9', 'Tips & Tricks for ETO', 'Glossary, instruments, meter tricks, workshop, handover, surveys, interview', '#7c3aed', 'glossary instruments metertricks workshop handover survey interview']
   ].map(g => ({ sec: g[0], key: g[1], name: g[2], sub: g[3], c: g[4], files: g[5].split(' ').map(f => f + '.html') }));
   const ORDERED = LAYOUT === 'A' ? GROUPS.flatMap(g => g.files).map(f => PAGES.find(p => p.f === f)).filter(Boolean) : PAGES;
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.01.15';
+  const VERSION = '2027.01.16';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
