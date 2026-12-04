@@ -85,6 +85,8 @@ return ETO.fig({ id: 'ttn', title: 'Bow tunnel thruster – transverse section (
       H('Safety in the tunnel') + L([
         'Before anyone works in the tunnel (divers, dry dock): thruster isolated and locked at every energy source, propeller locked against turning, signs at every control station, bridge and DPO informed.',
         'PM and rim-driven motors generate voltage when turned by water flow – lock the propeller as specified.']) + NOTE
+    ],
+    ['sources', '📚', 'Sources & further reading', () => '<p>Public sources used to check the facts in this guide. Links open the maker’s or publisher’s own page in a new tab; pages can move or change. Your vessel’s maker manuals, class rules and FMEA always come first.</p><ol class=\"srcs\"><li><a href=\"https://www.kongsberg.com/maritime/products/propulsors-and-propulsion-systems/thrusters/direct-electric-drive\" target=\"_blank\" rel=\"noopener\">Kongsberg Maritime – Direct electric drive thrusters&nbsp;↗</a></li><li><a href=\"https://www.kongsberg.com/maritime/products/propulsors-and-propulsion-systems/thrusters/direct-electric-drive/rim-drive-tunnel-thruster\" target=\"_blank\" rel=\"noopener\">Kongsberg Maritime – Rim drive tunnel thruster&nbsp;↗</a></li><li><a href=\"https://brunvoll.no/products/rim-driven-thruster-rdt\" target=\"_blank\" rel=\"noopener\">Brunvoll – Rim-driven thruster (RDT)&nbsp;↗</a></li><li><a href=\"https://www.brunvoll.no/news/brunvoll-rdt2100-a-new-rim-driven-tunnel-thruster\" target=\"_blank\" rel=\"noopener\">Brunvoll – RDT2100, a new rim-driven tunnel thruster (news)&nbsp;↗</a></li></ol>'
     ]
   ];
   ETO.page({
