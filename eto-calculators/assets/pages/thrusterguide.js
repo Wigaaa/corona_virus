@@ -101,25 +101,6 @@ return ETO.fig({ id: 'tes', title: 'Thruster emergency stop – hard-wired, line
     rp: ['Monitoring resistor', 'Across the contact so a pressed button can be told apart from a broken wire.'],
     eol: ['End-of-line component', 'Sets the normal loop current; a failed one gives a loop fault alarm.'],
     trp: ['Drive stop / breaker trip', 'The emergency stop action.'] } }); };
-  const NF6 = () => { const D = ETO.D; return ETO.fig({ id: 'twm', title: 'Windmilling – an isolated PM-motor thruster can still be live (typical)', w: 860, h: 250, minw: 680,
-  svg: D.pa('20,80 80,80', 'c3') + D.pa('20,180 80,180', 'c3') + D.t(20, 64, 'water flow', 'bs', 'start') +
-    D.hs('pp', `<ellipse cx="110" cy="130" rx="8" ry="42" fill="#94a3b8" stroke="var(--ink-2)" stroke-width="1.6"/>`) +
-    `<polyline points="118,130 300,130" fill="none" stroke="var(--ink-2)" stroke-width="5"/>` +
-    D.hs('br', `<rect x="196" y="112" width="40" height="36" rx="4" class="sym"/>`) + D.t(216, 172, 'shaft brake / lock', 'bs') +
-    D.box(300, 100, 130, 60, 'PM motor', 'magnets on rotor', 'pm') + D.w('430,130 560,130', 'gv') + D.box(560, 100, 130, 60, 'Drive', 'DC link', 'drv', 'gv') +
-    D.w('690,130 720,130') + D.hbrk(720, 800, 130, 'cb', 'CB', '', true) + D.w('800,130 830,130') + D.t(760, 172, 'main breaker open', 'bs') +
-    `<g data-v="a">` + `<path d="M96 76a26 26 0 0 1 30 0" fill="none" stroke="#d97706" stroke-width="2.4" marker-end="url(#ah)" style="color:#d97706"/>` + D.t(140, 74, 'turning', 'lb', 'start') +
-      D.t(495, 120, 'voltage!', 'warn') + D.t(430, 222, 'isolated – but the rotating PM motor generates voltage', 'warn') + `</g>` +
-    `<g data-v="b">` + `<path d="M196 112l40 36M236 112l-40 36" stroke="#16a34a" stroke-width="3"/>` + D.t(430, 222, 'brake / lock applied – no rotation; then prove dead', 'lb') + `</g>`,
-  steps: [
-    { t: 'Isolated but turning', d: 'Water flow can turn the propeller (windmilling) and drive the motor as a generator – PM motors generate voltage whenever they rotate, even with the main breaker open.', live: ['gv'], open: ['CB'], show: ['a'] },
-    { t: 'Brake / lock applied', d: 'Apply the shaft brake / lock as specified before working on the motor, coupling or in the tunnel; wait the DC-link discharge time and measure. Never rely on control interlocks alone.', open: ['CB'], show: ['b'] }],
-  keys: {
-    pp: ['Propeller', 'Turned by water flow – current, vessel movement or another thruster’s wash.'],
-    br: ['Shaft brake / lock', 'Holds the propeller still for maintenance.'],
-    pm: ['Permanent-magnet motor', 'Generates voltage whenever it rotates – the magnets cannot be switched off.'],
-    drv: ['Drive', 'The DC link can be charged from the motor side and stores energy.'],
-    cb: ['Main breaker', 'Isolates the supply side only.'] } }); };
   const NF7 = () => { const D = ETO.D; const AX = [[450, 'Lube / HPU', 'pumps', 'a1'], [532, 'Steering', 'motors', 'a2'], [614, 'Cooling', 'pumps', 'a3'], [696, 'Heaters', 'anti-cond.', 'a4'], [778, 'Control', 'UPS-fed', 'a5']];
 return ETO.fig({ id: 'tsl', title: 'Thruster single-line diagram – one electric thruster with its auxiliaries (typical)', w: 860, h: 370, minw: 680,
   svg: D.bus(40, 820, 50, '', 'Main switchboard (MV on larger vessels)') +
@@ -171,7 +152,7 @@ return ETO.fig({ id: 'tfz', title: 'Azimuth forbidden (barred) zones and thruste
   const S = [
     ['overview', '🌀', 'Thruster overview', () =>
       `<p><b>Thrusters</b> give a vessel transverse and/or vectored thrust for manoeuvring, station keeping and Dynamic Positioning. On many offshore vessels the thrusters are the largest electrical consumers on board – often several MW each – so the thruster system is as much an electrical system as a mechanical one.</p>` +
-      `<p>This is the overview of the <b>Thrusters & Propulsion</b> group: it covers what all thruster types share – power train, readiness chain, emergency stop, protection, DP interface, sea trials, maintenance and safety. Each family has its own guide: ${A('thrustertunnel.html', 'Tunnel Thrusters')}, ${A('thrusterazimuth.html', 'Azimuth & Retractable Thrusters')}.</p>` +
+      `<p>This is the overview of the <b>Thrusters & Propulsion</b> group: it covers what all thruster types share – power train, readiness chain, emergency stop, protection, DP interface, sea trials, maintenance and safety. Each family has its own guide: ${A('thrustertunnel.html', 'Tunnel Thrusters')}, ${A('thrusterazimuth.html', 'Azimuth & Retractable Thrusters')}, ${A('thrusterpod.html', 'Pods & Rim-Driven Thrusters')}.</p>` +
       H('Thruster and propulsor families') + TB(['Type', 'How it works', 'ETO-relevant points'], [
         ['Tunnel thruster', 'Propeller in a transverse hull tunnel; right-angle gear, motor above on a vertical shaft', 'Side force only; effect falls quickly with vessel speed; FP with VFD or CP at constant speed'],
         ['Azimuth (L-drive / Z-drive)', 'Unit turns 360° under the hull. L-drive: vertical input shaft, motor on top. Z-drive: horizontal input shaft, two bevel gear sets', 'Steering motors, slewing bearing, slip ring, azimuth feedback; Z-drives common on tugs and OSVs'],
@@ -372,7 +353,7 @@ return ETO.fig({ id: 'tfz', title: 'Azimuth forbidden (barred) zones and thruste
       H('Hydraulics and stored energy') + L([
         'Release hydraulic pressure and accumulators before opening lines.',
         'Retractable units: mechanically secure the unit before work under or around it.',
-        'Springs in brakes, heaters and capacitors in drives are other stored-energy sources.']) + NF6() + NOTE
+        'Springs in brakes, heaters and capacitors in drives are other stored-energy sources.']) + `<p>The windmilling drawing is in the ${A('thrusterpod.html', 'Pods & Rim-Driven Thrusters')} guide.</p>` + NOTE
     ],
     ['lessons', '📚', 'Common failures & lessons', () =>
       H('Common failures') + L([

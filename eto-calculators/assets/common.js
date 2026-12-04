@@ -37,6 +37,7 @@
     { f: 'firegas.html', n: 'Fire & Gas System (Offshore)', i: '🧯', c: '#dc2626', lvl: 6, d: 'F&G architecture, interfaces, fire & gas detectors, set-points, voting & Cause and Effect, inhibits, suppression & protective actions, ETO know-how, maintenance, gas calibration, fire detector tests & troubleshooting' },
     { f: 'thrusterguide.html', n: 'Thruster Systems – Overview (Guide)', i: '🌀', c: '#1e40af', lvl: 3, d: 'All thruster families incl. rim-driven, Voith-Schneider, waterjet & CRP, FP / CP, cavitation, drive train, readiness chain, protection, DP interface, sea trials, maintenance & troubleshooting' },
     { f: 'thrustertunnel.html', n: 'Tunnel Thrusters (Guide)', i: '↔️', c: '#1e40af', lvl: 3, d: 'Bow & stern tunnel thrusters: construction, FP / CP / PM & rim-driven variants, speed, cavitation & ventilation, auxiliaries, maintenance & faults' },
+    { f: 'thrusterpod.html', n: 'Pods & Rim-Driven Thrusters (Guide)', i: '🔋', c: '#1e40af', lvl: 3, d: 'Motor in the water: pods & rim-driven units – slip rings, cooling, bearings & seals, insulation, monitoring, windmilling safety, maintenance & faults' },
     { f: 'thrusterazimuth.html', n: 'Azimuth & Retractable Thrusters (Guide)', i: '🧭', c: '#1e40af', lvl: 3, d: 'L- & Z-drive azimuths, steering & feedback, CP pitch system, retractable & combined azimuth / tunnel units, contra-rotating (CRP), maintenance & faults' },
     { f: 'jackingguide.html', n: 'Jacking Systems (Guide)', i: '🏗️', c: '#0284c7', lvl: 3, d: 'Electric rack-and-pinion and hydraulic jacking, drives & brakes, RPD & load monitoring, preload, maintenance & troubleshooting' },
     { f: 'dieselgen.html', n: 'Diesel Generators (Guide)', i: '🛢️', c: '#ea580c', lvl: 3, d: 'Engine control & governor, alternator & AVR, synchronising & load sharing, protection, emergency generator, maintenance & troubleshooting' },
@@ -106,7 +107,7 @@
   };
 
   // page type: knowledge guides vs calculators (badge + home filter)
-  const GUIDES = ['pmsguide', 'upsguide', 'hvsystems', 'protrelays', 'starters', 'hybrid', 'steering', 'deckmach', 'cyber', 'gmdss', 'shipnet', 'gyro', 'gnss', 'speedlog', 'anemometer', 'echosounder', 'radar', 'ecdis', 'ais', 'autopilot', 'bnwas', 'bam', 'vdr', 'navlights', 'lightingguide', 'rawwater', 'jetting', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'bwms', 'dpsystem', 'thrusterguide', 'thrustertunnel', 'thrusterazimuth', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'pumps', 'craneguide', 'chiller', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'instruments', 'metertricks', 'workshop', 'handover', 'survey', 'interview', 'glossary'];
+  const GUIDES = ['pmsguide', 'upsguide', 'hvsystems', 'protrelays', 'starters', 'hybrid', 'steering', 'deckmach', 'cyber', 'gmdss', 'shipnet', 'gyro', 'gnss', 'speedlog', 'anemometer', 'echosounder', 'radar', 'ecdis', 'ais', 'autopilot', 'bnwas', 'bam', 'vdr', 'navlights', 'lightingguide', 'rawwater', 'jetting', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'bwms', 'dpsystem', 'thrusterguide', 'thrustertunnel', 'thrusterazimuth', 'thrusterpod', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'pumps', 'craneguide', 'chiller', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'instruments', 'metertricks', 'workshop', 'handover', 'survey', 'interview', 'glossary'];
   PAGES.forEach(p => { p.t = GUIDES.includes(p.f.slice(0, -5)) ? 'guide' : 'calc'; });
 
   // home layout: 'A' = two sections (Calculators | Guides) with groups (chosen); 'B' = 8 levels
@@ -121,7 +122,7 @@
     ['calc', 'G', 'Maths & Conversions', 'Unit converters, maths, geometry & tanks, circuit theory, mechanical / thermal', '#db2777', 'unitsmech unitselec mathbasic geometry circuits mechthermal'],
     ['guide', '1', 'Power, Electrical & Automation', 'PMS, generators, MSB & ESB, HV systems, protection relays, motor starters, batteries, UPS & hybrid, shore power, lighting', '#be123c', 'pmsguide dieselgen switchboards hvsystems protrelays starters upsguide hybrid lightingguide'],
     ['guide', '2', 'DP & Steering', 'Dynamic positioning, steering gear', '#0284c7', 'dpsystem steering'],
-    ['guide', 'T', 'Thrusters & Propulsion', 'Thruster overview, tunnel thrusters, azimuth & retractable units', '#1e40af', 'thrusterguide thrustertunnel thrusterazimuth'],
+    ['guide', 'T', 'Thrusters & Propulsion', 'Thruster overview, tunnel thrusters, azimuth & retractable units, pods & rim drives', '#1e40af', 'thrusterguide thrustertunnel thrusterazimuth thrusterpod'],
     ['guide', '3', 'Navigation Equipment', 'Gyro, GNSS, speed log, wind, echo sounder, radar, ECDIS, AIS, autopilot, BNWAS, BAM, VDR, navigation lights', '#1d4ed8', 'gyro gnss speedlog anemometer echosounder radar ecdis ais autopilot bnwas bam vdr navlights'],
     ['guide', '4', 'ICT & Communications', 'Cyber & OT security, GMDSS & radio, onboard networks & satcom, industrial communications', '#9333ea', 'cyber gmdss shipnet indcomms'],
     ['guide', '5', 'Jack-up & Offshore Systems', 'Jacking, raw water pumps, jetting, cranes', '#0e7490', 'jackingguide rawwater jetting craneguide'],
@@ -134,7 +135,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.01.05';
+  const VERSION = '2027.01.06';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
