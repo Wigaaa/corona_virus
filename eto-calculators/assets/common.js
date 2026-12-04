@@ -136,7 +136,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.01.09';
+  const VERSION = '2027.01.10';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -554,9 +554,11 @@
         iv.style.display = 'none'; app.style.display = 'none'; av.style.display = ''; cur = null; window.scrollTo(0, 0);
         document.title = 'About & Credits';
         document.documentElement.style.setProperty('--accent', '#4f46e5');
+        if (window.ETO_CREDITS) window.ETO_CREDITS.auto();
         return;
       }
       av.style.display = 'none';
+      if (window.ETO_CREDITS) window.ETO_CREDITS.close();
       const old = document.getElementById('etoNotFound'); if (old) old.remove();
       if (!cfg) {
         const wasAway = iv.style.display === 'none';

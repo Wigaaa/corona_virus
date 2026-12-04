@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>About & Credits – ETO Handbook</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <style>:root{--accent:#4f46e5}</style>
 </head>
@@ -13,7 +13,33 @@
 <section class="ab-hero">
   <div class="ab-av">WM</div>
   <div><h1>Wagdy Mohamed Abdel Aziz</h1><p>Electrical Technical Officer (ETO) · ZMI · Jack-up barges</p></div>
+  <button class="crBadge" id="crOpen" type="button" aria-label="Play the credits">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="crRingP" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs>
+      <circle class="halo" cx="60" cy="60" r="47"/><g class="ring"><text textLength="292" lengthAdjust="spacing"><textPath href="#crRingP">CREDITS ✦ MEET THE CREATOR ✦</textPath></text></g>
+      <circle class="core" cx="60" cy="60" r="34"/><g class="lg" transform="translate(40 40) scale(.84)"><circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="3"/><line x1="39.0" y1="24.0" x2="45.0" y2="24.0" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><line x1="34.6" y1="34.6" x2="38.8" y2="38.8" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><line x1="24.0" y1="39.0" x2="24.0" y2="45.0" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><line x1="13.4" y1="34.6" x2="9.2" y2="38.8" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><line x1="9.0" y1="24.0" x2="3.0" y2="24.0" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><line x1="13.4" y1="13.4" x2="9.2" y2="9.2" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><line x1="24.0" y1="9.0" x2="24.0" y2="3.0" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><line x1="34.6" y1="13.4" x2="38.8" y2="9.2" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M26.5 13 17 26h6l-1.5 9L31 22h-6z" fill="#fde047"/></g></svg></button>
 </section>
+<div id="credits" hidden role="dialog" aria-modal="true" aria-label="Credits">
+  <canvas id="crCv" aria-hidden="true"></canvas>
+  <div id="crRoll" tabindex="0"><div class="crIn">
+    <div class="crTitle">ETO<span>HANDBOOK</span></div>
+    <div class="crSub">Marine electrical engineering, guides &amp; tools – for Electro-Technical Officers and offshore crews</div>
+    <section><div class="crRole">Created by</div><div class="crName big">Wagdy Mohamed Abdel Aziz</div>
+      <div class="crInfo">Electro-Technical Officer · ZMI · Jack-up barges</div>
+      <div class="crInfo crLoc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Alexandria, Egypt</div>
+      <div class="crContacts"><a class="c-ph" href="tel:+201067686499"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Call<small>+20 106 768 6499</small></span></a><a class="c-wa" href="https://wa.me/201067686499" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg><span>WhatsApp<small>+20 106 768 6499</small></span></a><a class="c-em" href="mailto:eto.wagdy@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18c.6 0 1 .4 1 1v12c0 .6-.4 1-1 1H3a1 1 0 0 1-1-1V6c0-.6.4-1 1-1zm9 7.2L4.2 7v10h15.6V7z"/></svg><span>Email<small>eto.wagdy@gmail.com</small></span></a><a class="c-in" href="https://www.linkedin.com/in/eto-wagdy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3 9h3v12H3zm6 0h2.9v1.7h.1c.4-.8 1.4-1.9 3.1-1.9 3.2 0 3.9 2.1 3.9 4.9V21h-3v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg><span>LinkedIn<small>in/eto-wagdy</small></span></a></div></section>
+    <section><div class="crRole">Inside the handbook</div><div class="crInfo" id="crStats">260+ calculators · system guides with drawings and quizzes · troubleshooting · preventive maintenance · simulators · glossary</div></section>
+    <section><div class="crRole">Written from the switchboard room</div><div class="crInfo">At sea since 2012: DP2 offshore support vessels for Petrobras in Brazil and Petrobel in Egypt, then jack-up barges since 2022. Every guide is written the way an ETO needs it on watch.</div></section>
+    <section><div class="crRole">Checked against</div><div class="crInfo">IEC · IEEE · IACS · IMO · ITU · ISO · IMCA · class rules – every guide lists its sources</div></section>
+    <section><div class="crRole">Also by the creator</div><div class="crInfo">DP Training &amp; Simulator · Jacking Training &amp; Simulator · Encoders Training &amp; Simulator</div></section>
+    <section><div class="crRole">Built with</div><div class="crInfo">Inter typeface · hand-drawn SVG drawings · one web page that runs in any browser, phone to desktop</div></section>
+    <section><div class="crRole">Special thanks</div><div class="crInfo">The ETOs, engineers and crews of Senyar, QMS Marwa, QMS Gloria and Maridive 602, who keep the lights on far from shore.</div></section>
+    <section class="crMotto">Isolate. Lock. Tag. Prove dead.</section>
+    <section><div class="crInfo">Dedicated to every ETO who was ever the last one left in the switchboard room.</div></section>
+    <section class="crEnd"><div class="crRole" id="crVer">ETO Handbook · 2026</div><div class="crInfo">© 2026 Wagdy Mohamed Abdel Aziz. All rights reserved.</div></section>
+  </div></div>
+  <div class="crBtns"><button class="btn" id="crPause" type="button">Pause</button><button class="btn" id="crClose" type="button">Close</button></div>
+</div>
+
 <div class="ab-wrap">
   <div class="ab-btns">
     <a class="ab-btn call" href="tel:+201067686499"><span class="i">📞</span><div>Call<small>+20 106 768 6499</small></div></a>
@@ -65,6 +91,46 @@
 <script>
 (function(){
   document.querySelectorAll('.theme-btn').forEach(function(b){b.onclick=function(){var r=document.documentElement;var d=getComputedStyle(r).getPropertyValue('--bg').trim()==='#0b1220';r.setAttribute('data-theme',d?'light':'dark');try{localStorage.setItem('eto:theme',d?'light':'dark')}catch(e){}};});
+
+  /* ===== cinematic credits ===== */
+  var C={open:false,raf:0,t:0,last:0,hold:0,auto:true,bolt:null,nextBolt:2,flash:0,sparks:[],acc:0,reduce:matchMedia('(prefers-reduced-motion: reduce)').matches};
+  var $=function(i){return document.getElementById(i);};
+  function rs(){var c=$('crCv'),r=Math.min(window.devicePixelRatio||1,2);c.width=Math.round(innerWidth*r);c.height=Math.round(innerHeight*r);c.getContext('2d').setTransform(r,0,0,r,0,0);}
+  function logo(g,cx,cy,s,glow){g.save();g.translate(cx,cy);g.scale(s,s);g.shadowColor='rgba(253,224,71,'+(.3+glow*.6)+')';g.shadowBlur=16+glow*40;
+    g.fillStyle='#0f1b3d';g.beginPath();g.arc(0,0,30,0,7);g.fill();g.shadowBlur=0;g.strokeStyle='#c7d2fe';g.lineWidth=3;g.lineCap='round';
+    g.beginPath();g.arc(0,0,15,0,7);g.stroke();for(var i=0;i<8;i++){var a=i*Math.PI/4+C.t*.4;g.beginPath();g.moveTo(Math.cos(a)*15,Math.sin(a)*15);g.lineTo(Math.cos(a)*21,Math.sin(a)*21);g.stroke();}
+    g.fillStyle=glow>.5?'#fffbe0':'#fde047';g.beginPath();[[2.5,-11],[-7,2],[-1,2],[-2.5,11],[7,-2],[1,-2]].forEach(function(p,i){i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);});g.closePath();g.fill();g.restore();}
+  function bolt(x0,y0,x1,y1){var p=[[x0,y0]],n=14;for(var i=1;i<n;i++){var k=i/n;p.push([x0+(x1-x0)*k+(Math.random()-.5)*60*(1-k*.6),y0+(y1-y0)*k]);}p.push([x1,y1]);
+    var br=[];for(var b=0;b<2;b++){var s=p[2+((Math.random()*6)|0)],q=[s],x=s[0],y=s[1];for(var j=0;j<5;j++){x+=(Math.random()-.5)*50;y+=25+Math.random()*25;q.push([x,y]);}br.push(q);}return{pts:p,br:br,life:.32};}
+  function line(g,p){g.beginPath();p.forEach(function(q,i){i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]);});g.stroke();}
+  function frame(now){if(!C.open)return;C.raf=requestAnimationFrame(frame);
+    var dt=Math.min(.05,(now-(C.last||now))/1000);C.last=now;if(!C.reduce)C.t+=dt;
+    var t=C.t,g=$('crCv').getContext('2d'),W=innerWidth,H=innerHeight;
+    var bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0b1430');bg.addColorStop(1,'#04070f');g.fillStyle=bg;g.fillRect(0,0,W,H);
+    g.strokeStyle='rgba(129,140,248,.07)';g.lineWidth=1;for(var x=(t*12)%40;x<W;x+=40){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke();}for(var y=0;y<H;y+=40){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();}
+    var base=H*.8,A=Math.min(70,H*.09),col=['#ef4444','#facc15','#3b82f6'];
+    col.forEach(function(c,ph){g.strokeStyle=c;g.globalAlpha=.55;g.lineWidth=2.5;g.shadowColor=c;g.shadowBlur=12;g.beginPath();for(var x=0;x<=W;x+=6){var y=base+Math.sin(x*.012-t*2.2+ph*2.094)*A;x?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();});
+    g.shadowBlur=0;g.globalAlpha=1;g.fillStyle='rgba(226,232,240,.4)';g.font='600 12px Inter,sans-serif';['L1','L2','L3'].forEach(function(l,i){g.fillText(l,12,base-A-10+i*15);});
+    if(!C.reduce&&Math.random()<dt*14){var sx=Math.random()*W,ph=(Math.random()*3)|0;C.sparks.push({x:sx,y:base+Math.sin(sx*.012-t*2.2+ph*2.094)*A,vx:(Math.random()-.5)*40,vy:-30-Math.random()*60,l:1.4,c:col[ph]});}
+    C.sparks=C.sparks.filter(function(s){return(s.l-=dt)>0;});C.sparks.forEach(function(s){s.x+=s.vx*dt;s.y+=s.vy*dt;s.vy+=20*dt;g.globalAlpha=Math.min(1,s.l);g.fillStyle=s.c;g.beginPath();g.arc(s.x,s.y,2,0,7);g.fill();});g.globalAlpha=1;
+    var lx=W/2,ly=Math.min(100,H*.15),ls=Math.min(1.5,H/440);
+    if(!C.reduce){C.nextBolt-=dt;if(C.nextBolt<=0){C.bolt=bolt(lx+(Math.random()-.5)*W*.6,0,lx,ly-30*ls);C.nextBolt=3.5+Math.random()*4;C.flash=1;}}
+    if(C.bolt){var B=C.bolt;B.life-=dt;if(B.life<=0)C.bolt=null;else{var a=Math.random()<.3?.35:1;g.strokeStyle='rgba(200,220,255,'+a*.35+')';g.lineWidth=4;line(g,B.pts);g.strokeStyle='rgba(255,255,255,'+a+')';g.lineWidth=1.6;line(g,B.pts);
+      g.strokeStyle='rgba(220,235,255,'+a*.6+')';g.lineWidth=1;B.br.forEach(function(p){line(g,p);});}}
+    if(C.flash>0){g.fillStyle='rgba(210,225,255,'+C.flash*.14+')';g.fillRect(0,0,W,H);C.flash=Math.max(0,C.flash-dt*3);}
+    logo(g,lx,ly,ls,Math.max(C.flash,.25+.25*Math.sin(t*2)));
+    var roll=$('crRoll');if(C.hold>0)C.hold-=dt;else if(C.auto&&!C.reduce&&roll.scrollTop+roll.clientHeight<roll.scrollHeight-2){C.acc+=dt*34;var d=Math.floor(C.acc);if(d){roll.scrollTop+=d;C.acc-=d;}}}
+  function openC(){if(C.open)return;C.open=true;var E=window.ETO;
+    if(E&&E.VERSION)$('crVer').textContent='ETO Handbook v'+E.VERSION;
+    if(E&&E.PAGES){var ng=E.PAGES.filter(function(p){return p.t==='guide';}).length;if(ng)$('crStats').textContent='260+ calculators · '+ng+' system guides with drawings and quizzes · troubleshooting · preventive maintenance · simulators · glossary';}
+    $('credits').hidden=false;document.documentElement.classList.add('cr-on');rs();$('crRoll').scrollTop=0;C.hold=1.2;C.auto=true;C.nextBolt=1.6;C.last=0;$('crPause').textContent='Pause';C.raf=requestAnimationFrame(frame);$('crClose').focus();}
+  function closeC(){if(!C.open)return;C.open=false;cancelAnimationFrame(C.raf);$('credits').hidden=true;document.documentElement.classList.remove('cr-on');var b=$('crOpen');if(b&&b.offsetParent)b.focus();}
+  ['wheel','touchstart','pointerdown','keydown'].forEach(function(ev){$('crRoll').addEventListener(ev,function(){C.hold=4;},{passive:true});});
+  $('crClose').onclick=closeC;$('crPause').onclick=function(){C.auto=!C.auto;$('crPause').textContent=C.auto?'Pause':'Play';};
+  $('crOpen').onclick=openC;addEventListener('resize',function(){if(C.open)rs();});
+  document.addEventListener('keydown',function(e){if(C.open&&e.key==='Escape')closeC();});
+  window.ETO_CREDITS={open:openC,close:closeC,auto:function(){var k='eto:credits-seen';try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}openC();}};
+  if(!window.ETO_BUNDLE)window.ETO_CREDITS.auto();
   var vc=document.getElementById('vcard');
   if(vc)vc.onclick=function(){
     var s=['BEGIN:VCARD','VERSION:3.0','N:Abdel Aziz;Wagdy Mohamed;;;','FN:Wagdy Mohamed Abdel Aziz','TITLE:Electrical Technical Officer','ORG:ZMI','TEL;TYPE=CELL:+201067686499','EMAIL:eto.wagdy@gmail.com','URL:https://www.linkedin.com/in/eto-wagdy','ADR;TYPE=HOME:;;;Alexandria;;;Egypt','END:VCARD'].join('\r\n');
