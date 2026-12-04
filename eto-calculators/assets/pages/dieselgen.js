@@ -75,7 +75,7 @@
         ['Speed', 'Medium-speed 720 / 900 rpm (60 Hz) or high-speed 1800 rpm (60 Hz); 750 / 1000 / 1500 rpm at 50 Hz'],
         ['Power factor rating', 'Alternator rated at 0.8 pf lagging (kVA = kW / 0.8)'],
         ['Emergency generator', 'Typically 100–500 kW, high-speed, radiator-cooled, own fuel tank']]) +
-      `<p>Related pages: ${A('generator.html', 'Generator calculations')}, ${A('plant.html', 'Power Plant &amp; Load Balance')}, ${A('pmssim.html', 'PMS / blackout simulator')}, ${A('switchboards.html', 'MSB &amp; ESB guide')}.</p>` + NOTE
+      `<p>Related pages: ${A('generator.html', 'Generator calculations')}, ${A('plant.html', 'Power Plant &amp; Load Balance')}, ${A('pmssim.html', 'PMS / blackout simulator')}, ${A('switchboards.html', 'Main &amp; Emergency Switchboards guide')}.</p>` + NOTE
     ],
     ['structure', '🏗️', 'Genset structure', () =>
       FIG() + TB(['Part', 'Main components', 'ETO interest'], [

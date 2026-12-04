@@ -294,7 +294,7 @@
     ]
   ];
   ETO.page({
-    title: 'MSB & ESB (Guide)', icon: '🔌', accent: '#475569',
+    title: 'Main & Emergency Switchboards (Guide)', icon: '🔌', accent: '#475569',
     subtitle: 'Main and emergency switchboards for the ETO – single-line overview, components, breakers and racking, ESB changeover, distribution and control supplies, protection and IT earthing, shore connection, maintenance, troubleshooting and safety.',
     refs: ['SOLAS II-1 Part D', 'IEC 60092-301 / 302 / 503', 'IEC/IEEE 80005-1', 'Class rules'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))

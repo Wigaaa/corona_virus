@@ -86,7 +86,7 @@
         '<b>Main and back-up</b>: if the nearest device fails, the next upstream device must clear the fault, with a time delay.',
         'The <b>maximum</b> fault level governs breaker breaking capacity; the <b>minimum</b> fault level governs whether the trip settings will actually detect the fault.',
         'Protection settings are a <b>system</b> decision documented in the coordination study – never change one setting in isolation.']) +
-      `<p>Calculations (fault level, breaker capacity, LSI settings, selectivity, IDMT curves, CT burden / ALF) are on the ${A('protection.html', 'Short-circuit &amp; Protection calculators')} page. See also ${A('generator.html', 'Generator calculations')}, ${A('switchboards.html', 'MSB &amp; ESB guide')} and ${A('hvsystems.html', 'High-Voltage Systems guide')}.</p>` + NOTE
+      `<p>Calculations (fault level, breaker capacity, LSI settings, selectivity, IDMT curves, CT burden / ALF) are on the ${A('protection.html', 'Short-circuit &amp; Protection calculators')} page. See also ${A('generator.html', 'Generator calculations')}, ${A('switchboards.html', 'Main &amp; Emergency Switchboards guide')} and ${A('hvsystems.html', 'High-Voltage Systems guide')}.</p>` + NOTE
     ],
     ['types', '🔧', 'Relay types', () =>
       TB(['Type', 'How it works', 'Points for the ETO'], [
@@ -202,7 +202,7 @@
         'Preferential trip operates <b>before</b> the generator overcurrent protection – its current and time settings must be below / faster than the generator 51 curve (see the coordination study).',
         'Can be a separate relay, a function in the generator protection relay or the PMS / load-shedding function.',
         'Test it periodically by injection or with the PMS test function, and confirm which breakers actually open.']) +
-      `<p>Switchboard arrangement and breaker types: ${A('switchboards.html', 'MSB &amp; ESB guide')}.</p>` + NOTE
+      `<p>Switchboard arrangement and breaker types: ${A('switchboards.html', 'Main &amp; Emergency Switchboards guide')}.</p>` + NOTE
     ],
     ['eto', '🎓', 'What the ETO should know', () =>
       L([

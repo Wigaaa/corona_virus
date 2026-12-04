@@ -171,7 +171,7 @@ return ETO.fig({ id: 'bnr', title: 'Where the BNWAS alarms sound (accommodation,
         ['Alarm / status / failure', 'Out', 'To the bridge alarm panel or alert management system and to the VDR, as fitted'],
         ['Remote alarm units', 'Out', 'Cabled to stage 2 and stage 3 locations']]) +
       L([
-        'Older installations use dry contacts; newer ones may also exchange alerts and status as IEC 61162 (NMEA) sentences or over the bridge network – protocol details are in the ' + A('indcomms.html', 'Industrial Communications') + ' guide, and baud rates, cabling and checks in the ' + A('network.html', 'Network & Serial Calculators') + '.',
+        'Older installations use dry contacts; newer ones may also exchange alerts and status as IEC 61162 (NMEA) sentences or over the bridge network – protocol details are in the ' + A('indcomms.html', 'Industrial Communications') + ' guide, and baud rates, cabling and checks in the ' + A('network.html', 'Networks & Serial Links') + '.',
         'Alert handling on bridges built to the BAM concept: see ' + A('bam.html', 'Bridge Alert Management') + '.',
         'Autopilot status and changeover: ' + A('autopilot.html', 'Autopilot – Heading & Track Control') + '; recording of bridge alarms: ' + A('vdr.html', 'VDR / S-VDR') + '.']) +
       H('Power supply') + L([
@@ -236,7 +236,7 @@ return ETO.fig({ id: 'bnr', title: 'Where the BNWAS alarms sound (accommodation,
     ]
   ];
   ETO.page({
-    title: 'BNWAS (Guide)', icon: '⏰', accent: '#b45309',
+    title: 'BNWAS – Bridge Watch Alarm (Guide)', icon: '⏰', accent: '#b45309',
     subtitle: 'The ETO’s view of the bridge navigational watch alarm system – carriage, modes, dormant period and alarm stages per MSC.128(75), reset devices and emergency call, remote alarm locations, installation, misuse findings, maintenance, troubleshooting and survey points.',
     refs: ['SOLAS Ch. V', 'IMO MSC.128(75)', 'IEC 62616', 'IEC 61162'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))

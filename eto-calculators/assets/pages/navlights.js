@@ -117,7 +117,7 @@ return ETO.fig({ id: 'nls', title: 'Signal lights – vertical all-round lights 
         'Double lanterns are selected primary / spare from the panel – see the lanterns tab.']) +
       NF2() + H('Two supplies and changeover') + L([
         'Typically <b>two independent supplies</b>: one from the MSB and one from the ESB (or main + emergency), with automatic or manual changeover – class rules govern.',
-        'Navigation lights are among the services the emergency source of power must supply (SOLAS Chapter II-1 emergency source requirements) – see the ' + A('switchboards.html', 'MSB &amp; ESB guide') + '.',
+        'Navigation lights are among the services the emergency source of power must supply (SOLAS Chapter II-1 emergency source requirements) – see the ' + A('switchboards.html', 'Main &amp; Emergency Switchboards guide') + '.',
         'Test the changeover periodically: with the main supply off, all lights must stay lit or be restored as the panel design intends.']) +
       H('Failure alarms') + L([
         'Each main navigation light circuit has a <b>failure alarm</b> (lamp / circuit failure detected by current monitoring) – audible and visual on the bridge.',
@@ -178,7 +178,7 @@ return ETO.fig({ id: 'nls', title: 'Signal lights – vertical all-round lights 
         ['Failure and supply alarms', 'Out', 'Audible and visual on the panel; on some installations also to the bridge alarm / alert system'],
         ['Signalling lamp battery', 'Internal', 'Independent supply for the Morse / daylight signalling lamp on many ships'],
         ['Data link (where fitted)', 'Out', 'Some modern panels report status over serial or network – per maker']]) +
-      `<p>Where the panel has a data link, protocol detail is in ${A('indcomms.html', 'Industrial Communications')} and ${A('network.html', 'Network &amp; Serial Calculators')}. Alert handling on the bridge: ${A('bam.html', 'Bridge Alert Management')}. Main and emergency supplies: ${A('switchboards.html', 'MSB &amp; ESB guide')}.</p>` + NOTE
+      `<p>Where the panel has a data link, protocol detail is in ${A('indcomms.html', 'Industrial Communications')} and ${A('network.html', 'Network &amp; Serial Calculators')}. Alert handling on the bridge: ${A('bam.html', 'Bridge Alert Management')}. Main and emergency supplies: ${A('switchboards.html', 'Main &amp; Emergency Switchboards guide')}.</p>` + NOTE
     ],
     ['eto', '🎓', 'What the ETO should know', () =>
       L([

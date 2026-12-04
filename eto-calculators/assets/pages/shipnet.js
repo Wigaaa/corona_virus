@@ -160,7 +160,7 @@ return ETO.fig({ id: 'sph', title: 'Voice systems on board – which still work 
         'IPv4 subnetting and PoE budgets: ' + A('network.html', 'Network &amp; Serial Calculators') + '.',
         'Cyber risk management, IACS UR E26 / E27, OT security: ' + A('cyber.html', 'Cyber &amp; OT Security guide') + '.',
         'GMDSS equipment, radio surveys and L-band safety services: ' + A('gmdss.html', 'GMDSS &amp; Radio guide') + '.',
-        'Ex equipment in hazardous areas (cameras, APs, phones): ' + A('hazardous.html', 'Ex / Hazardous Area Guide') + '.',
+        'Ex equipment in hazardous areas (cameras, APs, phones): ' + A('hazardous.html', 'Hazardous Areas & Ex Equipment (Guide)') + '.',
         'UPS for network racks, satcom and PA amplifiers: ' + A('upsguide.html', 'Battery &amp; UPS guide') + '.']) + NOTE
     ],
     ['satcom', '🛰️', 'Satcom: VSAT, LEO & L-band', () =>
@@ -225,7 +225,7 @@ return ETO.fig({ id: 'sph', title: 'Voice systems on board – which still work 
         'Many low-power APs placed in corridors or inside cabins work better than a few high-power ones – the signal rarely passes more than one steel bulkhead usefully.',
         'Fire doors, steel cabin doors and machinery casings form hard boundaries; open-plan areas (mess rooms, bridge) are easier.',
         'APs are usually PoE-powered from access switches and managed by a controller (hardware or software) for consistent settings, roaming and firmware.',
-        'In hazardous areas only certified Ex equipment may be used – see the ' + A('hazardous.html', 'Ex / Hazardous Area Guide') + '.',
+        'In hazardous areas only certified Ex equipment may be used – see the ' + A('hazardous.html', 'Hazardous Areas & Ex Equipment (Guide)') + '.',
         'Do a <b>site survey</b> (signal-strength walk test) after installation and after refits.']) +
       H('Channel planning') + L([
         '<b>2.4 GHz</b>: longer range but few channels; with 20 MHz channels only three do not overlap (commonly 1, 6 and 11). Neighbouring APs must use different non-overlapping channels.',
@@ -276,7 +276,7 @@ return ETO.fig({ id: 'sph', title: 'Voice systems on board – which still work 
       H('Cameras in hazardous areas') + L([
         'Cameras on tanker decks, in pump rooms, near gas handling or drilling areas must be <b>certified Ex equipment</b> for the zone, gas group and temperature class.',
         'Ex cameras use flameproof or other protected housings and certified cable glands; do not open them or alter glands outside the Ex maintenance rules.',
-        'PoE / data circuits entering a hazardous area also have to comply with the Ex installation concept – see the ' + A('hazardous.html', 'Ex / Hazardous Area Guide') + '.']) + NOTE
+        'PoE / data circuits entering a hazardous area also have to comply with the Ex installation concept – see the ' + A('hazardous.html', 'Hazardous Areas & Ex Equipment (Guide)') + '.']) + NOTE
     ],
     ['phones', '☎️', 'Telephones & talk-back', () =>
       `<p>Ships carry several independent voice systems so that orders can still be passed when one system fails.</p>` +

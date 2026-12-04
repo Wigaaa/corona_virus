@@ -129,7 +129,7 @@ Signed (outgoing): ______   Signed (incoming): ______`) +
     ]
   ];
   ETO.page({
-    title: 'Handover & Documentation Tips', icon: '📝', accent: '#7c3aed',
+    title: 'Handover & Documentation (Guide)', icon: '📝', accent: '#7c3aed',
     subtitle: 'How to write a good handover note, mark up drawings, keep the electrical log, records, labels and digital backups.',
     refs: ['ISM Code', 'Company SMS'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))

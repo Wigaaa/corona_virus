@@ -196,7 +196,7 @@ return ETO.fig({ id: 'itd', title: 'TDR – where the pulse reflects shows the d
     ]
   ];
   ETO.page({
-    title: 'ETO Instruments & How to Use Them', icon: '🧰', accent: '#0d9488',
+    title: 'Test Instruments & How to Use Them (Guide)', icon: '🧰', accent: '#0d9488',
     subtitle: 'The test instruments an ETO should have on board – what each is for, how to use it step by step, safety and common mistakes.',
     refs: ['IEC 61010 / 61557', 'IEEE 43', 'EN 50110'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))

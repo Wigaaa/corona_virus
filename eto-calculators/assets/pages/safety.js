@@ -172,7 +172,7 @@ return ETO.fig({ id: 'sdc', title: 'DC-link discharge – the guide example: 9.4
     ]
   ];
   ETO.page({
-    title: 'Electrical Safety & Isolation Guide', icon: '🦺', accent: '#b91c1c',
+    title: 'Electrical Safety & Isolation (Guide)', icon: '🦺', accent: '#b91c1c',
     subtitle: 'Knowledge guide for ETOs: electrical hazards, safe isolation, lock-out / tag-out, prove-test-prove, HV safety, stored energy, PPE, permit to work and emergency response.',
     refs: ['IEC 60364-4-41', 'IEC 60479-1', 'IEC 61243-3', 'IEC 60903 / 60900', 'EN 50110-1', 'Company SMS / PTW'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))

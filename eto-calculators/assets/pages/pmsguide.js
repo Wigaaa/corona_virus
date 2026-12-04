@@ -116,7 +116,7 @@
         ['Generator panel / switchboard', 'Breakers, protection relays, synchroniser, load-sharing unit, metering', 'Connects the set to the bus and protects it'],
         ['PMS', 'PMS controllers / PLCs or integrated genset controllers', 'Plant-level decisions: start / stop, standby, sync, sharing, shedding, blackout recovery'],
         ['IAS / HMI', 'Alarm and monitoring system, operator stations', 'Operator interface, alarms, trends, event log']]) +
-      `<p>Related pages: ${A('plant.html', 'Power Plant &amp; Load Balance')}, ${A('pmssim.html', 'PMS / blackout simulator')}, ${A('dieselgen.html', 'Diesel Generators guide')} (governor, AVR, engine side), ${A('switchboards.html', 'MSB &amp; ESB guide')}, ${A('dpsystem.html', 'DP System guide')}.</p>` + NOTE
+      `<p>Related pages: ${A('plant.html', 'Power Plant &amp; Load Balance')}, ${A('pmssim.html', 'PMS / blackout simulator')}, ${A('dieselgen.html', 'Diesel Generators guide')} (governor, AVR, engine side), ${A('switchboards.html', 'Main &amp; Emergency Switchboards guide')}, ${A('dpsystem.html', 'DP System guide')}.</p>` + NOTE
     ],
     ['arch', '🏗️', 'Architecture', () =>
       FIG2() + TB(['Component', 'Function', 'Redundancy / notes (typical)'], [
@@ -236,7 +236,7 @@
         'Interlocks prevent shore breaker and generator breakers from closing together unless parallel transfer is approved.',
         'PMS load-dependent start and blackout start are disabled or adapted in shore mode; on loss of shore power the PMS may start generators automatically (design-dependent).',
         'Check phase sequence, voltage, frequency and earthing system before connecting (see high-voltage shore connection rules where applicable).']) +
-      `<p>Switchboard layout and interlocks: ${A('switchboards.html', 'MSB &amp; ESB guide')}.</p>` + NOTE
+      `<p>Switchboard layout and interlocks: ${A('switchboards.html', 'Main &amp; Emergency Switchboards guide')}.</p>` + NOTE
     ],
     ['dp', '🛰️', 'DP vessel specifics', () =>
       L([

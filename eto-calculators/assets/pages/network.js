@@ -91,7 +91,7 @@
     return { parse, dm, reset: () => { for (const k in parts) delete parts[k]; } };
   })();
   ETO.page({
-    title: 'Network & Serial Calculators', icon: '🌐', accent: '#4f46e5',
+    title: 'Networks & Serial Links', icon: '🌐', accent: '#4f46e5',
     subtitle: 'Calculators for ship networks and serial links – IPv4 subnetting, RS-485 / Modbus RTU timing, NMEA 0183 & AIS sentence decoding and PoE power budgets (for the theory see the Industrial Communications guide).',
     refs: ['IEEE 802.3', 'Modbus RTU', 'NMEA 0183 / IEC 61162-1', 'ITU-R M.1371 (AIS)'],
     calcs: [

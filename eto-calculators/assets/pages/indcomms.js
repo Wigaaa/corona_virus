@@ -89,7 +89,7 @@ return ETO.fig({ id: 'inm', title: 'NMEA 0183 – one talker, several listeners'
     l160: ['Listener – AIS', 'High-speed (IEC 61162-2, 38 400 Bd) inputs are common.'],
     l225: ['Listener – VDR', 'Records the data stream.'],
     bad: ['Never two talkers together', 'Two talker outputs on one line fight each other – use a separate input or a multiplexer.'],
-    snt: ['Sentence format', 'ASCII, “$” or “!” start, comma-separated fields, “*hh” checksum, max 82 characters. Decode sentences on the Network & Serial Calculators page.'] } }); };
+    snt: ['Sentence format', 'ASCII, “$” or “!” start, comma-separated fields, “*hh” checksum, max 82 characters. Decode sentences on the Networks & Serial Links page.'] } }); };
   const NF5 = () => { const D = ETO.D; const tm = x => D.hs('tm', `<rect x="${x}" y="106" width="36" height="28" rx="5" class="sym"/>`) + D.t(x + 18, 150, '120 Ω', 'bs');
 return ETO.fig({ id: 'in2', title: 'NMEA 2000 – backbone, drops, terminators and power', w: 860, h: 300, minw: 680,
   svg: D.hs('bb', `<line x1="60" y1="120" x2="800" y2="120" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/><rect class="hit" x="60" y="111" width="740" height="18"/>`) + D.t(100, 112, 'backbone', 'bs', 'start') +

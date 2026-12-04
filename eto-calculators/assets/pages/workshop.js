@@ -124,7 +124,7 @@ return ETO.fig({ id: 'wcr', title: 'Crimped lug – strip length must equal the 
     ]
   ];
   ETO.page({
-    title: 'Workshop Tools for ETO', icon: '🔧', accent: '#64748b',
+    title: 'Workshop Tools (Guide)', icon: '🔧', accent: '#64748b',
     subtitle: 'The workshop tools an ETO should have on board – hand tools, crimping, soldering, power tools, cable tools, test bench, consumables and workshop organisation.',
     refs: ['IEC 60900', 'IEC 61340 (ESD)', 'EN 50110'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))

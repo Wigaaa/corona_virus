@@ -143,7 +143,7 @@ return ETO.fig({ id: 'vds', title: 'Saving VDR data after an incident', w: 860, 
         'The reserve battery has a replacement date marked by the maker – check it during rounds and at the annual test.',
         'After a blackout, check the VDR has come back to normal recording and has no power alarm.']) +
       NF2() + H('Interfaces with other power systems') + L([
-        'Main and emergency supplies on board: ' + A('switchboards.html', 'MSB &amp; ESB guide') + '.',
+        'Main and emergency supplies on board: ' + A('switchboards.html', 'Main &amp; Emergency Switchboards guide') + '.',
         'Batteries and UPS on the bridge: ' + A('upsguide.html', 'Battery &amp; UPS guide') + '.']) + NOTE
     ],
     ['test', '📝', 'Annual test & carriage', () =>

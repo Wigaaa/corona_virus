@@ -54,7 +54,7 @@
         'Emergency lighting must come on <b>automatically</b> on loss of main power.',
         'Transitional (battery) lighting bridges the gap until the emergency generator takes the load.',
         'Lighting in hazardous areas must be certified for the zone, gas group and temperature class.']) +
-      `<p>Related pages: ${A('lighting.html', 'Lighting calculations')}, ${A('switchboards.html', 'MSB &amp; ESB guide')}, ${A('hazardous.html', 'Ex / Hazardous Area Guide')}, ${A('upsguide.html', 'Battery &amp; UPS guide')}.</p>` + NOTE
+      `<p>Related pages: ${A('lighting.html', 'Lighting calculations')}, ${A('switchboards.html', 'Main &amp; Emergency Switchboards guide')}, ${A('hazardous.html', 'Hazardous Areas & Ex Equipment (Guide)')}, ${A('upsguide.html', 'Battery &amp; UPS guide')}.</p>` + NOTE
     ],
     ['main', '🔌', 'Main lighting distribution', () =>
       TB(['Item', 'Typical arrangement'], [
@@ -144,7 +144,7 @@
         'Inspect gaskets, glass, cable glands and earthing; corrosion and broken glasses are common on open deck.',
         'Isolate before opening; in Zone 1 work under permit with gas testing.',
         'Keep the Ex register up to date after any lamp or fitting change.']) +
-      `<p>See ${A('hazardous.html', 'Ex / Hazardous Area Guide')} for zones, protection concepts and inspection grades.</p>` + NOTE
+      `<p>See ${A('hazardous.html', 'Hazardous Areas & Ex Equipment (Guide)')} for zones, protection concepts and inspection grades.</p>` + NOTE
     ],
     ['led', '🔆', 'LED technology & retrofits', () =>
       TB(['Topic', 'What to watch (typical)'], [

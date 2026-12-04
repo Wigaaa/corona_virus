@@ -305,7 +305,7 @@ return ETO.fig({ id: 'fgp', title: 'Gas detector placement – light gas high, h
     ]
   ];
   ETO.page({
-    title: 'Fire & Gas System (Offshore)', icon: '🧯', accent: '#dc2626',
+    title: 'Fire & Gas Systems – Offshore (Guide)', icon: '🧯', accent: '#dc2626',
     subtitle: 'Offshore Fire & Gas systems – detectors, logic and voting, protective actions, what the ETO should know, maintenance, calibration and troubleshooting.',
     refs: ['IMO MODU Code', 'IEC 61511', 'ISO 13702', 'IEC 60079-29', 'EN 54'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))

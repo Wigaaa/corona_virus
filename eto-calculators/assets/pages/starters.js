@@ -92,7 +92,7 @@
         'Control circuits: start / stop latch, interlocks, local / remote, emergency stop, undervoltage release.',
         'Contactor utilisation categories (<b>AC-3 / AC-4</b>), overload relay <b>trip classes</b> and <b>type 1 / type 2 coordination</b> (IEC 60947-4-1).',
         'Insulation testing of motors to IEEE 43-2013: method, minimum values, PI, temperature correction and trending.']) +
-      `<p>Calculations (FLC, starting current, star-delta, cable size for motors) are on ${A('motor.html', 'Motors calculator')}. Insulation calculations (correction to 40 °C, PI / DAR, IT-system earth faults) are on ${A('insulation.html', 'Earthing &amp; Insulation')}. How to use the tester itself: ${A('instruments.html', 'ETO Instruments (megger)')}. Variable-speed drives: ${A('vfd.html', 'VFD / Drives')}.</p>` + NOTE
+      `<p>Calculations (FLC, starting current, star-delta, cable size for motors) are on ${A('motor.html', 'Motors calculator')}. Insulation calculations (correction to 40 °C, PI / DAR, IT-system earth faults) are on ${A('insulation.html', 'Earthing &amp; Insulation')}. How to use the tester itself: ${A('instruments.html', 'ETO Instruments (megger)')}. Variable-speed drives: ${A('vfd.html', 'VFDs & Drives')}.</p>` + NOTE
     ],
     ['methods', '⚖️', 'Starting methods compared', () =>
       `<p>The table compares the methods <b>qualitatively</b>. Actual starting currents and torques depend on the motor design and the load – take them from the motor data sheet and the starter maker. The star-delta and auto-transformer ratios follow from the circuit (physics), not from a standard.</p>` +
@@ -101,7 +101,7 @@
         ['Star-delta', 'In star the line current is one third of the DOL value (phase voltage reduced by √3)', 'One third of the DOL torque', 'Motor must be delta-connected for running with six terminals brought out; suits loads with low starting torque (fans, centrifugal pumps unloaded)'],
         ['Auto-transformer', 'Line current reduced by the square of the tap ratio (plus magnetising current)', 'Torque reduced by the square of the tap ratio', 'Selectable taps; more torque per supply ampere than star-delta; larger and heavier; used for larger motors'],
         ['Soft starter (IEC 60947-4-2)', 'Adjustable – limited by the current-limit setting', 'Reduced, rises with the applied voltage (torque varies roughly with voltage squared)', 'Smooth acceleration, soft stop for pumps; no speed control in running'],
-        ['VFD (variable frequency drive)', 'Low – typically near rated current, set by the drive', 'High torque available at low speed', 'Used where speed control is needed; more complex, produces harmonics – see the VFD / Drives page']]) +
+        ['VFD (variable frequency drive)', 'Low – typically near rated current, set by the drive', 'High torque available at low speed', 'Used where speed control is needed; more complex, produces harmonics – see the VFDs & Drives page']]) +
       H('Choosing a method') + L([
         'Check the <b>voltage dip</b> on the switchboard when the largest motor starts with the generators normally online – class rules limit the transient voltage variation, and the PMS may require additional generators before a heavy consumer (e.g. bow thruster) starts.',
         'Check the <b>load torque</b>: a reduced-voltage method with too little torque may not accelerate the load, so the motor stays at high current for too long.',
@@ -150,7 +150,7 @@
         ['Harmonics', 'Only during the ramp (if bypassed)', 'Continuously while running'],
         ['Size, heat, cost', 'Smaller, low losses when bypassed', 'Larger, continuous losses, needs cooling'],
         ['Typical use', 'Pumps, fans, compressors run at fixed speed', 'Thrusters, cranes, pumps and fans needing speed control']]) +
-      `<p>More on drives: ${A('vfd.html', 'VFD / Drives')}. <b>Always disconnect a soft starter before insulation testing the motor or cable</b> – the test voltage can damage the thyristors and electronics.</p>` + NOTE
+      `<p>More on drives: ${A('vfd.html', 'VFDs & Drives')}. <b>Always disconnect a soft starter before insulation testing the motor or cable</b> – the test voltage can damage the thyristors and electronics.</p>` + NOTE
     ],
     ['control', '🔒', 'Control circuits & interlocks', () =>
       H('Start / stop latch (seal-in)') + L([
@@ -258,7 +258,7 @@
         'Which motors restart automatically after a blackout and the PMS sequential restart order.',
         'IEEE 43 test voltages, the 40 °C base, minimum IR and PI values, and the need for trending.',
         'Always disconnect electronics before megger tests and discharge the winding afterwards.']) +
-      `<p>See also ${A('motor.html', 'Motors calculator')}, ${A('insulation.html', 'Earthing &amp; Insulation')}, ${A('instruments.html', 'ETO Instruments (megger)')} and ${A('vfd.html', 'VFD / Drives')}.</p>` + NOTE
+      `<p>See also ${A('motor.html', 'Motors calculator')}, ${A('insulation.html', 'Earthing &amp; Insulation')}, ${A('instruments.html', 'ETO Instruments (megger)')} and ${A('vfd.html', 'VFDs & Drives')}.</p>` + NOTE
     ],
     ['maint', '🛠️', 'Maintenance & testing', () =>
       TB(['Interval (common practice – confirm with maker / PMS / class)', 'Task'], [

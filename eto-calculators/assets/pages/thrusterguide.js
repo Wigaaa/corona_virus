@@ -177,7 +177,7 @@ return ETO.fig({ id: 'tfz', title: 'Azimuth forbidden (barred) zones and thruste
         'Thrusters link the power plant, PMS, DP system, drives, hydraulics and controls – faults appear anywhere in that chain.',
         'Large thruster starts and load steps stress generators; PMS heavy-consumer logic and power limitation protect against blackout.',
         'Thruster failures (especially failure to full thrust or wrong direction) are DP-critical.']) +
-      `<p>Related pages: ${A('thruster.html', 'Thruster calculations')}, ${A('dpsystem.html', 'DP System guide')}, ${A('vfd.html', 'VFD / Drives')}, ${A('motor.html', 'Motors')}.</p>` + NF1() + NOTE
+      `<p>Related pages: ${A('thruster.html', 'Thruster calculations')}, ${A('dpsystem.html', 'DP System guide')}, ${A('vfd.html', 'VFDs & Drives')}, ${A('motor.html', 'Motors')}.</p>` + NF1() + NOTE
     ],
     ['power', '⚡', 'Power & drive train', () =>
       H('Typical power train (electric FP thruster)') + L([

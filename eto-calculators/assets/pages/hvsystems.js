@@ -65,7 +65,7 @@
       H('Typical HV single-line on a ship / unit') + L([
         'HV generators → HV main switchboard (often split into two or more sections with bus-tie breakers for redundancy).',
         'HV consumers: thrusters / propulsion drives (via transformers), large pumps and compressors (via vacuum contactors or breakers).',
-        'Step-down transformers (HV/LV) feeding the LV main switchboard – see the ' + A('switchboards.html', 'MSB &amp; ESB guide') + '.',
+        'Step-down transformers (HV/LV) feeding the LV main switchboard – see the ' + A('switchboards.html', 'Main &amp; Emergency Switchboards guide') + '.',
         'Protection relays on every incomer, bus-tie, transformer and motor feeder – see the ' + A('protrelays.html', 'Protection Relays &amp; Coordination guide') + '.']) +
       `<p>General isolation, LOTO, PPE and HV safety basics are on the ${A('safety.html', 'Electrical Safety &amp; Isolation')} page; insulation measurement and earthing principles on ${A('insulation.html', 'Earthing &amp; Insulation')}. This page focuses on HV equipment, HV switching and HV testing.</p>` + NOTE
     ],

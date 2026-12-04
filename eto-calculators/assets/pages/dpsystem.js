@@ -326,7 +326,7 @@ return ETO.fig({ id: 'ddo', title: 'Drift-off, drive-off and force-off – top v
     ]
   ];
   ETO.page({
-    title: 'Dynamic Positioning (DP) System', icon: '🛰️', accent: '#0369a1',
+    title: 'Dynamic Positioning – DP (Guide)', icon: '🛰️', accent: '#0369a1',
     subtitle: 'Everything the ETO should know about DP – classes, architecture, sensors, position references, thrusters, power plant and redundancy, FMEA and trials, ASOG, maintenance, troubleshooting and lessons learned.',
     refs: ['IMO MSC/Circ.645', 'MSC.1/Circ.1580', 'IMCA M 103 / M 166 / M 190', 'MTS DP guidance'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))

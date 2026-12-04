@@ -130,7 +130,7 @@ return ETO.fig({ id: 'bmc', title: 'Central alert management (CAM-HMI) – alert
     ],
     ['interfaces', '🔌', 'Interfaces & dependencies', () =>
       H('Data in / out') + L([
-        'BAM-compliant equipment exchanges alerts, acknowledgements and commands as <b>IEC 61162</b> (NMEA) sentences or over the bridge network; IEC 61162-1 includes dedicated alert sentences (e.g. ALF for an alert, ACN for an alert command). Protocol details are in the ' + A('indcomms.html', 'Industrial Communications') + ' guide; baud rates, cabling and network checks in the ' + A('network.html', 'Network & Serial Calculators') + '.',
+        'BAM-compliant equipment exchanges alerts, acknowledgements and commands as <b>IEC 61162</b> (NMEA) sentences or over the bridge network; IEC 61162-1 includes dedicated alert sentences (e.g. ALF for an alert, ACN for an alert command). Protocol details are in the ' + A('indcomms.html', 'Industrial Communications') + ' guide; baud rates, cabling and network checks in the ' + A('network.html', 'Networks & Serial Links') + '.',
         'Legacy equipment is connected by dry contacts (alarm / acknowledge) to a conventional alarm panel; such units cannot support the full BAM concept.',
         'A bridge network that carries alerts also needs cyber-security attention – see the ' + A('cyber.html', 'Cyber & OT Security') + ' guide.']) +
       H('Power supply') + L([

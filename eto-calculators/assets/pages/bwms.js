@@ -82,7 +82,7 @@
         '<b>Type approval</b> – originally IMO Guidelines <b>G8</b>; replaced by the mandatory <b>BWMS Code</b> for systems installed from late 2020. Systems using active substances (e.g. chlorine, ozone) also need IMO <b>G9</b> (GESAMP) approval.',
         '<b>USCG type approval</b> (46 CFR 162.060) is required for discharge in US waters; it uses its own test protocols, and some systems have different operating limits under USCG and IMO certificates.',
         '<b>Commissioning testing</b> (sampling and analysis after installation) is now required for new installations – see the maintenance tab.']) +
-      `<p>Related pages: ${A('pumps.html', 'Pumps guide')}, ${A('valves.html', 'Remote Control Valves guide')}, ${A('harmonics.html', 'Harmonics / THD')}.</p>` + NOTE
+      `<p>Related pages: ${A('pumps.html', 'Pumps guide')}, ${A('valves.html', 'Remote Control Valves guide')}, ${A('harmonics.html', 'Harmonics & THD')}.</p>` + NOTE
     ],
     ['tech', '🧪', 'Treatment technologies', () =>
       `<p>Almost all systems use two stages: <b>solid–liquid separation</b> (filtration, sometimes cyclone) to remove larger organisms and sediment, followed by <b>disinfection</b>. The two most common disinfection methods on ships are <b>UV</b> and <b>electro-chlorination</b>.</p>` +
@@ -168,7 +168,7 @@
         'Records are typically required to be stored for at least 24 months and exported for PSC – back up and check the clock (UTC / ship time).',
         'Interface signals: ballast pump run / stop, valve remote control, PMS power request, alarm to the AMS.',
         'Software updates only by the maker and under Management of Change; keep the configuration backup.']) +
-      `<p>See ${A('harmonics.html', 'Harmonics / THD')} for harmonic distortion checks.</p>` + NOTE
+      `<p>See ${A('harmonics.html', 'Harmonics & THD')} for harmonic distortion checks.</p>` + NOTE
     ],
     ['ops', '🚦', 'Operation modes, bypass & records', () =>
       TB(['Mode', 'What happens (typical)'], [

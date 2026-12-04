@@ -93,7 +93,7 @@
     ]
   ];
   ETO.page({
-    title: 'Survey, Audit & Class Tips', icon: '🧾', accent: '#0f766e',
+    title: 'Surveys, Audits & Class (Guide)', icon: '🧾', accent: '#0f766e',
     subtitle: 'Prepare for class surveys, PSC, vetting and audits – what inspectors usually check, records to have ready, common findings, pre-survey checklist and survey-day tips.',
     refs: ['SOLAS II-1', 'MODU Code', 'ISM Code', 'IEC 60079-17'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))

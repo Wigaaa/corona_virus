@@ -178,7 +178,7 @@
     ]
   ];
   ETO.page({
-    title: 'ETO Interview Preparation (Offshore)', icon: '🎯', accent: '#e11d48',
+    title: 'ETO Interview Preparation – Offshore (Guide)', icon: '🎯', accent: '#e11d48',
     subtitle: 'Prepare for offshore ETO interviews (jack-up, OSV, DP, drilling) – interview stages, certificates, junior and senior technical Q&A with model answers, troubleshooting scenarios, behavioural questions and final tips.',
     refs: ['STCW III/6', 'IMO MSC.1/Circ.1580 (DP)', 'MODU Code'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))

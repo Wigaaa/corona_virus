@@ -173,7 +173,7 @@
     }
   };
   ETO.page({
-    title: 'Preventive Maintenance Guide', icon: '🛠️', accent: '#16a34a',
+    title: 'Preventive Maintenance & Spares (Guide)', icon: '🛠️', accent: '#16a34a',
     subtitle: 'Recommended preventive-maintenance steps for each electrical system, with typical intervals and what to look for – plus critical spares, storage and a reorder calculator.',
     refs: ['Typical marine practice', 'Vessel PMS & maker manuals govern'],
     calcs: calcs.concat([SPARES, REORDER])

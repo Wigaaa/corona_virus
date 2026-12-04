@@ -9,7 +9,7 @@
   };
   const TDD = [[20, 5, 'Isc/IL < 20'], [50, 8, '20 – 50'], [100, 12, '50 – 100'], [1000, 15, '100 – 1000'], [1e9, 20, '> 1000']];
   ETO.page({
-    title: 'Harmonics / THD', icon: '〰️', accent: '#0d9488',
+    title: 'Harmonics & THD', icon: '〰️', accent: '#0d9488',
     subtitle: 'VFD-rich power plants: quantify THD, resonance, filter tuning, K-factor / derating and the effect on generators.',
     refs: ['IACS UR E24', 'IEEE 519-2022', 'IEC 61000-2-4', 'IEEE C57.110', 'IEC 60092-301'],
     calcs: [

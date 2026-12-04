@@ -34,7 +34,7 @@ T('Transformer Calculations', 'cur', {}, 'Secondary current', 98.4216 * 1, 1e-3)
 T('Battery & UPS Calculations', 'auto', {}, 'Realistic autonomy', 5.4803);
 T('Earthing & Insulation', 'ir', {}, 'IR corrected to 40 °C', 42.5 * 1);
 T('Earthing & Insulation', 'pi', {}, 'Polarisation Index', 2.6923);
-T('Harmonics / THD', 'res', {}, 'Resonance order', 10.5409);
+T('Harmonics & THD', 'res', {}, 'Resonance order', 10.5409);
 T('VFD / Drive Calculations', 'dc', {}, 'Nominal DC bus', 594);
 T('VFD / Drive Calculations', 'brk', {}, 'Max resistor value', 6.14545);
 T('VFD / Drive Calculations', 'aff', {}, 'Power', 38.4);
@@ -139,11 +139,11 @@ TT('PMS / DP / Blackout Simulator', 'reserve', {}, 'Loading after largest DG los
 TT('PMS / DP / Blackout Simulator', 'dp', {}, 'Bus A lost → available on B', 2700);
 TT('PMS / DP / Blackout Simulator', 'rocof', {}, 'Initial ROCOF', 6);
 TT('Battery & UPS Calculations', 'h2', {}, 'Required air flow', 0.96, 1e-9);
-TT('Network & Serial Calculators', 'subnet', {}, 'Network', '192.168.10.0/24');
-TT('Network & Serial Calculators', 'subnet', { ip: '10.4.17.200', p: 20 }, 'Broadcast', '10.4.31.255');
-TT('Network & Serial Calculators', 'nmea', {}, 'Checksums valid', '4 / 4');
-TT('Network & Serial Calculators', 'serial', { b: 9600, d: 8, p: 1, s: 1 }, 'Character time', 1.145833, 1e-5);
-TT('Network & Serial Calculators', 'poe', {}, 'Worst-case PSE demand', 273.2, 1e-9);
+TT('Networks & Serial Links', 'subnet', {}, 'Network', '192.168.10.0/24');
+TT('Networks & Serial Links', 'subnet', { ip: '10.4.17.200', p: 20 }, 'Broadcast', '10.4.31.255');
+TT('Networks & Serial Links', 'nmea', {}, 'Checksums valid', '4 / 4');
+TT('Networks & Serial Links', 'serial', { b: 9600, d: 8, p: 1, s: 1 }, 'Character time', 1.145833, 1e-5);
+TT('Networks & Serial Links', 'poe', {}, 'Worst-case PSE demand', 273.2, 1e-9);
 TT('Short-circuit & Protection', 'idmt', { c: 'si', is: 1000, tms: 0.2, i: 6000 }, 'Operating time', 0.7674385, 1e-6);
 TT('Short-circuit & Protection', 'ct', {}, 'Actual burden', 15.0584, 1e-4);
 TT('Short-circuit & Protection', 'coord', {}, 'Downstream trip time at fault', 0.03, 1e-9);
@@ -164,7 +164,7 @@ console.log(fail ? ('FAILURES: ' + fail) : 'ALL PASS (incl. Levels 5–7)');
   eq('IEC 60228 Cu 1.0 mm² @20 °C', ETO.res('Cu', 1, 20) * 1000, 18.1, 1e-9);
   eq('IEC 60228 Cu 2.5 mm² @70 °C', ETO.res('Cu', 2.5, 70) * 1000, 7.98 * (1 + 0.00393 * 50), 1e-9);
   ok('PF correction never negative', run('Power Factor Calculations', 'pfc', { pf1: 0.95, pf2: 0.9 }).results[0].v === 0);
-  ok('IEEE 519: Isc/IL = 20 → 20<50 row (8 %), 19.99 → 5 %', run('Harmonics / THD', 'thdi', { ratio: 20 }).results.find(x => x.l.includes('TDD')).v === 8 && run('Harmonics / THD', 'thdi', { ratio: 19.99 }).results.find(x => x.l.includes('TDD')).v === 5);
+  ok('IEEE 519: Isc/IL = 20 → 20<50 row (8 %), 19.99 → 5 %', run('Harmonics & THD', 'thdi', { ratio: 20 }).results.find(x => x.l.includes('TDD')).v === 8 && run('Harmonics & THD', 'thdi', { ratio: 19.99 }).results.find(x => x.l.includes('TDD')).v === 5);
   ok('shunt sized on full-scale voltage (0–10 V → 500 Ω, never > 10 V)', run('Signals & Loops', 'shunt', { v0: 0, v1: 10 }).results[0].v === 500);
   console.log(fail ? ('FAILURES: ' + fail) : 'ALL PASS (incl. audit regression)');
 }

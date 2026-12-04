@@ -117,7 +117,7 @@ return ETO.fig({ id: 'cel', title: 'All-electric crane – common DC bus and low
         '<b>Slew</b> – rotation of the upper structure on the slewing ring (hydraulic or electric slew drives with brakes).',
         '<b>Telescope / knuckle</b> – extra boom motions on knuckle and telescopic cranes.',
         '<b>Travel</b> – gantry and trolley travel on rails.']) +
-      `<p>Related pages: ${A('crane.html', 'Crane calculations')}, ${A('vfd.html', 'VFD / Drives')}, ${A('dieselgen.html', 'Diesel Generators guide')}.</p>` + NOTE
+      `<p>Related pages: ${A('crane.html', 'Crane calculations')}, ${A('vfd.html', 'VFDs & Drives')}, ${A('dieselgen.html', 'Diesel Generators guide')}.</p>` + NOTE
     ],
     ['prime', '⚙️', 'Prime movers: electric vs diesel', () =>
       `<p>The <b>prime mover</b> is what supplies the energy: either an <b>electric motor</b> fed from the ship / platform switchboard, or a <b>diesel engine</b> on the crane itself. Most cranes then convert this into hydraulic power; all-electric cranes use the motor power directly via VFDs.</p>` +
@@ -158,7 +158,7 @@ return ETO.fig({ id: 'cel', title: 'All-electric crane – common DC bus and low
         'Batteries: two banks or a dedicated start battery; check charge and electrolyte / condition.']) + NOTE
     ],
     ['elec', '🔌', 'All-electric VFD cranes & regeneration', () =>
-      `<p>All-electric cranes drive the hoist, luff and slew winches with <b>AC motors fed by VFDs</b>, replacing the HPU. Advantages: higher efficiency, precise control, fewer oil leaks, less maintenance; drawbacks: more power electronics, harmonics and regenerated energy to handle. See ${A('vfd.html', 'VFD / Drives')}.</p>` +
+      `<p>All-electric cranes drive the hoist, luff and slew winches with <b>AC motors fed by VFDs</b>, replacing the HPU. Advantages: higher efficiency, precise control, fewer oil leaks, less maintenance; drawbacks: more power electronics, harmonics and regenerated energy to handle. See ${A('vfd.html', 'VFDs & Drives')}.</p>` +
       TB(['Item', 'Typical arrangement'], [
         ['Hoist drive', 'Induction or PM motor, closed-loop vector control with encoder, holding brake controlled by the drive'],
         ['Slew drive', 'Several motors with gearboxes on the slewing ring, load-sharing between drives'],

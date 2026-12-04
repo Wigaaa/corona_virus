@@ -141,7 +141,7 @@ return ETO.fig({ id: 'hmk', title: 'Reading an Ex marking – tap each part (exa
     ]
   ];
   ETO.page({
-    title: 'Ex / Hazardous Area Guide', icon: '💥', accent: '#ea580c',
+    title: 'Hazardous Areas & Ex Equipment (Guide)', icon: '💥', accent: '#ea580c',
     subtitle: 'Everything an ETO needs to know about explosive atmospheres: zones, gas groups and temperature classes, protection types, Ex markings, installation, intrinsic safety, inspection and marine hazardous areas.',
     refs: ['IEC 60079 series', 'ATEX 2014/34/EU', 'IECEx', 'IEC 60092-502', 'IMO MODU Code'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))

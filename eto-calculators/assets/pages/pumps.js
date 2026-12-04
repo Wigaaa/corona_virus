@@ -65,7 +65,7 @@ return ETO.fig({ id: 'prs', title: 'Restart after blackout – sequential groups
         'Protection and alarms: overload, dry-run, low suction / discharge pressure, high temperature, seal leakage.',
         'Emergency stops and remote stops (fuel / lube oil pumps, ventilation) required by SOLAS.',
         'Ex-certified motors and instrumentation on pumps in hazardous areas (cargo, drilling, tankers).']) +
-      `<p>Related pages: ${A('motor.html', 'Motors')}, ${A('vfd.html', 'VFD / Drives')}, ${A('mechthermal.html', 'Pump power calculator')}.</p>` + NOTE
+      `<p>Related pages: ${A('motor.html', 'Motors')}, ${A('vfd.html', 'VFDs & Drives')}, ${A('mechthermal.html', 'Pump power calculator')}.</p>` + NOTE
     ],
     ['types', '⚙️', 'Pump types & where used', () =>
       TB(['Type', 'Principle', 'Typical services on board'], [
@@ -121,7 +121,7 @@ return ETO.fig({ id: 'prs', title: 'Restart after blackout – sequential groups
         'Avoid running long periods at speeds that excite resonance – use skip frequencies if needed.',
         'Long motor cables may need output filters (dV/dt or sine) – check bearing currents on larger motors.',
         'Store and back up VFD parameters; record settings after commissioning.',
-        `See ${A('vfd.html', 'VFD / Drives')} and ${A('motor.html', 'Motors')}.`]) + NOTE
+        `See ${A('vfd.html', 'VFDs & Drives')} and ${A('motor.html', 'Motors')}.`]) + NOTE
     ],
     ['control', '🎛️', 'Control & automation', () =>
       H('Duty / standby changeover') + L([

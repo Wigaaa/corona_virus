@@ -214,7 +214,7 @@ return ETO.fig({ id: 'mcl', title: 'Clamp meter – one conductor, both conducto
     ]
   ];
   ETO.page({
-    title: 'Multimeter & Clamp-Meter Tricks', icon: '🔎', accent: '#ca8a04',
+    title: 'Multimeter & Clamp-Meter Tricks (Guide)', icon: '🔎', accent: '#ca8a04',
     subtitle: 'Practical meter tricks for the ETO – ghost voltages and LoZ, true-RMS, measuring VFDs, testing diodes, IGBTs, coils and capacitors, clamp tricks and common mistakes.',
     refs: ['IEC 61010', 'IEC 61243-3', 'HSE GS38'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))

@@ -81,7 +81,7 @@
         ['Navigation equipment', 'Gyro, ECDIS, radar consoles, VDR (VDR has its own reserve source)', 'UPS or 24 V DC'],
         ['Switchboard control', 'Breaker closing / tripping, protection relays, synchronising', '24 V or 110 V DC from battery / UPS'],
         ['Hybrid / ESS (brief)', 'Peak shaving, spinning reserve, zero-emission harbour mode', 'Large Li-ion battery systems with BMS and DC converters']]) +
-      H('Related pages') + `<p>${A('battery.html', 'Battery &amp; UPS calculations')} (capacity, autonomy, charger sizing), ${A('instruments.html', 'ETO Instruments (battery tester)')}, ${A('switchboards.html', 'MSB &amp; ESB guide')}.</p>` + NOTE
+      H('Related pages') + `<p>${A('battery.html', 'Battery &amp; UPS calculations')} (capacity, autonomy, charger sizing), ${A('instruments.html', 'ETO Instruments (battery tester)')}, ${A('switchboards.html', 'Main &amp; Emergency Switchboards guide')}.</p>` + NOTE
     ],
     ['types', '🧪', 'Battery types', () =>
       TB(['Type', 'Nominal cell voltage', 'Characteristics', 'Ventilation / gas', 'Typical life (typical)'], [

@@ -189,7 +189,7 @@ return ETO.fig({ id: 'jops', title: 'Jack-up operation sequence (side view, not 
       H('Why it matters') + L([
         'Jacking operations are among the most critical operations on a jack-up – leg damage, punch-through or loss of hull level can lead to loss of the unit.',
         'The ETO is responsible for most of the drives, brakes, control and monitoring – reliability during a jacking window is essential.']) +
-      `<p>Related pages: ${A('jacking.html', 'Jacking calculations')}, ${A('vfd.html', 'VFD / Drives')}, ${A('plant.html', 'Power Plant &amp; Load Balance')}.</p>` + NOTE
+      `<p>Related pages: ${A('jacking.html', 'Jacking calculations')}, ${A('vfd.html', 'VFDs & Drives')}, ${A('plant.html', 'Power Plant &amp; Load Balance')}.</p>` + NOTE
     ],
     ['electric', '⚙️', 'Electric rack-and-pinion system', () =>
       `<p>Each leg chord carries a <b>rack</b> (one or two-sided). Each leg has a number of <b>jacking units</b> (pinions) arranged on the chords inside the jack-house / leg well. Large units may have many pinions per leg (often in the order of 12–24 per leg on a 3-chord truss leg – design dependent).</p>` +
@@ -231,7 +231,7 @@ return ETO.fig({ id: 'jops', title: 'Jack-up operation sequence (side view, not 
         'Jacking motors are normally controlled by <b>VFDs</b> in closed-loop (encoder) vector / torque control to give full torque at zero speed – essential to hold a load before the brake opens.',
         'Typical architecture: a common <b>DC bus</b> fed by a rectifier (diode or active front end) with several inverters connected – one per motor or per group.',
         'Drive parameters (torque limits, speed ramps, brake timing, load sharing) are set by the maker – changes only under Management of Change.',
-        'More details in ' + A('vfd.html', 'VFD / Drives') + '.']) +
+        'More details in ' + A('vfd.html', 'VFDs & Drives') + '.']) +
       H('Brake sequence (typical)') + L([
         '<b>Start</b>: drive magnetises the motor and builds holding torque at zero speed → brake release command → brake-released feedback (where fitted) → speed ramp.',
         '<b>Stop</b>: ramp to zero speed while holding torque → brake applied → short delay → torque removed.',

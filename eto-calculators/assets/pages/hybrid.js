@@ -97,7 +97,7 @@
         'Battery ESS, BMS and Li-ion safety, class rules and notations.',
         'HV and LV shore connection, frequency conversion, connection and disconnection.',
         'ETO knowledge, maintenance, troubleshooting and references.']) +
-      `<p>Small battery and UPS systems (lead-acid, NiCd, chargers, UPS topologies, battery rooms) are covered in the ${A('upsguide.html', 'Battery &amp; UPS guide')}. Shore supply compatibility and cable sizing calculations are on the ${A('plant.html', 'Power Plant &amp; shore power calculator')} page. See also the ${A('pmsguide.html', 'PMS guide')} and the ${A('switchboards.html', 'MSB &amp; ESB guide')}.</p>` + NOTE
+      `<p>Small battery and UPS systems (lead-acid, NiCd, chargers, UPS topologies, battery rooms) are covered in the ${A('upsguide.html', 'Battery &amp; UPS guide')}. Shore supply compatibility and cable sizing calculations are on the ${A('plant.html', 'Power Plant &amp; shore power calculator')} page. See also the ${A('pmsguide.html', 'PMS guide')} and the ${A('switchboards.html', 'Main &amp; Emergency Switchboards guide')}.</p>` + NOTE
     ],
     ['arch', '🏗️', 'Hybrid architectures', () =>
       FIG() + TB(['Architecture', 'How it works', 'Points for the ETO'], [
@@ -248,7 +248,7 @@
         'Never bypass BMS protection, ventilation interlocks or shore connection safety circuits.',
         'The class notation(s) of the vessel and what the class requires at annual / renewal survey for the battery and shore connection systems.',
         'Shore connection: transfer method, safety loop, earthing switch and interlocks, phase-sequence and voltage / frequency checks, communication with the terminal.',
-        'HV shore connection is HV work – HV safety rules, permits and authorised persons apply (see the ' + A('switchboards.html', 'MSB &amp; ESB guide') + ' for switchboard arrangements).',
+        'HV shore connection is HV work – HV safety rules, permits and authorised persons apply (see the ' + A('switchboards.html', 'Main &amp; Emergency Switchboards guide') + ' for switchboard arrangements).',
         'Keep battery and converter software versions and settings documented; changes only with maker, company and (where required) class acceptance.']) + NOTE
     ],
     ['maint', '🛠️', 'Maintenance & testing', () =>
