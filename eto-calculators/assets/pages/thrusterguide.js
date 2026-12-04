@@ -14,7 +14,7 @@ const pr = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="5" ry="22" fill="#94a3b8"
 const gr = (x, y) => `<rect x="${x - 7}" y="${y - 7}" width="14" height="14" fill="#f59e0b" stroke="#d97706"/>`;
 const pod = (x, y, w) => `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="16" fill="${FL}" stroke="var(--ink-2)" stroke-width="2"/>`;
 const hl = (x0, y) => `<line x1="${x0 + 10}" y1="${y}" x2="${x0 + 190}" y2="${y}" stroke="#2563eb" stroke-width="2" stroke-dasharray="2 4"/>`;
-return ETO.fig({ id: 'tht', title: 'Thruster families – where the motor sits (typical, not to scale)', w: 860, h: 250, minw: 680,
+return ETO.fig({ id: 'tht', title: 'Thruster and propulsor families – where the motor sits (typical, not to scale)', w: 860, h: 490, minw: 680,
   svg: D.hs('tun', `<rect x="30" y="50" width="160" height="140" rx="10" fill="none" stroke="var(--ink-2)" stroke-width="2"/><rect x="30" y="140" width="160" height="34" fill="var(--card)" stroke="var(--ink-2)" stroke-width="2"/>` + M(110, 80) + sh('110,96 110,157') + gr(110, 157) + pr(124, 157)) +
       D.t(110, 34, 'Tunnel', 'bl') + D.pa('110,212 40,212', 'c1') + D.pa('110,212 180,212', 'c1') + D.t(110, 236, 'side force only', 'bs') +
     D.hs('ld', `<line x1="240" y1="110" x2="400" y2="110" stroke="var(--ink-2)" stroke-width="3"/>` + M(320, 70) + sh('320,86 320,160') + gr(320, 160) + sh('354,160 360,160') + pod(320, 160, 34) + pr(362, 160)) +
@@ -22,12 +22,25 @@ return ETO.fig({ id: 'tht', title: 'Thruster families – where the motor sits (
     D.hs('zd', `<line x1="450" y1="110" x2="610" y2="110" stroke="var(--ink-2)" stroke-width="3"/>` + M(482, 70) + sh('504,70 530,70 530,160') + gr(530, 70) + gr(530, 160) + sh('564,160 570,160') + pod(530, 160, 34) + pr(572, 160)) +
       D.t(530, 34, 'Z-drive (azimuth)', 'bl') + D.t(530, 236, 'horizontal input · two bevel gears', 'bs') +
     D.hs('pd', `<line x1="660" y1="90" x2="820" y2="90" stroke="var(--ink-2)" stroke-width="3"/>` + sh('740,90 740,144') + pod(740, 160, 56) + D.t(740, 165, 'M', 'lb') + pr(804, 160)) +
-      D.t(740, 34, 'Pod', 'bl') + D.t(740, 236, 'motor inside the pod', 'bs'),
+      D.t(740, 34, 'Pod', 'bl') + D.t(740, 236, 'motor inside the pod', 'bs') +
+    `<line x1="20" y1="256" x2="840" y2="256" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="4 5"/>` +
+    D.hs('rim', `<line x1="36" y1="330" x2="184" y2="330" stroke="var(--ink-2)" stroke-width="3"/><line x1="36" y1="410" x2="184" y2="410" stroke="var(--ink-2)" stroke-width="3"/>` + bx(94, 310, 32, 20) + bx(94, 410, 32, 20) + D.t(110, 324, 'M', 'bs') + D.t(110, 424, 'M', 'bs') + `<ellipse cx="110" cy="370" rx="6" ry="39" fill="#94a3b8" stroke="var(--ink-2)" stroke-width="1.6"/>`) +
+      D.t(110, 280, 'Rim-driven', 'bl') + D.pa('110,446 40,446', 'c1') + D.pa('110,446 180,446', 'c1') + D.t(110, 476, 'motor in the duct rim · no gearbox', 'bs') +
+    D.hs('vsp', `<line x1="240" y1="340" x2="400" y2="340" stroke="var(--ink-2)" stroke-width="3"/>` + M(320, 300) + sh('320,316 320,346') + `<ellipse cx="320" cy="350" rx="52" ry="8" fill="${FL}" stroke="var(--ink-2)" stroke-width="2"/>` + [286, 306, 334, 354].map(x => `<rect x="${x - 3}" y="358" width="6" height="52" rx="2" fill="#94a3b8" stroke="var(--ink-2)" stroke-width="1.4"/>`).join('') + `<line x1="262" y1="428" x2="378" y2="428" stroke="var(--ink-2)" stroke-width="4"/>`) +
+      D.t(320, 280, 'Voith-Schneider', 'bl') + D.t(410, 334, 'hull', 'bs', 'end') + D.t(390, 432, 'guard', 'bs', 'start') + D.t(320, 476, 'vertical blades · pitch varies every turn', 'bs') +
+    D.hs('wj', `<polyline points="450,390 476,390" fill="none" stroke="var(--ink-2)" stroke-width="3"/><polyline points="506,390 614,390 614,374" fill="none" stroke="var(--ink-2)" stroke-width="3"/><line x1="614" y1="300" x2="614" y2="352" stroke="var(--ink-2)" stroke-width="3"/><path d="M476 390Q520 352 614 352" fill="none" stroke="var(--ink-2)" stroke-width="2.4"/><path d="M506 390Q544 374 614 374" fill="none" stroke="var(--ink-2)" stroke-width="2.4"/>` + M(474, 330) + sh('496,330 520,330 520,363 566,363') + `<ellipse cx="570" cy="363" rx="4" ry="9" fill="#94a3b8" stroke="var(--ink-2)" stroke-width="1.4"/><path d="M620 346q16 17 0 34" fill="none" stroke="#d97706" stroke-width="3"/>`) +
+      D.t(530, 280, 'Waterjet', 'bl') + D.pa('458,410 484,394', 'c1') + D.pa('628,363 652,363', 'c1') + D.t(608, 300, 'transom', 'bs', 'end') + D.t(530, 476, 'impeller in a duct · bucket reverses', 'bs') +
+    D.hs('crp', `<line x1="660" y1="340" x2="820" y2="340" stroke="var(--ink-2)" stroke-width="3"/>` + M(740, 300) + sh('740,316 740,390') + gr(740, 390) + pod(740, 390, 34) + pr(698, 390) + pr(782, 390)) +
+      D.t(740, 280, 'Contra-rotating (CRP)', 'bl') + D.t(740, 476, 'two propellers · opposite rotation', 'bs'),
   keys: {
     tun: ['Tunnel thruster', 'Propeller in a transverse hull tunnel, right-angle gear, motor above on a vertical shaft. Side force only; loses effect quickly with vessel speed.'],
     ld: ['L-drive azimuth', 'Vertical input shaft with the motor directly on top of the unit; the unit rotates 360° for thrust in any direction.'],
     zd: ['Z-drive azimuth', 'Horizontal input shaft and two bevel gear sets; common on tugs and OSVs, diesel or electric input.'],
-    pd: ['Pod', 'Electric motor inside the underwater pod driving the propeller directly – slip rings carry the full motor power; pod cooling, shaft seals and bearing monitoring are critical.'] } }); };
+    pd: ['Pod', 'Electric motor inside the underwater pod driving the propeller directly – slip rings carry the full motor power; pod cooling, shaft seals and bearing monitoring are critical.'],
+    rim: ['Rim-driven thruster', 'Permanent-magnet motor built into the duct: stator in the duct wall, blades fixed to the rotor ring. No gearbox; watch the rim bearing, seals and stator cooling – and the windmilling hazard of any PM motor.'],
+    vsp: ['Voith-Schneider propeller', 'Vertical-axis rotor; the blades hang below the hull and their pitch changes through every revolution, so thrust points in any direction without turning the unit. A guard plate protects the blades. The electric eVSP has the PM motor integrated.'],
+    wj: ['Waterjet', 'Water is drawn in through the hull bottom, the impeller in the duct accelerates it and the jet leaves at the transom. A steering nozzle and reversing bucket replace rudder and propeller. Mainly fast ferries and patrol craft.'],
+    crp: ['Contra-rotating (CRP)', 'Two propellers on one axis turning in opposite directions; the aft one recovers the swirl of the forward one. Both propellers and their gear trains or motors are in the readiness chain and condition monitoring.'] } }); };
   const NF3 = () => { const D = ETO.D; const ch = (bs, p) => bs.map((b, i, a) => D.box(b[0], 90, b[1], 64, b[2], b[3], b[4], p) + (i < a.length - 1 ? D.w(`${b[0] + b[1]},122 ${a[i + 1][0]},122`, p) : '')).join('');
 const fp = [[20, 100, 'MV breaker', 'switchboard', 'cb'], [138, 100, 'Transformer', '12 / 24-pulse', 'tr'], [256, 90, 'Pre-charge', 'inrush limit', 'pc'], [364, 160, 'VFD', 'front end · DC · inverter', 'vfd'], [542, 80, 'Motor', 'IM or PM', 'm'], [640, 80, 'Gearbox', '', 'gb'], [738, 100, 'FP propeller', 'speed varied', 'fpp']];
 const cp = [[20, 100, 'MV breaker', 'switchboard', 'cb'], [160, 150, 'Starter', 'DOL · Y-Δ · soft', 'st'], [350, 110, 'Motor', 'constant speed', 'm'], [500, 100, 'Gearbox', '', 'gb'], [640, 120, 'CP propeller', 'pitch varied', 'cpp']];
@@ -107,6 +120,54 @@ return ETO.fig({ id: 'tes', title: 'Thruster emergency stop – hard-wired, line
     pm: ['Permanent-magnet motor', 'Generates voltage whenever it rotates – the magnets cannot be switched off.'],
     drv: ['Drive', 'The DC link can be charged from the motor side and stores energy.'],
     cb: ['Main breaker', 'Isolates the supply side only.'] } }); };
+  const NF7 = () => { const D = ETO.D; const AX = [[450, 'Lube / HPU', 'pumps', 'a1'], [532, 'Steering', 'motors', 'a2'], [614, 'Cooling', 'pumps', 'a3'], [696, 'Heaters', 'anti-cond.', 'a4'], [778, 'Control', 'UPS-fed', 'a5']];
+return ETO.fig({ id: 'tsl', title: 'Thruster single-line diagram – one electric thruster with its auxiliaries (typical)', w: 860, h: 370, minw: 680,
+  svg: D.bus(40, 820, 50, '', 'Main switchboard (MV on larger vessels)') +
+    D.dot(200, 50) + D.brk(200, 50, 104, 'cb', 'CB') + D.w('200,104 200,118') + D.tx(200, 138, 'drive transformer', 'tr') + D.w('200,158 200,186') +
+    D.box(116, 186, 168, 54, 'VFD', 'rectifier · DC link · inverter', 'vfd') + D.w('200,240 200,288') + D.mot(200, 304, 'thruster motor', 'm') +
+    D.box(298, 192, 96, 44, 'Thruster', 'control', 'ctl') + `<line x1="298" y1="214" x2="284" y2="214" stroke="var(--ink-2)" stroke-width="1.8" stroke-dasharray="6 4"/>` + D.t(346, 256, 'from DP · joystick', 'bs') + D.t(346, 272, '· bridge levers', 'bs') +
+    D.dot(614, 50) + D.brk(614, 50, 92, 'cb2', 'CB') + D.w('614,92 614,104') + D.tx(614, 124, 'MV / LV', 'lt') + D.w('614,144 614,170') +
+    D.bus(420, 810, 170, '', '') + D.t(812, 162, 'LV board / thruster MCC', 'bs', 'end') +
+    AX.map(([x, a, b, k]) => D.dot(x, 170) + D.brk(x, 170, 206, k + 'b', '') + D.w(`${x},206 ${x},222`) + D.box(x - 39, 222, 78, 44, a, b, k)).join('') +
+    D.t(610, 300, 'auxiliaries: often split per redundancy group,', 'bs') + D.t(610, 316, 'each group fed from its own switchboard section', 'bs') +
+    D.t(430, 356, 'dashed = control signals', 'bs'),
+  keys: {
+    cb: ['Thruster breaker', 'Main isolation point – with earthing switch on MV boards. Protection: overcurrent, short circuit, earth fault.'],
+    tr: ['Drive transformer', 'Phase-shifted secondaries (12- or 24-pulse) reduce harmonics, or one winding feeding an AFE. Pre-magnetisation limits inrush where fitted.'],
+    vfd: ['VFD', 'Rectifier (diode or AFE), DC link, inverter. The DC link stores energy – wait the discharge time and measure. CP units have a starter here instead.'],
+    m: ['Thruster motor', 'Induction or permanent-magnet; winding and bearing temperatures, heaters.'],
+    ctl: ['Thruster control', 'Takes commands from DP, joystick and bridge levers; gives ready, feedbacks and alarms. Usually on UPS.'],
+    cb2: ['Auxiliary feeder', 'Supplies the thruster’s low-voltage auxiliaries through an MV/LV transformer or from the LV board.'],
+    lt: ['MV/LV transformer', 'Feeds the LV board or thruster MCC.'],
+    a1: ['Lube and hydraulic pumps', 'Lube oil, pitch and steering hydraulics – part of the readiness chain.'],
+    a2: ['Steering motors', 'Azimuth units: steering motors, often on their own VFDs.'],
+    a3: ['Cooling pumps', 'Motor, drive and oil cooling – flow and temperature are in the readiness chain.'],
+    a4: ['Heaters', 'Anti-condensation heaters in motor and cabinets; run when the thruster is stopped.'],
+    a5: ['Control supply', 'Thruster control and E-stop loop on UPS so control survives a supply dip.'] } }); };
+  const NF8 = () => { const D = ETO.D; const R = Math.PI / 180;
+const sec = (cx, cy, r, a0, a1) => `<path d="M${cx} ${cy}L${(cx + r * Math.cos(a0 * R)).toFixed(1)} ${(cy + r * Math.sin(a0 * R)).toFixed(1)}A${r} ${r} 0 0 1 ${(cx + r * Math.cos(a1 * R)).toFixed(1)} ${(cy + r * Math.sin(a1 * R)).toFixed(1)}Z" fill="#dc2626" opacity=".28" stroke="#dc2626" stroke-width="1.4"/>`;
+const AZ = (x, y, l, k) => D.hs(k, `<circle cx="${x}" cy="${y}" r="15" fill="color-mix(in srgb,var(--accent) 18%,var(--card))" stroke="var(--ink-2)" stroke-width="2"/>`) + D.t(x, y + 5, l, 'bs');
+return ETO.fig({ id: 'tfz', title: 'Azimuth forbidden (barred) zones and thruster interaction – top view (typical)', w: 860, h: 340, minw: 680,
+  svg: D.hs('hull', `<path d="M110 90H600Q740 100 780 180Q740 260 600 270H110Z" fill="none" stroke="var(--ink-2)" stroke-width="2.4"/>`) + D.pa('790,180 840,180') + D.t(836, 168, 'bow', 'bs', 'end') +
+    D.hs('bt', `<rect x="676" y="118" width="18" height="124" rx="3" fill="none" stroke="var(--ink-2)" stroke-width="2"/>`) + D.t(666, 134, 'bow tunnel', 'bs', 'end') +
+    D.hs('mp', `<rect x="372" y="160" width="40" height="40" rx="4" fill="none" stroke="var(--ink-2)" stroke-width="2" stroke-dasharray="5 4"/>`) + D.t(392, 220, 'moonpool / ROV', 'bs') +
+    `<g data-v="b">` + D.hs('z1', sec(160, 135, 40, 62, 118)) + D.hs('z2', sec(160, 225, 40, 242, 298)) + D.hs('z3', sec(590, 180, 160, 172, 188)) + `</g>` +
+    AZ(160, 135, '1', 'az') + AZ(160, 225, '2', 'az') + AZ(590, 180, '3', 'raz') + D.t(160, 112, 'AZ 1', 'lb') + D.t(160, 258, 'AZ 2', 'lb') + D.t(590, 157, 'AZ 3 (retractable)', 'lb') +
+    `<g data-v="a">` + D.pa('160,152 160,206', 'c1') + D.t(174, 184, 'wash', 'bs', 'start') + D.t(196, 232, 'AZ 2 loses thrust', 'warn', 'start') + `</g>` +
+    `<g data-v="b">` + D.t(196, 236, 'AZ 1 / AZ 2 barred', 'bs', 'start') + D.t(196, 252, 'toward each other', 'bs', 'start') + D.t(500, 150, 'AZ 3 barred toward the moonpool', 'bs', 'end') + `</g>` +
+    D.t(430, 312, 'Red sectors show where the wash would go; the barred zone is set as a range of thrust angles', 'bs') + D.t(430, 328, 'in the DP / thruster control – values come from the vessel’s DP FMEA and operations manual', 'bs'),
+  steps: [
+    { t: 'Wash into a neighbour', d: 'If AZ 1 throws its wash at AZ 2, AZ 2 works in disturbed, fast-moving water and its effective thrust drops sharply. The same applies to wash on the hull, skegs, a moonpool, an ROV or divers.', show: ['a'] },
+    { t: 'Barred zones set', d: 'The DP / thruster control bars the azimuth angles that would send wash at a neighbour, the moonpool or divers. The thruster turns through the barred zone quickly or not at all, and DP allocates thrust around it.', show: ['b'] }],
+  keys: {
+    hull: ['Hull (top view)', 'Typical DP vessel with two stern azimuths, a forward retractable azimuth and a bow tunnel thruster.'],
+    az: ['Stern azimuths', 'Close together, so each can wash the other.'],
+    raz: ['Retractable azimuth', 'Forward unit used in DP; its wash can reach the moonpool area.'],
+    bt: ['Bow tunnel thruster', 'Fixed side force; no azimuth zones.'],
+    mp: ['Moonpool / ROV / divers', 'Wash here disturbs ROV and diving operations – a barred zone protects them.'],
+    z1: ['Barred zone AZ 1', 'Wash direction toward AZ 2 is not allowed.'],
+    z2: ['Barred zone AZ 2', 'Wash direction toward AZ 1 is not allowed.'],
+    z3: ['Barred zone AZ 3', 'Wash direction toward the moonpool is not allowed during ROV / diving work.'] } }); };
   const S = [
     ['overview', '🌀', 'Thruster overview', () =>
       `<p><b>Thrusters</b> give a vessel transverse and/or vectored thrust for manoeuvring, station keeping and Dynamic Positioning. On many offshore vessels the thrusters are the largest electrical consumers on board – often several MW each – so the thruster system is as much an electrical system as a mechanical one.</p>` +
@@ -156,7 +217,7 @@ return ETO.fig({ id: 'tes', title: 'Thruster emergency stop – hard-wired, line
         'VFD cooling (often water-cooled with deionised water) is part of the readiness chain.',
         'Motor cables from VFDs need shielded / symmetrical construction and correct EMC glanding.',
         'Bearing currents in VFD-driven motors – insulated bearings or shaft grounding where fitted.',
-        'Check THD limits on the switchboard with all thrusters running (class limits apply).']) + NF3() + NOTE
+        'Check THD limits on the switchboard with all thrusters running (class limits apply).']) + NF7() + NF3() + NOTE
     ],
     ['aux', '🎛️', 'Auxiliaries & control', () =>
       H('Auxiliary systems') + TB(['System', 'Purpose', 'Typical monitoring'], [
@@ -231,7 +292,7 @@ return ETO.fig({ id: 'tes', title: 'Thruster emergency stop – hard-wired, line
         'DP sends thrust / rpm / pitch and azimuth commands; thruster returns ready, in-DP, feedbacks and alarms.',
         'Loss of feedback or follow-up error → DP deselects the thruster.',
         'Bias mode keeps thrusters loaded for faster response and stable generator load.',
-        'Thrusters are allocated to redundancy groups – consistent with power supply and auxiliaries.']) +
+        'Thrusters are allocated to redundancy groups – consistent with power supply and auxiliaries.']) + NF8() +
       H('Stopping') + L(['Reduce thrust to zero, transfer control, stop motor, stop auxiliaries after rundown / cool-down, raise and lock retractable units, apply brake if required.']) + NOTE
     ],
     ['eto', '🎓', 'What the ETO should know', () =>
