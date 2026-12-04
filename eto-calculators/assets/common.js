@@ -29,7 +29,7 @@
     { f: 'calibration.html', n: 'Calibration & Loop Check', i: '✅', c: '#16a34a', lvl: 4, d: '5-point calibration record (as-found / as-left) with error % span & pass/fail, switch set/reset (deadband) test, loop-check sheet – printable' },
     { f: 'indcomms.html', n: 'Industrial Communications', i: '🔗', c: '#4f46e5', lvl: 4, d: 'Serial (RS-232/422/485), Modbus, PROFIBUS, PROFINET, EtherNet/IP, CAN/J1939, NMEA 0183/2000, HART, EtherCAT, AS-i/IO-Link, troubleshooting & comparison' },
     { f: 'network.html', n: 'Network & Serial Calculators', i: '🌐', c: '#4f46e5', lvl: 4, d: 'IPv4 subnet, RS-485 / Modbus RTU timing, NMEA 0183 & AIS decoder, PoE budget' },
-    { f: 'troubleshoot.html', n: 'Troubleshooting Assistant', i: '🩺', c: '#dc2626', lvl: 5, d: 'Equipment → symptom → likely causes → ordered checks → measurements → corrective action for motors, generators, VFDs, UPS, switchboards, batteries, earth faults – plus maker-independent drive fault families' },
+    { f: 'troubleshoot.html', n: 'Troubleshooting Assistant', i: '🩺', c: '#dc2626', lvl: 5, d: 'Fault-finding flowcharts with Yes/No walk-throughs, plus equipment → symptom → likely causes → ordered checks → measurements → corrective action for motors, generators, VFDs, UPS, switchboards, batteries, earth faults – plus maker-independent drive fault families' },
     { f: 'earthfault.html', n: 'Earth Fault Hunting (Guide)', i: '🔎', c: '#16a34a', lvl: 3, d: 'IT / TN / HV earthing, first and second faults, feeder-by-feeder hunt, DC pole check, tools and intermittent faults' },
     { f: 'testing.html', n: 'Testing & Commissioning', i: '🔬', c: '#0369a1', lvl: 5, d: 'Winding resistance balance, 3-phase IR, earth electrode, loop / PFC, RCD timing, TTR ratio, breaker contact resistance, battery internal resistance, symmetrical components' },
     { f: 'maintenance.html', n: 'Preventive Maintenance Guide', i: '🛠️', c: '#16a34a', lvl: 5, d: 'Recommended PM steps & intervals for motors, generators, switchboards, VFDs, UPS, batteries, emergency generator, transformers, lighting, cables & deck equipment' },
@@ -142,7 +142,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.01.17';
+  const VERSION = '2027.01.18';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 

@@ -392,10 +392,99 @@
       }
     };
   });
+  // ---- Fault-finding flowcharts: drawn ladder + Yes/No walk-through ----
+  // step: [key, question, sub, continue-answer ('yes'|'no'), fix title, fix sub, fix detail]
+  const FC = {
+    fmo: { title: 'Motor won\'t start', icon: '🔌', fig: 'tfm', end: ['Still no start', 'escalate – maker service / shore workshop'], s: SAFE_LV,
+      intro: 'Motor with a DOL or star-delta starter that does not start at all (no hum, no movement). For a motor that hums but does not turn, use the AC motor section.',
+      steps: [
+        ['m1', 'Starter / PLC / drive free of faults?', 'read the alarm and fault history', 'yes', 'Read the fault', 'fix the cause it names', 'Read the alarm or fault text on the starter, PLC or drive. For drive faults use the drive fault families table in the Variable speed drive section.'],
+        ['m2', 'Supply on all three phases?', 'line side of the starter', 'yes', 'Restore the supply', 'feeder breaker / fuse', 'Find why the breaker tripped or the fuse blew before you restore it. Expect nominal voltage ±10 %, balanced within 1–2 %.'],
+        ['m3', 'Overload relay healthy?', 'not tripped', 'yes', 'Find why it tripped', 'then reset', 'Compare the setting with the nameplate full-load current and check the driven machine before resetting. See “Overload relay trips repeatedly”.'],
+        ['m4', 'Contactor pulls in on start?', 'start commanded', 'yes', 'Fix the control circuit', 'E-stop, stops, selector, permissives, coil', 'Measure control voltage at the coil while start is commanded (coil rating ±10 %). Walk the circuit: emergency stop, stop buttons, local/remote selector, interlocks and permissives, overload contact. Coil resistance open = failed coil. Do not bypass permissives.'],
+        ['m5', 'Voltage on all three motor terminals?', 'load side T1–T3', 'yes', 'Repair contactor / cable', 'contacts, terminals, motor leads', 'An open contactor pole, a burnt terminal or an open motor lead stops the motor.'],
+        ['m6', 'Windings healthy?', 'isolated: resistance and IR', 'yes', 'Repair or rewind the motor', 'open winding or low IR', 'Isolate and lock off. Phase-to-phase winding resistances should agree within about ±2 %; insulation resistance above 5 MΩ for an LV motor (corrected to 40 °C).']] },
+    ftr: { title: 'Breaker trips', icon: '⚡', fig: 'tft', end: ['No cause found', 'check settings, hot joints, harmonics'], s: SAFE_LV,
+      intro: 'A circuit breaker with an electronic trip unit has tripped. The trip unit usually shows or stores which protection operated – read it before resetting.',
+      steps: [
+        ['t1', 'Short-circuit flag (Isd / Ii)?', 'short-time or instantaneous', 'no', 'Do not reclose', 'find the short circuit first', 'Isolate the outgoing circuit, inspect it and insulation-test the cable and consumer. Reclosing onto a short circuit can damage the breaker and switchboard.'],
+        ['t2', 'Earth-fault flag (Ig)?', 'ground-fault protection', 'no', 'Find the earth fault', 'insulation test the circuit', 'Insulation-test the outgoing circuit and its consumers. See the Earth Fault Hunting guide.'],
+        ['t3', 'Overload flag (Ir)?', 'long-time protection', 'no', 'Check the load', 'current vs setting', 'Measure the load current and compare with the Ir setting and the coordination study. Reduce the load or fix the driven equipment; do not raise the setting just to stop trips.'],
+        ['t4', 'External trip?', 'UV release, protection relay, PMS', 'no', 'Check the trip source', 'UV supply, relay flags, PMS log', 'Under-voltage release dropping on a voltage dip, a shunt trip from a protection relay, or a preferential / PMS trip will open the breaker without an overcurrent flag. Read the relay flags and PMS event log.']] },
+    fsy: { title: 'Generator won\'t sync', icon: '🔄', fig: 'tfs', end: ['Breaker still won\'t close', 'closing circuit – see ACB will not close'], s: SAFE_LV,
+      intro: 'An incoming generator runs but its breaker will not close onto the live bus, in auto or in manual with the synchroscope.',
+      steps: [
+        ['y1', 'Breaker ready to close?', 'spring charged, UV energised, racked in', 'yes', 'Make the breaker ready', 'see ACB will not close', 'Check spring charged and ready-to-close indicators, the under-voltage coil supply, any trip flag needing reset, and that the breaker is fully racked in.'],
+        ['y2', 'Generator and bus voltage both read?', 'VT fuses healthy', 'yes', 'Replace the VT fuse', 'after finding the cause', 'The synchroniser and sync-check relay need both voltages. A blown bus or generator VT fuse blocks closing.'],
+        ['y3', 'Phase sequence the same?', 'after any cable work', 'yes', 'Correct the phase sequence', 'before any close attempt', 'Closing with a different phase sequence is a severe fault. Check with a phase-sequence meter after any cable or alternator work.'],
+        ['y4', 'Δf and ΔV inside the window?', 'synchroscope / synchroniser', 'yes', 'Adjust governor / AVR', 'speed and voltage set-points', 'Typical closing window from this handbook: slip ≤ 0.1–0.2 Hz, voltage difference ≤ 5 %, phase angle ≤ ±10°. Use the synchroniser settings on board.'],
+        ['y5', 'Close command at the phase window?', 'synchroniser output', 'yes', 'Synchroniser / sync-check relay', 'settings, output, dead-bus logic', 'A check synchroniser only allows closing when voltage, slip and phase are within limits. Check its settings, its output relay and the dead-bus closing logic.']] },
+    fbv: { title: 'Generator won\'t build voltage', icon: '🔋', fig: 'tfv', end: ['Still no voltage', 'PMG, windings – maker service'], s: SAFE_LV,
+      intro: 'A brushless generator runs at rated speed but gives no or very low voltage.',
+      steps: [
+        ['v1', 'Speed (frequency) correct?', 'engine at rated speed', 'yes', 'Fix the speed first', 'governor / engine', 'Most AVRs reduce voltage at low speed (U/f protection), so a low speed alone can give low voltage.'],
+        ['v2', 'AVR fuses and alarms OK?', 'fuses, LEDs, alarms', 'yes', 'Replace the fuse / AVR', 'copy all settings first', 'Find why the fuse blew before replacing it. When replacing an AVR, copy all settings and jumpers.'],
+        ['v3', 'Residual voltage present?', 'AVR disconnected, at rated speed', 'yes', 'Flash the field', 'only per the maker procedure', 'Residual voltage is about 2–5 % of rated. If it is lost (long standstill, insulation test, reverse polarity) flash the field with a battery, correct polarity, for a short time – exactly as the maker’s procedure says.'],
+        ['v4', 'Exciter field voltage F+ / F−?', 'several V DC when running', 'yes', 'Repair AVR / field wiring', 'sensing and field leads', 'No field voltage with a healthy supply points to the AVR, an open exciter field or broken sensing or field wiring.'],
+        ['v5', 'Rotating diodes and varistor OK?', 'stopped and isolated', 'yes', 'Replace diodes as a set', 'and the varistor', 'Diode test: forward about 0.4–0.7 V, reverse open. Replace the diode bridge and varistor as a set.']] }
+  };
+  const FCFIG = id => { const D = ETO.D, f = FC[id], n = f.steps.length, H = 82, M = 170;
+    let s = '', keys = {};
+    f.steps.forEach(([k, q, sub, ok, ft, fs, fd], i) => {
+      const y = 20 + i * H, bad = ok === 'yes' ? 'no' : 'yes';
+      s += D.box(20, y, 300, 52, q, sub, k, '', 'dsh neu') + D.pa(`320,${y + 26} 386,${y + 26}`) + D.t(353, y + 18, bad, 'warn') + D.box(390, y, 290, 52, ft, fs, k + 'f');
+      s += D.pa(`${M},${y + 52} ${M},${y + H - 4}`) + D.t(M + 10, y + 70, ok, 'bs', 'start');
+      keys[k] = ['Question', q + ' – ' + sub + '. Dashed boxes are decisions.']; keys[k + 'f'] = [ft, fd];
+    });
+    const y = 20 + n * H;
+    s += D.box(20, y, 300, 52, f.end[0], f.end[1], 'end', '', 'alt'); keys.end = [f.end[0], f.end[1] + '. Collect your readings before calling for help.'];
+    return ETO.fig({ id: f.fig, title: f.title + ' – flowchart (typical)', w: 700, h: y + 72, minw: 600, svg: s, keys }); };
+  const FCWALK = id => `<div class="yw" data-f="${id}" data-i="0"></div>`;
+  const ywRender = el => {
+    const f = FC[el.dataset.f], i = +el.dataset.i, fig = el.closest('.card, section, .calc') || document;
+    const sel = k => { const g = fig.querySelector(`#fg-${f.fig}`); if (!g) return; g.querySelectorAll('.hs.sel').forEach(x => x.classList.remove('sel')); const h = g.querySelector(`.hs[data-k="${k}"]`); if (h) h.classList.add('sel'); };
+    const trail = (el.dataset.t || '').split('|').filter(Boolean).map(x => `<li>${esc(x)}</li>`).join('');
+    let h = `<div class="yw-h">Walk-through · ${esc(f.title)}</div>${trail ? `<ol class="yw-t">${trail}</ol>` : ''}`;
+    if (el.dataset.fix != null) {
+      const st = f.steps[+el.dataset.fix]; sel(st[0] + 'f');
+      h += `<div class="yw-r bad"><b>${esc(st[4])}</b> – ${esc(st[5])}<p>${esc(st[6])}</p></div>`;
+    } else if (i >= f.steps.length) {
+      sel('end'); h += `<div class="yw-r"><b>${esc(f.end[0])}</b> – ${esc(f.end[1])}</div>`;
+    } else {
+      const st = f.steps[i]; sel(st[0]);
+      h += `<div class="yw-q"><span>${i + 1}/${f.steps.length}</span> <b>${esc(st[1])}</b> <small>${esc(st[2])}</small></div><div class="yw-b"><button type="button" data-a="yes">Yes</button><button type="button" data-a="no">No</button></div>`;
+    }
+    if (i > 0 || el.dataset.fix != null) h += `<div class="yw-b"><button type="button" data-a="reset">↺ Start again</button></div>`;
+    el.innerHTML = h;
+  };
+  if (typeof document !== 'undefined' && document.addEventListener && !window.__ywOn) { window.__ywOn = 1;
+    document.addEventListener('click', e => {
+      const b = e.target.closest && e.target.closest('.yw button'); if (!b) return;
+      const el = b.closest('.yw'), f = FC[el.dataset.f], i = +el.dataset.i, a = b.dataset.a;
+      if (a === 'reset') { el.dataset.i = 0; el.dataset.t = ''; delete el.dataset.fix; }
+      else { const st = f.steps[i]; el.dataset.t = (el.dataset.t ? el.dataset.t + '|' : '') + st[1] + ' → ' + (a === 'yes' ? 'Yes' : 'No');
+        if (a === st[3]) el.dataset.i = i + 1; else el.dataset.fix = i; }
+      ywRender(el);
+    });
+    new MutationObserver(() => document.querySelectorAll('.yw:empty').forEach(ywRender)).observe(document.body, { childList: true, subtree: true });
+  }
+  const FCSRC = {
+    fmo: [['Motor Starters & Insulation Testing (this handbook)', 'starters.html', 1]],
+    ftr: [['Schneider Electric – MicroLogic E trip history (Ir, Isd, Ii, Ig, Ap)', 'https://www.productinfo.schneider-electric.com/compactnsmicrologicae/doca0218-compact-ns-micrologic-a-e/English/DOCA0218EN_ComPacT%20NS_MicroLogic%20A-E_0000671377.xml/$/NS_MicA-E_HMI_TN_TripHist_0000677011']],
+    fsy: [['DEIF – Auto-synchronisers', 'https://www.deif.com/instruments-and-switchboard-accessories/auto-synchronisers'], ['DEIF – HAS-111DG synchroniser', 'https://www.deif.com/products/has-111dg/'], ['ABB – SPAU 140 C synchro-check relay manual', 'https://library.e.abb.com/public/e2200263575f720cc1257b1300569432/FM_SPAU140C_EN_AAA.pdf']],
+    fbv: [['Engineers Edge – Generator field flashing review', 'https://engineersedge.com/motors/generator_field_flashing.htm']]
+  };
+  const FCALCS = Object.keys(FC).map(id => { const f = FC[id];
+    return { id, icon: f.icon, title: 'Flowchart – ' + f.title, noActions: true, inputs: [],
+      run: () => ({ head: '<span></span>', verdict: { s: 'warn', t: '🦺 ' + esc(f.s) },
+        html: `<p>${esc(f.intro)}</p>` + FCWALK(id) + FCFIG(id) +
+          `<p>Work down the left column. A “fault” answer sends you right to the fix. Values are from this handbook’s Troubleshooting sections; maker manuals govern.</p>` +
+          `<p><b>Further reading:</b> ${FCSRC[id].map(([t, u, int]) => int ? `<a href="${window.ETO_BUNDLE ? '#' : ''}${u}">${esc(t)}</a>` : `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}&nbsp;↗</a>`).join(' · ')}</p>`,
+        notes: ['Generic guidance – always follow the equipment manual, the vessel\'s safety management system and permit-to-work.'] }) }; });
   ETO.page({
     title: 'Troubleshooting Assistant', icon: '🩺', accent: '#dc2626',
     subtitle: 'Equipment → symptom → likely causes → ordered checks → measurements → corrective action. Maker-independent, field-proven fault-finding logic.',
     refs: ['Maker-independent', 'Safe isolation first'],
-    calcs
+    calcs: calcs.concat(FCALCS)
   });
 })();
