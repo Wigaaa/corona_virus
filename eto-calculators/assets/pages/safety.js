@@ -104,6 +104,41 @@ return ETO.fig({ id: 'sdc', title: 'DC-link discharge – the guide example: 9.4
     ['loto', '🏷️', 'Lock-out / tag-out (LOTO) principles', () =>
       L(['<b>One person – one lock – one key.</b> Each person working applies their own padlock; nobody removes another person\'s lock.', '<b>Group isolation</b>: the authorised person locks the isolation points and places the keys in a lock box; every worker then adds a personal lock to the box.', '<b>Danger tag</b> on every lock: name, date, reason, contact – a tag alone is not an isolation.', '<b>Isolation points</b> must be lockable (breaker padlock attachments, racking-position locks, lockable isolators). If not lockable, remove fuses / withdraw the breaker and keep under control.', '<b>Key control</b>: key safe for system keys (e.g. HV interlocks); keys never left in locks.', '<b>Shift change</b>: hand over per the permit system – new person applies their lock before the leaving person removes theirs.', '<b>Lost key / absent person</b>: lock removal only under a formal procedure authorised by the Chief Engineer / master after confirming the person is safe and off the job.']) + NF3()
     ],
+    ['loex', '🔐', 'LOTO worked examples', () =>
+      '<p>Four typical jobs, worked through with the rules above. Equipment names and isolation points are examples – use the ship’s single-line diagrams, the permit system and the maker manuals.</p>' +
+      H('1 · Pump motor on a DOL starter (motor change)') + T(['Step', 'Action', 'Check'], [
+        ['Plan', 'Find all sources: MCC feeder, motor anti-condensation heater supply, control supply, any remote start', 'Single-line and control diagrams'],
+        ['Permit', 'Permit to work and isolation certificate; tell the OOW / Chief Engineer', 'Standby pump started if the system needs it'],
+        ['Isolate', 'MCC feeder breaker OFF; heater supply OFF', 'Stop button alone is not isolation'],
+        ['Lock & tag', 'Personal padlock and danger tag on the feeder and heater breakers', 'Key on you'],
+        ['Prove dead', 'Prove tester – test at the motor terminals L1-L2, L2-L3, L3-L1, each to earth – prove tester again', 'Heater terminals too'],
+        ['Mechanical', 'Close the pump valves if the flow can turn the pump and motor', 'Back-flow can turn the motor'],
+        ['Return', 'Remove tools, own lock off, cancel the permit, check rotation direction after reconnecting', 'Wrong rotation after a motor change is common']]) +
+      H('2 · Switchboard feeder with a withdrawable ACB') + T(['Step', 'Action', 'Check'], [
+        ['Plan', 'Identify the feeder and any other supply into the load (second feeder, bus-tie, shore, UPS)', 'Back-feeds'],
+        ['Isolate', 'Open the ACB and rack it out to “isolated” / disconnected', 'Racking position indicator'],
+        ['Lock & tag', 'Lock the racking mechanism or shutters in the isolated position; danger tag', 'Use the breaker’s lock attachment'],
+        ['Stored energy', 'Discharge the closing springs before handling the racked-out breaker', 'Spring indicator shows discharged'],
+        ['Prove dead', 'Prove – test – prove on the outgoing side at the point of work', 'All phases and to earth'],
+        ['Earth', 'Apply earths where the procedure requires (long cables, induced voltage)', 'Earths listed on the permit'],
+        ['Return', 'Remove earths and tools, own lock off, rack in, close only with the permit cancelled', 'Count the earths back']]) +
+      H('3 · Motor fed by a VFD') + T(['Step', 'Action', 'Check'], [
+        ['Isolate', 'Drive input breaker OFF and locked; also any separate control / fan supply', 'Drive display off is not proof'],
+        ['Wait', 'Wait at least the discharge time on the drive label (typically 5–15 min)', 'Time noted on the permit'],
+        ['Measure DC link', 'Measure DC+ to DC− at the drive terminals', 'Below 50 V before touching'],
+        ['Motor side', 'Stop and secure the driven load – a turning motor, especially a permanent-magnet motor, generates voltage', 'Fan or pump wind-milling'],
+        ['Prove dead', 'Prove – test – prove at the motor terminals and drive output', 'All phases and to earth'],
+        ['Return', 'Own lock off, cancel the permit, restore and check parameters / rotation', 'Drive fault log clear']]) +
+      H('4 · HV equipment (for example a 6.6 kV motor)') + T(['Step', 'Action', 'Check'], [
+        ['Programme', 'Authorised person writes the switching programme and checks it against the single-line diagram', 'Only HV-authorised persons switch'],
+        ['Isolate', 'Rack the circuit breaker to isolated / test; lock the shutters', 'Racking and shutter locks'],
+        ['Prove dead', 'HV voltage indicator rated for the system, proved before and after', 'Never an LV tester'],
+        ['Earth', 'Close the earthing switch or apply circuit main earths at all points of supply', 'Before the permit is issued'],
+        ['Permit', 'Permit to work issued to the competent person; keys in the key safe', 'Work only inside the permit limits'],
+        ['Testing', 'If earths must come off for an IR or hi-pot test – sanction-for-test, area cleared and barriered', 'Discharge and re-earth after the test'],
+        ['Return', 'Cancel the permit, remove earths per the programme, switch back by the authorised person', 'Earths counted and logged']]) +
+      `<div class="verdict warn"><span>⚠️</span><span>The company’s safety management system, the permit system and the maker’s instructions govern. If any reading shows voltage – STOP and re-check the isolation.</span></div>`
+    ],
     ['test', '🧪', 'Prove – test – prove & test equipment', () =>
       O(['Use a two-pole voltage detector to <b>IEC 61243-3</b> (or a CAT-rated multimeter set correctly) with shrouded, fused probes (GS38 style: ≤ 4 mm exposed tip).', '<b>Prove</b> the detector on a known live source or proving unit.', '<b>Test</b> all conductors at the point of work: L1-L2, L2-L3, L3-L1, each L to N and to earth.', '<b>Prove</b> the detector again – shows it did not fail during the test.', 'Any voltage found: STOP – re-check the isolation.']) +
       H('Measurement categories') + T(['Category', 'Where on board', 'Example'], [['CAT IV', 'Origin of installation', 'Generator terminals, main switchboard incomers, shore connection'], ['CAT III', 'Distribution', 'Switchboards, MCCs, distribution boards, fixed motors'], ['CAT II', 'Socket-outlet loads', 'Portable equipment, appliances']]) +
