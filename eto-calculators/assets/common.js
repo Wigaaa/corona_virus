@@ -111,7 +111,7 @@
     4: ['Instrumentation, Control & Communications', 'Signals & loops, sensors, process measurement, calibration, industrial communications & networks', '#0d9488'],
     5: ['ETO Operations', 'Troubleshoot → test → maintain', '#16a34a'],
     6: ['Safety & Hazardous Areas', 'Electrical safety & isolation, Ex / hazardous areas, fire & gas', '#ea580c'],
-    7: ['Tips & Tricks for ETO', 'Instruments, meter tricks, workshop tools, handover, surveys & interview preparation', '#7c3aed'],
+    7: ['Practical Skills & Career', 'Instruments, meter tricks, workshop tools, handover, surveys & interview preparation', '#7c3aed'],
     8: ['Mathematics & Engineering Conversions', 'Reference: unit converters, maths, geometry & tanks, circuit theory, mechanical / fluid / thermal', '#db2777']
   };
 
@@ -138,13 +138,13 @@
     ['guide', '6', 'Auxiliary & Marine Systems', 'Deck machinery & hydraulics, pumps, remote valves, air, fuel & purifiers, fresh water, sewage, ballast water, chillers, cathodic protection & antifouling', '#0f766e', 'deckmach pumps valves aircomp fuelpurifier watermaker sewage bwms chiller cathodic'],
     ['guide', '7', 'Safety Systems & Hazardous Areas', 'ESD, fire & gas, electrical safety & isolation, Ex / hazardous areas', '#ea580c', 'esd firegas safety hazardous'],
     ['guide', '8', 'Operations', 'Troubleshooting assistant, emergency first actions, earth fault hunting, cable fault location, preventive maintenance, condition monitoring, SEEMP & energy efficiency', '#16a34a', 'troubleshoot emergency earthfault cablefault maintenance condition energyeff'],
-    ['guide', '9', 'Tips & Tricks for ETO', 'Glossary, instruments, meter tricks, workshop, handover, surveys, interview', '#7c3aed', 'glossary instruments metertricks workshop handover survey interview']
+    ['guide', '9', 'Practical Skills & Career', 'Glossary, instruments, meter tricks, workshop, handover, surveys, interview', '#7c3aed', 'glossary instruments metertricks workshop handover survey interview']
   ].map(g => ({ sec: g[0], key: g[1], name: g[2], sub: g[3], c: g[4], files: g[5].split(' ').map(f => f + '.html') }));
   const ORDERED = LAYOUT === 'A' ? GROUPS.flatMap(g => g.files).map(f => PAGES.find(p => p.f === f)).filter(Boolean) : PAGES;
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.01.23';
+  const VERSION = '2027.01.24';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
