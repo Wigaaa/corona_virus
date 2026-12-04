@@ -6,6 +6,31 @@
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General, maker-independent guidance with typical values only. The maker’s manuals, class rules, the vessel’s FMEA / operating documents and the safety management system always govern.</p>';
   const OV = A('thrusterguide.html', 'Thruster Systems – Overview');
+  const NF1 = () => { const D = ETO.D; const FL = 'color-mix(in srgb,var(--accent) 14%,var(--card))';
+return ETO.fig({ id: 'ttn', title: 'Bow tunnel thruster – transverse section (typical, not to scale)', w: 860, h: 360, minw: 680,
+  svg: D.hs('hull', `<path d="M140 40V220M140 290Q140 320 170 320H690Q720 320 720 290M720 220V40" fill="none" stroke="var(--ink-2)" stroke-width="3"/>`) +
+    `<line x1="60" y1="90" x2="140" y2="90" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4"/><line x1="720" y1="90" x2="800" y2="90" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4"/>` + D.t(62, 84, 'waterline', 'bs', 'start') +
+    `<line x1="140" y1="150" x2="720" y2="150" stroke="var(--ink-2)" stroke-width="2"/>` + D.t(712, 144, 'thruster room', 'bs', 'end') +
+    D.hs('tn', `<line x1="140" y1="220" x2="720" y2="220" stroke="var(--ink-2)" stroke-width="3"/><line x1="140" y1="290" x2="720" y2="290" stroke="var(--ink-2)" stroke-width="3"/>`) + D.t(250, 260, 'tunnel', 'bs') +
+    D.hs('gr', `<line x1="140" y1="222" x2="140" y2="288" stroke="var(--ink-2)" stroke-width="3" stroke-dasharray="4 4"/><line x1="720" y1="222" x2="720" y2="288" stroke="var(--ink-2)" stroke-width="3" stroke-dasharray="4 4"/>`) + D.t(132, 306, 'grid', 'bs', 'end') + D.t(728, 306, 'grid', 'bs', 'start') +
+    D.hs('m', `<rect x="400" y="106" width="60" height="44" rx="4" fill="${FL}" stroke="var(--ink-2)" stroke-width="2"/>` + D.t(430, 133, 'M', 'lb')) +
+    `<line x1="430" y1="150" x2="430" y2="240" stroke="var(--ink-2)" stroke-width="4"/>` +
+    D.hs('gh', `<ellipse cx="430" cy="255" rx="46" ry="18" fill="${FL}" stroke="var(--ink-2)" stroke-width="2"/><rect x="423" y="248" width="14" height="14" fill="#f59e0b" stroke="#d97706"/>`) +
+    D.hs('pp', `<ellipse cx="486" cy="255" rx="6" ry="30" fill="#94a3b8" stroke="var(--ink-2)" stroke-width="1.6"/>`) +
+    D.hs('ht', `<rect x="560" y="48" width="64" height="32" rx="4" fill="${FL}" stroke="var(--ink-2)" stroke-width="2"/>` + D.t(592, 69, 'header', 'bs')) + `<polyline points="592,80 592,180 446,180 446,239" fill="none" stroke="#d97706" stroke-width="2"/>` +
+    D.t(552, 60, 'above the waterline:', 'bs', 'end') + D.t(552, 76, 'oil pressure > sea pressure', 'bs', 'end') +
+    D.box(200, 96, 120, 40, 'VFD / starter', '', 'drv') + D.w('320,128 400,128') + D.w('260,96 260,56') + D.t(268, 60, 'from switchboard', 'bs', 'start') +
+    D.pa('724,255 800,255', 'c1') + D.t(762, 244, 'jet', 'bs') + D.pa('132,180 70,180', 'c3') + D.t(100, 170, 'side force', 'bs') +
+    D.t(430, 348, 'Typical bow tunnel thruster: vertical motor above, right-angle gear in the tunnel (FP or CP)', 'bs'),
+  keys: {
+    hull: ['Hull', 'Transverse section near the bow, looking forward.'],
+    tn: ['Tunnel', 'Transverse tube through the hull below the waterline. Fouling or damage inside reduces thrust.'],
+    gr: ['Grids', 'Fitted at the openings on some vessels to keep debris (and divers) away from the propeller; a blocked grid costs thrust.'],
+    m: ['Thruster motor', 'Vertical motor in the thruster room above the tunnel; heaters keep it dry when stopped.'],
+    gh: ['Gear housing', 'Right-angle bevel gear in the middle of the tunnel turns the vertical input shaft to the propeller shaft.'],
+    pp: ['Propeller', 'FP (speed and direction from a VFD) or CP (pitch from a hydraulic power pack).'],
+    ht: ['Header (gravity) tank', 'Mounted above the waterline so the gear oil pressure stays above sea pressure – seawater cannot enter past the seals. Watch its level.'],
+    drv: ['VFD or starter', 'VFD for FP units; DOL, star-delta, auto-transformer or soft starter for constant-speed CP units.'] } }); };
   const S = [
     ['overview', '↔️', 'Tunnel thruster overview', () =>
       `<p>A <b>tunnel thruster</b> is a propeller in a transverse tunnel through the hull, at the bow and / or the stern. It gives <b>side force only</b> – for berthing, manoeuvring and DP. The power train, readiness chain, emergency stop, protection and sea trials common to all thrusters are in the ${OV} guide.</p>` +
@@ -21,7 +46,7 @@
         ['CP at constant speed', 'Motor runs at full speed; pitch varied hydraulically', 'Starting method (DOL, star-delta, auto-transformer, soft starter); zero-pitch start interlock; PMS power reserve'],
         ['Permanent-magnet motor', 'PM motor on the thruster', 'Generates voltage whenever the propeller turns – windmilling hazard'],
         ['Rim-driven tunnel', 'PM motor built into the tunnel rim; blades on the rotor ring; no gearbox', 'e.g. Kongsberg RD-TT, Brunvoll RDT, Schottel SRT – no gear oil, but rim bearing, seals and stator cooling to watch'],
-        ['Combined azimuth / tunnel', 'Retractable unit used as a tunnel thruster when raised', 'See the ' + A('thrusterazimuth.html', 'Azimuth & Retractable') + ' guide']]) + NOTE
+        ['Combined azimuth / tunnel', 'Retractable unit used as a tunnel thruster when raised', 'See the ' + A('thrusterazimuth.html', 'Azimuth & Retractable') + ' guide']]) + NF1() + NOTE
     ],
     ['hydro', '🌊', 'Speed, cavitation & ventilation', () =>
       L([
