@@ -814,3 +814,4 @@ footer .disc{flex-basis:100%;padding:12px 16px;border-radius:var(--r);background
 .efig .dis{fill:color-mix(in srgb,#16a34a 30%,transparent)}.efig .chg{fill:color-mix(in srgb,#f59e0b 35%,transparent)}
 .efig .thick{stroke-width:4}
 .efig .dsh{stroke-dasharray:6 5}
+.srcs li{margin:4px 0}.srcs .muted{color:var(--mut);font-size:.92em}

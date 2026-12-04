@@ -136,7 +136,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.01.08';
+  const VERSION = '2027.01.09';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -331,6 +331,8 @@
       try { localStorage.setItem('eto:theme', dark ? 'light' : 'dark'); } catch (e) { /* ignore */ }
     };
     const QZ = window.ETO_QUIZ && window.ETO_QUIZ[cfg.file.replace(/\.html$/, '')];
+    const SR = window.ETO_SRC && window.ETO_SRC.G[cfg.file.replace(/\.html$/, '')];
+    if (SR && !cfg.calcs.some(c => c.id === 'sources')) cfg.calcs.push(srcCalc(SR));
     if (QZ && !cfg.calcs.some(c => c.id === 'quiz')) cfg.calcs.push(quizCalc(QZ));
     cfg.calcs.forEach(c => {
       const a = el('a', { class: 'tab', href: '#' + (BUNDLE ? cfg.file + ':' : '') + c.id, 'data-id': c.id }, `<span class="ti">${c.icon || '•'}</span><span>${esc(c.title)}</span>`);
@@ -659,6 +661,13 @@
   }
 
   // ---------- quick quiz (last tab of the guides; questions in assets/quiz.js) ----------
+  function srcCalc(keys) {
+    const { P, D } = window.ETO_SRC, pubs = [...new Set(keys.map(k => D[k][0]))];
+    const body = '<p>The standards, rules and guidance this guide is based on. Most are paid documents – the publisher links below go to the official sites, where the current edition can be checked. Your vessel’s maker manuals, class rules and flag requirements always come first.</p>' +
+      `<ol class="srcs">${keys.map(k => `<li>${esc(D[k][1])} <span class="muted">· ${esc(D[k][0])}</span></li>`).join('')}</ol>` +
+      `<p><b>Publishers:</b> ${pubs.map(p => P[p] ? `<a href="${esc(P[p])}" target="_blank" rel="noopener">${esc(p)}&nbsp;↗</a>` : esc(p)).join(' · ')}</p>`;
+    return { id: 'sources', icon: '📚', title: 'Sources & further reading', noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: body }) };
+  }
   function quizCalc(qs) {
     return {
       id: 'quiz', icon: '📝', title: 'Quick quiz', noActions: true, inputs: [],
