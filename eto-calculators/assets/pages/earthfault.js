@@ -167,6 +167,17 @@
         'Dry out and re-test before closing the job – a fault that “went away” after the rain will come back.']) +
       `<p>Meter tips: ${A('metertricks.html', 'Multimeter & Clamp-Meter Tricks (Guide)')}; insulation test values: ${A('starters.html', 'Motor Starters & Insulation Testing')}.</p>` + NOTE
     ],
+    ['eto', '🎓', 'What the ETO should know', () =>
+      L([
+        'Whether each system on board is <b>IT, TN or resistance-earthed</b>, and what happens at the first earth fault on each.',
+        'Where every <b>insulation monitor</b> is, its alarm setting and its normal reading, so you notice a change early.',
+        'Whether an <b>insulation fault location system</b> is fitted, and how to read it.',
+        'Which feeders are essential and must not simply be switched off – steering gear, navigation, propulsion auxiliaries, fire pumps, emergency systems – and how to change over to standby with the chief engineer’s and bridge’s agreement.',
+        'On DC systems, how to find the faulted pole by measuring each pole to earth.',
+        'The usual suspects on your ship: deck equipment, wet junction boxes and glands, heaters and heating cables, galley and laundry, moving cables on cranes, hatches and winches.',
+        'How to use the earth-leakage clamp and the insulation tester – and to disconnect electronics before insulation testing.',
+        'Log each fault with time, weather, what was running, the cause and the insulation values.']) + NOTE
+    ],
     ['sources', '📚', 'Sources & further reading', () =>
       '<p>Public sources used to check the facts in this guide. Links open the publisher’s or maker’s own page in a new tab; pages can move or change.</p>' +
       `<ol class="srcs">${SRC.map(([t, u]) => `<li>${X(u, t)}</li>`).join('')}</ol>`

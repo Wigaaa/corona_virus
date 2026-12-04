@@ -153,6 +153,17 @@
         '<b>Sampling:</b> take samples as the lab instructs, from the same valve each time, and trend the results.',
         '<b>Gearbox and lube oil:</b> regular oil analysis is part of condition monitoring for gearboxes and thrusters – follow the maker’s sampling plan.']) + NOTE
     ],
+    ['eto', '🎓', 'What the ETO should know', () =>
+      L([
+        'Which equipment is in the condition-monitoring programme, how often it is measured, and where the earlier results are kept for comparison.',
+        'Measure the <b>same way every time</b>: marked points, similar load and speed, the same instrument – the trend matters more than a single value.',
+        'Thermography: survey at steady load, remove covers only under the permit with the right PPE, do not trust readings on bare shiny metal, and compare <b>ΔT between phases</b> together with the phase currents.',
+        'Vibration: measure each bearing at DE and NDE in three directions; know the machine group and foundation type for the ISO 10816-3 / 20816-3 zones – maker limits come first.',
+        'Insulation: trend temperature-corrected IR and PI for motors, generators and cables; a steady fall matters more than one low value. Discharge after every test.',
+        'HV equipment: which online partial-discharge checks are done on board or by specialists, and the HV safety rules for them.',
+        'Oil analysis: sample from the same point as the lab instructs, and trend the results.',
+        'Turn a bad trend into action: report it and plan the repair in the maintenance system before it becomes a breakdown.']) + NOTE
+    ],
     ['sources', '📚', 'Sources & further reading', () =>
       '<p>Public sources used to check the facts in this guide. Links open the publisher’s or maker’s own page in a new tab; pages can move or change.</p>' +
       `<ol class="srcs">${SRC.map(([t, u]) => `<li>${X(u, t)}</li>`).join('')}</ol>`

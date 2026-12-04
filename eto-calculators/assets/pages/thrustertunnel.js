@@ -69,6 +69,16 @@ return ETO.fig({ id: 'ttn', title: 'Bow tunnel thruster – transverse section (
         ['Cooling', 'Motor and drive cooling', 'Flow, temperature, conductivity (deionised water)'],
         ['Shaft brake / lock', 'Holds the propeller still', 'Applied / released position']]) + NOTE
     ],
+    ['eto', '🎓', 'What the ETO should know', () =>
+      L([
+        'Your thruster’s type: FP with VFD or CP at constant speed, induction or permanent-magnet motor, or rim-driven.',
+        'The <b>readiness chain</b> and start interlocks: PMS power request, zero pitch (CP), auxiliaries running.',
+        'Why side thrust falls at vessel speed and at light draft – hydrodynamic, not a drive fault.',
+        'The <b>header tank</b> levels and what a falling or rising level means.',
+        'That anti-condensation heaters must work while the thruster is stopped, and to check insulation resistance before starting after a long stop.',
+        'The isolation for work in the tunnel: every energy source locked, the propeller locked, signs at every control station, bridge and DPO informed – PM and rim motors generate voltage when turned.',
+        'The function test from all stations before manoeuvring.']) + NOTE
+    ],
     ['maint', '🛠️', 'Maintenance & faults', () =>
       TB(['Interval (typical)', 'Task'], [
         ['Daily', 'Header tank level, oil levels, leakage, heaters, noise and vibration'],

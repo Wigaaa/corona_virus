@@ -101,6 +101,17 @@
         '<b>Shore power under FuelEU:</b> container and passenger ships at berth must use on-shore power supply or a zero-emission alternative from 1 January 2030 in ports covered by AFIR Article 9, and from 2035 in all EU ports that have shore power.',
         '<b>ETO points:</b> shore connection equipment, its testing and the records that the connection was used.']) + NOTE
     ],
+    ['eto', '🎓', 'What the ETO should know', () =>
+      L([
+        'Which rules apply to your ship – by size, type and trading area (EU voyages) – and where the approved <b>SEEMP</b> is kept.',
+        'Which SEEMP measures depend on electrical equipment (drives, PMS settings, lighting, HVAC) and the <b>records</b> that prove they are carried out.',
+        'The fuel-measurement method in SEEMP Part II, the <b>flow meters</b> and their calibration records, and the backup method when a meter fails.',
+        'If EPL or ShaPoLi is fitted: how the limit works, the shaft power meter, and the OMM rules for an override.',
+        'The ship’s CII rating and whether a corrective action plan is in force.',
+        'The PMS settings that affect fuel: how many generators run, start / stop limits, and avoiding long light-load running.',
+        'Which pumps and fans have drives, and their set points.',
+        'Shore-connection equipment, its testing, and the records that the connection was used.']) + NOTE
+    ],
     ['sources', '📚', 'Sources & further reading', () =>
       '<p>Public sources used to check the facts in this guide. Links open the publisher’s own page in a new tab; pages can move or change, and the rules are revised often.</p>' +
       `<ol class="srcs">${SRC.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}&nbsp;↗</a></li>`).join('')}</ol>`

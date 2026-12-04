@@ -168,6 +168,18 @@
         '<b>Replace like for like:</b> I/O cards often need the same type, firmware and settings; some can be changed live, others need the controller stopped – check the manual.']) +
       `<div class="verdict warn"><span>⚠️</span><span><b>Forcing signals – short note:</b> forcing an input or output bypasses the real signal and can hide a trip or start machinery. Do it only when the vessel’s procedures allow it, with authorisation, a tag on the screen and in the field, a log entry, and remove every force before handing back.</span></div>` + NOTE
     ],
+    ['eto', '🎓', 'What the ETO should know', () =>
+      L([
+        'The <b>IAS architecture</b>: controllers, field stations, networks A and B, workstations, and how redundancy and changeover work.',
+        'Where the <b>I/O list</b> and drawings are, and how to go from an alarm tag to the field station, card, channel and terminals.',
+        'The alert priorities, and how to use the <b>event log</b> to find the first alarm after a trip or blackout.',
+        'The channel types (DI, DO, AI, AO) and signals, the NAMUR NE 43 failure currents, and how to loop-check a channel with a loop calibrator.',
+        'Where the <b>program and configuration backups</b> are, how current they are, and how changes are recorded (who, what, why).',
+        'The ship’s rules for shelving, out-of-service alarms and <b>forcing</b> – and to remove every force before handing back.',
+        'How to replace an I/O card: same type, firmware and settings, and whether it can be changed live.',
+        'The 24 V supplies, UPS and earth-fault monitor that feed the system.',
+        'Cyber-security rules on the IAS: USB use, passwords and backups.']) + NOTE
+    ],
     ['maint', '🛠️', 'Maintenance & faults', () =>
       TB(['Interval (typical)', 'Task'], [
         ['Daily', 'Alarm list, shelved / out-of-service list, controller and network status, UPS status'],

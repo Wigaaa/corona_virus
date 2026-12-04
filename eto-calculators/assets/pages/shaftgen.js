@@ -97,6 +97,17 @@ return ETO.fig({ id: 'sgn', title: 'Shaft generator – fixed-ratio and converte
         'Converter faults: DC-link over / under voltage, over temperature, cooling failure, earth fault, communication loss.',
         'Gear and bearing temperatures, lube oil pressure, clutch position where fitted.']) + NOTE
     ],
+    ['eto', '🎓', 'What the ETO should know', () =>
+      L([
+        'Which arrangement is fitted – fixed ratio, mechanical constant frequency or converter-fed – and whether it can also run as a motor (PTI / PTH).',
+        'The engine-speed range in which the SG can stay on line, and what the <b>PMS</b> does when the engine slows below it.',
+        'How to take the SG on line and transfer the load, and whether it may run <b>in parallel</b> with the diesel generators, and for how long.',
+        'When the diesel generators must be on line (for example manoeuvring) and that the standby generator stays ready to start automatically.',
+        'The protection and what each trip means: under-frequency, reverse power, converter faults.',
+        'Converter care: cooling, filters, the alarm list – and save the fault log before any reset.',
+        'That a converter gives only a limited fault current – the protection must still discriminate when it is the only source.',
+        'For PTH: the clutch arrangement, speed limits and the vessel’s redundancy documents.']) + NOTE
+    ],
     ['maint', '🛠️', 'Maintenance & faults', () =>
       TB(['Interval (typical)', 'Task'], [
         ['Daily', 'Alarm list, load and power factor, bearing and winding temperatures, converter cooling, gear oil'],

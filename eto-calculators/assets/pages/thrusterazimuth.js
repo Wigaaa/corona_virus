@@ -163,6 +163,17 @@ return ETO.fig({ id: 'trt', title: 'Retractable azimuth – trunk, hoist cylinde
         'ETO points: two gear trains or two motors – both propellers belong in the readiness chain, the alarm list and condition monitoring (oil analysis, vibration, temperatures).',
         'A fault on one propeller changes the load on the other – follow the maker’s instructions for running with one propeller.']) + NOTE
     ],
+    ['eto', '🎓', 'What the ETO should know', () =>
+      L([
+        'Which variant is fitted – L- or Z-drive, fixed, retractable, combined or CRP – and whether it is FP or CP.',
+        'The steering arrangement: how many steering motors, whether the unit can steer on fewer, the azimuth feedback and the follow-up alarm.',
+        'The slip ring unit and its heaters – worn or damp brushes give intermittent signals.',
+        'CP: the zero-pitch start interlock, and what pitch does on low pitch-oil pressure on your units.',
+        'Retractable units: the position switches, the interlocks, and that the unit is always secured mechanically before work – never by hydraulic pressure alone.',
+        'The azimuth forbidden zones used in DP.',
+        'Seal condition: header tank trends and water-in-oil results.',
+        'CRP units: both propellers belong in the readiness chain, the alarm list and condition monitoring.']) + NOTE
+    ],
     ['ops', '🚦', 'Operation, maintenance & faults', () =>
       H('Operation') + L([
         'Azimuth forbidden (barred) zones and thruster interaction – see the ' + OV + ' guide (DP section).',

@@ -2,6 +2,7 @@
   const { esc } = ETO;
   const H = t => `<h3>${esc(t)}</h3>`;
   const OL = arr => `<ol class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ol>`;
+  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const X = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}&nbsp;↗</a>`;
@@ -145,6 +146,18 @@
         '<b>Read the alarms and trip flags</b> on the propulsion drive or main engine control system before resetting.',
         '<b>Restart</b> only per the maker’s and the ship’s procedure and with the bridge informed.']) +
       DONT(['reset a propulsion or steering trip without telling the bridge', 'leave the steering gear room unmanned during local steering']) + NOTE
+    ],
+    ['eto', '🎓', 'What the ETO should know', () =>
+      L([
+        'Where the <b>emergency generator</b> and <b>emergency switchboard</b> are, how the emergency generator starts automatically, and how to start it by hand and put it on the emergency switchboard.',
+        'How the emergency switchboard is fed – from the main switchboard through the interconnector, and from the emergency generator when the main supply fails – and what the <b>transitional source</b> (battery / UPS) feeds.',
+        'How the standby generator starts and closes automatically, and how to do it by hand.',
+        'How to read the generator breaker <b>trip flags</b> and PMS alarms before reclosing anything.',
+        'The ship’s order for restarting essential machinery after a blackout.',
+        'Steering gear: where the pump-unit breakers are on the main and emergency switchboards, how to start the other pump unit, and how <b>local (emergency) steering</b> works with communication to the bridge.',
+        'Electrical fire: how to isolate each switchboard section and feeder from a safe place, and where the extinguishers suitable for electrical equipment are.',
+        'Electric shock: where to switch off the supply, the first-aid and radio medical advice procedure – and that HV casualties are approached only after an authorised person has isolated and earthed the system.',
+        'Your duties on the muster list, and the SOLAS emergency-power and steering requirements summarised in the overview. Practise the cards in drills.']) + NOTE
     ],
     ['sources', '📚', 'Sources & further reading', () =>
       '<p>Public sources used to check the facts in this guide. Links open in a new tab; pages can move or change.</p>' +

@@ -117,6 +117,17 @@ return ETO.fig({ id: 'tpr', title: 'Pod and rim-driven thruster – where the mo
         'Before work: isolate, apply the shaft brake / lock as specified, wait the DC-link discharge time and prove dead. Never rely on control interlocks alone.',
         'Divers or dry dock: lock the propeller mechanically; inform the bridge and DPO; signs at every control station.']) + NF6() + NOTE
     ],
+    ['eto', '🎓', 'What the ETO should know', () =>
+      L([
+        'Whether you have pods or rim-driven thrusters, how they are cooled, and how power and signals reach the rotating unit.',
+        '<b>Windmilling</b>: a turning PM motor is live – the full isolation, shaft brake / lock and prove-dead procedure.',
+        'The alarms and what they lead to: earth fault, motor temperature, cooling air, pod bilge / leakage.',
+        'Bearing and seal condition monitoring: vibration, temperatures, oil samples and the maker’s inspection intervals.',
+        'Save the drive fault log before any reset, and keep drive parameters and control software backed up.',
+        'Insulated bearings or shaft earthing against VFD bearing currents, where fitted.',
+        'That protection settings belong to the maker and class – change them only under MoC.',
+        'Any power limits in close manoeuvring set by the maker or operator.']) + NOTE
+    ],
     ['maint', '🛠️', 'Maintenance & faults', () =>
       TB(['Interval (typical)', 'Task'], [
         ['Daily', 'Alarm list, temperatures, pod bilge / leakage alarms, oil levels, cooling air unit running'],

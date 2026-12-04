@@ -68,6 +68,15 @@ return ETO.fig({ id: 'tvs', title: 'Voith-Schneider propeller – side view and 
         'Voith supplies eVSPs to offshore wind service vessels – for example eight units for four Østensjø vessels built by Gondan.',
         'ETO points: the motor is always VFD-fed; a PM motor generates voltage whenever it turns – the windmilling warning in the ' + A('thrusterpod.html', 'Pods & Rim-Driven') + ' guide applies; motor insulation and cooling are now part of the propeller.']) + NOTE
     ],
+    ['eto', '🎓', 'What the ETO should know', () =>
+      L([
+        'Whether you have a conventional VSP or an electric eVSP, and how it is driven.',
+        'How the position of the <b>steering centre N</b> sets thrust amount and direction, and the two servomotors and feedback that move it.',
+        'The designed safe state on loss of servo pressure or feedback on your vessel.',
+        'How to check thrust direction and amount against the lever / joystick from every station – especially after maintenance.',
+        'eVSP: the PM motor generates voltage whenever it turns – the windmilling precautions apply.',
+        'Oil samples and seal condition: water in oil means a blade or casing seal leak.']) + NOTE
+    ],
     ['maint', '🛠️', 'Maintenance & faults', () =>
       TB(['Interval (typical)', 'Task'], [
         ['Daily', 'Alarm list, servo and lube oil pressures and levels, leakage, noise and vibration'],

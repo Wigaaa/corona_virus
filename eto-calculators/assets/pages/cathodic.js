@@ -145,6 +145,17 @@ return ETO.fig({ id: 'cpm', title: 'Marine growth prevention system (MGPS) – c
         'Amendment MEPC.331(76): cybutryne banned from 1 January 2023; existing coatings with cybutryne must be removed or sealed with a barrier coat, normally at the first antifouling renewal after that date.',
         'Ships covered by the convention carry an International Anti-fouling System Certificate. ICCP and MGPS anodes must be masked during hull painting.']) + NOTE
     ],
+    ['eto', '🎓', 'What the ETO should know', () =>
+      L([
+        'Which systems are fitted: sacrificial anodes, ICCP, shaft and rudder earthing, MGPS, electro-chlorination, ultrasonic antifouling.',
+        'ICCP: the maker’s <b>set point</b>, the reference electrode type (Ag/AgCl or zinc), the normal anode currents and hull potential, and when manual mode is allowed.',
+        'That <b>over-protection</b> is harmful, and the instructions for berthing next to ships or structures with their own ICCP.',
+        'Shaft earthing: the maker’s mV limits, cleaning the slip ring and brushes, and logging the reading.',
+        'MGPS: the anode current setting for the sea-water flow, and when the anodes are due for renewal.',
+        'Electro-chlorination: the hydrogen degassing and ventilation interlocks.',
+        'Dry dock: anodes and reference electrodes never painted, ICCP and MGPS anodes masked during painting, covers removed before undocking, and the system switched on after flooding as instructed.',
+        'Where the International Anti-fouling System Certificate is kept.']) + NOTE
+    ],
     ['maint', '🛠️', 'Maintenance & faults', () =>
       TB(['Interval (typical)', 'Task'], [
         ['Daily / weekly', 'Log ICCP anode currents, voltage and hull potential; MGPS anode currents; shaft earthing mV reading; clear alarms'],

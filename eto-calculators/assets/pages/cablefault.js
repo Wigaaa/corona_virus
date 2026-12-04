@@ -75,6 +75,17 @@
         'Useful for long runs where splitting at junction boxes is not practical, for example cables to deck equipment or along the length of the ship.']) +
       `<p>Example: ${X(SRC[3][1], 'Megger – Basic TDR operation')}.</p>` + NOTE
     ],
+    ['eto', '🎓', 'What the ETO should know', () =>
+      L([
+        'The cable routes on your ship: <b>cable schedule</b>, cable numbers, drawings and where the <b>junction boxes</b> are – splitting at junction boxes is often the fastest way to locate a fault.',
+        'The three fault types – open circuit, short circuit, earth fault / low insulation – and which test finds each.',
+        'How to isolate <b>both ends</b> under the permit, lock, tag and prove dead, and disconnect electronics, drives and equipment so the test only sees the cable.',
+        'The right insulation-test voltage and the minimum values for the circuit’s rated voltage.',
+        'To <b>discharge</b> the cable after every insulation test – long cables hold charge.',
+        'How your cable tracer works: whether it is rated for live circuits, how to connect the transmitter, and whether it sends coded signals.',
+        'When a TDR helps (long runs where splitting is not practical) and that it needs the cable’s velocity factor – set it on a cable of known length if it is unknown.',
+        'Record the test values before and after the repair, and label the cable at both ends and at junction boxes.']) + NOTE
+    ],
     ['sources', '📚', 'Sources & further reading', () =>
       '<p>Public sources used to check the facts in this guide. Links open in a new tab; pages can move or change.</p>' +
       `<ol class="srcs">${SRC.map(([t, u]) => `<li>${X(u, t)}</li>`).join('')}</ol>`

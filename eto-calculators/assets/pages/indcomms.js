@@ -195,6 +195,17 @@ return ETO.fig({ id: 'iht', title: 'HART on a 4–20 mA loop', w: 860, h: 350, m
         ['AS-i needs its own AS-i power supply (with data decoupling).', 'IO-Link masters can automatically re-load parameters into a replaced sensor (data storage).'],
         ['AS-i: duplicate address 0 after replacement, low voltage at cable end.', 'IO-Link: wrong device / IODD after replacement.'])
     ],
+    ['eto', '🎓', 'What the ETO should know', () =>
+      L([
+        'Which networks and buses are on board and what each carries – keep the <b>network drawing</b> up to date.',
+        'Physical layer first: termination at both ends only, daisy chain on RS-485 / CAN / PROFIBUS, screens and the signal common.',
+        'The settings of every link: addresses, baud rate, parity, IP and subnet – recorded so a replaced device can be set up the same.',
+        'Where the device files (GSD, EDS and similar) and configuration backups are kept.',
+        'The cable rules: specified cable types, segregation from power and VFD cables, labelled at both ends.',
+        'The tools on board for networks: multimeter, oscilloscope, protocol analyser and USB converters.',
+        'Isolated converters or fibre between areas with different earth potentials.',
+        'Cyber-security rules for the networks.']) + '<p>Settings and limits come from the equipment manuals and the vessel network drawings.</p>'
+    ],
     ['trouble', '🧰', 'Troubleshooting toolkit', () =>
       H('Tools') + L(['<b>Multimeter</b> – termination resistance (power off), bus idle voltages, power supply at the far end.', '<b>Oscilloscope</b> (differential probe or two channels) – signal shape, reflections, noise.', '<b>Protocol analyser</b> – Wireshark (Ethernet: Modbus TCP, PROFINET, EtherNet/IP), serial sniffer, CAN analyser, PROFIBUS tester.', '<b>Managed-switch diagnostics</b> – port status, error counters, MRP / RSTP state, LLDP neighbours.', '<b>Loop calibrator / HART communicator</b> for 4–20 mA and HART.']) +
       H('Systematic approach') + L(['1. What changed? (equipment replaced, software update, cable work, welding nearby).', '2. Physical layer first: power, LEDs, connectors, cable, termination, earthing.', '3. Configuration: address / device name, baud rate / parity, IP / subnet, files (GSD, EDS, GSDML).', '4. Traffic: is the device sending / replying? Use the analyser.', '5. Application: correct register / data mapping, scaling, byte order.', '6. Document the fix and update drawings / backups.']) +
