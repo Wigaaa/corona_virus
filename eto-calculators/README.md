@@ -4,7 +4,7 @@
 
 Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any browser on a phone, tablet or laptop, no install. `ETO-Handbook.html` is the single-file build that is uploaded to the site; `index.html` is the multi-page development version.
 
-**84 pages · 29 calculator pages + 55 guides · 368 quiz questions · 324-term glossary** – v2027.01.12
+**84 pages · 29 calculator pages + 55 guides · 368 quiz questions · 324-term glossary** – v2027.01.13
 
 ### 🧮 Calculators
 | Group | Pages |
@@ -28,7 +28,7 @@ Guides in groups 1–7 end with a **📝 Quick quiz** tab (8 questions each, ins
 | 3 – Navigation Equipment | Gyrocompass & heading systems · GNSS receivers · speed log · anemometer & wind sensors · echo sounder · radar & ARPA · ECDIS · AIS · autopilot · BNWAS · bridge alert management · VDR / S-VDR · navigation lights |
 | 4 – ICT & Communications | Cyber & OT security · GMDSS & radio equipment · onboard networks & satcom · industrial communications |
 | 5 – Jack-up & Offshore Systems | Jacking systems, raw water pumps, jetting system, cranes |
-| 6 – Auxiliary & Marine Systems | Deck machinery & hydraulics (windlass, mooring winches, brakes, HPUs), pumps, remote control valves, air compressors, fuel oil & purifiers, fresh water maker, sewage treatment, ballast water management, chiller & refrigeration |
+| 6 – Auxiliary & Marine Systems | Deck machinery & hydraulics (windlass, mooring winches, brakes, HPUs), pumps, remote control valves, air compressors, fuel oil & purifiers, fresh water maker, sewage treatment, ballast water management, chiller & refrigeration, cathodic protection & antifouling (ICCP, anodes, MGPS) |
 | 7 – Safety Systems & Hazardous Areas | Emergency shutdown (ESD), offshore fire & gas, electrical safety & isolation, Ex / hazardous areas |
 | 8 – Operations | Troubleshooting assistant, preventive maintenance guide |
 | 9 – Tips & Tricks for ETO | Glossary & abbreviations, instruments, meter tricks, workshop tools, handover & documentation, survey / audit / class tips, offshore interview preparation |
