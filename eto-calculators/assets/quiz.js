@@ -454,6 +454,16 @@ Object.assign(window.ETO_QUIZ, {
     ['A running three-phase motor loses one phase. What usually happens?', ['It stops at once', 'It speeds up', 'It reverses', 'It keeps running on two phases, draws more current and overheats'], 3, 'This is single-phasing: the motor keeps turning but overheats. A stopped motor will hum and not start.'],
     ['Star-delta starting reduces the starting line current to about what fraction of direct-on-line?', ['One half', 'One third', '1/√3', 'Two thirds'], 1, 'Each winding gets 1/√3 of the voltage in star, and star line current = winding current instead of √3 × it: (1/√3) ÷ √3 = 1/3.']
   ],
+  pfbasics: [
+    ['A load takes 400 kW at power factor 0.8. What is its apparent power?', ['320 kVA', '500 kVA', '480 kVA', '700 kVA'], 1, 'S = P ÷ PF = 400 ÷ 0.8 = 500 kVA.'],
+    ['For the same load (400 kW, 500 kVA), what is the reactive power?', ['100 kvar', '200 kvar', '300 kvar', '900 kvar'], 2, 'Q = √(500² − 400²) = √90 000 = 300 kvar.'],
+    ['Which part of the power does useful work and burns fuel?', ['kW (real power)', 'kvar (reactive power)', 'kVA (apparent power)', 'All three equally'], 0, 'Real power in kW does the work; kvar magnetises and flows back and forth.'],
+    ['Induction motors on a ship give what kind of power factor?', ['Leading', 'Exactly 1.0', 'Zero', 'Lagging'], 3, 'Motors need magnetising current, which lags the voltage.'],
+    ['How much capacitor kvar raises 400 kW from PF 0.80 to PF 0.95?', ['About 168 kvar', 'About 300 kvar', 'About 60 kvar', 'About 400 kvar'], 0, 'Qc = P (tan φ1 − tan φ2) = 400 × (0.75 − 0.329) ≈ 168 kvar.'],
+    ['A generator is rated 1000 kVA at PF 0.8. What is its kW rating?', ['1000 kW', '1250 kW', '800 kW', '600 kW'], 2, 'kW = kVA × PF = 1000 × 0.8 = 800 kW.'],
+    ['Two generators run in parallel. What shares the kvar between them?', ['The governors', 'The AVRs (excitation)', 'The PMS breaker logic', 'The shaft speed'], 1, 'Governors share kW through fuel; AVRs share kvar through excitation.'],
+    ['Why are plain capacitor banks risky on a network with many VFDs?', ['They raise the kW load', 'They make the PF lagging', 'They stop the drives', 'They can resonate at harmonic frequencies'], 3, 'Capacitors and supply inductance can resonate near a harmonic, causing high currents and voltages. Capacitors also cannot correct the distortion part of PF.']
+  ],
   thrusterguide: [
     ["How is thrust varied on a CP (controllable pitch) thruster?", ["By varying the motor speed with a VFD", "The motor runs at constant speed and blade pitch is varied hydraulically", "By changing the azimuth angle of the unit only", "By switching the motor between star and delta"], 1, "On CP thrusters the motor runs at constant speed and pitch is changed hydraulically."],
     ["Which is a key disadvantage of a constant-speed CP thruster compared with FP on a VFD?", ["Slow response because pitch changes are limited by the drive", "Large harmonic distortion during normal running", "Significant losses at zero thrust because the motor runs at full speed", "It cannot be started without an active front end"], 2, "At zero pitch the CP motor still runs at full speed, giving significant zero-thrust losses."],

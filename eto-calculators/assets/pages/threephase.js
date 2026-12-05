@@ -155,7 +155,7 @@
         'P = √3 × V<sub>L</sub> × I<sub>L</sub> × cos φ.',
         'Swap two phases → motor reverses. Check sequence after cable work.',
         'Single-phasing: running motor overheats, stopped motor won’t start.',
-        `Next: power & power factor. Before: ${A('acbasics.html', 'AC Fundamentals')}. Safety first: ${A('safety.html', 'Electrical Safety')}.`]) + NOTE
+        `Next: ${A('pfbasics.html', 'Power & Power Factor')}. Before: ${A('acbasics.html', 'AC Fundamentals')}. Safety first: ${A('safety.html', 'Electrical Safety')}.`]) + NOTE
     ],
     ['sources', '📚', 'Sources & further reading', () =>
       '<p>Reference pages for the definitions and formulas used here. Links open in a new tab; pages can move or change.</p>' +
