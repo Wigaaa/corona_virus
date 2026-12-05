@@ -92,6 +92,7 @@
     { f: 'metertricks.html', n: 'Multimeter & Clamp-Meter Tricks (Guide)', i: '🔎', c: '#ca8a04', lvl: 7, d: 'Ghost voltages & LoZ, true-RMS vs average, measuring VFDs, testing diodes, IGBTs, contactor coils & capacitors, clamp tricks, common mistakes' },
     { f: 'workshop.html', n: 'Workshop Tools (Guide)', i: '🔧', c: '#64748b', lvl: 7, d: 'Hand tools, crimping & terminating, soldering bench, power tools, cable & gland tools, test bench, consumables, workshop organisation' },
     { f: 'handover.html', n: 'Handover & Documentation (Guide)', i: '📝', c: '#7c3aed', lvl: 7, d: 'Good handover note, drawing mark-ups, electrical log, records, labelling & cable numbering, digital backups' },
+    { f: 'drawings.html', n: 'Electrical Drawings & Symbols (Guide)', i: '📐', c: '#4338ca', lvl: 7, d: 'Drawing types, single-line diagrams, IEC 60617 symbols, IEC 81346 reference designations & letter codes, terminal markings, wire / terminal / cable numbering, tracing a control circuit' },
     { f: 'survey.html', n: 'Surveys, Audits & Class (Guide)', i: '🧾', c: '#0f766e', lvl: 7, d: 'Survey types, what inspectors check, records to have ready, common findings, pre-survey checklist, survey day' },
     { f: 'glossary.html', n: 'Glossary & Abbreviations', i: '📖', c: '#7c3aed', lvl: 7, d: 'Over 300 ETO abbreviations and terms – ACB to ZSI – with full names, plain meanings and a link to the page that explains each one' },
     { f: 'interview.html', n: 'ETO Interview Preparation – Offshore (Guide)', i: '🎯', c: '#e11d48', lvl: 7, d: 'Offshore interview stages, CV & certificates, junior / senior Q&A with model answers (electrical, generators & PMS, drives, automation, navigation, safety & HV, DP & jack-up / drilling), troubleshooting scenarios, behavioural questions, final tips' },
@@ -116,7 +117,7 @@
   };
 
   // page type: knowledge guides vs calculators (badge + home filter)
-  const GUIDES = ['pmsguide', 'cablefault', 'emergency', 'condition', 'earthfault', 'iasplc', 'energyeff', 'shaftgen', 'cathodic', 'upsguide', 'hvsystems', 'protrelays', 'starters', 'hybrid', 'steering', 'deckmach', 'cyber', 'gmdss', 'shipnet', 'gyro', 'gnss', 'speedlog', 'anemometer', 'echosounder', 'radar', 'ecdis', 'ais', 'autopilot', 'bnwas', 'bam', 'vdr', 'navlights', 'lightingguide', 'rawwater', 'jetting', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'bwms', 'dpsystem', 'thrusterguide', 'thrustertunnel', 'thrusterazimuth', 'thrusterpod', 'thrustervsp', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'pumps', 'craneguide', 'chiller', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'instruments', 'metertricks', 'workshop', 'handover', 'survey', 'interview', 'glossary'];
+  const GUIDES = ['pmsguide', 'cablefault', 'emergency', 'condition', 'earthfault', 'iasplc', 'energyeff', 'shaftgen', 'cathodic', 'upsguide', 'hvsystems', 'protrelays', 'starters', 'hybrid', 'steering', 'deckmach', 'cyber', 'gmdss', 'shipnet', 'gyro', 'gnss', 'speedlog', 'anemometer', 'echosounder', 'radar', 'ecdis', 'ais', 'autopilot', 'bnwas', 'bam', 'vdr', 'navlights', 'lightingguide', 'rawwater', 'jetting', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'bwms', 'dpsystem', 'thrusterguide', 'thrustertunnel', 'thrusterazimuth', 'thrusterpod', 'thrustervsp', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'pumps', 'craneguide', 'chiller', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'instruments', 'metertricks', 'workshop', 'handover', 'drawings', 'survey', 'interview', 'glossary'];
   PAGES.forEach(p => { p.t = GUIDES.includes(p.f.slice(0, -5)) ? 'guide' : 'calc'; });
 
   // home layout: 'A' = two sections (Calculators | Guides) with groups (chosen); 'B' = 8 levels
@@ -138,13 +139,13 @@
     ['guide', '6', 'Auxiliary & Marine Systems', 'Deck machinery & hydraulics, pumps, remote valves, air, fuel & purifiers, fresh water, sewage, ballast water, chillers, cathodic protection & antifouling', '#0f766e', 'deckmach pumps valves aircomp fuelpurifier watermaker sewage bwms chiller cathodic'],
     ['guide', '7', 'Safety Systems & Hazardous Areas', 'ESD, fire & gas, electrical safety & isolation, Ex / hazardous areas', '#ea580c', 'esd firegas safety hazardous'],
     ['guide', '8', 'Operations', 'Troubleshooting assistant, emergency first actions, earth fault hunting, cable fault location, preventive maintenance, condition monitoring, SEEMP & energy efficiency', '#16a34a', 'troubleshoot emergency earthfault cablefault maintenance condition energyeff'],
-    ['guide', '9', 'Practical Skills & Career', 'Glossary, instruments, meter tricks, workshop, handover, surveys, interview', '#7c3aed', 'glossary instruments metertricks workshop handover survey interview']
+    ['guide', '9', 'Practical Skills & Career', 'Glossary, instruments, meter tricks, workshop, handover, electrical drawings, surveys, interview', '#7c3aed', 'glossary instruments metertricks workshop handover drawings survey interview']
   ].map(g => ({ sec: g[0], key: g[1], name: g[2], sub: g[3], c: g[4], files: g[5].split(' ').map(f => f + '.html') }));
   const ORDERED = LAYOUT === 'A' ? GROUPS.flatMap(g => g.files).map(f => PAGES.find(p => p.f === f)).filter(Boolean) : PAGES;
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.01.30';
+  const VERSION = '2027.01.31';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 

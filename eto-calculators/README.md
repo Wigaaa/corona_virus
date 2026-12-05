@@ -4,7 +4,7 @@
 
 Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any browser on a phone, tablet or laptop, no install. `ETO-Handbook.html` is the single-file build that is uploaded to the site; `index.html` is the multi-page development version.
 
-**96 pages · 29 calculator pages (265+ calculators) + 67 guides · 64 quizzes / 512 questions · 180+ standards cited · 324-term glossary** – v2027.01.30
+**97 pages · 29 calculator pages (265+ calculators) + 68 guides · 65 quizzes / 520 questions · 180+ standards cited · 324-term glossary** – v2027.01.31
 
 ### 🧮 Calculators
 | Group | Pages |
@@ -31,7 +31,7 @@ Guides in groups 1–7 end with a **📝 Quick quiz** tab (8 questions each, ins
 | 6 – Auxiliary & Marine Systems | Deck machinery & hydraulics (windlass, mooring winches, brakes, HPUs), pumps, remote control valves, air compressors, fuel oil & purifiers, fresh water maker, sewage treatment, ballast water management, chiller & refrigeration, cathodic protection & antifouling (ICCP, anodes, MGPS) |
 | 7 – Safety Systems & Hazardous Areas | Emergency shutdown (ESD), offshore fire & gas, electrical safety & isolation, Ex / hazardous areas |
 | 8 – Operations | Troubleshooting assistant (with fault-finding flowcharts and Yes/No walk-throughs: motor won't start, breaker trips, generator won't sync, generator won't build voltage), emergency first actions (blackout, electrical fire, electric shock, steering & propulsion power loss), cable fault location (continuity & insulation tests, fault-type flowchart, tone tracing, TDR note), earth fault hunting (IT / DC systems, feeder-by-feeder hunt, tools), preventive maintenance guide (with critical spares, storage, reorder calculator), thermography & condition monitoring, SEEMP & energy efficiency (EEXI, CII, DCS, EU ETS / FuelEU, drive saving estimate) |
-| 9 – Practical Skills & Career | Glossary & abbreviations, instruments, meter tricks, workshop tools, handover & documentation, survey / audit / class tips, offshore interview preparation |
+| 9 – Practical Skills & Career | Glossary & abbreviations, instruments, meter tricks, workshop tools, handover & documentation, electrical drawings & symbols, survey / audit / class tips, offshore interview preparation |
 
 - Shared engine `assets/common.js`, styles `assets/style.css`, one file per page in `assets/pages/`.
 - `python3 build_single_file.py` rebuilds `ETO-Handbook.html` after edits. For the release file set `TERSER=/path/to/terser` (or have `terser` on PATH) – the code is then scrambled (minified + mangled). `node tests/bundle.js` checks the built file.
