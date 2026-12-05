@@ -44,6 +44,26 @@ window.ETO_SRC = {
 "IMO",
 "SOLAS Chapter II-1 Part D – Electrical installations (Reg. 40–45)"
 ],
+"SOLAS II-1/13": [
+"IMO",
+"SOLAS II-1 Reg. 13 – Openings in watertight bulkheads below the bulkhead deck in passenger ships"
+],
+"SOLAS II-1/13-1": [
+"IMO",
+"SOLAS II-1 Reg. 13-1 – Openings in watertight bulkheads and internal decks in cargo ships"
+],
+"SOLAS II-1/21": [
+"IMO",
+"SOLAS II-1 Reg. 21 – Periodical operation and inspection of watertight doors, etc. in passenger ships"
+],
+"SOLAS II-1/22": [
+"IMO",
+"SOLAS II-1 Reg. 22 – Prevention and control of water ingress, etc."
+],
+"MSC.1/Circ.1380": [
+"IMO",
+"MSC.1/Circ.1380 – Guidance for watertight doors on passenger ships which may be opened during navigation"
+],
 "SOLAS II-1/29": [
 "IMO",
 "SOLAS II-1 Reg. 29 – Steering gear"
