@@ -59,7 +59,7 @@
     { f: 'hvsystems.html', n: 'High-Voltage Systems (Guide)', i: '⚡', c: '#b91c1c', lvl: 3, d: 'HV switchgear & interlocks, system earthing, cables, switching programmes, safe isolation & earthing, IR / PI & cable testing, troubleshooting' },
     { f: 'protrelays.html', n: 'Protection Relays & Coordination (Guide)', i: '🛡️', c: '#7c2d12', lvl: 3, d: 'Relay functions & ANSI codes, CTs / VTs, overcurrent & earth-fault, generator protection, discrimination, settings & secondary injection testing' },
     { f: 'starters.html', n: 'Motor Starters & Insulation Testing (Guide)', i: '🔌', c: '#16a34a', lvl: 3, d: 'DOL, star-delta, auto-transformer & soft starters, control circuits, contactors & overloads, megger (IR / PI) testing & trending' },
-    { f: 'hybrid.html', n: 'Hybrid Power, Batteries & Shore Power (Guide)', i: '🔋', c: '#0d9488', lvl: 3, d: 'Hybrid architectures & modes, battery ESS & BMS, Li-ion safety, class notations, HV / LV shore connection & procedures' },
+    { f: 'hybrid.html', n: 'Hybrid Power, Batteries & Shore Power (Guide)', i: '🔋', c: '#0d9488', lvl: 3, d: 'Hybrid architectures & modes, battery ESS & BMS, Li-ion safety, class notations, shore power rules (FuelEU, IMO), HV / LV shore connection & step-by-step procedure' },
     { f: 'steering.html', n: 'Steering Gear (Guide)', i: '🧭', c: '#0369a1', lvl: 3, d: 'Steering gear types & power units, SOLAS II-1/29–30 requirements, control & alarms, SOLAS V/26 tests & drills, troubleshooting' },
     { f: 'deckmach.html', n: 'Deck Machinery & Hydraulics (Guide)', i: '⚓', c: '#0f766e', lvl: 3, d: 'Windlass, mooring winches & capstans, drives, brakes, auto-tension, OCIMF MEG4 principles, hydraulic power units, valves & ISO 4406' },
     { f: 'cyber.html', n: 'Cyber & OT Security (Guide)', i: '🔐', c: '#7c3aed', lvl: 3, d: 'IACS UR E26 / E27, IEC 62443 concepts, network segmentation, USB & remote access control, patching PMS / DP safely, backups, cyber incident response' },
@@ -146,7 +146,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.01.32';
+  const VERSION = '2027.01.33';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 

@@ -24,7 +24,8 @@ window.ETO_SRC = {
 "MTS": "https://dynamic-positioning.com",
 "USCG / eCFR": "https://www.ecfr.gov",
 "UK legislation": "https://www.legislation.gov.uk",
-"IECEx": "https://www.iecex.com"
+"IECEx": "https://www.iecex.com",
+"CARB": "https://ww2.arb.ca.gov"
 },
 "D": {
 "SOLAS": [
@@ -350,6 +351,22 @@ window.ETO_SRC = {
 "CAP 437": [
 "UK CAA",
 "CAA CAP 437 – Standards for offshore helicopter landing areas"
+],
+"FuelEU": [
+"EU",
+"Regulation (EU) 2023/1805 (FuelEU Maritime) – use of renewable and low-carbon fuels in maritime transport, incl. Article 6 on zero-emission energy at berth"
+],
+"AFIR": [
+"EU",
+"Regulation (EU) 2023/1804 (AFIR) – deployment of alternative fuels infrastructure, incl. Article 9 on shore-side electricity supply in maritime ports"
+],
+"MSC.1/Circ.1675": [
+"IMO",
+"MSC.1/Circ.1675 – Interim guidelines on safe operation of onshore power supply (OPS) service in port for ships engaged on international voyages"
+],
+"CARB At Berth": [
+"CARB",
+"California Air Resources Board – Control Measure for Ocean-Going Vessels At Berth (17 CCR 93130 et seq.)"
 ],
 "ATEX": [
 "EU",
@@ -691,6 +708,10 @@ window.ETO_SRC = {
 "IEC 80005-1",
 "IEC 80005-3",
 "IEC 62613",
+"MSC.1/Circ.1675",
+"FuelEU",
+"AFIR",
+"CARB At Berth",
 "IEC 62619",
 "IEC 62620",
 "DNV battery"

@@ -59,6 +59,38 @@
     ner: ['Neutral earthing resistor (NER)', 'The shore transformer neutral is earthed through a resistor (IEC/IEEE 80005-1) – limits earth-fault current and touch voltage.'],
     pilot: ['Safety / pilot loop (purple dashed)', 'Runs from the shore breaker through pilot cores in the cable and contacts in the plugs to the ship breaker. If a plug is not fully inserted or the loop is broken, shore and ship breakers cannot close or are tripped. Earth continuity is monitored too.'],
     esd: ['Emergency shutdown buttons', 'On ship and shore – trip the HV supply.'] } }); };
+  // HV shore connection – connection sequence (stepper)
+  const FIG5 = () => { const D = ETO.D; return ETO.fig({ id: 'hvsq', title: 'Connecting HV shore power – step by step (simplified)', w: 840, h: 300, minw: 660,
+  svg: D.t(200, 26, 'SHORE', 'zn') + D.t(650, 26, 'SHIP', 'zn') + `<line x1="470" y1="15" x2="470" y2="88" stroke="currentColor" stroke-dasharray="4 6" opacity=".5"/><line x1="470" y1="236" x2="470" y2="292" stroke="currentColor" stroke-dasharray="4 6" opacity=".5"/>` +
+    D.box(15, 90, 100, 50, 'Shore supply', 'grid / freq. conv.', 'sup', 'sh', 'alt') + D.w('115,115 135,115', 'sh') +
+    D.box(135, 90, 100, 50, 'Transformer', 'galvanic isolation', 'str', 'sh', 'alt') + D.w('235,115 245,115', 'sh') +
+    D.hbrk(245, 285, 115, 'sbk', 'sbk', 'cb') + D.w('285,115 360,115', 'cb') + D.dot(320, 115) + D.brk(320, 115, 170, 'ses', 'es1') + D.earth(320, 170) +
+    D.box(360, 97, 50, 36, 'Outlet', '', 'out', 'cb') +
+    D.hs('cab', `<path class="w thick" data-p="cb" d="M410 115C440 115 440 165 470 165S500 115 530 115"/><rect class="hit" x="410" y="100" width="120" height="70"/>`) + D.t(470, 100, 'cable + plugs', 'bs') +
+    D.box(530, 97, 50, 36, 'Inlet', '', 'inl', 'cb') + D.w('580,115 660,115', 'cb') + D.dot(615, 115) + D.brk(615, 115, 170, 'ses', 'es2') + D.earth(615, 170) +
+    D.hbrk(660, 700, 115, 'shbk', 'shbk', 'cb') + D.w('700,115 720,115', 'bus') +
+    D.hs('msb', `<rect class="hit" x="711" y="60" width="18" height="180"/><line class="bus" data-p="bus" x1="720" y1="60" x2="720" y2="240"/>`) + D.t(720, 50, 'MSB', 'zn') + D.dot(720, 115) + D.dot(720, 190) +
+    D.hbrk(720, 780, 190, 'gcb', 'gcb', 'g') + D.gen(799, 190, '', 'gen', 'g') + D.t(799, 226, 'Ship gen.', 'bs') +
+    `<g data-v="pl">${D.hs('pilot', `<path class="w dsh" style="stroke:#8b5cf6" d="M265 127V205H385V133M410 127C440 127 440 177 470 177S500 127 530 127M555 133V205H680V127"/><rect class="hit" x="265" y="195" width="120" height="20"/><rect class="hit" x="555" y="195" width="125" height="20"/>`)}${D.t(470, 226, 'safety / pilot loop', 'bs')}</g>`,
+  steps: [
+    { t: 'Ship on its own generators', d: 'The shore cable is connected – the earth conductor makes first (plug design). Both earthing switches are closed, so the cable is earthed while it is handled. Shore and ship breakers are open; the ship runs on its generators.', live: ['sh', 'bus', 'g'], open: ['sbk', 'shbk'] },
+    { t: 'Safety loop made, earthing switches open', d: 'Plugs fully inserted close the safety / pilot loop and the emergency stops are reset. The earthing switches are opened – a breaker cannot close while its earthing switch is closed.', live: ['sh', 'bus', 'g'], open: ['sbk', 'shbk', 'es1', 'es2'], show: ['pl'] },
+    { t: 'Shore energises the cable', d: 'Shore closes its breaker. On board, check voltage, frequency, phase sequence and insulation monitoring before the ship breaker may close.', live: ['sh', 'cb', 'bus', 'g'], open: ['shbk', 'es1', 'es2'], show: ['pl'] },
+    { t: 'Transfer – ship breaker closes', d: 'Synchronised transfer: the generators are synchronised to the shore supply, the ship breaker closes and the load moves to shore during a short parallel period limited by the design. (Blackout transfer: the generators are disconnected first and the ship breaker closes on a dead bus.)', live: ['sh', 'cb', 'bus', 'g'], open: ['es1', 'es2'], show: ['pl'] },
+    { t: 'On shore power', d: 'Generator breaker open, generator stopped or on standby. Disconnection is the reverse: generators take the load back, ship and shore breakers open, the cable is earthed and proven dead before the plugs are removed – earth last.', live: ['sh', 'cb', 'bus'], open: ['es1', 'es2', 'gcb'], show: ['pl'] }],
+  keys: {
+    sup: ['Shore supply', 'HV from the grid, with a frequency converter where grid and ship frequency differ.'],
+    str: ['Shore transformer', 'Galvanic isolation for each ship connection; neutral earthed through a resistor per IEC/IEEE 80005-1.'],
+    sbk: ['Shore circuit-breaker', 'Cannot close, or is tripped, if the safety loop is broken or an emergency stop is pressed.'],
+    ses: ['Earthing switch', 'Earths the connection cable while it is handled. Interlocked: it cannot close on a live circuit, and the breaker cannot close while it is closed.'],
+    out: ['Shore outlet (socket)', 'Part of the shore connection point.'],
+    cab: ['Connection cable and plugs', 'Flexible HV cable with pilot cores and earth conductor; plugs and sockets to IEC 62613. Earth connected first and disconnected last.'],
+    inl: ['Ship inlet', 'Ship-side socket for the shore cable.'],
+    shbk: ['Ship shore-connection breaker', 'Closes only with the safety loop healthy, the earthing switch open and the supply checked; transfer logic per the approved design.'],
+    msb: ['Main switchboard', 'Ship bus – fed by the generators or by shore.'],
+    gcb: ['Generator breaker', 'Opened after the load has been transferred to shore.'],
+    gen: ['Ship generator', 'Stopped or on standby while on shore power; started again before disconnection.'],
+    pilot: ['Safety / pilot loop (purple dashed)', 'Runs through pilot cores in the cable and contacts in the plugs. If it opens – plug pulled, cable strained, emergency stop – shore and ship breakers trip.'] } }); };
   const FIG = () => { const D = ETO.D; return ETO.fig({ id: 'hyb', title: 'AC diesel-electric plant with battery ESS', w: 780, h: 370, minw: 600,
   svg: D.bush(50, 730, 160, 'bus', '', '') + D.t(730, 182, 'AC main switchboard', 'zn', 'end') +
     D.gen(100, 50, 'DG1', 'dg') + D.brk(100, 69, 160, 'dg') + D.gen(220, 50, 'DG2', 'dg') + D.brk(220, 69, 160, 'dg') +
@@ -185,8 +217,22 @@
         'HV shore connection: class societies have optional notations / rules for shore connection based on IEC/IEEE 80005-1 – check the vessel’s class.']) +
       L(['This guide does not quote capacity thresholds, test values or fire-fighting figures – take them from the class rules in force.']) + NOTE
     ],
+    ['opsreq', '🌍', 'Shore power – where it is required', () =>
+      `<p>Shore power (onshore power supply, OPS; also called cold ironing or alternative maritime power) is moving from optional to required in several regions. What this means for the ship: a certified shore connection that is compatible with the terminals it calls at, and crew who can connect safely.</p>` +
+      TB(['Rule / guidance', 'What it requires (summary – read the text in force)'], [
+        ['FuelEU Maritime (Art. 6)', 'Regulation (EU) 2023/1805. From 1 January 2030, container and passenger ships above 5000 GT at berth in ports covered by AFIR Article 9 must connect to OPS or use a zero-emission technology; from 1 January 2035 also in the other EU ports that have OPS. The regulation lists exceptions – for example where the ship’s certified installation is not compatible with the shore equipment.'],
+        ['AFIR (Art. 9)', 'Regulation (EU) 2023/1804. EU member states must make sure TEN-T maritime ports can supply shore power to at least 90 % of port calls by seagoing container and passenger ships above 5000 GT – by the end of 2029 (check the exact dates and port lists in the regulation).'],
+        ['IMO MSC.1/Circ.1675', 'June 2023. Interim guidelines on safe operation of OPS in port for ships on international voyages: safe connection, operation and disconnection, communication between ship and shore. Not for dry-docking; for tankers the provisions may be specially considered.'],
+        ['CARB At-Berth', 'California. Container, refrigerated cargo and cruise ships since 2023; ro-ro / car carriers statewide and tankers at Los Angeles / Long Beach since 2025; all other tankers from 2027. The ship uses shore power or a CARB-approved emission control technology.'],
+        ['Class', 'Optional class notations for shore connection based on IEC/IEEE 80005-1 / -3 – see Class rules & notations.']]) +
+      H('For the ETO') + L([
+        'Know which ports on the ship’s trade require shore power, and the voltage, frequency and ship-type annex of their connections.',
+        'Keep the shore connection certificate, drawings and the approved procedure on board and up to date.',
+        'Keep records of each connection (times, energy, any failure to connect and why) – these can be needed for compliance reporting.',
+        `Energy-efficiency and FuelEU background: ${A('energyeff.html', 'Energy Efficiency')}.`]) + NOTE
+    ],
     ['hvsc', '⚡', 'Shore power – HV (IEC/IEEE 80005-1)', () =>
-      `<p><b>IEC/IEEE 80005-1:2019</b> (Utility connections in port – Part 1: High voltage shore connection (HVSC) systems – General requirements) covers the whole HVSC system: shore supply, connection equipment (cables, plugs and sockets, cable management) and the ship-side installation, including safety circuits and procedures.</p>` +
+      `<p><b>IEC/IEEE 80005-1:2019</b> (Utility connections in port – Part 1: High voltage shore connection (HVSC) systems – General requirements) covers the whole HVSC system: shore supply, connection equipment (cables, plugs and sockets, cable management) and the ship-side installation, including safety circuits and procedures.</p><p>The current text is the 2019 edition with Amendments 1 and 2 (consolidated edition 2.2, 2023). The standard expects HVSC to be practicable for ships needing about 1 MVA or more, or ships with an HV main supply. Ship-specific annexes add requirements for particular ship types (for example cruise and container ships) – check which annex applies to your ship.</p>` +
       FIG4() + H('System description') + TB(['Part', 'Function'], [
         ['Shore supply', 'HV supply from the grid; frequency converter where grid and ship frequency differ; shore transformer providing galvanic isolation for each ship connection'],
         ['Shore connection point', 'Shore circuit-breaker, earthing switch and the outlet (socket) for the ship cable'],
@@ -225,7 +271,7 @@
       H('Transfer methods') + TB(['Method', 'How it works', 'Points for the ETO'], [
         ['Blackout transfer (dead transfer)', 'Ship generators are disconnected (ship bus dead), then the shore breaker is closed; reverse on disconnection', 'Simple; short blackout – essential services, emergency generator start, restart of consumers and UPS loads must be considered'],
         ['Synchronised transfer (load transfer)', 'Ship generators are synchronised to the shore supply, load is transferred to shore and generators are disconnected after a short parallel period; reverse on disconnection', 'No blackout; requires synchroniser and load transfer logic approved for the installation; parallel time is limited by the design']]) +
-      H('Connection – general sequence (follow the vessel / terminal procedure)') + L([
+      FIG5() + H('Connection – general sequence (follow the vessel / terminal procedure)') + L([
         'Agree with the terminal: supply voltage, frequency, available power, earthing system, transfer method, communication and emergency procedure.',
         'Check the cables, plugs and sockets for damage and cleanliness; for LV, insulation-test cables where the procedure requires.',
         'Connect the cable(s) – earth / bonding connection made first (built into HV plug design).',
@@ -281,19 +327,22 @@
     ],
     ['refs', '📚', 'References', () =>
       TB(['Document', 'What this guide uses it for'], [
-        ['IEC/IEEE 80005-1:2019 – Utility connections in port – Part 1: High voltage shore connection (HVSC) systems – General requirements', 'HVSC system description, earthing and equipotential bonding, safety circuits, interlocks, transfer methods'],
+        ['IEC/IEEE 80005-1:2019 + Amd 1 + Amd 2 (consolidated ed. 2.2, 2023) – Utility connections in port – Part 1: High voltage shore connection (HVSC) systems – General requirements', 'HVSC system description, earthing and equipotential bonding, safety circuits, interlocks, transfer methods'],
         ['IEC/IEEE 80005-3 – Utility connections in port – Part 3: Low voltage shore connection (LVSC) systems – General requirements', 'LV shore connection principles'],
         ['IEC 62613-1 and IEC 62613-2 – Plugs, socket-outlets and ship couplers for high-voltage shore connection (HVSC) systems', 'HV shore connection plugs and sockets'],
         ['IEC 62619 – Secondary lithium cells and batteries for use in industrial applications: safety requirements', 'Li-ion safety requirements standard referenced for marine battery systems'],
         ['IEC 62620 – Secondary lithium cells and batteries for use in industrial applications', 'Li-ion performance (ratings and test methods) standard'],
-        ['DNV Rules for Classification of Ships, Pt.6 Ch.2 Sec.1 – Battery power', 'Class notations Battery(Safety) and Battery(Power)']]) +
+        ['DNV Rules for Classification of Ships, Pt.6 Ch.2 Sec.1 – Battery power', 'Class notations Battery(Safety) and Battery(Power)'],
+        ['IMO MSC.1/Circ.1675 – Interim guidelines on safe operation of onshore power supply (OPS) service in port', 'Safe connection, operation and disconnection of shore power'],
+        ['Regulation (EU) 2023/1805 (FuelEU Maritime) and (EU) 2023/1804 (AFIR)', 'Where and when shore power is required in the EU'],
+        ['CARB At-Berth regulation (California)', 'Shore power or approved control technology in California ports']]) +
       `<p>The vessel’s class rules, the battery / converter / EMS maker’s documentation and the terminal’s shore connection procedure give the actual values and procedures for each vessel.</p>` + NOTE
     ]
   ];
   ETO.page({
     title: 'Hybrid Power, Batteries & Shore Power (Guide)', icon: '🔋', accent: '#0d9488',
-    subtitle: 'What the ETO should know about hybrid power plants, battery energy storage and shore power – architectures, operating modes, EMS / PMS, BMS, Li-ion safety, class notations, HV and LV shore connection, frequency conversion, procedures, maintenance and troubleshooting.',
-    refs: ['IEC/IEEE 80005-1', 'IEC/IEEE 80005-3', 'IEC 62613', 'IEC 62619', 'IEC 62620', 'DNV Pt.6 Ch.2 Sec.1'],
+    subtitle: 'What the ETO should know about hybrid power plants, battery energy storage and shore power – architectures, operating modes, EMS / PMS, BMS, Li-ion safety, class notations, where shore power is required, HV and LV shore connection, frequency conversion, procedures, maintenance and troubleshooting.',
+    refs: ['IEC/IEEE 80005-1', 'IEC/IEEE 80005-3', 'IEC 62613', 'MSC.1/Circ.1675', 'FuelEU Maritime', 'IEC 62619', 'DNV Pt.6 Ch.2 Sec.1'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });
 })();
