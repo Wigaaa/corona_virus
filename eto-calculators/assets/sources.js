@@ -557,6 +557,10 @@ window.ETO_SRC = {
 "IEC",
 "IEC 60255-151 – Measuring relays and protection equipment – Part 151: Functional requirements for over/under current protection"
 ],
+"IEC 60898-1": [
+"IEC",
+"IEC 60898-1 – Circuit-breakers for overcurrent protection for household and similar installations – Part 1: Circuit-breakers for AC operation"
+],
 "IEC 60364-4-41": [
 "IEC",
 "IEC 60364-4-41 – Low-voltage electrical installations – Part 4-41: Protection for safety – Protection against electric shock"

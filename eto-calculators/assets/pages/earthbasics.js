@@ -152,7 +152,7 @@
         'On an IT fault the healthy lines rise to line voltage to the hull.',
         'Earth lamps: the dim lamp is the faulty line.',
         'Never use the hull as a return conductor for power, heating or lighting.',
-        `Next: protection basics. Before: ${A('elecbasics.html', 'Electronics Basics')}.`]) + NOTE
+        `Next: ${A('protbasics.html', 'Protection Basics')}. Before: ${A('elecbasics.html', 'Electronics Basics')}.`]) + NOTE
     ],
     ['sources', '📚', 'Sources & further reading', () =>
       '<p>Reference pages for the definitions and rules used here. Links open in a new tab; pages can move or change.</p>' +
