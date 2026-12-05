@@ -149,7 +149,7 @@
         '<b>Eyewash</b> station or bottles close to the batteries; rinse with clean water for at least 15 minutes and get medical advice.',
         'Separate tools, hydrometers and electrolyte for lead-acid and NiCd.',
         'When mixing electrolyte: always add acid to water, never water to acid.']) +
-      H('Lithium-ion safety (qualitative)') + L([
+      H('Lithium-ion safety (qualitative)') + `<p>More detail, with drawings: ${A('liion.html', 'Lithium-ion Battery Systems')}.</p>` + L([
         '<b>Thermal runaway</b>: internal short, overcharge, over-discharge, mechanical damage or overheating can make a cell self-heat uncontrollably, vent flammable and toxic gases (including hydrogen fluoride) and spread to neighbouring cells.',
         'The <b>BMS</b> monitors cell voltages, temperatures and current and disconnects the battery outside safe limits – its alarms must never be ignored or bypassed.',
         'Class rules typically require: risk assessment / FMEA, approved system and cells, separate battery space with A-class boundaries depending on size, ventilation, off-gas / temperature detection, suitable fixed fire-fighting (often water-based), and emergency shutdown.',

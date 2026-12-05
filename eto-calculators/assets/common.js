@@ -79,6 +79,7 @@
     { f: 'vdr.html', n: 'VDR / S-VDR (Guide)', i: '📼', c: '#7c3aed', lvl: 3, d: 'Data recorded, capsules, reserve power, annual performance test, saving data after an incident' },
     { f: 'navlights.html', n: 'Navigation Lights (Guide)', i: '💡', c: '#ca8a04', lvl: 3, d: 'Navigation light panel, supplies & failure alarms, lanterns & LED retrofit, COLREG arcs & ranges' },
     { f: 'upsguide.html', n: 'Battery & UPS Systems (Guide)', i: '🔋', c: '#ca8a04', lvl: 3, d: 'Battery types, chargers & DC distribution, UPS topologies & bypass, battery rooms & Li-ion safety, critical consumers, testing & troubleshooting' },
+    { f: 'liion.html', n: 'Lithium-ion Battery Systems (Guide)', i: '🪫', c: '#7c3aed', lvl: 3, d: 'Cells, modules & BMS, thermal runaway & off-gas, battery room design & safety systems, class rules & EMSA guidance, operation & emergency' },
     { f: 'lightingguide.html', n: 'Lighting Systems (Guide)', i: '💡', c: '#65a30d', lvl: 3, d: 'Main, emergency & battery lighting, helideck / obstruction lights, Ex lighting, LED retrofits, tests & troubleshooting' },
     { f: 'rawwater.html', n: 'Raw Water Pumps – Jack-ups (Guide)', i: '🌊', c: '#0e7490', lvl: 3, d: 'Submersible & lineshaft pumps in caissons, cables & starters, insulation monitoring, fire-water role, marine growth, troubleshooting' },
     { f: 'jetting.html', n: 'Jetting System – Jack-ups (Guide)', i: '💦', c: '#0891b2', lvl: 3, d: 'Spud-can jetting for leg extraction: pumps, manifold & leg piping, controls, coordination with jacking, power loading, troubleshooting' },
@@ -117,7 +118,7 @@
   };
 
   // page type: knowledge guides vs calculators (badge + home filter)
-  const GUIDES = ['pmsguide', 'cablefault', 'emergency', 'condition', 'earthfault', 'iasplc', 'energyeff', 'shaftgen', 'cathodic', 'upsguide', 'hvsystems', 'protrelays', 'starters', 'hybrid', 'steering', 'deckmach', 'cyber', 'gmdss', 'shipnet', 'gyro', 'gnss', 'speedlog', 'anemometer', 'echosounder', 'radar', 'ecdis', 'ais', 'autopilot', 'bnwas', 'bam', 'vdr', 'navlights', 'lightingguide', 'rawwater', 'jetting', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'bwms', 'dpsystem', 'thrusterguide', 'thrustertunnel', 'thrusterazimuth', 'thrusterpod', 'thrustervsp', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'pumps', 'craneguide', 'chiller', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'instruments', 'metertricks', 'workshop', 'handover', 'drawings', 'survey', 'interview', 'glossary'];
+  const GUIDES = ['pmsguide', 'cablefault', 'emergency', 'condition', 'earthfault', 'iasplc', 'energyeff', 'shaftgen', 'cathodic', 'upsguide', 'liion', 'hvsystems', 'protrelays', 'starters', 'hybrid', 'steering', 'deckmach', 'cyber', 'gmdss', 'shipnet', 'gyro', 'gnss', 'speedlog', 'anemometer', 'echosounder', 'radar', 'ecdis', 'ais', 'autopilot', 'bnwas', 'bam', 'vdr', 'navlights', 'lightingguide', 'rawwater', 'jetting', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'bwms', 'dpsystem', 'thrusterguide', 'thrustertunnel', 'thrusterazimuth', 'thrusterpod', 'thrustervsp', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'pumps', 'craneguide', 'chiller', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'instruments', 'metertricks', 'workshop', 'handover', 'drawings', 'survey', 'interview', 'glossary'];
   PAGES.forEach(p => { p.t = GUIDES.includes(p.f.slice(0, -5)) ? 'guide' : 'calc'; });
 
   // home layout: 'A' = two sections (Calculators | Guides) with groups (chosen); 'B' = 8 levels
@@ -130,7 +131,7 @@
     ['calc', 'E', 'Instrumentation & Networks', 'Signals & loops, sensors, process, calibration, network calculators', '#0d9488', 'signals tempsensors process calibration network'],
     ['calc', 'F', 'Testing & Commissioning', 'Field test evaluation', '#0369a1', 'testing'],
     ['calc', 'G', 'Maths & Conversions', 'Unit converters, maths, geometry & tanks, circuit theory, mechanical / thermal', '#db2777', 'unitsmech unitselec mathbasic geometry circuits mechthermal'],
-    ['guide', '1', 'Power, Electrical & Automation', 'PMS, IAS & PLCs, generators, shaft generators, MSB & ESB, HV systems, protection relays, motor starters, batteries, UPS & hybrid, shore power, lighting', '#be123c', 'pmsguide iasplc dieselgen shaftgen switchboards hvsystems protrelays starters upsguide hybrid lightingguide'],
+    ['guide', '1', 'Power, Electrical & Automation', 'PMS, IAS & PLCs, generators, shaft generators, MSB & ESB, HV systems, protection relays, motor starters, batteries, Li-ion, UPS & hybrid, shore power, lighting', '#be123c', 'pmsguide iasplc dieselgen shaftgen switchboards hvsystems protrelays starters upsguide liion hybrid lightingguide'],
     ['guide', '2', 'DP & Steering', 'Dynamic positioning, steering gear', '#0284c7', 'dpsystem steering'],
     ['guide', 'T', 'Thrusters & Propulsion', 'Thruster overview, tunnel thrusters, azimuth & retractable units, pods & rim drives, Voith-Schneider', '#1e40af', 'thrusterguide thrustertunnel thrusterazimuth thrusterpod thrustervsp'],
     ['guide', '3', 'Navigation Equipment', 'Gyro, GNSS, speed log, wind, echo sounder, radar, ECDIS, AIS, autopilot, BNWAS, BAM, VDR, navigation lights', '#1d4ed8', 'gyro gnss speedlog anemometer echosounder radar ecdis ais autopilot bnwas bam vdr navlights'],
@@ -145,7 +146,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.01.31';
+  const VERSION = '2027.01.32';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 

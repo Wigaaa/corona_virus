@@ -154,7 +154,7 @@
         'Thermal management (air or liquid cooling, HVAC of the battery space) keeps the cells in the maker’s temperature window; its failure leads to power derating and eventually shutdown.']) + NOTE
     ],
     ['liion', '🔥', 'Li-ion safety', () =>
-      H('Thermal runaway and propagation') + L([
+      `<p>Summary below – the full guide with drawings is ${A('liion.html', 'Lithium-ion Battery Systems')}.</p>` + H('Thermal runaway and propagation') + L([
         '<b>Thermal runaway</b>: a cell heats internally faster than it can lose heat, the internal reactions accelerate and the cell vents and may ignite. Triggers include internal short circuit (manufacturing defect, dendrites), overcharge, external short circuit, overheating and mechanical damage.',
         '<b>Propagation</b>: heat from one failed cell can drive neighbouring cells, then modules, into runaway. Battery design (cell spacing, barriers, cooling) aims to limit propagation; class rules require this to be considered (e.g. by test or analysis – per class rules).',
         'Once runaway has started in a cell it cannot be stopped electrically; isolating the battery does not remove the stored energy in the cells.']) +
