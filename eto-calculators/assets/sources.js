@@ -148,6 +148,18 @@ window.ETO_SRC = {
 "IMO",
 "MODU Code – Code for the Construction and Equipment of Mobile Offshore Drilling Units"
 ],
+"SOLAS II-2/7": [
+"IMO",
+"SOLAS II-2 Reg. 7 – Detection and alarm"
+],
+"FSS Code Ch. 9": [
+"IMO",
+"FSS Code chapter 9 – Fixed fire detection and fire alarm systems"
+],
+"MSC.1/Circ.1432": [
+"IMO",
+"MSC.1/Circ.1432 – Revised guidelines for the maintenance and inspection of fire protection systems and appliances"
+],
 "FSS": [
 "IMO",
 "FSS Code – International Code for Fire Safety Systems"

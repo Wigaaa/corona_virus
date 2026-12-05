@@ -4,7 +4,7 @@
 
 Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any browser on a phone, tablet or laptop, no install. `ETO-Handbook.html` is the single-file build that is uploaded to the site; `index.html` is the multi-page development version.
 
-**102 pages · 29 calculator pages (265+ calculators) + 73 guides · 70 quizzes / 560 questions · 180+ standards cited · 324-term glossary** – v2027.01.37
+**103 pages · 29 calculator pages (265+ calculators) + 74 guides · 71 quizzes / 568 questions · 180+ standards cited · 324-term glossary** – v2027.01.38
 
 ### 🧮 Calculators
 | Group | Pages |
@@ -29,7 +29,7 @@ Guides in groups 1–7 end with a **📝 Quick quiz** tab (8 questions each, ins
 | 4 – ICT & Communications | Cyber & OT security · GMDSS & radio equipment · onboard networks & satcom · industrial communications |
 | 5 – Jack-up & Offshore Systems | Jacking systems, raw water pumps, jetting system, cranes |
 | 6 – Auxiliary & Marine Systems | Deck machinery & hydraulics (windlass, mooring winches, brakes, HPUs), watertight doors (SOLAS times and alarms, bridge console modes, local controls, hydraulics, drills and faults), pumps, remote control valves, air compressors, fuel oil & purifiers, fresh water maker, sewage treatment, ballast water management, chiller & refrigeration, cathodic protection & antifouling (ICCP, anodes, MGPS) |
-| 7 – Safety Systems & Hazardous Areas | Emergency shutdown (ESD), offshore fire & gas, general alarm & public address (signal, sound levels, amplifiers and loops, blackout power, tests, loop faults), electrical safety & isolation, Ex / hazardous areas |
+| 7 – Safety Systems & Hazardous Areas | Emergency shutdown (ESD), offshore fire & gas, ship fire detection (SOLAS II-2/7, FSS Code Ch. 9, detectors, addressable loops, 2-minute rule, testing), general alarm & public address (signal, sound levels, amplifiers and loops, blackout power, tests, loop faults), electrical safety & isolation, Ex / hazardous areas |
 | 8 – Operations | Troubleshooting assistant (with fault-finding flowcharts and Yes/No walk-throughs: motor won't start, breaker trips, generator won't sync, generator won't build voltage), emergency first actions (blackout, electrical fire, electric shock, steering & propulsion power loss), cable fault location (continuity & insulation tests, fault-type flowchart, tone tracing, TDR note), earth fault hunting (IT / DC systems, feeder-by-feeder hunt, tools), preventive maintenance guide (with critical spares, storage, reorder calculator), thermography & condition monitoring, SEEMP & energy efficiency (EEXI, CII, DCS, EU ETS / FuelEU, drive saving estimate) |
 | 9 – Practical Skills & Career | Glossary & abbreviations, instruments, meter tricks, workshop tools, handover & documentation, electrical drawings & symbols, survey / audit / class tips, offshore interview preparation |
 
