@@ -4,7 +4,7 @@
 
 Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any browser on a phone, tablet or laptop, no install. `ETO-Handbook.html` is the single-file build that is uploaded to the site; `index.html` is the multi-page development version.
 
-**96 pages · 29 calculator pages (265+ calculators) + 67 guides · 58 quizzes / 464 questions · 180+ standards cited · 324-term glossary** – v2027.01.28
+**96 pages · 29 calculator pages (265+ calculators) + 67 guides · 58 quizzes / 464 questions · 180+ standards cited · 324-term glossary** – v2027.01.29
 
 ### 🧮 Calculators
 | Group | Pages |
@@ -35,6 +35,7 @@ Guides in groups 1–7 end with a **📝 Quick quiz** tab (8 questions each, ins
 
 - Shared engine `assets/common.js`, styles `assets/style.css`, one file per page in `assets/pages/`.
 - `python3 build_single_file.py` rebuilds `ETO-Handbook.html` after edits. For the release file set `TERSER=/path/to/terser` (or have `terser` on PATH) – the code is then scrambled (minified + mangled). `node tests/bundle.js` checks the built file.
+- The build also runs `tools/build_search_index.py`, which writes `assets/searchidx.js` – the word index of every page section used by the home-page search (do not edit it by hand).
 - Training & simulators by the same author: DP Training & Simulator (https://dp.academy4eto.workers.dev/), Jacking Training & Simulator (https://jacking-sim.academy4eto.workers.dev/), Encoders Training & Simulator (https://encoders.academy4eto.workers.dev/) – linked from the home page, the Academy menu, the DP guide and the About page.
 - © 2026 Wagdy Mohamed Abdel Aziz – all rights reserved, see `LICENSE`. Every page shows the copyright and version, printouts carry a watermark, and the app shows a warning if the author's name is removed or changed.
 - Inputs are remembered in the browser (localStorage).
