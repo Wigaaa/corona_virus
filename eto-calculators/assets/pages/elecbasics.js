@@ -161,7 +161,7 @@
         'VFD = rectifier → DC link (≈ 1.35 × V line) → IGBT inverter (PWM).',
         'Capacitors stay charged – wait, measure, then touch.',
         '4–20 mA: live zero; 12 mA = 50 %.',
-        `Next: earthing & system types. Before: ${A('magbasics.html', 'Magnetism & Machines')}.`]) + NOTE
+        `Next: ${A('earthbasics.html', 'Earthing & System Types')}. Before: ${A('magbasics.html', 'Magnetism & Machines')}.`]) + NOTE
     ],
     ['sources', '📚', 'Sources & further reading', () =>
       '<p>Reference pages for the values and methods used here. Links open in a new tab; pages can move or change.</p>' +

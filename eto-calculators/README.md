@@ -4,7 +4,7 @@
 
 Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any browser on a phone, tablet or laptop, no install. `ETO-Handbook.html` is the single-file build that is uploaded to the site; `index.html` is the multi-page development version.
 
-**110 pages · 29 calculator pages (265+ calculators) + 81 guides · 78 quizzes / 624 questions · 180+ standards cited · 324-term glossary** – v2027.01.45
+**111 pages · 29 calculator pages (265+ calculators) + 82 guides · 79 quizzes / 632 questions · 180+ standards cited · 324-term glossary** – v2027.01.46
 
 ### 🧮 Calculators
 | Group | Pages |
@@ -22,7 +22,7 @@ Guides in groups 1–7 end with a **📝 Quick quiz** tab (8 questions each, ins
 
 | Group | Pages |
 |---|---|
-| 0 – Electrical Fundamentals | Start here: DC circuits (units, Ohm’s law, series & parallel, Kirchhoff, 24 V voltage drop, batteries), AC fundamentals (sine wave, RMS, R/L/C, impedance, phasors, 50/60 Hz), three-phase (star/delta, √3, 3-phase power, phase sequence, single-phasing), power & power factor (kW/kVA/kvar, PF correction, generator capability), magnetism & machines (Faraday, Lenz, motor/generator action, rotating field, slip), electronics (diodes, rectifiers, transistors, IGBTs, VFD chain, 4–20 mA), glossary & abbreviations, test instruments, meter tricks, electrical drawings & symbols |
+| 0 – Electrical Fundamentals | Start here: DC circuits (units, Ohm’s law, series & parallel, Kirchhoff, 24 V voltage drop, batteries), AC fundamentals (sine wave, RMS, R/L/C, impedance, phasors, 50/60 Hz), three-phase (star/delta, √3, 3-phase power, phase sequence, single-phasing), power & power factor (kW/kVA/kvar, PF correction, generator capability), magnetism & machines (Faraday, Lenz, motor/generator action, rotating field, slip), electronics (diodes, rectifiers, transistors, IGBTs, VFD chain, 4–20 mA), earthing & system types (TN/TT/IT, earth faults, earth lamps, IMD, hull return), glossary & abbreviations, test instruments, meter tricks, electrical drawings & symbols |
 | 1 – Power, Electrical & Automation | Power management system, IAS, PLCs & alarms, diesel generators, shaft generators (PTO / PTI / PTH), MSB & ESB, transformers, electric motors, high-voltage systems, protection relays & coordination, motor starters & insulation testing, battery & UPS, lithium-ion battery systems, hybrid power, batteries & shore power, lighting |
 | 2 – DP & Steering | Dynamic positioning, steering gear |
 | Thrusters & Propulsion | Thruster systems overview (all families, sea trials), tunnel thrusters, azimuth & retractable thrusters, pods & rim-driven thrusters, Voith-Schneider propellers |
