@@ -152,6 +152,26 @@ window.ETO_SRC = {
 "IMO",
 "FSS Code – International Code for Fire Safety Systems"
 ],
+"SOLAS III/6": [
+"IMO",
+"SOLAS III Reg. 6 – Communications (general emergency alarm III/6.4, public address III/6.5)"
+],
+"LSA Code 7.2": [
+"IMO",
+"LSA Code section 7.2 – General emergency alarm and public address systems"
+],
+"MSC/Circ.808": [
+"IMO",
+"MSC/Circ.808 – Recommendation on performance standards for public address systems on passenger ships, including cabling"
+],
+"MSC.1/Circ.1530": [
+"IMO",
+"MSC.1/Circ.1530 – Unified interpretations of SOLAS regulations III/6.4 and III/6.5 and section 7.2 of the LSA Code"
+],
+"A.1021(26)": [
+"IMO",
+"Resolution A.1021(26) – Code on Alerts and Indicators, 2009"
+],
 "LSA": [
 "IMO",
 "LSA Code – International Life-Saving Appliance Code"
