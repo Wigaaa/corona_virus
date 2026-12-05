@@ -153,7 +153,7 @@
         'Motor: F = BIL (left hand). Generator: e = BLv (right hand).',
         'ns = 120 f ÷ poles; induction motors run a few percent slow (slip).',
         'Never open-circuit a loaded CT.',
-        `Next: electronics basics. Before: ${A('pfbasics.html', 'Power & Power Factor')}.`]) + NOTE
+        `Next: ${A('elecbasics.html', 'Electronics Basics')}. Before: ${A('pfbasics.html', 'Power & Power Factor')}.`]) + NOTE
     ],
     ['sources', '📚', 'Sources & further reading', () =>
       '<p>Reference pages for the laws, units and formulas used here. Links open in a new tab; pages can move or change.</p>' +
