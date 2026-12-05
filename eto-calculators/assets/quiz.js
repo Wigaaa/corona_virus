@@ -434,6 +434,16 @@ Object.assign(window.ETO_QUIZ, {
     ['Two 12 V, 100 Ah batteries are connected in series. What do you get?', ['12 V, 200 Ah', '24 V, 100 Ah', '24 V, 200 Ah', '12 V, 100 Ah'], 1, 'Series adds voltage; the capacity stays the same: 24 V, 100 Ah.'],
     ['When working out voltage drop on a two-wire DC circuit, which length do you use?', ['Only the supply conductor', 'Half the route length', 'Both conductors – out and back', 'Only the return conductor'], 2, 'The current flows out and back, so both conductors drop voltage.']
   ],
+  acbasics: [
+    ['A supply is 440 V RMS (sine wave). What is its peak value?', ['311 V', '440 V', 'About 622 V', '880 V'], 2, 'Peak = RMS × √2 = 440 × 1.414 ≈ 622 V.'],
+    ['What is the period of a 60 Hz supply?', ['About 16.7 ms', '20 ms', '60 ms', '6 ms'], 0, 'T = 1/f = 1/60 s ≈ 16.7 ms (50 Hz gives 20 ms).'],
+    ['In a pure inductor, how does the current relate to the voltage?', ['In phase', 'Leads by 90°', 'Leads by 45°', 'Lags by 90°'], 3, 'A coil opposes changes of current, so the current lags the voltage by 90°.'],
+    ['What happens to inductive reactance XL when frequency rises?', ['It falls', 'It rises in proportion', 'It does not change', 'It becomes zero'], 1, 'XL = 2πfL – it rises in proportion to frequency.'],
+    ['A load has R = 30 Ω and X = 40 Ω. What is its impedance?', ['70 Ω', '10 Ω', '50 Ω', '1200 Ω'], 2, 'Z = √(30² + 40²) = √2500 = 50 Ω.'],
+    ['For the same load (R = 30 Ω, Z = 50 Ω), what is the power factor?', ['0.6', '0.8', '1.0', '0.75'], 0, 'cos φ = R ÷ Z = 30 ÷ 50 = 0.6.'],
+    ['Why use a true-RMS meter on a VFD supply or UPS output?', ['It is cheaper', 'It measures peak voltage', 'Average-responding meters read wrongly on distorted waveforms', 'It filters out harmonics'], 2, 'Average-responding meters assume a pure sine; on distorted waves they can read well off (Fluke: up to 40 % low or 10 % high).'],
+    ['What does a capacitor do to the current in an AC circuit?', ['Makes it lag by 90°', 'Makes it lead the voltage', 'Keeps it in phase', 'Stops it completely'], 1, 'A capacitor’s current leads its voltage by 90°.']
+  ],
   thrusterguide: [
     ["How is thrust varied on a CP (controllable pitch) thruster?", ["By varying the motor speed with a VFD", "The motor runs at constant speed and blade pitch is varied hydraulically", "By changing the azimuth angle of the unit only", "By switching the motor between star and delta"], 1, "On CP thrusters the motor runs at constant speed and pitch is changed hydraulically."],
     ["Which is a key disadvantage of a constant-speed CP thruster compared with FP on a VFD?", ["Slow response because pitch changes are limited by the drive", "Large harmonic distortion during normal running", "Significant losses at zero thrust because the motor runs at full speed", "It cannot be started without an active front end"], 2, "At zero pitch the CP motor still runs at full speed, giving significant zero-thrust losses."],
