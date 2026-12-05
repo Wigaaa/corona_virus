@@ -481,10 +481,16 @@
           `<p>Work down the left column. A “fault” answer sends you right to the fix. Values are from this handbook’s Troubleshooting sections; maker manuals govern.</p>` +
           `<p><b>Further reading:</b> ${FCSRC[id].map(([t, u, int]) => int ? `<a href="${window.ETO_BUNDLE ? '#' : ''}${u}">${esc(t)}</a>` : `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}&nbsp;↗</a>`).join(' · ')}</p>`,
         notes: ['Generic guidance – always follow the equipment manual, the vessel\'s safety management system and permit-to-work.'] }) }; });
+  const TSRC = {
+    id: 'sources', icon: '📚', title: 'Sources & further reading', noActions: true, inputs: [],
+    run: () => ({ head: '<span></span>', html: '<p>Public sources used to check the facts in the flowcharts. Links open the maker’s or publisher’s own page in a new tab; pages can move or change. The fault-finding steps are maker-independent practice – your vessel’s maker manuals and safety management system always come first.</p>' +
+      `<ol class="srcs">${Object.values(FCSRC).flat().map(([t, u, int]) => `<li>${int ? `<a href="${window.ETO_BUNDLE ? '#' : ''}${u}">${esc(t)}</a>` : `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}&nbsp;↗</a>`}</li>`).join('')}<li>ISO 10816-3 / ISO 20816-3 – Mechanical vibration – evaluation of machine vibration by measurements on non-rotating parts (vibration zones used in the motor checks) <span class="muted">· ISO</span></li></ol>` +
+      '<p><b>Publishers:</b> <a href="https://www.iso.org" target="_blank" rel="noopener">ISO&nbsp;↗</a></p>' })
+  };
   ETO.page({
     title: 'Troubleshooting Assistant', icon: '🩺', accent: '#dc2626',
     subtitle: 'Equipment → symptom → likely causes → ordered checks → measurements → corrective action. Maker-independent, field-proven fault-finding logic.',
     refs: ['Maker-independent', 'Safe isolation first'],
-    calcs: calcs.concat(FCALCS)
+    calcs: calcs.concat(FCALCS, [TSRC])
   });
 })();

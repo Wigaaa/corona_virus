@@ -117,7 +117,8 @@
   const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const SP_SRC = [
     ['Lloyd’s Register – Guidance information on spare gear (LR-GN-022)', 'https://www.lr.org/en/knowledge/lloyds-register-rules/guidance-notes/guidance-information-on-spare-gear/'],
-    ['IACS – Recommendations (incl. Rec 26 / Rec 27 minimum recommended spare parts for engines)', 'https://iacs.s3.af-south-1.amazonaws.com/wp-content/uploads/2025/02/28161903/RECTB-1.pdf'],
+    ['IACS – Rec 26 Rev.2 (Nov 2023): Spare parts for main internal combustion engines', 'https://iacs.org.uk/resolutions/recommendations/21-40/rec-26-rev2-cln'],
+    ['IACS – Rec 27: Spare parts for auxiliary engines driving generators for essential services', 'https://iacs.org.uk/resolutions/recommendations/21-40/rec-27-rev1-cln'],
     ['IIMS – Safety critical equipment and spare parts guidance', 'https://www.iims.org.uk/wp-content/uploads/2018/04/Safety-Critical-Equipment-and-Spare-Parts-Guidance.pdf'],
     ['ABB – Capacitor reforming instructions (drives and converters)', 'https://library.e.abb.com/public/9ecf79a5a8df41189708d58761f33565/EN_Capacitor_reforming_instructions_INSTR_A4_H.pdf'],
     ['Schneider Electric / APC – UPS battery storage and recharge (FAQ)', 'https://www.se.com/us/en/faqs/FA175972'],
@@ -152,7 +153,7 @@
         'Spare gear is the owner’s responsibility in the company’s safety management system. Class publishes guidance rather than a full electrical spares list – for example Lloyd’s Register’s guidance note on spare gear.',
         'IACS Recommendations 26 and 27 list minimum recommended spare parts for main engines and for auxiliary engines driving generators for essential services.',
         'Check the flag state and class rules that apply to your ship for any spares they require.']) +
-      `<h3>Sources</h3><ol class="srcs">${SP_SRC.map(([t, u]) => `<li>${X(u, t)}</li>`).join('')}</ol>`,
+      '<p>Sources for this section: see <b>Sources &amp; further reading</b>.</p>',
       notes: ['General guidance – maker spares lists, the company critical equipment list and class / flag requirements govern.'] })
   };
   const REORDER = {
@@ -172,10 +173,18 @@
         verdict: { s: 'ok', t: `Order ${Math.ceil(v.q)} pcs when stock falls to ${rop} pcs.` } };
     }
   };
+  const MSRC = {
+    id: 'sources', icon: '📚', title: 'Sources & further reading', noActions: true, inputs: [],
+    run: () => ({ head: '<span></span>', html: '<p>The rules and guidance this guide refers to, and public sources used to check the Spares section. Links open the publisher’s own page in a new tab; pages can move or change. The vessel PMS, maker manuals, class and flag requirements always come first.</p><ol class="srcs">' +
+      '<li>SOLAS II-1 Reg. 44 – Starting arrangements for emergency generating sets <span class="muted">· IMO</span></li>' +
+      '<li>IEC 60079-17 – Explosive atmospheres – Part 17: Electrical installations inspection and maintenance <span class="muted">· IEC</span></li>' +
+      SP_SRC.map(([t, u]) => `<li>${X(u, t)}</li>`).join('') + '</ol>' +
+      '<p><b>Publishers:</b> <a href="https://www.imo.org" target="_blank" rel="noopener">IMO&nbsp;↗</a> · <a href="https://webstore.iec.ch" target="_blank" rel="noopener">IEC&nbsp;↗</a> · <a href="https://iacs.org.uk" target="_blank" rel="noopener">IACS&nbsp;↗</a></p>' })
+  };
   ETO.page({
     title: 'Preventive Maintenance & Spares (Guide)', icon: '🛠️', accent: '#16a34a',
     subtitle: 'Recommended preventive-maintenance steps for each electrical system, with typical intervals and what to look for – plus critical spares, storage and a reorder calculator.',
     refs: ['Typical marine practice', 'Vessel PMS & maker manuals govern'],
-    calcs: calcs.concat([SPARES, REORDER])
+    calcs: calcs.concat([SPARES, REORDER, MSRC])
   });
 })();

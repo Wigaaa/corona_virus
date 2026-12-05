@@ -220,6 +220,12 @@ return ETO.fig({ id: 'jex', title: 'Leg extraction with jetting (side view, not 
         'Long idle periods on location lead to low insulation and seized valves – run and exercise equipment periodically.',
         'Keep records of each extraction (pressures, currents, time, leg loads) – they help plan the next one.',
         'When in doubt, stop and consult the barge master / OIM – never exceed jacking or leg load limits to “force” a leg out.']) + NOTE
+    ],
+    ['sources', '📚', 'Sources & further reading', () => '<p>Public sources for the background in this guide. Jetting systems differ a lot between units – the unit’s operations manual, the site-specific assessment, maker manuals and class rules always come first.</p><ol class="srcs">' +
+      '<li>SNAME T&amp;R Bulletin 5-5A – Guidelines for site specific assessment of mobile jack-up units <span class="muted">· SNAME</span></li>' +
+      '<li><a href="https://www.iso.org/standard/79590.html" target="_blank" rel="noopener">ISO 19905-1:2023 – Site-specific assessment of mobile offshore units – Part 1: Jack-ups: elevated at a site&nbsp;↗</a> <span class="muted">(installation and removal are outside its scope)</span></li>' +
+      '<li><a href="https://findanexpert.unimelb.edu.au/scholarlywork/1341546-the-effect-of-water-jetting-on-spudcan-extraction-from-deep-embedment-in-soft-clay" target="_blank" rel="noopener">University of Melbourne – The effect of water jetting on spudcan extraction from deep embedment in soft clay (journal article)&nbsp;↗</a></li></ol>' +
+      '<p><b>Publishers:</b> <a href="https://www.sname.org" target="_blank" rel="noopener">SNAME&nbsp;↗</a> · <a href="https://www.iso.org" target="_blank" rel="noopener">ISO&nbsp;↗</a></p>'
     ]
   ];
   ETO.page({
