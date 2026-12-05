@@ -136,6 +136,18 @@ window.ETO_SRC = {
 "IMO",
 "MARPOL Annex I (prevention of pollution by oil) and Annex VI (prevention of air pollution from ships)"
 ],
+"MARPOL Annex I": [
+"IMO",
+"MARPOL Annex I – Regulations for the prevention of pollution by oil (Reg. 14 oil filtering equipment, Reg. 15 machinery space discharges)"
+],
+"MEPC.107(49)": [
+"IMO",
+"Resolution MEPC.107(49) – Revised guidelines and specifications for pollution prevention equipment for machinery space bilges of ships"
+],
+"MEPC.285(70)": [
+"IMO",
+"Resolution MEPC.285(70) – Amendments to MEPC.107(49) (calibration of 15 ppm bilge alarms)"
+],
 "MARPOL IV": [
 "IMO",
 "MARPOL Annex IV – Prevention of pollution by sewage from ships"
