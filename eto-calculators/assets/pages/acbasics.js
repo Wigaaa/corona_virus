@@ -134,7 +134,7 @@
         'XL = 2πfL (lagging); XC = 1/(2πfC) (leading).',
         'Z = √(R² + X²); cos φ = R/Z.',
         'Use a true-RMS meter on anything with electronics.',
-        `Next: three-phase systems. Before: ${A('dcbasics.html', 'DC Circuits')}.`]) + NOTE
+        `Next: ${A('threephase.html', 'Three-Phase Systems')}. Before: ${A('dcbasics.html', 'DC Circuits')}.`]) + NOTE
     ],
     ['sources', '📚', 'Sources & further reading', () =>
       '<p>Reference pages for the definitions and formulas used here. Links open in a new tab; pages can move or change.</p>' +
