@@ -137,7 +137,7 @@
         'Engine → kW; windings → kVA; governor shares kW, AVR shares kvar.',
         'Q<sub>C</sub> = P (tan φ<sub>1</sub> − tan φ<sub>2</sub>); watch for resonance with harmonics.',
         'Capacitors hold charge – prove dead.',
-        `Next: magnetism & machines. Before: ${A('threephase.html', 'Three-Phase Systems')}.`]) + NOTE
+        `Next: ${A('magbasics.html', 'Magnetism & Machines')}. Before: ${A('threephase.html', 'Three-Phase Systems')}.`]) + NOTE
     ],
     ['sources', '📚', 'Sources & further reading', () =>
       '<p>Reference pages for the definitions, figures and limits used here. Links open in a new tab; pages can move or change.</p>' +

@@ -464,6 +464,16 @@ Object.assign(window.ETO_QUIZ, {
     ['Two generators run in parallel. What shares the kvar between them?', ['The governors', 'The AVRs (excitation)', 'The PMS breaker logic', 'The shaft speed'], 1, 'Governors share kW through fuel; AVRs share kvar through excitation.'],
     ['Why are plain capacitor banks risky on a network with many VFDs?', ['They raise the kW load', 'They make the PF lagging', 'They stop the drives', 'They can resonate at harmonic frequencies'], 3, 'Capacitors and supply inductance can resonate near a harmonic, causing high currents and voltages. Capacitors also cannot correct the distortion part of PF.']
   ],
+  magbasics: [
+    ['What is the unit of magnetic flux density B?', ['Weber (Wb)', 'Henry (H)', 'Tesla (T)', 'Ampere-turn'], 2, 'B is in teslas: 1 T = 1 Wb/m². Flux Φ is in webers.'],
+    ['A coil of 100 turns sees its flux change by 0.02 Wb in 0.1 s. What voltage is induced?', ['20 V', '2 V', '0.2 V', '200 V'], 0, 'e = N × ΔΦ ÷ Δt = 100 × 0.02 ÷ 0.1 = 20 V.'],
+    ['Why does a transformer not work on steady DC?', ['DC is too low a voltage', 'Steady flux induces no voltage', 'The core saturates instantly on AC', 'DC has no RMS value'], 1, 'Faraday: only a changing flux induces a voltage.'],
+    ['What is the synchronous speed of a 4-pole motor on 60 Hz?', ['3600 rpm', '1500 rpm', '1200 rpm', '1800 rpm'], 3, 'ns = 120 × f ÷ poles = 120 × 60 ÷ 4 = 1800 rpm.'],
+    ['Which rule gives the direction of force on a current-carrying conductor (motor)?', ['Fleming’s left-hand rule', 'Fleming’s right-hand rule', 'Lenz’s law', 'Kirchhoff’s current law'], 0, 'Left hand for motors; right hand for generators (“g” in right and generator).'],
+    ['A conductor 0.3 m long carries 50 A at right angles to a 0.8 T field. What is the force on it?', ['1.2 N', '12 N', '120 N', '0.48 N'], 1, 'F = B × I × L = 0.8 × 50 × 0.3 = 12 N.'],
+    ['Why does an induction motor run slightly below synchronous speed?', ['Friction only', 'The supply frequency drops', 'The rotor needs slip so the field can induce rotor current', 'The poles are uneven'], 2, 'At synchronous speed the rotor bars would see no change of flux, so no current and no torque – the rotor must slip.'],
+    ['What must you never do with a current transformer while primary current flows?', ['Short its secondary', 'Connect an ammeter', 'Earth one secondary terminal', 'Open-circuit its secondary'], 3, 'An open CT secondary can develop a dangerously high voltage. Short it before disconnecting the meter or relay.']
+  ],
   thrusterguide: [
     ["How is thrust varied on a CP (controllable pitch) thruster?", ["By varying the motor speed with a VFD", "The motor runs at constant speed and blade pitch is varied hydraulically", "By changing the azimuth angle of the unit only", "By switching the motor between star and delta"], 1, "On CP thrusters the motor runs at constant speed and pitch is changed hydraulically."],
     ["Which is a key disadvantage of a constant-speed CP thruster compared with FP on a VFD?", ["Slow response because pitch changes are limited by the drive", "Large harmonic distortion during normal running", "Significant losses at zero thrust because the motor runs at full speed", "It cannot be started without an active front end"], 2, "At zero pitch the CP motor still runs at full speed, giving significant zero-thrust losses."],
