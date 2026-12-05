@@ -424,6 +424,16 @@ Object.assign(window.ETO_QUIZ, {
     ['What does the automatic stopping device do on a 15 ppm alarm?', ['Stops the bilge pump only', 'Opens the overboard valve wider', 'Adds fresh water to dilute', 'Stops overboard discharge and recirculates the effluent to the bilge holding tank'], 3, 'The three-way valve switches to recirculation so oily water does not go overboard.'],
     ['Which can cause a false high oil reading?', ['A clean measuring cell', 'Air bubbles or solids in the sample', 'Correct sample flow', 'A valid calibration'], 1, 'The optical meter cannot fully tell oil from other particles – air, rust and solids can read as oil.']
   ],
+  dcbasics: [
+    ['A 24 V lamp is rated 48 W. What current does it draw?', ['0.5 A', '2 A', '4 A', '1152 A'], 1, 'I = P ÷ V = 48 ÷ 24 = 2 A.'],
+    ['What is the total resistance of 4 Ω and 8 Ω in series?', ['12 Ω', '2.67 Ω', '32 Ω', '4 Ω'], 0, 'In series the resistances add: 4 + 8 = 12 Ω.'],
+    ['What is the total resistance of two 12 Ω resistors in parallel?', ['24 Ω', '12 Ω', '144 Ω', '6 Ω'], 3, 'Two equal resistors in parallel give half: 12 × 12 ÷ (12 + 12) = 6 Ω.'],
+    ['In a parallel circuit, what is the same for every branch?', ['The current', 'The resistance', 'The voltage', 'The power'], 2, 'Every branch is connected across the same two points, so each sees the full supply voltage.'],
+    ['What does Kirchhoff’s current law say?', ['Currents into a node equal the currents out', 'Voltages around a loop add to zero current', 'Current is the same everywhere in a circuit', 'Resistance equals voltage times current'], 0, 'KCL: at any node, the sum of the currents in equals the sum of the currents out.'],
+    ['The current through a loose terminal doubles. How much more heat is produced there?', ['The same', 'Two times', 'Half', 'Four times'], 3, 'Heat is I² × R: doubling the current gives four times the heat.'],
+    ['Two 12 V, 100 Ah batteries are connected in series. What do you get?', ['12 V, 200 Ah', '24 V, 100 Ah', '24 V, 200 Ah', '12 V, 100 Ah'], 1, 'Series adds voltage; the capacity stays the same: 24 V, 100 Ah.'],
+    ['When working out voltage drop on a two-wire DC circuit, which length do you use?', ['Only the supply conductor', 'Half the route length', 'Both conductors – out and back', 'Only the return conductor'], 2, 'The current flows out and back, so both conductors drop voltage.']
+  ],
   thrusterguide: [
     ["How is thrust varied on a CP (controllable pitch) thruster?", ["By varying the motor speed with a VFD", "The motor runs at constant speed and blade pitch is varied hydraulically", "By changing the azimuth angle of the unit only", "By switching the motor between star and delta"], 1, "On CP thrusters the motor runs at constant speed and pitch is changed hydraulically."],
     ["Which is a key disadvantage of a constant-speed CP thruster compared with FP on a VFD?", ["Slow response because pitch changes are limited by the drive", "Large harmonic distortion during normal running", "Significant losses at zero thrust because the motor runs at full speed", "It cannot be started without an active front end"], 2, "At zero pitch the CP motor still runs at full speed, giving significant zero-thrust losses."],

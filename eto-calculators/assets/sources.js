@@ -25,7 +25,8 @@ window.ETO_SRC = {
 "USCG / eCFR": "https://www.ecfr.gov",
 "UK legislation": "https://www.legislation.gov.uk",
 "IECEx": "https://www.iecex.com",
-"CARB": "https://ww2.arb.ca.gov"
+"CARB": "https://ww2.arb.ca.gov",
+"BIPM": "https://www.bipm.org"
 },
 "D": {
 "SOLAS": [
@@ -147,6 +148,10 @@ window.ETO_SRC = {
 "MEPC.285(70)": [
 "IMO",
 "Resolution MEPC.285(70) – Amendments to MEPC.107(49) (calibration of 15 ppm bilge alarms)"
+],
+"SI Brochure": [
+"BIPM",
+"BIPM – The International System of Units (SI Brochure)"
 ],
 "MARPOL IV": [
 "IMO",

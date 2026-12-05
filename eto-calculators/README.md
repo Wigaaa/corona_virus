@@ -4,7 +4,7 @@
 
 Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any browser on a phone, tablet or laptop, no install. `ETO-Handbook.html` is the single-file build that is uploaded to the site; `index.html` is the multi-page development version.
 
-**104 pages · 29 calculator pages (265+ calculators) + 75 guides · 72 quizzes / 576 questions · 180+ standards cited · 324-term glossary** – v2027.01.39
+**105 pages · 29 calculator pages (265+ calculators) + 76 guides · 73 quizzes / 584 questions · 180+ standards cited · 324-term glossary** – v2027.01.40
 
 ### 🧮 Calculators
 | Group | Pages |
@@ -22,6 +22,7 @@ Guides in groups 1–7 end with a **📝 Quick quiz** tab (8 questions each, ins
 
 | Group | Pages |
 |---|---|
+| 0 – Electrical Fundamentals | Start here: DC circuits (units, Ohm’s law, series & parallel, Kirchhoff, 24 V voltage drop, batteries), glossary & abbreviations, test instruments, meter tricks, electrical drawings & symbols |
 | 1 – Power, Electrical & Automation | Power management system, IAS, PLCs & alarms, diesel generators, shaft generators (PTO / PTI / PTH), MSB & ESB, transformers, electric motors, high-voltage systems, protection relays & coordination, motor starters & insulation testing, battery & UPS, lithium-ion battery systems, hybrid power, batteries & shore power, lighting |
 | 2 – DP & Steering | Dynamic positioning, steering gear |
 | Thrusters & Propulsion | Thruster systems overview (all families, sea trials), tunnel thrusters, azimuth & retractable thrusters, pods & rim-driven thrusters, Voith-Schneider propellers |
@@ -31,7 +32,7 @@ Guides in groups 1–7 end with a **📝 Quick quiz** tab (8 questions each, ins
 | 6 – Auxiliary & Marine Systems | Deck machinery & hydraulics (windlass, mooring winches, brakes, HPUs), watertight doors (SOLAS times and alarms, bridge console modes, local controls, hydraulics, drills and faults), pumps, remote control valves, air compressors, fuel oil & purifiers, fresh water maker, sewage treatment, oily water separator & 15 ppm bilge alarm (MARPOL Annex I, MEPC.107(49), automatic stop, data recording, calibration, faults), ballast water management, chiller & refrigeration, cathodic protection & antifouling (ICCP, anodes, MGPS) |
 | 7 – Safety Systems & Hazardous Areas | Emergency shutdown (ESD), offshore fire & gas, ship fire detection (SOLAS II-2/7, FSS Code Ch. 9, detectors, addressable loops, 2-minute rule, testing), general alarm & public address (signal, sound levels, amplifiers and loops, blackout power, tests, loop faults), electrical safety & isolation, Ex / hazardous areas |
 | 8 – Operations | Troubleshooting assistant (with fault-finding flowcharts and Yes/No walk-throughs: motor won't start, breaker trips, generator won't sync, generator won't build voltage), emergency first actions (blackout, electrical fire, electric shock, steering & propulsion power loss), cable fault location (continuity & insulation tests, fault-type flowchart, tone tracing, TDR note), earth fault hunting (IT / DC systems, feeder-by-feeder hunt, tools), preventive maintenance guide (with critical spares, storage, reorder calculator), thermography & condition monitoring, SEEMP & energy efficiency (EEXI, CII, DCS, EU ETS / FuelEU, drive saving estimate) |
-| 9 – Practical Skills & Career | Glossary & abbreviations, instruments, meter tricks, workshop tools, handover & documentation, electrical drawings & symbols, survey / audit / class tips, offshore interview preparation |
+| 9 – Practical Skills & Career | Workshop tools, handover & documentation, survey / audit / class tips, offshore interview preparation |
 
 - Shared engine `assets/common.js`, styles `assets/style.css`, one file per page in `assets/pages/`.
 - `python3 build_single_file.py` rebuilds `ETO-Handbook.html` after edits. For the release file set `TERSER=/path/to/terser` (or have `terser` on PATH) – the code is then scrambled (minified + mangled). `node tests/bundle.js` checks the built file.
