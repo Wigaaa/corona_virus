@@ -98,7 +98,7 @@
       `<p>Everything electrical on a ship – a 24 V alarm panel or a 6.6 kV thruster – follows the same few laws. This guide starts with direct current (DC): the units, Ohm’s law, series and parallel circuits, Kirchhoff’s laws, and what they mean for real 24 V circuits and batteries on board.</p>` +
       H('Before you work on anything') + L([`Read ${A('safety.html', 'Electrical Safety & Isolation')} – even 24 V batteries can deliver very large short-circuit currents and burn or start fires.`]) +
       H('In this group') + L([
-        `Next: ${A('acbasics.html', 'AC Fundamentals')}, then three-phase, power & power factor, magnetism, electronics, earthing and protection basics (coming in the next releases).`,
+        `Next: ${A('acbasics.html', 'AC Fundamentals')}, then three-phase, power & power factor, magnetism & machines, electronics, earthing and protection.`,
         `Tools: ${A('instruments.html', 'Test Instruments')}, ${A('metertricks.html', 'Multimeter & Clamp-Meter Tricks')}, ${A('drawings.html', 'Electrical Drawings & Symbols')}, ${A('glossary.html', 'Glossary')}.`]) + NOTE
     ],
     ['units', '📏', 'Quantities & units', () =>
