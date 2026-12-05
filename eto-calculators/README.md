@@ -1,0 +1,43 @@
+# ETO Handbook – Marine Electrical Engineering, Guides & Tools
+
+**Everything an ETO Needs** – by: ETO / Wagdy Mohamed
+
+Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any browser on a phone, tablet or laptop, no install. `ETO-Handbook.html` is the single-file build that is uploaded to the site; `index.html` is the multi-page development version.
+
+**112 pages · 29 calculator pages (265+ calculators) + 83 guides · 80 quizzes / 640 questions · 180+ standards cited · 324-term glossary** – v2027.01.47
+
+### 🧮 Calculators
+| Group | Pages |
+|---|---|
+| A – Power & Distribution | Electrical power, power factor, cables, generators, transformers, battery & UPS |
+| B – Machines & Drives | Motors, VFD / drives, thrusters, jacking system, cranes |
+| C – Protection & Power Quality | Short-circuit & protection, earthing & insulation, harmonics, lighting |
+| D – Power Plant & DP | Power plant & load balance (incl. shore power), PMS / DP / blackout simulator |
+| E – Instrumentation & Networks | Signals & loops, temperature sensors, process measurement, calibration & loop check, communications & network calculators |
+| F – Testing & Commissioning | Field test evaluation |
+| G – Maths & Conversions | Unit converters, mathematics, geometry & tanks, circuit theory, mechanical / fluid / thermal |
+
+### 📘 Guides & Knowledge
+Guides in groups 1–7 end with a **📝 Quick quiz** tab (8 questions each, instant feedback and score). Questions live in `assets/quiz.js`. The newer guides also end with a **📚 References** tab listing the rules and standards they are based on. Every calculator result carries a “verify with class rules and OEM manuals” note.
+
+| Group | Pages |
+|---|---|
+| 0 – Electrical Fundamentals | Start here: DC circuits (units, Ohm’s law, series & parallel, Kirchhoff, 24 V voltage drop, batteries), AC fundamentals (sine wave, RMS, R/L/C, impedance, phasors, 50/60 Hz), three-phase (star/delta, √3, 3-phase power, phase sequence, single-phasing), power & power factor (kW/kVA/kvar, PF correction, generator capability), magnetism & machines (Faraday, Lenz, motor/generator action, rotating field, slip), electronics (diodes, rectifiers, transistors, IGBTs, VFD chain, 4–20 mA), earthing & system types (TN/TT/IT, earth faults, earth lamps, IMD, hull return), protection basics (fuses, MCB curves, discrimination, preferential trips), glossary & abbreviations, test instruments, meter tricks, electrical drawings & symbols |
+| 1 – Power, Electrical & Automation | Power management system, IAS, PLCs & alarms, diesel generators, shaft generators (PTO / PTI / PTH), MSB & ESB, transformers, electric motors, high-voltage systems, protection relays & coordination, motor starters & insulation testing, battery & UPS, lithium-ion battery systems, hybrid power, batteries & shore power, lighting |
+| 2 – DP & Steering | Dynamic positioning, steering gear |
+| Thrusters & Propulsion | Thruster systems overview (all families, sea trials), tunnel thrusters, azimuth & retractable thrusters, pods & rim-driven thrusters, Voith-Schneider propellers |
+| 3 – Navigation Equipment | Gyrocompass & heading systems · GNSS receivers · speed log · anemometer & wind sensors · echo sounder · radar & ARPA · ECDIS · AIS · autopilot · BNWAS · bridge alert management · VDR / S-VDR · navigation lights |
+| 4 – ICT & Communications | Cyber & OT security · GMDSS & radio equipment · onboard networks & satcom · industrial communications |
+| 5 – Jack-up & Offshore Systems | Jacking systems, raw water pumps, jetting system, cranes |
+| 6 – Auxiliary & Marine Systems | Deck machinery & hydraulics (windlass, mooring winches, brakes, HPUs), watertight doors (SOLAS times and alarms, bridge console modes, local controls, hydraulics, drills and faults), pumps, remote control valves, air compressors, fuel oil & purifiers, fresh water maker, sewage treatment, oily water separator & 15 ppm bilge alarm (MARPOL Annex I, MEPC.107(49), automatic stop, data recording, calibration, faults), ballast water management, chiller & refrigeration, cathodic protection & antifouling (ICCP, anodes, MGPS) |
+| 7 – Safety Systems & Hazardous Areas | Emergency shutdown (ESD), offshore fire & gas, ship fire detection (SOLAS II-2/7, FSS Code Ch. 9, detectors, addressable loops, 2-minute rule, testing), general alarm & public address (signal, sound levels, amplifiers and loops, blackout power, tests, loop faults), electrical safety & isolation, Ex / hazardous areas |
+| 8 – Operations | Troubleshooting assistant (with fault-finding flowcharts and Yes/No walk-throughs: motor won't start, breaker trips, generator won't sync, generator won't build voltage), emergency first actions (blackout, electrical fire, electric shock, steering & propulsion power loss), cable fault location (continuity & insulation tests, fault-type flowchart, tone tracing, TDR note), earth fault hunting (IT / DC systems, feeder-by-feeder hunt, tools), preventive maintenance guide (with critical spares, storage, reorder calculator), thermography & condition monitoring, SEEMP & energy efficiency (EEXI, CII, DCS, EU ETS / FuelEU, drive saving estimate) |
+| 9 – Practical Skills & Career | Workshop tools, handover & documentation, survey / audit / class tips, offshore interview preparation |
+
+- Shared engine `assets/common.js`, styles `assets/style.css`, one file per page in `assets/pages/`.
+- `python3 build_single_file.py` rebuilds `ETO-Handbook.html` after edits. For the release file set `TERSER=/path/to/terser` (or have `terser` on PATH) – the code is then scrambled (minified + mangled). `node tests/bundle.js` checks the built file.
+- The build also runs `tools/build_search_index.py`, which writes `assets/searchidx.js` – the word index of every page section used by the home-page search (do not edit it by hand).
+- Training & simulators by the same author: DP Training & Simulator (https://dp.academy4eto.workers.dev/), Jacking Training & Simulator (https://jacking-sim.academy4eto.workers.dev/), Encoders Training & Simulator (https://encoders.academy4eto.workers.dev/) – linked from the home page, the Academy menu, the DP guide and the About page.
+- © 2026 Wagdy Mohamed Abdel Aziz – all rights reserved, see `LICENSE`. Every page shows the copyright and version, printouts carry a watermark, and the app shows a warning if the author's name is removed or changed.
+- Inputs are remembered in the browser (localStorage).
+- Default values are typical examples. Always verify against vessel drawings, nameplates, maker data and class / flag rules.
