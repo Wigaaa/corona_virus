@@ -103,7 +103,7 @@
         ['Electronic + actuator', 'Electronic controller reads magnetic pickups, drives an electric or electro-hydraulic actuator on the fuel rack; droop / isochronous selectable'],
         ['Engine ECU (common rail)', 'Engine control unit controls injection directly; speed and load-sharing commands via analogue signal or bus']]) +
       L([
-        '<b>Speed pickup (MPU)</b>: magnetic sensor on the flywheel teeth; air gap typically 0.5–1 mm. Loss of the pickup signal stops the electronic governor – usually two pickups are fitted.',
+        '<b>Speed pickup (MPU)</b>: magnetic sensor on the flywheel teeth; air gap 0.25–1.02 mm (0.010–0.040 in) at the closest point per Woodward – your pickup maker’s figure governs (see ' + A('mesensors.html', 'Engine Sensors &amp; Instrumentation') + '). Loss of the pickup signal stops the electronic governor – usually two pickups are fitted.',
         '<b>Actuator</b>: converts the governor signal to fuel rack position; check linkage freedom, signal (e.g. 4–20 mA or PWM) and the hydraulic oil level on electro-hydraulic types.',
         '<b>Raise / lower</b> speed signals come from the synchroniser, load-sharing unit or PMS.']) +
       H('Safety shutdowns and alarms (typical)') + TB(['Function', 'Typical action'], [
