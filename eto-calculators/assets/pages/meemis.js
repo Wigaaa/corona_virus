@@ -130,6 +130,134 @@
         dm: ['Discharge water monitoring', 'pH, PAH, turbidity and temperature – recorded continuously in ports, harbours and estuaries, and whenever the EGCS runs elsewhere except short maintenance (10.2.1).'],
         im: ['Inlet water monitoring', 'Reference values for the PAH and turbidity difference limits.'] } }); };
 
+  // ---------- EGR figures (Everllence Emission Project Guide 2026) ----------
+  const AIRC = '#0891b2';
+  const vv = (x, y, vert) => vert
+    ? `<path d="M${x - 8} ${y - 10}L${x + 8} ${y - 10}L${x - 8} ${y + 10}L${x + 8} ${y + 10}Z" fill="var(--card)" stroke="var(--ink-2)" stroke-width="1.5"/>`
+    : `<path d="M${x - 10} ${y - 8}L${x + 10} ${y + 8}L${x + 10} ${y - 8}L${x - 10} ${y + 8}Z" fill="var(--card)" stroke="var(--ink-2)" stroke-width="1.5"/>`;
+  // Figure 5: EGR layout, bypass matching
+  const F5 = () => { const D = ETO.D;
+    const s =
+      // exhaust side
+      D.box(60, 60, 120, 44, 'TC turbine', '', 'tu') + D.box(330, 60, 200, 44, 'Exhaust receiver', '', 'er') +
+      ln('328,82 196,82', EXH, 5) + ar('196,82 182,82', EXH, '', 2.4) + D.dot(250, 82) +
+      ln('60,82 24,82 24,38', EXH, 5) + ar('24,38 24,22', EXH, '', 2.4) + D.t(32, 26, 'to funnel', 'bs', 'start') +
+      ln('250,82 250,44 24,44', EXH, 3) + D.dot(24, 44) + D.hs('egb', vv(140, 44)) + D.t(140, 30, 'EGB', 'bs') +
+      // shaft and air side
+      `<line x1="120" y1="104" x2="120" y2="250" stroke="var(--ink-2)" stroke-width="2"/>` + D.t(128, 180, 'shaft', 'bs', 'start') +
+      D.box(60, 250, 120, 44, 'TC compressor', '', 'co') + ar('20,272 58,272', AIRC) + D.t(40, 310, 'air in', 'bs') +
+      D.box(200, 250, 100, 44, 'Air cooler', '', 'cl') + ar('180,272 198,272', AIRC) +
+      ar('300,272 328,272', AIRC) + D.hs('mx', `<circle cx="315" cy="272" r="5" fill="${EXH}" stroke="var(--ink-2)"/>`) + D.t(306, 330, 'mixing', 'bs', 'end') +
+      D.box(330, 250, 200, 44, 'Scavenge air receiver', '', 'sr') +
+      ar('430,250 430,212', AIRC) + D.box(360, 150, 140, 60, 'Engine', 'cylinders', 'en') + ar('430,150 430,106', EXH, '', 3) +
+      // cylinder bypass
+      ar('515,250 515,106', AIRC, '', 2) + D.hs('cbv', vv(515, 178, true)) + D.t(528, 182, 'CBV', 'bs', 'start') +
+      // EGR string
+      ln('530,82 588,82', EXH, 3) + D.hs('ps', `<path d="M556 66L574 66L565 80Z" fill="${WAT}" stroke="var(--ink-2)" stroke-width="1.2"/>`) + D.t(565, 58, 'pre-spray', 'bs') +
+      D.box(590, 58, 150, 52, 'EGR unit', 'cooler · mist catcher', 'eu') +
+      ln('665,110 665,150', EXH, 3) + D.hs('sov', vv(665, 128, true)) + D.t(678, 132, 'SOV', 'bs', 'start') +
+      D.box(605, 150, 120, 48, 'EGR blower', '', 'bl') +
+      ln('665,198 665,350 315,350', EXH, 3) + D.hs('btv', vv(665, 222, true)) + D.t(678, 226, 'BTV', 'bs', 'start') + ar('315,350 315,279', EXH, '', 3) +
+      D.box(760, 150, 90, 48, 'VFD', 'blower drive', 'vf') + ln('760,174 727,174', 'var(--ink-2)', 1.8) + D.dot(727, 174) +
+      D.hs('o2', sen(470, 320, 'O₂')) + D.t(488, 324, 'O₂ to ME-ECS', 'bs', 'start') +
+      // legend
+      `<line x1="745" y1="262" x2="773" y2="262" stroke="${EXH}" stroke-width="5"/>` + D.t(780, 266, 'exhaust', 'bs', 'start') +
+      `<line x1="745" y1="284" x2="773" y2="284" stroke="${EXH}" stroke-width="3"/>` + D.t(780, 288, 'recirculated', 'bs', 'start') +
+      `<line x1="745" y1="306" x2="773" y2="306" stroke="${AIRC}" stroke-width="2.4"/>` + D.t(780, 310, 'air', 'bs', 'start') +
+      `<line x1="745" y1="328" x2="773" y2="328" stroke="var(--ink-2)" stroke-width="1.8"/>` + D.t(780, 332, 'power', 'bs', 'start');
+    return ETO.fig({ id: 'egl', title: 'EGR system with bypass matching – main string and EGR string (simplified)', w: 860, h: 376, minw: 680, svg: s,
+      keys: {
+        tu: ['Turbocharger turbine', 'Driven by the exhaust gas. In Tier II mode the exhaust gas bypass (EGB) balances the turbocharger (Everllence).'],
+        co: ['Turbocharger compressor', 'The main string can lead all the scavenge air through the compressor and the scavenge air cooler (Everllence).'],
+        cl: ['Scavenge air cooler', 'EGR engines run the EGR cooler and scavenge air cooler as cold as possible but not below 10 °C – a 10 °C set point on the central cooler 3-way valve (Everllence).'],
+        mx: ['Mixing chamber', 'The cleaned, cooled exhaust gas joins the scavenge air in the main string before the scavenge air receiver (Everllence).'],
+        sr: ['Scavenge air receiver', 'Receives fresh air mixed with recirculated gas. Part of the oxygen is replaced by CO₂, which lowers the combustion peak temperature and the NOx formed (Everllence).'],
+        en: ['Engine', 'NOx reduction is almost linear to the ratio of recirculated exhaust gas (Everllence).'],
+        er: ['Exhaust receiver', 'Feeds the turbine and, in Tier III mode, the EGR string – up to 40 % of the exhaust gas with bypass matching (Everllence).'],
+        egb: ['Exhaust gas bypass (EGB)', 'Tier II mode: fully open at high load, partly open at low load to balance the turbocharger. Tier III mode: closed (Everllence).'],
+        cbv: ['Cylinder bypass valve (CBV)', 'Closed in Tier II mode; active in Tier III mode to raise the scavenge air pressure (Everllence).'],
+        ps: ['Pre-spray', 'Water sprayed into the gas pipe upstream of the EGR unit prepares the gas for cooling and cleaning (Everllence).'],
+        eu: ['EGR unit', 'Holds the EGR cooler (with a cooler spray that improves cooling and keeps it clean) and the water mist catcher. Built in stainless steels and cooled by fresh water from the central cooling system – seawater would corrode it (Everllence).'],
+        sov: ['EGR shut-off valve (SOV)', 'Closed in Tier II mode; opened with the blower throttle valve to activate the EGR string (Everllence).'],
+        bl: ['EGR blower', 'Forces the gas back to the scavenge air side. The EGR ratio is set by changing the blower flow. Up to two blowers, each with its own frequency converter (Everllence).'],
+        btv: ['Blower throttle valve (BTV)', 'Opened together with the SOV in Tier III mode (Everllence).'],
+        vf: ['Frequency converter', 'Supplies the blower, with a local operating panel; it monitors and controls the blower to the flow the EGR control asks for. Special power-cable requirements between converter and blower for EMC; the interface to the ERCS is hardwired (Everllence).'],
+        o2: ['O₂ measurement', 'The EGR controller in ME-ECS controls the O₂ in the scavenge air receiver by the blower speed. O₂ is also an Onboard Survey parameter for Tier III compliance (Everllence).'] } }); };
+
+  // Figure 6: Tier II / Tier III valve states (stepper)
+  const R6 = [['sov', 'EGR shut-off valve (SOV)'], ['btv', 'Blower throttle valve (BTV)'], ['bl', 'EGR blower'], ['cbv', 'Cylinder bypass valve (CBV)'], ['egb', 'Exhaust gas bypass (EGB)'], ['o2', 'O₂ control by blower speed']];
+  const V6 = {
+    s1: ['closed', 'closed', 'not used', 'closed', 'open – partly open at low load', 'not active'],
+    s2: ['open', 'open', 'running', 'active', 'closed', 'active'],
+    s3: ['open', 'open', 'speed from ME-ECS', 'active', 'closed', 'O₂ held at set point'] };
+  const F6 = () => { const D = ETO.D;
+    const s = D.t(205, 26, 'Valve / unit', 'lb') + D.t(400, 26, 'State', 'lb', 'start') +
+      R6.map(([k, t], i) => `<rect class="blk neu" data-p="${k}" x="40" y="${40 + i * 44}" width="330" height="36" rx="8"/>` + D.t(205, 63 + i * 44, t, 'bl')).join('') +
+      Object.entries(V6).map(([g, v]) => `<g data-v="${g}">` + v.map((t, i) => D.t(400, 63 + i * 44, t, 'bs', 'start')).join('') +
+        (g === 's1' ? st(316, 'Tier II mode – main string only', 'outside a NOx ECA', GRN) : g === 's2' ? st(316, 'Tier III mode – EGR string activated', 'inside a NOx ECA', GRN) : st(316, 'Tier III running – EGR ratio set by blower flow', 'O₂ in the scavenge air is the control value', GRN)) + '</g>').join('');
+    return ETO.fig({ id: 'egm', title: 'EGR bypass matching – valve states in Tier II and Tier III mode', w: 800, h: 376, minw: 600, svg: s,
+      steps: [
+        { t: 'Tier II', d: 'Only the main string is in operation. SOV, BTV and the cylinder bypass are closed. The exhaust gas bypass is fully open at high load and partly open at low load to balance the turbocharger (Everllence).', live: ['egb'], show: ['s1'] },
+        { t: 'Tier III', d: 'The EGR string is activated by opening the SOV and BTV. The blower forces exhaust gas through the pre-spray and EGR unit to the mixing point. The cylinder bypass is active to raise the scavenge air pressure; the exhaust gas bypass is closed (Everllence).', live: ['sov', 'btv', 'bl', 'cbv', 'o2'], show: ['s2'] },
+        { t: 'Control', d: 'The EGR ratio is controlled by changing the blower flow: the EGR controller in ME-ECS adjusts the blower speed to hold the O₂ set point in the scavenge air receiver (Everllence).', live: ['sov', 'btv', 'bl', 'cbv', 'o2'], show: ['s3'] }],
+      keys: {} }); };
+
+  // Figure 7: water handling system WHS 3
+  const F7 = () => { const D = ETO.D;
+    const s = D.box(240, 40, 130, 50, 'Pre-spray', 'in gas pipe', 'wp') + D.box(420, 40, 170, 56, 'EGR unit', 'cooler spray', 'wu') +
+      `<rect x="200" y="140" width="580" height="110" rx="12" fill="none" stroke="var(--ink-2)" stroke-width="1.4" stroke-dasharray="5 5"/>` + D.t(210, 158, 'RTU (on engine)', 'bs', 'start') +
+      D.box(40, 175, 120, 48, 'NaOH tank', '', 'nt') + D.box(215, 175, 120, 48, 'NaOH pump', '', 'np') + D.box(365, 175, 110, 48, 'Filter', '', 'fi') +
+      D.box(505, 175, 120, 48, 'Circ. pump', '', 'cp') + D.box(655, 175, 110, 48, 'Receiving', 'tank', 'rt') +
+      // drain from EGR unit to receiving tank
+      ln('580,96 580,120 710,120', WAT) + ar('710,120 710,173', WAT) +
+      // circulation
+      ar('655,199 627,199', WAT) + ar('505,199 477,199', WAT) + D.dot(490, 199) +
+      ln('420,175 420,118', WAT) + D.dot(420, 118) + ln('420,118 470,118', WAT) + ar('470,118 470,98', WAT) + ln('420,118 305,118', WAT) + ar('305,118 305,92', WAT) +
+      // NaOH dosing
+      ar('160,199 213,199', AMB) + ln('275,223 275,236 490,236', AMB) + ar('490,236 490,203', AMB) +
+      D.hs('ph', sen(641, 225, 'pH')) +
+      // bleed-off chain
+      ar('740,223 740,298', WAT) + D.box(640, 300, 160, 44, 'EGR drain tank', 'bleed-off', 'dt') +
+      ar('640,322 592,322', WAT) + D.box(420, 300, 170, 44, 'Water treatment', 'oil content monitor', 'wt') +
+      ar('420,322 372,322', WAT) + D.box(200, 300, 170, 44, 'Overboard', '≤ 15 ppm oil', 'ob') +
+      D.hs('oc', sen(396, 348, 'ppm')) + ar('505,344 505,378', 'var(--ink-2)', '', 2) + D.box(420, 380, 170, 40, 'Residues ashore', '', 'rs') +
+      `<line x1="20" y1="392" x2="48" y2="392" stroke="${WAT}" stroke-width="2.4"/>` + D.t(56, 396, 'EGR water', 'bs', 'start') +
+      `<line x1="20" y1="414" x2="48" y2="414" stroke="${AMB}" stroke-width="2.4"/>` + D.t(56, 418, 'NaOH', 'bs', 'start');
+    return ETO.fig({ id: 'egw', title: 'EGR water handling (WHS 3, compliant fuel) – circulation, NaOH dosing and bleed-off (simplified)', w: 860, h: 432, minw: 680, svg: s,
+      keys: {
+        wp: ['Pre-spray', 'First stage of the combined cooling and cleaning of the recirculated gas, using recirculated water (Everllence).'],
+        wu: ['EGR unit', 'The cooler spray cools and cleans the gas; the water drains from the unit to the receiving tank (Everllence).'],
+        rt: ['Receiving tank', 'Collects the water from the EGR unit. The RTU – small tank, circulation pump, filter and NaOH pump – sits on the engine below the EGR unit. Fresh water is also supplied directly to the process (Everllence).'],
+        cp: ['Circulation pump', 'Returns the water to the pre-spray and the EGR unit at the right pressure (Everllence).'],
+        fi: ['Filter', 'Part of the RTU, in the circulating flow (Everllence).'],
+        np: ['NaOH pump', 'Doses sodium hydroxide into the circulating water to neutralise the sulphuric acid and keep the pH acceptable (Everllence).'],
+        nt: ['NaOH tank', 'NaOH is corrosive and harmful and tends to crystallise at low temperature – the tank installation is designed for this (Everllence). MEPC.307(73) accepts NaOH as a neutralisation agent documented with a Material Safety Data Sheet (5.1).'],
+        ph: ['pH measurement', 'The WHS keeps the water pH and pressure right. pH sensor probes are on the recommended spare parts list (Everllence).'],
+        dt: ['EGR drain tank', 'The surplus water from combustion leaves as bleed-off water. If local rules forbid discharge, it is kept in the drain tank or a storage tank, or delivered in port (Everllence).'],
+        wt: ['Water treatment (WTS)', 'Required before discharge, with continuous monitoring and recording of oil content. A combined WTS and oily bilge water system may be used, but the two streams must not mix (Everllence).'],
+        oc: ['Oil content monitor', 'Type-approved oil content meter with a 15 ppm alarm; oil content and the alarm are continuously monitored and recorded (MEPC.307(73) 3.2.1).'],
+        ob: ['Overboard discharge', 'With compliant fuel: only en route, outside polar waters, ports, harbours and estuaries, and with oil content not over 15 ppm (MEPC.307(73) 3.2.1).'],
+        rs: ['Residues', 'Delivered ashore to reception facilities – never discharged to sea or incinerated – and recorded in the EGR record book (MEPC.307(73) 4.1–4.2).'] } }); };
+
+  // Figure 8: O2 control loop
+  const F8 = () => { const D = ETO.D;
+    const s = D.box(40, 50, 190, 54, 'O₂ in scavenge air', 'measured', 'o2') + D.box(310, 50, 200, 54, 'EGR controller', 'in ME-ECS · set point', 'ec') +
+      D.box(590, 50, 180, 54, 'Frequency converter', 'speed order', 'fc') + D.box(590, 180, 180, 54, 'EGR blower', 'gas flow', 'bw') +
+      D.box(310, 180, 200, 54, 'Recirculated gas', 'replaces part of the O₂', 'rg') + D.box(40, 180, 190, 54, 'Scavenge air receiver', 'air + gas mixed', 'sa') +
+      ar('230,77 308,77', 'var(--ink-2)', 1) + ar('510,77 588,77', 'var(--ink-2)', 1) + ar('680,104 680,178', 'var(--ink-2)', '', 1.8) +
+      ar('590,207 512,207', EXH, '', 3) + ar('310,207 232,207', EXH, '', 3) + ar('135,180 135,106', 'var(--ink-2)', 1) +
+      `<line x1="40" y1="272" x2="68" y2="272" stroke="var(--ink-2)" stroke-width="2.2" stroke-dasharray="6 4"/>` + D.t(76, 276, 'signal', 'bs', 'start') +
+      `<line x1="170" y1="272" x2="198" y2="272" stroke="var(--ink-2)" stroke-width="1.8"/>` + D.t(206, 276, 'power', 'bs', 'start') +
+      `<line x1="290" y1="272" x2="318" y2="272" stroke="${EXH}" stroke-width="3"/>` + D.t(326, 276, 'recirculated gas', 'bs', 'start');
+    return ETO.fig({ id: 'ego', title: 'EGR control loop – O₂ set point held by blower speed (principle)', w: 800, h: 296, minw: 600, svg: s,
+      keys: {
+        o2: ['O₂ measurement', 'NOx reduction follows the O₂ content of the mixed intake air and cleaned gas, so O₂ is used both to control the EGR ratio and as an Onboard Survey parameter (Everllence).'],
+        ec: ['EGR controller', 'Part of ME-ECS, which also controls the EGR valves, the blowers and part of the water handling system (RTU, supply unit, interface to the WTS) (Everllence).'],
+        fc: ['Frequency converter', 'One per blower, with a local operating panel (Everllence).'],
+        bw: ['EGR blower', 'More flow means more recirculated gas and less O₂. Blower power depends on engine load and EGR rate (Everllence).'],
+        rg: ['Recirculated gas', 'Cooled and cleaned in the EGR unit before mixing (Everllence).'],
+        sa: ['Scavenge air receiver', 'Where the O₂ is measured (Everllence).'] } }); };
+
   const S = [
     ['rules', '📏', 'Rules & limits', () =>
       `<p>MARPOL Annex VI limits the NOx a diesel engine may emit and the sulphur in the fuel it burns. To the ETO it shows up as SCR systems, scrubbers, analysers, data recorders and the records surveyors ask for. Part of the <b>Diesel Engines</b> group – see ${A('dieselbasics.html', 'Diesel Engine Basics')}.</p>` +
@@ -162,6 +290,31 @@
         'Bypass and isolating valve position feedback – a valve showing “open” when closed makes the control system misbehave.',
         'Urea tank level and temperature transmitters; trace heating where the tank can get cold.']) + GP + NOTE
     ],
+    ['egr', '♻️', 'EGR system', () =>
+      '<p>Exhaust gas recirculation (EGR) is the other main way to meet Tier III. Part of the exhaust gas is cleaned, cooled and led back to the scavenge air receiver. Part of the oxygen in the scavenge air is replaced by CO₂, which raises its heat capacity, lowers the combustion peak temperature and cuts NOx formation – almost in proportion to the share of gas recirculated (Everllence Emission Project Guide). For the ETO an EGR engine adds a large blower on a frequency converter, valves, O₂ measurement, pumps, NaOH dosing and a water treatment system with oil-content monitoring.</p>' +
+      F5() +
+      H('Modes and matching') + L([
+        '<b>Bypass matching</b>: a main string (turbocharger compressor and scavenge air cooler) and an EGR string that can take up to 40 % of the exhaust gas through the pre-spray and the EGR unit to a mixing chamber (Everllence).',
+        '<b>Turbocharger cut-out matching</b>: a main string, a cut-out string and an EGR string; in Tier III mode one turbocharger is cut out and the EGR blowers supply the gas (Everllence).',
+        '<b>EcoEGR</b>: runs with EGR all the time – Tier III rate inside a NOx ECA, Tier II rate outside – for a fuel saving of about 2.5 % in Tier II and 1.0 % in Tier III mode. A Tier II fall-back mode keeps Tier II compliance after a serious EGR failure (Everllence).',
+        'The 2026 guide’s water handling system (WHS 3) is for compliant fuel: sulphur ≤ 0.1 % in Tier III mode and ≤ 0.5 % in Tier II mode (EcoEGR) (Everllence).']) +
+      F6() +
+      H('Electrical and control') + L([
+        'ME-ECS handles the EGR control: the EGR valves, the EGR blowers and part of the water handling system – the receiving tank unit, the supply unit and the interface to the water treatment system (Everllence).',
+        'Each EGR blower (up to two) has its own frequency converter with a local operating panel. The power cable between converter and blower has special requirements for EMC compliance; the interface between the blower control and the ERCS is hardwired (Everllence). See ' + A('vfd.html', 'Variable Frequency Drives') + '.',
+        'The electrical load of an EGR system is mainly the blower and depends on engine load and EGR rate; EcoEGR uses more, and also in Tier II mode (Everllence).',
+        'Cooling: fresh water from the central cooling system (stainless steels in the EGR unit cannot take seawater). EGR cooler and scavenge air cooler as cold as possible but not below 10 °C – a 10 °C set point on the central cooler 3-way valve. An optimised system can shut off the EGR cooler water in Tier II mode; the cooling pumps then need variable-flow control by VFD or two-speed operation (Everllence).',
+        'If the emission control system fails, ME-ECS gives an alarm code and text and removes both Tier III compliance signals (Everllence).']) +
+      F8() +
+      H('Water handling and bleed-off') +
+      F7() +
+      L([
+        'The recirculated water must keep cleaning, cooling and neutralising the gas: the WHS keeps its pressure and pH right and controls the bleed-off – the surplus water formed by combustion (Everllence).',
+        'MEPC.307(73) – 2018 Guidelines for the discharge of EGR bleed-off water – apply to engines with an EGR bleed-off discharge arrangement whose EIAPP Certificate was first issued on or after 1 June 2019 (2.2).',
+        'With compliant fuel, bleed-off may go overboard only en route, outside polar waters, ports, harbours and estuaries, through a type-approved oil content meter with a 15 ppm alarm, continuously monitored and recorded, and with not more than 15 ppm oil (3.2.1). Otherwise the EGCS Guidelines discharge rules apply (3.1).',
+        'On board: the manual for the EGR bleed-off discharge system, oil content meter type-approval certificates and manuals, and the EGR record book – approved by the Administration and subject to survey (2.4, 6).',
+        'Residues from the water treatment go ashore – never overboard or into the incinerator – and are logged in the EGR record book (4.1, 4.2).']) + NOTE
+    ],
     ['egcs', '🌊', 'Scrubber / EGCS', () =>
       F4() +
       TB(['Item', 'MEPC.340(77) requirement'], [
@@ -185,7 +338,13 @@
         ['NOx out too high', 'Dosing rate, nozzle blocked, NOx sensor drift, catalyst condition (compare with history)'],
         ['Ammonia smell / slip alarm', 'Over-dosing, catalyst too cold, sensor reading low'],
         ['Emission Ratio alarm on scrubber', 'Washwater flow (pump, VFD, valves), analyser drift, sample line leak or condensation'],
-        ['pH / PAH / turbidity alarm', 'Sensor fouling or calibration first, then washwater flow and treatment']]) + GP +
+        ['pH / PAH / turbidity alarm', 'Sensor fouling or calibration first, then washwater flow and treatment'],
+        ['EGR alarm – Tier III compliance signals lost', 'The alarm code and text on the ME-ECS panel, then blower, valves and water handling'],
+        ['EGR blower trip', 'Frequency converter fault log and local panel, the converter–blower power cable, hardwired interface signals'],
+        ['O₂ not at set point', 'O₂ analyser calibration (2-point calibration gas is on the spare parts list), blower speed feedback, SOV / BTV position feedback'],
+        ['EGR water pH alarm', 'pH probes and transmitter calibration (pH 4 / pH 7), NaOH pump and NaOH supply – NaOH crystallises when cold'],
+        ['Receiving tank level alarm', 'RTU level sensor, circulation pump, drain from the EGR unit'],
+        ['15 ppm alarm on bleed-off', 'Stop overboard discharge and keep the water in the drain or storage tank (MEPC.307(73)); then the oil content meter and water treatment']]) + GP +
       H('When the scrubber fails (MEPC.1/Circ.883/Rev.1)') + L([
         'Act on an alarm as soon as possible: follow the maker’s troubleshooting checklist and remedial actions in the approved EGCS Technical Manual.',
         'Record every malfunction in the EGCS Record Book: start date and time, duration, actions taken and follow-up.',
@@ -206,6 +365,8 @@
         ['https://www.imo.org/en/mediacentre/pages/whatsnew-2254.aspx', 'IMO – New sulphur emission limits in the Mediterranean (SOx ECA from 1 May 2025, list of ECAs)'],
         ['https://www.imo.org/en/OurWork/Environment/Pages/Emission-Control-Areas-(ECAs)-designated-under-regulation-13-of-MARPOL-Annex-VI-(NOx-emission-control).aspx', 'IMO – Emission Control Areas designated under MARPOL Annex VI'],
         ['https://wwwcdn.imo.org/localresources/en/OurWork/Environment/Documents/MEPC%2083-17-Add.1%20-%20Annex%203.pdf', 'IMO MEPC.399(83) – 2025 Guidelines on Selective Catalytic Reduction (SCR) systems'],
+        ['https://man-es.com/applications/projectguides/2stroke/content/special_pg/PG_7020-0145.pdf', 'Everllence – B&W two-stroke Emission project guide 2026: chapter 3 EGR (principle, bypass / TC cut-out matching, EcoEGR, EGR unit, WHS 3, control system, blower frequency converters, installation, spare parts)'],
+        ['https://wwwcdn.imo.org/localresources/en/OurWork/Environment/Documents/Air%20pollution/MEPC.307(73).pdf', 'IMO MEPC.307(73) – 2018 Guidelines for the discharge of exhaust gas recirculation (EGR) bleed-off water'],
         ['https://wwwcdn.imo.org/localresources/en/OurWork/Environment/Documents/Air%20pollution/MEPC.340(77).pdf', 'IMO MEPC.340(77) – 2021 Guidelines for exhaust gas cleaning systems'],
         ['https://wwwcdn.imo.org/localresources/en/OurWork/Environment/Documents/Air%20pollution/MEPC.1-Circ.883-Rev.1.pdf', 'IMO MEPC.1/Circ.883/Rev.1 – Failure of a single monitoring instrument and EGCS malfunction actions']]
         .map(([u, t]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a></li>`).join('') +
@@ -214,8 +375,8 @@
   ];
   ETO.page({
     title: 'Emission Control – Electrical Side (Guide)', icon: '🌫️', accent: '#92400e',
-    subtitle: 'MARPOL Annex VI NOx Tiers and sulphur limits, SCR dosing and control, scrubber monitoring and data recording – with fault checks for ETOs.',
-    refs: ['MARPOL Annex VI', 'IMO SCR Guidelines (MEPC.399(83))', 'IMO EGCS Guidelines (MEPC.340(77))'],
+    subtitle: 'MARPOL Annex VI NOx Tiers and sulphur limits, SCR dosing and control, EGR blowers and bleed-off water, scrubber monitoring and data recording – with fault checks for ETOs.',
+    refs: ['MARPOL Annex VI', 'IMO SCR Guidelines (MEPC.399(83))', 'IMO EGR bleed-off Guidelines (MEPC.307(73))', 'IMO EGCS Guidelines (MEPC.340(77))'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });
 })();
