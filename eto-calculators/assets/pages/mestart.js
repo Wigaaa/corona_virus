@@ -32,7 +32,7 @@
     return ETO.fig({ id: 'msa2', title: 'Starting air system – compressors to cylinder starting valves (typical)', w: 800, h: 336, minw: 640, svg: s,
       keys: {
         cp: ['Air compressors', 'Electric-motor driven; started and stopped automatically by receiver pressure. Discharge pipes lead directly to the receivers (Canada Marine Machinery Regs Sch. XI item 3).'],
-        rc: ['Starting air receivers', 'Store air for starting. Class rules set how many consecutive starts they must give without refilling – check your class rules.'],
+        rc: ['Starting air receivers', 'Store air for starting – working pressure 30 bar on Everllence two-stroke engines, two receivers sized for 12 starts (reversible engine) or 6 (non-reversible) (Everllence project guide 13.02). Class rules set the minimum number of starts – check your class rules.'],
         ps: ['Starting air pressure', 'IACS UR M35: “Starting air pressure before main shut-off valve” – remote indication and low alarm. The low alarm must still leave enough air for further starts (UK reg. 72(2)(j)).'],
         mv: ['Main starting valve', 'Shut-off valve between receivers and the engine’s starting air manifold; opened only during a start.'],
         sv: ['Cylinder starting valves', 'Admit air to each cylinder in firing order. ME-C engines: one solenoid valve per cylinder, controlled by the CCUs; the starting valve is opened by control air and closed by a spring (Everllence). MC engines: opened by control air from a starting air distributor (MAN). Protection against backfire / explosion in the starting air pipes is required (Canada Sch. XI item 2).'],
@@ -124,8 +124,23 @@
         'UK reg. 72(2)(i)–(j) (SOLAS-based): the number of automatic and consecutive failed start attempts shall be limited to keep enough air pressure for further attempts under local control; an alarm on the bridge and in the machinery space shall indicate low starting air pressure at a level that still permits starting.',
         'Canadian Marine Machinery Regs Sch. VIII Div. III: means to keep the starting air pressure at the level required to start the engine; limited consecutive automatic attempts; audible low-starting-air alarm.',
         'Canada Sch. XI: protection against backfiring and internal explosion in starting air pipes where necessary; compressor discharge pipes lead directly to the receivers and engine starting pipes are separate from them; means to keep oil out and to drain the system.',
-        'Capacity: class rules set how many consecutive starts the receivers must give without refilling and how fast the compressors must refill them – commonly quoted as 12 starts alternating ahead / astern for a reversible engine, 6 for a non-reversible one, refilled within one hour (Marine Insight; check your class rules).',
+        'Pressures on an Everllence two-stroke engine (project guide 13.01–13.02): starting air <b>30 bar</b> from the compressors to the receivers and the engine inlet; a reduction station gives filtered <b>control air at 7 bar</b> (± 10 %) for the exhaust valve air springs; a reduction valve gives about 7 bar for turbocharger cleaning and the fuel valve testing unit. Smaller and four-stroke engines can use other pressures – see ' + A('aircomp.html', 'Air Compressors') + '.',
+        'Capacity: class rules set how many consecutive starts the receivers must give without refilling and how fast the compressors must refill them. Everllence sizes compressors and receivers for 12 starts on a reversible engine and 6 on a non-reversible one (project guide 13.02); refilling within one hour is commonly quoted (Marine Insight; check your class rules).',
         'ME-C engines: one solenoid valve per cylinder, controlled by the CCUs; slow turning before start is a programme in the control system (Everllence). MC engines: a mechanical starting air distributor (MAN). ME-B engines keep the mechanical starting air distributor of the MC-C (Everllence ME-B description).']) + NOTE
+    ],
+    ['prestart', '✅', 'Before start – pre-start checks', () =>
+      '<p>Before a large engine is started, its auxiliaries must already be running and warm. Most of these are electrical systems the ETO looks after. The table lists what the engine maker asks for and what the ETO can check. It is a checklist, not a fixed order – follow the engine maker’s instruction manual and the ship’s SMS.</p>' +
+      TB(['Item', 'What the maker asks for', 'ETO check'], [
+        ['Jacket cooling water preheated', 'Outlet temperature as high as possible but not above 80 °C; if below 50 °C, raise it to at least 50 °C before start-up. Preheating prevents corrosive attack on the liners at start and uneven thermal expansion and leaks. Load-up after start depends on the water temperature (Everllence 12.01).', 'Preheater (steam, thermal oil or electrical) and its pump or the jacket water pump, temperature control, heater contactor and insulation, temperature reading'],
+        ['Fuel oil circulating', 'At standstill the circulating pump keeps heated heavy fuel flowing through the engine – the fuel pumps stay heated and the fuel valves de-aerated. About 7–8 bar at the engine, 10 bar at the circulating pump (Everllence 7.01).', 'Supply and circulating pumps running, duty / standby change-over, heater and viscosity control'],
+        ['Lube oil pressure', 'Main bearing lube oil pump running and pressure normal – a start interlock (Canada Sch. VIII).', 'Pump running, pressure transmitter / switch, standby pump auto-start'],
+        ['Hydraulic pressure (ME-C)', 'With engine-driven HPS pumps, electric start-up pumps give the start-up pressure (Everllence 8.02).', 'Start-up pump motors and starters, HPS pressure on the MOP'],
+        ['Cylinder pre-lubrication', 'The Alpha lubricator can pre-lubricate the cylinders before start (Everllence 9.02).', 'Lubricator supply and control, pre-lubrication done'],
+        ['Starting and control air', 'Starting air 30 bar in the receivers; control air 7 bar (Everllence 13.01).', 'Receiver pressure, compressors in auto, low starting air alarm'],
+        ['Auxiliary blowers', 'Running before start to give scavenge air pressure (MAN).', 'Blowers in auto, both motors available'],
+        ['Turning gear', 'Disengaged – a blocking device prevents starting while it is engaged (Everllence).', 'Interlock switch and indication'],
+        ['Slow turning', 'A programme in the engine control system turns the engine slowly on air before the start (Everllence ME-C).', 'Slow turning completes without alarm']]) +
+      '<p class="muted">Values from the Everllence G60ME-C10.5 project guide (sections 7.01, 8.02, 9.02, 12.01, 13.01–13.03). Other makers and engine types differ – the engine maker’s instruction manual governs.</p>' + NOTE
     ],
     ['blowers', '🌀', 'Auxiliary blowers', () =>
       F3() +
@@ -177,7 +192,8 @@
         A('mesensors.html', 'Engine Sensors & Instrumentation') + ' – pressure switches and transmitters.']) + NOTE
     ],
     ['sources', '📚', 'Sources & further reading', () => '<p>Public sources used to check the facts in this guide. Links open the publisher’s own page in a new tab; pages can move or change. The engine maker’s manuals and class rules always come first.</p><ol class="srcs">' +
-      [['https://man-es.com/applications/projectguides/2stroke/content/199012084.pdf', 'Everllence – ME-B Mark 9 Engine description (project guide 1.06): mechanical starting air distributor, reversing'],
+      [['https://www.everllence.com/applications/projectguides/2stroke/content/printed/G60ME-C10_5.pdf', 'Everllence – G60ME-C10.5 project guide (2026): 7.01 fuel oil circulation, 8.02 HPS, 9.02 cylinder pre-lubrication, 12.01 jacket water preheating, 13.01–13.03 starting and control air (30 bar / 7 bar)'],
+        ['https://man-es.com/applications/projectguides/2stroke/content/199012084.pdf', 'Everllence – ME-B Mark 9 Engine description (project guide 1.06): mechanical starting air distributor, reversing'],
         ['https://www.legislation.gov.uk/uksi/1998/2514/regulation/72', 'UK Merchant Shipping (Passenger Ship Construction) Regulations 1998, reg. 72 – limited start attempts, low starting air alarm'],
         ['https://laws-lois.justice.gc.ca/eng/regulations/SOR-90-264/FullText.html', 'Canada Marine Machinery Regulations (SOR/90-264) – Sch. VIII (interlocks, standby pumps, starting air) and Sch. XI (compressed air)'],
         ['https://turkloydu.org/pdf-files/turk-loydu-kurallari/Requirements/TL-R-M-JAN%202023.pdf', 'Türk Loydu Requirements M (Jan 2023) – TL-R M35, numbered as IACS UR M35 (standby pump auto-start, starting air pressure alarm)'],
