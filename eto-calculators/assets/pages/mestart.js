@@ -35,7 +35,7 @@
         rc: ['Starting air receivers', 'Store air for starting. Class rules set how many consecutive starts they must give without refilling – check your class rules.'],
         ps: ['Starting air pressure', 'IACS UR M35: “Starting air pressure before main shut-off valve” – remote indication and low alarm. The low alarm must still leave enough air for further starts (UK reg. 72(2)(j)).'],
         mv: ['Main starting valve', 'Shut-off valve between receivers and the engine’s starting air manifold; opened only during a start.'],
-        sv: ['Cylinder starting valves', 'Admit air to each cylinder in firing order. ME engines: one solenoid valve per cylinder, controlled by the CCUs; the starting valve is opened by control air and closed by a spring (Everllence). MC engines: opened by control air from a starting air distributor (MAN). Protection against backfire / explosion in the starting air pipes is required (Canada Sch. XI item 2).'],
+        sv: ['Cylinder starting valves', 'Admit air to each cylinder in firing order. ME-C engines: one solenoid valve per cylinder, controlled by the CCUs; the starting valve is opened by control air and closed by a spring (Everllence). MC engines: opened by control air from a starting air distributor (MAN). Protection against backfire / explosion in the starting air pipes is required (Canada Sch. XI item 2).'],
         cs: ['Control system', 'Checks the interlocks, opens the main starting valve and times the cylinder valves. On ME engines a slow-turning programme runs before the start (Everllence).'] } }); };
 
   // ---------- Figure 2: start interlocks chain (stepper) ----------
@@ -125,7 +125,7 @@
         'Canadian Marine Machinery Regs Sch. VIII Div. III: means to keep the starting air pressure at the level required to start the engine; limited consecutive automatic attempts; audible low-starting-air alarm.',
         'Canada Sch. XI: protection against backfiring and internal explosion in starting air pipes where necessary; compressor discharge pipes lead directly to the receivers and engine starting pipes are separate from them; means to keep oil out and to drain the system.',
         'Capacity: class rules set how many consecutive starts the receivers must give without refilling and how fast the compressors must refill them – commonly quoted as 12 starts alternating ahead / astern for a reversible engine, 6 for a non-reversible one, refilled within one hour (Marine Insight; check your class rules).',
-        'ME engines: one solenoid valve per cylinder, controlled by the CCUs; slow turning before start is a programme in the control system (Everllence). MC engines: a mechanical starting air distributor (MAN).']) + NOTE
+        'ME-C engines: one solenoid valve per cylinder, controlled by the CCUs; slow turning before start is a programme in the control system (Everllence). MC engines: a mechanical starting air distributor (MAN). ME-B engines keep the mechanical starting air distributor of the MC-C (Everllence ME-B description).']) + NOTE
     ],
     ['blowers', '🌀', 'Auxiliary blowers', () =>
       F3() +
@@ -177,7 +177,8 @@
         A('mesensors.html', 'Engine Sensors & Instrumentation') + ' – pressure switches and transmitters.']) + NOTE
     ],
     ['sources', '📚', 'Sources & further reading', () => '<p>Public sources used to check the facts in this guide. Links open the publisher’s own page in a new tab; pages can move or change. The engine maker’s manuals and class rules always come first.</p><ol class="srcs">' +
-      [['https://www.legislation.gov.uk/uksi/1998/2514/regulation/72', 'UK Merchant Shipping (Passenger Ship Construction) Regulations 1998, reg. 72 – limited start attempts, low starting air alarm'],
+      [['https://man-es.com/applications/projectguides/2stroke/content/199012084.pdf', 'Everllence – ME-B Mark 9 Engine description (project guide 1.06): mechanical starting air distributor, reversing'],
+        ['https://www.legislation.gov.uk/uksi/1998/2514/regulation/72', 'UK Merchant Shipping (Passenger Ship Construction) Regulations 1998, reg. 72 – limited start attempts, low starting air alarm'],
         ['https://laws-lois.justice.gc.ca/eng/regulations/SOR-90-264/FullText.html', 'Canada Marine Machinery Regulations (SOR/90-264) – Sch. VIII (interlocks, standby pumps, starting air) and Sch. XI (compressed air)'],
         ['https://turkloydu.org/pdf-files/turk-loydu-kurallari/Requirements/TL-R-M-JAN%202023.pdf', 'Türk Loydu Requirements M (Jan 2023) – TL-R M35, numbered as IACS UR M35 (standby pump auto-start, starting air pressure alarm)'],
         ['https://www.everllence.com/applications/projectguides/2stroke/content/199229680.pdf', 'Everllence – General engine description (turning gear blocking device, auxiliary blowers, starting air valves)'],

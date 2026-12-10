@@ -137,7 +137,7 @@
         'Pulse frequency f = number of teeth × rpm ÷ 60, so rpm = f × 60 ÷ teeth (derived).',
         'Woodward: gap 0.25–1.02 mm at the closest point; output falls as the gap grows; most Woodward controls need at least 1.5 V AC at the lowest speed; the gear must be magnetic.',
         'Engines normally have more than one pickup – the governor, the safety system (overspeed) and the tachometer may each use their own.',
-        'Electronically controlled (camshaft-less) engines need the crank position, not only the speed, to time injection and exhaust valves. MAN ME engines use a tacho system with two redundant sets of angle encoders / sensors (A and B) – MAN training material.',
+        'Electronically controlled engines need the crank position, not only the speed, to time injection and exhaust valves. MAN ME engines use a tacho system with two redundant sets of angle encoders / sensors (A and B) – MAN training material.',
         'Direction of rotation comes from two pickups whose pulses are shifted (which one comes first) – used for the wrong-way alarm.',
         'Turbocharger speed is measured with its own sensor on the turbocharger.']) + GP.replace('this list', 'the last four points of this list') + NOTE
     ],

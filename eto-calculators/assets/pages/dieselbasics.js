@@ -72,7 +72,7 @@
         { t: 'Exhaust', d: 'On the way down the exhaust valve opens before the ports are uncovered, so the pressure drops; then the ports open and scavenging starts again.', show: ['d'] }],
       keys: {
         sp: ['Scavenge air ports', 'Ports in the bottom of the cylinder liner, uncovered when the piston is at the bottom (MAN).'],
-        ev: ['Exhaust valve', 'One valve in the middle of the cylinder cover. On electronically controlled engines its timing is set by the control system, not a camshaft.'],
+        ev: ['Exhaust valve', 'One valve in the middle of the cylinder cover. On fully electronic engines (e.g. MAN ME-C) its timing is set by the control system, not a camshaft; the MAN ME-B still opens it from a camshaft (Everllence).'],
         in: ['Fuel valves', 'Inject fuel into the hot compressed air.'],
         pi: ['Piston & piston rod', 'The piston is fixed to a piston rod that moves straight up and down with it.'],
         ch: ['Crosshead', 'Joins the piston rod to the connecting rod (not drawn) and runs in guides that take the sideways force, so the piston does not press on the liner. It allows a long stroke – low speed, direct drive to the propeller.'] } }); };
@@ -208,7 +208,8 @@
         ['https://www.wartsila.com/encyclopedia/term/trunk-piston-engine', 'Wärtsilä Encyclopedia – Trunk piston engine'],
         ['https://www.wartsila.com/encyclopedia/term/turbocharger', 'Wärtsilä Encyclopedia – Turbocharger'],
         ['https://www.manualslib.com/manual/1228139/Wartsila-31.html?page=83', 'Wärtsilä 31 Product Guide – starting air, nominal 30 bar (copy on ManualsLib)'],
-        ['https://www.academia.edu/35674638/MAN_B_and_W_S90ME_C8_TII_Project_Guide_Electronically_Controlled_Two_stroke_Engines', 'MAN B&W S90ME-C8 Project Guide – auxiliary blowers (copy on Academia)']]
+        ['https://www.academia.edu/35674638/MAN_B_and_W_S90ME_C8_TII_Project_Guide_Electronically_Controlled_Two_stroke_Engines', 'MAN B&W S90ME-C8 Project Guide – auxiliary blowers (copy on Academia)'],
+        ['https://man-es.com/applications/projectguides/2stroke/content/199012084.pdf', 'Everllence – ME-B Mark 9 Engine description (project guide 1.06): camshaft for the exhaust valves, starting air distributor, reversing']]
         .map(([u, t]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a></li>`).join('') + '</ol>'
     ]
   ];

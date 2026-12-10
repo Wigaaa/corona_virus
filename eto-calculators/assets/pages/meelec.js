@@ -4,7 +4,7 @@
   const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
-  const NOTE = '<p>General guidance for ETOs, using the MAN B&W / Everllence ME engine as the worked example. Unit names, pressures and procedures differ between makers and engine generations – the engine maker’s manuals and the ship’s safety management system always govern.</p>';
+  const NOTE = '<p>General guidance for ETOs, using the MAN B&W / Everllence ME-C engine as the worked example (“ME engine” on this page means ME-C; the ME-B is different – see the table in the first section). Unit names, pressures and procedures differ between makers and engine generations – the engine maker’s manuals and the ship’s safety management system always govern.</p>';
   const GP = '<p class="muted"><b>General practice:</b> the points in this list are common practice, not taken from one rule or maker’s manual – your system’s manuals govern.</p>';
   const RED = '#dc2626', GRN = '#16a34a', HY = '#7c3aed', FU = '#d97706';
   const box = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="color-mix(in srgb,${c} 12%,var(--card))" stroke="${c}"/>`;
@@ -14,7 +14,7 @@
 
   // ---------- Figure 1: camshaft vs electronic ----------
   const F1 = () => { const D = ETO.D;
-    const s = D.t(200, 26, 'Camshaft engine (e.g. MC)', 'lb') + D.t(600, 26, 'Electronic engine (e.g. ME)', 'lb') +
+    const s = D.t(200, 26, 'Camshaft engine (e.g. MC)', 'lb') + D.t(600, 26, 'Electronic engine (e.g. ME-C)', 'lb') +
       `<line x1="400" y1="12" x2="400" y2="340" stroke="var(--ink-2)" stroke-dasharray="3 5" opacity=".5"/>` +
       // left
       D.box(40, 290, 120, 44, 'Crankshaft', '', 'k1') + ar('100,290 100,262') +
@@ -36,10 +36,10 @@
       `<line x1="430" y1="72" x2="458" y2="72" stroke="var(--ink-2)" stroke-width="2.4" stroke-dasharray="6 4"/>` + D.t(464, 76, 'signal', 'bs', 'start');
     return ETO.fig({ id: 'mec', title: 'Camshaft engine vs. electronically controlled engine', w: 800, h: 346, minw: 640, svg: s,
       keys: {
-        k1: ['Crankshaft', 'On a camshaft engine it drives everything that sets the timing.'], k2: ['Chain drive', 'Turns the camshaft at engine speed (two-stroke). Omitted on the ME engine (MAN).'],
+        k1: ['Crankshaft', 'On a camshaft engine it drives everything that sets the timing.'], k2: ['Chain drive', 'Turns the camshaft at engine speed (two-stroke). Omitted on the ME-C engine (MAN). The ME-B keeps a chain-driven camshaft for the exhaust valves (Everllence).'],
         k3: ['Camshaft', 'Fixed cam shapes set when fuel is injected and when the exhaust valve opens. “A mechanical cam is fixed once made” (MAN).'],
-        k4: ['Fuel injection pump', 'Cam-driven; its pressure rises with speed. Omitted on the ME engine.'], k5: ['Exhaust valve actuator', 'Cam-driven on the MC engine.'],
-        k6: ['Governor', 'Moves the fuel pump index via the regulating shaft. On the ME engine the governor function is in the engine control system.'],
+        k4: ['Fuel injection pump', 'Cam-driven; its pressure rises with speed. Omitted on ME-C and ME-B engines – a hydraulic fuel booster replaces it (Everllence).'], k5: ['Exhaust valve actuator', 'Cam-driven on the MC engine – and still on the ME-B, where a timing piston and control valve set the closing time (Everllence).'],
+        k6: ['Governor', 'Moves the fuel pump index via the regulating shaft. On ME-C and ME-B engines the governor function is in the engine control system (Everllence).'],
         r1: ['Tacho system', 'Crankshaft position sensors tell the controllers the exact crank angle – this replaces the camshaft as the timing reference.'],
         r2: ['Engine control system', 'Computers decide injection timing, pressure and profile, exhaust valve timing, start and reversing, governor function and cylinder lubrication (MAN / Everllence).'],
         r3: ['Hydraulic power supply', 'Pressurises filtered lube oil for the actuators – about 300 bar on current engines (Everllence).'],
@@ -139,16 +139,17 @@
     ['why', '🖥️', 'Camshaft vs. electronic', () =>
       `<p>Until about 2000 marine engines were mechanically controlled: a camshaft set the timing of fuel injection and exhaust valve opening. Today most new engines are electronically controlled (MAN Basic principles of ship propulsion). For the ETO this means the engine now depends on computers, networks, sensors, solenoid and proportional valves and electric pumps. Part of the <b>Diesel Engines</b> group – see ${A('dieselbasics.html', 'Diesel Engine Basics')} first.</p>` +
       F1() +
-      TB(['Function', 'Camshaft engine (MC)', 'Electronic engine (ME)'], [
-        ['Fuel injection', 'Cam-driven fuel pump; pressure depends on speed', 'Hydraulic fuel booster with FIVA / ELFI valve; pressure decoupled from speed'],
-        ['Exhaust valve', 'Cam-driven actuator', 'Hydraulic actuator with FIVA / ELVA valve; timing variable'],
-        ['Starting air', 'Starting air distributor', 'One solenoid valve per cylinder, timed by the CCU'],
-        ['Reversing', 'Cam / distributor change-over', 'Electronic – the control system changes the timing of injection, exhaust valve and starting valves'],
-        ['Governor', 'Separate governor and regulating shaft', 'Function inside the engine control system'],
-        ['Cylinder lubrication', 'Mechanical lubricator', 'Alpha lubricator controlled by the CCU from tacho signal and fuel index']]) +
-      '<p class="muted">From the MAN paper “ME Engines – the New Generation of Diesel Engines” and the Everllence ME engine description (sections 1.06, 9.02).</p>' +
+      TB(['Function', 'Camshaft engine (MC)', 'Electronic engine (ME-C)', 'Part-electronic engine (ME-B)'], [
+        ['Fuel injection', 'Cam-driven fuel pump; pressure depends on speed', 'Hydraulic fuel booster with FIVA / ELFI valve; pressure decoupled from speed', 'Hydraulic fuel booster with ELFI valve; one HCU per two cylinders'],
+        ['Exhaust valve', 'Cam-driven actuator', 'Hydraulic actuator with FIVA / ELVA valve; timing variable', 'Cam-driven piston actuator; closing time controlled'],
+        ['Starting air', 'Starting air distributor', 'One solenoid valve per cylinder, timed by the CCU', 'Mechanical starting air distributor (as MC-C)'],
+        ['Reversing', 'Cam / distributor change-over', 'Electronic – the control system changes the timing of injection, exhaust valve and starting valves', 'Starting air distributor gives the new firing order and the fuel injection is timed to suit; the exhaust valve gear is not reversed'],
+        ['Governor', 'Separate governor and regulating shaft', 'Function inside the engine control system', 'Function inside the engine control system'],
+        ['Cylinder lubrication', 'Mechanical lubricator', 'Alpha lubricator controlled by the CCU from tacho signal and fuel index', 'Alpha lubricators on the HCU, controlled by the engine control system']]) +
+      '<p class="muted">From the MAN paper “ME Engines – the New Generation of Diesel Engines”, the Everllence ME-C engine description (sections 1.06, 9.02) and the Everllence ME-B Mark 9 engine description (1.06).</p>' +
       L([
-        'Parts omitted on the ME engine: chain drive, camshaft with cams, roller guides, fuel injection pumps, exhaust valve actuators (cam type), starting air distributor, governor, regulating shaft, mechanical cylinder lubricator (MAN).',
+        'Parts omitted on the ME-C engine: chain drive, camshaft with cams, roller guides, fuel injection pumps, exhaust valve actuators (cam type), starting air distributor, governor, regulating shaft, mechanical cylinder lubricator (MAN).',
+        'The ME-B is only partly camshaft-less: a light camshaft driven by a chain drive works the exhaust valves, and a mechanical starting air distributor (the same as on MC-C engines) times the starting air. Fuel injection, governor and cylinder lubrication are electronic; the HPS is electrically driven (two motor-driven pumps at 300 bar) and one HCU serves two cylinders (Everllence ME-B description).',
         'Replaced by: hydraulic power supply (HPS), hydraulic cylinder units (HCU), the engine control system (ECS) and a crankshaft position sensing system (MAN).',
         'Why: injection timing, pressure and profile and exhaust valve timing can be optimised while running; the injection pressure is decoupled from engine speed, so it can stay high over the whole load range (MAN Basic principles).',
         'Other makers do it differently – WinGD X engines use an electronically controlled common-rail system with fuel and servo-oil rails, controlled by the UNIC system (WinGD).']) + NOTE
@@ -204,6 +205,7 @@
     ],
     ['sources', '📚', 'Sources & further reading', () => '<p>Public sources used to check the facts in this guide. Links open the publisher’s own page in a new tab; pages can move or change. The engine maker’s manuals always come first.</p><ol class="srcs">' +
       [['https://www.everllence.com/applications/projectguides/2stroke/content/199078711.pdf', 'Everllence – ME Engine description, General (project guide 1.06, 70-50ME-C8): HPS ≈ 300 bar, HCU, FIVA / ELFI / ELVA, valves, reversing'],
+        ['https://man-es.com/applications/projectguides/2stroke/content/199012084.pdf', 'Everllence – ME-B Mark 9 Engine description (project guide 1.06): camshaft and chain drive for the exhaust valves, starting air distributor, one HCU per two cylinders, reversing'],
         ['https://man-es.com/applications/projectguides/2stroke/content/199155030.pdf', 'Everllence – 5.16 Components for engine control system (EICU, MOP-A / B, EMS PC, network)'],
         ['https://www.man-es.com/applications/projectguides/2stroke/content/199134790.pdf', 'Everllence – 16.00 Dual-fuel engine control system (ME-ECS functions, multi-purpose controllers)'],
         ['https://www.man-es.com/applications/projectguides/2stroke/content/1983889015.pdf', 'MAN Energy Solutions – 9.02 Alpha cylinder lubrication system (CCU control)'],

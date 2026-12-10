@@ -84,7 +84,7 @@
         { t: 'Running ahead', d: 'The governor / engine control takes over and follows the lever (speed set point).', live: ['s0', 'sa0', 's1', 'sa1', 's2', 'sa2', 's3'] },
         { t: 'Astern order', d: 'With a fixed-pitch propeller the engine must be stopped and reversed to go astern (MAN). The lever goes astern; fuel is cut.', live: ['s3', 'sa3', 'r0'] },
         { t: 'Speed falls', d: 'The engine coasts down – the ship’s way keeps the propeller turning, so this can take time.', live: ['r0', 'ra0', 'r1'] },
-        { t: 'Reverse', d: 'The engine is reversed: on camshaft engines the fuel and starting-air timing are shifted; MAN’s electronically controlled engines mirror the valve timing for astern. Starting air admitted for the new direction brakes the engine.', live: ['r1', 'ra1', 'r2'] },
+        { t: 'Reverse', d: 'The engine is reversed: on camshaft engines the fuel and starting-air timing are shifted; MAN’s ME-C engines change the injection, exhaust valve and starting valve timing electronically; on the ME-B the starting air distributor gives the new order and the injection is timed to suit – its exhaust valve gear is not reversed (Everllence). Starting air admitted for the new direction brakes the engine.', live: ['r1', 'ra1', 'r2'] },
         { t: 'Running astern', d: 'Fuel is admitted in the astern direction. A wrong-way alarm (engine turning opposite to the telegraph order) is a common feature of the control system.', live: ['r2', 'ra2', 'r3'] }],
       keys: {
         s0: ['Start order', 'Given from the station in control. Blocked until the start permissives are met.'],
@@ -93,7 +93,7 @@
         s3: ['Running', 'The governor / engine control holds the speed set by the lever.'],
         r0: ['Astern order', 'Lever or telegraph to astern while running ahead: fuel cut.'],
         r1: ['Speed falls', 'The engine coasts down; the ship’s way keeps the propeller turning.'],
-        r2: ['Reverse', 'Timing changed for astern (mirrored electronically on ME engines); starting air for the new direction brakes the engine.'],
+        r2: ['Reverse', 'Timing changed for astern (changed electronically on ME-C engines); starting air for the new direction brakes the engine.'],
         r3: ['Running astern', 'Fuel admitted in the astern direction; wrong-way alarm if rotation and order disagree.'] } }); };
 
   // ---------- Figure 4: barred speed range chart ----------
@@ -183,7 +183,8 @@
       [['https://www.legislation.gov.uk/uksi/1998/2514/regulation/72', 'UK Merchant Shipping (Passenger Ship Construction: Ships of Classes I, II and II(A)) Regulations 1998, reg. 72 – machinery controls (UK text of the SOLAS II-1 bridge-control rules)'],
         ['https://www.man-es.com/docs/default-source/document-sync/basic-principles-of-ship-propulsion-eng.pdf', 'MAN Energy Solutions (now Everllence) – Basic principles of ship propulsion: reversing with an FP propeller, barred speed range passage, CPP'],
         ['https://www.dnv.com/news/2018/increased-risk-of-shaft-fatigue-due-to-long-time-for-passing-barred-speed-range-bsr--126545/', 'DNV – Increased risk of shaft fatigue due to long time for passing barred speed range (BSR), 2018'],
-        ['https://en.wikipedia.org/wiki/Air-start_system', 'Wikipedia – Air-start system (general description)']]
+        ['https://en.wikipedia.org/wiki/Air-start_system', 'Wikipedia – Air-start system (general description)'],
+        ['https://man-es.com/applications/projectguides/2stroke/content/199012084.pdf', 'Everllence – ME-B Mark 9 Engine description (project guide 1.06): camshaft for the exhaust valves, starting air distributor, reversing']]
         .map(([u, t]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a></li>`).join('') + '</ol>'
     ]
   ];
