@@ -50,6 +50,7 @@
     { f: 'dieselbasics.html', n: 'Diesel Engine Basics (Guide)', i: '🛢️', c: '#92400e', lvl: 3, d: 'Two-stroke & four-stroke cycles, main parts, turbocharger & charge air, the supporting systems and their electrical consumers, where the ETO fits' },
     { f: 'meremote.html', n: 'Main Engine Remote Control (Guide)', i: '🎛️', c: '#92400e', lvl: 3, d: 'Bridge, ECR & local control, command transfer, telegraph & lever, start & reverse sequence, speed control & barred speed range, faults & tests' },
     { f: 'mesafety.html', n: 'Engine Safety & Alarm System (Guide)', i: '🚨', c: '#92400e', lvl: 3, d: 'Alarm vs safety system, shutdowns & slowdowns (IACS UR M35), overspeed, fail-safe wiring & line monitoring, bridge override, testing & faults' },
+    { f: 'mesensors.html', n: 'Engine Sensors & Instrumentation (Guide)', i: '🌡️', c: '#92400e', lvl: 3, d: 'Sensor location map, Pt100 2/3/4-wire, exhaust thermocouples & compensating cable, pressure & level, speed pickups & crank position, checks & calibration' },
     { f: 'dieselgen.html', n: 'Diesel Generators (Guide)', i: '🛢️', c: '#ea580c', lvl: 3, d: 'Engine control & governor, alternator & AVR, synchronising & load sharing, protection, emergency generator, maintenance & troubleshooting' },
     { f: 'shaftgen.html', n: 'Shaft Generators (Guide)', i: '⚙️', c: '#be123c', lvl: 3, d: 'Main-engine-driven generators: fixed-ratio vs converter systems, PTO / PTI / PTH, operation, protection and faults' },
     { f: 'switchboards.html', n: 'Main & Emergency Switchboards (Guide)', i: '🔌', c: '#475569', lvl: 3, d: 'Main & emergency switchboards, breakers & interlocks, ESB changeover, distribution, protection & IMD, shore connection, troubleshooting' },
@@ -136,7 +137,7 @@
   };
 
   // page type: knowledge guides vs calculators (badge + home filter)
-  const GUIDES = ['mesafety', 'meremote', 'dieselbasics', 'waps', 'dcbasics', 'acbasics', 'threephase', 'pfbasics', 'magbasics', 'elecbasics', 'earthbasics', 'protbasics', 'pmsguide', 'cablefault', 'emergency', 'condition', 'earthfault', 'iasplc', 'energyeff', 'shaftgen', 'cathodic', 'upsguide', 'liion', 'trafoguide', 'motorguide', 'hvsystems', 'protrelays', 'starters', 'hybrid', 'steering', 'deckmach', 'wtdoors', 'cyber', 'gmdss', 'shipnet', 'gyro', 'gnss', 'speedlog', 'anemometer', 'echosounder', 'radar', 'ecdis', 'ais', 'autopilot', 'bnwas', 'bam', 'vdr', 'navlights', 'lightingguide', 'rawwater', 'jetting', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'owsguide', 'bwms', 'dpsystem', 'thrusterguide', 'thrustertunnel', 'thrusterazimuth', 'thrusterpod', 'thrustervsp', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'firedet', 'gapa', 'pumps', 'craneguide', 'chiller', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'instruments', 'metertricks', 'workshop', 'handover', 'drawings', 'survey', 'interview', 'glossary'];
+  const GUIDES = ['mesensors', 'mesafety', 'meremote', 'dieselbasics', 'waps', 'dcbasics', 'acbasics', 'threephase', 'pfbasics', 'magbasics', 'elecbasics', 'earthbasics', 'protbasics', 'pmsguide', 'cablefault', 'emergency', 'condition', 'earthfault', 'iasplc', 'energyeff', 'shaftgen', 'cathodic', 'upsguide', 'liion', 'trafoguide', 'motorguide', 'hvsystems', 'protrelays', 'starters', 'hybrid', 'steering', 'deckmach', 'wtdoors', 'cyber', 'gmdss', 'shipnet', 'gyro', 'gnss', 'speedlog', 'anemometer', 'echosounder', 'radar', 'ecdis', 'ais', 'autopilot', 'bnwas', 'bam', 'vdr', 'navlights', 'lightingguide', 'rawwater', 'jetting', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'owsguide', 'bwms', 'dpsystem', 'thrusterguide', 'thrustertunnel', 'thrusterazimuth', 'thrusterpod', 'thrustervsp', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'firedet', 'gapa', 'pumps', 'craneguide', 'chiller', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'instruments', 'metertricks', 'workshop', 'handover', 'drawings', 'survey', 'interview', 'glossary'];
   PAGES.forEach(p => { p.t = GUIDES.includes(p.f.slice(0, -5)) ? 'guide' : 'calc'; });
 
   // home layout: 'A' = two sections (Calculators | Guides) with groups (chosen); 'B' = 8 levels
@@ -151,7 +152,7 @@
     ['calc', 'G', 'Maths & Conversions', 'Unit converters, maths, geometry & tanks, circuit theory, mechanical / thermal', '#db2777', 'unitsmech unitselec mathbasic geometry circuits mechthermal'],
     ['guide', '0', 'Electrical Fundamentals', 'Start here: DC circuits, AC fundamentals, three-phase, power & PF, magnetism & machines, electronics, earthing, protection, glossary, test instruments, meter tricks, electrical drawings & symbols – the basics before marine systems', '#2563eb', 'dcbasics acbasics threephase pfbasics magbasics elecbasics earthbasics protbasics glossary instruments metertricks drawings'],
     ['guide', '1', 'Power, Electrical & Automation', 'PMS, IAS & PLCs, generators, shaft generators, MSB & ESB, transformers, motors, HV systems, protection relays, motor starters, batteries, Li-ion, UPS & hybrid, shore power, lighting', '#be123c', 'pmsguide iasplc dieselgen shaftgen switchboards trafoguide motorguide hvsystems protrelays starters upsguide liion hybrid lightingguide'],
-    ['guide', 'M', 'Diesel Engines', 'Engine basics (cycles, parts, turbocharger, supporting systems), main engine remote control, safety & alarm system (generator engines: see Diesel Generators in Power)', '#92400e', 'dieselbasics meremote mesafety'],
+    ['guide', 'M', 'Diesel Engines', 'Engine basics (cycles, parts, turbocharger, supporting systems), main engine remote control, safety & alarm system, sensors & instrumentation (generator engines: see Diesel Generators in Power)', '#92400e', 'dieselbasics meremote mesafety mesensors'],
     ['guide', '2', 'DP & Steering', 'Dynamic positioning, steering gear', '#0284c7', 'dpsystem steering'],
     ['guide', 'T', 'Thrusters & Propulsion', 'Thruster overview, tunnel thrusters, azimuth & retractable units, pods & rim drives, Voith-Schneider, wind-assisted propulsion', '#1e40af', 'thrusterguide thrustertunnel thrusterazimuth thrusterpod thrustervsp waps'],
     ['guide', '3', 'Navigation Equipment', 'Gyro, GNSS, speed log, wind, echo sounder, radar, ECDIS, AIS, autopilot, BNWAS, BAM, VDR, navigation lights', '#1d4ed8', 'gyro gnss speedlog anemometer echosounder radar ecdis ais autopilot bnwas bam vdr navlights'],
@@ -166,7 +167,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.01.53';
+  const VERSION = '2027.01.54';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
