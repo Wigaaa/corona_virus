@@ -47,6 +47,7 @@
     { f: 'waps.html', n: 'Wind-Assisted Propulsion (Guide)', i: '⛵', c: '#0e7490', lvl: 3, d: 'Rotor, suction & wing sails: Magnus effect, motors & drives, control & blackout safe state, DNV WAPS notation, checks & faults' },
     { f: 'thrusterazimuth.html', n: 'Azimuth & Retractable Thrusters (Guide)', i: '🧭', c: '#1e40af', lvl: 3, d: 'L- & Z-drive azimuths, steering & feedback, CP pitch system, retractable & combined azimuth / tunnel units, contra-rotating (CRP), maintenance & faults' },
     { f: 'jackingguide.html', n: 'Jacking Systems (Guide)', i: '🏗️', c: '#0284c7', lvl: 3, d: 'Electric rack-and-pinion and hydraulic jacking, drives & brakes, RPD & load monitoring, preload, maintenance & troubleshooting' },
+    { f: 'dieselbasics.html', n: 'Diesel Engine Basics (Guide)', i: '🛢️', c: '#92400e', lvl: 3, d: 'Two-stroke & four-stroke cycles, main parts, turbocharger & charge air, the supporting systems and their electrical consumers, where the ETO fits' },
     { f: 'dieselgen.html', n: 'Diesel Generators (Guide)', i: '🛢️', c: '#ea580c', lvl: 3, d: 'Engine control & governor, alternator & AVR, synchronising & load sharing, protection, emergency generator, maintenance & troubleshooting' },
     { f: 'shaftgen.html', n: 'Shaft Generators (Guide)', i: '⚙️', c: '#be123c', lvl: 3, d: 'Main-engine-driven generators: fixed-ratio vs converter systems, PTO / PTI / PTH, operation, protection and faults' },
     { f: 'switchboards.html', n: 'Main & Emergency Switchboards (Guide)', i: '🔌', c: '#475569', lvl: 3, d: 'Main & emergency switchboards, breakers & interlocks, ESB changeover, distribution, protection & IMD, shore connection, troubleshooting' },
@@ -133,7 +134,7 @@
   };
 
   // page type: knowledge guides vs calculators (badge + home filter)
-  const GUIDES = ['waps', 'dcbasics', 'acbasics', 'threephase', 'pfbasics', 'magbasics', 'elecbasics', 'earthbasics', 'protbasics', 'pmsguide', 'cablefault', 'emergency', 'condition', 'earthfault', 'iasplc', 'energyeff', 'shaftgen', 'cathodic', 'upsguide', 'liion', 'trafoguide', 'motorguide', 'hvsystems', 'protrelays', 'starters', 'hybrid', 'steering', 'deckmach', 'wtdoors', 'cyber', 'gmdss', 'shipnet', 'gyro', 'gnss', 'speedlog', 'anemometer', 'echosounder', 'radar', 'ecdis', 'ais', 'autopilot', 'bnwas', 'bam', 'vdr', 'navlights', 'lightingguide', 'rawwater', 'jetting', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'owsguide', 'bwms', 'dpsystem', 'thrusterguide', 'thrustertunnel', 'thrusterazimuth', 'thrusterpod', 'thrustervsp', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'firedet', 'gapa', 'pumps', 'craneguide', 'chiller', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'instruments', 'metertricks', 'workshop', 'handover', 'drawings', 'survey', 'interview', 'glossary'];
+  const GUIDES = ['dieselbasics', 'waps', 'dcbasics', 'acbasics', 'threephase', 'pfbasics', 'magbasics', 'elecbasics', 'earthbasics', 'protbasics', 'pmsguide', 'cablefault', 'emergency', 'condition', 'earthfault', 'iasplc', 'energyeff', 'shaftgen', 'cathodic', 'upsguide', 'liion', 'trafoguide', 'motorguide', 'hvsystems', 'protrelays', 'starters', 'hybrid', 'steering', 'deckmach', 'wtdoors', 'cyber', 'gmdss', 'shipnet', 'gyro', 'gnss', 'speedlog', 'anemometer', 'echosounder', 'radar', 'ecdis', 'ais', 'autopilot', 'bnwas', 'bam', 'vdr', 'navlights', 'lightingguide', 'rawwater', 'jetting', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'owsguide', 'bwms', 'dpsystem', 'thrusterguide', 'thrustertunnel', 'thrusterazimuth', 'thrusterpod', 'thrustervsp', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'firedet', 'gapa', 'pumps', 'craneguide', 'chiller', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'instruments', 'metertricks', 'workshop', 'handover', 'drawings', 'survey', 'interview', 'glossary'];
   PAGES.forEach(p => { p.t = GUIDES.includes(p.f.slice(0, -5)) ? 'guide' : 'calc'; });
 
   // home layout: 'A' = two sections (Calculators | Guides) with groups (chosen); 'B' = 8 levels
@@ -148,6 +149,7 @@
     ['calc', 'G', 'Maths & Conversions', 'Unit converters, maths, geometry & tanks, circuit theory, mechanical / thermal', '#db2777', 'unitsmech unitselec mathbasic geometry circuits mechthermal'],
     ['guide', '0', 'Electrical Fundamentals', 'Start here: DC circuits, AC fundamentals, three-phase, power & PF, magnetism & machines, electronics, earthing, protection, glossary, test instruments, meter tricks, electrical drawings & symbols – the basics before marine systems', '#2563eb', 'dcbasics acbasics threephase pfbasics magbasics elecbasics earthbasics protbasics glossary instruments metertricks drawings'],
     ['guide', '1', 'Power, Electrical & Automation', 'PMS, IAS & PLCs, generators, shaft generators, MSB & ESB, transformers, motors, HV systems, protection relays, motor starters, batteries, Li-ion, UPS & hybrid, shore power, lighting', '#be123c', 'pmsguide iasplc dieselgen shaftgen switchboards trafoguide motorguide hvsystems protrelays starters upsguide liion hybrid lightingguide'],
+    ['guide', 'M', 'Diesel Engines', 'Engine basics: two- and four-stroke cycles, main parts, turbocharger and supporting systems (generator engines: see Diesel Generators in Power)', '#92400e', 'dieselbasics'],
     ['guide', '2', 'DP & Steering', 'Dynamic positioning, steering gear', '#0284c7', 'dpsystem steering'],
     ['guide', 'T', 'Thrusters & Propulsion', 'Thruster overview, tunnel thrusters, azimuth & retractable units, pods & rim drives, Voith-Schneider, wind-assisted propulsion', '#1e40af', 'thrusterguide thrustertunnel thrusterazimuth thrusterpod thrustervsp waps'],
     ['guide', '3', 'Navigation Equipment', 'Gyro, GNSS, speed log, wind, echo sounder, radar, ECDIS, AIS, autopilot, BNWAS, BAM, VDR, navigation lights', '#1d4ed8', 'gyro gnss speedlog anemometer echosounder radar ecdis ais autopilot bnwas bam vdr navlights'],
@@ -162,7 +164,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.01.50';
+  const VERSION = '2027.01.51';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
