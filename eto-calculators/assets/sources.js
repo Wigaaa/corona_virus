@@ -349,6 +349,14 @@ window.ETO_SRC = {
 "IACS",
 "IACS UR E27 – Cyber resilience of on-board systems and equipment"
 ],
+"IACS UR M10": [
+"IACS",
+"IACS UR M10 – Protection of internal combustion engines against crankcase explosions (M10.8: oil mist detection)"
+],
+"IACS UR M36": [
+"IACS",
+"IACS UR M36 – Alarms and safeguards for emergency diesel engines and auxiliary engines driving generators"
+],
 "IACS UR": [
 "IACS",
 "IACS Unified Requirements (UR)"
@@ -976,6 +984,8 @@ window.ETO_SRC = {
 "SNAME 5-5A"
 ],
 "dieselgen": [
+"IACS UR M10",
+"IACS UR M36",
 "SOLAS II-1/42",
 "SOLAS II-1/43",
 "SOLAS II-1/44",

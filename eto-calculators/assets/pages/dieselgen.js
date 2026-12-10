@@ -112,9 +112,11 @@
         ['High jacket cooling water (JCW) temperature', 'Alarm, then shutdown or load reduction (maker-dependent)'],
         ['Start failure', 'Alarm; PMS starts next standby generator'],
         ['High exhaust gas temperature / deviation', 'Alarm (load reduction on some engines)'],
-        ['Low fuel pressure, high LO temperature, oil mist (larger engines)', 'Alarm; oil mist typically shutdown'],
+        ['Low fuel pressure, high LO temperature', 'Alarm'],
+        ['Oil mist in crankcase (engines of 2250 kW and above or bore over 300 mm)', 'Alarm and automatic shutdown (IACS UR M10.8, M36)'],
         ['Emergency stop', 'Immediate shutdown (fuel cut-off, stop solenoid)']]) +
       L([
+        'Oil mist detection, alarm levels and what to do after an alarm: ' + A('meomd.html', 'Crankcase Explosion &amp; Oil Mist Detection') + '.',
         'Safety system is <b>separate from the alarm system</b> and normally works independently of the governor / control system.',
         '<b>Shutdown override</b> exists on some installations (e.g. emergency generator or DP) – only selected shutdowns (overspeed always remains active).',
         '<b>Pre-lubrication</b>: pre-lube pump runs continuously or intermittently on standby engines so bearings are oiled before a start.',

@@ -17,7 +17,7 @@
     [4, 240, 124, 'Scavenge air receiver pressure · scavenge box temperature (fire)', 'Pressure transmitter · temperature sensor', 'indication · alarm, slowdown'],
     [5, 360, 165, 'Cylinder cooling water outlet temperature', 'Pt100', 'alarm · slowdown'],
     [6, 205, 256, 'Lube oil pressure to main & thrust bearings', 'Pressure transmitter + separate shutdown sensor', 'alarm · slowdown · standby pump · shutdown'],
-    [7, 470, 250, 'Bearing oil outlet temperatures · oil mist in crankcase', 'Pt100 · oil mist detector', 'alarm · slowdown'],
+    [7, 470, 250, 'Bearing oil outlet temperatures · oil mist in crankcase', 'Pt100 · oil mist detector', 'alarm · slowdown (oil mist on medium / high-speed engines: alarm · shutdown – UR M10.8)'],
     [8, 690, 184, 'Engine speed, direction · overspeed · crank position', 'Magnetic pickups / encoders', 'indication · shutdown (overspeed)'],
     [9, 205, 216, 'Fuel oil pressure at engine inlet', 'Pressure transmitter', 'alarm · standby pump'],
     [10, 650, 150, 'Starting air pressure', 'Pressure transmitter', 'alarm']];
@@ -110,7 +110,7 @@
       `<p>An engine has many sensors – mostly temperature, pressure, level and speed – feeding the alarm system, the safety system and the engine control. They are a large part of the ETO’s engine work. Part of the <b>Diesel Engines</b> group – see ${A('mesafety.html', 'Engine Safety & Alarm System')} for what the signals do.</p>` +
       F1() +
       TB(['No.', 'Sensor (typical)', 'IACS UR M35 safeguard (cross-head)'], MAP.map(([n, , , t, ty, sg]) => [String(n), t + ' – ' + ty, sg])) +
-      '<p class="muted">Safeguards from IACS UR M35 Table 1 (Rev.6, 2013); sensor types are typical – your engine’s instrument list governs.</p>' +
+      '<p class="muted">Safeguards from IACS UR M35 Table 1 (Rev.6, 2013) for a cross-head (low-speed) engine; sensor types are typical – your engine’s instrument list governs. Oil mist slowdown vs shutdown: see ' + A('mesafety.html', 'Engine Safety &amp; Alarm System') + '.</p>' +
       TB(['Sensor', 'How it works', 'Typical engine use'], [
         ['Pt100 (RTD)', 'Platinum resistance: 100.00 Ω at 0 °C, 138.51 Ω at 100 °C (≈ 0.385 Ω/°C, IEC 60751)', 'Cooling water, lube oil, bearings, scavenge air'],
         ['Thermocouple type K', 'Two metals make a small voltage: 16.397 mV at 400 °C with the cold end at 0 °C (IEC 60584-1)', 'Exhaust gas after each cylinder and at the turbocharger'],
