@@ -205,7 +205,8 @@
         A('dieselbasics.html', 'Diesel Engine Basics') + ' – crankcase, bearings and lube oil system.']) + NOTE
     ],
     ['sources', '📚', 'Sources & further reading', () => '<p>Public sources used to check the facts in this guide. Links open the publisher’s own page in a new tab; pages can move or change. The engine maker’s manuals and class rules always come first.</p><ol class="srcs">' +
-      [['https://www.turkloydu.org/pdf-files/iacs-karar-ve-csr-degisimleri/iacs-es-gereklilikleri/UR_M10.pdf', 'IACS UR M10 (Rev.4, 2013) – Protection of internal combustion engines against crankcase explosions (copy published by Türk Loydu)'],
+      [['https://www.turkloydu.org/pdf-files/iacs-karar-ve-csr-degisimleri/iacs-es-gereklilikleri/UR_M10.pdf', 'IACS UR M10 (Rev.4, 2013) – Protection of internal combustion engines against crankcase explosions (copy published by Türk Loydu). Current revision: Rev.5 (Nov 2024, applies from 1 Jan 2026) – adds requirements for engines burning gas and low-flashpoint fuels; check your class society’s current text'],
+        ['https://www.classnk.or.jp/hp/en/info_service/iacs_ur_and_ui/index.aspx', 'ClassNK – IACS Unified Requirements and Interpretations: current revisions and texts (UR M10 Rev.5)'],
         ['https://turkloydu.org/pdf-files/turk-loydu-kurallari/Requirements/TL-R-M-JAN%202023.pdf', 'Türk Loydu Requirements M (Jan 2023) – TL-R M9 relief valves and TL-R M67 OMD type testing, numbered as the IACS URs'],
         ['https://www.traficom.fi/files/media/regulation/22629-MSC_1-Circ_1345_-_Tulkinta_SOLAS_II-1_27_5.pdf', 'IMO MSC.1/Circ.1345 (2010) – Unified interpretation of SOLAS II-1/27.5 (OMD and shut-off arrangements; Traficom copy)'],
         ['https://www.wartsila.com/encyclopedia/term/crankcase-explosion', 'Wärtsilä Encyclopedia of Marine and Energy Technology – Crankcase explosion'],

@@ -146,7 +146,7 @@
         ['Engine overspeed', 'shutdown'],
         ['Wrong way', 'alarm'],
         ['Control-safety-alarm power supply failure', 'alarm']]) +
-      '<p class="muted">Extract from IACS UR M35 Table 1 (Rev.6, 2013) for slow-speed cross-head engines in unattended machinery spaces – trunk-piston engines have their own Table 2. Your engine’s class-approved list may contain more.</p>' +
+      '<p class="muted">Extract from IACS UR M35 Table 1 (Rev.8, 2019) for cross-head engines in unattended machinery spaces – trunk-piston engines have their own Table 2. Your engine’s class-approved list may contain more.</p>' +
       H('Oil mist: slowdown or shutdown?') + L([
         'IACS UR M10.8: engines of 2250 kW and above, or with cylinder bore over 300 mm, need oil mist detection (or engine bearing temperature monitors or equivalent devices).',
         '<b>Low-speed engines</b> (below 300 rpm – the cross-head main engine): high oil mist gives <b>alarm and slowdown</b> (UR M10.8; UR M35 Table 1).',
@@ -190,8 +190,9 @@
     ['sources', '📚', 'Sources & further reading', () => '<p>Public sources used to check the facts in this guide. Links open the publisher’s own page in a new tab; pages can move or change. Class rules, flag requirements and the engine maker’s manuals always come first.</p><ol class="srcs">' +
       [['https://turkloydu.org/pdf-files/turk-loydu-kurallari/Requirements/TL-R-M-JAN%202023.pdf', 'Türk Loydu Requirements M (Jan 2023) – current text of IACS UR M10 (M10.8 oil mist detection) and M35 (oil mist and cooling water rows)'],
         ['https://turkloydu.org/pdf-files/iacs-karar-ve-csr-degisimleri/iacs-es-gereklilikleri/UR_M36_Rev6_TR_EN.pdf', 'IACS UR M36 (Rev.6, 2018) – Alarms and safeguards for emergency / auxiliary engines driving generators (copy published by Türk Loydu)'],
-        ['https://www.turkloydu.org/pdf-files/iacs-karar-ve-csr-degisimleri/iacs-es-gereklilikleri/UR_M35.pdf', 'IACS UR M35 (Rev.6, 2013) – Alarms, remote indications and safeguards for main reciprocating I.C. engines in unattended machinery spaces (copy published by Türk Loydu)'],
-        ['https://www.turkloydu.org/pdf-files/iacs-karar-ve-csr-degisimleri/iacs-es-gereklilikleri/UR_M3_Rev6_TR_EN.pdf', 'IACS UR M3 (Rev.6, 2018) – Speed governor and overspeed protective device (copy published by Türk Loydu)'],
+        ['https://www.turkloydu.org/pdf-files/iacs-karar-ve-csr-degisimleri/iacs-es-gereklilikleri/UR_M35_Rev8_TR_EN.pdf', 'IACS UR M35 (Rev.8, 2019; a Corr.1 followed in 2025) – Alarms, remote indications and safeguards for main reciprocating I.C. engines in unattended machinery spaces (copy published by Türk Loydu)'],
+        ['https://www.turkloydu.org/pdf-files/iacs-karar-ve-csr-degisimleri/iacs-es-gereklilikleri/UR_M3_Rev6_TR_EN.pdf', 'IACS UR M3 (Rev.6, 2018) – Speed governor and overspeed protective device (copy published by Türk Loydu). Current revision: Rev.7 (Feb 2024), for ships contracted from 1 Jan 2025'],
+        ['https://www.classnk.or.jp/hp/en/info_service/iacs_ur_and_ui/index.aspx', 'ClassNK – IACS Unified Requirements and Interpretations: current revisions and texts (UR M3 Rev.7, UR M35 Rev.8 Corr.1)'],
         ['https://iacs.org.uk/resolutions/unified-requirements/ur-m', 'IACS – Unified Requirements, machinery (UR M): current revisions'],
         ['https://laws-lois.justice.gc.ca/eng/regulations/SOR-90-264/section-sched923342.html', 'Canada Marine Machinery Regulations SOR/90-264, Schedule VIII – remote control and monitoring in periodically unattended machinery spaces']]
         .map(([u, t]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a></li>`).join('') + '</ol>'

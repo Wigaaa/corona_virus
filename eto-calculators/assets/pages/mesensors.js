@@ -13,7 +13,7 @@
   const MAP = [
     [1, 300, 100, 'Exhaust gas temperature after each cylinder', 'Thermocouple (type K)', 'alarm · slowdown'],
     [2, 205, 80, 'Exhaust gas temperature before / after turbocharger', 'Thermocouple (type K)', 'alarm'],
-    [3, 150, 50, 'Turbocharger speed', 'Speed sensor', 'indication'],
+    [3, 150, 50, 'Turbocharger speed', 'Speed sensor', 'indication · high alarm (turbocharger categories B and C)'],
     [4, 240, 124, 'Scavenge air receiver pressure · scavenge box temperature (fire)', 'Pressure transmitter · temperature sensor', 'indication · alarm, slowdown'],
     [5, 360, 165, 'Cylinder cooling water outlet temperature', 'Pt100', 'alarm · slowdown'],
     [6, 205, 256, 'Lube oil pressure to main & thrust bearings', 'Pressure transmitter + separate shutdown sensor', 'alarm · slowdown · standby pump · shutdown'],
@@ -110,7 +110,7 @@
       `<p>An engine has many sensors – mostly temperature, pressure, level and speed – feeding the alarm system, the safety system and the engine control. They are a large part of the ETO’s engine work. Part of the <b>Diesel Engines</b> group – see ${A('mesafety.html', 'Engine Safety & Alarm System')} for what the signals do.</p>` +
       F1() +
       TB(['No.', 'Sensor (typical)', 'IACS UR M35 safeguard (cross-head)'], MAP.map(([n, , , t, ty, sg]) => [String(n), t + ' – ' + ty, sg])) +
-      '<p class="muted">Safeguards from IACS UR M35 Table 1 (Rev.6, 2013) for a cross-head (low-speed) engine; sensor types are typical – your engine’s instrument list governs. Oil mist slowdown vs shutdown: see ' + A('mesafety.html', 'Engine Safety &amp; Alarm System') + '.</p>' +
+      '<p class="muted">Safeguards from IACS UR M35 Table 1 (Rev.8, 2019) for a cross-head (low-speed) engine; sensor types are typical – your engine’s instrument list governs. Oil mist slowdown vs shutdown: see ' + A('mesafety.html', 'Engine Safety &amp; Alarm System') + '.</p>' +
       TB(['Sensor', 'How it works', 'Typical engine use'], [
         ['Pt100 (RTD)', 'Platinum resistance: 100.00 Ω at 0 °C, 138.51 Ω at 100 °C (≈ 0.385 Ω/°C, IEC 60751)', 'Cooling water, lube oil, bearings, scavenge air'],
         ['Thermocouple type K', 'Two metals make a small voltage: 16.397 mV at 400 °C with the cold end at 0 °C (IEC 60584-1)', 'Exhaust gas after each cylinder and at the turbocharger'],
@@ -159,7 +159,7 @@
         A('dieselgen.html', 'Diesel Generators') + ' – governor and pickups on generator engines.']) + NOTE
     ],
     ['sources', '📚', 'Sources & further reading', () => '<p>Public sources used to check the facts in this guide. Links open the publisher’s own page in a new tab; pages can move or change. The engine maker’s instrument lists and class rules always come first.</p><ol class="srcs">' +
-      [['https://www.turkloydu.org/pdf-files/iacs-karar-ve-csr-degisimleri/iacs-es-gereklilikleri/UR_M35.pdf', 'IACS UR M35 (Rev.6, 2013) – monitored parameters and safeguards for main engines (copy published by Türk Loydu)'],
+      [['https://www.turkloydu.org/pdf-files/iacs-karar-ve-csr-degisimleri/iacs-es-gereklilikleri/UR_M35_Rev8_TR_EN.pdf', 'IACS UR M35 (Rev.8, 2019) – monitored parameters and safeguards for main engines (copy published by Türk Loydu)'],
         ['https://www.woodward.com/products/publication-asset/02010', 'Woodward – Magnetic pickups product information (gap, output, gear material); see also manual 82510'],
         ['https://www.danfoss.com/en-in/products/sen/sensors-and-transmitters/industrial-temperature-sensors/high-temperature-sensors-for-exhaust-gas-measuring-mbt-5111-mbt-5114-mbt-5113-and-mbt-5116', 'Danfoss – Exhaust gas temperature sensors for 2- and 4-stroke engines (type K, MBT 5111 / 5113)'],
         ['https://infosys.beckhoff.com/content/1033/el31xx/4009211275.html', 'Beckhoff – NAMUR NE 43 basic information'],
