@@ -56,7 +56,7 @@
     { f: 'mestart.html', n: 'Engine Starting & Auxiliaries (Guide)', i: '💨', c: '#92400e', lvl: 3, d: 'Starting air system, start interlocks chain, auxiliary blower start/stop, standby pump changeover, engine-side auxiliaries and start-failure checks.' },
     { f: 'medf.html', n: 'Dual-Fuel & Gas Engines (Guide)', i: '🔥', c: '#92400e', lvl: 3, d: 'Gas mode vs diesel mode, gas valve unit and double block and bleed, gas detection and ventilation (IGF Code), combustion monitoring, gas trips and ETO checks.' },
     { f: 'meemis.html', n: 'Emission Control – Electrical Side (Guide)', i: '🌫️', c: '#92400e', lvl: 3, d: 'MARPOL Annex VI NOx Tiers and sulphur limits, SCR layout and dosing control, scrubber (EGCS) monitoring and data recording, failures and calibration checks.' },
-    { f: 'metrouble.html', n: 'Engine Troubleshooting (Guide)', i: '🩺', c: '#92400e', lvl: 3, d: 'Fault-finding method, sensor vs real fault (4–20 mA NE 43 bands, cylinder comparison, signal path trace), common engine faults and the records to keep.' },
+    { f: 'metrouble.html', n: 'Engine Troubleshooting (Guide)', i: '🩺', c: '#92400e', lvl: 3, d: 'Fault-finding method, sensor vs real fault (4–20 mA NE 43 bands, cylinder comparison, signal path trace), common and classic engine faults (scavenge fire, crankcase explosion, surging), smoke colours, performance readings and the records to keep.' },
     { f: 'dieselgen.html', n: 'Diesel Generators (Guide)', i: '🛢️', c: '#ea580c', lvl: 3, d: 'Engine control & governor, alternator & AVR, synchronising & load sharing, protection, emergency generator, maintenance & troubleshooting' },
     { f: 'shaftgen.html', n: 'Shaft Generators (Guide)', i: '⚙️', c: '#be123c', lvl: 3, d: 'Main-engine-driven generators: fixed-ratio vs converter systems, PTO / PTI / PTH, operation, protection and faults' },
     { f: 'switchboards.html', n: 'Main & Emergency Switchboards (Guide)', i: '🔌', c: '#475569', lvl: 3, d: 'Main & emergency switchboards, breakers & interlocks, ESB changeover, distribution, protection & IMD, shore connection, troubleshooting' },
@@ -173,7 +173,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.01.66';
+  const VERSION = '2027.01.67';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
