@@ -71,6 +71,7 @@
     { f: 'motorguide.html', n: 'Electric Motors (Guide)', i: '🔩', c: '#0369a1', lvl: 3, d: 'Nameplate, duty types, insulation class & marine ambient, IP / IC / IE codes, star / delta, bearings & greasing, VFD bearing currents, winding faults & tests, rewind or replace' },
     { f: 'wtdoors.html', n: 'Watertight Doors (Guide)', i: '🚪', c: '#0e7490', lvl: 3, d: 'Power-operated sliding doors: SOLAS times and alarms, bridge console modes and indication, local controls and safe transit, power and hydraulics, drills, tests and faults' },
     { f: 'gapa.html', n: 'General Alarm & Public Address (Guide)', i: '📢', c: '#c2410c', lvl: 3, d: 'General emergency alarm signal and sound levels, PA rules, amplifiers and loops, power through a blackout, weekly tests, loudspeaker line faults' },
+    { f: 'lsadavit.html', n: 'Lifeboat & Rescue Boat Launching (Guide)', i: '🛟', c: '#c2410c', lvl: 3, d: 'Davits and winches: gravity launching, lowering speed, brakes, hoisting circuit and limit switches, lifeboat battery charging, MSC.402(96) tests, faults' },
     { f: 'firedet.html', n: 'Fire Detection – Ships (Guide)', i: '🔥', c: '#dc2626', lvl: 3, d: 'Fixed fire detection on cargo and passenger ships: SOLAS II-2/7, FSS Code Ch. 9, smoke / heat / flame detectors, addressable loops, two power sources, 2-minute rule, testing and faults' },
     { f: 'owsguide.html', n: 'Oily Water Separator & 15 ppm Alarm (Guide)', i: '🛢️', c: '#0f766e', lvl: 3, d: 'MARPOL Annex I Reg. 14 & 15, MEPC.107(49), separator and oil content meter, automatic stop, 18-month data recording, calibration, testing and faults' },
     { f: 'dcbasics.html', n: 'DC Circuits (Guide)', i: '🔦', c: '#2563eb', lvl: 3, d: 'Electrical fundamentals: quantities and units, Ohm’s law and power, series and parallel, Kirchhoff’s laws, voltage drop on 24 V cables, batteries in series and parallel' },
@@ -144,7 +145,7 @@
   };
 
   // page type: knowledge guides vs calculators (badge + home filter)
-  const GUIDES = ['metrouble', 'meemis', 'medf', 'mestart', 'meelec', 'meomd', 'mesensors', 'mesafety', 'meremote', 'dieselbasics', 'waps', 'dcbasics', 'acbasics', 'threephase', 'pfbasics', 'magbasics', 'elecbasics', 'boiler', 'earthbasics', 'protbasics', 'pmsguide', 'cablefault', 'emergency', 'condition', 'earthfault', 'iasplc', 'energyeff', 'shaftgen', 'cathodic', 'upsguide', 'liion', 'trafoguide', 'motorguide', 'hvsystems', 'protrelays', 'starters', 'hybrid', 'steering', 'deckmach', 'wtdoors', 'cyber', 'gmdss', 'shipnet', 'gyro', 'gnss', 'speedlog', 'anemometer', 'echosounder', 'radar', 'ecdis', 'ais', 'autopilot', 'bnwas', 'bam', 'vdr', 'navlights', 'lightingguide', 'rawwater', 'jetting', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'owsguide', 'bwms', 'dpsystem', 'thrusterguide', 'thrustertunnel', 'thrusterazimuth', 'thrusterpod', 'thrustervsp', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'firedet', 'gapa', 'pumps', 'craneguide', 'chiller', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'instruments', 'metertricks', 'workshop', 'handover', 'drawings', 'survey', 'interview', 'glossary'];
+  const GUIDES = ['metrouble', 'meemis', 'medf', 'mestart', 'meelec', 'meomd', 'mesensors', 'mesafety', 'meremote', 'dieselbasics', 'waps', 'dcbasics', 'acbasics', 'threephase', 'pfbasics', 'magbasics', 'elecbasics', 'boiler', 'earthbasics', 'protbasics', 'pmsguide', 'cablefault', 'emergency', 'condition', 'earthfault', 'iasplc', 'energyeff', 'shaftgen', 'cathodic', 'upsguide', 'liion', 'trafoguide', 'motorguide', 'hvsystems', 'protrelays', 'starters', 'hybrid', 'steering', 'deckmach', 'wtdoors', 'cyber', 'gmdss', 'shipnet', 'gyro', 'gnss', 'speedlog', 'anemometer', 'echosounder', 'radar', 'ecdis', 'ais', 'autopilot', 'bnwas', 'bam', 'vdr', 'navlights', 'lightingguide', 'rawwater', 'jetting', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'owsguide', 'bwms', 'dpsystem', 'thrusterguide', 'thrustertunnel', 'thrusterazimuth', 'thrusterpod', 'thrustervsp', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'firedet', 'gapa', 'lsadavit', 'pumps', 'craneguide', 'chiller', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'instruments', 'metertricks', 'workshop', 'handover', 'drawings', 'survey', 'interview', 'glossary'];
   PAGES.forEach(p => { p.t = GUIDES.includes(p.f.slice(0, -5)) ? 'guide' : 'calc'; });
 
   // home layout: 'A' = two sections (Calculators | Guides) with groups (chosen); 'B' = 8 levels
@@ -166,7 +167,7 @@
     ['guide', '4', 'ICT & Communications', 'Cyber & OT security, GMDSS & radio, onboard networks & satcom, industrial communications', '#9333ea', 'cyber gmdss shipnet indcomms'],
     ['guide', '5', 'Jack-up & Offshore Systems', 'Jacking, raw water pumps, jetting, cranes', '#0e7490', 'jackingguide rawwater jetting craneguide'],
     ['guide', '6', 'Auxiliary & Marine Systems', 'Deck machinery & hydraulics, watertight doors, pumps, remote valves, air, fuel & purifiers, boilers & burners, fresh water, sewage, oily water separator & 15 ppm alarm, ballast water, chillers, cathodic protection & antifouling', '#0f766e', 'deckmach wtdoors pumps valves aircomp fuelpurifier boiler watermaker sewage owsguide bwms chiller cathodic'],
-    ['guide', '7', 'Safety Systems & Hazardous Areas', 'ESD, fire & gas, ship fire detection, general alarm & PA, electrical safety & isolation, Ex / hazardous areas', '#ea580c', 'esd firegas firedet gapa safety hazardous'],
+    ['guide', '7', 'Safety Systems & Hazardous Areas', 'ESD, fire & gas, ship fire detection, general alarm & PA, lifeboat launching, electrical safety & isolation, Ex / hazardous areas', '#ea580c', 'esd firegas firedet gapa lsadavit safety hazardous'],
     ['guide', '8', 'Operations', 'Troubleshooting assistant, emergency first actions, earth fault hunting, cable fault location, preventive maintenance, condition monitoring, SEEMP & energy efficiency', '#16a34a', 'troubleshoot emergency earthfault cablefault maintenance condition energyeff'],
     ['guide', '9', 'Practical Skills & Career', 'Workshop, handover, surveys, interview', '#7c3aed', 'workshop handover survey interview']
   ].map(g => ({ sec: g[0], key: g[1], name: g[2], sub: g[3], c: g[4], files: g[5].split(' ').map(f => f + '.html') }));
@@ -174,7 +175,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.01.70';
+  const VERSION = '2027.01.71';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
