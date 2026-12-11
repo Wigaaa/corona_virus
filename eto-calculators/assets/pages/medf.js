@@ -30,7 +30,7 @@
           [0, 1, 2, 3, 4, 5, 6, 7].map(i => `<circle cx="${cx - 50 + (i % 4) * 33}" cy="${168 + Math.floor(i / 4) * 24}" r="4" fill="${GAS}" stroke="var(--ink-2)" stroke-width=".8"/>`).join('') +
           D.hs('ga', `<rect x="${cx - 91}" y="71" width="22" height="18" rx="3" fill="${GAS}" stroke="var(--ink-2)"/>`) + ar(`${cx - 80},40 ${cx - 80},69`, GAS) + D.t(cx - 86, 34, 'gas (low pressure)', 'bs', 'end')
         : D.hs('mi', `<rect x="${cx - 8}" y="88" width="16" height="24" rx="2" fill="#64748b" stroke="var(--ink-2)"/>`) + D.t(cx + 12, 94, 'main', 'bs', 'start') + D.t(cx + 12, 107, 'injector', 'bs', 'start') +
-          [-28, -10, 10, 28].map(dx => `<line x1="${cx}" y1="114" x2="${cx + dx}" y2="160" stroke="#64748b" stroke-width="2" stroke-dasharray="3 3"/>`).join('');
+          [-28, -10, 10, 28].map(dx => `<line x1="${cx}" y1="112" x2="${cx + dx}" y2="160" stroke="#64748b" stroke-width="2" stroke-dasharray="3 3"/>`).join('');
       return parts + inj; };
     const s = D.t(190, 20, 'Gas mode', 'lb') + D.t(610, 20, 'Diesel (liquid fuel) mode', 'lb') +
       cyl(190, true) + cyl(610, false) +

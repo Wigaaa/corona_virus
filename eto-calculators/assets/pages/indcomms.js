@@ -35,7 +35,7 @@ return ETO.fig({ id: 'imb', title: 'Modbus RTU – the master polls, one slave a
   svg: D.box(20, 40, 150, 56, 'Master', 'PMS / PLC', 'ms', '', 'grn') + D.w('170,68 840,68') +
     [[305, 'Slave 1', 's1'], [505, 'Slave 2', 's2'], [705, 'Slave 3', 's3']].map(s => D.w(`${s[0]},68 ${s[0]},130`) + D.dot(s[0], 68) + D.box(s[0] - 75, 130, 150, 50, s[1], 'address ' + s[1].slice(-1), s[2])).join('') +
     `<g data-v="rq"><polyline class="ar c3" points="170,56 515,56 515,128" marker-end="url(#ah)"/>` + D.t(305, 198, 'ignores – not its address', 'bs') + D.t(705, 198, 'ignores', 'bs') + `</g>` +
-    `<g data-v="rs"><polyline class="ar c1" points="495,128 495,80 172,80" marker-end="url(#ah)"/></g>` +
+    `<g data-v="rs"><polyline class="ar c1" points="495,130 495,80 172,80" marker-end="url(#ah)"/></g>` +
     `<g data-v="n"><polyline class="ar c3" points="170,56 715,56 715,128" marker-end="url(#ah)"/>` + D.t(420, 44, 'silent interval (3.5 characters) between frames', 'bs') + `</g>` +
     `<g data-v="to">` + D.t(705, 198, 'no reply', 'warn') + D.t(95, 116, 'time-out → retry → alarm', 'warn') + `</g>` +
     `<g data-v="rq n">` + D.t(200, 264, 'Request', 'lb', 'end') + `</g><g data-v="rs">` + D.t(200, 264, 'Response', 'lb', 'end') + `</g>` +

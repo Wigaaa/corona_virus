@@ -30,12 +30,12 @@
     sl: ['Sludge tank', 'Receives discharged sludge and water.'] } }); };
   const NF2 = () => { const D = ETO.D; return ETO.fig({ id: 'fpd', title: 'Sludge discharge sequence – ALCAP-type (typical)', w: 860, h: 360, minw: 680,
   svg: D.box(20, 80, 120, 44, 'Feed', 'heated oil', 'fd') + D.w('140,102 200,102') +
-    D.box(200, 80, 120, 44, 'Three-way valve', '', 'tw', '', 'alt') + D.w('320,102 436,102') + D.w('260,124 260,180 80,180 80,126') +
+    D.box(200, 80, 120, 44, 'Three-way valve', '', 'tw', '', 'alt') + D.w('320,102 436,102') + D.w('260,124 260,180 80,180 80,124') +
     D.hs('bw', `<path d="M440 70H600L620 200H420Z" class="blk"/><path d="M450 100H590M455 130H585M460 160H580" stroke="var(--mut)" stroke-width="1.2"/>`) + D.t(510, 56, 'bowl', 'lb', 'end') +
     `<g data-v="cl"><rect x="420" y="204" width="200" height="8" fill="var(--accent)"/></g><g data-v="op"><rect x="420" y="224" width="200" height="8" fill="var(--accent)"/>` + D.pa('430,214 400,250', 'c2') + D.pa('610,214 640,250', 'c2') + `</g>` +
-    D.w('520,70 520,20 678,20') + D.box(680, 4, 160, 34, 'Clean oil', '', 'co') +
+    D.w('520,70 520,20 680,20') + D.box(680, 4, 160, 34, 'Clean oil', '', 'co') +
     D.box(680, 120, 160, 44, 'Displacement water', 'solenoid valve', 'dw') + D.w('680,142 609,142') +
-    D.box(440, 290, 160, 40, 'Sludge tank', '', 'sl') + D.w('520,212 520,288') +
+    D.box(440, 290, 160, 40, 'Sludge tank', '', 'sl') + D.w('520,212 520,290') +
     D.box(680, 230, 160, 80, '', '', 'cur') + D.t(690, 248, 'motor current', 'bs', 'start') + `<path d="M690 290H830" stroke="var(--line-2)"/>` +
     `<g data-v="i0"><polyline points="690,280 830,280" fill="none" stroke="#2563eb" stroke-width="2.4"/></g>` +
     `<g data-v="i1"><polyline points="690,280 750,280 756,262 764,262 770,280 830,280" fill="none" stroke="#2563eb" stroke-width="2.4"/></g>` +

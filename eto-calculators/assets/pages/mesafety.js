@@ -75,23 +75,23 @@
       (open ? `<line x1="560" y1="166" x2="584" y2="140" stroke="var(--ink-2)" stroke-width="2.6"/>` : `<line x1="560" y1="166" x2="562" y2="134" stroke="var(--ink-2)" stroke-width="2.6"/>`);
     const st = (t, sub, c, mA) => `<rect x="40" y="226" width="680" height="54" rx="8" fill="color-mix(in srgb,${c} 12%,var(--card))" stroke="${c}"/>` + D.t(380, 248, t, 'lb') + D.t(380, 268, sub, 'bs') + D.t(125, 158, mA, 'lb');
     const s = D.hs('in', `<rect class="blk" x="40" y="80" width="170" height="130" rx="9"/>`) + D.t(125, 104, 'Safety system', 'bl') + D.t(125, 122, 'input · 24 V DC', 'bs') + D.t(125, 140, 'loop current:', 'bs') +
-      `<polyline class="w" data-p="lp" points="210,110 340,110"/>` + D.hs('rs', res(340, 110)) + D.t(365, 96, 'Rs', 'bs') + `<polyline class="w" data-p="lp" points="390,110 640,110 640,130"/>` +
+      `<rect x="420" y="84" width="280" height="138" rx="8" fill="none" stroke="var(--ink-2)" stroke-width="1" opacity=".45"/>` + `<polyline class="w" data-p="lp" points="210,110 440,110"/>` + D.hs('rs', res(440, 110)) + D.t(465, 96, 'Rs', 'bs') + `<polyline class="w" data-p="lp" points="490,110 640,110 640,130"/>` +
       `<polyline class="w" data-p="lp" points="640,170 640,190 210,190"/>` + D.hs('rp', res(640, 130, true)) + D.t(656, 154, 'Rp', 'bs', 'start') +
-      D.t(600, 74, 'at the sensor', 'zn') + D.t(574, 214, 'NC contact', 'bs') +
+      D.t(560, 74, 'at the sensor: contact + Rs + Rp', 'zn') + D.t(574, 214, 'NC contact', 'bs') +
       `<g data-v="a">` + D.hs('sw', sw(false)) + st('HEALTHY – contact closed, current through Rs only', '24 V ÷ 1 kΩ = 24 mA', GRN, '24 mA') + `</g>` +
       `<g data-v="b">` + D.hs('sw', sw(true)) + st('TRIP – contact opens, current through Rs + Rp', '24 V ÷ 4.3 kΩ ≈ 5.6 mA → shutdown', RED, '5.6 mA') + `</g>` +
       `<g data-v="c">` + D.hs('sw', sw(false)) + `<path d="M280 98l20 24M300 98l-20 24" stroke="${RED}" stroke-width="3.4"/>` + D.t(290, 88, 'broken wire', 'lb') + st('WIRE BREAK – no current', '0 mA → line-fault alarm (some systems also trip – check yours)', RED, '0 mA') + `</g>` +
-      `<g data-v="d">` + D.hs('sw', sw(true)) + `<line x1="470" y1="110" x2="470" y2="190" stroke="${RED}" stroke-width="3.4"/>` + D.t(478, 150, 'short', 'lb', 'start') + st('SHORT CIRCUIT – both resistors bypassed', 'very high current → line-fault alarm; without monitoring it would hide a trip', RED, 'high') + `</g>` +
+      `<g data-v="d">` + D.hs('sw', sw(true)) + `<line x1="350" y1="110" x2="350" y2="190" stroke="${RED}" stroke-width="3.4"/>` + D.dot(350, 110) + D.dot(350, 190) + D.t(358, 150, 'short', 'lb', 'start') + st('SHORT CIRCUIT in the cable – Rs, contact and Rp all bypassed', 'current far above 24 mA → line-fault alarm; without monitoring it would hide a trip', RED, 'high') + `</g>` +
       D.t(380, 304, 'Example values: 24 V, Rs = 1 kΩ, Rp = 3.3 kΩ – real values are maker-specific', 'bs');
     return ETO.fig({ id: 'msl', title: 'Fail-safe contact loop with line monitoring – four states (example)', w: 760, h: 316, minw: 600, svg: s,
       steps: [
         { t: 'Healthy', d: 'A normally-closed (NC) contact is closed in the safe state, so current flows all the time. Only the series resistor Rs limits it.', live: ['lp'], show: ['a'] },
         { t: 'Trip', d: 'The sensor opens its contact. Current now flows through Rs and Rp in series – a lower, known value. The safety system sees “trip” and acts.', live: ['lp'], show: ['b'] },
         { t: 'Wire break', d: 'No current at all. With only a plain NC contact a break looks like a trip (fail-safe – the engine stops). With line monitoring the system can tell a break from a trip and gives a line-fault alarm.', show: ['c'] },
-        { t: 'Short circuit', d: 'A short across the cable bypasses the contact – without monitoring, a real trip would never be seen. The monitored input sees a current far above normal and alarms.', show: ['d'] }],
+        { t: 'Short circuit', d: 'A short across the cable bypasses Rs, the contact and Rp, because both resistors sit at the contact. Only the cable and the input limit the current, so it rises far above the healthy 24 mA and the monitored input gives a line-fault alarm. If Rs were in the cabinet instead, a cable short would still pass 24 V ÷ 1 kΩ = 24 mA – exactly the healthy current – and would hide a real trip (derived from the example values).', show: ['d'] }],
       keys: {
         in: ['Safety system input', 'Measures the loop current and decides: healthy, trip or line fault.'],
-        rs: ['Series resistor Rs', 'Sets the healthy current and limits the current.'],
+        rs: ['Series resistor Rs', 'Sets the healthy current. It is fitted at the contact (or in its terminal box) together with Rp – BARTEC’s resistive coupling element is installed this way so open and short circuits can both be detected; Phoenix Contact resistor networks do the same for NAMUR / IEC 60947-5-6 inputs. Fitted in the cabinet, it could not reveal a cable short.'],
         rp: ['Parallel resistor Rp', 'Across the contact: when the contact opens, current still flows through it, so a trip is different from a broken wire.'],
         sw: ['NC contact', 'Closed when healthy (fail-safe): a loss of supply or a broken wire never looks “healthy”.'] } }); };
 
@@ -188,7 +188,9 @@
         A('troubleshoot.html', 'Troubleshooting assistant') + ' – fault-finding walk-throughs.']) + NOTE
     ],
     ['sources', '📚', 'Sources & further reading', () => '<p>Public sources used to check the facts in this guide. Links open the publisher’s own page in a new tab; pages can move or change. Class rules, flag requirements and the engine maker’s manuals always come first.</p><ol class="srcs">' +
-      [['https://turkloydu.org/pdf-files/turk-loydu-kurallari/Requirements/TL-R-M-JAN%202023.pdf', 'Türk Loydu Requirements M (Jan 2023) – current text of IACS UR M10 (M10.8 oil mist detection) and M35 (oil mist and cooling water rows)'],
+      [['https://bartec.com/fileadmin/Products/Automation_Interfaces/Resitive_Coupling_Element/ESS-AI-71/443273-en.pdf', 'BARTEC – Resistive coupling element 1 kΩ / 10 kΩ data sheet: fitted at the contact to detect open and short circuits'],
+        ['https://www.phoenixcontact.com/en-us/products/process-indicators-and-field-devices/resistor-network-for-proximity-switches', 'Phoenix Contact – Resistor network for line fault monitoring of floating contacts (NAMUR / IEC/EN 60947-5-6)'],
+        ['https://turkloydu.org/pdf-files/turk-loydu-kurallari/Requirements/TL-R-M-JAN%202023.pdf', 'Türk Loydu Requirements M (Jan 2023) – current text of IACS UR M10 (M10.8 oil mist detection) and M35 (oil mist and cooling water rows)'],
         ['https://turkloydu.org/pdf-files/iacs-karar-ve-csr-degisimleri/iacs-es-gereklilikleri/UR_M36_Rev6_TR_EN.pdf', 'IACS UR M36 (Rev.6, 2018) – Alarms and safeguards for emergency / auxiliary engines driving generators (copy published by Türk Loydu)'],
         ['https://www.turkloydu.org/pdf-files/iacs-karar-ve-csr-degisimleri/iacs-es-gereklilikleri/UR_M35_Rev8_TR_EN.pdf', 'IACS UR M35 (Rev.8, 2019; a Corr.1 followed in 2025) – Alarms, remote indications and safeguards for main reciprocating I.C. engines in unattended machinery spaces (copy published by Türk Loydu)'],
         ['https://www.turkloydu.org/pdf-files/iacs-karar-ve-csr-degisimleri/iacs-es-gereklilikleri/UR_M3_Rev6_TR_EN.pdf', 'IACS UR M3 (Rev.6, 2018) – Speed governor and overspeed protective device (copy published by Türk Loydu). Current revision: Rev.7 (Feb 2024), for ships contracted from 1 Jan 2025'],

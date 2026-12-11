@@ -37,7 +37,7 @@
     plc: ['BWMS control', 'Calculates dose, controls lamp power and flow, logs data and valve positions (proves treatment and no unrecorded bypass).'] } }); };
   const NF2 = () => { const D = ETO.D; return ETO.fig({ id: 'bec', title: 'Electro-chlorination BWMS – uptake dosing and discharge neutralisation (typical)', w: 860, h: 470, minw: 680,
   svg: D.box(20, 48, 120, 44, 'Ballast pump', 'ballasting', 'bp') + D.pa('140,70 168,70', '') + D.box(170, 48, 110, 44, 'Filter', 'backflush', 'fl') +
-    D.w('280,70 738,70') + D.dot(320, 70) + D.dot(620, 70) + D.pa('690,70 736,70', '') + D.box(740, 48, 110, 44, 'Ballast tanks', '', 'tk') +
+    D.w('280,70 740,70') + D.dot(320, 70) + D.dot(620, 70) + D.pa('690,70 736,70', '') + D.box(740, 48, 110, 44, 'Ballast tanks', '', 'tk') +
     D.dot(690, 70) + D.w('690,70 690,40') + D.hs('tro', `<circle class="sym" cx="690" cy="30" r="10"/>`) + D.t(676, 34, 'TRO (uptake)', 'bs', 'end') +
     D.w('320,70 320,170') + D.pa('320,120 320,140', '') + D.box(260, 170, 120, 40, 'Booster pump', 'side stream', 'bs') + D.pa('380,190 418,190', '') +
     D.box(420, 170, 140, 40, 'Electrolyser cells', '', 'el') + D.pa('560,190 598,190', '') +
@@ -45,7 +45,7 @@
     D.box(600, 170, 120, 40, 'Degas tank', 'H₂ separation', 'dg') + D.w('640,170 640,120 620,120') + D.pa('620,120 620,74', 'c2') + D.t(612, 110, 'dosing', 'bs', 'end') +
     D.pa('660,210 660,268', '') + D.t(666, 244, 'H₂', 'bs', 'start') + D.box(600, 270, 120, 40, 'Dilution fan', 'H₂ detectors', 'fan') + D.pa('720,290 760,290', '') + D.t(766, 294, 'vent', 'bs', 'start') +
     D.pa('600,290 562,290', 'dash') + D.t(500, 330, 'interlock: ventilation proven', 'bs') +
-    D.w('830,92 830,400 782,400') + D.pa('830,250 830,280', '') + D.box(660, 378, 120, 44, 'Ballast pump', 'deballasting', 'bp2') +
+    D.w('830,92 830,400 780,400') + D.pa('830,250 830,280', '') + D.box(660, 378, 120, 44, 'Ballast pump', 'deballasting', 'bp2') +
     D.w('660,400 140,400') + D.dot(600, 400) + D.pa('500,400 470,400', '') +
     D.box(520, 424, 160, 40, 'Neutraliser unit', 'tank · dosing pump', 'nu') + D.pa('600,424 600,404', 'c2') + D.t(592, 418, 'reducing agent', 'bs', 'end') +
     D.dot(340, 400) + D.w('340,400 340,376') + D.hs('tr2', `<circle class="sym" cx="340" cy="366" r="10"/>`) + D.t(324, 370, 'discharge TRO', 'bs', 'end') +

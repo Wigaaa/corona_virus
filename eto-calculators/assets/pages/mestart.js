@@ -45,13 +45,16 @@
     ['sb', 'Shaft brake released (if fitted)', 'Canada Sch. VIII'],
     ['ai', 'Starting air pressure available', 'UK reg. 72 · IACS UR M35'],
     ['bl', 'Auxiliary blowers running', 'MAN / Everllence'],
+    ['cp', 'Start given from the location in control', 'UK reg. 72 / SOLAS II-1'],
+    ['sd', 'No shutdown active – manual reset done', 'IACS UR M35'],
     ['ok', 'START ALLOWED', 'start air admitted']];
   const F2 = () => { const D = ETO.D;
     const s = CH.map(([k, t, src], i) => { const y = 20 + i * 52, last = i === CH.length - 1;
       return `<rect class="blk ${last ? '' : 'neu'}" data-p="${k}" x="${last ? 90 : 40}" y="${y}" width="${last ? 300 : 400}" height="40" rx="9"/>` + D.t(240, y + 18, t, 'bl') + D.t(240, y + 33, src, 'bs') +
         (last ? '' : `<polyline class="w" data-p="${k}" points="240,${y + 40} 240,${y + 52}"/>`); }).join('') +
-      `<g data-v="nok">${box(440, 284, 160, 40, RED) + D.t(520, 308, 'start blocked', 'lb')}</g>` +
-      `<g data-v="yes">${box(440, 284, 160, 40, GRN) + D.t(520, 308, 'engine may start', 'lb')}</g>`;
+      ar('390,404 438,404') +
+      `<g data-v="nok">${box(440, 384, 160, 40, RED) + D.t(520, 408, 'start blocked', 'lb')}</g>` +
+      `<g data-v="yes">${box(440, 384, 160, 40, GRN) + D.t(520, 408, 'engine may start', 'lb')}</g>`;
     const steps = CH.map(([k, t], i) => ({ t: i < CH.length - 1 ? t.replace(' (if fitted)', '') : 'Start allowed',
       d: [
         'The turning gear must be out: a blocking device prevents the main engine from starting when the turning gear is engaged (MAN / Everllence). Canadian rules list “turning gear engaged” as a required start interlock.',
@@ -59,9 +62,11 @@
         'Where a shaft brake is fitted, it must be released before starting (Canada Sch. VIII item 5).',
         'There must be enough starting air. The low-air alarm is set so further starts are still possible, and automatic start attempts are limited so air is kept for local starts (UK reg. 72(2)(i)–(j)).',
         'On MAN two-stroke engines the auxiliary blowers start consecutively before the engine is started to give enough scavenge air pressure for a safe start (Everllence / MAN).',
+        'Control is from only one location at a time, and each location shows which one is in control (UK reg. 72 / SOLAS II-1). A start order from a location that is not in control is not accepted – check the command transfer first (see Main Engine Remote Control).',
+        'After an automatic shutdown the engine can be restarted only after normal conditions are restored and a manual reset; automatic restarting is not permissible (IACS UR M35). A shutdown that is still active or not reset blocks the start.',
         'All permissions present: the control system opens the main starting valve and the cylinder starting valves in turn. Each permission is a contact or signal the ETO may have to trace when a start is refused.'][i],
       live: CH.slice(0, i + 1).map(c => c[0]), show: [i === CH.length - 1 ? 'yes' : 'nok'] }));
-    return ETO.fig({ id: 'msi', title: 'Start interlocks – every permission must be present (typical main engine)', w: 620, h: 340, minw: 520, svg: s, steps,
+    return ETO.fig({ id: 'msi', title: 'Start interlocks – typical permissions, all must be present (main engine)', w: 620, h: 444, minw: 520, svg: s, steps,
       keys: {} }); };
 
   // ---------- Figure 3: aux blower start/stop (stepper chart) ----------
@@ -89,9 +94,12 @@
       keys: {} }); };
 
   // ---------- Figure 4: standby pump changeover (stepper) ----------
+  // non-return valve on a vertical pipe: dir 1 = flow down, -1 = flow up
+  const nrv = (x, y, dir) => `<circle cx="${x}" cy="${y}" r="10" fill="var(--card)" stroke="var(--ink-2)" stroke-width="1.8"/><path d="M${x - 6} ${y - 5 * dir}L${x + 6} ${y - 5 * dir}L${x} ${y + 6 * dir}Z" fill="var(--ink-2)"/>`;
   const F4 = () => { const D = ETO.D;
     const s = D.box(40, 40, 120, 50, 'Pump 1', 'duty', 'p1', 'a') + D.box(40, 160, 120, 50, 'Pump 2', 'standby', 'p2', 'b') +
       `<polyline class="w" data-p="a" points="160,65 220,65 220,115"/>` + `<polyline class="w" data-p="b" points="160,185 220,185 220,115"/>` + D.dot(220, 115) +
+      D.hs('nr', nrv(220, 90, 1) + nrv(220, 150, -1)) + D.t(234, 94, 'NRV', 'bs', 'start') + D.t(234, 154, 'NRV', 'bs', 'start') +
       `<polyline class="w" data-p="a b" points="220,115 520,115"/>` + D.box(520, 90, 130, 50, 'Engine', 'lube oil inlet', 'en') +
       D.hs('pt', `<circle cx="360" cy="90" r="12" fill="#facc15" stroke="var(--ink-2)" stroke-width="1.4"/><text x="360" y="94" text-anchor="middle" style="font-size:10px;font-weight:700;fill:#1f2937">P</text><line x1="360" y1="102" x2="360" y2="115" stroke="var(--ink-2)" stroke-width="1.6"/>`) + D.dot(360, 115) +
       ar('360,78 360,50 470,50', 'var(--ink-2)', 1) + D.box(472, 26, 170, 46, 'Pump control / starter', 'auto-start logic', 'pc') +
@@ -114,6 +122,7 @@
         p2: ['Standby pump', 'Selected for automatic start. Check the selector (auto / manual / off) – a standby left in “manual” will not start.'],
         pt: ['Pressure sensor', 'IACS UR M35 group 2: a separate sensor for automatic start of the standby pump (with alarm).'],
         pc: ['Pump control / starter', 'Duty / standby selection, auto-start on low pressure or duty pump trip, sequential restart after blackout as set by the ship’s design.'],
+        nr: ['Non-return valves', 'One on each pump discharge, before the common line. With the standby pump running, the valve after the stopped pump closes, so the oil goes to the engine and cannot flow back through the stopped pump (general practice – your system drawing governs). A valve stuck open shows as low pressure even with the standby pump running.'],
         en: ['Engine', 'Lube oil to main and thrust bearings – one of the services where M35 asks for automatic standby start.'] } }); };
 
   const S = [

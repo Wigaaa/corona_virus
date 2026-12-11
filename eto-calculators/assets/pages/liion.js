@@ -50,7 +50,7 @@
       `<g data-v="h1">${D.hs('hot', red(2) + D.t(cx(2), 182, 'heating', 'lb'))}</g>` +
       `<g data-v="p1">${D.hs('prop', red(1) + red(3) + D.t(cx(1), 152, 'heated', 'bs') + D.t(cx(3), 152, 'heated', 'bs') + `<polyline class="ar fp" style="stroke-dasharray:none" points="${cx(2) - 10},84 ${cx(1) + 8},84" marker-end="url(#ah)"/><polyline class="ar fp" style="stroke-dasharray:none" points="${cx(2) + 10},84 ${cx(3) - 8},84" marker-end="url(#ah)"/>`)}</g>` +
       `<g data-v="f1">${D.hs('fire', `<path class="flt" d="M${cx(2) + 2} 104l-12 18h9l-10 20 19-24h-9l10-14z"/>`)}</g>` +
-      `<g data-v="v1">${D.hs('gas', D.pa(`${cx(2)},94 ${cx(2)},52`) + `<ellipse class="blk alt" cx="${cx(2)}" cy="36" rx="34" ry="14"/><ellipse class="blk alt" cx="${cx(2) + 40}" cy="26" rx="22" ry="10"/>` + D.t(cx(2) + 68, 30, 'off-gas: flammable + toxic', 'lb', 'start'))}</g>` +
+      `<g data-v="v1">${D.hs('gas', D.pa(`${cx(2)},96 ${cx(2)},52`) + `<ellipse class="blk alt" cx="${cx(2)}" cy="36" rx="34" ry="14"/><ellipse class="blk alt" cx="${cx(2) + 40}" cy="26" rx="22" ry="10"/>` + D.t(cx(2) + 68, 30, 'off-gas: flammable + toxic', 'lb', 'start'))}</g>` +
       [0, 1, 2, 3, 4, 5].map(i => dl(`${cx(i)},196 ${cx(i)},244`, false) + (i > 0 && i < 5 ? D.dot(cx(i), 244) : '')).join('') +
       dl(`${cx(0)},244 ${cx(5)},244`, false) + D.dot(280, 244) + dl('280,244 280,258') +
       D.box(200, 262, 160, 44, 'BMS', 'cell V · temperature · current', 'bms', '', 'alt') +

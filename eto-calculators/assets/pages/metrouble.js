@@ -26,13 +26,13 @@
       ar('400,352 400,376') + D.t(410, 368, 'yes', 'bs', 'start') +
       D.box(300, 378, 200, 42, 'Fix the cause', '', 'fx') + ar('400,420 400,440') +
       D.box(300, 442, 200, 42, 'Prove & record', 'test, log, report', 'pr') +
-      ar('130,194 130,399 298,399') + ar('670,344 670,399 502,399');
+      ar('130,194 130,322 308,322') + ar('670,344 670,399 502,399');
     return ETO.fig({ id: 'mtf', title: 'Fault-finding method – from alarm to proven repair (general practice)', w: 800, h: 494, minw: 560, svg: s,
       keys: {
         al: ['Alarm or symptom', 'Start from what the system or the watchkeeper reports. Note the time and the engine condition (load, speed, sea state).'],
         rd: ['Alarm list and trends', 'The alarm and event list shows the order things happened – the first alarm is usually closest to the cause. Trends show whether a value drifted slowly or jumped.'],
         pl: ['Is the reading plausible?', 'Compare with related values: a sudden jump to the end of the range, a reading that other values do not follow, or a NAMUR NE 43 failure current all point to the measurement, not the engine.'],
-        sp: ['Sensor and signal path', 'Sensor, junction box, cable, terminals, input card, configuration – see the signal path trace drawing in this guide.'],
+        sp: ['Sensor and signal path', 'Sensor, junction box, cable, terminals, input card, configuration – see the signal path trace drawing in this guide. A sensor fault on a running engine is still work on the engine: it goes through the same “safe to work?” check and permit as any other repair.'],
         rf: ['Real fault', 'The process value is really wrong. Find the system behind it – lube oil, cooling water, fuel, air, governor – and the cause within it.'],
         sw: ['Safe to work?', 'Running machinery, stored energy, hot surfaces and live circuits – isolation and permits come before tools.'],
         pm: ['Permit and isolation', 'Follow the ship’s permit-to-work and isolation procedures and keep the chief engineer and the bridge informed when propulsion or power may be affected.'],
@@ -166,7 +166,7 @@
       `<g data-v="mi">${mist([[300, 150], [352, 134], [392, 158], [262, 168]])}</g>` +
       `<g data-v="mi2">${mist([[190, 120], [235, 100], [450, 110], [490, 150], [180, 160]])}</g>` +
       `<g data-v="ig"><polygon points="330,96 342,124 372,118 350,140 366,166 334,152 306,170 314,142 290,124 320,124" fill="${RED}" opacity=".85"/>${tc(380, 98, 'ignition', RED, 'start')}</g>` +
-      D.w('200,70 200,40 680,40 680,78', 'sp') + D.w('330,70 330,40', 'sp') + D.w('460,70 460,40', 'sp') + D.dot(330, 40) + D.dot(460, 40) + D.t(560, 32, 'sample pipes', 'bs') +
+      D.w('200,70 200,40 680,40 680,80', 'sp') + D.w('330,70 330,40', 'sp') + D.w('460,70 460,40', 'sp') + D.dot(330, 40) + D.dot(460, 40) + D.t(560, 32, 'sample pipes', 'bs') +
       D.box(600, 80, 160, 56, 'Oil mist detector', 'XS 8813 / 8814', 'om', 'om') +
       ac('680,136 680,176', 'var(--ink-2)', 1, 1.8) +
       D.box(600, 178, 160, 56, 'Alarm + slowdown', 'low-speed engine', 'al', 'al') +

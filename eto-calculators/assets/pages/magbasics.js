@@ -59,7 +59,7 @@
   const F3 = () => { const D = ETO.D;
     const side = (cx, k, mot) => {
       const poles = `<rect class="blk" x="${cx - 120}" y="70" width="40" height="120" rx="4"/><rect class="blk alt" x="${cx + 80}" y="70" width="40" height="120" rx="4"/>` + D.t(cx - 100, 136, 'N', 'lb') + D.t(cx + 100, 136, 'S', 'lb') +
-        [86, 174].map(y => vec(cx - 78, y, cx + 78, y, 'c3', 2)).join('') + vec(cx - 78, 130, cx - 26, 130, 'c3', 2) + `<line class="w c3" style="stroke-width:2" x1="${cx + 22}" y1="130" x2="${cx + 66}" y2="130"/>` + head(cx + 22, 130, cx + 78, 130, 'c3');
+        [86, 174].map(y => vec(cx - 80, y, cx + 78, y, 'c3', 2)).join('') + vec(cx - 80, 130, cx - 26, 130, 'c3', 2) + `<line class="w c3" style="stroke-width:2" x1="${cx + 22}" y1="130" x2="${cx + 66}" y2="130"/>` + head(cx + 22, 130, cx + 78, 130, 'c3');
       const cond = `<circle class="sym" cx="${cx}" cy="130" r="18"/><path class="w" d="M${cx - 9} 121l18 18M${cx + 9} 121l-18 18"/>`;
       const arr = mot ? vec(cx, 156, cx, 226, 'c2', 4) + D.t(cx + 12, 214, 'force F', 'bs', 'start') : vec(cx, 104, cx, 34, 'c2', 4) + D.t(cx + 12, 46, 'pushed (v)', 'bs', 'start');
       return D.hs(k, poles + cond + `<rect class="hit" x="${cx - 120}" y="30" width="240" height="200"/>`) + arr; };

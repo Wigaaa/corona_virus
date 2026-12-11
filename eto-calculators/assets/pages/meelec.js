@@ -77,9 +77,9 @@
   // ---------- Figure 3: injection cycle (stepper) ----------
   const F3 = () => { const D = ETO.D;
     const pist = (y1, y2) => `<rect x="372" y="${y1}" width="76" height="34" rx="3" fill="color-mix(in srgb,${HY} 22%,var(--card))" stroke="var(--ink-2)" stroke-width="1.6"/><rect x="397" y="${y2}" width="26" height="${y1 - y2}" fill="color-mix(in srgb,${FU} 30%,var(--card))" stroke="var(--ink-2)" stroke-width="1.4"/>`;
-    const s = D.box(30, 40, 120, 46, 'Tacho', 'crank angle', 'tc') + `<polyline class="w" data-p="t" points="90,86 90,138" stroke-dasharray="6 4"/>` +
+    const s = D.box(30, 40, 120, 46, 'Tacho', 'crank angle', 'tc') + `<polyline class="w" data-p="t" points="90,86 90,140" stroke-dasharray="6 4"/>` +
       D.box(30, 140, 120, 50, 'CCU', 'cylinder control', 'cc') + `<polyline class="w" data-p="c" points="150,165 208,165" stroke-dasharray="6 4"/>` +
-      D.box(205, 40, 100, 46, 'Accumulator', 'from HPS', 'ac') + `<polyline class="w" data-p="h" points="255,86 255,138"/>` +
+      D.box(205, 40, 100, 46, 'Accumulator', 'from HPS', 'ac') + `<polyline class="w" data-p="h" points="255,86 255,140"/>` +
       D.box(205, 140, 100, 50, 'FIVA / ELFI', 'valve', 'fv') + `<polyline class="w" data-p="h" points="305,175 336,175 336,252 400,252"/>` +
       `<polyline points="255,190 255,240" fill="none" stroke="var(--ink-2)" stroke-width="2" stroke-dasharray="2 4"/>` + D.t(262, 236, 'to drain', 'bs', 'start') +
       D.hs('bo', `<rect x="360" y="60" width="100" height="200" rx="8" fill="none" stroke="var(--ink-2)" stroke-width="2.4"/>`) + D.t(410, 278, 'fuel booster', 'bs') +
@@ -112,11 +112,11 @@
 
   // ---------- Figure 4: hydraulic power supply (stepper) ----------
   const F4 = () => { const D = ETO.D;
-    const hcu = [0, 1, 2, 3].map(i => D.box(600, 40 + i * 60, 96, 44, 'HCU ' + (i + 1), 'accumulators', 'hc') + `<polyline class="w" data-p="c" points="570,${62 + i * 60} 598,${62 + i * 60}"/>` + D.dot(570, 62 + i * 60) +
+    const hcu = [0, 1, 2, 3].map(i => D.box(600, 40 + i * 60, 96, 44, 'HCU ' + (i + 1), 'accumulators', 'hc') + `<polyline class="w" data-p="c" points="570,${62 + i * 60} 600,${62 + i * 60}"/>` + D.dot(570, 62 + i * 60) +
       `<polyline points="696,${62 + i * 60} 730,${62 + i * 60}" fill="none" stroke="var(--ink-2)" stroke-width="2" stroke-dasharray="2 4"/>` + D.dot(730, 62 + i * 60)).join('');
-    const s = D.box(20, 150, 120, 50, 'Main lube', 'oil system', 'lo') + `<polyline class="w" data-p="c" points="140,175 176,175"/>` +
+    const s = D.box(20, 150, 120, 50, 'Main lube', 'oil system', 'lo') + `<polyline class="w" data-p="c" points="140,175 178,175"/>` +
       D.box(178, 150, 140, 50, 'Filters', 'auto + redundancy', 'fi') + `<polyline class="w" data-p="c" points="318,175 336,175"/>` + D.dot(336, 175) +
-      `<polyline class="w" data-p="m" points="336,175 336,92 358,92"/>` + `<polyline class="w" data-p="e" points="336,175 336,252 358,252"/>` +
+      `<polyline class="w" data-p="m" points="336,175 336,92 360,92"/>` + `<polyline class="w" data-p="e" points="336,175 336,252 360,252"/>` +
       D.box(360, 68, 176, 48, 'Engine-driven pumps', 'via step-up gear', 'mp', 'm') +
       D.box(360, 228, 176, 48, 'Electric start-up pumps', 'motors from the switchboard', 'ep', 'e') +
       `<polyline class="w" data-p="m" points="536,92 570,92"/>` + `<polyline class="w" data-p="e" points="536,252 570,252"/>` +

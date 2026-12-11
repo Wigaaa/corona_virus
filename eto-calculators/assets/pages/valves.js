@@ -11,7 +11,7 @@ return ETO.fig({ id: 'vmo', title: 'Motor-operated valve actuator – inside the
   svg: D.hs('enc', `<rect x="240" y="20" width="490" height="270" rx="12" fill="none" stroke="var(--line-2)" stroke-dasharray="6 5"/>`) + D.t(720, 40, 'ACTUATOR', 'zn', 'end') +
     D.box(20, 26, 170, 50, 'PLC / IAS', 'open · close · feedback', 'plc') + D.box(20, 115, 170, 50, 'Switchboard / MCC', '3-phase supply', 'mcc') +
     D.box(260, 40, 180, 50, 'Local controls', 'Local / Off / Remote', 'loc') + D.pa('190,50 258,50', 'dash') +
-    D.box(260, 115, 180, 50, 'Reversing contactors', 'open / close', 'rc') + D.w('190,140 258,140') + D.pa('350,90 350,113', 'dash') +
+    D.box(260, 115, 180, 50, 'Reversing contactors', 'open / close', 'rc') + D.w('190,140 260,140') + D.pa('350,90 350,113', 'dash') +
     D.box(478, 115, 100, 50, 'Motor', 'PTC / thermostat', 'mot') + D.w('440,140 478,140') + D.w('528,165 528,200') +
     D.box(478, 200, 182, 50, 'Worm gear', 'self-locking', 'wg') + D.w('660,225 686,225') + D.hs('hw', `<circle class="sym" cx="700" cy="225" r="14"/><path d="${hw}" stroke="var(--accent)" stroke-width="1.6"/>`) + D.t(700, 262, 'handwheel', 'bs') +
     D.box(260, 200, 180, 50, 'Limit + torque switches', 'end positions · overload', 'lts') + D.pa('350,200 350,167', 'dash') + D.w('440,225 478,225', '', 'dsh') +
@@ -46,7 +46,7 @@ return ETO.fig({ id: 'vfs', title: 'Spring-return pneumatic actuator – why it 
     D.hs('sc', `<path d="M600 180H750" stroke="var(--mut)" stroke-width="2"/>`) + D.t(600, 202, 'closed', 'bs') + D.t(750, 202, 'open', 'bs') +
     D.box(350, 180, 130, 44, 'PLC output', '', 'plc') + D.pa('415,180 415,109', 'dash') +
     `<g data-v="fa">` + D.pa('170,72 196,72', 'c1') + D.pa('320,72 346,72', 'c1') + D.pa('490,72 556,72', 'c1') + `</g>` +
-    `<g data-v="ex">` + D.pa('550,98 490,98', 'c2') + D.pa('455,110 455,150', 'c2') + D.t(464, 150, 'vented', 'bs', 'start') + `</g>` +
+    `<g data-v="ex">` + D.pa('550,98 490,98', 'c2') + D.pa('455,107 455,150', 'c2') + D.t(464, 150, 'vented', 'bs', 'start') + `</g>` +
     `<g data-v="xs">` + X(415, 146) + `</g><g data-v="xa">` + X(180, 85) + `</g>` +
     `<g data-v="vo">` + D.t(680, 250, 'VALVE OPEN', 'lb') + `</g><g data-v="vc">` + D.t(680, 250, 'VALVE CLOSED (safe position)', 'warn') + `</g>` +
     D.t(20, 300, 'Fail closed (FC) shown. Fail open (FO): spring on the other side. Double-acting, no spring: fail-as-is on air loss.', 'bs', 'start') +

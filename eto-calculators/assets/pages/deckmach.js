@@ -16,7 +16,7 @@
     D.hs('dr', `<rect class="blk" x="560" y="134" width="140" height="90" rx="6"/><path d="M570 150H690M570 165H690M570 180H690M570 195H690M570 210H690" stroke="var(--mut)" stroke-width="1.2"/>`) + D.t(630, 246, 'drum', 'lb') +
     D.hs('bb', `<path d="M556 128H704M556 230H704" stroke="#d97706" stroke-width="6" stroke-linecap="round"/><path class="w" d="M704 128V100"/><circle class="sym" cx="704" cy="92" r="9"/>`) + D.t(716, 96, 'band brake', 'lb', 'start') + D.t(716, 112, 'spindle or cylinder', 'bs', 'start') +
     D.hs('ln', `<path d="M700 200H840" fill="none" stroke="var(--ink-2)" stroke-width="3" stroke-dasharray="10 4"/>`) + D.t(840, 190, 'mooring line', 'lb', 'end') +
-    D.box(40, 290, 170, 50, 'Control stand', 'dead-man lever · E-stop', 'cs') + D.pa('125,288 125,252 295,252 295,81', 'dash') +
+    D.box(40, 290, 170, 50, 'Control stand', 'dead-man lever · E-stop', 'cs') + D.pa('125,290 125,252 295,252 295,81', 'dash') +
     D.box(560, 290, 160, 50, 'Limit switches', 'slack line · drum full', 'ls') + D.w('680,230 680,290', '', 'dsh') + D.pa('560,315 211,315', 'dash') +
     D.t(20, 370, 'The brake should render (slip) before the line breaks – brake capacity is tested and recorded (OCIMF MEG4).', 'bs', 'start'),
   keys: {
@@ -52,7 +52,7 @@ return ETO.fig({ id: 'dhp', title: 'Hydraulic power unit – circuit and stored 
     D.w('80,190 80,220') + D.box(30, 220, 100, 30, 'suction filter', '', 'sf') + D.w('80,250 80,282') +
     D.box(20, 282, 200, 70, 'Tank', 'level · temperature · heater', 'tk', '', 'alt') +
     D.w('100,170 175,170') + fa('125,170 145,170') + D.box(175, 155, 100, 30, 'pressure filter', '', 'pf') + D.w('275,170 480,170') +
-    D.dot(300, 170) + D.w('300,170 300,250') + D.box(280, 250, 40, 30, 'RV', '', 'rv') + D.w('300,280 300,292 222,292') +
+    D.dot(300, 170) + D.w('300,170 300,250') + D.box(280, 250, 40, 30, 'RV', '', 'rv') + D.w('300,280 300,292 220,292') +
     D.dot(380, 170) + D.w('380,170 380,158') + D.w('380,142 380,110') + D.hs('acc', `<rect x="366" y="40" width="28" height="70" rx="14" fill="color-mix(in srgb,#dc2626 14%,var(--card))" stroke="#dc2626" stroke-width="2"/><path d="M366 70H394" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 3"/>`) + D.t(402, 62, 'accumulator', 'lb', 'start') + D.t(402, 78, 'STORED ENERGY', 'warn', 'start') +
     D.hs('iv', `<path class="sym" d="M372 142H388L372 158H388Z"/>`) + D.t(394, 156, 'isolation', 'bs', 'start') +
     D.dot(380, 126) + D.w('380,126 348,126') + D.hs('dv', `<path class="sym" d="M348 118V134L332 118V134Z"/>`) + D.t(340, 112, 'dump', 'bs') + D.w('332,126 318,126') + D.pa('318,126 300,126', '') + D.t(296, 130, 'to tank', 'bs', 'end') +
@@ -60,7 +60,7 @@ return ETO.fig({ id: 'dhp', title: 'Hydraulic power unit – circuit and stored 
     D.box(480, 140, 130, 60, 'Directional valve', 'solenoids', 'dcv') +
     D.w('610,160 650,160') + D.box(650, 145, 70, 30, 'CBV', '', 'cbv', '', 'alt') + D.w('720,160 754,160') + D.w('610,186 754,186') +
     D.hs('hm', `<circle class="sym" cx="780" cy="173" r="26"/>`) + D.t(780, 178, 'M', 'sy') + D.t(780, 222, 'hydraulic motor', 'lb') + D.t(780, 238, '(winch drum)', 'bs') +
-    D.w('545,200 545,320 510,320') + fa('545,240 545,270') + D.box(420, 305, 90, 30, 'return filter', '', 'rf') + D.w('420,320 400,320') + D.box(330, 305, 70, 30, 'cooler', '', 'co') + D.w('330,320 222,320') +
+    D.w('545,200 545,320 510,320') + fa('545,240 545,270') + D.box(420, 305, 90, 30, 'return filter', '', 'rf') + D.w('420,320 400,320') + D.box(330, 305, 70, 30, 'cooler', '', 'co') + D.w('330,320 220,320') +
     D.t(240, 380, 'Motor isolated ≠ zero energy: release / block hydraulic energy and confirm zero pressure on the gauge first.', 'bs', 'start'),
   keys: {
     em: ['Electric motor', 'Starter, run / fault feedback, standby pump changeover.'],

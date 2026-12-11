@@ -7,12 +7,12 @@
   const NOTE = '<p>General guidance for typical shipboard chiller and provision refrigeration plants. Maker manuals, refrigerant (F-gas / ozone) regulations, flag and class rules and the company SMS always govern. Values shown are typical only.</p>';
 
   const NF1 = () => { const D = ETO.D; return ETO.fig({ id: 'cpd', title: 'Provision plant compressor on pump-down control (typical)', w: 860, h: 380, minw: 680,
-  svg: D.box(60, 260, 140, 50, 'Compressor', '', 'cp') + D.w('130,260 130,102') + D.pa('130,200 130,180', '') +
+  svg: D.box(60, 260, 140, 50, 'Compressor', '', 'cp') + D.w('130,260 130,100') + D.pa('130,200 130,180', '') +
     D.dot(130, 225) + D.w('130,225 104,225') + D.hs('hp', `<circle class="sym" cx="92" cy="225" r="12"/>`) + D.t(92, 229, 'HP', 'bs') +
     D.box(60, 50, 140, 50, 'Condenser', 'sea water cooled', 'cd') + D.w('200,75 240,75') +
     D.box(240, 55, 100, 40, 'Receiver', '', 'rc') + D.w('340,75 372,75') + D.box(372, 60, 80, 30, 'drier', '', 'fd') + D.w('452,75 490,75') +
     D.box(490, 55, 110, 40, 'Liquid solenoid', '', 'sv', '', 'alt') + D.w('600,75 630,75') + D.box(630, 58, 60, 34, 'TXV', '', 'tx') + D.w('690,75 770,75') + D.pa('770,75 770,106', '') +
-    D.box(700, 108, 140, 110, 'Evaporator', 'room air cooler', 'ev') + D.w('770,218 770,285 202,285') + D.pa('500,285 470,285', '') +
+    D.box(700, 108, 140, 110, 'Evaporator', 'room air cooler', 'ev') + D.w('770,218 770,285 200,285') + D.pa('500,285 470,285', '') +
     D.dot(560, 285) + D.w('560,285 560,318') + D.hs('lp', `<circle class="sym" cx="560" cy="330" r="12"/>`) + D.t(560, 334, 'LP', 'bs') + D.pa('548,330 202,300', 'dash') +
     D.box(480, 150, 150, 44, 'Room thermostat', '', 'th') + D.pa('545,150 545,97', 'dash') +
     `<g data-v="sl"><rect x="470" y="22" width="140" height="22" rx="4" fill="var(--card)"/>` + D.t(540, 38, 'solenoid OPEN', 'lb') + `</g>` +

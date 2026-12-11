@@ -101,7 +101,7 @@
     return ETO.fig({ id: 'mnk', title: 'Magnetic speed pickup – one pulse per tooth', w: 800, h: 326, minw: 620, svg: s,
       keys: {
         pu: ['Magnetic pickup (MPU)', 'A magnet and coil: each passing tooth changes the magnetic field and induces an AC pulse. Output voltage rises with speed and falls with a bigger gap; most Woodward controls need at least 1.5 V AC at the lowest speed.'],
-        gp: ['Air gap', 'Woodward sets 0.25–1.02 mm (0.010–0.040 in) at the closest point; the pickup is damaged if it touches the gear. One method: screw in until it touches (engine stopped), then back off by the thread pitch.'],
+        gp: ['Air gap', 'Woodward sets 0.25–1.02 mm (0.010–0.040 in) at the closest point; the pickup is damaged if it touches the gear. Woodward manual 82510 method: engine stopped, screw in until it touches a tooth, then back out. One full turn is already too much – it moves the pickup 1.41 mm on a 5/8-18 thread, about 1.27 mm on 3/4-20 and 1.5 mm on a metric thread, more than the 1.02 mm maximum. Back out only part of a turn so the gap is 0.25–1.02 mm (e.g. half a turn on 5/8-18 ≈ 0.71 mm – derived), turn the gear through a full revolution to check clearance, then lock the jam nut. Check for at least 1.5 V AC at the lowest speed.'],
         gw: ['Gear / flywheel teeth', 'Must be magnetic – aluminium, brass and some stainless steels will not excite a magnetic pickup (Woodward).'],
         gv: ['Governor / tacho input', 'Converts pulse frequency to rpm: rpm = f × 60 ÷ teeth. On electronically controlled engines a tacho / angle-encoder system also gives the crank position.'] } }); };
 

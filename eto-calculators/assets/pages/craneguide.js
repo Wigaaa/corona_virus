@@ -17,8 +17,8 @@
     D.box(260, 30, 170, 50, 'Crane PLC', 'often safety PLC', 'plc') + D.pa('345,80 345,148', 'dash') + D.t(352, 120, 'valve signals', 'bs', 'start') +
     D.box(500, 30, 150, 50, 'Joysticks', 'cab or radio remote', 'joy') + D.pa('500,55 432,55', 'dash') +
     D.pa('170,320 190,320 190,66 258,66', 'dash') + D.t(198, 270, 'level · temp ·', 'bs', 'start') + D.t(198, 284, 'filter switches', 'bs', 'start') +
-    D.pa('258,42 200,42 200,52 172,52', 'dash') + D.t(186, 24, 'start permit', 'bs') +
-    D.w('345,240 345,336 172,336') + D.t(352, 330, 'return to tank', 'bs', 'start') +
+    D.pa('260,42 200,42 200,52 172,52', 'dash') + D.t(186, 24, 'start permit', 'bs') +
+    D.w('345,240 345,336 170,336') + D.t(352, 330, 'return to tank', 'bs', 'start') +
     D.box(640, 306, 170, 44, 'E-stop', 'hard-wired, fail-safe', 'es', '', 'red') + D.pa('640,326 450,326 450,232 432,232', 'dash') + D.pa('640,342 620,342 620,362 8,362 8,52 18,52', 'dash') +
     D.t(20, 390, 'Brakes are released by hydraulic pressure – loss of pressure applies them (fail-safe).', 'bs', 'start'),
   keys: {
@@ -44,8 +44,8 @@ return ETO.fig({ id: 'cel', title: 'All-electric crane – common DC bus and low
     drv(220, 'hoist', 'inv', 'hoi') + drv(420, 'slew', 'inv', 'slw') + drv(620, 'luff', 'inv', 'luf') +
     D.w('120,150 120,200') + D.dot(120, 150) + D.box(60, 200, 120, 44, 'Chopper', '', 'chp') + D.w('120,244 120,270') + D.box(60, 270, 120, 44, 'Resistor', '', 'res', '', 'alt') +
     `<g data-v="m">` + D.pa('300,158 300,198', 'c1') + D.t(280, 368, 'hoisting: energy from the switchboard', 'lb', 'start') + D.pa('186,70 186,128', 'c1') + `</g>` +
-    `<g data-v="s">` + D.pa('330,198 330,136 470,136 470,198', 'c2') + D.t(280, 368, 'lowering energy from the hoist feeds slew / luff', 'lb', 'start') + `</g>` +
-    `<g data-v="r">` + D.pa('330,198 330,136 150,136 150,198', 'c2') + D.t(280, 368, 'surplus → resistor (heat) or AFE → switchboard', 'lb', 'start') + D.pa('186,128 186,70', 'c2') + D.t(198, 76, 'AFE: reverse power', 'warn', 'start') + D.t(198, 92, 'risk at low ship load', 'bs', 'start') + `</g>` +
+    `<g data-v="s">` + D.pa('330,200 330,136 470,136 470,198', 'c2') + D.t(280, 368, 'lowering energy from the hoist feeds slew / luff', 'lb', 'start') + `</g>` +
+    `<g data-v="r">` + D.pa('330,200 330,136 150,136 150,198', 'c2') + D.t(280, 368, 'surplus → resistor (heat) or AFE → switchboard', 'lb', 'start') + D.pa('186,128 186,70', 'c2') + D.t(198, 76, 'AFE: reverse power', 'warn', 'start') + D.t(198, 92, 'risk at low ship load', 'bs', 'start') + `</g>` +
     D.t(20, 392, 'Mechanical brakes: spring-applied, electrically released; the drive proves torque before releasing.', 'bs', 'start'),
   steps: [
     { t: 'Hoisting', d: 'The hoist motor draws energy from the switchboard through the rectifier and the common DC bus.', show: ['m'] },
@@ -69,7 +69,7 @@ return ETO.fig({ id: 'cel', title: 'All-electric crane – common DC bus and low
     D.w('405,90 405,182') + D.w('545,90 545,182', '', 'dsh') + D.t(553, 140, 'fieldbus / signals', 'bs', 'start') +
     D.box(700, 40, 120, 50, 'Winches', 'cylinders', 'wi') + D.w('760,90 760,182') +
     D.box(20, 270, 170, 46, 'Switchboard', 'main / emergency', 'swb') + D.w('190,293 405,293 405,228') +
-    D.box(20, 120, 170, 60, 'Ship / platform', 'control system', 'scs') + D.w('190,150 250,150 250,205 328,205', '', 'dsh') +
+    D.box(20, 120, 170, 60, 'Ship / platform', 'control system', 'scs') + D.w('190,150 250,150 250,205 330,205', '', 'dsh') +
     D.t(20, 222, 'status · alarms · E-stop · gas / ESD stop', 'bs', 'start'),
   keys: {
     rot: ['Rotating upper structure', 'Crane house, cab, MCC, PLC, winches and boom.'],

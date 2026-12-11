@@ -54,10 +54,10 @@ return ETO.fig({ id: 'dar', title: 'DP architecture – everything split into re
   const NF3 = () => { const D = ETO.D; const vb = (y, n, v, k) => D.box(40, y, 160, 50, n, v, k);
 return ETO.fig({ id: 'dsv', title: 'Why three sensors – median voting (example headings)', w: 860, h: 290, minw: 680,
   svg: vb(30, 'Gyro 1', '120.2°', 'g') + vb(110, 'Gyro 2', '124.9°', 'g') +
-    D.w('200,55 260,55 260,120 318,120') + D.w('200,135 318,135') + D.box(320, 95, 170, 90, 'DP comparison', '', 'cmp') +
+    D.w('200,55 260,55 260,120 320,120') + D.w('200,135 320,135') + D.box(320, 95, 170, 90, 'DP comparison', '', 'cmp') +
     D.pa('490,140 598,140') + D.box(600, 110, 220, 60, 'Heading to DP', '', 'out') +
     `<g data-v="a">` + D.t(405, 172, 'differ by 4.7°', 'bs') + D.t(710, 196, 'alarm – but which one is wrong?', 'warn') + `</g>` +
-    `<g data-v="b">` + vb(190, 'Gyro 3', '120.4°', 'g') + D.w('200,215 260,215 260,160 318,160') + D.t(405, 172, 'median', 'bs') +
+    `<g data-v="b">` + vb(190, 'Gyro 3', '120.4°', 'g') + D.w('200,215 260,215 260,160 320,160') + D.t(405, 172, 'median', 'bs') +
       D.t(710, 196, '120.4° – gyro 2 rejected', 'lb') + `<path d="M172 128l14 14M186 128l-14 14" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>` + `<rect x="40" y="110" width="160" height="50" rx="9" fill="none" stroke="#dc2626" stroke-width="2.6"/>` + D.t(120, 104, 'rejected', 'warn') + `</g>`,
   steps: [
     { t: 'Two sensors', d: 'With two sensors the DP can only see that they disagree – it cannot know which one is wrong.', show: ['a'] },

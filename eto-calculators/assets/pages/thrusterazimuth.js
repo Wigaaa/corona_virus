@@ -41,7 +41,7 @@ return ETO.fig({ id: 'tch', title: 'CP hub and pitch oil path – where pitch dr
     D.t(485, 196, 'hollow propeller shaft · oil tube inside', 'bs') +
     D.hs('hub', `<rect x="600" y="70" width="180" height="160" rx="26" fill="${FL}" stroke="var(--ink-2)" stroke-width="2.2"/><rect x="620" y="114" width="140" height="72" fill="var(--card)" stroke="var(--ink-2)" stroke-width="1.8"/>`) +
     `<g data-v="a"><rect x="621" y="115" width="59" height="70" fill="#f59e0b" opacity=".35"/></g>` +
-    `<line x1="620" y1="144" x2="696" y2="144" stroke="var(--ink-2)" stroke-width="1.6"/><line x1="620" y1="156" x2="696" y2="156" stroke="var(--ink-2)" stroke-width="1.6"/>` +
+    `<line x1="621" y1="144" x2="696" y2="144" stroke="var(--ink-2)" stroke-width="1.6"/><line x1="621" y1="156" x2="696" y2="156" stroke="var(--ink-2)" stroke-width="1.6"/>` +
     D.hs('pis', `<rect x="680" y="114" width="16" height="72" fill="#94a3b8" stroke="var(--ink-2)" stroke-width="1.6"/>`) +
     D.hs('bl', `<line x1="688" y1="114" x2="688" y2="78" stroke="var(--ink-2)" stroke-width="3"/><line x1="688" y1="186" x2="688" y2="222" stroke="var(--ink-2)" stroke-width="3"/><ellipse cx="688" cy="46" rx="10" ry="28" fill="#94a3b8" stroke="var(--ink-2)" stroke-width="1.6"/><ellipse cx="688" cy="254" rx="10" ry="28" fill="#94a3b8" stroke="var(--ink-2)" stroke-width="1.6"/>`) +
     D.t(706, 40, 'blade', 'bs', 'start') + D.t(650, 108, 'ahead side', 'bs') + D.t(728, 108, 'astern side', 'bs') + D.t(788, 150, 'hub', 'bs', 'start') +

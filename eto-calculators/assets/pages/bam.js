@@ -48,7 +48,7 @@ return ETO.fig({ id: 'bmh', title: 'Alert states – silence, acknowledge, trans
   const NF3 = () => { const D = ETO.D; const src = [['Radar', 'A', 'ra'], ['ECDIS', 'A', 'ec'], ['Gyro / GNSS', 'B', 'se'], ['Autopilot', 'B', 'ap'], ['Engine room', 'C', 'er']];
 return ETO.fig({ id: 'bmc', title: 'Central alert management (CAM-HMI) – alerts in, commands out', w: 860, h: 370, minw: 680,
   svg: src.map((s, i) => { const y = 30 + i * 66, c = y + 22; return D.box(20, y, 170, 44, s[0], '', s[2], '', s[1] === 'C' ? 'alt' : '') + `<circle cx="210" cy="${c}" r="13" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>` + D.t(210, c + 5, s[1], 'lb') +
-      `<line class="ar" x1="224" y1="${c - 4}" x2="430" y2="${c - 4}" marker-end="url(#ah)"/>` + (s[1] !== 'C' ? `<line class="ar dash" x1="428" y1="${c + 6}" x2="223" y2="${c + 6}" marker-end="url(#ah)"/>` : ''); }).join('') +
+      `<line class="ar" x1="224" y1="${c - 4}" x2="430" y2="${c - 4}" marker-end="url(#ah)"/>` + (s[1] !== 'C' ? `<line class="ar dash" x1="430" y1="${c + 6}" x2="223" y2="${c + 6}" marker-end="url(#ah)"/>` : ''); }).join('') +
     D.t(326, 46, 'alerts →', 'bs') + D.t(326, 84, '← silence · transfer (no ack)', 'bs') + D.t(326, 220, '← silence · ack', 'bs') + D.t(326, 306, 'information only', 'bs') +
     D.hs('cam', `<rect class="blk" x="430" y="30" width="190" height="300" rx="10"/>`) + D.t(525, 60, 'CAM-HMI', 'bl') +
     ['active alert list', 'priority · category', 'source · time', 'central silence', 'acknowledge cat. B', 'cat. A → at source', 'cat. C → information', 'alert history', 'source link monitoring'].map((t, i) => D.t(525, 92 + i * 26, t, 'bs')).join('') +

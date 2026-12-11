@@ -51,7 +51,7 @@
       D.hs('bp', `<path d="M490 11L510 29L510 11L490 29Z" fill="var(--card)" stroke="var(--ink-2)" stroke-width="1.4"/><path d="M510 11L530 29L530 11L510 29Z" fill="var(--card)" stroke="var(--ink-2)" stroke-width="1.4"/>`) + D.t(612, 16, 'bypass (if fitted)', 'bs', 'start') +
       D.box(40, 210, 150, 46, 'SCR control', 'dosing rate', 'cu') +
       D.box(250, 210, 110, 46, 'Dosing pump', '', 'dp') + D.box(400, 210, 110, 46, 'Urea tank', 'reductant', 'ut') +
-      ar('398,233 362,233', WAT) + ar('305,210 305,72', WAT) + ar('190,233 248,233', 'var(--ink-2)', 1) +
+      ar('400,233 362,233', WAT) + ar('305,210 305,72', WAT) + ar('190,233 248,233', 'var(--ink-2)', 1) +
       ln('200,107 200,170', 'var(--ink-2)', 2.2, 1) + ln('250,107 250,170 115,170', 'var(--ink-2)', 2.2, 1) + D.dot(200, 170) + ar('115,170 115,208', 'var(--ink-2)', 1, 2.2) +
       ar('75,100 75,208', 'var(--ink-2)', 1, 2.2) +
       ln('640,107 640,290 100,290', 'var(--ink-2)', 2.2, 1) + ar('100,290 100,258', 'var(--ink-2)', 1, 2.2) +
@@ -111,8 +111,8 @@
       ar('430,70 430,22 600,22', EXH, '', 5) + D.t(608, 26, 'to funnel', 'bs', 'start') +
       D.hs('an', sen(520, 48, 'SO₂')) + D.t(540, 62, 'SO₂ / CO₂ analyser', 'bs', 'start') +
       D.box(600, 90, 120, 46, 'Seawater pump', '', 'sp') + D.box(760, 90, 84, 46, 'Sea inlet', '', 'si') +
-      ar('758,113 722,113', WAT) + ar('600,113 482,113', WAT) + ln('482,113 470,113 470,122 400,122', WAT, 1.8) +
-      ln('430,260 430,300 498,300', WAT) + D.box(500, 278, 120, 44, 'Treatment', 'if fitted', 'tr') +
+      ar('760,113 722,113', WAT) + ar('600,113 482,113', WAT) + ln('480,113 470,113 470,122 400,122', WAT, 1.8) +
+      ln('430,260 430,300 500,300', WAT) + D.box(500, 278, 120, 44, 'Treatment', 'if fitted', 'tr') +
       ar('620,300 740,300', WAT) + D.box(742, 278, 102, 44, 'Overboard', 'discharge', 'ob') +
       D.hs('dm', sen(680, 326, 'pH')) + D.t(680, 352, 'pH · PAH · turbidity · temp', 'bs') +
       D.hs('im', `<line x1="740" y1="113" x2="740" y2="140" stroke="var(--ink-2)" stroke-width="1.6"/><circle cx="740" cy="151" r="11" fill="#facc15" stroke="var(--ink-2)" stroke-width="1.4"/><text x="740" y="155" text-anchor="middle" style="font-size:9px;font-weight:700;fill:#1f2937">in</text>`) + D.t(740, 178, 'inlet water', 'bs') +
@@ -140,7 +140,7 @@
     const s =
       // exhaust side
       D.box(60, 60, 120, 44, 'TC turbine', '', 'tu') + D.box(330, 60, 200, 44, 'Exhaust receiver', '', 'er') +
-      ln('328,82 196,82', EXH, 5) + ar('196,82 182,82', EXH, '', 2.4) + D.dot(250, 82) +
+      ln('330,82 196,82', EXH, 5) + ar('196,82 182,82', EXH, '', 2.4) + D.dot(250, 82) +
       ln('60,82 24,82 24,38', EXH, 5) + ar('24,38 24,22', EXH, '', 2.4) + D.t(32, 26, 'to funnel', 'bs', 'start') +
       ln('250,82 250,44 24,44', EXH, 3) + D.dot(24, 44) + D.hs('egb', vv(140, 44)) + D.t(140, 30, 'EGB', 'bs') +
       // shaft and air side
@@ -153,12 +153,12 @@
       // cylinder bypass
       ar('515,250 515,106', AIRC, '', 2) + D.hs('cbv', vv(515, 178, true)) + D.t(528, 182, 'CBV', 'bs', 'start') +
       // EGR string
-      ln('530,82 588,82', EXH, 3) + D.hs('ps', `<path d="M556 66L574 66L565 80Z" fill="${WAT}" stroke="var(--ink-2)" stroke-width="1.2"/>`) + D.t(565, 58, 'pre-spray', 'bs') +
+      ln('530,82 590,82', EXH, 3) + D.hs('ps', `<path d="M556 66L574 66L565 80Z" fill="${WAT}" stroke="var(--ink-2)" stroke-width="1.2"/>`) + D.t(565, 58, 'pre-spray', 'bs') +
       D.box(590, 58, 150, 52, 'EGR unit', 'cooler · mist catcher', 'eu') +
       ln('665,110 665,150', EXH, 3) + D.hs('sov', vv(665, 128, true)) + D.t(678, 132, 'SOV', 'bs', 'start') +
       D.box(605, 150, 120, 48, 'EGR blower', '', 'bl') +
       ln('665,198 665,350 315,350', EXH, 3) + D.hs('btv', vv(665, 222, true)) + D.t(678, 226, 'BTV', 'bs', 'start') + ar('315,350 315,279', EXH, '', 3) +
-      D.box(760, 150, 90, 48, 'VFD', 'blower drive', 'vf') + ln('760,174 727,174', 'var(--ink-2)', 1.8) + D.dot(727, 174) +
+      D.box(760, 150, 90, 48, 'VFD', 'blower drive', 'vf') + ln('760,174 725,174', 'var(--ink-2)', 1.8) + D.dot(727, 174) +
       D.hs('o2', sen(470, 320, 'O₂')) + D.t(488, 324, 'O₂ to ME-ECS', 'bs', 'start') +
       // legend
       `<line x1="745" y1="262" x2="773" y2="262" stroke="${EXH}" stroke-width="5"/>` + D.t(780, 266, 'exhaust', 'bs', 'start') +

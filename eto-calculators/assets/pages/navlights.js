@@ -27,7 +27,7 @@ return ETO.fig({ id: 'nlc', title: 'COLREG Rule 21 arcs (plan view, ranges not t
   const NF2 = () => { const D = ETO.D; const rows = [['Masthead', 'mh'], ['Sidelight stbd', 'sl'], ['Sidelight port', 'sp'], ['Sternlight', 'sn'], ['Anchor light(s)', 'an']];
 return ETO.fig({ id: 'nlp', title: 'Navigation light panel – two supplies, one circuit per light, failure alarm', w: 860, h: 424, minw: 680,
   svg: D.box(20, 40, 130, 44, 'MSB supply', 'main', 'msb', '', 'alt') + D.box(20, 110, 130, 44, 'ESB supply', 'emergency', 'esb', '', 'alt') +
-    D.w('150,62 175,62 175,88 198,88') + D.w('150,132 175,132 175,104 198,104') + D.box(200, 66, 110, 60, 'Changeover', 'auto / manual', 'co') +
+    D.w('150,62 175,62 175,88 200,88') + D.w('150,132 175,132 175,104 200,104') + D.box(200, 66, 110, 60, 'Changeover', 'auto / manual', 'co') +
     D.w('310,96 360,96') + D.hs('bus', `<rect class="hit" x="351" y="40" width="18" height="312"/><line class="bus" x1="360" y1="40" x2="360" y2="352"/>`) + D.t(360, 30, 'panel', 'zn') +
     rows.map((r, i) => { const y = 66 + i * 56; return D.hbrk(360, 430, y, 'cb') + D.w(`430,${y} 470,${y}`) + D.hs('cm', `<rect x="470" y="${y - 14}" width="50" height="28" rx="5" style="fill:var(--card);stroke:currentColor;stroke-width:1.8"/>`) + D.t(495, y + 5, 'I', 'lb') +
       (i === 0 ? D.w(`520,${y} 560,${y}`) + D.hs('dbl', `<line x1="560" y1="${y}" x2="588" y2="${y - 12}" stroke="currentColor" stroke-width="2.2"/><circle cx="592" cy="${y - 14}" r="3" fill="currentColor"/><circle cx="592" cy="${y + 14}" r="3" fill="currentColor"/>`) + D.w(`592,${y - 14} 650,${y - 14}`) + D.w(`592,${y + 14} 650,${y + 14}`) +

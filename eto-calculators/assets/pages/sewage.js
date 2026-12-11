@@ -15,7 +15,7 @@ return ETO.fig({ id: 'sst', title: 'Extended-aeration sewage treatment plant –
     D.w('300,52 432,52 432,296 410,296') + D.hs('al', `<path d="M405 300V104" stroke="#d97706" stroke-width="3"/>`) + D.pa('405,104 320,104 320,150', 'c2') + D.t(398, 270, 'airlift', 'bs', 'end') +
     D.pa('320,209 360,209', '') + D.pa('450,133 490,133', '') +
     D.box(480, 30, 150, 44, 'Chlorination', 'or UV', 'ds') + D.pa('555,74 555,118', '') +
-    D.pa('642,272 678,272', '') + D.hs('dcl', D.pa('660,232 660,268', 'c2')) + D.t(664, 226, 'dechlorination (with Cl)', 'bs', 'start') + D.box(680, 250, 150, 44, 'Discharge pump', 'level controlled', 'dp') + D.w('830,272 850,272') + D.pa('850,272 850,206', '') + D.t(846, 196, 'overboard / holding tank', 'bs', 'end') +
+    D.pa('640,272 678,272', '') + D.hs('dcl', D.pa('660,232 660,268', 'c2')) + D.t(664, 226, 'dechlorination (with Cl)', 'bs', 'start') + D.box(680, 250, 150, 44, 'Discharge pump', 'level controlled', 'dp') + D.w('830,272 850,272') + D.pa('850,272 850,206', '') + D.t(846, 196, 'overboard / holding tank', 'bs', 'end') +
     D.t(140, 350, 'Excess sludge is removed periodically to the sludge / holding tank.', 'bs', 'start'),
   keys: {
     mac: ['Screen / macerator', 'Breaks up solids and rags; protects pumps. Motor with overload, sometimes a timer.'],
@@ -28,7 +28,7 @@ return ETO.fig({ id: 'sst', title: 'Extended-aeration sewage treatment plant –
   const NF2 = () => { const D = ETO.D; const X = (x, y) => `<path d="M${x - 8} ${y - 8}l16 16M${x + 8} ${y - 8}l-16 16" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>`;
 const wc = (x, k) => D.box(x, 20, 90, 36, 'Toilet', '', 'wc') + D.w(`${x + 45},56 ${x + 45},80`) + D.dot(x + 45, 80);
 return ETO.fig({ id: 'svc', title: 'Vacuum toilet system – control and the classic leak (typical)', w: 860, h: 360, minw: 680,
-  svg: wc(40) + wc(170) + wc(300) + D.w('85,80 538,80') + D.pa('500,80 536,80', '') + D.t(60, 104, 'vacuum piping', 'bs', 'start') +
+  svg: wc(40) + wc(170) + wc(300) + D.w('85,80 540,80') + D.pa('500,80 536,80', '') + D.t(60, 104, 'vacuum piping', 'bs', 'start') +
     D.box(540, 50, 140, 130, 'Collection tank', '', 'ct') + D.hs('lsw', `<circle class="sym" cx="554" cy="76" r="4"/><circle class="sym" cx="554" cy="142" r="4"/><circle class="sym" cx="554" cy="164" r="4"/>`) + D.t(562, 80, 'high alarm', 'bs', 'start') + D.t(562, 146, 'pump start', 'bs', 'start') + D.t(562, 168, 'pump stop', 'bs', 'start') +
     D.w('660,50 660,36 700,36 700,130 720,130') + D.w('700,70 720,70') + D.dot(700, 70) + D.box(720, 50, 120, 40, 'Vacuum pump 1', '', 'vp') + D.box(720, 110, 120, 40, 'Vacuum pump 2', '', 'vp') +
     D.dot(470, 80) + D.w('470,80 470,140') + D.box(380, 140, 140, 40, 'Vacuum switch', 'or transmitter', 'ps') + D.pa('450,180 450,214 856,214 856,72 842,72', 'dash') +

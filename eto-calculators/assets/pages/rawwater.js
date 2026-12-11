@@ -42,11 +42,11 @@ return ETO.fig({ id: 'rwc', title: 'Electric submersible pump in a caisson (sect
   svg: D.bus(40, 300, 40, '', '') + D.t(40, 28, 'switchboard (IT system)', 'lb', 'start') +
     D.w('120,40 120,80') + D.dot(120, 40) + D.box(60, 80, 120, 40, 'Breaker / fuses', '', 'brk') +
     D.w('120,120 120,150') + D.box(60, 150, 120, 50, 'Starter', 'DOL / soft / VFD', 'st') +
-    D.box(220, 150, 170, 50, 'Motor protection relay', 'overload · underload · phase', 'mpr', '', 'alt') + D.pa('218,175 182,175', 'dash') +
+    D.box(220, 150, 170, 50, 'Motor protection relay', 'overload · underload · phase', 'mpr', '', 'alt') + D.pa('220,175 182,175', 'dash') +
     D.w('300,40 455,40 455,74') + D.dot(300, 40) + D.box(360, 74, 190, 40, 'IMD', 'earth fault / insulation', 'imd') +
     D.w('120,200 120,260 300,260') + D.hs('ct', `<circle cx="120" cy="230" r="8" fill="none" stroke="var(--accent)" stroke-width="2"/>`) + D.pa('128,230 300,230 300,202', 'dash') + D.t(136, 224, 'CTs', 'bs', 'start') + D.box(300, 240, 110, 40, 'Deck JB', 'motor / cable split', 'jb') +
     `<rect x="560" y="214" width="290" height="166" rx="10" fill="color-mix(in srgb,#2563eb 11%,var(--field))"/>` + D.t(840, 372, 'in sea water', 'bs', 'end') +
-    D.w('410,260 500,260 500,288 598,288') + D.t(470, 252, 'submersible cable', 'bs') +
+    D.w('410,260 500,260 500,288 600,288') + D.t(470, 252, 'submersible cable', 'bs') +
     D.box(600, 258, 160, 60, 'Submersible motor', 'water-cooled', 'mot') +
     D.box(600, 222, 160, 30, 'Seal / oil chamber', '', 'seal', '', 'alt') + D.t(680, 340, 'pump section above, motor at the bottom', 'bs') +
     D.pa('760,288 800,288 800,175 392,175', 'dash') + D.t(560, 168, 'PTC / PT100 – extra cores', 'bs') +

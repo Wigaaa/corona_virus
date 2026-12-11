@@ -9,7 +9,7 @@
   const NF1 = () => { const D = ETO.D; return ETO.fig({ id: 'wro', title: 'Reverse osmosis plant – flow path (typical)', w: 860, h: 400, minw: 680,
   svg: D.box(20, 40, 120, 44, 'Feed pump', 'sea water', 'fp') + D.pa('140,62 168,62', '') +
     D.box(170, 40, 120, 44, 'Media filter', 'backwashed', 'mf') + D.pa('290,62 318,62', '') +
-    D.box(320, 40, 130, 44, 'Cartridge filters', '20 µm → 5 µm typical', 'cf') + D.w('450,62 518,62') +
+    D.box(320, 40, 130, 44, 'Cartridge filters', '20 µm → 5 µm typical', 'cf') + D.w('450,62 520,62') +
     D.box(320, 120, 130, 40, 'Antiscalant', 'dosing pump', 'as') + D.w('450,140 470,140') + D.pa('470,140 470,66', '') + D.dot(470, 62) +
     D.dot(497, 62) + D.w('497,62 497,40') + D.hs('lp', `<circle class="sym" cx="497" cy="30" r="10"/>`) + D.t(512, 34, 'LP switch', 'bs', 'start') +
     D.box(520, 40, 130, 44, 'HP pump', '55–70 bar typical', 'hp') + D.w('650,62 740,62') + D.pa('740,62 740,128', '') +
@@ -39,14 +39,14 @@
     D.hs('dm', `<rect x="316" y="150" width="148" height="18" fill="none" stroke="var(--mut)" stroke-dasharray="4 3"/>`) + D.t(390, 186, 'demister', 'bs') +
     D.hs('ev', `<rect x="316" y="240" width="148" height="96" rx="6" fill="color-mix(in srgb,#dc2626 10%,var(--card))" stroke="#dc2626"/>`) + D.t(390, 284, 'evaporator', 'lb') + D.t(390, 300, 'boils ~40–60 °C', 'bs') +
     D.box(20, 240, 150, 50, 'Engine jacket water', '70–85 °C typical', 'jw') + D.w('170,262 200,262') + D.box(200, 247, 60, 30, 'bypass', '', 'bp', '', 'alt') + D.pa('260,262 314,262', 'c2') +
-    D.w('316,320 95,320 95,292') + D.pa('200,320 180,320', 'c2') + D.w('230,277 230,320') + D.dot(230, 320) + D.t(100, 338, 'back to engine', 'bs', 'start') +
+    D.w('316,320 95,320 95,290') + D.pa('200,320 180,320', 'c2') + D.w('230,277 230,320') + D.dot(230, 320) + D.t(100, 338, 'back to engine', 'bs', 'start') +
     D.pa('560,110 466,110', 'c3') + D.t(568, 114, 'SW cooling in', 'bs', 'start') + D.t(568, 54, 'cooling out → feed', 'bs', 'start') +
-    D.w('466,62 820,62 820,372 390,372') + D.pa('600,62 640,62', 'c3') + D.pa('820,250 820,280', 'c3') + D.pa('390,372 390,340', 'c3') + D.t(610, 364, 'feed water + antiscale', 'bs') +
+    D.w('464,62 820,62 820,372 390,372') + D.pa('600,62 640,62', 'c3') + D.pa('820,250 820,280', 'c3') + D.pa('390,372 390,340', 'c3') + D.t(610, 364, 'feed water + antiscale', 'bs') +
     D.dot(780, 62) + D.pa('780,62 780,30', 'c3') + D.t(772, 28, 'excess overboard', 'bs', 'end') +
-    D.w('482,140 590,140 590,182') + D.pa('590,182 598,182', '') + D.w('482,326 580,326 580,200') + D.pa('580,200 598,200', '') +
+    D.w('480,140 590,140 590,182') + D.pa('590,182 598,182', '') + D.w('480,326 580,326 580,200') + D.pa('580,200 598,200', '') +
     D.box(600, 168, 140, 44, 'Brine / air ejector', 'creates the vacuum', 'ej') + D.pa('740,190 800,190', '') + D.t(770, 210, 'overboard', 'bs') +
     D.box(600, 270, 140, 44, 'Ejector pump', 'sea water', 'ep') + D.pa('670,270 670,214', '') +
-    D.pa('298,132 272,132', '') + D.box(150, 112, 120, 40, 'Distillate pump', '', 'dp') + D.w('210,112 210,86') +
+    D.pa('300,132 272,132', '') + D.box(150, 112, 120, 40, 'Distillate pump', '', 'dp') + D.w('210,112 210,86') +
     D.box(150, 46, 120, 40, 'Salinometer', '+ dump solenoid', 'sal') + D.pa('150,66 40,66', '') + D.t(40, 56, 'to FW tank', 'bs', 'start') +
     D.w('210,46 210,16 390,16') + D.pa('390,16 390,28', 'c2') + D.t(300, 12, 'off-spec back', 'bs') +
     D.t(20, 384, 'Vacuum typically about 90–95 %.', 'bs', 'start'),

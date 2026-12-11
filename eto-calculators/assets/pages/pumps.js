@@ -16,7 +16,7 @@ return ETO.fig({ id: 'pds', title: 'Duty / standby pumps – automatic changeove
     D.w('350,120 800,120') + D.pa('760,120 820,120', '') + D.t(830, 144, 'to consumers', 'lb', 'end') +
     D.dot(770, 120) + D.w('770,120 770,106') + D.hs('fs', `<circle class="sym" cx="770" cy="96" r="10"/>`) + D.t(770, 100, 'FS', 'bs') + `<polyline class="ar dash" points="780,96 840,96"/>` + D.dot(840, 96) +
     D.dot(720, 120) + D.w('720,120 720,80') + D.box(640, 30, 160, 50, 'Pressure switch', 'or transmitter', 'ps') +
-    D.box(280, 330, 360, 44, 'Starters / IAS', 'duty / standby select · time delay', 'st') + D.w('350,330 350,232') + D.w('570,330 570,232') +
+    D.box(280, 330, 360, 44, 'Starters / IAS', 'duty / standby select · time delay', 'st') + D.w('350,330 350,230') + D.w('570,330 570,230') +
     D.pa('800,55 840,55 840,352 642,352', 'dash') +
     `<g data-v="f1">` + D.pa('336,176 336,126', 'c1') + `</g><g data-v="f2">` + D.pa('556,176 556,126', 'c1') + `</g>` +
     `<g data-v="x1">` + X(410, 186) + D.t(262, 172, 'trip / feedback lost', 'warn', 'end') + `</g>` +

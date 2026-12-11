@@ -52,7 +52,7 @@ return ETO.fig({ id: 'jpy', title: 'Pin-and-yoke jacking – one stroke cycle (h
     D.t(250, 290, 'counterbalance valve', 'bs', 'start') + D.t(250, 304, 'on each cylinder', 'bs', 'start') +
     D.box(600, 40, 200, 48, 'Sequence PLC', 'at least one pin set in', 'plc') + D.pa('598,164 502,164', 'dash') + D.w('700,88 700,164 598,164', '', 'dsh') +
     D.box(600, 250, 200, 48, 'Pin-in / pin-out sensors', 'on every pin', 'sns', '', 'alt') + D.pa('760,250 760,92', 'dash') +
-    D.w('600,312 202,312', '', 'dsh') + D.dot(202, 312) +
+    D.w('600,312 200,312', '', 'dsh') + D.dot(202, 312) +
     D.t(330, 360, 'As drawn: the leg moves up relative to the hull = jack down (hull lowering) or leg raising.', 'bs', 'start'),
   steps: [
     { t: 'Moving pins in', d: 'With the fixed pins holding the leg, the moving-yoke pins are inserted into the next pin-hole.', show: ['y1', 'm1i', 'fi', 'mk1'] },
@@ -104,7 +104,7 @@ return ETO.fig({ id: 'jrg', title: 'Where the energy goes – jacking up and jac
     D.w('420,230 420,290') + D.dot(420, 230) + D.box(370, 290, 100, 46, 'Chopper', 'IGBT', 'chp') + D.w('470,313 530,313') +
     D.box(530, 290, 140, 46, 'Braking resistor', 'air / water cooled', 'res', '', 'alt') +
     `<g data-v="m">` + D.pa('170,150 710,150', 'c1') + D.t(430, 140, 'energy to the motors (motoring)', 'lb') + `</g>` +
-    `<g data-v="r">` + D.pa('472,302 528,302', 'c2') + D.pa('440,236 440,288', 'c2') + D.t(600, 360, 'regenerated energy → heat', 'lb') + D.pa('724,184 724,150 488,150', 'c2') + `</g>` +
+    `<g data-v="r">` + D.pa('470,302 528,302', 'c2') + D.pa('440,236 440,288', 'c2') + D.t(600, 360, 'regenerated energy → heat', 'lb') + D.pa('724,184 724,150 488,150', 'c2') + `</g>` +
     `<g data-v="d">` + `<polyline class="fp" fill="none" points="388,150 350,150"/>` + X(368, 150) + D.t(270, 140, 'diode: no way back', 'bs') + `</g>` +
     `<g data-v="f">` + X(500, 313) + D.t(420, 380, 'DC bus over-voltage → drive trips, brakes apply, lowering stops', 'warn') + `</g>` +
     `<g data-v="a">` + D.pa('710,150 172,150', 'c2') + D.t(430, 140, 'energy returned to the switchboard (AFE)', 'lb') + D.t(200, 40, 'reverse power risk', 'warn', 'start') + D.t(200, 56, 'at low ship load → PMS', 'bs', 'start') + `</g>`,

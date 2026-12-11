@@ -58,7 +58,7 @@ return ETO.fig({ id: 'ecu', title: 'ENC permits and updates – from distributor
   D.box(x, 110, 180, 70, 'ECDIS ' + n, n === 1 ? 'master' : 'back-up', 'e' + n) + D.pa(`${x + 90},250 ${x + 90},182`) + D.box(x, 250, 180, 44, 'GNSS ' + n, 'where required', 'g' + n);
 return ETO.fig({ id: 'ebk', title: 'ECDIS back-up – two independent units', w: 760, h: 380, minw: 600,
   svg: col(40, 1, 'A') + col(540, 2, 'B') +
-    `<line class="ar dash" x1="222" y1="134" x2="538" y2="134" marker-end="url(#ah)" marker-start="url(#ah)"/>` + D.t(380, 124, 'LAN – routes, chart updates', 'bs') +
+    `<line class="ar dash" x1="220" y1="134" x2="538" y2="134" marker-end="url(#ah)" marker-start="url(#ah)"/>` + D.t(380, 124, 'LAN – routes, chart updates', 'bs') +
     D.box(290, 170, 180, 60, 'Shared sensors', 'gyro · log · AIS · radar', 'sh') + D.pa('290,200 222,200') + D.pa('470,200 538,200') +
     D.box(170, 320, 420, 44, 'or: folio of up-to-date paper charts', 'as accepted by the flag Administration', 'pc', '', 'alt'),
   keys: {

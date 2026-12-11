@@ -10,7 +10,7 @@
 return ETO.fig({ id: 'aas', title: 'Compressed air systems – typical arrangement', w: 860, h: 420, minw: 680,
   svg: D.box(20, 40, 140, 44, 'Air compressor 1', 'main / starting', 'c1') + D.box(20, 110, 140, 44, 'Air compressor 2', 'main / starting', 'c2') +
     D.w('160,62 236,62') + nrv(190, 62) + D.w('160,132 236,132') + nrv(190, 132) + D.w('236,62 236,132') + D.dot(236, 62) + D.dot(236, 132) +
-    D.w('236,62 258,62') + D.w('236,132 258,132') +
+    D.w('236,62 260,62') + D.w('236,132 260,132') +
     D.box(260, 40, 140, 44, 'Air receiver 1', '25–30 bar typical', 'r1') + D.box(260, 110, 140, 44, 'Air receiver 2', '25–30 bar typical', 'r2') +
     D.w('380,40 380,30') + D.hs('fit', `<path class="sym" d="M372 30h16l-8-14z"/>`) + D.t(394, 26, 'safety valve', 'bs', 'start') +
     D.w('290,40 290,30') + D.hs('fit', `<circle class="sym" cx="290" cy="22" r="8"/><path d="M290 22l4-5" stroke="var(--ink-2)" stroke-width="1.4"/>`) + D.t(276, 26, 'gauge', 'bs', 'end') +
@@ -20,7 +20,7 @@ return ETO.fig({ id: 'aas', title: 'Compressed air systems – typical arrangeme
     D.pa('440,202 478,202', '') + D.box(480, 180, 150, 44, 'Reducing station', 'often duplicated', 'rs') +
     D.w('630,202 664,202') + D.dot(664, 202) + D.w('664,170 664,262') + D.pa('664,170 698,170', '') + D.box(700, 150, 140, 40, 'Service air', 'about 7–8 bar', 'sa') +
     D.pa('664,262 698,262', '') + D.box(700, 242, 140, 40, 'Filters + dryer', '', 'dry') + D.pa('770,282 770,298', '') + D.box(700, 300, 140, 40, 'Control air receiver', '', 'car') + D.pa('770,340 770,356', '') + D.box(700, 358, 140, 40, 'Control air', 'about 6–7 bar', 'ca') +
-    D.box(20, 300, 160, 44, 'Emergency compressor', 'hand diesel or ESB', 'ec', '', 'alt') + D.w('180,322 238,322') + nrv(210, 322) +
+    D.box(20, 300, 160, 44, 'Emergency compressor', 'hand diesel or ESB', 'ec', '', 'alt') + D.w('180,322 240,322') + nrv(210, 322) +
     D.box(240, 300, 150, 44, 'Emergency receiver', 'kept charged', 'er', '', 'alt') + D.pa('390,322 478,322', '') +
     D.box(480, 300, 180, 44, 'Aux / emergency engine', 'dead-ship start', 'de', '', 'alt'),
   keys: {

@@ -23,7 +23,7 @@
     D.w('406,115 430,115') + D.hbrk(430, 500, 115, 'cont') + D.t(465, 95, 'contactors / fuse', 'bs') + D.w('500,115 520,115') +
     D.box(520, 85, 120, 60, 'Converter', 'DC ⇄ AC', 'conv', '', 'alt') + D.w('640,115 700,115') +
     D.hs('ac', `<rect class="hit" x="691" y="40" width="18" height="150"/><line class="bus" x1="700" y1="40" x2="700" y2="190"/>`) + D.t(708, 46, 'AC bus', 'zn', 'start') +
-    D.box(128, 225, 278, 50, 'BMS', 'cell voltages, temperatures, SOC, SOH, balancing', 'bms', '', 'alt') + D.pa('193,172 193,223', 'dash') + D.pa('346,192 346,223', 'dash') + D.t(200, 205, 'measurements', 'bs', 'start') +
+    D.box(128, 225, 278, 50, 'BMS', 'cell voltages, temperatures, SOC, SOH, balancing', 'bms', '', 'alt') + D.pa('193,170 193,223', 'dash') + D.pa('346,190 346,223', 'dash') + D.t(200, 205, 'measurements', 'bs', 'start') +
     D.box(520, 225, 120, 50, 'EMS / PMS', 'mode & set-point', 'ems') + D.pa('406,258 518,258', 'dash') + D.t(462, 274, 'power limits', 'bs') + D.pa('406,236 465,236 465,130', 'dash') + D.t(472, 200, 'trip', 'warn', 'start') + D.pa('580,225 580,147', 'dash') + D.t(588, 196, 'set-point', 'bs', 'start'),
   keys: {
     cell: ['Cell', 'LFP: more thermally stable, lower energy density. NMC: higher energy density, lower thermal stability. Follow the maker’s limits.'],

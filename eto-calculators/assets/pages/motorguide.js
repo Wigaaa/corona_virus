@@ -75,7 +75,7 @@
     const brg = (x, k) => D.hs(k, `<rect class="sym" x="${x - 9}" y="132" width="18" height="36" rx="3"/>`);
     const s = D.box(20, 112, 120, 76, 'VFD', 'PWM output', 'vfd', '', 'alt') + D.w('140,150 230,150') + D.t(185, 186, 'motor cable', 'bs') +
       D.hs('mo', `<rect class="blk" x="230" y="90" width="240" height="120" rx="8"/>` + D.t(350, 108, 'Motor', 'bl')) +
-      `<line x1="244" y1="150" x2="572" y2="150" stroke="var(--ink-2)" stroke-width="6" stroke-linecap="round"/>` +
+      `<line x1="245" y1="150" x2="572" y2="150" stroke="var(--ink-2)" stroke-width="6" stroke-linecap="round"/>` +
       `<rect class="blk" x="282" y="136" width="136" height="28" rx="3" style="fill:color-mix(in srgb,#16a34a 10%,var(--card));stroke:#15803d"/>` + D.t(350, 154, 'rotor', 'bs') +
       brg(258, 'nde') + brg(442, 'de') + D.t(258, 186, 'NDE', 'bs') + D.t(442, 186, 'DE', 'bs') +
       D.hs('ld', `<rect class="sym" x="572" y="136" width="18" height="28" rx="3"/><rect class="blk" x="600" y="110" width="130" height="80" rx="9"/>`) + D.w('590,150 600,150') + D.t(665, 154, 'Pump / load', 'bl') +

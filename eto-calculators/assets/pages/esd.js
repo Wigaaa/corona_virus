@@ -36,7 +36,7 @@ return ETO.fig({ id: 'ehl', title: 'ESD hierarchy – each level includes all th
     [['PA / GA', 'alarms · beacons', 'pa'], ['HVAC', 'dampers · fans', 'hv'], ['Shunt trips', 'ISC · generators', 'st'], ['ESDVs / BDVs', 'solenoid valves', 'fe']].map((b, i) => D.pa(`660,${109 + i * 42} 708,${109 + i * 42}`, 'dash') + D.box(710, 90 + i * 42, 140, 38, b[0], b[1], b[2])).join('') +
     D.hs('ups', D.w('270,270 610,270') + D.w('270,270 270,250') + D.w('445,270 445,220') + D.w('610,270 610,250') + D.w('320,270 320,290')) + D.dot(320, 270) + D.dot(445, 270) + D.t(530, 262, '24 V DC', 'bs') +
     D.box(250, 290, 140, 44, 'ESD UPS', 'redundant · 24 V DC', 'ups') +
-    D.box(300, 20, 140, 44, 'Safety HMI', 'CCR · ESD panel', 'hmi') + `<polyline class="ar dash" points="400,66 400,118" marker-start="url(#ah)" marker-end="url(#ah)"/>` +
+    D.box(300, 20, 140, 44, 'Safety HMI', 'CCR · ESD panel', 'hmi') + `<polyline class="ar dash" points="400,64 400,118" marker-start="url(#ah)" marker-end="url(#ah)"/>` +
     D.box(470, 20, 160, 44, 'PCS / IAS', 'status · first-out only', 'pcs') + D.pa('500,120 500,66', 'dash'),
   keys: {
     pb: ['Manual ESD push-buttons', 'Protected (break-glass / flap cover), colour coded, monitored circuit (end-of-line resistors detect open and short circuit). Located at the CCR, escape routes, lifeboat stations, helideck.'],
@@ -68,7 +68,7 @@ return ETO.fig({ id: 'evb', title: 'Fail-safe ESD valve and blowdown valve – d
     `<g data-v="n">` + `<path d="${vv}" fill="var(--ink-2)"/>` + D.t(250, 308, 'open', 'lb') + D.t(496, 166, 'closed', 'bs', 'end') + D.t(420, 28, 'energised', 'lb') +
       D.pa('40,248 226,248', 'c1') + D.pa('274,248 372,248', 'c1') + `</g>` +
     `<g data-v="t">` + `<path d="${vh}" fill="#dc2626"/>` + D.t(250, 308, 'closed', 'warn') + D.t(496, 166, 'open', 'bs', 'end') + D.t(420, 28, 'de-energised', 'warn') +
-      D.pa('236,175 206,175', 'c2') + D.t(202, 179, 'vents', 'bs', 'end') + D.pa('597,168 597,196', 'c2') + D.t(603, 192, 'vents', 'bs', 'start') +
+      D.pa('236,175 206,175', 'c2') + D.t(202, 179, 'vents', 'bs', 'end') + D.pa('597,166 597,196', 'c2') + D.t(603, 192, 'vents', 'bs', 'start') +
       D.pa('508,204 508,104', 'c2') + D.t(496, 196, 'blowdown', 'bs', 'end') + `</g>` +
     `<g data-v="r">` + D.t(480, 340, 'latched – reset only permits a restart', 'warn') + `</g>`,
   steps: [
