@@ -21,12 +21,12 @@
       `<g data-v="v2">${tc(170, 196, 'crew on board, ready to take over', AMB)}${tc(590, 196, 'controls the ship', GRN)}${D.w('300,175 460,175', '', 'dsh')}${D.t(380, 166, 'control + data', 'bs')}</g>` +
       `<g data-v="v3">${tc(170, 196, 'no seafarers on board', RED)}${tc(590, 196, 'controls the ship', GRN)}${D.w('300,175 460,175', '', 'dsh')}${D.t(380, 166, 'control + data', 'bs')}</g>` +
       `<g data-v="v4">${tc(170, 196, 'ship’s system decides and acts', PUR)}${tc(590, 196, 'supervises', AMB)}${D.w('300,175 460,175', '', 'dsh')}${D.t(380, 166, 'supervision', 'bs')}</g>`;
-    return ETO.fig({ id: 'mdg', title: 'IMO degrees of autonomy – who controls the ship, and from where', w: 760, h: 236, minw: 620, svg: s,
+    return ETO.fig({ id: 'mdg', title: 'Degrees of autonomy from the 2021 scoping exercise (MSC.1/Circ.1638) – not used by the MASS Code', w: 760, h: 236, minw: 620, svg: s,
       steps: [
         { t: 'Degree One', live: ['p1'], show: ['v1'], d: 'Ship with automated processes and decision support: seafarers on board operate and control the ship’s systems. Some operations may be automated and at times unsupervised, with seafarers ready to take control (IMO MSC.1/Circ.1638, 3.4). IMO treats this as a conventional ship with extra decision-support functions.' },
         { t: 'Degree Two', live: ['p2'], show: ['v2'], d: 'Remotely controlled ship with seafarers on board: the ship is controlled and operated from another location; seafarers on board are available to take control.' },
         { t: 'Degree Three', live: ['p3'], show: ['v3'], d: 'Remotely controlled ship without seafarers on board: controlled and operated from another location, nobody on board.' },
-        { t: 'Degree Four', live: ['p4'], show: ['v4'], d: 'Fully autonomous ship: the ship’s operating system makes decisions and determines actions by itself. The list is not a hierarchy, and one ship may use several degrees during a single voyage (MSC.1/Circ.1638, 3.5). The MASS Code keeps a human master responsible in every mode (8.7.3).' }],
+        { t: 'Degree Four', live: ['p4'], show: ['v4'], d: 'Fully autonomous ship: the ship’s operating system makes decisions and determines actions by itself. The list is not a hierarchy, and one ship may use several degrees during a single voyage (MSC.1/Circ.1638, 3.5). The MASS Code does not use these degrees: it works with modes of operation (4.22), the ship’s ConOps and its Operational Envelope, and keeps a human master responsible in every mode (8.7.3).' }],
       keys: {
         d1: ['Degree One', 'Automated processes and decision support, crew on board.'], d2: ['Degree Two', 'Remote control, crew on board.'], d3: ['Degree Three', 'Remote control, no crew.'], d4: ['Degree Four', 'Fully autonomous.'],
         sh: ['Ship (MASS)', 'A ship is a MASS only when autonomous or remote technologies replace or support crew functions and it holds a MASS Safety Certificate – extra automation alone does not make it a MASS (IMO).'],
@@ -98,20 +98,21 @@
   const S = [
     ['overview', '🧭', 'Overview', () =>
       '<p>Autonomous and remotely operated ships – Maritime Autonomous Surface Ships (MASS) – are moving from trials into regulation. In May 2026 IMO adopted the non-mandatory MASS Code. For the ETO, MASS means more sensors, more data links, more automation to keep alive – and a ship that must look after itself when something fails.</p>' +
-      L(['Degrees of autonomy and the rules.', 'The Remote Operations Centre and the ship–shore link.', 'Sensors and situational awareness.', 'Fallback states, redundancy and fault-finding.']) +
+      L(['Degrees of autonomy (2021 scoping exercise) and how the MASS Code classifies instead.', 'The Remote Operations Centre and the ship–shore link.', 'Sensors and situational awareness.', 'Fallback states, redundancy and fault-finding.']) +
       `<p>Not repeated here: satcom hardware and LAN (${A('shipnet.html', 'Onboard Networks & Satcom')}), cyber rules UR E26/E27 (${A('cyber.html', 'Cyber & OT Security')}), and trend monitoring (${A('condition.html', 'Condition Monitoring')}).</p>` + NOTE
     ],
-    ['levels', '🤖', 'Autonomy levels & rules', () =>
+    ['levels', '🤖', 'Autonomy degrees & the MASS Code', () =>
       F1() +
       L([
         '<b>What a MASS is</b> – a ship which, to a varying degree, can operate independently of human interaction (MASS Code 4.19). IMO: only a ship whose remote or autonomous technology replaces or supports crew functions, with a MASS Safety Certificate, counts – more automation alone does not.',
         '<b>MASS Code</b> – non-mandatory, adopted by resolution MSC.595(111) in May 2026, effective 1 July 2026; applies to SOLAS cargo ships (generally 500 GT and above on international voyages), recommended as far as practicable for smaller ones (IMO).',
         '<b>Road map</b> – Experience-Building Phase framework (MSC 112, December 2026); mandatory code developed in 2028 with a new SOLAS chapter; adoption expected by 1 July 2030 for entry into force on 1 January 2032 (IMO).',
         '<b>Before the Code</b> – trials ran under Interim Guidelines for MASS trials (MSC.1/Circ.1604, 2019); the Regulatory Scoping Exercise (MSC.1/Circ.1638, 2021) found the gaps.',
+        '<b>Degrees vs the Code</b> – the four degrees in the drawing come from the 2021 Regulatory Scoping Exercise (MSC.1/Circ.1638), used to review the existing IMO instruments. The MASS Code does not classify ships by degree: it uses modes of operation (4.22), and each ship is approved for its own ConOps and Operational Envelope.',
         '<b>Key ideas</b> – Concept of Operations (ConOps), Operational Envelope (OE), fallback state, modes of operation, and a human master always responsible, even when not on board (8.7.3).',
         '<b>Certificates</b> – MASS Safety Certificate for the ship, MASS ROC Certificate for each ROC per MASS (ch.5).',
         '<b>Class</b> – e.g. DNV class guideline DNV-CG-0264 “Autonomous and remotely operated ships” and its AROS notations.',
-        '<b>In service</b> – IMO: no internationally trading SOLAS cargo ship yet operates autonomously or remotely; trials have shown it is feasible. Yara Birkeland (battery-electric container ship, Norway) is monitored from a ROC in Horten and is still in its testing period (Kongsberg).']) + NOTE
+        '<b>In service</b> – IMO: no internationally trading SOLAS cargo ship yet operates autonomously or remotely; trials have shown it is feasible. Yara Birkeland (battery-electric container ship, Norway) is monitored from a ROC in Horten (Kongsberg) and is in commercial service with crew on board – three, planned to be reduced to two (Yara).']) + NOTE
     ],
     ['link', '📶', 'Remote control centre & link', () =>
       F2() +
@@ -154,7 +155,7 @@
     ],
     ['eto', '🎓', 'What to remember', () =>
       L([
-        'Four IMO degrees: automation with crew, remote with crew, remote without crew, fully autonomous – one voyage may use several.',
+        'Four degrees from the 2021 scoping exercise (MSC.1/Circ.1638): automation with crew, remote with crew, remote without crew, fully autonomous. The MASS Code itself uses modes of operation, ConOps and OE, not degrees.',
         'MASS Code (MSC.595(111), 2026) is non-mandatory; mandatory code planned for 2030 / 2032.',
         'A human master is always responsible, even ashore.',
         'Link: stays at capacity after a single failure; priority data first.',
@@ -173,12 +174,13 @@
     ['IMO MSC.1/Circ.1638 – Outcome of the Regulatory Scoping Exercise for MASS (degrees of autonomy)', 'https://wwwcdn.imo.org/localresources/en/MediaCentre/Documents/MSC.1-Circ.1638%20-%20Outcome%20Of%20The%20Regulatory%20Scoping%20ExerciseFor%20The%20Use%20Of%20Maritime%20Autonomous%20Surface%20Ships...%20%28Secretariat%29.pdf'],
     ['IMO MSC.1/Circ.1604 – Interim Guidelines for MASS trials', 'https://wwwcdn.imo.org/localresources/en/MediaCentre/HotTopics/Documents/MSC.1-Circ.1604%20-%20Interim%20Guidelines%20For%20Mass%20Trials%20%28Secretariat%29.pdf'],
     ['DNV – Autonomous and remotely operated ships, class guideline DNV-CG-0264', 'https://dnv.com/maritime/autonomous-remotely-operated-ships/class-guideline'],
+    ['Yara – Yara Birkeland two years on (crew on board: three, to be reduced to two)', 'https://www.yara.com/link/95702a49df4b4496b2d7e4737e7d6a0a.aspx'],
     ['Kongsberg – Yara Birkeland, the first electric autonomous ship', 'https://kongsberg.com/protecting-people-and-planet/2024/5/first-electric-autonomous-ship'],
     ['Baird Maritime – Vessel review: Yara Birkeland (sensors fitted)', 'https://www.bairdmaritime.com/amp/story/shipping/boxships/vessel-review-yara-birkeland-electric-containership-to-be-fitted-with-autonomous-sailing-capability']
   ];
   ETO.page({
     title: 'Autonomous Ships – MASS (Guide)', icon: '🤖', accent: '#7c3aed',
-    subtitle: 'Autonomous and remotely operated ships for the ETO: IMO degrees of autonomy and the 2026 MASS Code, the Remote Operations Centre and ship–shore link, sensors and situational awareness, fallback states and fault-finding.',
+    subtitle: 'Autonomous and remotely operated ships for the ETO: the 2021 degrees of autonomy and the 2026 MASS Code, the Remote Operations Centre and ship–shore link, sensors and situational awareness, fallback states and fault-finding.',
     refs: ['MASS Code 2026', 'MSC.1/Circ.1638', 'MSC.1/Circ.1604', 'DNV-CG-0264'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

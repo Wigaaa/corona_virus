@@ -31,11 +31,11 @@
       ac(`${X0},266 ${cx(5)},266`) + D.t(cx(5), 284, 'time', 'bs', 'end');
     return ETO.fig({ id: 'bbs', title: 'Burner sequence – what the controller switches, phase by phase', w: 790, h: 292, minw: 640, svg: s,
       steps: [
-        { t: 'Pre-purge', live: ['p1'], d: `The fan blows air through the furnace and uptake before any fuel, to remove oil vapour that could explode on ignition. ${DNV} Sec.7 A201: at least the greater of 3 × the flue-gas volume or 5 × the furnace volume – met by 15 s at the air flow of the burner’s nominal output. US rules (46 CFR 62.35-20): at least 15 s, after at least 25 % of full-load air flow is proven.` },
+        { t: 'Pre-purge', live: ['p1'], d: `The fan blows air through the furnace and uptake before any fuel, to remove oil vapour that could explode on ignition. ${DNV} Sec.7 A201: at least the greater of 3 × the flue-gas volume or 5 × the furnace volume – met by 15 s at the air flow of the burner’s nominal output. US main-boiler rule (46 CFR 62.35-20): at least 15 s, after at least 25 % of full-load air flow is proven.` },
         { t: 'Ignition', live: ['p2'], d: `The igniter is energised first. DNV Sec.7 A203: fuel is not supplied before the igniter gives enough energy, and ignition is normally at reduced fuel supply. The flame must be proven within the start-up safety time – DNV Table A1: 10 s for burners up to 30 kg/h, 5 s above. No flame → fuel valves close and the burner locks out; DNV A205: no automatic restart until a manual reset.` },
         { t: 'Main flame', live: ['p3'], d: `Flame proven: the igniter stops and the burner goes to main flame. If the flame goes out now, fuel must stop within the operating safety time – DNV Table A1: 1 s above 30 kg/h, 10 s up to 30 kg/h. DNV A205: after a flame failure in operation, a manual reset locally at the control panel is required.` },
         { t: 'Run – modulating', live: ['p4'], d: `The combustion control moves fuel and air together to hold the steam pressure, with an air/fuel ratio that gives reliable, nearly complete combustion (${DNV} Sec.7 B102). The safety trips are watched all the time – see the trip chain drawing.` },
-        { t: 'Stop and post-purge', live: ['p5'], d: `The fuel valves close. DNV Sec.7 A206: fuel must be shut off safely during stops and pre-purge – two shut-off devices in series if the fuel stays under pressure. Post-purge after the last burner stops is advised, but it never replaces the next pre-purge (DNV A201 guidance note). US rules: after a safety trip the air flow must not rise automatically – post-purge is then under manual control (46 CFR 62.35-20).` }],
+        { t: 'Stop and post-purge', live: ['p5'], d: `The fuel valves close. DNV Sec.7 A206: fuel must be shut off safely during stops and pre-purge – two shut-off devices in series if the fuel stays under pressure. Post-purge after the last burner stops is advised, but it never replaces the next pre-purge (DNV A201 guidance note). US main-boiler rule: after a safety trip the air flow must not rise automatically – post-purge is then under manual control (46 CFR 62.35-20).` }],
       keys: {
         pp: ['Pre-purge', 'Air only, fan at purge air flow, fuel valves closed. DNV also requires a sign at the boiler operating station: “No burner to be fired before the furnace has been properly purged” (Sec.3 A502).'],
         ig: ['Ignition', 'Igniter on, then the fuel valve opens at reduced fuel. The flame relay must see a flame before the start-up safety time ends.'],
@@ -46,7 +46,7 @@
   // ---------- Figure 2: safety trip chain (stepper) ----------
   const F2 = () => { const D = ETO.D;
     const Y = 120, C = [150, 250, 350, 450, 550, 650];
-    const CT = [['es', 'E-stop', 'manual trip'], ['l1', 'Level lower 1', 'switch'], ['l2', 'Level lower 2', 'switch'], ['fn', 'Fan running', 'fan contactor'], ['ps', 'Steam press.', 'higher'], ['fr', 'Flame relay', 'burner control']];
+    const CT = [['es', 'E-stop', 'manual trip'], ['l1', 'Level lower 1', 'switch'], ['l2', 'Level lower 2', 'if fitted'], ['fn', 'Fan running', 'fan contactor'], ['ps', 'Steam press.', 'higher'], ['fr', 'Flame relay', 'burner control']];
     const P = ['h a b', 'h a b', 'h b', 'h b', 'h b', 'h b', 'h'];
     const xs = [90].concat(C.flatMap(c => [c - 6, c + 6])).concat([700]);
     let s = D.box(10, 92, 80, 56, '24 V DC', 'safety supply', 'sp');
@@ -59,17 +59,17 @@
       `<g data-v="m0">${msg(240, 'All conditions healthy – fuel valves held open', 'every contact is closed only while its condition is safe', GRN)}</g>` +
       `<g data-v="m1">${msg(240, 'Low-low water: chain open – fuel valves close, boiler shut down with alarm', 'find why the level fell before any reset', RED)}</g>` +
       `<g data-v="m2">${msg(240, 'Flame failure: chain open – burner locked out', 'manual reset locally at the control panel (DNV Sec.7 A205)', RED)}</g>`;
-    return ETO.fig({ id: 'bbt', title: 'Boiler safety trip chain – fail-safe, all contacts in series (typical)', w: 800, h: 296, minw: 680, svg: s,
+    return ETO.fig({ id: 'bbt', title: 'Boiler safety trip chain – fail-safe, all contacts in series (typical; level lower 2 only if fitted)', w: 800, h: 296, minw: 680, svg: s,
       steps: [
-        { t: 'All healthy', live: ['h'], show: ['m0'], d: 'Each contact is closed only while its condition is healthy, so current flows through the whole chain and holds the fuel shut-off valves open. A broken wire or a lost supply also opens the chain and the boiler stops safe – US rules list loss of boiler control power as a trip (46 CFR 62.35-20).' },
-        { t: 'Low-low water level', live: ['a'], show: ['x1', 'm1'], d: `“Level lower” switch 1 opens: the chain is broken, the fuel valves close and the boiler shuts down with alarm (${DNV} Sec.7 Table B1). The UK rules require fuel shut-off and an alarm at an attended location on low water level, air supply failure or flame failure for a boiler that is not continuously attended (SI 1998/2514 reg. 65(4)).` },
+        { t: 'All healthy', live: ['h'], show: ['m0'], d: 'Each contact is closed only while its condition is healthy, so current flows through the whole chain and holds the fuel shut-off valves open. A broken wire or a lost supply also opens the chain and the boiler stops safe – US main-boiler rule lists loss of boiler control power as a trip (46 CFR 62.35-20).' },
+        { t: 'Low-low water level', live: ['a'], show: ['x1', 'm1'], d: `The “level lower” switch opens: the chain is broken, the fuel valves close and the boiler shuts down with alarm (${DNV} Sec.7 Table B1). The UK rules require fuel shut-off and an alarm at an attended location on low water level, air supply failure or flame failure for a boiler that is not continuously attended (SI 1998/2514 reg. 65(4)).` },
         { t: 'Flame failure', live: ['b'], show: ['x2', 'm2'], d: 'The flame relay drops out. Fuel stops within the safety time (DNV Sec.7 Table A1) and the burner locks out. DNV Sec.7 A205: after a flame failure in operation, a manual reset locally at the control panel is required – never an automatic restart. UK notice M.1083: purge the furnace and gas passages after any flame failure or ignition failure, however short.' }],
       keys: {
         sp: ['Safety supply', 'The trip chain has its own protected supply. Loss of it must stop the burner, not leave it running unprotected.'],
-        es: ['Emergency stop', 'Manual safety trip – a trip condition in the US rules (46 CFR 62.35-20). DNV also requires a manual quick-closing fuel shut-off locally at the boiler, which can only be reopened locally (Sec.3 A401).'],
-        l1: ['Level lower switch 1', `DNV Table B1: “level low” gives an alarm from a sensor independent of the safety system; “level lower” shuts the boiler down with alarm. A marine boiler reference describes the low-low trip as two independent level switches wired in series, one of which may be a limit on the level transmitter signal.`],
-        l2: ['Level lower switch 2', 'The second, independent low-low switch. Either switch alone stops the burner. US rules: the low-low trip must allow for normal ship motion and operating transients, so it does not trip on every roll (46 CFR 62.35-20).'],
-        fn: ['Fan running', 'Combustion air: DNV Table B1 – fan stopped → automatic shutdown with alarm. US rules: inadequate air flow is a trip.'],
+        es: ['Emergency stop', 'Manual safety trip – a trip condition in the US main-boiler rule (46 CFR 62.35-20). DNV also requires a manual quick-closing fuel shut-off locally at the boiler, which can only be reopened locally (Sec.3 A401).'],
+        l1: ['Level lower switch', `The rule baseline: DNV Table B1 – “level low” gives an alarm from a sensor independent of the safety system; “level lower” shuts the boiler down with alarm. One trip from “level lower” is what this DNV table asks for.`],
+        l2: ['Level lower switch 2 (if fitted)', 'Some boilers have a second, independent low-low switch in series, so either switch stops the burner – one design in service, described on a personal reference site (Lars Josefsson); not a requirement of the DNV table quoted. Check your boiler’s drawings. For comparison, the US rule for oil-fired main boilers says the low-low trip must allow for normal ship motion and transients (46 CFR 62.35-20).'],
+        fn: ['Fan running', 'Combustion air: DNV Table B1 – fan stopped → automatic shutdown with alarm. US main-boiler rule: inadequate air flow is a trip.'],
         ps: ['Steam pressure higher', 'DNV Table B1: steam pressure “higher” → shutdown, where the automatic control does not cover the whole load range from zero load. The safety valves remain the last protection.'],
         fr: ['Flame relay', 'Contact of the burner controller: closed only while the scanner proves a flame (and during the allowed safety time at start). DNV Table B1: failed ignition and/or flame failure → shutdown; each burner has its own monitoring device and shut-off.'],
         sv: ['Fuel shut-off valves', 'Solenoid valves that open only while energised. DNV Sec.7 A206: duplicated (two in series) if the fuel stays under pressure while the burner is off.'] } }); };
@@ -90,7 +90,7 @@
       ac('146,56 14,56 14,229 18,229', BLU, 'd') + ac('85,206 85,168') + D.t(92, 190, 'opens / closes', 'bs', 'start');
     return ETO.fig({ id: 'bbf', title: 'Burner, flame and flame scanner – what the scanner must see', w: 760, h: 262, minw: 620, svg: s,
       keys: {
-        sc: ['Flame scanner', 'Watches the flame and tells the burner controller “flame on”. UV types react to the ultraviolet from the flame; IR types to its infrared flicker. Each burner has its own flame monitoring (DNV Sec.7 Table B1; US 46 CFR 62.35-20: at least one flame detector per burner).'],
+        sc: ['Flame scanner', 'Watches the flame and tells the burner controller “flame on”. UV types react to the ultraviolet from the flame; IR types to its infrared flicker. Each burner has its own flame monitoring (DNV Sec.7 Table B1; US main-boiler rule 46 CFR 62.35-20: at least one flame detector per burner).'],
         lt: ['Line of sight', 'The scanner should see the flame root at the burner, not the far end of the furnace. A dirty lens, soot in the sight tube or failed cooling air weakens the signal and causes nuisance flame failures (general practice).'],
         fl: ['Flame', 'A real flame flickers; good scanners use this flicker to tell a flame from a steady glow.'],
         rf: ['Hot refractory', 'Glowing refractory gives off a lot of infrared and can make an IR scanner report a flame when the burner is off – a dangerous false signal. Scanner choice and aiming must avoid it (ACHR News, flame safety).'],
@@ -122,39 +122,39 @@
       D.hs('fv', `<path d="M200 260L230 280V260L200 280Z" class="sym"/><polyline class="w" points="215,270 215,252"/><rect x="207" y="244" width="16" height="8" class="sym"/>`) +
       D.w('230,270 340,270 340,230') + D.t(260, 262, 'feed water', 'bs', 'start') +
       ac('700,294 700,308 215,308 215,282', BLU, 'd');
-    return ETO.fig({ id: 'bbl', title: 'Water level – control loop and separate low-low trip (typical auxiliary boiler)', w: 790, h: 318, minw: 640, svg: s,
+    return ETO.fig({ id: 'bbl', title: 'Water level – control loop and separate low-low trip (typical auxiliary boiler; LS2 only if fitted)', w: 790, h: 318, minw: 640, svg: s,
       keys: {
         dr: ['Steam drum and water level', 'Shrink and swell: when steam demand rises suddenly the pressure drops, the bubbles in the water grow and the level first rises (swell); when pressure rises the level first drops (shrink). A controller that watches level only can act the wrong way at that moment (Spirax Sarco).'],
         lt: ['Level transmitter', 'Measures the level continuously (here a differential-pressure type between steam and water connections) and feeds the controller. Single-element control uses this signal only – fine for steady loads.'],
-        fs: ['Steam flow', 'Two-element control adds steam flow as a feed-forward: feed water follows the steam taken out, before the level moves. Three-element adds feed-water flow too. US rules: automatic feed-water control of main boilers must sense at least water level and steam flow (46 CFR 62.35-20).'],
+        fs: ['Steam flow', 'Two-element control adds steam flow as a feed-forward: feed water follows the steam taken out, before the level moves. Three-element adds feed-water flow too. US main-boiler rule: automatic feed-water control of main boilers must sense at least water level and steam flow (46 CFR 62.35-20).'],
         lc: ['Level controller', `Keeps the level near normal during all normal load changes (${DNV} Sec.7 B101). The dashed lines are signals.`],
         fv: ['Feed-water control valve', 'Positioned by the controller. Some boilers start and stop the feed pump instead – the maker’s design decides.'],
         fp: ['Feed pump', 'Supplies the feed water; standby pump arrangement per the class rules and the maker.'],
-        l1: ['Low-low switch 1', 'A separate trip sensor, not the control transmitter, here shown as a probe from the top (one common design – general practice). DNV Table B1: “level lower” → automatic shutdown with alarm.'],
-        l2: ['Low-low switch 2', 'Second, independent trip sensor; both are wired in series in the safety chain, so either one stops the burner (marine boiler practice).'],
+        l1: ['Low-low switch', 'A separate trip sensor, not the control transmitter, here shown as a probe from the top (one common design – general practice). DNV Table B1: “level lower” → automatic shutdown with alarm – this one trip is the rule baseline.'],
+        l2: ['Low-low switch 2 (if fitted)', 'A second, independent trip sensor wired in series, so either one stops the burner – one design in service (personal reference site, Lars Josefsson), not a DNV requirement. Check the drawings of your boiler.'],
         sc: ['Safety chain', 'Hard-wired burner trip – see the trip chain drawing. It works even if the level controller fails.'],
         gg: ['Gauge glass', `Direct reading of the level. ${DNV} Sec.6 E101 and UK SI 1998/2514 reg. 65(5): at least two independent means of indicating the water level, one a gauge glass. Blow it down and compare it with the transmitter reading.`] } }); };
 
   const S = [
     ['overview', '🧭', 'Overview', () =>
-      '<p>Most ships have an oil-fired auxiliary boiler for heating fuel, tanks and accommodation, often with an exhaust-gas economiser (heated by the engine exhaust) or a composite boiler that does both. The mechanical side belongs to the engineers; the ETO looks after the burner control, flame supervision, level control, safety trips and alarms.</p>' +
+      '<p><b>Scope: oil-fired auxiliary boilers</b> (and composite boilers) – not main propulsion boilers. Most ships have an oil-fired auxiliary boiler for heating fuel, tanks and accommodation, often with an exhaust-gas economiser (heated by the engine exhaust) or a composite boiler that does both. The mechanical side belongs to the engineers; the ETO looks after the burner control, flame supervision, level control, safety trips and alarms.</p>' +
       L(['Burner sequence – purge, ignition, flame proven, run, stop.', 'Flame supervision – the scanner, safety times and lockout.', 'Water level and safety trips – the fail-safe chain that shuts the fuel off.', 'Control loops and fault-finding – steam pressure, level control and what to check.']) +
       `<p>Related: ${A('fuelpurifier.html', 'Fuel Oil System & Purifiers')} · ${A('iasplc.html', 'IAS, PLC & Alarms')} · ${A('firedet.html', 'Fire Detection – Ships')} · ${A('safety.html', 'Electrical Safety & Isolation')}.</p>` + NOTE
     ],
     ['sequence', '🔥', 'Burner sequence', () =>
       F1() +
       L([
-        `<b>Pre-purge</b> – air only, to clear oil vapour. ${DNV} Sec.7 A201: at least the greater of 3 × flue-gas volume or 5 × furnace volume, met by 15 s at nominal air flow. US 46 CFR 62.35-20: at least 15 s, with at least 25 % of full-load air flow proven first.`,
+        `<b>Pre-purge</b> – air only, to clear oil vapour. ${DNV} Sec.7 A201: at least the greater of 3 × flue-gas volume or 5 × furnace volume, met by 15 s at nominal air flow. US main-boiler rule 46 CFR 62.35-20: at least 15 s, with at least 25 % of full-load air flow proven first.`,
         '<b>Restart without a new purge</b> – DNV Sec.7 A202: acceptable after a normal stop only if the air supply stays continuous and above 20 % of full-load air flow.',
-        '<b>Ignition</b> – igniter first, then reduced fuel (DNV A203). US rules: trial for ignition at most 15 s; the main burner may not start before the pilot flame is proven; only one burner at a time in trial for ignition.',
-        '<b>Safety times</b> – the longest time fuel may enter the furnace without a flame. DNV Table A1: up to 30 kg/h – 10 s at start-up and 10 s in operation; above 30 kg/h – 5 s at start-up and 1 s in operation. US rules: fuel valves close within 4 s of a trip.',
+        '<b>Ignition</b> – igniter first, then reduced fuel (DNV A203). US main-boiler rule: trial for ignition at most 15 s; the main burner may not start before the pilot flame is proven; only one burner at a time in trial for ignition.',
+        '<b>Safety times</b> – the longest time fuel may enter the furnace without a flame. DNV Table A1: up to 30 kg/h – 10 s at start-up and 10 s in operation; above 30 kg/h – 5 s at start-up and 1 s in operation. US main-boiler rule: fuel valves close within 4 s of a trip.',
         '<b>Lockout and reset</b> – no automatic restart after a failed ignition until a manual reset; after a flame failure in operation, a manual reset locally at the control panel (DNV A205).',
         '<b>Stop</b> – safe fuel shut-off, duplicated if the fuel stays under pressure (DNV A206). Post-purge is advised but never replaces pre-purge.']) + NOTE
     ],
     ['flame', '👁️', 'Flame supervision', () =>
       F3() +
       L([
-        '<b>One monitor per burner</b> – each burner has its own flame monitoring device and its own shut-off (DNV Sec.7 Table B1); US rules require at least one flame detector per burner, and its valve closes on loss of that burner’s flame.',
+        '<b>One monitor per burner</b> – each burner has its own flame monitoring device and its own shut-off (DNV Sec.7 Table B1); the US main-boiler rule requires at least one flame detector per burner, and its valve closes on loss of that burner’s flame.',
         '<b>UV scanners</b> – react to ultraviolet from the flame. Other UV sources, such as arc welding, can also trigger UV flame detectors.',
         '<b>IR scanners</b> – react to infrared flicker. Hot refractory radiates strong infrared and can make an IR scanner show a flame when the burner is off (ACHR News, flame safety).',
         '<b>Self-checking</b> – a scanner can fail showing “flame on”. Non-self-checking UV scanners are only for burners that cycle often – Fireye gives at least once per 12 hours; Honeywell says burners on continuously for 24 h or longer need its self-checking (shutter) detector. Limits differ by maker: your burner controller’s manual decides.',
@@ -173,7 +173,7 @@
         `<b>Level indication</b> – at least two independent means of indicating the water level, one a gauge glass (${DNV} Sec.6 E101; UK SI 1998/2514 reg. 65(5)). The lowest visible level in the glass is the lowest safe working level.`,
         `<b>Alarms and shutdowns, auxiliary oil-fired boiler</b> (${DNV} Sec.7 Table B1): level low – alarm (sensor independent of the safety system); level lower – shutdown; level high – alarm; circulation stopped – shutdown (forced circulation boilers); fan stopped – shutdown; HFO temperature or viscosity high or low – alarm; steam pressure higher – shutdown where control does not cover the whole load range; failed ignition or flame failure – shutdown.`,
         '<b>Unattended boilers</b> – UK SI 1998/2514 reg. 65(4): a boiler that is not continuously attended shuts off the fuel and alarms at an attended location on low water level, combustion air failure or flame failure.',
-        '<b>US rules</b> (46 CFR 62.35-20): the trip closes the master and all burner fuel valves on low-low water level, inadequate air flow, loss of control power, manual trip and loss of flame at all burners; valves close within 4 s.',
+        '<b>US rule for oil-fired main boilers</b> (46 CFR 62.35-20 – shown for the principle; this guide is about auxiliary boilers): the trip closes the master and all burner fuel valves on low-low water level, inadequate air flow, loss of control power, manual trip and loss of flame at all burners; valves close within 4 s.',
         '<b>Fail-safe wiring</b> – every trip contact is closed when healthy and opens on a fault, so a broken wire stops the burner too. Never jumper a trip to “keep the boiler going”.',
         '<b>Fire in the uptake</b> – boilers in periodically unattended machinery spaces also need early fire detection in the air supply casings and uptakes (SOLAS II-1/47.1, see the IACS interpretation).']) +
       `<p>Related: ${A('firedet.html', 'Fire Detection – Ships')}.</p>` + NOTE
@@ -213,7 +213,7 @@
   ];
   const SRC = [
     ['DNV Rules for Ships Pt.4 Ch.7 Pressure Vessels (January 2012, amended July 2013) – Sec.3 A400/A500, Sec.6 E, Sec.7 A200 and B', 'https://rules.dnv.com/docs/pdf/dnvpm/rulesship/2013-07/ts407.pdf'],
-    ['46 CFR 62.35-20 – Oil-fired main boilers (eCFR)', 'https://www.ecfr.gov/current/title-46/chapter-I/subchapter-F/part-62/subpart-62.35/section-62.35-20'],
+    ['46 CFR 62.35-20 – Oil-fired main boilers (eCFR) – US rule for main boilers, quoted here for the principle only', 'https://www.ecfr.gov/current/title-46/chapter-I/subchapter-F/part-62/subpart-62.35/section-62.35-20'],
     ['USCG Marine Safety Center – Plan review guideline E2-22, Boiler control system', 'https://dco.uscg.mil/Portals/9/MSC/PRG/PRG.E2-22.2021.12.13.Boiler%20Control%20System.pdf'],
     ['UK SI 1998/2514 – Merchant Shipping (Passenger Ship Construction: Ships of Classes I, II and II(A)) Regulations 1998, reg. 65', 'https://www.legislation.gov.uk/uksi/1998/2514/regulation/65'],
     ['UK Merchant Shipping Notice M.1083 – Explosions in boiler furnaces', 'https://assets.publishing.service.gov.uk/media/5a7c00aded915d414762228a/msn1083.pdf'],
@@ -223,7 +223,7 @@
     ['Honeywell – C7024 UV flame detector (self-checking version for continuous burners)', 'https://www.cochranesupply.com/media/assets/product/documents/Honeywell/C7024.pdf'],
     ['Wikipedia – Flame detector', 'https://en.wikipedia.org/wiki/Flame_detector'],
     ['Spirax Sarco – Automatic level control systems (shrink, swell, two- and three-element control)', 'https://www.spiraxsarco.com/learn-about-steam/the-boiler-house/automatic-level-control-systems'],
-    ['Lars Josefsson – Marine steam boilers: alarm and trip functions', 'https://steamesteem.com/steam-boilers/boilers-alarm-trip.html']
+    ['Lars Josefsson – Marine steam boilers: alarm and trip functions (personal reference site – one design, not a rule)', 'https://steamesteem.com/steam-boilers/boilers-alarm-trip.html']
   ];
   ETO.page({
     title: 'Boiler & Burner Management (Guide)', icon: '🔥', accent: '#c2410c',

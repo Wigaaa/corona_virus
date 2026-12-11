@@ -99,7 +99,7 @@
         rm: ['Remote communication device (RCD)', 'Modem in the reefer unit. ISO 10368 sets the interfaces so monitoring systems and devices of different makers work together over the power line (ISO 10368:2006 scope). Maker modems can also change the set point, start defrost and run a pre-trip inspection remotely (Emerson RMM leaflet).'],
         db: ['Reefer distribution board', 'Carries the power – and the data superimposed on it – to every socket.'],
         mm: ['Master modem', 'Couples the data on and off the power cables at the board (master / slave power-line design, as in US patent 4,885,564).'],
-        pc: ['Monitoring PC', `Shows every reefer’s temperatures and alarms. Ships designed for more than 150 reefer positions must have a remote condition monitoring system to a recognised standard such as ISO 10368 (${TL} E.5.2).`],
+        pc: ['Monitoring PC', `Shows every reefer’s temperatures and alarms. Under the Türk Loydu RCP class notation, ships designed for more than 150 reefer positions must have a remote condition monitoring system to a recognised standard such as ISO 10368 (${TL} E.5.2).`],
         sh: ['Shore / carrier', 'Reports go to the carrier; some systems add GPS and cellular tracking (Emerson RMM+).'],
         al: ['Ship alarm system', `Loss of power to the reefer boards and hold fan boards is alarmed – one common alarm per board is enough – shown locally and in a control station, integrated with the ship’s alarm system, audible and visual (${TL} E.5.3, E.5.4).`] } }); };
 
@@ -145,18 +145,19 @@
     ['monitor', '📡', 'Monitoring, alarms & faults', () =>
       F4() +
       L([
-        `<b>Remote monitoring</b> – ships designed for more than 150 reefer positions need a remote condition monitoring system to a recognised standard, e.g. ISO 10368 (${TL} E.5.2).`,
+        `<b>Remote monitoring</b> – under the Türk Loydu RCP class notation, ships designed for more than 150 reefer positions need a remote condition monitoring system to a recognised standard, e.g. ISO 10368 (${TL} E.5.2). This is one class society’s notation, not a universal rule – check your own class.`,
         '<b>Power-fail alarms</b> – loss of supply to reefer and hold fan boards is alarmed (one common alarm per board is enough), shown locally and in a control station, integrated with the ship’s alarm system (E.5.3, E.5.4).',
         '<b>Earth faults</b> – sea-water ingress is reported by marine engineers as the most common reefer fault, often ending in an earth fault; defrost heaters are a usual suspect.']) +
       H('Fault-finding – symptom → likely causes → checks') +
       TB(['Symptom', 'Likely causes', 'Checks'], [
         ['Reefer shows no power', 'Plug not fully in or not locked; circuit breaker tripped; group switch off; board supply lost', 'Check plug, breaker, group switch, board power-fail alarm'],
         ['Breaker trips when the reefer is plugged in', 'Earth fault or short in the unit or its cable – water ingress, defrost heater', 'Leave it off; tell the reefer technician; IR test the cable and unit isolated, per the maker'],
-        ['Earth fault alarm on the reefer network', 'Water in a socket, plug or unit; damaged cable', 'Find the circuit by switching off one at a time under permit (see Earth Fault Hunting)'],
+        ['Earth fault alarm on the reefer network', 'Water in a socket, plug or unit; damaged cable', '1. Watch the insulation monitor trend (when did it fall, does it follow rain, washing or defrost?). 2. Locate it with a clamp-type leakage meter on live circuits – no switching needed. 3. Only then, short planned switch-offs agreed with the cargo officer, watching cargo temperatures (see Earth Fault Hunting)'],
         ['Temperature alarm on monitoring', 'Unit fault, door open, defrost stuck, condenser not getting air', 'Read the controller alarm code with the maker’s list; check hold fans'],
         ['Several hold reefers alarm high temperature', 'Hold ventilation fan stopped or trip', 'Check the hold fan board and its alarm'],
         ['No data from one reefer', 'Modem in unit not fitted or faulty; plug contact poor', 'Check the unit has a modem; reseat the plug'],
-        ['No data from a whole board', 'Master modem or its coupling at the board faulty', 'Check the master modem and its supply']]) + GP + NOTE
+        ['No data from a whole board', 'Master modem or its coupling at the board faulty', 'Check the master modem and its supply']]) +
+      `<p>Earth faults on a reefer network: switching circuits off interrupts cargo cooling, so locate first with the insulation monitor trend and a clamp leakage meter – see ${A('earthfault.html', 'Earth Fault Hunting')}.</p>` + GP + NOTE
     ],
     ['eto', '🎓', 'What to remember', () =>
       L([
@@ -164,7 +165,7 @@
         'Isolated reefer network, independent boards, max 10 sockets per final circuit (RCP rules).',
         'One generator out: the rest must still carry sea-going load + all certified reefers + hold fans.',
         'Restart reefers gradually after a blackout.',
-        'More than 150 reefer positions: remote monitoring to e.g. ISO 10368.',
+        'Türk Loydu RCP notation: more than 150 reefer positions – remote monitoring to e.g. ISO 10368 (check your own class).',
         'Chilled mode controls on supply air, frozen mode on return air.',
         `Related: ${A('pmsguide.html', 'Power Management')} · ${A('earthfault.html', 'Earth Fault Hunting')}.`]) + NOTE
     ],

@@ -20,13 +20,13 @@
       D.w('235,90 235,40 300,40', 'p3') + D.box(300, 18, 130, 44, 'Load', 'e.g. DC bus', 'ld', 'p3') + D.w('430,40 465,40 465,90', 'p3') +
       `<g data-v="pr">${D.arrow(318, 150, 382, 150)}${D.t(350, 142, 'H⁺', 'bs')}</g>` +
       `<g data-v="el">${D.arrow(250, 52, 290, 52)}${D.t(268, 76, 'e⁻', 'bs')}${D.arrow(465, 50, 465, 82)}</g>` +
-      `<g data-v="wt">${tc(465, 300, 'H⁺ + e⁻ + O₂ → water + heat', AMB)}</g>`;
+      `<g data-v="wt">${tc(465, 300, '4H⁺ + 4e⁻ + O₂ → 2H₂O + heat', AMB)}</g>`;
     return ETO.fig({ id: 'fpc', title: 'How a PEM fuel cell works – one cell (typical)', w: 760, h: 312, minw: 600, svg: s,
       steps: [
         { t: 'Hydrogen in – split at the anode', live: ['p1'], d: 'Hydrogen reaches the anode. A platinum catalyst splits each hydrogen molecule into protons (H⁺) and electrons (e⁻) (US DOE, Fuel Cell Basics; fueleconomy.gov).' },
         { t: 'Protons cross the membrane', live: ['p2'], show: ['pr'], d: 'The polymer electrolyte membrane conducts only positive ions and blocks electrons (DOE). It must stay humidified – a dry membrane stops conducting protons (fueleconomy.gov).' },
         { t: 'Electrons go round through the load', live: ['p3'], show: ['pr', 'el'], d: 'The electrons cannot pass the membrane, so they travel through the external circuit – that flow is the electric current (DC) that does useful work (DOE).' },
-        { t: 'Water forms at the cathode', live: ['p4'], show: ['pr', 'el', 'wt'], d: 'At the cathode the electrons and protons combine with oxygen from the air to form water, which flows out with the exhaust air, plus heat (DOE). One cell gives about 0.7–0.9 V in practice (1.2 V theoretical), so many cells are stacked in series (NIST; fueleconomy.gov).' }],
+        { t: 'Water forms at the cathode', live: ['p4'], show: ['pr', 'el', 'wt'], d: 'At the cathode the electrons and protons combine with oxygen from the air to form water, which flows out with the exhaust air, plus heat (DOE): 4H⁺ + 4e⁻ + O₂ → 2H₂O. One cell gives about 0.7–0.9 V in practice (1.2 V theoretical) and less at high load, so many cells are stacked in series (NIST; fueleconomy.gov).' }],
       keys: {
         an: ['Anode (negative side)', 'Catalyst layer where hydrogen is split into protons and electrons. With the membrane and cathode it forms the membrane electrode assembly (MEA) (DOE).'],
         mem: ['Proton exchange membrane (PEM)', 'Conducts protons, blocks electrons. Electrolyte: perfluorosulfonic acid polymer (DOE comparison chart).'],
@@ -51,11 +51,11 @@
       D.box(260, 252, 150, 46, 'Inverter', 'AC hotel loads', 'invh');
     return ETO.fig({ id: 'fps', title: 'Fuel cell power system – fuel cells and battery on a DC bus (typical)', w: 760, h: 380, minw: 620, svg: s,
       keys: {
-        st: ['Hydrogen storage', 'Hydra (Norled, Norway) carries liquid hydrogen in a tank on deck supplied by Linde (Statens vegvesen; Baird Maritime). Storage of reformed fuel is outside MSC.1/Circ.1647; IMO completed separate interim guidelines for hydrogen as fuel at CCC 11 (DNV news).'],
+        st: ['Hydrogen storage', 'Hydra (Norled, Norway) carries liquid hydrogen in a tank on deck supplied by Linde (Statens vegvesen; Baird Maritime). Storage of reformed fuel is outside MSC.1/Circ.1647; IMO interim guidelines for hydrogen as fuel were completed at CCC 11 (DNV news) and approved at MSC 111 (May 2026) as MSC.1/Circ.1701 (MLIT Japan).'],
         fc1: ['Fuel cell module 1', 'Stacks of cells give DC, heat and water (MSC.1/Circ.1647, 1.4.7). Hydra has two 200 kW Ballard modules (Statens vegvesen; Ballard). Splitting the plant into modules and spaces stops one fire or explosion causing an unacceptable loss of power (Circ.1647, 1.3.11).'],
         fc2: ['Fuel cell module 2', 'Second module. No single failure should lead to a dangerous situation (Circ.1647, 1.3.17).'],
-        bat: ['Battery buffer', 'PEM stacks respond slowly and can take up to 30 min to start, so a battery covers load steps and peaks (Aalborg University; TU Delft). Hydra’s battery is about 1.36–1.5 MWh (Corvus) – sources differ. Battery safety: see Lithium-ion Battery Systems.'],
-        dc1: ['DC/DC converter', 'Stack voltage falls as load rises (cell 0.7–0.9 V in practice vs 1.2 V theoretical – NIST), so a converter matches it to the bus voltage and sets the power taken from the stack (general practice). Protection against short circuit and reverse current is required (Circ.1647, 4.1.3).'],
+        bat: ['Battery buffer', 'A PEM fuel cell system (stack plus its fuel, air, cooling and conditioning plant) can take up to 30 min to start and follows load slowly, so a battery covers load steps and peaks (Aalborg University; TU Delft). Hydra’s battery is about 1.36–1.5 MWh (Corvus) – sources differ. Battery safety: see Lithium-ion Battery Systems.'],
+        dc1: ['DC/DC converter', 'Stack voltage falls as load rises (cell 0.7–0.9 V in practice and lower at high load, vs 1.2 V theoretical – NIST), so a converter matches it to the bus voltage and sets the power taken from the stack (general practice). Protection against short circuit and reverse current is required (Circ.1647, 4.1.3).'],
         dc2: ['DC/DC converter', 'One per module, so a module can be shut down without stopping the others (general practice).'],
         dc3: ['Battery DC/DC converter', 'Charges and discharges the battery to hold the bus while the fuel cells ramp (general practice).'],
         bus: ['DC bus', 'ABB: a fuel cell’s DC output feeds a DC grid directly, which simplifies combining it with batteries (ABB fuel cell integration). Low-voltage DC up to 1500 V is covered by ABS “Requirements for DC Power Distribution Systems” (2022). Bus arrangement and modes: see Hybrid Power.'],
@@ -151,9 +151,9 @@
         ['SOFC (solid oxide)', 'Yttria-stabilised zirconia', '500–1000 °C', 'about 60 %', 'With heat recovery, total fuel efficiency about 85 % (EMSA)']]) +
       '<p class="muted">Temperatures and efficiencies: US DOE fuel cell comparison chart (system values; editions differ slightly). EMSA’s 2017 study rated PEM, HT-PEM and SOFC the most promising for ships.</p>' +
       L([
-        '<b>Cell and stack</b> – one cell gives about 0.7–0.9 V in practice (1.2 V theoretical) (NIST), so cells are stacked in series; stack power depends on the number and size of cells (fueleconomy.gov). IMO: a stack is cells, separators, cooling plates, manifolds and a support structure that make DC, heat and reaction products (Circ.1647, 1.4.7).',
+        '<b>Cell and stack</b> – one cell gives about 0.7–0.9 V in practice (1.2 V theoretical) (NIST), falling as the load current rises, so cells are stacked in series; stack power depends on the number and size of cells (fueleconomy.gov). IMO: a stack is cells, separators, cooling plates, manifolds and a support structure that make DC, heat and reaction products (Circ.1647, 1.4.7).',
         '<b>Fuels</b> – hydrogen directly, or a primary fuel such as methanol or LNG converted to hydrogen-rich gas in a reformer (Circ.1647, 1.4.8, 1.4.10, 1.4.11). Carrying ammonia or methanol and reforming on board avoids storing hydrogen (California Air Resources Board).',
-        '<b>Start-up and response</b> – PEM can take up to 30 minutes to start and follows load changes slowly, so batteries are usually fitted (Aalborg University; TU Delft). A reformer is slower still (TU Delft naval study).',
+        '<b>Start-up and response</b> – a PEM fuel cell system can take up to 30 minutes to start (a system figure – fuel supply, heating, humidifying and checks, not the stack alone) and follows load changes slowly, so batteries are usually fitted (Aalborg University; TU Delft). A reformer is slower still (TU Delft naval study).',
         '<b>Heat</b> – a fuel cell gives heat as well as power; high-temperature types make useful waste heat (EMSA, SOFC).']) +
       H('Ships in service (examples)') +
       TB(['Ship', 'Fuel cells', 'Notes'], [
@@ -181,6 +181,7 @@
       F4() +
       L([
         '<b>IMO guidelines</b> – Interim guidelines for the safety of ships using fuel cell power installations, MSC.1/Circ.1647 (approved MSC 105, 2022), for SOLAS ships under chapter II-1 part G. Goal: safe and reliable electrical and/or thermal energy from fuel cells, as safe and reliable as conventional machinery (1.1–1.3). Under revision; approval expected 2028 (DNV, CCC 11).',
+        '<b>Hydrogen as fuel</b> – Interim guidelines for the safety of ships using hydrogen as fuel were approved at MSC 111 (May 2026) as MSC.1/Circ.1701 (MLIT Japan, MSC 111 report). They cover the hydrogen fuel system; the fuel cell power installation itself stays under MSC.1/Circ.1647.',
         '<b>Space concept</b> – the space is non-hazardous in normal conditions but can become hazardous in abnormal ones (2.1.1.2). Air locks where there is no direct access from the open deck (2.2.11). Alternatively the space may be inerted if nobody can enter during inerting (2.3.3).',
         '<b>Zones</b> – Zone 0: inside tanks, reformers, pipes with low-flashpoint or reformed fuel, and relief vents. Zone 1: the fuel cell space; open deck within 3 m of hydrogen, purge or ventilation outlets and exhausts; within 1.5 m of space entrances and ventilation inlets. Zone 2: 1.5 m around open Zone 1 areas, and air locks (4.2.2–4.2.4). IEC 60079-10-1:2020 may be used where the fixed zones do not fit (4.2.1).',
         '<b>Electrical equipment</b> – only where essential in hazardous areas, and certified and maintained to recognised standards (4.1.1, 4.1.2).',
@@ -193,7 +194,7 @@
     ],
     ['eto', '🎓', 'What to remember', () =>
       L([
-        'A fuel cell makes DC, heat and water from hydrogen and oxygen – about 0.7–0.9 V per cell, so cells are stacked.',
+        'A fuel cell makes DC, heat and water from hydrogen and oxygen – about 0.7–0.9 V per cell (lower at high load), so cells are stacked.',
         'PEM: low temperature, the most used on ships; SOFC: high temperature, high efficiency with heat recovery.',
         'Fuel cells react slowly – a battery on the DC bus covers load steps.',
         'DC faults rise fast with no current zero: solid-state bus-tie (µs), fast fuses (ms), then source shutdown.',
@@ -209,6 +210,7 @@
   const SRC = [
     ['IMO MSC.1/Circ.1647 – Interim guidelines for the safety of ships using fuel cell power installations (official Spanish text, IMO)', 'https://wwwcdn.imo.org/localresources/es/MediaCentre/Documents/MSC.1-Circ.1647%20-.pdf'],
     ['IMO – Future fuels: safety guidelines (list of interim guidelines)', 'https://futurefuels.imo.org/safety-guidelines/'],
+    ['MLIT Japan – outcome of IMO MSC 111 (May 2026): hydrogen-as-fuel interim guidelines approved as MSC.1/Circ.1701', 'https://www.mlit.go.jp/maritime/content/002022209.pdf'],
     ['DNV – IMO CCC 11: interim guidelines for hydrogen as fuel completed; fuel cell guideline revision', 'https://www.dnv.com/news/2025/imo-ccc-11-interim-guidelines-for-hydrogen-as-fuel-completed/'],
     ['IMO – Preparing seafarers for the energy transition (STCW.7/Circ.25 and fuel-specific training)', 'https://www.imo.org/en/mediacentre/hottopics/pages/preparing-seafarers-for-the-energy-transition.aspx'],
     ['US DOE – Fuel Cell Basics', 'https://www.energy.gov/eere/fuelcells/fuel-cell-basics'],
@@ -237,7 +239,7 @@
   ETO.page({
     title: 'Fuel Cells & DC Grids (Guide)', icon: '💧', accent: '#059669',
     subtitle: 'Fuel cells for the ETO: how a PEM cell works, fuel cell types and fuels, ships in service, DC grids with converters and battery buffer, DC fault protection, and the IMO fuel cell space safety rules.',
-    refs: ['MSC.1/Circ.1647', 'ABS DC 2022', 'IEC 62282', 'DOE / EMSA'],
+    refs: ['MSC.1/Circ.1647', 'MSC.1/Circ.1701', 'ABS DC 2022', 'IEC 62282', 'DOE / EMSA'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });
 })();

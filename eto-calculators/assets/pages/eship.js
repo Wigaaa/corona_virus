@@ -94,30 +94,30 @@
   // ---------- Figure 4: charging fault chain (stepper) ----------
   const F4 = () => { const D = ETO.D;
     let s = D.box(20, 58, 120, 44, 'Shore CB', 'shore breaker', 'scb', 'p1') + D.w('140,80 200,80', 'p1') +
-      D.box(200, 58, 120, 44, 'Plug / socket', 'pilot contacts', 'pg', 'p1') + D.w('320,80 370,80', 'p1') +
+      D.box(200, 58, 120, 44, 'Plug / socket', 'position monitored', 'pg', 'p1') + D.w('320,80 370,80', 'p1') +
       D.box(370, 58, 110, 44, 'Ship CB', 'ship breaker', 'kcb', 'p1') + D.w('480,80 540,80', 'p1') +
       D.box(540, 58, 100, 44, 'Charger', 'converter', 'ch', 'p1') + D.w('640,80 660,80', 'p1') +
       D.box(660, 58, 90, 44, 'Battery', 'BMS', 'bt', 'p1') +
-      D.w('80,102 80,172 425,172 425,102', '', 'dsh') + D.hs('sl', D.t(250, 192, 'safety loop: ship ↔ shore', 'bs')) +
+      D.w('80,102 80,172 425,172 425,102', '', 'dsh') + D.hs('sl', D.t(250, 192, 'trip loop: ship ↔ shore', 'bs')) +
       D.box(520, 150, 140, 44, 'Ship monitoring', 'earth fault, BMS', 'mon') + D.w('520,172 425,172', '', 'dsh') + D.dot(425, 172) + D.w('705,102 705,172 660,172', '', 'dsh') +
       `<g data-v="fx">${xx(510, 80, 9)}${tc(510, 48, 'earth fault', RED)}</g>` +
       `<g data-v="op">${tc(80, 48, 'OPEN', AMB)}${tc(425, 48, 'OPEN', AMB)}</g>` +
       `<g data-v="al">${tc(590, 222, 'ALARM – charging stopped', RED)}</g>` +
       `<g data-v="ck">${tc(590, 222, 'ETO: find, fix, test, reset', AMB)}</g>`;
-    return ETO.fig({ id: 'efc', title: 'Charging fault chain – earth fault while charging (typical, based on IEC/IEEE 80005-1 principles)', w: 760, h: 236, minw: 620, svg: s,
+    return ETO.fig({ id: 'efc', title: 'Charging trip chain – earth fault while charging (typical – trip logic and interlocks are approved-design / maker specific)', w: 760, h: 236, minw: 620, svg: s,
       steps: [
-        { t: 'Charging normal', live: ['p1'], d: 'Shore and ship breakers closed, plug pilot contacts made, earth contact and equipotential bond monitored – items covered by IEC/IEEE 80005-1 (pilot contacts 7.3.2, earth contact 7.3.3, bond monitoring 7.2.5).' },
-        { t: 'Earth fault on the ship side', live: ['p1'], show: ['fx'], d: 'Insulation breaks down on a charging cable or in the converter. IEC/IEEE 80005-1 requires earth fault protection, monitoring and alarm (8.2.2). Other trips work the same way: lost pilot contact, lost bond, BMS limit (general practice).' },
-        { t: 'Safety loop opens – both breakers trip', show: ['fx', 'op', 'al'], d: 'Opening the safety loop automatically opens both the ship and the shore breakers – for high-voltage shore connections within 200 ms, with a safety-circuit current of at least 50 mA (IEC/IEEE 80005-1 amendment, as summarised by VDE). Charging stops and the alarm comes up on board.' },
+        { t: 'Charging normal', live: ['p1'], d: 'Shore and ship breakers closed; the charging system’s own interlocks watch the connection (plug or arm position, communication, insulation) – what is monitored and how is set by the approved design and the maker. Only for a high-voltage shore supply (HVSC) does IEC/IEEE 80005-1 set pilot contacts (7.3.2), the earth contact (7.3.3) and bond monitoring (7.2.5); do not expect these on a charging arm or a DC charger.' },
+        { t: 'Earth fault on the ship side', live: ['p1'], show: ['fx'], d: 'Insulation breaks down on a charging cable or in the converter. For an HV shore supply, IEC/IEEE 80005-1 requires earth fault protection, monitoring and alarm (8.2.2); a charging system follows its approved design. Other trips work the same way: lost plug or arm signal, lost communication, BMS limit (general practice).' },
+        { t: 'Trip loop opens – both breakers trip', show: ['fx', 'op', 'al'], d: 'The trip loop opens and both the ship and the shore breakers open (typical – the trip times are in the approved design). For comparison, on an HV shore supply (HVSC only) IEC/IEEE 80005-1 requires the safety loop to open both breakers within 200 ms, with a safety-circuit current of at least 50 mA (amendment, as summarised by VDE). Charging stops and the alarm comes up on board.' },
         { t: 'ETO: find, fix, test', show: ['fx', 'op', 'ck'], d: 'Read the alarm log (which device tripped first), check insulation of the charging cable and converter, inspect plug contacts and the socket, test the safety loop, then reset per the procedure. Check the state of charge against the next trip before the ship sails (general practice).' }],
       keys: {
         scb: ['Shore breaker', 'Opens automatically when the safety loop opens.'],
-        pg: ['Plug / socket', 'Pilot contacts show the plug is fully in; they break first when it is pulled.'],
+        pg: ['Plug / socket', 'Plug or arm position is monitored (maker specific). On HVSC plugs (80005-1), pilot contacts show the plug is fully in and break first when it is pulled.'],
         kcb: ['Ship breaker', 'Opens together with the shore breaker.'],
         ch: ['Charging converter', 'Common place for insulation and cooling faults (general practice).'],
         bt: ['Battery + BMS', 'The BMS can request a charging stop on cell voltage or temperature limits (general practice). Battery faults: see Lithium-ion Battery Systems.'],
-        sl: ['Safety loop', 'Hard-wired loop through ship and shore equipment: open loop = both breakers open (IEC/IEEE 80005-1).'],
-        mon: ['Ship monitoring', 'Earth fault / insulation monitoring and BMS alarms feed the safety loop and the alarm system.'] } }); };
+        sl: ['Trip loop', 'Loop through ship and shore equipment: open loop = both breakers open (typical, approved design). On an HV shore supply this is the safety loop required by IEC/IEEE 80005-1.'],
+        mon: ['Ship monitoring', 'Earth fault / insulation monitoring and BMS alarms feed the trip loop and the alarm system (typical).'] } }); };
 
   const S = [
     ['overview', '🧭', 'Overview', () =>
@@ -160,7 +160,7 @@
         '<b>Manual or automatic</b> – manual low-voltage plug-in up to about 600 A, typically up to 450 kW (ABB). Automatic plug-in becomes necessary with frequent calls, short turnarounds or power above about 1 MW (Cavotec).',
         '<b>How automatic plugs find the ship</b> – mooring secure signal, then laser guidance to a hatch in the ship’s side (Cavotec); redundant positioning by ultrasonic / radio, laser, RFID and inclination sensors; connect / disconnect under 60 s (Cavotec PowerAdapt datasheet).',
         '<b>Pier buffer batteries</b> – where the local grid is weak, a battery on the pier is charged between calls and helps charge the ship (Ampere – Norled / Siemens).',
-        '<b>Standards</b> – IEC/IEEE 80005-1 high-voltage and 80005-3 low-voltage shore connection (ABB). Wärtsilä notes that vessel charging is not yet standardised like normal shore power (AMP).',
+        '<b>Standards</b> – IEC/IEEE 80005-1 high-voltage and 80005-3 low-voltage shore connection (ABB) cover shore power supply. Wärtsilä notes that vessel charging is not yet standardised like normal shore power (AMP), so charging interlocks, trip times and procedures come from the approved design and the maker.',
         '<b>Power levels</b> – an ABB paper compares a 7.2 MW automatic and a 10.3 MW manual connection at 10 kV (ABB, single case study); China Zorrilla’s ports are reported with 15 MW chargers (Cronista).',
         '<b>DC charging</b> – Cavotec offers a DC Megawatt Charging System (MCS) from grid to ship inlet (Cavotec).']) + NOTE
     ],
@@ -168,8 +168,8 @@
       F4() +
       H('Fault-finding – symptom → likely causes → checks') +
       TB(['Symptom', 'Likely causes', 'Checks'], [
-        ['Charging does not start', 'Plug not fully in (pilot contact), safety loop open, shore not ready, BMS not ready', 'Plug position and pilot signal; safety loop status; shore panel; BMS alarms'],
-        ['Charging trips during the call', 'Earth fault, lost bond, converter fault, BMS limit, arm moved off the socket', 'Alarm log – first trip; insulation test; converter fault code; BMS log'],
+        ['Charging does not start', 'Plug or arm not fully connected, trip loop open, shore not ready, BMS not ready', 'Plug / arm position signal; trip loop status; shore panel; BMS alarms'],
+        ['Charging trips during the call', 'Earth fault, lost plug / arm signal, converter fault, BMS limit, arm moved off the socket', 'Alarm log – first trip; insulation test; converter fault code; BMS log'],
         ['Charging slower than normal', 'Shore power limited, cells cold or hot, BMS derating, high cell imbalance', 'Shore setpoint; BMS temperature and imbalance; cooling system'],
         ['Arrival SoC lower every week', 'Battery ageing, higher hotel or propulsion load, hull fouling', 'SoC and energy trend; state-of-health report; load comparison'],
         ['Arm cannot find the socket', 'Dirty sensors or targets, hatch fault, ship not secured', 'Clean targets and sensors; hatch status; mooring status'],

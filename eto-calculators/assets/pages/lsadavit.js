@@ -35,8 +35,8 @@
       steps: [
         { t: 'Stowed', show: ['v1'], d: 'The boat sits in the davit with the gripes on and the winch brake applied. The LSA Code requires manual brakes to be always applied unless the operator, or a mechanism worked by the operator, holds the brake off (6.1.2.12).' },
         { t: 'Swing out', show: ['v2'], d: 'Gripes released, the operator lifts the brake: the davit arms and the boat swing outboard by gravity. A launching appliance may only depend on gravity or stored mechanical power independent of the ship’s power supplies (LSA Code 6.1.1.3) – it works in a blackout.' },
-        { t: 'Lowering', show: ['v3'], d: 'With the brake held off, the boat lowers on the falls. The centrifugal brake in the winch limits the speed. Since 1 January 2026 (MSC.554(108)): at least S = 0.4 + 0.02H m/s or 1.0 m/s, whichever is less (H = davit head to the waterline in the lightest sea-going condition), and at most 1.3 m/s unless the Administration accepts another value. The launch can be worked by one person from the deck and from inside the boat (6.1.2.2) – the remote control wire lets the coxswain lift the brake from inside.' },
-        { t: 'Waterborne', show: ['v4'], d: 'Once fully waterborne, the hooks are released and the boat clears the ship. From 2026 the hook may not take any load unless it is completely reset, and the reset indicators must not show “reset” unless it really is (LSA Code 4.4.7.6.8 as amended).' }],
+        { t: 'Lowering', show: ['v3'], d: 'With the brake held off, the boat lowers on the falls. The centrifugal brake in the winch limits the speed. For appliances installed on or after 1 January 2026 – new ships contracted (or keel laid) from that date, or equipment delivered from that date (MSC.554(108) para 4): at least S = 0.4 + 0.02H m/s or 1.0 m/s, whichever is less (H = davit head to the waterline in the lightest sea-going condition), and at most 1.3 m/s unless the Administration accepts another value. The launch can be worked by one person from the deck and from inside the boat (6.1.2.2) – the remote control wire lets the coxswain lift the brake from inside.' },
+        { t: 'Waterborne', show: ['v4'], d: 'Once fully waterborne, the hooks are released and the boat clears the ship. For hooks installed on or after 1 January 2026, the hook may not take any load unless it is completely reset, and the reset indicators must not show “reset” unless it really is (LSA Code 4.4.7.6.8 as amended by MSC.554(108)). Never assume an older hook has this protection.' }],
       keys: {
         wn: ['Davit winch', 'Drum for the falls, a manual (dead-man) brake, a centrifugal brake for gravity lowering, a hand crank and – on most davits – an electric motor for hoisting. MSC.1/Circ.1205 lists the centrifugal brake, hand brake and crank among the parts the maintenance manual must cover.'],
         dv: ['Davit arms', 'Swing out by gravity. Where the arms are recovered by power, safety devices must cut off the power before the arms reach the stops (LSA Code 6.1.2.7) – see the recovery drawing.'],
@@ -122,9 +122,10 @@
         '<b>Davit with falls and winch</b> – the common type for enclosed lifeboats and rescue boats: two arms (gravity davit) or a single arm (rescue boat, liferaft davit). Lowering by gravity, hoisting by an electric (or hydraulic) motor and hand crank.',
         '<b>Independent of ship’s power</b> – launching depends only on gravity or stored mechanical power independent of the ship’s supplies (LSA Code 6.1.1.3).',
         '<b>One person can launch</b> – from the deck and from inside the boat; when launched from the deck, the boat must be visible to that person (6.1.2.2).',
-        '<b>Lowering speed</b> (LSA Code 6.1.2.8 and 6.1.2.10 as amended by MSC.554(108), from 1 January 2026) – at least 0.4 + 0.02H m/s or 1.0 m/s, whichever is less; at most 1.3 m/s unless the Administration accepts another value, with a means to prevent exceeding it.',
+        '<b>Lowering speed</b> (LSA Code 6.1.2.8 and 6.1.2.10 as amended by MSC.554(108) – only for appliances installed on or after 1 January 2026 – new ships contracted (or keel laid) from that date, or equipment delivered from that date (MSC.554(108) para 4)) – at least 0.4 + 0.02H m/s or 1.0 m/s, whichever is less; at most 1.3 m/s unless the Administration accepts another value, with a means to prevent exceeding it.',
         '<b>Brakes</b> – able to stop and hold the fully loaded boat (6.1.2.11); manual brakes always applied unless held off (6.1.2.12); brake pads protected from water and oil.',
-        '<b>Hooks</b> – from 2026 the hook may not carry load unless completely reset, and indicators must not show “reset” unless it is (4.4.7.6.8).']) + NOTE
+        '<b>Hooks</b> – for hooks installed on or after 1 January 2026, the hook may not carry load unless completely reset, and indicators must not show “reset” unless it is (4.4.7.6.8 as amended).',
+        '<b>Older davits and hooks</b> – appliances installed before 1 January 2026 stay under the LSA Code text and the type approval they were built to. Check the speed against the maker’s data and the approval, not the new figures, and never assume an older hook has the new reset protection.']) + NOTE
     ],
     ['winch', '⚙️', 'Winch electrics & safety', () =>
       F2() + F3() +
@@ -169,7 +170,7 @@
       L([
         'Launching by gravity – it must work without ship’s power. The motor only hoists.',
         'Brake always on unless held off; one person can launch from deck and from inside the boat.',
-        'Lowering speed from 2026: at least 0.4 + 0.02H m/s (or 1.0 m/s, whichever is less), at most 1.3 m/s.',
+        'Lowering speed for appliances installed on or after 1 January 2026: at least 0.4 + 0.02H m/s (or 1.0 m/s, whichever is less), at most 1.3 m/s. Older appliances: their own approval.',
         'Limit switches cut the motor before the davit arms reach the stops – never bypass them.',
         'Lifeboat batteries charged from the ship at ≤ 50 V, disconnectable at the embarkation station.',
         'Annual test: empty boat, abrupt brake stop. Five-yearly: 1.1 × boat with full complement.',
@@ -182,6 +183,7 @@
   ];
   const SRC = [
     ['IMO Resolution MSC.48(66) – International Life-Saving Appliance (LSA) Code (chapter IV lifeboats, chapter VI launching appliances)', 'https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MSCResolutions/MSC.48(66).pdf'],
+    ['IMO – Resolution MSC.554(108): LSA Code amendments and application date (para 4)', 'https://wwwcdn.imo.org/localresources/en/MediaCentre/Documents/Resolution%20MSC.554(108).pdf'],
     ['IMO – LSA Code 2023 edition, January 2026 supplement: MSC.554(108) amendments (lowering speed, hook reset)', 'https://wwwcdn.imo.org/localresources/en/publications/Documents/Supplements/English/2QF982E_supplement_January2026_EBK.pdf'],
     ['IMO Resolution MSC.402(96) – Requirements for maintenance, thorough examination, operational testing, overhaul and repair of lifeboats and rescue boats, launching appliances and release gear', 'https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MSCResolutions/MSC.402(96).pdf'],
     ['IMO – Prevention of accidents involving lifeboats (SOLAS III/19 and III/20 drills and inspections)', 'https://www.imo.org/en/ourwork/safety/pages/preventionofaccidentsinvolvinglifeboats-default.aspx'],
