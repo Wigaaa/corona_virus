@@ -91,22 +91,29 @@
   // ---------- Figure 4: lifeboat battery charging link (tap) ----------
   const F4 = () => { const D = ETO.D;
     const dio = (x, y) => `<path class="sym" d="M${x - 7} ${y - 6}H${x + 7}L${x} ${y + 6}Z"/><line class="w" x1="${x - 7}" y1="${y + 6}" x2="${x + 7}" y2="${y + 6}"/><rect class="hit" x="${x - 12}" y="${y - 10}" width="24" height="20"/>`;
+    const fz = (x, y) => `<rect class="sym" x="${x - 7}" y="${y - 13}" width="14" height="26" rx="2"/><line class="w" x1="${x}" y1="${y - 10}" x2="${x}" y2="${y + 10}"/><rect class="hit" x="${x - 12}" y="${y - 15}" width="24" height="30"/>`;
+    const iso = (x, y) => `<rect x="${x - 3}" y="${y - 11}" width="6" height="22" fill="var(--card)" stroke="none"/><line class="w" x1="${x}" y1="${y - 9}" x2="${x}" y2="${y + 11}"/><line class="w" x1="${x - 7}" y1="${y - 9}" x2="${x + 7}" y2="${y - 9}"/><circle class="jn" cx="${x}" cy="${y + 11}" r="2.4"/><rect class="hit" x="${x - 12}" y="${y - 13}" width="24" height="26"/>`;
     const s = D.box(20, 70, 120, 50, 'Ship supply', 'AC', 'ss') + D.w('140,95 180,95') +
       D.box(180, 70, 120, 50, 'Charger', '≤ 50 V DC out', 'ch') + D.w('300,95 352,95') +
       D.hs('pl', `<rect x="352" y="83" width="22" height="24" rx="3" class="sym"/><rect x="378" y="83" width="22" height="24" rx="3" class="sym"/><rect class="hit" x="346" y="76" width="60" height="38"/>`) +
       D.t(376, 70, 'plug at the', 'bs') + D.t(376, 132, 'embarkation station', 'bs') + D.w('400,95 470,95') +
-      `<rect x="440" y="20" width="300" height="250" rx="30" fill="color-mix(in srgb,#f97316 8%,var(--card))" stroke="#c2410c" stroke-width="2"/>` + D.t(590, 42, 'Lifeboat', 'lb') +
+      `<rect x="440" y="20" width="300" height="320" rx="30" fill="color-mix(in srgb,#f97316 8%,var(--card))" stroke="#c2410c" stroke-width="2"/>` + D.t(590, 42, 'Lifeboat', 'lb') +
       D.box(470, 70, 130, 50, 'Charging', 'isolated outputs', 'cd') +
-      D.w('500,120 500,170') + D.w('570,120 570,145 600,145 600,170') + D.w('600,95 690,95 690,170') +
-      D.hs('di', dio(500, 148) + dio(600, 157) + dio(690, 140)) +
-      D.box(455, 170, 90, 44, 'Engine', 'start battery', 'eb') + D.box(555, 170, 90, 44, 'Searchlight', 'battery', 'sb') + D.box(650, 170, 80, 44, 'Radio', 'battery', 'rb') +
-      D.w('500,214 500,240') + D.box(462, 240, 76, 24, 'Starter', '', 'st');
-    return ETO.fig({ id: 'lch', title: 'Lifeboat battery charging – from the ship, disconnectable at the embarkation station (typical)', w: 760, h: 280, minw: 600, svg: s,
+      D.w('500,120 500,222') + D.w('570,120 570,128 600,128 600,222') + D.w('600,95 690,95 690,222') +
+      D.hs('di', dio(500, 142) + dio(600, 142) + dio(690, 142)) +
+      D.hs('fz', fz(500, 170) + fz(600, 170) + fz(690, 170)) +
+      D.hs('is', iso(500, 202) + iso(600, 202) + iso(690, 202) + iso(500, 290)) +
+      D.t(488, 146, 'diode', 'bs', 'end') + D.t(488, 174, 'fuse', 'bs', 'end') + D.t(488, 206, 'isolator', 'bs', 'end') +
+      D.box(455, 222, 90, 44, 'Engine', 'start battery', 'eb') + D.box(555, 222, 90, 44, 'Searchlight', 'battery', 'sb') + D.box(650, 222, 80, 44, 'Radio', 'battery', 'rb') +
+      D.w('500,266 500,308') + D.box(462, 308, 76, 24, 'Starter', '', 'st');
+    return ETO.fig({ id: 'lch', title: 'Lifeboat battery charging – single-line, from the ship, disconnectable at the embarkation station (typical)', w: 760, h: 350, minw: 600, svg: s,
       keys: {
         ss: ['Ship’s supply', 'The charger is fed from the ship’s power supply (LSA Code 4.4.6.11).'],
         ch: ['Charger', 'LSA Code 4.4.6.11: means of recharging the lifeboat batteries from the ship’s power supply at a supply voltage not exceeding 50 V – or by a solar battery charger.'],
         pl: ['Plug at the embarkation station', 'The LSA Code requires the charging supply to be disconnectable at the lifeboat embarkation station. Many davits use a plug that pulls apart when the boat is lowered (general practice) – check the cable is long enough for normal boat movement, the plug is clean and the cable is not chafed.'],
-        cd: ['Charging distribution – isolated outputs', 'Inside the boat, each battery is charged from its own output, so no battery can feed another – the radio battery can never reach the starter (LSA Code 4.4.6.11: radio batteries must not be used to start the engine).'],
+        cd: ['Charging distribution – isolated outputs', 'Single-line drawing: only one conductor is shown – the return conductors exist but are not drawn (M.1557 Annex 1 A1: systems should be two-wire). Inside the boat, each battery is charged from its own output, so no battery can feed another – the radio battery can never reach the starter (LSA Code 4.4.6.11: radio batteries must not be used to start the engine).'],
+        fz: ['Branch fuses', 'One fuse per battery branch, close to the battery, protecting the branch cable against short circuit (typical – the boat maker’s design; no LSA Code text found). For comparison, the UK small-craft notice M.1557 (1994) Annex 1 A2: all circuits except the main supply from the battery to the starter motor should have fuses or circuit breakers – so the starter line here has no fuse; such unprotected cables are kept short and short-circuit proofed (A3).'],
+        is: ['Battery isolators', 'Let each battery be disconnected for work or in a fault; the engine battery’s isolator is also in the starter circuit (typical – the boat maker’s design; no LSA Code text found). For comparison, M.1557 Annex 1 A6 recommends a battery cut-out switch for all systems, preferably double pole.'],
         di: ['Blocking diodes / isolated outputs', 'Current can flow only into each battery, never back out to the others (general practice – the method is the maker’s; the rule is that radio batteries are not used for engine starting, LSA Code 4.4.6.11).'],
         eb: ['Engine starting battery', 'LSA Code 4.4.6.11: means of recharging all engine starting, radio and searchlight batteries must be provided.'],
         sb: ['Searchlight battery', 'Charged with the rest. Check the searchlight works in the weekly / monthly inspection.'],
@@ -186,6 +193,7 @@
   ];
   const SRC = [
     ['IMO Resolution MSC.48(66) – International Life-Saving Appliance (LSA) Code (chapter IV lifeboats, chapter VI launching appliances)', 'https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MSCResolutions/MSC.48(66).pdf'],
+    ['Merchant Shipping Notice M.1557 (1994) – Electrical installations in small craft: fire risks (Annex 1 A1–A6) – a comparison, not a lifeboat rule', 'https://assets.publishing.service.gov.uk/media/675026c22956d2d4b1632a19/msn1557.pdf'],
     ['IMO – Resolution MSC.554(108): LSA Code amendments and application date (para 4)', 'https://wwwcdn.imo.org/localresources/en/MediaCentre/Documents/Resolution%20MSC.554(108).pdf'],
     ['IMO – LSA Code 2023 edition, January 2026 supplement: MSC.554(108) amendments (lowering speed, hook reset)', 'https://wwwcdn.imo.org/localresources/en/publications/Documents/Supplements/English/2QF982E_supplement_January2026_EBK.pdf'],
     ['IMO Resolution MSC.402(96) – Requirements for maintenance, thorough examination, operational testing, overhaul and repair of lifeboats and rescue boats, launching appliances and release gear', 'https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MSCResolutions/MSC.402(96).pdf'],
