@@ -93,6 +93,7 @@
     { f: 'cyber.html', n: 'Cyber & OT Security (Guide)', i: '🔐', c: '#7c3aed', lvl: 3, d: 'IACS UR E26 / E27, IEC 62443 concepts, network segmentation, USB & remote access control, patching PMS / DP safely, backups, cyber incident response' },
     { f: 'gmdss.html', n: 'GMDSS & Radio Equipment (Guide)', i: '📻', c: '#0369a1', lvl: 3, d: 'Sea areas, VHF / MF / HF DSC, satellite, NAVTEX, EPIRB & SART, reserve source of energy, tests, radio log & radio survey' },
     { f: 'shipnet.html', n: 'Onboard Networks & Satcom (Guide)', i: '🌐', c: '#0891b2', lvl: 3, d: 'VSAT & LEO satcom, ship LAN & VLANs, Wi-Fi, firewalls, CCTV, telephones, PA / GA' },
+    { f: 'mass.html', n: 'Autonomous Ships – MASS (Guide)', i: '🤖', c: '#7c3aed', lvl: 3, d: 'IMO degrees of autonomy and the 2026 MASS Code, Remote Operations Centre and ship–shore link, sensors and situational awareness, fallback states, faults' },
     { f: 'gyro.html', n: 'Gyrocompass & Heading Systems (Guide)', i: '🧭', c: '#1d4ed8', lvl: 3, d: 'Gyrocompass, magnetic compass & THD, fibre-optic gyro, rate-of-turn, repeaters & heading distribution' },
     { f: 'gnss.html', n: 'GNSS Receivers (Guide)', i: '🛰️', c: '#2563eb', lvl: 3, d: 'GPS, GLONASS, Galileo, BeiDou, DGNSS / SBAS, antennas, jamming & spoofing' },
     { f: 'speedlog.html', n: 'Speed Log (Guide)', i: '🚤', c: '#0284c7', lvl: 3, d: 'Doppler & electromagnetic logs, speed through water vs over ground, calibration' },
@@ -147,7 +148,7 @@
   };
 
   // page type: knowledge guides vs calculators (badge + home filter)
-  const GUIDES = ['metrouble', 'meemis', 'medf', 'mestart', 'meelec', 'meomd', 'mesensors', 'mesafety', 'meremote', 'dieselbasics', 'waps', 'dcbasics', 'acbasics', 'threephase', 'pfbasics', 'magbasics', 'elecbasics', 'boiler', 'earthbasics', 'protbasics', 'pmsguide', 'cablefault', 'emergency', 'condition', 'earthfault', 'iasplc', 'energyeff', 'shaftgen', 'cathodic', 'upsguide', 'liion', 'trafoguide', 'motorguide', 'hvsystems', 'protrelays', 'starters', 'hybrid', 'steering', 'deckmach', 'wtdoors', 'cyber', 'gmdss', 'shipnet', 'gyro', 'gnss', 'speedlog', 'anemometer', 'echosounder', 'radar', 'ecdis', 'ais', 'autopilot', 'bnwas', 'bam', 'vdr', 'navlights', 'lightingguide', 'rawwater', 'jetting', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'owsguide', 'bwms', 'dpsystem', 'thrusterguide', 'thrustertunnel', 'thrusterazimuth', 'thrusterpod', 'thrustervsp', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'firedet', 'gapa', 'lsadavit', 'pumps', 'craneguide', 'chiller', 'reefer', 'shiplift', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'instruments', 'metertricks', 'workshop', 'handover', 'drawings', 'survey', 'interview', 'glossary'];
+  const GUIDES = ['metrouble', 'meemis', 'medf', 'mestart', 'meelec', 'meomd', 'mesensors', 'mesafety', 'meremote', 'dieselbasics', 'waps', 'dcbasics', 'acbasics', 'threephase', 'pfbasics', 'magbasics', 'elecbasics', 'boiler', 'earthbasics', 'protbasics', 'pmsguide', 'cablefault', 'emergency', 'condition', 'earthfault', 'iasplc', 'energyeff', 'shaftgen', 'cathodic', 'upsguide', 'liion', 'trafoguide', 'motorguide', 'hvsystems', 'protrelays', 'starters', 'hybrid', 'steering', 'deckmach', 'wtdoors', 'cyber', 'gmdss', 'shipnet', 'mass', 'gyro', 'gnss', 'speedlog', 'anemometer', 'echosounder', 'radar', 'ecdis', 'ais', 'autopilot', 'bnwas', 'bam', 'vdr', 'navlights', 'lightingguide', 'rawwater', 'jetting', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'owsguide', 'bwms', 'dpsystem', 'thrusterguide', 'thrustertunnel', 'thrusterazimuth', 'thrusterpod', 'thrustervsp', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'firedet', 'gapa', 'lsadavit', 'pumps', 'craneguide', 'chiller', 'reefer', 'shiplift', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'instruments', 'metertricks', 'workshop', 'handover', 'drawings', 'survey', 'interview', 'glossary'];
   PAGES.forEach(p => { p.t = GUIDES.includes(p.f.slice(0, -5)) ? 'guide' : 'calc'; });
 
   // home layout: 'A' = two sections (Calculators | Guides) with groups (chosen); 'B' = 8 levels
@@ -166,7 +167,7 @@
     ['guide', '2', 'DP & Steering', 'Dynamic positioning, steering gear', '#0284c7', 'dpsystem steering'],
     ['guide', 'T', 'Thrusters & Propulsion', 'Thruster overview, tunnel thrusters, azimuth & retractable units, pods & rim drives, Voith-Schneider, wind-assisted propulsion', '#1e40af', 'thrusterguide thrustertunnel thrusterazimuth thrusterpod thrustervsp waps'],
     ['guide', '3', 'Navigation Equipment', 'Gyro, GNSS, speed log, wind, echo sounder, radar, ECDIS, AIS, autopilot, BNWAS, BAM, VDR, navigation lights', '#1d4ed8', 'gyro gnss speedlog anemometer echosounder radar ecdis ais autopilot bnwas bam vdr navlights'],
-    ['guide', '4', 'ICT & Communications', 'Cyber & OT security, GMDSS & radio, onboard networks & satcom, industrial communications', '#9333ea', 'cyber gmdss shipnet indcomms'],
+    ['guide', '4', 'ICT & Communications', 'Cyber & OT security, GMDSS & radio, onboard networks & satcom, autonomous ships (MASS), industrial communications', '#9333ea', 'cyber gmdss shipnet mass indcomms'],
     ['guide', '5', 'Jack-up & Offshore Systems', 'Jacking, raw water pumps, jetting, cranes', '#0e7490', 'jackingguide rawwater jetting craneguide'],
     ['guide', '6', 'Auxiliary & Marine Systems', 'Deck machinery & hydraulics, watertight doors, pumps, remote valves, air, fuel & purifiers, boilers & burners, fresh water, sewage, oily water separator & 15 ppm alarm, ballast water, chillers, reefer containers, lifts, cathodic protection & antifouling', '#0f766e', 'deckmach wtdoors pumps valves aircomp fuelpurifier boiler watermaker sewage owsguide bwms chiller reefer shiplift cathodic'],
     ['guide', '7', 'Safety Systems & Hazardous Areas', 'ESD, fire & gas, ship fire detection, general alarm & PA, lifeboat launching, electrical safety & isolation, Ex / hazardous areas', '#ea580c', 'esd firegas firedet gapa lsadavit safety hazardous'],
@@ -177,7 +178,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.01.73';
+  const VERSION = '2027.01.74';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 

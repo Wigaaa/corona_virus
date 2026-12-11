@@ -696,6 +696,16 @@ Object.assign(window.ETO_QUIZ, {
     ["What must never replace a fusible plug in the compressor delivery line?", ["A plug of the same melting point", "A plug approved by the maker", "A new fusible plug from spares", "A solid plug"], 3, "The fusible plug protects against fire and explosion and must never be replaced by a solid plug."],
     ["Water is found in the control air lines. Which is the most likely cause?", ["High motor current", "Failed auto drains or dryer fault", "Wrong star-delta timer", "Low lube oil level"], 1, "Failed auto drains, a dryer fault or a fouled aftercooler let water into the air lines."]
   ],
+  mass: [
+    ['Which IMO degree of autonomy is a remotely controlled ship WITHOUT seafarers on board?', ['Degree One', 'Degree Two', 'Degree Three', 'Degree Four'], 2, 'MSC.1/Circ.1638 3.4: Degree Three – remotely controlled ship without seafarers on board.'],
+    ['What is the status of the MASS Code adopted in May 2026 (MSC.595(111))?', ['Mandatory under SOLAS from 2026', 'Non-mandatory, with a mandatory code planned later', 'Withdrawn', 'Only for fishing vessels'], 1, 'IMO: non-mandatory, effective 1 July 2026; mandatory code expected to be adopted by 1 July 2030, entry into force 1 January 2032.'],
+    ['Under the MASS Code, who is responsible for a MASS?', ['The ROC company only', 'A human master, regardless of the mode of operation', 'The autonomy software', 'The flag state'], 1, 'MASS Code 8.7.3.'],
+    ['What must connectivity between MASS and ROC withstand?', ['Nothing – it may drop', 'A single failure, staying at capacity', 'Only planned outages', 'Loss of both links'], 1, 'MASS Code 17.2.5: connectivity should be maintained at capacity in the case of a single failure.'],
+    ['What happens when a MASS cannot stay within its Operational Envelope?', ['It continues normally', 'It enters a predefined fallback state', 'It switches off all systems', 'It waits for the next port'], 1, 'MASS Code 4.12 and 8.4.1.'],
+    ['When link capacity drops, what does the MASS Code require for data?', ['All data is dropped', 'Higher-priority data prevails, per a predefined scheme in the ConOps', 'Video always goes first', 'Data is sent by email'], 1, 'MASS Code 17.2.7.'],
+    ['Can control of a MASS be exercised from two locations at the same time?', ['Yes, for redundancy', 'No – and the present control location must be shown on board and in the ROC', 'Only in port', 'Only for Degree Four'], 1, 'MASS Code 18.2.5 EP1 .3 and .4.'],
+    ['How long should MASS data logs be stored at minimum?', ['24 hours', '7 days', '30 days', '1 year'], 2, 'MASS Code 9.10.2: not less than 30 days.']
+  ],
   shiplift: [
     ['Under the UK Lifts Regulations principle, when may the car start moving?', ['When the car door is closed', 'Only when all landing doors are shut and locked', 'When the call button is pressed', 'When the brake is released'], 1, 'Lifts Regs 2016 Sch.1 3(6): an interlock prevents starting unless all landing doors are shut and locked.'],
     ['What must the device that prevents free fall of the car be independent of?', ['The controller', 'The means of suspension (ropes)', 'The landing doors', 'The emergency light'], 1, 'Lifts Regs Sch.1 4(4): the free-fall device (safety gear) is independent of the means of suspension.'],
