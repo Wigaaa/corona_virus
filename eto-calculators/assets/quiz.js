@@ -696,6 +696,16 @@ Object.assign(window.ETO_QUIZ, {
     ["What must never replace a fusible plug in the compressor delivery line?", ["A plug of the same melting point", "A plug approved by the maker", "A new fusible plug from spares", "A solid plug"], 3, "The fusible plug protects against fire and explosion and must never be replaced by a solid plug."],
     ["Water is found in the control air lines. Which is the most likely cause?", ["High motor current", "Failed auto drains or dryer fault", "Wrong star-delta timer", "Low lube oil level"], 1, "Failed auto drains, a dryer fault or a fouled aftercooler let water into the air lines."]
   ],
+  fuelcell: [
+    ['In a PEM fuel cell, what passes through the membrane?', ['Electrons', 'Protons (H⁺)', 'Oxygen', 'Water'], 1, 'US DOE: the membrane conducts only positive ions and blocks electrons, which go round through the external circuit.'],
+    ['About what voltage does one fuel cell give in practice?', ['0.7–0.9 V', '12 V', '24 V', '230 V'], 0, 'NIST: about 0.7–0.9 V in practice (1.2 V theoretical) – so cells are stacked in series.'],
+    ['Which fuel cell type works below about 120 °C and is the most used on ships so far?', ['SOFC', 'MCFC', 'PEM', 'PAFC'], 2, 'DOE chart: PEM < 120 °C; EMSA study gave PEM the highest score; Hydra and Sea Change use PEM.'],
+    ['Why is a battery usually fitted with PEM fuel cells on a ship?', ['To store hydrogen', 'The fuel cell starts and follows load changes slowly', 'To cool the stack', 'Class forbids fuel cells alone'], 1, 'Aalborg University / TU Delft: PEM can take up to 30 min to start and responds slowly; the battery covers transients.'],
+    ['What makes DC fault protection harder than AC?', ['DC current is always small', 'DC fault current rises very fast and has no natural current zero', 'DC cannot be fused', 'DC has no short circuits'], 1, 'Birmingham/SINTEF study: fast rise and no zero crossing make AC methods inadequate.'],
+    ['Under MSC.1/Circ.1647, at what gas concentration must the fuel cell power system shut down?', ['10 % LEL', '20 % LEL', '40 % LEL', '100 % LEL'], 2, 'Circ.1647 5.6.1.2: 40 % LEL – shutdown, ignition sources off, valves isolate the leak. 20 % LEL gives an alarm (5.6.1.1).'],
+    ['How must fuel cell space ventilation be proven to work?', ['Fan motor running signal', 'Flow and space pressure detection', 'A smoke test once a year', 'Crew check by hand'], 1, 'Circ.1647 5.3: ventilation flow and pressure detection; a fan motor running signal alone is not enough.'],
+    ['How is a fuel cell space classified under MSC.1/Circ.1647?', ['Non-hazardous', 'Zone 1', 'Zone 2', 'Zone 0'], 1, 'Circ.1647 2.1.1.3 and 4.2.3.5: fuel cell spaces are Zone 1; all electrical equipment certified for Zone 1.']
+  ],
   mass: [
     ['Which IMO degree of autonomy is a remotely controlled ship WITHOUT seafarers on board?', ['Degree One', 'Degree Two', 'Degree Three', 'Degree Four'], 2, 'MSC.1/Circ.1638 3.4: Degree Three – remotely controlled ship without seafarers on board.'],
     ['What is the status of the MASS Code adopted in May 2026 (MSC.595(111))?', ['Mandatory under SOLAS from 2026', 'Non-mandatory, with a mandatory code planned later', 'Withdrawn', 'Only for fishing vessels'], 1, 'IMO: non-mandatory, effective 1 July 2026; mandatory code expected to be adopted by 1 July 2030, entry into force 1 January 2032.'],
