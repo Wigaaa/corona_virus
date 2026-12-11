@@ -111,6 +111,7 @@
     { f: 'valves.html', n: 'Remote Control Valve Systems (Guide)', i: '🚰', c: '#0f766e', lvl: 3, d: 'Electric, hydraulic & pneumatic actuators, position feedback, control system, fail-safe & emergency operation, troubleshooting' },
     { f: 'aircomp.html', n: 'Air Compressors & Air System (Guide)', i: '🌬️', c: '#64748b', lvl: 3, d: 'Starting, service & instrument air, compressor types, dryers, starters & sequencing, emergency compressor, troubleshooting' },
     { f: 'fuelpurifier.html', n: 'Fuel Oil System & Purifiers (Guide)', i: '⛽', c: '#b45309', lvl: 3, d: 'Tanks & transfer, quick-closing valves & remote stops, purifier principle & control unit, heaters, alarms, troubleshooting' },
+    { f: 'boiler.html', n: 'Boiler & Burner Management (Guide)', i: '🔥', c: '#c2410c', lvl: 3, d: 'Oil-fired auxiliary boilers: burner sequence & purge, flame scanners & safety times, water level & fail-safe trip chain, steam pressure & level control, fault-finding' },
     { f: 'watermaker.html', n: 'Fresh Water Maker (Guide)', i: '🚿', c: '#0284c7', lvl: 3, d: 'Reverse osmosis & evaporator plants, pre / post-treatment, UV, salinometer & dump valve, controls, troubleshooting' },
     { f: 'sewage.html', n: 'Sewage Treatment Plant (Guide)', i: '🚽', c: '#65a30d', lvl: 3, d: 'MARPOL Annex IV basics, biological / MBR / electrochemical plants, vacuum toilets, blowers & controls, troubleshooting' },
     { f: 'bwms.html', n: 'Ballast Water Management System (Guide)', i: '🌊', c: '#0369a1', lvl: 3, d: 'BWM Convention, UV & electro-chlorination systems, filters & backflush, power & control, bypass & records, troubleshooting' },
@@ -143,7 +144,7 @@
   };
 
   // page type: knowledge guides vs calculators (badge + home filter)
-  const GUIDES = ['metrouble', 'meemis', 'medf', 'mestart', 'meelec', 'meomd', 'mesensors', 'mesafety', 'meremote', 'dieselbasics', 'waps', 'dcbasics', 'acbasics', 'threephase', 'pfbasics', 'magbasics', 'elecbasics', 'earthbasics', 'protbasics', 'pmsguide', 'cablefault', 'emergency', 'condition', 'earthfault', 'iasplc', 'energyeff', 'shaftgen', 'cathodic', 'upsguide', 'liion', 'trafoguide', 'motorguide', 'hvsystems', 'protrelays', 'starters', 'hybrid', 'steering', 'deckmach', 'wtdoors', 'cyber', 'gmdss', 'shipnet', 'gyro', 'gnss', 'speedlog', 'anemometer', 'echosounder', 'radar', 'ecdis', 'ais', 'autopilot', 'bnwas', 'bam', 'vdr', 'navlights', 'lightingguide', 'rawwater', 'jetting', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'owsguide', 'bwms', 'dpsystem', 'thrusterguide', 'thrustertunnel', 'thrusterazimuth', 'thrusterpod', 'thrustervsp', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'firedet', 'gapa', 'pumps', 'craneguide', 'chiller', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'instruments', 'metertricks', 'workshop', 'handover', 'drawings', 'survey', 'interview', 'glossary'];
+  const GUIDES = ['metrouble', 'meemis', 'medf', 'mestart', 'meelec', 'meomd', 'mesensors', 'mesafety', 'meremote', 'dieselbasics', 'waps', 'dcbasics', 'acbasics', 'threephase', 'pfbasics', 'magbasics', 'elecbasics', 'boiler', 'earthbasics', 'protbasics', 'pmsguide', 'cablefault', 'emergency', 'condition', 'earthfault', 'iasplc', 'energyeff', 'shaftgen', 'cathodic', 'upsguide', 'liion', 'trafoguide', 'motorguide', 'hvsystems', 'protrelays', 'starters', 'hybrid', 'steering', 'deckmach', 'wtdoors', 'cyber', 'gmdss', 'shipnet', 'gyro', 'gnss', 'speedlog', 'anemometer', 'echosounder', 'radar', 'ecdis', 'ais', 'autopilot', 'bnwas', 'bam', 'vdr', 'navlights', 'lightingguide', 'rawwater', 'jetting', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'owsguide', 'bwms', 'dpsystem', 'thrusterguide', 'thrustertunnel', 'thrusterazimuth', 'thrusterpod', 'thrustervsp', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'firedet', 'gapa', 'pumps', 'craneguide', 'chiller', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'instruments', 'metertricks', 'workshop', 'handover', 'drawings', 'survey', 'interview', 'glossary'];
   PAGES.forEach(p => { p.t = GUIDES.includes(p.f.slice(0, -5)) ? 'guide' : 'calc'; });
 
   // home layout: 'A' = two sections (Calculators | Guides) with groups (chosen); 'B' = 8 levels
@@ -164,7 +165,7 @@
     ['guide', '3', 'Navigation Equipment', 'Gyro, GNSS, speed log, wind, echo sounder, radar, ECDIS, AIS, autopilot, BNWAS, BAM, VDR, navigation lights', '#1d4ed8', 'gyro gnss speedlog anemometer echosounder radar ecdis ais autopilot bnwas bam vdr navlights'],
     ['guide', '4', 'ICT & Communications', 'Cyber & OT security, GMDSS & radio, onboard networks & satcom, industrial communications', '#9333ea', 'cyber gmdss shipnet indcomms'],
     ['guide', '5', 'Jack-up & Offshore Systems', 'Jacking, raw water pumps, jetting, cranes', '#0e7490', 'jackingguide rawwater jetting craneguide'],
-    ['guide', '6', 'Auxiliary & Marine Systems', 'Deck machinery & hydraulics, watertight doors, pumps, remote valves, air, fuel & purifiers, fresh water, sewage, oily water separator & 15 ppm alarm, ballast water, chillers, cathodic protection & antifouling', '#0f766e', 'deckmach wtdoors pumps valves aircomp fuelpurifier watermaker sewage owsguide bwms chiller cathodic'],
+    ['guide', '6', 'Auxiliary & Marine Systems', 'Deck machinery & hydraulics, watertight doors, pumps, remote valves, air, fuel & purifiers, boilers & burners, fresh water, sewage, oily water separator & 15 ppm alarm, ballast water, chillers, cathodic protection & antifouling', '#0f766e', 'deckmach wtdoors pumps valves aircomp fuelpurifier boiler watermaker sewage owsguide bwms chiller cathodic'],
     ['guide', '7', 'Safety Systems & Hazardous Areas', 'ESD, fire & gas, ship fire detection, general alarm & PA, electrical safety & isolation, Ex / hazardous areas', '#ea580c', 'esd firegas firedet gapa safety hazardous'],
     ['guide', '8', 'Operations', 'Troubleshooting assistant, emergency first actions, earth fault hunting, cable fault location, preventive maintenance, condition monitoring, SEEMP & energy efficiency', '#16a34a', 'troubleshoot emergency earthfault cablefault maintenance condition energyeff'],
     ['guide', '9', 'Practical Skills & Career', 'Workshop, handover, surveys, interview', '#7c3aed', 'workshop handover survey interview']
@@ -173,7 +174,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.01.69';
+  const VERSION = '2027.01.70';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
