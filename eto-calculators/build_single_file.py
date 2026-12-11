@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Bundle the multi-file handbook into one self-contained ETO-Handbook.html"""
-import re, pathlib, os, shutil, subprocess, datetime
+import re, pathlib, os, shutil, subprocess, datetime, json
 outname = 'ETO-Handbook.html'
 build = datetime.date.today().isoformat()
 # optional code scrambling (minify + mangle) with terser: set TERSER=/path/to/terser or have it on PATH
@@ -41,3 +41,22 @@ for f in pages:
 out.append('<script>\n' + protect(about_script) + '\n</script>\n<script>\n' + protect(idx_script) + '\n</script>\n<script>ETO.start();</script>\n</body>\n</html>\n')
 (root / outname).write_text(''.join(out), encoding='utf-8')
 print(outname, 'written', 'build ' + build, 'scrambled' if terser else 'NOT scrambled (terser not found)', len(''.join(out)) // 1024, 'KB')
+
+# ---------- translated builds: English bundle + dictionary + translation layer + RTL styles ----------
+for lang, rtl in [('ar', True)]:
+    dict_json = root / ('assets/i18n/%s.json' % lang)
+    if not dict_json.exists():
+        continue
+    html = ''.join(out)
+    head_tag = '<html lang="en">'
+    assert html.count(head_tag) == 1
+    html = html.replace(head_tag, '<html lang="%s"%s>' % (lang, ' dir="rtl"' if rtl else ''))
+    if rtl:
+        html = html.replace('</head>', '<style>\n%s\n</style>\n</head>' % rd('assets/i18n/rtl.css'), 1)
+    start = '<script>ETO.start();</script>'
+    assert html.count(start) == 1
+    tr = '<script>\n%s\n</script>\n<script>\n%s\n</script>\n' % (protect('window.ETO_TR = ' + json.dumps(json.loads(rd('assets/i18n/%s.json' % lang)), ensure_ascii=False) + ';'), protect(rd('assets/i18n/i18n.js')))
+    html = html.replace(start, tr + start + '\n<script>ETO_TR_RUN();</script>')
+    name = 'ETO-Handbook-%s.html' % lang
+    (root / name).write_text(html, encoding='utf-8')
+    print(name, 'written', len(html) // 1024, 'KB')

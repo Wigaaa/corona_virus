@@ -1,0 +1,9 @@
+/* right-to-left (Arabic) build */
+html[lang=ar]{--font:"Inter","Noto Sans Arabic","Segoe UI",Tahoma,"Geeza Pro",system-ui,sans-serif}
+.ef-wrap svg{direction:ltr;font-family:Inter,"Noto Sans Arabic","Segoe UI",Tahoma,"Geeza Pro",system-ui,sans-serif}
+.formula,.kb,code,pre,input[type=number],input[type=date]{direction:ltr;unicode-bidi:isolate}
+.ltr{direction:ltr;unicode-bidi:isolate}
+/* SVG labels: base direction from the first strong letter, so "+ على المصعد: 0.5–0.8 V" reads right-to-left */
+.ef-wrap svg text{unicode-bidi:plaintext}
+/* step arrows: previous sits on the right in RTL, so it points right */
+.ef-b[data-a=prev],.ef-b[data-a=next]{transform:scaleX(-1)}
