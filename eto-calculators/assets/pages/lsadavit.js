@@ -90,13 +90,15 @@
 
   // ---------- Figure 4: lifeboat battery charging link (tap) ----------
   const F4 = () => { const D = ETO.D;
+    const dio = (x, y) => `<path class="sym" d="M${x - 7} ${y - 6}H${x + 7}L${x} ${y + 6}Z"/><line class="w" x1="${x - 7}" y1="${y + 6}" x2="${x + 7}" y2="${y + 6}"/><rect class="hit" x="${x - 12}" y="${y - 10}" width="24" height="20"/>`;
     const s = D.box(20, 70, 120, 50, 'Ship supply', 'AC', 'ss') + D.w('140,95 180,95') +
       D.box(180, 70, 120, 50, 'Charger', '≤ 50 V DC out', 'ch') + D.w('300,95 352,95') +
       D.hs('pl', `<rect x="352" y="83" width="22" height="24" rx="3" class="sym"/><rect x="378" y="83" width="22" height="24" rx="3" class="sym"/><rect class="hit" x="346" y="76" width="60" height="38"/>`) +
       D.t(376, 70, 'plug at the', 'bs') + D.t(376, 132, 'embarkation station', 'bs') + D.w('400,95 470,95') +
       `<rect x="440" y="20" width="300" height="250" rx="30" fill="color-mix(in srgb,#f97316 8%,var(--card))" stroke="#c2410c" stroke-width="2"/>` + D.t(590, 42, 'Lifeboat', 'lb') +
-      D.box(470, 70, 130, 50, 'Charging', 'distribution', 'cd') +
-      D.w('535,120 535,150 500,150 500,170') + D.w('535,150 600,150 600,170') + D.w('600,95 690,95 690,170') + D.dot(535, 150) +
+      D.box(470, 70, 130, 50, 'Charging', 'isolated outputs', 'cd') +
+      D.w('500,120 500,170') + D.w('570,120 570,145 600,145 600,170') + D.w('600,95 690,95 690,170') +
+      D.hs('di', dio(500, 148) + dio(600, 157) + dio(690, 140)) +
       D.box(455, 170, 90, 44, 'Engine', 'start battery', 'eb') + D.box(555, 170, 90, 44, 'Searchlight', 'battery', 'sb') + D.box(650, 170, 80, 44, 'Radio', 'battery', 'rb') +
       D.w('500,214 500,240') + D.box(462, 240, 76, 24, 'Starter', '', 'st');
     return ETO.fig({ id: 'lch', title: 'Lifeboat battery charging – from the ship, disconnectable at the embarkation station (typical)', w: 760, h: 280, minw: 600, svg: s,
@@ -104,7 +106,8 @@
         ss: ['Ship’s supply', 'The charger is fed from the ship’s power supply (LSA Code 4.4.6.11).'],
         ch: ['Charger', 'LSA Code 4.4.6.11: means of recharging the lifeboat batteries from the ship’s power supply at a supply voltage not exceeding 50 V – or by a solar battery charger.'],
         pl: ['Plug at the embarkation station', 'The LSA Code requires the charging supply to be disconnectable at the lifeboat embarkation station. Many davits use a plug that pulls apart when the boat is lowered (general practice) – check the cable is long enough for normal boat movement, the plug is clean and the cable is not chafed.'],
-        cd: ['Charging distribution', 'Inside the boat, the charge reaches every battery that needs it.'],
+        cd: ['Charging distribution – isolated outputs', 'Inside the boat, each battery is charged from its own output, so no battery can feed another – the radio battery can never reach the starter (LSA Code 4.4.6.11: radio batteries must not be used to start the engine).'],
+        di: ['Blocking diodes / isolated outputs', 'Current can flow only into each battery, never back out to the others (general practice – the method is the maker’s; the rule is that radio batteries are not used for engine starting, LSA Code 4.4.6.11).'],
         eb: ['Engine starting battery', 'LSA Code 4.4.6.11: means of recharging all engine starting, radio and searchlight batteries must be provided.'],
         sb: ['Searchlight battery', 'Charged with the rest. Check the searchlight works in the weekly / monthly inspection.'],
         rb: ['Radio battery', 'LSA Code 4.4.6.11: radio batteries must not be used to start the engine.'],

@@ -16,18 +16,21 @@
     let s = D.box(300, 16, 160, 44, 'Charging inlet', 'shore plug / socket', 'ci') + D.w('380,60 380,80') +
       D.box(300, 80, 160, 44, 'Charging converter', 'transformer / rectifier', 'cc') + D.w('380,124 380,150') + D.dot(380, 150) + D.w('200,150 560,150') +
       D.brk(200, 150, 200, 'ka') + D.brk(560, 150, 200, 'kb') +
-      D.box(30, 96, 130, 46, 'Hotel inverter A', 'AC ship service', 'ha') + D.w('135,142 135,200') + D.dot(135, 200) +
-      D.box(600, 96, 130, 46, 'Hotel inverter B', 'AC ship service', 'hb') + D.w('625,142 625,200') + D.dot(625, 200) +
+      D.box(30, 96, 130, 46, 'Hotel inverter A', 'AC ship service', 'ha') + D.brk(135, 142, 200, 'qh') + D.dot(135, 200) +
+      D.box(600, 96, 130, 46, 'Hotel inverter B', 'AC ship service', 'hb') + D.brk(625, 142, 200, 'qh') + D.dot(625, 200) +
       D.bush(30, 350, 200, 'busa', '', 'Bus A') + D.hbrk(350, 410, 200, 'bt') + D.bush(410, 730, 200, 'busb') + D.t(730, 191, 'Bus B', 'lb', 'end') +
       D.dot(200, 200) + D.dot(560, 200) +
-      D.w('105,200 105,250') + D.dot(105, 200) + D.box(40, 250, 130, 46, 'Battery room 1', 'strings + BMS', 'ba') +
-      D.w('255,200 255,250') + D.dot(255, 200) + D.box(190, 250, 130, 46, 'Propulsion drive 1', 'inverter', 'da') + D.w('255,296 255,314') + D.mot(255, 330, '', 'ma') +
-      D.w('505,200 505,250') + D.dot(505, 200) + D.box(440, 250, 130, 46, 'Propulsion drive 2', 'inverter', 'db') + D.w('505,296 505,314') + D.mot(505, 330, '', 'mb') +
-      D.w('655,200 655,250') + D.dot(655, 200) + D.box(590, 250, 130, 46, 'Battery room 2', 'strings + BMS', 'bb');
+      D.brk(105, 200, 250, 'qb') + D.dot(105, 200) + D.box(40, 250, 130, 46, 'Battery room 1', 'strings + BMS', 'ba') +
+      D.brk(255, 200, 250, 'qd') + D.dot(255, 200) + D.box(190, 250, 130, 46, 'Propulsion drive 1', 'inverter', 'da') + D.w('255,296 255,314') + D.mot(255, 330, '', 'ma') +
+      D.brk(505, 200, 250, 'qd') + D.dot(505, 200) + D.box(440, 250, 130, 46, 'Propulsion drive 2', 'inverter', 'db') + D.w('505,296 505,314') + D.mot(505, 330, '', 'mb') +
+      D.brk(655, 200, 250, 'qb') + D.dot(655, 200) + D.box(590, 250, 130, 46, 'Battery room 2', 'strings + BMS', 'bb');
     return ETO.fig({ id: 'esl', title: 'All-electric ship – no generators, two battery groups on a split bus (typical)', w: 760, h: 360, minw: 620, svg: s,
       keys: {
         ci: ['Charging inlet', 'Ship side of the shore charging connection – a manual plug or an automatic plug / robot-arm socket. Shore connection standards: IEC/IEEE 80005-1 (high voltage) and 80005-3 (low voltage) (ABB). See the Shore charging section.'],
         cc: ['Charging converter', 'Brings shore power to the battery bus voltage. Where it sits (ship or shore) depends on the design (general practice).'],
+        qb: ['Battery breaker', 'Between each battery group and its bus, so a bus fault can be isolated from the battery feeding it, and the battery from the bus (typical – the protective device type is the maker’s design).'],
+        qd: ['Propulsion feeder breaker', 'Isolates a faulty drive from the bus (typical).'],
+        qh: ['Hotel feeder breaker', 'Isolates a faulty hotel inverter from the bus (typical).'],
         ka: ['Charging breaker A', 'Charges bus A and its battery group.'], kb: ['Charging breaker B', 'Charges bus B and its battery group.'],
         busa: ['Bus A', 'One half of the main switchboard. With no generators the batteries are the main power source.'],
         busb: ['Bus B', 'Other half. Splitting batteries and buses gives redundancy instead of extra generators: Yara Birkeland has eight separate battery rooms (Leclanché); Ellen has two battery rooms of 10 strings each (Ship Technology).'],
@@ -94,11 +97,11 @@
   // ---------- Figure 4: charging fault chain (stepper) ----------
   const F4 = () => { const D = ETO.D;
     let s = D.box(20, 58, 120, 44, 'Shore CB', 'shore breaker', 'scb', 'p1') + D.w('140,80 200,80', 'p1') +
-      D.box(200, 58, 120, 44, 'Plug / socket', 'position monitored', 'pg', 'p1') + D.w('320,80 370,80', 'p1') +
+      D.box(200, 58, 120, 44, 'Plug / socket', 'position contact', 'pg', 'p1') + D.w('320,80 370,80', 'p1') +
       D.box(370, 58, 110, 44, 'Ship CB', 'ship breaker', 'kcb', 'p1') + D.w('480,80 540,80', 'p1') +
       D.box(540, 58, 100, 44, 'Charger', 'converter', 'ch', 'p1') + D.w('640,80 660,80', 'p1') +
       D.box(660, 58, 90, 44, 'Battery', 'BMS', 'bt', 'p1') +
-      D.w('80,102 80,172 425,172 425,102', '', 'dsh') + D.hs('sl', D.t(250, 192, 'trip loop: ship ↔ shore', 'bs')) +
+      D.w('80,102 80,172 240,172 240,102', '', 'dsh') + D.w('280,102 280,172 425,172 425,102', '', 'dsh') + D.hs('sl', D.t(250, 192, 'trip loop: ship ↔ shore', 'bs')) +
       D.box(520, 150, 140, 44, 'Ship monitoring', 'earth fault, BMS', 'mon') + D.w('520,172 425,172', '', 'dsh') + D.dot(425, 172) + D.w('705,102 705,172 660,172', '', 'dsh') +
       `<g data-v="fx">${xx(510, 80, 9)}${tc(510, 48, 'earth fault', RED)}</g>` +
       `<g data-v="op">${tc(80, 48, 'OPEN', AMB)}${tc(425, 48, 'OPEN', AMB)}</g>` +
@@ -106,13 +109,13 @@
       `<g data-v="ck">${tc(590, 222, 'ETO: find, fix, test, reset', AMB)}</g>`;
     return ETO.fig({ id: 'efc', title: 'Charging trip chain – earth fault while charging (typical – trip logic and interlocks are approved-design / maker specific)', w: 760, h: 236, minw: 620, svg: s,
       steps: [
-        { t: 'Charging normal', live: ['p1'], d: 'Shore and ship breakers closed; the charging system’s own interlocks watch the connection (plug or arm position, communication, insulation) – what is monitored and how is set by the approved design and the maker. Only for a high-voltage shore supply (HVSC) does IEC/IEEE 80005-1 set pilot contacts (7.3.2), the earth contact (7.3.3) and bond monitoring (7.2.5); do not expect these on a charging arm or a DC charger.' },
+        { t: 'Charging normal', live: ['p1'], d: 'Shore and ship breakers closed; the charging system’s own interlocks watch the connection (plug or arm position, communication, insulation) – what is monitored and how is set by the approved design and the maker. Here the plug’s position contact is part of the trip loop, so pulling the plug opens the loop. Only for a high-voltage shore supply (HVSC) does IEC/IEEE 80005-1 set pilot contacts (7.3.2), the earth contact (7.3.3) and bond monitoring (7.2.5); do not expect these on a charging arm or a DC charger.' },
         { t: 'Earth fault on the ship side', live: ['p1'], show: ['fx'], d: 'Insulation breaks down on a charging cable or in the converter. For an HV shore supply, IEC/IEEE 80005-1 requires earth fault protection, monitoring and alarm (8.2.2); a charging system follows its approved design. Other trips work the same way: lost plug or arm signal, lost communication, BMS limit (general practice).' },
         { t: 'Trip loop opens – both breakers trip', show: ['fx', 'op', 'al'], d: 'The trip loop opens and both the ship and the shore breakers open (typical – the trip times are in the approved design). For comparison, on an HV shore supply (HVSC only) IEC/IEEE 80005-1 requires the safety loop to open both breakers within 200 ms, with a safety-circuit current of at least 50 mA (amendment, as summarised by VDE). Charging stops and the alarm comes up on board.' },
         { t: 'ETO: find, fix, test', show: ['fx', 'op', 'ck'], d: 'Read the alarm log (which device tripped first), check insulation of the charging cable and converter, inspect plug contacts and the socket, test the safety loop, then reset per the procedure. Check the state of charge against the next trip before the ship sails (general practice).' }],
       keys: {
         scb: ['Shore breaker', 'Opens automatically when the safety loop opens.'],
-        pg: ['Plug / socket', 'Plug or arm position is monitored (maker specific). On HVSC plugs (80005-1), pilot contacts show the plug is fully in and break first when it is pulled.'],
+        pg: ['Plug / socket', 'Its position contact is wired into the trip loop: pull the plug (or lose the arm) and the loop opens (typical, maker specific). On HVSC plugs (80005-1), pilot contacts show the plug is fully in and break first when it is pulled.'],
         kcb: ['Ship breaker', 'Opens together with the shore breaker.'],
         ch: ['Charging converter', 'Common place for insulation and cooling faults (general practice).'],
         bt: ['Battery + BMS', 'The BMS can request a charging stop on cell voltage or temperature limits (general practice). Battery faults: see Lithium-ion Battery Systems.'],

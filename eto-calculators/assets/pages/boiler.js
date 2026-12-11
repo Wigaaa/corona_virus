@@ -51,7 +51,9 @@
     const xs = [90].concat(C.flatMap(c => [c - 6, c + 6])).concat([700]);
     let s = D.box(10, 92, 80, 56, '24 V DC', 'safety supply', 'sp');
     for (let i = 0; i < 7; i++) s += D.w(`${xs[2 * i]},${Y} ${xs[2 * i + 1]},${Y}`, P[i]);
-    s += C.map((c, i) => D.ct(c, Y, CT[i][0], CT[i][1]) + D.t(c, Y + 46, CT[i][2], 'bs')).join('') +
+    const CL = ['m0 m1 m2', 'm0 m2', 'm0 m1 m2', 'm0 m1 m2', 'm0 m1 m2', 'm0 m1'];
+    s += C.map((c, i) => D.ct(c, Y, CT[i][0], CT[i][1]) + D.t(c, Y + 46, CT[i][2], 'bs') + `<g data-v="${CL[i]}"><polyline class="w" data-p="${P[i + 1]}" style="stroke-width:5" points="${c - 7},${Y} ${c + 7},${Y}"/></g>`).join('') +
+      D.t(400, 26, 'contact bridged = closed (healthy) · red X = open', 'bs') +
       D.box(700, 92, 90, 56, 'Fuel valves', '2 in series', 'sv', 'h') +
       D.w('745,148 745,204 50,204 50,148', 'h') + D.t(400, 222, '0 V return', 'bs') +
       `<g data-v="x1"><path d="M${C[1] - 12} ${Y - 32}L${C[1] + 12} ${Y - 8}M${C[1] + 12} ${Y - 32}L${C[1] - 12} ${Y - 8}" stroke="${RED}" stroke-width="4"/>${D.t(C[1], Y - 38, 'OPEN', 'lb')}</g>` +

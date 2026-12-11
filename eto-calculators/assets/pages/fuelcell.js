@@ -43,10 +43,10 @@
       D.box(150, 20, 140, 46, 'Fuel cell 1', 'stack module, DC', 'fc1') + D.box(320, 20, 140, 46, 'Fuel cell 2', 'stack module, DC', 'fc2') + D.box(490, 20, 140, 46, 'Battery', 'buffer + BMS', 'bat') +
       D.w('220,66 220,100') + D.w('390,66 390,100') + D.w('560,66 560,100') +
       D.box(150, 100, 140, 46, 'DC/DC', 'converter', 'dc1') + D.box(320, 100, 140, 46, 'DC/DC', 'converter', 'dc2') + D.box(490, 100, 140, 46, 'DC/DC', 'converter', 'dc3') +
-      D.w('220,146 220,210') + D.w('390,146 390,210') + D.w('560,146 560,210') + D.dot(220, 210) + D.dot(390, 210) + D.dot(560, 210) +
+      D.brk(220, 146, 210, 'qs') + D.brk(390, 146, 210, 'qs') + D.brk(560, 146, 210, 'qs') + D.dot(220, 210) + D.dot(390, 210) + D.dot(560, 210) +
       D.bush(40, 720, 210, 'bus', '', 'DC bus') +
       D.box(650, 100, 100, 46, 'PMS / EMS', 'power mgmt', 'pms') + D.w('630,123 650,123', '', 'dsh') + D.w('700,100 700,43 630,43', '', 'dsh') +
-      D.w('135,210 135,252') + D.dot(135, 210) + D.w('335,210 335,252') + D.dot(335, 210) +
+      D.brk(135, 210, 252, 'qf') + D.dot(135, 210) + D.brk(335, 210, 252, 'qf') + D.dot(335, 210) +
       D.box(60, 252, 150, 46, 'Inverter', 'propulsion drive', 'invp') + D.w('135,298 135,330') + D.mot(135, 346, '', 'pm') + D.t(165, 351, 'propulsion motor', 'bs', 'start') +
       D.box(260, 252, 150, 46, 'Inverter', 'AC hotel loads', 'invh');
     return ETO.fig({ id: 'fps', title: 'Fuel cell power system – fuel cells and battery on a DC bus (typical)', w: 760, h: 380, minw: 620, svg: s,
@@ -58,6 +58,8 @@
         dc1: ['DC/DC converter', 'Stack voltage falls as load rises (cell 0.7–0.9 V in practice and lower at high load, vs 1.2 V theoretical – NIST), so a converter matches it to the bus voltage and sets the power taken from the stack (general practice). Protection against short circuit and reverse current is required (Circ.1647, 4.1.3).'],
         dc2: ['DC/DC converter', 'One per module, so a module can be shut down without stopping the others (general practice).'],
         dc3: ['Battery DC/DC converter', 'Charges and discharges the battery to hold the bus while the fuel cells ramp (general practice).'],
+        qs: ['Source protective device', 'Breaker or fuse with isolator between each converter and the DC bus: MSC.1/Circ.1647 4.1.3 requires the fuel cell installation to be protected against short circuit and reverse current; the same isolates the battery (typical).'],
+        qf: ['Feeder protective device', 'Breaker or fuse on each load feeder, so a feeder fault is cleared without losing the bus (typical – see the DC grid protection drawing).'],
         bus: ['DC bus', 'ABB: a fuel cell’s DC output feeds a DC grid directly, which simplifies combining it with batteries (ABB fuel cell integration). Low-voltage DC up to 1500 V is covered by ABS “Requirements for DC Power Distribution Systems” (2022). Bus arrangement and modes: see Hybrid Power.'],
         pms: ['Power / energy management', 'Shares load between fuel cells and battery. Safety-related parts of the fuel cell control must be independent of other control systems, or meet a standard such as ISO 13849-1 (Circ.1647, 5.1.1). Feadship “Breakthrough” uses ABB’s PEMS energy management with the Onboard DC Grid (ABB).'],
         invp: ['Propulsion inverter', 'Drives the propulsion motor from the DC bus. Feadship “Breakthrough” (118.8 m, launched 2025): about 3 MW of hydrogen fuel cells on an ABB Onboard DC Grid with two 3.2 MW Azipods – up to a week silent at anchor (ABB).'],
@@ -74,7 +76,7 @@
       D.bus(30, 345, 120, 'pa', 'Section A') + D.bus(415, 730, 120, 'pb') + D.t(730, 111, 'Section B', 'lb', 'end') +
       D.box(345, 100, 70, 40, 'Bus-tie', 'solid-state', 'bt') +
       D.w('180,120 180,160', 'pa') + D.dot(180, 120) + fuse(180, 160, 'fu') + D.w('180,186 180,222', 'pf') + D.box(115, 222, 130, 44, 'Thruster drive', 'feeder A', 'la', 'pf') +
-      D.w('580,120 580,222', 'pb') + D.dot(580, 120) + D.box(515, 222, 130, 44, 'Hotel inverter', 'feeder B', 'lb', 'pb') +
+      D.w('580,120 580,160', 'pb') + D.dot(580, 120) + fuse(580, 160, 'fu2') + D.w('580,186 580,222', 'pb') + D.box(515, 222, 130, 44, 'Hotel inverter', 'feeder B', 'lb', 'pb') +
       `<g data-v="fx">${xx(180, 204, 9)}${tc(205, 208, 'short circuit', RED, 'start')}</g>` +
       `<g data-v="op">${tc(380, 162, 'OPEN', AMB)}</g>` +
       `<g data-v="fb">${tc(160, 178, 'blown', RED, 'end')}</g>`;
@@ -91,6 +93,7 @@
         b2: ['Battery B', 'Second battery on section B.'],
         bt: ['Solid-state bus-tie', 'Semiconductors interrupt the current, inductors limit how fast it rises, and protection circuits absorb the stored energy (EPFL). ABB’s Onboard DC Grid protection combines fuses, isolators, breakers and converter control (ABB).'],
         fu: ['Feeder fuse', 'High-speed semiconductor-type fuse protecting the feeder (EPFL medium level).'],
+        fu2: ['Feeder B fuse', 'Protects feeder B the same way – every feeder has its own clearing device (typical).'],
         la: ['Feeder A load', 'Faulted feeder in this example.'],
         lb: ['Feeder B load', 'Keeps running when the bus-tie opens.'] } }); };
 
@@ -99,14 +102,14 @@
     let s = D.hs('sp', `<rect class="blk" data-p="pv" x="200" y="40" width="330" height="230" rx="9"/>${D.t(215, 62, 'Fuel cell space (Zone 1)', 'bl', 'start')}`) +
       D.box(250, 150, 130, 56, 'Fuel cell', 'stacks', 'fcm', 'pf') +
       D.hs('gd', `<circle class="sym" cx="440" cy="84" r="9"/><circle class="sym" cx="466" cy="84" r="9"/>${D.t(453, 112, 'gas det. ×2', 'bs')}`) +
-      D.hs('fd', `<circle class="sym" cx="300" cy="96" r="9"/>${D.t(300, 124, 'fire det.', 'bs')}`) +
+      D.hs('fd', `<circle class="sym" cx="300" cy="96" r="9"/>${D.t(288, 101, 'fire det.', 'bs', 'end')}`) +
       D.box(40, 40, 120, 44, 'Air inlet', 'safe area', 'ai', 'pv') + D.pa('160,62 200,62', 'pv') +
       D.pa('530,62 580,62', 'pv') + D.box(580, 40, 140, 44, 'Exhaust fans', '2 × 100 %', 'fan', 'pv') +
       D.hs('dp', `<circle class="sym" cx="555" cy="62" r="8"/>${D.t(555, 32, 'flow / ΔP', 'bs')}`) +
       D.box(20, 200, 120, 44, 'H₂ supply', 'from storage', 'sup', 'pf') + D.w('140,222 172,222', 'pf') +
       D.hs('esd', `<path class="sym" d="M172 212L192 232V212L172 232Z"/>${D.t(172, 264, 'ESD valve', 'bs', 'end')}`) +
       D.w('192,222 230,222 230,178 250,178', 'pf') +
-      D.box(570, 180, 150, 50, 'FC safety system', 'independent', 'ss') +
+      D.box(570, 180, 150, 50, 'FC safety system', 'independent', 'ss') + D.w('300,105 300,135 420,135 420,215 570,215', '', 'dsh') +
       D.w('475,84 500,84 500,205 570,205', '', 'dsh') + D.w('650,84 650,180', '', 'dsh') + D.w('600,230 600,296 182,296 182,232', '', 'dsh') +
       D.box(620, 262, 110, 44, 'ESD buttons', 'bridge, ECR…', 'eb') + D.w('675,230 675,262', '', 'dsh') +
       `<g data-v="lk"><circle cx="395" cy="160" r="14" fill="none" stroke="${RED}" stroke-width="2" stroke-dasharray="4 3"/>${tc(395, 192, 'leak', RED)}</g>` +
@@ -125,7 +128,7 @@
         sp: ['Fuel cell space', 'Treated as Zone 1; all electrical equipment certified for Zone 1. The stack itself is not an ignition source if its surface stays below 300 °C, or if it can be isolated and discharged at once (2.1.1.3). Gas-tight boundaries, A-60 divisions, Category A machinery space for fire safety, and located outside accommodation, service spaces, Category A machinery spaces and control stations (2.2.7, 2.2.8, 3.1).'],
         fcm: ['Fuel cell stacks', 'Monitored as the maker recommends (5.1.2). Loss of coolant → automatic shutdown within a limited time (5.6.5). Surface above 300 °C on a stack not certified for Zone 1 → immediate shutdown and isolation (5.6.7).'],
         gd: ['Gas detectors', 'Fixed, continuous; placed where gas can collect and/or at ventilation outlets, found by gas-dispersion analysis or a smoke test (5.2.2). Also needed in airlocks and coolant expansion tanks (5.2.1). Hydrogen LEL = 4.0 % vol (1.4.9). Detector basics: see Fire & Gas Systems.'],
-        fd: ['Fire detectors', 'Fixed fire detection to the FSS Code; smoke detectors alone are not enough for gaseous fuels (3.1.4, 3.1.6).'],
+        fd: ['Fire detectors', 'Fixed fire detection to the FSS Code; smoke detectors alone are not enough for gaseous fuels (3.1.4, 3.1.6). The dashed line is its signal to the fuel cell safety system, which shuts down and isolates the fuel on fire (step 5).'],
         ai: ['Ventilation air inlet', 'Taken from an area that would be non-hazardous without the inlet (2.3.2.9). Ducts for this space serve no other space (2.3.2.4).'],
         fan: ['Exhaust fans', 'Two or more fans, 100 % redundancy, and the emergency source must also supply 100 % ventilation (2.3.2.6). Area within 3 m of the vent outlet is Zone 1 (4.2.3.1).'],
         dp: ['Flow / pressure sensing', 'Ventilation flow and space pressure are monitored (5.3); reduced ventilation gives a low alarm (Table 1).'],

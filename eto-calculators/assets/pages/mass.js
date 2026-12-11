@@ -61,7 +61,7 @@
       D.hs('ld', `<circle cx="${cx}" cy="${cy}" r="78" fill="color-mix(in srgb,${PUR} 8%,transparent)" stroke="${PUR}" stroke-width="1.4"/>`) +
       D.hs('cm', wedge(400, cy, 125, -35, 35, GRN)) + D.hs('ir', wedge(400, cy, 138, -10, 10, RED)) + D.hs('rc', wedge(260, cy, 70, 145, 215, AMB)) +
       `<path d="M260 163H390L412 175L390 187H260Z" fill="var(--card)" stroke="var(--ink-2)" stroke-width="2"/>` + D.dot(300, 175) +
-      D.t(cx, 30, 'radar', 'bs') + D.t(cx, 112, 'lidar', 'bs') + D.t(470, 128, 'cameras', 'bs') + D.t(555, 166, 'IR camera', 'bs', 'start') + D.t(222, 236, 'rear camera', 'bs') +
+      D.t(cx, 30, 'radar', 'bs') + D.t(cx, 112, 'lidar', 'bs') + D.t(470, 128, 'cameras', 'bs') + D.t(555, 166, 'IR camera', 'bs', 'start') + D.t(222, 236, 'rear camera', 'bs') + D.t(380, 84, 'no camera (beam)', 'bs') + D.t(380, 276, 'no camera (beam)', 'bs') +
       D.hs('ai', `<path d="M660 140l-9 18h18z" fill="${AMB}"/>`) + D.t(660, 130, 'other ship (AIS)', 'bs') + D.w('660,158 660,290', '', 'dsh') +
       D.w('300,175 300,312 580,312', '', 'dsh') + D.box(580, 290, 160, 44, 'Sensor fusion', 'situational awareness', 'sf');
     return ETO.fig({ id: 'mss', title: 'Sensor coverage – what replaces the lookout (typical, top view, bow to the right)', w: 760, h: 344, minw: 620, svg: s,
@@ -70,7 +70,7 @@
         ld: ['Lidar', 'Laser ranging for short-range, close-quarters detection (e.g. berthing).'],
         cm: ['Day cameras', 'Visual lookout for the remote operator and the detection software. Salt, rain and spray on lenses are the usual problem – check washers and heaters (general practice).'],
         ir: ['Infrared (thermal) camera', 'Sees heat at night and in poor light (general practice).'],
-        rc: ['Rear / side cameras', 'Cover the blind sectors astern and alongside.'],
+        rc: ['Rear camera', 'Covers astern only. In this typical layout the beam sectors (about 110° each side) have no camera – there the picture relies on radar and lidar. Real ships set camera coverage in their own design: know where your ship’s blind sectors are (general practice).'],
         ai: ['AIS targets', 'Identity, position, course and speed of other ships. See the AIS guide.'],
         sf: ['Sensor fusion', 'Combines all sensors into one picture. The ANS must continuously monitor and analyse the situation, predict future status and make the information accessible (MASS Code 16.4.2), and act in line with COLREG to avoid collision and grounding (16.4.3).'] } }); };
 
