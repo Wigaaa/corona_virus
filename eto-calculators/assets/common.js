@@ -162,23 +162,24 @@
     ['calc', 'F', 'Testing & Commissioning', 'Field test evaluation', '#0369a1', 'testing'],
     ['calc', 'G', 'Maths & Conversions', 'Unit converters, maths, geometry & tanks, circuit theory, mechanical / thermal', '#db2777', 'unitsmech unitselec mathbasic geometry circuits mechthermal'],
     ['guide', '0', 'Electrical Fundamentals', 'Start here: DC circuits, AC fundamentals, three-phase, power & PF, magnetism & machines, electronics, earthing, protection, glossary, test instruments, meter tricks, electrical drawings & symbols – the basics before marine systems', '#2563eb', 'dcbasics acbasics threephase pfbasics magbasics elecbasics earthbasics protbasics glossary instruments metertricks drawings'],
-    ['guide', '1', 'Power, Electrical & Automation', 'PMS, IAS & PLCs, generators, shaft generators, MSB & ESB, transformers, motors, HV systems, protection relays, motor starters, batteries, Li-ion, UPS & hybrid, shore power, lighting', '#be123c', 'pmsguide iasplc dieselgen shaftgen switchboards trafoguide motorguide hvsystems protrelays starters upsguide liion hybrid lightingguide'],
+    ['guide', '1', 'Power, Electrical & Automation', 'PMS, IAS & PLCs, generators, shaft generators, MSB & ESB, transformers, motors, HV systems, protection relays, motor starters, batteries & UPS, lighting', '#be123c', 'pmsguide iasplc dieselgen shaftgen switchboards trafoguide motorguide hvsystems protrelays starters upsguide lightingguide'],
     ['guide', 'M', 'Diesel Engines', 'Engine basics (cycles, parts, turbocharger, supporting systems), main engine remote control, safety & alarm system, sensors & instrumentation, oil mist detection & crankcase safety, electronically controlled engines, starting & auxiliaries, dual-fuel & gas engines, emission control, engine troubleshooting (generator engines: see Diesel Generators in Power)', '#92400e', 'dieselbasics meremote mesafety mesensors meomd meelec mestart medf meemis metrouble'],
     ['guide', '2', 'DP & Steering', 'Dynamic positioning, steering gear', '#0284c7', 'dpsystem steering'],
-    ['guide', 'T', 'Thrusters & Propulsion', 'Thruster overview, tunnel thrusters, azimuth & retractable units, pods & rim drives, Voith-Schneider, wind-assisted propulsion', '#1e40af', 'thrusterguide thrustertunnel thrusterazimuth thrusterpod thrustervsp waps'],
+    ['guide', 'T', 'Thrusters & Propulsion', 'Thruster overview, tunnel thrusters, azimuth & retractable units, pods & rim drives, Voith-Schneider', '#1e40af', 'thrusterguide thrustertunnel thrusterazimuth thrusterpod thrustervsp'],
     ['guide', '3', 'Navigation Equipment', 'Gyro, GNSS, speed log, wind, echo sounder, radar, ECDIS, AIS, autopilot, BNWAS, BAM, VDR, navigation lights', '#1d4ed8', 'gyro gnss speedlog anemometer echosounder radar ecdis ais autopilot bnwas bam vdr navlights'],
-    ['guide', '4', 'ICT & Communications', 'Cyber & OT security, GMDSS & radio, onboard networks & satcom, autonomous ships (MASS), industrial communications', '#9333ea', 'cyber gmdss shipnet mass indcomms'],
+    ['guide', '4', 'ICT & Communications', 'Cyber & OT security, GMDSS & radio, onboard networks & satcom, industrial communications', '#9333ea', 'cyber gmdss shipnet indcomms'],
     ['guide', '5', 'Jack-up & Offshore Systems', 'Jacking, raw water pumps, jetting, cranes', '#0e7490', 'jackingguide rawwater jetting craneguide'],
     ['guide', '6', 'Auxiliary & Marine Systems', 'Deck machinery & hydraulics, watertight doors, pumps, remote valves, air, fuel & purifiers, boilers & burners, fresh water, sewage, oily water separator & 15 ppm alarm, ballast water, chillers, reefer containers, lifts, cathodic protection & antifouling', '#0f766e', 'deckmach wtdoors pumps valves aircomp fuelpurifier boiler watermaker sewage owsguide bwms chiller reefer shiplift cathodic'],
     ['guide', '7', 'Safety Systems & Hazardous Areas', 'ESD, fire & gas, ship fire detection, general alarm & PA, lifeboat launching, electrical safety & isolation, Ex / hazardous areas', '#ea580c', 'esd firegas firedet gapa lsadavit safety hazardous'],
-    ['guide', '8', 'Operations', 'Troubleshooting assistant, emergency first actions, earth fault hunting, cable fault location, preventive maintenance, condition monitoring, SEEMP & energy efficiency', '#16a34a', 'troubleshoot emergency earthfault cablefault maintenance condition energyeff'],
+    ['guide', '8', 'Operations', 'Troubleshooting assistant, emergency first actions, earth fault hunting, cable fault location, preventive maintenance, condition monitoring', '#16a34a', 'troubleshoot emergency earthfault cablefault maintenance condition'],
+    ['guide', 'X', 'Future Smart Marine Technologies', 'Autonomous ships (MASS), wind-assisted propulsion, hybrid power & shore power, Li-ion batteries, SEEMP & energy efficiency', '#059669', 'mass waps hybrid liion energyeff'],
     ['guide', '9', 'Practical Skills & Career', 'Workshop, handover, surveys, interview', '#7c3aed', 'workshop handover survey interview']
   ].map(g => ({ sec: g[0], key: g[1], name: g[2], sub: g[3], c: g[4], files: g[5].split(' ').map(f => f + '.html') }));
   const ORDERED = LAYOUT === 'A' ? GROUPS.flatMap(g => g.files).map(f => PAGES.find(p => p.f === f)).filter(Boolean) : PAGES;
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.01.74';
+  const VERSION = '2027.01.75';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 

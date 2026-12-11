@@ -98,6 +98,7 @@
     '7':sv('<path d="M12 3.2 2.6 19.8h18.8L12 3.2Z"/><path d="M12 9.6v4.6M12 17h.01"/>'),
     '8':sv('<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/>'),
     '9':sv('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1V16h5v-.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3Z"/>'),
+    X:sv('<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z"/><path d="M5 16.5v4M3 18.5h4"/>'),
     clock:sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
     book:sv('<path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M6 19h13v2H6a2 2 0 0 1-2-2"/>'),
     search:sv('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>')
@@ -105,7 +106,7 @@
   const slug=ETO.slug;
   const pagesOf=g=>g.files.map(f=>P.find(p=>p.f===f)).filter(Boolean);
   const short=n=>n.replace(/\s*\((Guide|Offshore)\)$/,'');
-  const NEW=['M'];
+  const NEW=['M','X'];
   const card=p=>`<a class="pc" style="--c:${p.c}" href="${p.f}"><span class="badge ${p.t}">${p.t==='calc'?'🧮 Calculator':'📘 Guide'}</span><div class="ic" aria-hidden="true">${p.i}</div><b>${esc(short(p.n))}</b><p>${esc(p.d)}</p><span class="num">Open</span></a>`;
   const tile=g=>{const ps=pagesOf(g),n=ps.length,ex=ps.slice(0,3).map(p=>short(p.n)).join(' · ')+(n>3?` · +${n-3} more`:'');
     const nw=g.sec==='guide'&&NEW.includes(g.key)?'<span class="new">NEW</span>':'';return `<a class="tile" style="--c:${g.c}" href="#topic/${slug(g)}"><span class="th"><span class="ti">${IC[g.key]||''}</span><span><b>${esc(g.name)}</b><br><span class="tn">${n} ${g.sec==='calc'?(n>1?'calculator pages':'calculator page'):(n>1?'guides':'guide')}</span>${nw}</span></span><p class="tx">${esc(ex)}</p><span class="tg">Open topic <i aria-hidden="true">→</i></span></a>`;};

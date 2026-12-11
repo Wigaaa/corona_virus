@@ -652,7 +652,7 @@ footer .disc{flex-basis:100%;padding:12px 16px;border-radius:var(--r);background
 .tnav a small{color:var(--mut);font-weight:600;font-size:12px}
 .tnav a:hover{border-color:var(--line-2);transform:translateY(-2px)}
 .tnav .nx{text-align:right;align-items:flex-end}
-.tnav .all{align-items:center;justify-content:center;background:var(--ink);color:#fff;border-color:var(--ink)}
+.tnav .all{align-items:center;justify-content:center;background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tnav .sp{visibility:hidden}
 .resh{margin:28px 0 12px;color:var(--mut);font-size:14px}
 .resh b{color:var(--ink)}
