@@ -1,8 +1,5 @@
 (function () {
-  const { esc } = ETO;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
-  const X = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}&nbsp;↗</a>`;
+  const { stepList: L, pageLink: A, sourceList } = ETO.ui;
   const CALC = (f, t) => `<p>🧮 Calculator: ${A(f, t)}</p>`;
   const NOTE = '<p>Basic theory for learning. On board, the ship’s drawings, the maker’s data and the rules govern.</p>';
   const bolt = (x, y) => `<path class="flt" d="M${x} ${y}l-12 18h9l-10 20 19-24h-9l10-14z"/>`;
@@ -166,7 +163,7 @@
     ],
     ['sources', '📚', 'Sources & further reading', () =>
       '<p>Reference pages for the values and practices used here. Links open in a new tab; pages can move or change.</p>' +
-      `<ol class="srcs">${SRC.map(([t, u]) => `<li>${X(u, t)}</li>`).join('')}</ol>`
+      sourceList(SRC)
     ]
   ];
   const SRC = [

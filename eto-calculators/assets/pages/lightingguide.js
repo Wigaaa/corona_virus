@@ -1,8 +1,5 @@
 (function () {
-  const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const { heading: H, stepList: L, table: TB, pageLink: A } = ETO.ui;
   const FIG = () => { const D = ETO.D; return ETO.fig({ id: 'lt', title: 'Main, emergency and transitional lighting – what happens at blackout', w: 810, h: 390, minw: 600,
   svg: D.gen(90, 35, 'Main gen.', 'mg', 'g') + D.brk(90, 54, 100, 'gb', 'bg', 'g') +
     D.bush(40, 340, 100, 'msb', 'msb', 'MSB') +
@@ -34,7 +31,6 @@
     chg: ['Charging supply', 'Keeps the battery units charged from the ESB.'],
     bu: ['Battery unit', 'Self-contained fitting or central battery / UPS for transitional lighting.'],
     tl: ['Transitional lighting', 'Battery-supplied lighting that bridges the gap until the emergency generator is on line.'] } }); };
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only – values are typical. SOLAS / MODU Code requirements, flag state and class rules, the vessel’s approved drawings and maker manuals always govern.</p>';
 
   const S = [

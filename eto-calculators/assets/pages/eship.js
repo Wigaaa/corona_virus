@@ -1,10 +1,6 @@
 (function () {
   const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
-  const X = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}&nbsp;↗</a>`;
+  const { heading: H, stepList: L, plainTable: TB, pageLink: A, sourceList } = ETO.ui;
   const NOTE = `<p>Knowledge guide for ETOs. Ship figures come from owners, builders and suppliers and sometimes differ between sources – the differences are shown. Battery ships are approved case by case: the flag state, class rules (e.g. DNV Battery(Power) / Battery(Safety)) and the maker’s manuals govern.</p>`;
   const GP = '<p class="muted"><b>General practice:</b> the points in this list are common practice, not taken from a rule or one maker’s manual – your ship’s manuals govern.</p>';
   const RED = '#dc2626', AMB = '#d97706';
@@ -192,7 +188,7 @@
     ],
     ['sources', '📚', 'Sources & further reading', () =>
       '<p>Rules and references for the values and methods used here. Links open in a new tab; pages can move or change.</p>' +
-      `<ol class="srcs">${SRC.map(([t, u]) => `<li>${X(u, t)}</li>`).join('')}</ol>`
+      sourceList(SRC)
     ]
   ];
   const SRC = [

@@ -1,8 +1,6 @@
 (function () {
   const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const { heading: H, stepList: L, table: TB } = ETO.ui;
   const PRE = t => `<pre style="white-space:pre-wrap;background:var(--field);color:var(--ink);border:1px solid var(--line);padding:12px;border-radius:10px;font-size:13px;overflow-x:auto">${esc(t)}</pre>`;
   const NOTE = '<p>Follow the company SMS forms and procedures – these tips complement them.</p>';
 

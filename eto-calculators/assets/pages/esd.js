@@ -1,9 +1,6 @@
 (function () {
   const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
+  const { heading: H, stepList: L, table: TB, pageLink: A } = ETO.ui;
   const NOTE = '<p>General, typical guidance only. The installation’s Cause &amp; Effect charts, Safety Requirement Specification (SRS), ESD philosophy, maker manuals and class / flag / coastal-state rules always govern.</p>';
 
   const NF1 = () => { const D = ETO.D; const lv = [['aps', 'APS – Abandon Platform Shutdown', 'manual only – OIM decision'], ['e1', 'ESD 1 – Emergency / total', 'ESD button · gas in safe area · major fire'], ['e2', 'ESD 2 – Area / process emergency', 'confirmed fire / gas in an area'], ['psd', 'ESD 3 / PSD – Process shutdown', 'process trips']];

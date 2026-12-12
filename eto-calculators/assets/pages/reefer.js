@@ -1,10 +1,5 @@
 (function () {
-  const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
-  const X = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}&nbsp;↗</a>`;
+  const { heading: H, stepList: L, plainTable: TB, pageLink: A, sourceList } = ETO.ui;
   const NOTE = '<p>Knowledge guide for ETOs. Reefer sockets carry 440 V class voltages on open deck and in holds: isolate, lock and prove dead before touching a socket, plug or cable. Work inside a reefer unit follows the maker’s manual and the carrier’s instructions. Your class rules, the ship’s drawings and the maker’s manuals govern.</p>';
   const GP = '<p class="muted"><b>General practice:</b> the points in this list are common practice, not taken from one rule or maker’s manual – your ship’s drawings and manuals govern.</p>';
   const TL = 'Türk Loydu RCP rules (2025)';
@@ -171,7 +166,7 @@
     ],
     ['sources', '📚', 'Sources & further reading', () =>
       '<p>Rules and references for the values and methods used here. Links open in a new tab; pages can move or change. Your class society and flag state may have their own rules.</p>' +
-      `<ol class="srcs">${SRC.map(([t, u]) => `<li>${X(u, t)}</li>`).join('')}</ol>`
+      sourceList(SRC)
     ]
   ];
   const SRC = [

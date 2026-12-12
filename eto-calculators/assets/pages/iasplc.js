@@ -1,10 +1,5 @@
 (function () {
-  const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
-  const X = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}&nbsp;↗</a>`;
+  const { heading: H, stepList: L, table: TB, pageLink: A, externalLink: X, sourceList } = ETO.ui;
   const NOTE = '<p>General, maker-independent guidance. The system maker’s manuals, the vessel’s I/O lists and drawings, class rules and the safety management system always govern.</p>';
   const DSH = 'dsh';
   const F1 = () => { const D = ETO.D;
@@ -195,7 +190,7 @@
     ],
     ['sources', '📚', 'Sources & further reading', () =>
       '<p>Public sources used to check the facts in this guide. Links open the publisher’s or maker’s own page in a new tab; pages can move or change.</p>' +
-      `<ol class="srcs">${SRC.map(([t, u]) => `<li>${X(u, t)}</li>`).join('')}</ol>`
+      sourceList(SRC)
     ]
   ];
   ETO.page({

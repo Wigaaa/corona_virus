@@ -1,11 +1,6 @@
 (function () {
-  const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  const { heading: H, stepList: L, table: TB, pageLink: A, sourceList } = ETO.ui;
   const OL = arr => `<ol class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ol>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
-  const X = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}&nbsp;↗</a>`;
   const NOTE = '<p>General guidance, maker-neutral. Battery systems differ widely between makers and installations – the maker’s manuals, the approved class drawings, the class rules and the vessel’s own procedures always govern.</p>';
   const dl = (pts, arrow = true) => `<polyline class="ar dash" points="${pts}"${arrow ? ' marker-end="url(#ah)"' : ''}/>`;
 
@@ -222,7 +217,7 @@
     ],
     ['sources', '📚', 'Sources & further reading', () =>
       '<p>The rules, standards and public documents used to check the facts in this guide. Most standards and class rules are paid or registration documents – the links go to official or reference pages. Links open in a new tab; pages can move or change.</p>' +
-      `<ol class="srcs">${SRC.map(([t, u]) => `<li>${X(u, t)}</li>`).join('')}</ol>`
+      sourceList(SRC)
     ]
   ];
   const SRC = [

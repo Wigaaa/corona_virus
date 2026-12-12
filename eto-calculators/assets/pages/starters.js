@@ -1,8 +1,5 @@
 (function () {
-  const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const { heading: H, stepList: L, table: TB, pageLink: A } = ETO.ui;
   const FIG2 = () => { const D = ETO.D; return ETO.fig({ id: 'sd', title: 'Star-delta starter – contactor sequence (single-line)', w: 720, h: 350, minw: 580,
   svg: D.t(20, 24, 'Supply', 'lb', 'start') + D.hbrk(20, 110, 40, 'q1', '', 'sup') + D.t(65, 70, 'Q1 breaker', 'bs') + D.bush(110, 640, 40, 'sup', 'sup', '') +
     D.brk(300, 40, 100, 'k1', 'k1', 'k1') + D.t(312, 74, 'KM1 main', 'lb', 'start') +
@@ -80,7 +77,6 @@
     start: ['Start push-button (NO)', 'Momentary – energises the coil. Released, the circuit is held by the auxiliary contact.'],
     aux: ['Auxiliary contact KM 13-14 (seal-in)', 'Closes with the contactor and bypasses the Start button, so the motor keeps running after the button is released. Also gives undervoltage release: on a voltage loss the coil drops and the motor does not restart by itself.'],
     coil: ['Contactor coil KM', 'Energised through OL, Stop and Start / seal-in in series. Coil voltage is marked on the coil.'] } }); };
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only. The maker’s starter / soft-starter / motor documentation, the vessel’s approved drawings, class rules and the standards named on this page always govern. Values labelled “common practice” must be confirmed with the maker / class.</p>';
 
   const S = [

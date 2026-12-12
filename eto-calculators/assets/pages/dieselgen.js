@@ -1,8 +1,5 @@
 (function () {
-  const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const { heading: H, stepList: L, table: TB, pageLink: A } = ETO.ui;
   const FIG2 = () => { const D = ETO.D; return ETO.fig({ id: 'scope', title: 'Synchroscope – when to close the breaker', w: 760, h: 290, minw: 600,
   svg: D.hs('scope', `<circle class="sym" cx="150" cy="145" r="105"/>`) + D.hs('twelve', `<path d="M150 40v22" stroke="#16a34a" stroke-width="7" stroke-linecap="round"/>`) +
     D.t(150, 30, '12', 'lb') + D.t(232, 70, 'FAST ↻', 'bs', 'start') + D.t(68, 70, '↺ SLOW', 'bs', 'end') +
@@ -59,7 +56,6 @@
     rel: ['Generator protection relay', 'Overcurrent, short-circuit, reverse power, under / over voltage and frequency – trips the breaker. Fed from CTs and VTs.'],
     syn: ['Synchroniser / load sharing', 'Auto-synchroniser or PMS genset controller: adjusts the governor to match frequency and phase, then closes the breaker; afterwards shares kW.'],
     bus: ['Main busbar', 'The common bus where sets run in parallel.'] } }); };
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only – values shown are typical. The engine and alternator maker’s manuals, the PMS / switchboard documentation, SOLAS and class rules always govern.</p>';
 
   const S = [

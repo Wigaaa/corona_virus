@@ -1,8 +1,5 @@
 (function () {
-  const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const { heading: H, stepList: L, table: TB, pageLink: A } = ETO.ui;
   const FIG2 = () => { const D = ETO.D; return ETO.fig({ id: 'dc', title: 'Charger, battery and DC distribution (insulated system)', w: 780, h: 310, minw: 620,
   svg: D.dot(30, 150) + D.t(30, 175, 'AC in', 'lb') + D.w('30,150 90,150') + D.box(90, 115, 120, 70, 'Charger', 'float / boost', 'chg', '', 'grn') +
     D.hs('poles', `<rect class="hit" x="210" y="105" width="460" height="90"/><path class="w" style="stroke:#dc2626" d="M210 125H670"/><path class="w" d="M210 175H670"/>`) + D.t(660, 118, '+', 'lb') + D.t(660, 168, '−', 'lb') +
@@ -64,7 +61,6 @@
     bbk: ['Battery breaker', 'Isolates the battery from the DC bus. Battery breaker open must alarm in service.'],
     ob: ['UPS output breaker', 'Between the static switch and the load. Opened after the maintenance bypass is closed.'],
     mbb: ['Maintenance bypass switch', 'Manual switch to feed the load directly while the UPS is worked on. Often interlocked – follow the maker’s sequence.'] } }); };
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only – values shown are typical. The maker’s manuals, SOLAS, the flag state, class rules and the vessel’s own procedures always govern.</p>';
 
   const S = [

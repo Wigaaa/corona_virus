@@ -1,9 +1,5 @@
 (function () {
-  const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
+  const { heading: H, stepList: L, table: TB, pageLink: A } = ETO.ui;
   const NOTE = '<p>General guidance for typical shipboard chiller and provision refrigeration plants. Maker manuals, refrigerant (F-gas / ozone) regulations, flag and class rules and the company SMS always govern. Values shown are typical only.</p>';
 
   const NF1 = () => { const D = ETO.D; return ETO.fig({ id: 'cpd', title: 'Provision plant compressor on pump-down control (typical)', w: 860, h: 380, minw: 680,

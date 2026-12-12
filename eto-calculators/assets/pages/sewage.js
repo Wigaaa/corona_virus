@@ -1,9 +1,5 @@
 (function () {
-  const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
+  const { heading: H, stepList: L, table: TB, pageLink: A } = ETO.ui;
   const NOTE = '<p>General guidance only – values shown are typical. MARPOL Annex IV (current consolidated text and amendments), the maker’s manuals, the plant’s type-approval certificate and flag / class / port-state rules always govern.</p>';
 
   const NF1 = () => { const D = ETO.D; const bub = Array.from({ length: 9 }, (_, i) => `<circle cx="${165 + i * 20}" cy="${290 - (i % 3) * 22}" r="3" fill="none" stroke="#2563eb"/>`).join('');

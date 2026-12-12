@@ -1,10 +1,5 @@
 (function () {
-  const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
-  const X = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}&nbsp;↗</a>`;
+  const { heading: H, stepList: L, table: TB, pageLink: A, sourceList } = ETO.ui;
   const NOTE = '<p>General guidance, maker-neutral. SOLAS as amended, the flag State, class rules, the approved door plans and the maker’s manual always govern – times, pressures and set-points come from them. Paragraph numbers are for the SOLAS chapter II-1 text in force since 2009 (older numbers in brackets where sources use them).</p>';
   const hyd = (pts, p = 'hy') => `<polyline class="w c2" data-p="${p}" style="stroke-width:3" points="${pts}"/>`;
   const dat = (pts, p = '') => `<polyline class="ar dash" ${p ? `data-p="${p}"` : ''} points="${pts}"/>`;
@@ -217,7 +212,7 @@
     ],
     ['sources', '📚', 'Sources & further reading', () =>
       '<p>The public pages used to check the facts in this guide. The SOLAS text itself is an IMO publication – most links are to inspection checklists, guidance and class pages that quote it. Links open in a new tab; pages can move or change.</p>' +
-      `<ol class="srcs">${SRC.map(([t, u]) => `<li>${X(u, t)}</li>`).join('')}</ol>`
+      sourceList(SRC)
     ]
   ];
   const SRC = [

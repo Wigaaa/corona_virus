@@ -1,8 +1,5 @@
 (function () {
-  const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const { heading: H, stepList: L, table: TB } = ETO.ui;
   const NOTE = '<p>Set-points, intervals and actions shown are typical industry values. The installation’s Cause &amp; Effect charts, Safety Requirement Specification, maker manuals and class / flag requirements always govern.</p>';
 
   const NF1 = () => { const D = ETO.D; const ins = [['Fire detectors', 'flame · heat · smoke', 'fd'], ['Gas detectors', '4–20 mA · point / open-path', 'gd'], ['Manual call points', 'break-glass · Ex outdoors', 'mcp'], ['Fire alarm panel', 'addressable loops', 'fap']];

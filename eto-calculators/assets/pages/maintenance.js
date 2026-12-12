@@ -1,5 +1,6 @@
 (function () {
   const { esc, R } = ETO;
+  const { stepList: L, table: TB, pageLink: A, externalLink: X } = ETO.ui;
   // Recommended preventive-maintenance steps per system: [interval, task, how / what to look for]
   // Intervals are typical marine practice – the vessel PMS, maker manuals and class requirements take precedence.
   const PM = {
@@ -111,10 +112,6 @@
   });
 
   // ---- Spares: one text section + a reorder calculator ----
-  const X = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}&nbsp;↗</a>`;
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const SP_SRC = [
     ['Lloyd’s Register – Guidance information on spare gear (LR-GN-022)', 'https://www.lr.org/en/knowledge/lloyds-register-rules/guidance-notes/guidance-information-on-spare-gear/'],
     ['IACS – Rec 26 Rev.2 (Nov 2023): Spare parts for main internal combustion engines', 'https://iacs.org.uk/resolutions/recommendations/21-40/rec-26-rev2-cln'],

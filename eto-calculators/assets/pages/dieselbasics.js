@@ -1,9 +1,6 @@
 (function () {
   const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
+  const { heading: H, stepList: L, table: TB, pageLink: A } = ETO.ui;
   const NOTE = '<p>General, maker-independent basics for ETOs. Figures are typical or the makers’ published values. The engine maker’s manuals, class rules and the safety management system always govern.</p>';
   const GP = '<p class="muted"><b>General practice:</b> the points in this list are common engine-room practice, not taken from one maker’s manual – your engine’s manuals govern.</p>';
   const AIR = 'stroke="#0ea5e9" stroke-width="2.4" fill="none" marker-end="url(#ah)"';

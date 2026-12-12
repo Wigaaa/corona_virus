@@ -1,8 +1,5 @@
 (function () {
-  const { esc } = ETO;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
-  const X = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}&nbsp;↗</a>`;
+  const { stepList: L, pageLink: A, sourceList } = ETO.ui;
   const CALC = (f, t) => `<p>🧮 Calculator: ${A(f, t)}</p>`;
   const NOTE = '<p>Basic theory for learning. On board, the ship’s drawings, the maker’s data and the rules govern.</p>';
   const sine = (x0, x1, y, a, per, ph = 0) => { let d = ''; for (let x = x0; x <= x1; x += 3) { const v = y - a * Math.sin(2 * Math.PI * (x - x0) / per + ph * Math.PI / 180); d += (d ? 'L' : 'M') + x + ' ' + v.toFixed(1); } return d; };
@@ -165,7 +162,7 @@
     ],
     ['sources', '📚', 'Sources & further reading', () =>
       '<p>Reference pages for the values and methods used here. Links open in a new tab; pages can move or change.</p>' +
-      `<ol class="srcs">${SRC.map(([t, u]) => `<li>${X(u, t)}</li>`).join('')}</ol>`
+      sourceList(SRC)
     ]
   ];
   const SRC = [

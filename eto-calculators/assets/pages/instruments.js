@@ -1,8 +1,5 @@
 (function () {
-  const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const { heading: H, stepList: L, table: TB } = ETO.ui;
   // instrument section: what it is for, how to use, safety, common mistakes
   const I = (use, how, safety, mistakes) => `<p>${use}</p>` + H('How to use it') + L(how) + H('Safety') + L(safety) + H('Common mistakes') + L(mistakes);
   const NOTE = '<p>Always follow the instrument maker’s manual and the vessel’s safety procedures. Use instruments with a valid calibration certificate.</p>';

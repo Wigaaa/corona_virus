@@ -1,8 +1,5 @@
 (function () {
-  const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const { heading: H, stepList: L, table: TB, pageLink: A } = ETO.ui;
   const FIG2 = () => { const D = ETO.D; return ETO.fig({ id: 'ctvt', title: 'CT and VT secondary circuits', w: 780, h: 315, minw: 620,
   svg: D.hs('prim', `<rect class="hit" x="30" y="55" width="330" height="30"/><path class="w thick" d="M30 70H360"/>`) + D.t(40, 60, 'P1', 'lb', 'start') + D.t(350, 60, 'P2', 'lb', 'end') + D.arrow(90, 50, 150, 50) + D.t(120, 40, 'primary current', 'bs') +
     D.hs('ct', `<ellipse class="sym" cx="200" cy="70" rx="14" ry="30"/>`) + D.t(200, 118, 'CT', 'lb') +
@@ -70,7 +67,6 @@
     mar: ['Grading margin', 'Time gap between neighbouring curves – covers breaker opening time, relay overshoot and tolerances. Values come from the coordination study.'],
     inst: ['Instantaneous / short-time region', 'At high fault current the feeder trips instantaneously; upstream devices use a short-time delay so they do not trip first.'],
     flt: ['Fault', 'Only the device nearest to the fault should operate – the rest of the board stays on line.'] } }); };
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only. The vessel’s approved coordination (discrimination) study, relay settings sheet, maker documentation and class rules always govern. Values labelled “common practice” must be confirmed with the coordination study / maker.</p>';
 
   const S = [

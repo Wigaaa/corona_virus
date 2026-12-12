@@ -1,9 +1,5 @@
 (function () {
-  const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
+  const { heading: H, stepList: L, table: TB, pageLink: A } = ETO.ui;
   const NOTE = '<p>General guidance only. SOLAS Chapter IV as amended, the flag Administration’s requirements, the ITU Radio Regulations, the radio surveyor / class and the equipment makers’ documentation always govern. Values labelled “common practice” must be confirmed with the maker / company procedure.</p>';
 
   const NF1 = () => { const D = ETO.D; const tint = c => `fill:color-mix(in srgb,${c} 16%,var(--card));stroke:${c};stroke-width:1.4`;

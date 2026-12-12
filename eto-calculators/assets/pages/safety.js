@@ -1,9 +1,8 @@
 (function () {
   const { esc } = ETO;
+  const { heading: H, stepList: L } = ETO.ui;
   const T = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const O = arr => `<ol class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ol>`;
-  const H = t => `<h3>${esc(t)}</h3>`;
   const NF1 = () => { const D = ETO.D; const ph = [['L1', 90], ['L2', 130], ['L3', 170]];
 return ETO.fig({ id: 'sit', title: 'Insulated (IT) ship system – what one earth fault does (440 V example)', w: 860, h: 360, minw: 680,
   svg: D.box(20, 60, 140, 140, '440 V source', 'IT – not earthed', 'src') +

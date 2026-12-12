@@ -1,9 +1,6 @@
 (function () {
   const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
+  const { heading: H, stepList: L, table: TB, pageLink: A } = ETO.ui;
   const NOTE = '<p>General, maker-independent guidance for ETOs. Remote control systems differ between makers (engine builder and control-system supplier) – the system’s manuals, class rules and the safety management system always govern.</p>';
   const GP = '<p class="muted"><b>General practice:</b> the points in this list are common practice, not taken from one maker’s manual – your system’s manuals govern.</p>';
   const REG = 'UK reg. 72 / SOLAS II-1';

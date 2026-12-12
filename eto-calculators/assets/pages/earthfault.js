@@ -1,11 +1,6 @@
 (function () {
-  const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  const { heading: H, stepList: L, table: TB, pageLink: A, externalLink: X, sourceList } = ETO.ui;
   const OL = arr => `<ol class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ol>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
-  const X = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}&nbsp;↗</a>`;
   const NOTE = '<p>General guidance only. Switching off circuits at sea needs permission from the chief engineer and, for anything affecting navigation or propulsion, the bridge. The vessel’s electrical safety procedures, permit to work, maker manuals and class rules always govern.</p>';
   const RED = '#dc2626';
   const ZZ = (x, y1, y2) => { const m = (y1 + y2) / 2; return `<path d="M${x} ${y1}V${m - 14}l8 4-16 8 16 8-8 4V${y2}" fill="none" stroke="${RED}" stroke-width="2.4"/>`; };
@@ -180,7 +175,7 @@
     ],
     ['sources', '📚', 'Sources & further reading', () =>
       '<p>Public sources used to check the facts in this guide. Links open the publisher’s or maker’s own page in a new tab; pages can move or change.</p>' +
-      `<ol class="srcs">${SRC.map(([t, u]) => `<li>${X(u, t)}</li>`).join('')}</ol>`
+      sourceList(SRC)
     ]
   ];
   ETO.page({

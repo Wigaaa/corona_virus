@@ -1,9 +1,7 @@
 (function () {
   const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  const { heading: H, stepList: L, table: TB } = ETO.ui;
   const KV = rows => `<table class="rt"><tbody>${rows.map(r => `<tr><td><b>${esc(r[0])}</b></td><td><span class="kb">${esc(r[1])}</span></td></tr>`).join('')}</tbody></table>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   // protocol section: intro, key facts, what the ETO must know, common faults & checks
   const P = (intro, facts, know, faults, fig = '') => `<p>${intro}</p>` + H('Key facts') + KV(facts) + fig + H('What the ETO must know') + L(know) + H('Common faults & checks') + L(faults);
 

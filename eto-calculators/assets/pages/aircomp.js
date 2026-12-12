@@ -1,9 +1,5 @@
 (function () {
-  const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
+  const { heading: H, stepList: L, table: TB, pageLink: A } = ETO.ui;
   const NOTE = '<p>General guidance only – values shown are typical. The maker’s manuals, the vessel’s drawings and procedures, SOLAS and class rules always govern.</p>';
 
   const NF1 = () => { const D = ETO.D; const nrv = (x, y) => D.hs('nrv', `<rect class="sym" x="${x - 11}" y="${y - 10}" width="22" height="20" rx="3"/><path d="M${x - 5} ${y - 6}L${x + 6} ${y}L${x - 5} ${y + 6}Z" fill="var(--accent)"/>`);

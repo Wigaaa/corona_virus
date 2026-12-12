@@ -1,8 +1,5 @@
 (function () {
-  const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const { heading: H, stepList: L, table: TB, pageLink: A } = ETO.ui;
   const FIG2 = () => { const D = ETO.D; return ETO.fig({ id: 'iso', title: 'HV safe isolation – step by step', w: 780, h: 310, minw: 620,
   svg: D.hs('bus', `<rect class="hit" x="61" y="40" width="18" height="220"/><line class="bus" data-p="bus" x1="70" y1="40" x2="70" y2="260"/>`) + D.t(78, 34, 'HV busbar', 'zn', 'start') +
     D.w('70,150 100,150', 'bus') + D.w('270,150 600,150', 'cab') + D.mot(625, 150, 'HV motor', 'mot', 'cab') +
@@ -50,7 +47,6 @@
     mot: ['HV consumer', 'Motor, transformer or thruster feeder.'],
     flt: ['Earth fault', 'One phase touches earth. Current returns through the hull to the NER and back to the star point (red dashed path).'] } }) +
   `<p class="ef-tip">On an <b>insulated-neutral</b> system there is no NER: only a small capacitive current flows, the supply can continue and the fault is shown by insulation / open-delta VT monitoring – it must be located and cleared quickly.</p>`; };
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only. The vessel’s HV safety rules / safety management system, permit-to-work system, class rules and the switchgear and cable makers’ documentation always govern. Values labelled “common practice” must be confirmed with the maker / company procedure.</p>';
 
   const S = [

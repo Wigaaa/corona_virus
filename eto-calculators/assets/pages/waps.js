@@ -1,9 +1,6 @@
 (function () {
   const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
+  const { heading: H, stepList: L, table: TB, pageLink: A } = ETO.ui;
   const NOTE = '<p>General, maker-independent guidance. Figures quoted are the makers’ or class society’s own published values. The maker’s manuals, class rules, the vessel’s operating documents and the safety management system always govern.</p>';
   const GP = '<p class="muted"><b>General practice:</b> the points in this list are common electrical practice, not taken from a WAPS maker’s manual – your maker’s manual and the ship’s permit-to-work system govern.</p>';
   // free-licence photos from Wikimedia Commons (embedded so the handbook works offline)

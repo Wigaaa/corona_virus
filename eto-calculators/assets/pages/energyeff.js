@@ -1,9 +1,6 @@
 (function () {
   const { esc, R } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
+  const { heading: H, stepList: L, table: TB, pageLink: A } = ETO.ui;
   const NOTE = '<p>Summary for ETOs, not a legal text. These rules change often – the ship’s approved SEEMP, the flag State, class and the company’s procedures always govern. Status as of December 2026.</p>';
   const SRC = [
     ['IMO – Resolution MEPC.395(82): 2024 Guidelines for the development of a SEEMP (MEPC.1/Circ.925)', 'https://wwwcdn.imo.org/localresources/en/OurWork/Environment/Documents/MEPC.1-Circ.925%20-%202024%20Guidelines%20For%20The%20Development%20Of%20A%20Ship%20Energy%20Efficiency%20Management%20Plan%20(Seemp),%20A...%20(Secretariat)%20(1).pdf'],

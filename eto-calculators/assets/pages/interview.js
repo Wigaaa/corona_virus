@@ -1,8 +1,5 @@
 (function () {
-  const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const { heading: H, stepList: L, table: TB } = ETO.ui;
   // question card: level J (junior) / S (senior), question, model answer (HTML), optional "what they look for"
   const Q = (lv, q, a, tip) => `<div class="qa"><div class="qq"><span class="lv ${lv === 'J' ? 'j' : 's'}">${lv === 'J' ? '🟢 JUNIOR' : '🟠 SENIOR'}</span><span>${q}</span></div><details><summary>Show model answer</summary><div class="ans">${a}</div>${tip ? `<div class="tip">💡 <b>What the interviewer is looking for:</b> ${tip}</div>` : ''}</details></div>`;
   const QS = list => `<p>Try to answer each question aloud first, then tap <b>Show model answer</b>. 🟢 = junior ETO level, 🟠 = senior ETO level.</p>` + list.map(x => Q(...x)).join('');

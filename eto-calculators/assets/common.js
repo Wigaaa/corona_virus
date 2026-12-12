@@ -191,6 +191,30 @@
   const STD_FUSES = [2, 4, 6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250];
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  // ---------- Shared HTML builders for guide pages (ETO.ui) ----------
+  // Each guide page used to carry its own identical copy of these.
+  // Text passed to heading / table cells / link titles is escaped; list items
+  // and page-link titles are trusted HTML written by the page itself.
+  const htmlTable = (head, rows, cell) =>
+    `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>` +
+    `<tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : cell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const externalLink = (url, title) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(title)}&nbsp;↗</a>`;
+  const ui = {
+    heading: text => `<h3>${esc(text)}</h3>`,
+    stepList: items => `<ul class="steps">${items.map(x => `<li>${x}</li>`).join('')}</ul>`,
+    // First column bold; other cells wrapped in .kb (keeps long values together).
+    table: (head, rows) => htmlTable(head, rows, c => `<span class="kb">${esc(c)}</span>`),
+    // Same table without the .kb wrapper (used by a few pages).
+    plainTable: (head, rows) => htmlTable(head, rows, esc),
+    // Link to another handbook page; in the single-file bundle it becomes a hash route.
+    // ETO_BUNDLE is read at call time, as before.
+    pageLink: (file, titleHtml) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${file}">${titleHtml}</a>`,
+    externalLink,
+    // Numbered source list from [title, url] pairs.
+    sourceList: sources => `<ol class="srcs">${sources.map(([title, url]) => `<li>${externalLink(url, title)}</li>`).join('')}</ol>`
+  };
+
   const el = (tag, attrs, html) => {
     const e = document.createElement(tag);
     if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]);
@@ -781,5 +805,5 @@
   // theme restore
   try { const t = localStorage.getItem('eto:theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) { /* ignore */ }
 
-  window.ETO = { fig, D, topNav, slug, OWNER, VERSION, DPSIM_URL, promoDP, BUILD, COPY, PAGES, LEVELS, GROUPS, LAYOUT, S3, STD_SIZES, STD_BREAKERS, STD_FUSES, esc, fmt, R, lvl, std, rho, res, interp, vdrop, units, fmtAuto, reportHead, chart, page, start };
+  window.ETO = { fig, D, topNav, slug, OWNER, VERSION, DPSIM_URL, promoDP, BUILD, COPY, PAGES, LEVELS, GROUPS, LAYOUT, S3, STD_SIZES, STD_BREAKERS, STD_FUSES, esc, ui, fmt, R, lvl, std, rho, res, interp, vdrop, units, fmtAuto, reportHead, chart, page, start };
 })();

@@ -1,8 +1,5 @@
 (function () {
-  const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const { heading: H, stepList: L, table: TB, pageLink: A } = ETO.ui;
   const FIG2 = () => { const D = ETO.D; return ETO.fig({ id: 'parch', title: 'PMS architecture (redundant, two sections)', w: 820, h: 375, minw: 660,
   svg: D.box(170, 15, 150, 50, 'Operator station', 'IAS / HMI', 'hmi', '', 'alt') + D.box(500, 15, 150, 50, 'Operator station', 'IAS / HMI', 'hmi', '', 'alt') +
     D.hs('net', `<rect class="hit" x="40" y="86" width="680" height="32"/><line class="w" x1="40" y1="95" x2="700" y2="95"/><line class="w dsh" x1="40" y1="110" x2="700" y2="110"/>`) + D.t(705, 99, 'Network A', 'bs', 'start') + D.t(705, 115, 'Network B', 'bs', 'start') +
@@ -78,7 +75,6 @@
     edgb: ['Emergency generator breaker', 'Closes automatically on the dead ESB; interlocked so the EDG is not paralleled with the main supply in normal service. Opens when the ESB is transferred back.'],
     emb: ['Emergency services feeder', 'Fed from the ESB – stays supplied through the whole blackout once the EDG is on line.'],
     em: ['Emergency services', 'Emergency lighting, fire pump, steering (part), radio and alarm systems.'] } }); };
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const SYF = () => { const D = ETO.D, cx = 200, cy = 190, r = 120, rd = Math.PI / 180;
     const P = (a, rr = r) => [cx + rr * Math.sin(a * rd), cy - rr * Math.cos(a * rd)].map(n => n.toFixed(1));
     const ptr = a => { const [x, y] = P(a, r - 14); return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="9" fill="var(--ink)"/>`; };

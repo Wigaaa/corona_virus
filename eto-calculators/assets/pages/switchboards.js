@@ -1,8 +1,5 @@
 (function () {
-  const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const { heading: H, stepList: L, table: TB, pageLink: A } = ETO.ui;
   const FIG2 = () => { const D = ETO.D; return ETO.fig({ id: 'rack', title: 'Withdrawable breaker – racking positions', w: 760, h: 280, minw: 600,
   svg: D.hs('bus', `<rect class="hit" x="631" y="55" width="18" height="80"/><line class="bus" x1="640" y1="55" x2="640" y2="130"/>`) + D.t(650, 66, 'Busbar', 'zn', 'start') +
     D.hs('cab', `<rect class="hit" x="631" y="160" width="18" height="90"/><path class="w thick" d="M640 170V250"/>`) + D.t(650, 236, 'Outgoing cable', 'zn', 'start') +
@@ -82,7 +79,6 @@
     edgb: ['Emergency generator breaker', 'Closes on the dead ESB after the EDG starts; interlocked against paralleling with the main supply in normal service.'],
     emf: ['Emergency feeder breaker', 'Feeds emergency consumers from the ESB.'],
     eml: ['Emergency services', 'Emergency lighting, steering gear (part), fire pump, communication, navigation and alarm systems – per SOLAS and class.'] } }); };
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance with typical values only. The vessel’s single-line diagrams and switchboard drawings, maker manuals, protection coordination study, class rules and SOLAS always govern.</p>';
 
   const S = [

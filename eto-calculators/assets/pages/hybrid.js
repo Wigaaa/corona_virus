@@ -1,8 +1,5 @@
 (function () {
-  const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const { heading: H, stepList: L, table: TB, pageLink: A } = ETO.ui;
   const FIG2 = () => { const D = ETO.D; return ETO.fig({ id: 'peak', title: 'Peak shaving – the battery smooths the engine load (qualitative)', w: 720, h: 280, minw: 560,
   svg: (() => { const pts = '60,170 100,160 130,95 160,100 190,165 230,185 260,178 290,85 320,75 350,165 400,195 440,190 470,120 500,105 530,175 580,188 640,160'; const poly = pts + ' 640,140 60,140';
     return `<defs><clipPath id="cpU"><rect x="0" y="0" width="720" height="140"/></clipPath><clipPath id="cpD"><rect x="0" y="140" width="720" height="140"/></clipPath></defs>` +
@@ -113,7 +110,6 @@
     hotel: ['Hotel loads', 'Accommodation, galley, HVAC.'],
     htx: ['Hotel / distribution transformer', 'Steps the main bus voltage down for the hotel and low-voltage distribution.'],
     ems: ['EMS / PMS (dashed = control)', 'Sends the power set-point to the converter and start / stop / load commands to the gensets. Selects the operating mode: spinning reserve, peak shaving, enhanced dynamic response, battery-only (zero-emission), harbour mode and charging.'] } }); };
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
   const NOTE = '<p>General guidance only. The vessel’s approved drawings, battery system and shore connection maker documentation, the class rules of the vessel’s classification society and the terminal’s own procedures always govern. Values labelled “common practice” must be confirmed with the maker / class.</p>';
 
   const S = [

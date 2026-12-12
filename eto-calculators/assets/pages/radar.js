@@ -1,9 +1,5 @@
 (function () {
-  const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
+  const { heading: H, stepList: L, table: TB, pageLink: A } = ETO.ui;
   const NOTE = '<p>General guidance only. SOLAS, the flag Administration, class, the radio / safety equipment surveyor, the company safety management system and the radar maker’s manuals always govern. Values labelled “common practice” must be confirmed with the maker / company procedure.</p>';
 
   const NF1 = () => { const D = ETO.D; const wave = (y, lam, a0, decay) => { let p = []; for (let x = 120; x <= 620; x += 2) { const a = decay && x > 330 ? a0 * Math.exp(-(x - 330) / 110) : a0; p.push(x + ',' + (y - a * Math.sin((x - 120) / lam * 2 * Math.PI)).toFixed(1)); } return p.join(' '); };

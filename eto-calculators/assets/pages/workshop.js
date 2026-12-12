@@ -1,8 +1,5 @@
 (function () {
-  const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const { heading: H, stepList: L, table: TB } = ETO.ui;
   const NOTE = '<p>Adapt the list to the vessel type, voltage levels and equipment makers on board. Tools used in hazardous areas need a permit or Ex-suitable design.</p>';
 
   const NF1 = () => { const D = ETO.D; const P = (x, ie, cs, k, ok, l1, l2) => D.hs(k,

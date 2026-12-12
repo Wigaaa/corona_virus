@@ -1,10 +1,5 @@
 (function () {
-  const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
-  const X = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}&nbsp;↗</a>`;
+  const { heading: H, stepList: L, plainTable: TB, pageLink: A, sourceList } = ETO.ui;
   const MC = 'MASS Code';
   const NOTE = `<p>Knowledge guide for ETOs. The IMO MASS Code (resolution MSC.595(111), May 2026) is non-mandatory; a mandatory code is planned for adoption by July 2030 and entry into force on 1 January 2032 (IMO road map). Each MASS works to its own approved Concept of Operations (ConOps) – the flag state, class and the system maker’s manuals govern.</p>`;
   const GP = '<p class="muted"><b>General practice:</b> the points in this list are common practice, not taken from the MASS Code or one maker’s manual – your ship’s ConOps and manuals govern.</p>';
@@ -165,7 +160,7 @@
     ],
     ['sources', '📚', 'Sources & further reading', () =>
       '<p>Rules and references for the values and methods used here. Links open in a new tab; pages can move or change.</p>' +
-      `<ol class="srcs">${SRC.map(([t, u]) => `<li>${X(u, t)}</li>`).join('')}</ol>`
+      sourceList(SRC)
     ]
   ];
   const SRC = [

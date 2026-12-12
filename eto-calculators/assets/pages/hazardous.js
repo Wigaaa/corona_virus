@@ -1,8 +1,7 @@
 (function () {
   const { esc } = ETO;
+  const { heading: H, stepList: L } = ETO.ui;
   const T = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const H = t => `<h3>${esc(t)}</h3>`;
   // card layout for wide reference data: rows = [title, subtitle, ...values], labels = names of the values
   const C = (labels, rows) => `<div class="icards">${rows.map(r => `<div class="icard"><div class="ih"><b>${esc(r[0])}</b> – ${esc(r[1])}</div><dl>${labels.map((l, i) => `<dt>${esc(l)}</dt><dd>${esc(r[i + 2])}</dd>`).join('')}</dl></div>`).join('')}</div>`;
   const NF1 = () => { const D = ETO.D; const sd = (k, p, c) => D.hs(k, `<polyline class="hitp" points="${p}"/><polyline points="${p}" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round"/>`);

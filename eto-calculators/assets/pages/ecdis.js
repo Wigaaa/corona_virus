@@ -1,9 +1,5 @@
 (function () {
-  const { esc } = ETO;
-  const H = t => `<h3>${esc(t)}</h3>`;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  const TB = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const A = (f, t) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${f}">${t}</a>`;
+  const { heading: H, stepList: L, table: TB, pageLink: A } = ETO.ui;
   const NOTE = '<p>General guidance only. SOLAS, the flag Administration, class, the company safety management system, the chart distributor and the ECDIS maker’s manuals and bulletins always govern. Values labelled “common practice” must be confirmed with the maker / company procedure.</p>';
 
   const NF1 = () => { const D = ETO.D; const ins = [['GNSS', 'position', 'gn'], ['Gyro', 'heading', 'gy'], ['Log', 'speed', 'lg'], ['AIS', 'targets', 'ai'], ['Radar', 'overlay / targets', 'ra'], ['Echo sounder', 'depth', 'es']];

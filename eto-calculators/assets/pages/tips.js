@@ -1,6 +1,5 @@
 (function () {
-  const { esc } = ETO;
-  const L = arr => `<ul class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  const { stepList: L } = ETO.ui;
   const S = [
     ['use', '💡', 'Using the calculators', () => L([
       'Every calculator shows the <b>formula used</b>. Green / amber / red tiles flag acceptable, borderline and unacceptable values.',
