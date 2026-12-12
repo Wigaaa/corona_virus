@@ -17,6 +17,18 @@ root = pathlib.Path(__file__).parent
 subprocess.run(['python3', str(root / 'tools/build_search_index.py')], check=True)  # refresh the section search index
 rd = lambda p: (root / p).read_text(encoding='utf-8')
 idx = rd('index.html')
+# keep the home-page counters right on first paint (the page script recounts the same way after load)
+_cjs = rd('assets/common.js')
+_pages = re.findall(r"\{ f: '([a-z0-9]+)\.html'", re.search(r'const PAGES = \[(.*?)\n  \];', _cjs, re.S).group(1))
+_guides = set(re.findall(r"'([a-z0-9]+)'", re.search(r'const GUIDES = \[(.*?)\];', _cjs, re.S).group(1)))
+_n = {'nPages': len(_pages), 'nGuide': sum(f in _guides for f in _pages)}
+_n['nCalc'] = _n['nPages'] - _n['nGuide']
+_idx2 = idx
+for k, v in _n.items():
+    _idx2 = re.sub(r'(<b id="%s">)[^<]*(</b>)' % k, r'\g<1>%d\g<2>' % v, _idx2)
+if _idx2 != idx:
+    (root / 'index.html').write_text(_idx2, encoding='utf-8'); idx = _idx2
+print('home counters', _n)
 css = rd('assets/style.css')
 extra_style = re.search(r'<style>(.*?)</style>', idx, re.S).group(1)
 body = re.search(r'<body>(.*?)<script src="assets/common.js">', idx, re.S).group(1)
