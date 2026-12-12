@@ -958,3 +958,40 @@ footer .disc{flex-basis:100%;padding:12px 16px;border-radius:var(--r);background
 .pcard .po{color:#e8a368}
 .pcard::after{content:"";position:absolute;right:13px;bottom:12px;width:10px;height:10px;border-radius:50%;
   background:radial-gradient(circle at 35% 30%,#bbf7d0,#16a34a);box-shadow:0 0 10px #22c55e,0 0 0 2px #0b0c0e}
+
+/* ===== About / Credits in the switchboard palette (graphite, copper, hazard yellow, panel lamps) ===== */
+.abpage{background:radial-gradient(80% 40% at 100% 30%,rgba(194,112,61,.07),transparent)}
+.abban{border-top:8px solid transparent;padding-bottom:78px;background:
+  repeating-linear-gradient(-45deg,#facc15 0 14px,#111 14px 28px) top/100% 8px no-repeat border-box,
+  linear-gradient(180deg,#f0b27a,#b8662f 60%,#7a3e17) 0 calc(100% - 48px)/100% 6px no-repeat,
+  linear-gradient(180deg,#f0b27a,#b8662f 60%,#7a3e17) 0 calc(100% - 34px)/100% 6px no-repeat,
+  linear-gradient(180deg,#f0b27a,#b8662f 60%,#7a3e17) 0 calc(100% - 20px)/100% 6px no-repeat,
+  radial-gradient(500px 280px at 86% 30%,rgba(234,138,72,.18),transparent 70%),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),
+  linear-gradient(180deg,#1c1f24 0%,#14161a 60%,#0e1013 100%)}
+.abaur{display:none}
+.abkick{border-radius:4px;color:#111;background:#facc15;border-color:#facc15;box-shadow:none}
+.abhl{color:#f3f4f6}
+.absub{color:#c9cdd3}
+.abart svg{border-radius:8px;border-color:#3a3f47;background:linear-gradient(180deg,#24282f,#121418)}
+.abstats span{border-radius:8px;padding-left:14px;background:linear-gradient(180deg,#24282f,#181b20);border:1px solid #3a3f47;border-left:4px solid #c2703d;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 4px 0 #0b0c0e;color:#9ca3af;--c:#f3f4f6}
+.abstats span::before{inset:10px 10px auto auto;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bbf7d0,#16a34a);box-shadow:0 0 10px #22c55e,0 0 0 2px #0b0c0e}
+.abstats span:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 0 #0b0c0e;border-color:#e8a368;border-left-color:#c2703d}
+.abstats b{text-shadow:none;color:#f3f4f6}
+.abstats span{padding-right:30px}
+.abprof{border-radius:8px;background:linear-gradient(180deg,#24282f,#16181c);border:1px solid #3a3f47;border-top:4px solid #c2703d;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 40px -20px rgba(0,0,0,.6)}
+.abav::before{background:conic-gradient(#f0b27a,#c2703d,#7a3e17,#c2703d,#f0b27a)}
+.abav::after{background:#1c1f24}
+.abname{color:#f3f4f6}.abrole{color:#f0b27a}.abrole2{color:#9ca3af}
+.abct a,.abct button{border-radius:6px;background:#0f1114;border:1px solid #3a3f47;border-left:4px solid var(--k);color:#e5e7eb}
+.abct a:hover,.abct button:hover{border-color:#5b616b;border-left-color:var(--k);color:#fff}
+.abct svg{color:var(--k)}
+.abct a:focus-visible,.abct button:focus-visible{outline-color:#e8a368}
+.ct-ph{--k:#2dd4bf}.ct-wa{--k:#22c55e}.ct-em{--k:#e8a368}.ct-li{--k:#60a5fa}.ct-vc{--k:#facc15}
+.absec::before{background:linear-gradient(#f0b27a,#c2703d,#7a3e17)}
+.absec:hover{border-color:color-mix(in srgb,#c2703d 45%,var(--line))}
+.abpage .dot{border-radius:50%}
+.abpage .d1{background:#c2703d;color:#c2703d}.abpage .d2{background:#22c55e;color:#22c55e}.abpage .d4{background:#facc15;color:#facc15}.abpage .d5{background:#e8a368;color:#e8a368}
+.abtl .e1::before{background:#facc15}.abtl .e2::before{background:#22c55e}.abtl .e3::before{background:#c2703d}
+@media print{.abban{border-top:0}}
