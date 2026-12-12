@@ -8,7 +8,7 @@
   --brand:#4f46e5;--brand-2:#10b981;--brand-3:#0ea5e9;
   --navy:#0f172a;--navy-2:#1e1b4b;
   /* surfaces & text */
-  --bg:#f4f6fb;--card:#ffffff;--field:#f8fafc;--line:#e2e8f0;--line-2:#cbd5e1;
+  --bg:#eeece8;--card:#ffffff;--field:#f8fafc;--line:#e2e8f0;--line-2:#cbd5e1;
   --ink:#0f172a;--ink-2:#334155;--mut:#5b6b80;
   /* page accent (set per page by the engine) and an accessible text version of it */
   --accent:#4f46e5;
@@ -946,3 +946,15 @@ footer .disc{flex-basis:100%;padding:12px 16px;border-radius:var(--r);background
 .hero.home .hread{border-radius:4px;border-color:#3a3f47;background:#0b0c0e}
 @media print{.hero.home{border-top:0}.hero.home::before{display:none}.hero.home .stat b{color:#000}}
 @media (max-width:400px){.hero.home .stat span{letter-spacing:.02em;font-size:10.5px}.hero.home .stat{padding-left:11px;padding-right:10px}}
+
+/* ===== Training cards as switchboard modules (match the home header) ===== */
+.pcard{border-radius:8px;border:1px solid #3a3f47;border-left:4px solid #c2703d;background:linear-gradient(180deg,#24282f,#181b20);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 4px 0 #0b0c0e}
+.pcard:hover{border-color:#e8a368;border-left-color:#c2703d;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 0 #0b0c0e,0 14px 26px -14px rgba(0,0,0,.6)}
+.pcard:focus-visible{outline:2px solid #e8a368;outline-offset:2px}
+.pcard .pi{border-radius:6px;background:#0b0c0e;border-color:#3a3f47}
+.pcard .pt>span:last-child{color:#a1a7b0}
+.pcard .pb{border-radius:4px;background:#facc15;color:#111}
+.pcard .po{color:#e8a368}
+.pcard::after{content:"";position:absolute;right:13px;bottom:12px;width:10px;height:10px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#bbf7d0,#16a34a);box-shadow:0 0 10px #22c55e,0 0 0 2px #0b0c0e}
