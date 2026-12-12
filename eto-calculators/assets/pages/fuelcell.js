@@ -34,7 +34,7 @@
   // ---------- Figure 2: fuel cell power system (tap) ----------
   const F2 = () => { const D = ETO.D;
     let s = D.box(10, 20, 120, 46, 'H₂ storage', 'tanks on deck', 'st') +
-      D.pa('130,43 150,43') + D.pa('70,20 70,8 390,8 390,20') + D.t(70, 92, 'fuel', 'bs') +
+      D.pa('130,43 150,43') + D.pa('70,20 70,8 390,8 390,20') + D.t(62, 17, 'fuel', 'bs', 'end') +
       D.box(150, 20, 140, 46, 'Fuel cell 1', 'stack module, DC', 'fc1') + D.box(320, 20, 140, 46, 'Fuel cell 2', 'stack module, DC', 'fc2') + D.box(490, 20, 140, 46, 'Battery', 'buffer + BMS', 'bat') +
       D.w('220,66 220,100') + D.w('390,66 390,100') + D.w('560,66 560,100') +
       D.box(150, 100, 140, 46, 'DC/DC', 'converter', 'dc1') + D.box(320, 100, 140, 46, 'DC/DC', 'converter', 'dc2') + D.box(490, 100, 140, 46, 'DC/DC', 'converter', 'dc3') +

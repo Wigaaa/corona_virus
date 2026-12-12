@@ -81,7 +81,7 @@
       `<polyline points="255,190 255,240" fill="none" stroke="var(--ink-2)" stroke-width="2" stroke-dasharray="2 4"/>` + D.t(262, 236, 'to drain', 'bs', 'start') +
       D.hs('bo', `<rect x="360" y="60" width="100" height="200" rx="8" fill="none" stroke="var(--ink-2)" stroke-width="2.4"/>`) + D.t(410, 278, 'fuel booster', 'bs') +
       `<g data-v="pd">${pist(206, 122)}</g><g data-v="pu">${pist(176, 92)}</g>` +
-      `<polyline points="460,140 540,140" fill="none" stroke="${FU}" stroke-width="2.4"/>` + D.t(510, 132, 'fuel in', 'bs') + D.t(512, 158, '(low pressure)', 'bs') +
+      `<polyline points="540,140 462,140" fill="none" stroke="${FU}" stroke-width="2.4" marker-end="url(#ah)"/>` + D.t(510, 132, 'fuel in', 'bs') + D.t(512, 158, '(low pressure)', 'bs') +
       `<polyline class="w" data-p="f" points="410,60 410,40 640,40 640,48"/>` + D.t(520, 34, 'high-pressure fuel pipe', 'bs') +
       D.box(590, 48, 100, 46, 'Fuel valve', 'spring-closed', 'fl') +
       D.hs('cy', `<rect x="560" y="110" width="160" height="150" rx="6" fill="color-mix(in srgb,var(--accent) 6%,var(--card))" stroke="var(--ink-2)" stroke-width="2"/>`) + `<line x1="640" y1="94" x2="640" y2="112" stroke="var(--ink-2)" stroke-width="3"/>` + D.t(640, 250, 'cylinder', 'bs') +

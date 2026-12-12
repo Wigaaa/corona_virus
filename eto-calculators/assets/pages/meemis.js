@@ -3,7 +3,7 @@
   const { heading: H, stepList: L, table: TB, pageLink: A } = ETO.ui;
   const NOTE = '<p>General guidance for ETOs. Emission systems are certified as a whole – set points, control parameters and monitoring arrangements are fixed in the approved Technical File or EGCS Technical Manual. MARPOL Annex VI, the flag Administration, class and the maker’s manuals always govern; never change certified parameters without authority.</p>';
   const GP = '<p class="muted"><b>General practice:</b> the points in this list are common practice, not taken from one rule or maker’s manual – your system’s manuals govern.</p>';
-  const RED = '#dc2626', GRN = '#16a34a', AMB = '#d97706', WAT = '#0ea5e9', EXH = '#64748b';
+  const RED = '#dc2626', GRN = '#16a34a', AMB = '#d97706', WAT = '#0ea5e9', EXH = '#9a3412', REC = '#7c3aed';
   const box = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="color-mix(in srgb,${c} 12%,var(--card))" stroke="${c}"/>`;
   const st = (y, t, sub, c) => box(40, y, 720, 46, c) + ETO.D.t(400, y + 19, t, 'lb') + ETO.D.t(400, y + 37, sub, 'bs');
   const ar = (pts, c = 'var(--ink-2)', dash = '', w = 2.4) => `<polyline points="${pts}" fill="none" stroke="${c}" stroke-width="${w}" ${dash ? 'stroke-dasharray="6 4"' : ''} marker-end="url(#ah)"/>`;
@@ -25,7 +25,7 @@
       D.hs('t2', `<polyline points="${tier(14.4, 44, -0.23, 7.7)}" fill="none" stroke="${C2}" stroke-width="3"/>`) +
       D.hs('t3', `<polyline points="${tier(3.4, 9, -0.2, 2.0)}" fill="none" stroke="${C3}" stroke-width="3"/>`) +
       D.t(466, Y(9.8) - 6, 'Tier I', 'bs', 'end') + D.t(466, Y(7.7) - 6, 'Tier II', 'bs', 'end') + D.t(466, Y(2.0) - 6, 'Tier III', 'bs', 'end') +
-      D.t(78, Y(17) - 6, '17.0', 'bs', 'start') + D.t(78, Y(14.4) - 6, '14.4', 'bs', 'start') + D.t(78, Y(3.4) - 6, '3.4', 'bs', 'start') +
+      D.t(78, Y(17) - 6, '17.0', 'bs', 'start') + D.t(78, Y(14.4) + 14, '14.4', 'bs', 'start') + D.t(78, Y(3.4) - 6, '3.4', 'bs', 'start') +
       D.t(670, 18, 'Fuel sulphur limit (% m/m)', 'lb') +
       `<line x1="560" y1="250" x2="780" y2="250" stroke="var(--ink-2)" stroke-width="1.6"/>` +
       D.hs('su', bar(570, 3.5, '#64748b', 'Global', '2012 – 2019') + bar(645, 0.5, AMB, 'Global', 'from 2020') + bar(720, 0.1, WAT, 'ECA', 'from 2015'));
@@ -144,22 +144,22 @@
       `<line x1="120" y1="104" x2="120" y2="250" stroke="var(--ink-2)" stroke-width="2"/>` + D.t(128, 180, 'shaft', 'bs', 'start') +
       D.box(60, 250, 120, 44, 'TC compressor', '', 'co') + ar('20,272 58,272', AIRC) + D.t(40, 310, 'air in', 'bs') +
       D.box(200, 250, 100, 44, 'Air cooler', '', 'cl') + ar('180,272 198,272', AIRC) +
-      ar('300,272 328,272', AIRC) + D.hs('mx', `<circle cx="315" cy="272" r="5" fill="${EXH}" stroke="var(--ink-2)"/>`) + D.t(306, 330, 'mixing', 'bs', 'end') +
+      ar('300,272 328,272', AIRC) + D.hs('mx', `<circle cx="315" cy="272" r="5" fill="${REC}" stroke="var(--ink-2)"/>`) + D.t(306, 330, 'mixing', 'bs', 'end') +
       D.box(330, 250, 200, 44, 'Scavenge air receiver', '', 'sr') +
-      ar('430,250 430,212', AIRC) + D.box(360, 150, 140, 60, 'Engine', 'cylinders', 'en') + ar('430,150 430,106', EXH, '', 3) +
+      ar('430,250 430,212', AIRC) + D.box(360, 150, 140, 60, 'Engine', 'cylinders', 'en') + ar('430,150 430,106', EXH, '', 5) +
       // cylinder bypass
       ar('515,250 515,106', AIRC, '', 2) + D.hs('cbv', vv(515, 178, true)) + D.t(528, 182, 'CBV', 'bs', 'start') +
       // EGR string
-      ln('530,82 590,82', EXH, 3) + D.hs('ps', `<path d="M556 66L574 66L565 80Z" fill="${WAT}" stroke="var(--ink-2)" stroke-width="1.2"/>`) + D.t(565, 58, 'pre-spray', 'bs') +
+      ln('530,82 590,82', REC, 3) + D.hs('ps', `<path d="M556 66L574 66L565 80Z" fill="${WAT}" stroke="var(--ink-2)" stroke-width="1.2"/>`) + D.t(565, 58, 'pre-spray', 'bs') +
       D.box(590, 58, 150, 52, 'EGR unit', 'cooler · mist catcher', 'eu') +
-      ln('665,110 665,150', EXH, 3) + D.hs('sov', vv(665, 128, true)) + D.t(678, 132, 'SOV', 'bs', 'start') +
+      ln('665,110 665,150', REC, 3) + D.hs('sov', vv(665, 128, true)) + D.t(678, 132, 'SOV', 'bs', 'start') +
       D.box(605, 150, 120, 48, 'EGR blower', '', 'bl') +
-      ln('665,198 665,350 315,350', EXH, 3) + D.hs('btv', vv(665, 222, true)) + D.t(678, 226, 'BTV', 'bs', 'start') + ar('315,350 315,279', EXH, '', 3) +
+      ln('665,198 665,350 315,350', REC, 3) + D.hs('btv', vv(665, 222, true)) + D.t(678, 226, 'BTV', 'bs', 'start') + ar('315,350 315,279', REC, '', 3) +
       D.box(760, 150, 90, 48, 'VFD', 'blower drive', 'vf') + ln('760,174 725,174', 'var(--ink-2)', 1.8) + D.dot(727, 174) +
       D.hs('o2', sen(470, 320, 'O₂')) + D.t(488, 324, 'O₂ to ME-ECS', 'bs', 'start') +
       // legend
       `<line x1="745" y1="262" x2="773" y2="262" stroke="${EXH}" stroke-width="5"/>` + D.t(780, 266, 'exhaust', 'bs', 'start') +
-      `<line x1="745" y1="284" x2="773" y2="284" stroke="${EXH}" stroke-width="3"/>` + D.t(780, 288, 'recirculated', 'bs', 'start') +
+      `<line x1="745" y1="284" x2="773" y2="284" stroke="${REC}" stroke-width="3"/>` + D.t(780, 288, 'recirculated', 'bs', 'start') +
       `<line x1="745" y1="306" x2="773" y2="306" stroke="${AIRC}" stroke-width="2.4"/>` + D.t(780, 310, 'air', 'bs', 'start') +
       `<line x1="745" y1="328" x2="773" y2="328" stroke="var(--ink-2)" stroke-width="1.8"/>` + D.t(780, 332, 'power', 'bs', 'start');
     return ETO.fig({ id: 'egl', title: 'EGR system with bypass matching – main string and EGR string (simplified)', w: 860, h: 376, minw: 680, svg: s,
@@ -242,10 +242,10 @@
       D.box(590, 50, 180, 54, 'Frequency converter', 'speed order', 'fc') + D.box(590, 180, 180, 54, 'EGR blower', 'gas flow', 'bw') +
       D.box(310, 180, 200, 54, 'Recirculated gas', 'replaces part of the O₂', 'rg') + D.box(40, 180, 190, 54, 'Scavenge air receiver', 'air + gas mixed', 'sa') +
       ar('230,77 308,77', 'var(--ink-2)', 1) + ar('510,77 588,77', 'var(--ink-2)', 1) + ar('680,104 680,178', 'var(--ink-2)', '', 1.8) +
-      ar('590,207 512,207', EXH, '', 3) + ar('310,207 232,207', EXH, '', 3) + ar('135,180 135,106', 'var(--ink-2)', 1) +
+      ar('590,207 512,207', REC, '', 3) + ar('310,207 232,207', REC, '', 3) + ar('135,180 135,106', 'var(--ink-2)', 1) +
       `<line x1="40" y1="272" x2="68" y2="272" stroke="var(--ink-2)" stroke-width="2.2" stroke-dasharray="6 4"/>` + D.t(76, 276, 'signal', 'bs', 'start') +
       `<line x1="170" y1="272" x2="198" y2="272" stroke="var(--ink-2)" stroke-width="1.8"/>` + D.t(206, 276, 'power', 'bs', 'start') +
-      `<line x1="290" y1="272" x2="318" y2="272" stroke="${EXH}" stroke-width="3"/>` + D.t(326, 276, 'recirculated gas', 'bs', 'start');
+      `<line x1="290" y1="272" x2="318" y2="272" stroke="${REC}" stroke-width="3"/>` + D.t(326, 276, 'recirculated gas', 'bs', 'start');
     return ETO.fig({ id: 'ego', title: 'EGR control loop – O₂ set point held by blower speed (principle)', w: 800, h: 296, minw: 600, svg: s,
       keys: {
         o2: ['O₂ measurement', 'NOx reduction follows the O₂ content of the mixed intake air and cleaned gas, so O₂ is used both to control the EGR ratio and as an Onboard Survey parameter (Everllence).'],

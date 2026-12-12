@@ -32,7 +32,7 @@
     ems: ['EMS / PMS', 'Chooses the mode and sends the power set-point to the converter – never more than the BMS allows.'],
     ac: ['AC switchboard', 'Where the battery meets the generators and consumers.'] } }); };
   const FIG4 = () => { const D = ETO.D; return ETO.fig({ id: 'hvsc', title: 'HV shore connection (IEC/IEEE 80005-1) – main parts', w: 800, h: 270, minw: 640,
-  svg: D.t(200, 26, 'SHORE', 'zn') + D.t(650, 26, 'SHIP', 'zn') + `<line x1="470" y1="15" x2="470" y2="255" stroke="currentColor" stroke-dasharray="4 6" opacity=".5"/>` +
+  svg: D.t(200, 26, 'SHORE', 'zn') + D.t(650, 26, 'SHIP', 'zn') + `<line x1="470" y1="15" x2="470" y2="84" stroke="currentColor" stroke-dasharray="4 6" opacity=".5"/><line x1="470" y1="186" x2="470" y2="246" stroke="currentColor" stroke-dasharray="4 6" opacity=".5"/>` +
     D.box(15, 85, 105, 50, 'Shore supply', 'grid / freq. conv.', 'sup', '', 'alt') + D.w('120,110 140,110') +
     D.box(140, 85, 100, 50, 'Transformer', 'galvanic isolation', 'str', '', 'alt') + D.w('240,110 255,110') + D.w('190,135 190,150') + D.res(190, 150, 185, 'ner', 'NER') + D.w('190,185 190,195') + D.earth(190, 195) +
     D.hbrk(255, 315, 110, 'sbk') + D.w('315,110 360,110') + D.dot(335, 110) + D.brk(335, 110, 165, 'ses', '', '', true) + D.earth(335, 165) +

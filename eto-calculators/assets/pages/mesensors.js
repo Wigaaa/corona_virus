@@ -24,7 +24,7 @@
       `<rect x="250" y="60" width="380" height="30" rx="6" fill="color-mix(in srgb,#9a3412 12%,var(--card))" stroke="#9a3412" stroke-width="2"/>` + D.t(440, 80, 'exhaust receiver', 'bs') +
       `<line x1="150" y1="75" x2="250" y2="75" stroke="#9a3412" stroke-width="3"/>` +
       D.box(160, 120, 80, 70, 'Scav. air', 'receiver', 'sr') + `<path d="M95 110V155H156" stroke="#0ea5e9" stroke-width="2.4" fill="none" marker-end="url(#ah)"/>` +
-      cyl + D.t(435, 150, 'cylinders', 'bs') +
+      cyl + D.t(435, 104, 'cylinders', 'bs') +
       `<rect x="250" y="190" width="380" height="90" rx="6" fill="color-mix(in srgb,var(--accent) 6%,var(--card))" stroke="var(--ink-2)" stroke-width="2"/>` + D.t(440, 275, 'crankcase · bearings', 'bs') +
       `<line x1="630" y1="235" x2="645" y2="235" stroke="var(--ink-2)" stroke-width="6"/><circle cx="690" cy="235" r="45" fill="none" stroke="var(--ink-2)" stroke-width="3"/>` + D.dot(690, 235) + D.t(690, 300, 'flywheel', 'bs') +
       `<path d="M150 216H246" stroke="#d97706" stroke-width="2.4" fill="none" marker-end="url(#ah)"/>` + D.t(146, 220, 'fuel in', 'bs', 'end') +
