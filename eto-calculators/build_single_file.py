@@ -23,6 +23,15 @@ _pages = re.findall(r"\{ f: '([a-z0-9]+)\.html'", re.search(r'const PAGES = \[(.
 _guides = set(re.findall(r"'([a-z0-9]+)'", re.search(r'const GUIDES = \[(.*?)\];', _cjs, re.S).group(1)))
 _n = {'nPages': len(_pages), 'nGuide': sum(f in _guides for f in _pages)}
 _n['nCalc'] = _n['nPages'] - _n['nGuide']
+_n['nCalcs'] = int(subprocess.run(['node', str(root / 'tools/count_calcs.js')], check=True, capture_output=True, text=True).stdout)  # sections with inputs on calculator pages
+_rd = rd('README.md')
+_rd2 = re.sub(r'\*\*\d+ pages · \d+ calculator pages \(\d+\+? calculators\) \+ \d+ guides',
+              '**%d pages · %d calculator pages (%d calculators) + %d guides' % (_n['nPages'], _n['nCalc'], _n['nCalcs'], _n['nGuide']), _rd, count=1)
+if _rd2 != _rd: (root / 'README.md').write_text(_rd2, encoding='utf-8')
+_ab = rd('about.html')
+_ab2 = re.sub(r'<b data-cnt="\d+"( data-suf="\+")?>\d+\+?</b>calculators', '<b data-cnt="%d">%d</b>calculators' % (_n['nCalcs'], _n['nCalcs']), _ab, count=1)
+_ab2 = re.sub(r'<b data-cnt="\d+" id="stG">\d+</b>', '<b data-cnt="%d" id="stG">%d</b>' % (_n['nGuide'], _n['nGuide']), _ab2, count=1)
+if _ab2 != _ab: (root / 'about.html').write_text(_ab2, encoding='utf-8')
 _idx2 = idx
 for k, v in _n.items():
     _idx2 = re.sub(r'(<b id="%s">)[^<]*(</b>)' % k, r'\g<1>%d\g<2>' % v, _idx2)
