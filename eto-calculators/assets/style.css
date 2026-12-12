@@ -908,3 +908,41 @@ footer .disc{flex-basis:100%;padding:12px 16px;border-radius:var(--r);background
 .sr-i{font-size:20px;flex:none}
 .sr b{display:block;font-size:14px;line-height:1.3}
 .sr span span{display:block;font-size:12.5px;color:var(--mut);line-height:1.3}
+
+/* ===== Home hero v3 – "switchboard": brushed graphite panel, hazard strip, copper busbars, lamp tiles ===== */
+.hero.home{border-top:8px solid transparent;background:
+  repeating-linear-gradient(-45deg,#facc15 0 14px,#111 14px 28px) top/100% 8px no-repeat border-box,
+  radial-gradient(500px 280px at 86% 30%,rgba(234,138,72,.18),transparent 70%),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),
+  linear-gradient(180deg,#1c1f24 0%,#14161a 60%,#0e1013 100%)}
+.hero.home.hub{padding-bottom:clamp(66px,6vw,80px)}
+.hero.home::after,.hero.home .hwave{display:none}
+.hero.home::before{content:"";position:absolute;left:0;right:0;bottom:14px;height:34px;z-index:0;pointer-events:none;opacity:.85;
+  background:linear-gradient(180deg,#f0b27a,#b8662f 60%,#7a3e17) 0 0/100% 6px no-repeat,
+    linear-gradient(180deg,#f0b27a,#b8662f 60%,#7a3e17) 0 14px/100% 6px no-repeat,
+    linear-gradient(180deg,#f0b27a,#b8662f 60%,#7a3e17) 0 28px/100% 6px no-repeat}
+.hero.home .heyebrow{border-radius:6px;background:#0b0c0e;border:1px solid #3a3f47;color:#e5e7eb;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.hero.home .hlogo{background:linear-gradient(135deg,#e8a368,#8a4b25);color:#111;box-shadow:0 0 0 3px #2a2e35}
+.hero.home .heyebrow .ver{border-radius:4px;background:#facc15;border-color:#facc15;color:#111}
+.hero.home h1{color:#f3f4f6}
+.hero.home .hgrad{background:linear-gradient(180deg,#f6c89a,#c2703d 55%,#8a4b25);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero.home .hsearch input{border-radius:8px;background:#0b0c0e;border:1px solid #3a3f47;box-shadow:inset 0 2px 6px rgba(0,0,0,.7)}
+.hero.home .hsearch input:focus{border-color:#e8a368;box-shadow:inset 0 2px 6px rgba(0,0,0,.7),0 0 0 4px rgba(232,163,104,.25)}
+.hero.home .hsearch svg{color:#e8a368}
+.hero.home .qchips button{border-radius:6px;background:linear-gradient(180deg,#2a2e35,#1b1e23);border-color:#3a3f47;color:#e5e7eb;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.hero.home .qchips button:hover{background:linear-gradient(180deg,#343943,#22262c);border-color:#5b616b}
+.hero.home .qchips button:focus-visible{outline-color:#e8a368}
+.hero.home .stat{border-radius:8px;background:linear-gradient(180deg,#24282f,#181b20);border:1px solid #3a3f47;border-left:4px solid #c2703d;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 4px 0 #0b0c0e}
+.hero.home .stat b{color:#f3f4f6;text-shadow:none}
+.hero.home .stat span{color:#9ca3af}
+.hero.home .stat .led{width:12px;height:12px;top:12px;right:12px;background:radial-gradient(circle at 35% 30%,#bbf7d0,#16a34a);box-shadow:0 0 12px #22c55e,0 0 0 2px #0b0c0e}
+.hero.home .stat-link{border-color:#3a3f47;border-left-color:#c2703d}
+.hero.home .stat-link:hover{border-color:#e8a368}
+.hero.home .stat-link b{color:#fde68a;text-shadow:none}
+.hero.home .stat-link .led{background:radial-gradient(circle at 35% 30%,#fef08a,#ca8a04);box-shadow:0 0 12px #facc15,0 0 0 2px #0b0c0e}
+.hero.home .hmeter{border-radius:6px;background:linear-gradient(180deg,#2a2e35,#16181c);border:1px solid #3a3f47;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 60px -24px #000}
+.hero.home .hmeter .face{fill:#f1ede4;stroke:#111;stroke-width:5}
+.hero.home .hmeter .unit{fill:#111}
+.hero.home .hread{border-radius:4px;border-color:#3a3f47;background:#0b0c0e}
+@media print{.hero.home{border-top:0}.hero.home::before{display:none}.hero.home .stat b{color:#000}}
+@media (max-width:400px){.hero.home .stat span{letter-spacing:.02em;font-size:10.5px}.hero.home .stat{padding-left:11px;padding-right:10px}}
