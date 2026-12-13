@@ -27,18 +27,18 @@
   const FIG3 = () => { const D = ETO.D; return ETO.fig({ id: 'soft', title: 'Soft starter with bypass contactor (one phase shown)', w: 720, h: 270, minw: 580,
   svg: D.dot(40, 140) + D.t(40, 165, 'Supply', 'lb') + D.hbrk(40, 115, 140, 'q1', '', 'in') + D.w('115,140 130,140', 'in') + D.t(78, 118, 'breaker', 'bs') + D.dot(130, 140) +
     D.w('130,140 160,140 160,110 220,110', 'scr') + D.w('160,140 160,170 220,170', 'scr') +
-    D.hs('scr', `<path class="sym" data-p="scr" d="M222 98v24l22-12z"/><path class="w" data-p="scr" d="M246 98v24"/><path class="sym" data-p="scr" d="M244 158v24l-22-12z"/><path class="w" data-p="scr" d="M220 158v24"/><path class="w" d="M246 120l10 10M220 160l-10-10"/>`) + D.t(262, 138, 'g', 'bs', 'start') + D.t(202, 148, 'g', 'bs', 'end') +
+    D.hs('scr', `<path class="sym" data-p="scr" d="M222 98v24l22-12z"/><path class="w" data-p="scr" d="M246 98v24"/><path class="sym" data-p="scr" d="M244 158v24l-22-12z"/><path class="w" data-p="scr" d="M220 158v24"/><path class="w" d="M246 120l10 10M220 160l-10-10"/>`) +
     D.w('246,110 310,110 310,140', 'scr') + D.w('244,170 310,170 310,140', 'scr') + D.t(320, 196, 'anti-parallel thyristors', 'bs', 'start') +
     D.w('130,140 130,50 240,50', 'byp') + D.hbrk(240, 320, 50, 'byp', 'b', 'byp') + D.w('320,50 360,50 360,140', 'byp') + D.t(280, 30, 'bypass contactor', 'bs') +
     D.w('310,140 600,140', 'out') + D.dot(360, 140) + D.mot(620, 140, 'Motor', 'mot', 'out') +
-    D.box(150, 225, 180, 40, 'Controller', 'gate pulses, built-in overload', 'ctl', '', 'alt') + D.pa('190,225 190,154 207,154', 'dash') + D.pa('290,225 290,140 260,133', 'dash'),
+    D.box(150, 225, 180, 40, 'Controller', 'gate pulses, built-in overload', 'ctl', '', 'alt') + D.pa('190,225 190,150 208,150', 'dash') + D.pa('290,225 290,130 258,130', 'dash'),
   steps: [
     { t: 'Starting – ramp up', d: 'The thyristors conduct for part of each half-cycle; the controller fires them earlier and earlier so the voltage rises from the initial value to full voltage over the ramp time (or holds the current limit).', live: ['in', 'scr', 'out'], open: ['b'] },
     { t: 'Running – bypassed', d: 'At the end of the ramp the bypass contactor closes; the thyristors carry no current, so less heat and loss (category AC-53b).', live: ['in', 'byp', 'out'] },
     { t: 'Soft stop', d: 'The bypass opens and the thyristors ramp the voltage down – reduces water hammer in pump systems.', live: ['in', 'scr', 'out'], open: ['b'] }],
   keys: {
     q1: ['Breaker / fuses', 'Short-circuit protection and isolation upstream of the soft starter (semiconductor fuses where the maker requires them).'],
-    scr: ['Anti-parallel thyristors (SCRs)', 'Gate (g) pulses from the controller turn each one on. One pair per controlled phase. Delaying the firing angle reduces the RMS voltage – current falls with voltage, torque roughly with voltage squared.'],
+    scr: ['Anti-parallel thyristors (SCRs)', 'Gate pulses from the controller (dashed arrows to the gate leads) turn each one on. One pair per controlled phase. Delaying the firing angle reduces the RMS voltage – current falls with voltage, torque roughly with voltage squared.'],
     byp: ['Bypass contactor', 'Closes when the motor is up to speed. The frequency is never changed – a soft starter cannot control running speed.'],
     ctl: ['Controller', 'Fires the thyristor gates and usually includes the electronic motor overload. Settings: initial voltage, ramp time, current limit, kick start, soft stop, motor FLC / overload class.'],
     mot: ['Motor', 'Torque at start is reduced – make sure the load can still be accelerated.'] } }); };
@@ -59,7 +59,7 @@
     line: ['Line lead', 'To the linked winding terminals.'],
     earth: ['Earth lead', 'To the motor frame. After the test, discharge the winding to earth.'] } }); };
   const FIG = () => { const D = ETO.D; return ETO.fig({ id: 'dol', title: 'DOL starter – power and control circuit', w: 780, h: 340, minw: 620,
-  svg: D.t(80, 22, 'L1  L2  L3', 'lb') + D.w('58,30 58,282') + D.w('80,30 80,282') + D.w('102,30 102,282') +
+  svg: D.t(80, 22, 'L1  L2  L3', 'lb') + [58, 80, 102].map(x => D.w(`${x},30 ${x},60`) + D.w(`${x},100 ${x},130`) + D.w(`${x},170 ${x},200`) + D.w(`${x},240 ${x},282`)).join('') +
     D.box(22, 60, 116, 40, 'Breaker / fuses', '', 'mcb') + D.box(22, 130, 116, 40, 'KM contactor', '', 'km') + D.box(22, 200, 116, 40, 'Overload', '95-96', 'ol') +
     D.mot(80, 300, '', 'mot') + D.t(104, 305, 'M 3~', 'lb', 'start') +
     D.t(200, 32, 'Control circuit', 'zn', 'start') + `<line class="bus" x1="200" y1="50" x2="200" y2="250"/><line class="bus" x1="740" y1="50" x2="740" y2="250"/>` +
