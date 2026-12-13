@@ -86,7 +86,8 @@
     { f: 'protbasics.html', n: 'Protection Basics (Guide)', i: '🛑', c: '#b45309', lvl: 3, d: 'Overload vs short circuit, fuses, MCB B/C/D curves, MCCB and ACB, thermal-magnetic trip, breaking capacity, discrimination, preferential trips, reverse power, under-voltage, motor overloads and RCDs' },
     { f: 'hvsystems.html', n: 'High-Voltage Systems (Guide)', i: '⚡', c: '#b91c1c', lvl: 3, d: 'HV switchgear & interlocks, system earthing, cables, switching programmes, safe isolation & earthing, IR / PI & cable testing, troubleshooting' },
     { f: 'protrelays.html', n: 'Protection Relays & Coordination (Guide)', i: '🛡️', c: '#7c2d12', lvl: 3, d: 'Relay functions & ANSI codes, CTs / VTs, overcurrent & earth-fault, generator protection, discrimination, settings & secondary injection testing' },
-    { f: 'starters.html', n: 'Motor Starters & Insulation Testing (Guide)', i: '🔌', c: '#16a34a', lvl: 3, d: 'DOL, star-delta, auto-transformer & soft starters, reversing & two-speed starters, MPCBs, control circuits, contactors & overloads, megger (IR / PI) testing & trending' },
+    { f: 'starters.html', n: 'Motor Starters (Guide)', i: '🔌', c: '#16a34a', lvl: 3, d: 'DOL, star-delta, auto-transformer & soft starters, reversing & two-speed starters, MPCBs, control circuits, contactors & overloads' },
+    { f: 'irtesting.html', n: 'Insulation Resistance Testing (Guide)', i: '🧪', c: '#16a34a', lvl: 3, d: 'Megger testing of motors, generators, cables & switchboards: safety, IEEE 43 test voltages & minimum values, temperature correction, PI & DAR, ship installation values, HV & step-voltage tests, trending, finding a low reading' },
     { f: 'ctrlcomp.html', n: 'Control Components & Relays (Guide)', i: '🎛️', c: '#0f766e', lvl: 3, d: 'Control transformers & control supply, coil inrush sizing, timer relays (on / off-delay, interval, flasher), monitoring relays for phase, sequence, voltage, current & PTC thermistors, pilot devices & selector target tables, solid-state relays' },
     { f: 'proxsensors.html', n: 'Position & Proximity Sensors (Guide)', i: '📡', c: '#0f766e', lvl: 3, d: 'Limit switches & positive opening, inductive sensors (sensing distance, flush / non-flush, correction factors), PNP / NPN & 2-wire wiring to PLC inputs, NAMUR & intrinsically safe sensors, capacitive & ultrasonic level, photoelectric modes, fault-finding' },
     { f: 'hybrid.html', n: 'Hybrid Power, Batteries & Shore Power (Guide)', i: '🔋', c: '#0d9488', lvl: 3, d: 'Hybrid architectures & modes, battery ESS & BMS, Li-ion safety, class notations, shore power rules (FuelEU, IMO), HV / LV shore connection & step-by-step procedure' },
@@ -152,7 +153,7 @@
   };
 
   // page type: knowledge guides vs calculators (badge + home filter)
-  const GUIDES = ['metrouble', 'meemis', 'medf', 'mestart', 'meelec', 'meomd', 'mesensors', 'mesafety', 'meremote', 'dieselbasics', 'waps', 'dcbasics', 'acbasics', 'threephase', 'pfbasics', 'magbasics', 'elecbasics', 'boiler', 'earthbasics', 'protbasics', 'pmsguide', 'cablefault', 'emergency', 'condition', 'earthfault', 'iasplc', 'energyeff', 'shaftgen', 'cathodic', 'upsguide', 'liion', 'trafoguide', 'motorguide', 'hvsystems', 'protrelays', 'starters', 'ctrlcomp', 'proxsensors', 'hybrid', 'eship', 'fuelcell', 'steering', 'deckmach', 'wtdoors', 'cyber', 'gmdss', 'shipnet', 'mass', 'gyro', 'gnss', 'speedlog', 'anemometer', 'echosounder', 'radar', 'ecdis', 'ais', 'autopilot', 'bnwas', 'bam', 'vdr', 'navlights', 'lightingguide', 'rawwater', 'jetting', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'owsguide', 'bwms', 'dpsystem', 'thrusterguide', 'thrustertunnel', 'thrusterazimuth', 'thrusterpod', 'thrustervsp', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'firedet', 'gapa', 'lsadavit', 'pumps', 'craneguide', 'chiller', 'reefer', 'shiplift', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'instruments', 'metertricks', 'workshop', 'handover', 'drawings', 'survey', 'interview', 'glossary'];
+  const GUIDES = ['metrouble', 'meemis', 'medf', 'mestart', 'meelec', 'meomd', 'mesensors', 'mesafety', 'meremote', 'dieselbasics', 'waps', 'dcbasics', 'acbasics', 'threephase', 'pfbasics', 'magbasics', 'elecbasics', 'boiler', 'earthbasics', 'protbasics', 'pmsguide', 'cablefault', 'emergency', 'condition', 'earthfault', 'iasplc', 'energyeff', 'shaftgen', 'cathodic', 'upsguide', 'liion', 'trafoguide', 'motorguide', 'hvsystems', 'protrelays', 'starters', 'irtesting', 'ctrlcomp', 'proxsensors', 'hybrid', 'eship', 'fuelcell', 'steering', 'deckmach', 'wtdoors', 'cyber', 'gmdss', 'shipnet', 'mass', 'gyro', 'gnss', 'speedlog', 'anemometer', 'echosounder', 'radar', 'ecdis', 'ais', 'autopilot', 'bnwas', 'bam', 'vdr', 'navlights', 'lightingguide', 'rawwater', 'jetting', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'owsguide', 'bwms', 'dpsystem', 'thrusterguide', 'thrustertunnel', 'thrusterazimuth', 'thrusterpod', 'thrustervsp', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'firedet', 'gapa', 'lsadavit', 'pumps', 'craneguide', 'chiller', 'reefer', 'shiplift', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'instruments', 'metertricks', 'workshop', 'handover', 'drawings', 'survey', 'interview', 'glossary'];
   PAGES.forEach(p => { p.t = GUIDES.includes(p.f.slice(0, -5)) ? 'guide' : 'calc'; });
 
   // home layout: 'A' = two sections (Calculators | Guides) with groups (chosen); 'B' = 8 levels
@@ -176,7 +177,7 @@
     ['guide', '5', 'Jack-up & Offshore Systems', 'Jacking, raw water pumps, jetting, cranes', '#0e7490', 'jackingguide rawwater jetting craneguide'],
     ['guide', '6', 'Auxiliary & Marine Systems', 'Deck machinery & hydraulics, watertight doors, pumps, remote valves, air, fuel & purifiers, boilers & burners, fresh water, sewage, oily water separator & 15 ppm alarm, ballast water, chillers, reefer containers, lifts, cathodic protection & antifouling', '#0f766e', 'deckmach wtdoors pumps valves aircomp fuelpurifier boiler watermaker sewage owsguide bwms chiller reefer shiplift cathodic'],
     ['guide', '7', 'Safety Systems & Hazardous Areas', 'ESD, fire & gas, ship fire detection, general alarm & PA, lifeboat launching, electrical safety & isolation, Ex / hazardous areas', '#ea580c', 'esd firegas firedet gapa lsadavit safety hazardous'],
-    ['guide', '8', 'Operations', 'Troubleshooting assistant, emergency first actions, earth fault hunting, cable fault location, preventive maintenance, condition monitoring', '#16a34a', 'troubleshoot emergency earthfault cablefault maintenance condition'],
+    ['guide', '8', 'Operations', 'Troubleshooting assistant, emergency first actions, earth fault hunting, insulation resistance testing, cable fault location, preventive maintenance, condition monitoring', '#16a34a', 'troubleshoot emergency earthfault irtesting cablefault maintenance condition'],
     ['guide', 'X', 'Future Smart Marine Technologies', 'Autonomous ships (MASS), wind-assisted propulsion, hybrid power & shore power, fully electric ships & charging, Li-ion batteries, fuel cells & DC grids, SEEMP & energy efficiency', '#059669', 'mass waps hybrid eship liion fuelcell energyeff'],
     ['guide', '9', 'Practical Skills & Career', 'Workshop, handover, surveys, interview', '#7c3aed', 'workshop handover survey interview']
   ].map(g => ({ sec: g[0], key: g[1], name: g[2], sub: g[3], c: g[4], files: g[5].split(' ').map(f => f + '.html') }));
@@ -184,7 +185,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.01.92';
+  const VERSION = '2027.01.93';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -610,6 +611,7 @@
   const MOVED = {
     'navsensors.html': { '': 'gyro', gnss: 'gnss', logsounder: 'speedlog' },
     'radarecdis.html': { '': 'radar', ecdis: 'ecdis', enc: 'ecdis', ecdisops: 'ecdis', ais: 'ais' },
+    'starters.html': { irtest: 'irtesting', reading: 'irtesting' },
     'bridgesys.html': { '': 'autopilot', bnwas: 'bnwas', bam: 'bam', vdr: 'vdr', navlights: 'navlights', lanterns: 'navlights' }
   };
   // single-file bundle router
@@ -620,7 +622,7 @@
       const [f, id] = location.hash.slice(1).split(':');
       if (f === 'index.html' || f === 'whatsnew.html') { history.replaceState(null, '', location.pathname + location.search); route(); return; }
       const mv = MOVED[f];
-      if (mv) { const t = (mv[id] || mv['']); location.replace('#' + t + '.html'); return; }
+      if (mv && (mv[id] || mv[''])) { const t = (mv[id] || mv['']); location.replace('#' + t + '.html'); return; }
       const cfg = REG[f];
       if (f === 'about.html') {
         iv.style.display = 'none'; app.style.display = 'none'; av.style.display = ''; cur = null; window.scrollTo(0, 0);

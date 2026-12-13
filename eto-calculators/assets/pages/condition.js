@@ -134,7 +134,7 @@
         '<b>Motor current signature analysis (MCSA):</b> broken rotor bars show as sidebands at f × (1 ± 2s) around the supply frequency f, where s is the slip.']) +
       TB(['PI (10 min / 1 min)', 'Megger guidance'], [['below 1.0', 'Dangerous'], ['1.0–2.0', 'Questionable'], ['2.0–4.0', 'Good'], ['above 4.0', 'Excellent']]) +
       '<p>A very high PI (above 5) can mean brittle insulation, and a sudden rise of more than 20 % is a warning sign (Megger). Some insulation materials show a PI near 1 even when healthy. Discharge the winding after every test.</p>' +
-      `<p>Test methods and minimum values: ${A('starters.html', 'Motor Starters & Insulation Testing')}, ${A('insulation.html', 'Earthing & Insulation')}.</p>` + NOTE
+      `<p>Test methods and minimum values: ${A('irtesting.html', 'Insulation Resistance Testing')}, ${A('insulation.html', 'Earthing & Insulation')}.</p>` + NOTE
     ],
     ['pdoil', '⚡', 'HV partial discharge & oil analysis', () =>
       H('Partial discharge (PD)') + L([

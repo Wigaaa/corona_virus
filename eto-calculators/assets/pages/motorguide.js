@@ -107,7 +107,7 @@
       `<p>Three-phase cage induction motors drive most of the ship: pumps, fans, compressors, separators, winches, thrusters. They are robust, but bearings, insulation and cooling decide how long they last – and inverter-fed motors add bearing-current problems.</p>` +
       H('Related pages') + L([
         `Calculations – full-load and starting current, slip, torque, overload settings, thermal capacity: ${A('motor.html', 'Motor Calculations')}.`,
-        `Starters and the insulation test method (IEEE 43, PI, trending): ${A('starters.html', 'Motor Starters & Insulation Testing')}.`,
+        `Starters: ${A('starters.html', 'Motor Starters')}; the insulation test method (IEEE 43, PI, trending): ${A('irtesting.html', 'Insulation Resistance Testing')}.`,
         `Drives: ${A('vfd.html', 'VFDs & Drives')}. Vibration and thermography: ${A('condition.html', 'Thermography & Condition Monitoring')}.`]) + NOTE
     ],
     ['rating', '🏷️', 'Ratings & nameplate', () =>
@@ -165,7 +165,7 @@
         ['Running current and voltage balance', 'Supply problems, single-phasing, rotor faults – compare with the nameplate and earlier readings'],
         ['Thermography and vibration', 'Hot connections, blocked cooling, bearing and rotor faults']]) +
       L([
-        `Test voltages, minimum values, PI and temperature correction: ${A('starters.html', 'Motor Starters & Insulation Testing')}.`,
+        `Test voltages, minimum values, PI and temperature correction: ${A('irtesting.html', 'Insulation Resistance Testing')}.`,
         'Isolate and lock out under a permit, prove dead, discharge after IR tests. Disconnect VFDs, soft starters and capacitors before IR testing the motor cable.',
         'A motor that was flooded or long idle: dry it out (heater, low-voltage heating or oven per maker) until IR and PI recover before starting.']) + NOTE
     ],

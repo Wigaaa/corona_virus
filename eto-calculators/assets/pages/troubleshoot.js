@@ -469,7 +469,7 @@
     new MutationObserver(() => document.querySelectorAll('.yw:empty').forEach(ywRender)).observe(document.body, { childList: true, subtree: true });
   }
   const FCSRC = {
-    fmo: [['Motor Starters & Insulation Testing (this handbook)', 'starters.html', 1]],
+    fmo: [['Motor Starters (this handbook)', 'starters.html', 1], ['Insulation Resistance Testing (this handbook)', 'irtesting.html', 1]],
     ftr: [['Schneider Electric – MicroLogic E trip history (Ir, Isd, Ii, Ig, Ap)', 'https://www.productinfo.schneider-electric.com/compactnsmicrologicae/doca0218-compact-ns-micrologic-a-e/English/DOCA0218EN_ComPacT%20NS_MicroLogic%20A-E_0000671377.xml/$/NS_MicA-E_HMI_TN_TripHist_0000677011']],
     fsy: [['DEIF – Auto-synchronisers', 'https://www.deif.com/instruments-and-switchboard-accessories/auto-synchronisers'], ['DEIF – HAS-111DG synchroniser', 'https://www.deif.com/products/has-111dg/'], ['ABB – SPAU 140 C synchro-check relay manual', 'https://library.e.abb.com/public/e2200263575f720cc1257b1300569432/FM_SPAU140C_EN_AAA.pdf']],
     fbv: [['Engineers Edge – Generator field flashing review', 'https://engineersedge.com/motors/generator_field_flashing.htm']]

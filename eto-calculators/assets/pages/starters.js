@@ -42,22 +42,6 @@
     byp: ['Bypass contactor', 'Closes when the motor is up to speed. The frequency is never changed – a soft starter cannot control running speed.'],
     ctl: ['Controller', 'Fires the thyristor gates and usually includes the electronic motor overload. Settings: initial voltage, ramp time, current limit, kick start, soft stop, motor FLC / overload class.'],
     mot: ['Motor', 'Torque at start is reduced – make sure the load can still be accelerated.'] } }); };
-  const FIG4 = () => { const D = ETO.D; return ETO.fig({ id: 'ir', title: 'Insulation resistance test of a motor winding', w: 720, h: 280, minw: 580,
-  svg: D.box(400, 80, 200, 120, 'Motor', 'windings to frame', 'mot') +
-    D.hs('link', `<rect class="blk alt" x="430" y="40" width="140" height="30" rx="6"/>${D.t(500, 60, 'U – V – W linked', 'bs')}`) + D.w('500,70 500,80') +
-    D.hs('cab', `<path class="w" d="M60 55H250"/>${D.t(268, 60, '✂', 'warn')}`) + D.t(150, 45, 'supply cable – disconnected', 'bs') +
-    D.box(40, 90, 170, 60, 'VFD / soft starter', 'PF caps, surge arresters', 'elec', '', 'red') + D.t(125, 170, 'disconnect before testing', 'warn') +
-    D.box(150, 200, 160, 56, 'Insulation tester', 'IEEE 43 DC voltage', 'meg', '', 'grn') +
-    D.hs('line', `<path class="w" style="stroke:#dc2626" d="M310 215H370V30H500V40"/>`) + D.t(376, 120, 'Line', 'bs', 'start') +
-    D.hs('earth', `<path class="w" d="M310 245H600V200"/>`) + D.earth(600, 245) + D.t(470, 262, 'Earth lead to frame', 'bs'),
-  keys: {
-    mot: ['Motor', 'Isolated, locked out, proved dead, and the winding earthed to discharge it before connecting the tester.'],
-    link: ['Phases linked', 'Test all three phases together to frame (or each phase separately as required). Remove the link afterwards.'],
-    cab: ['Supply cable disconnected', 'Testing at the motor terminals separates motor and cable, so a low reading can be traced to one of them.'],
-    elec: ['Electronics disconnected', 'Soft starters, VFDs, PF capacitors, surge arresters, heater and thermistor circuits not under test – the DC test voltage can damage them or falsify the reading.'],
-    meg: ['Insulation tester', 'Test voltage from IEEE 43-2013 Table 1 (e.g. 500 V DC for windings below 1000 V). Record the 1-minute value and temperature.'],
-    line: ['Line lead', 'To the linked winding terminals.'],
-    earth: ['Earth lead', 'To the motor frame. After the test, discharge the winding to earth.'] } }); };
   const FIG = () => { const D = ETO.D; return ETO.fig({ id: 'dol', title: 'DOL starter – power and control circuit', w: 780, h: 340, minw: 620,
   svg: D.t(80, 22, 'L1  L2  L3', 'lb') + [58, 80, 102].map(x => D.w(`${x},30 ${x},60`) + D.w(`${x},100 ${x},130`) + D.w(`${x},170 ${x},200`) + D.w(`${x},240 ${x},282`)).join('') +
     D.box(22, 60, 116, 40, 'Breaker / fuses', '', 'mcb') + D.box(22, 130, 116, 40, 'KM contactor', '', 'km') + D.box(22, 200, 116, 40, 'Overload', '95-96', 'ol') +
@@ -179,12 +163,12 @@
   const S = [
     ['overview', '🔌', 'Overview', () =>
       `<p>Most motors on board are three-phase squirrel-cage induction motors. The <b>starter</b> connects the motor to the supply, limits (where needed) the starting current and torque, protects the motor against overload and phase loss, and provides the control functions – start, stop, interlocks, remote / emergency stop. Low-voltage starters and their contactors and overload relays are covered by <b>IEC 60947-4-1</b>; semiconductor motor controllers and soft starters by <b>IEC 60947-4-2</b>.</p>` +
-      `<p>The <b>insulation resistance (megger) test</b> is the most common preventive test of the motor winding and its cable. For rotating machines, <b>IEEE 43-2013</b> gives the recommended test voltages, the minimum insulation resistance and polarization index (PI) values and the temperature correction to 40 °C.</p>` +
+      `<p>Insulation testing of the motor and its cable (IEEE 43 method, minimum values, PI and trending) has its own guide: ${A('irtesting.html', 'Insulation Resistance Testing')}.</p>` +
       H('What this guide covers') + L([
         'Starting methods: <b>DOL, star-delta, auto-transformer, soft starter</b> – and when a VFD is used instead. Two-speed starters (separate windings and Dahlander).',
         'Control circuits: start / stop latch, reversing starter, interlocks, local / remote, emergency stop, undervoltage release.',
         'Motor protection circuit breakers (MPCB); contactor utilisation categories (<b>AC-3 / AC-4</b>), overload relay <b>trip classes</b> and <b>type 1 / type 2 coordination</b> (IEC 60947-4-1).',
-        'Insulation testing of motors to IEEE 43-2013: method, minimum values, PI, temperature correction and trending.']) +
+        'Maintenance and troubleshooting of starters.']) +
       `<p>Calculations (FLC, starting current, star-delta, cable size for motors) are on ${A('motor.html', 'Motors calculator')}. Insulation calculations (correction to 40 °C, PI / DAR, IT-system earth faults) are on ${A('insulation.html', 'Earthing &amp; Insulation')}. How to use the tester itself: ${A('instruments.html', 'ETO Instruments (megger)')}. Variable-speed drives: ${A('vfd.html', 'VFDs & Drives')}.</p>` + NOTE
     ],
     ['methods', '⚖️', 'Starting methods compared', () =>
@@ -313,54 +297,6 @@
         'Type 2 is the usual choice for essential services where quick return to service matters – confirm the requirement with the specification / class.']) +
       `<p>Motor protection settings and FLC: ${A('motor.html', 'Motors calculator')}.</p>` + NOTE
     ],
-    ['irtest', '🧪', 'Insulation testing method (IEEE 43)', () =>
-      `<p><b>IEEE 43-2013</b> (Recommended Practice for Testing Insulation Resistance of Electric Machinery) applies to the windings of rotating machines. The tester itself and its safe use are described on ${A('instruments.html', 'ETO Instruments (megger)')}.</p>` +
-      H('Recommended DC test voltage (IEEE 43-2013, Table 1)') + TB(['Winding rated voltage (V)', 'Insulation resistance test direct voltage (V)'], [
-        ['Less than 1000', '500'],
-        ['1000 – 2500', '500 – 1000'],
-        ['2501 – 5000', '1000 – 2500'],
-        ['5001 – 12 000', '2500 – 5000'],
-        ['Greater than 12 000', '5000 – 10 000']]) +
-      `<p>Rated voltage is the line-to-line voltage for three-phase machines. Test voltages for cables, switchboards and control circuits are not in IEEE 43 – use the maker’s / class requirements (see the Earthing &amp; Insulation page).</p>` +
-      FIG4() + H('Procedure') + L([
-        'Isolate, lock out and tag; prove dead; <b>earth the winding</b> to discharge any stored charge before connecting the tester.',
-        '<b>Disconnect electronics</b>: soft starters, VFDs, capacitors (PF correction), surge arresters, space-heater and thermistor circuits that are not to be tested, and anything the maker says must be removed.',
-        'Preferably test at the motor terminals with the supply cable disconnected, so a low reading can be traced to the motor or to the cable.',
-        'Apply the DC test voltage between the winding (all phases together, or each phase with the others earthed) and the frame.',
-        'Read the insulation resistance at <b>1 minute (IR1)</b> and at <b>10 minutes (IR10)</b>; PI = IR10 / IR1 (IEEE 43).',
-        'After the test, <b>earth the winding</b> and keep it earthed long enough for the absorbed charge to dissipate – for large windings this takes longer than the test itself. Many testers discharge automatically: wait until the display shows the voltage is gone.',
-        'Restore all connections and electronics and record the results.']) +
-      H('Temperature correction') + L([
-        'Insulation resistance falls strongly as winding temperature rises. IEEE 43-2013 refers the 1-minute value to a <b>common base temperature of 40 °C</b> before comparing it with the minimum value or with previous tests.',
-        'IEEE 43 prefers correction based on the insulation’s own measured temperature behaviour; the rule that IR roughly halves for every 10 °C rise is a widely used approximation – <i>common practice – confirm with maker</i>.',
-        'PI is a ratio of two readings at the same temperature and is less sensitive to temperature – but avoid testing while the winding is cooling or heating quickly.']) +
-      `<p>Correction to 40 °C and PI calculation: ${A('insulation.html', 'Earthing &amp; Insulation')}.</p>` + NOTE
-    ],
-    ['reading', '📈', 'Reading & trending results', () =>
-      H('Recommended minimum values (IEEE 43-2013)') + TB(['Test / winding', 'Recommended minimum (IEEE 43-2013)'], [
-        ['IR1 at 40 °C – most windings made before about 1970, all field windings, others not listed below', 'kV + 1 MΩ (kV = rated line-to-line voltage in kV)'],
-        ['IR1 at 40 °C – most DC armature and AC windings built after about 1970 (form-wound coils)', '100 MΩ'],
-        ['IR1 at 40 °C – most machines with random-wound stator coils and form-wound coils rated below 1 kV', '5 MΩ'],
-        ['PI – thermal class A (105)', '1.5'],
-        ['PI – thermal class B (130)', '2.0'],
-        ['PI – thermal class F (155)', '2.0'],
-        ['PI – thermal class H (180)', '2.0']]) +
-      L([
-        'IEEE 43 notes that if IR1 (corrected to 40 °C) is above <b>5000 MΩ</b>, the PI may not indicate insulation condition and may be disregarded.',
-        'These are minimum values for deciding whether a winding is fit for an over-voltage test or for operation. A value just above the minimum is not “good” – compare with the history of the same machine.',
-        'Most shipboard LV motors (440 V / 690 V, random-wound) fall in the 5 MΩ line – but the maker or class may specify a different acceptance value; theirs governs.']) +
-      H('Interpreting a test') + TB(['Observation', 'Possible meaning'], [
-        ['IR high and rising during the 10 min test, PI above the minimum', 'Clean, dry insulation'],
-        ['IR low, little rise with time, PI low', 'Moisture or contamination (oil, salt, carbon dust) – clean and dry, then retest'],
-        ['IR low on one phase only', 'Local damage in that phase or its connection / cable – test phases separately'],
-        ['IR low with cable connected, normal at motor terminals', 'Cable or terminal box insulation fault'],
-        ['Reading unstable or falling during the test', 'Possible surface leakage, tracking or a weak spot – investigate before energising'],
-        ['Large drop compared with previous tests at the same conditions', 'Deterioration – investigate even if above the minimum']]) +
-      H('Trending and recording') + L([
-        'Record for every test: date, machine and circuit, <b>test voltage</b>, <b>IR at 1 min</b> and <b>10 min</b>, PI, <b>winding temperature</b>, <b>ambient temperature and humidity</b>, whether the cable was connected, the tester used and who tested.',
-        'Correct IR to 40 °C before plotting the trend; a steady downward trend is more important than one value.',
-        'Test under similar conditions each time (temperature, humidity, same configuration) so the readings are comparable.']) + NOTE
-    ],
     ['eto', '🎓', 'What the ETO should know', () =>
       L([
         'The starting method of each major motor and why it was chosen – especially the largest consumers and their effect on the switchboard voltage.',
@@ -371,9 +307,8 @@
         'Overload relay <b>trip class</b>, setting at motor nameplate FLC (FLC / √3 when in the delta phase circuit), reset mode and phase-loss function.',
         'Type 1 / type 2 coordination – use the maker’s coordination tables when replacing fuses, breakers, contactors or overloads.',
         'Which motors restart automatically after a blackout and the PMS sequential restart order.',
-        'IEEE 43 test voltages, the 40 °C base, minimum IR and PI values, and the need for trending.',
-        'Always disconnect electronics before megger tests and discharge the winding afterwards.']) +
-      `<p>See also ${A('motor.html', 'Motors calculator')}, ${A('insulation.html', 'Earthing &amp; Insulation')}, ${A('instruments.html', 'ETO Instruments (megger)')} and ${A('vfd.html', 'VFDs & Drives')}.</p>` + NOTE
+        'Always disconnect soft starters, VFDs and other electronics before a megger test – see ' + A('irtesting.html', 'Insulation Resistance Testing') + '.']) +
+      `<p>See also ${A('motor.html', 'Motors calculator')}, ${A('irtesting.html', 'Insulation Resistance Testing')}, ${A('insulation.html', 'Earthing &amp; Insulation')}, ${A('instruments.html', 'ETO Instruments (megger)')} and ${A('vfd.html', 'VFDs & Drives')}.</p>` + NOTE
     ],
     ['maint', '🛠️', 'Maintenance & testing', () =>
       TB(['Interval (common practice – confirm with maker / PMS / class)', 'Task'], [
@@ -382,7 +317,7 @@
         ['Periodically (planned maintenance)', 'Inspect contactors: contact wear, coil condition, arc chutes, mechanical interlock; tighten terminals (thermographic survey where available)'],
         ['Periodically (planned maintenance)', 'Check overload relay setting against motor FLC and trip class; test the relay with its test button or a current injection set'],
         ['Periodically (planned maintenance)', 'Soft starters: clean heatsink and fans, check bypass contactor, read the fault / event log, back up the parameters'],
-        ['Periodically and after any wetting / overhaul', 'Insulation resistance test of motor and cable to IEEE 43; record and trend'],
+        ['Periodically and after any wetting / overhaul', 'Insulation resistance test of motor and cable; record and trend (see the Insulation Resistance Testing guide)'],
         ['After a motor trip or burnt-out motor', 'Find the cause before restart: overload setting, phase loss, mechanical load, insulation test'],
         ['After replacing a starter component', 'Confirm category rating and coordination with maker’s tables; function test of control and protection']]) +
       L([
@@ -401,22 +336,21 @@
         ['Soft starter trips on excessive start time or current limit', 'Current limit too low, initial voltage too low, load torque too high', 'Review settings with maker’s manual; check load and valves'],
         ['Soft starter thyristor / power fault', 'Shorted or open SCR, megger applied without disconnecting, supply transient', 'Follow maker’s fault code procedure; test power section as per maker'],
         ['Contactor contacts welded', 'Short-circuit (type 2 accepts light welding), inching / plugging beyond AC-3 rating, undersized contactor', 'Replace contacts / contactor; check category and coordination'],
-        ['Low insulation resistance on a motor', 'Moisture (heater off, wash-down, condensation), contamination, damaged winding or cable', 'Test motor and cable separately; clean and dry; retest and compare with IEEE 43 minimum and history'],
+        ['Low insulation resistance on a motor', 'Moisture (heater off, wash-down, condensation), contamination, damaged winding or cable', 'Test motor and cable separately; clean and dry; retest and compare with the IEEE 43 minimum and the history (Insulation Resistance Testing guide)'],
         ['Motor does not restart after blackout', 'Latched control (by design), not in sequential-restart list, restart permissive missing', 'Check drawing and PMS restart list before changing anything']]) + NOTE
     ],
     ['refs', '📚', 'References', () =>
       TB(['Document', 'What this guide uses it for'], [
-        ['IEEE 43-2013 – Recommended Practice for Testing Insulation Resistance of Electric Machinery', 'Test voltages, 1-min and 10-min readings, PI, minimum IR and PI values, correction to 40 °C'],
         ['IEC 60947-4-1 – Low-voltage switchgear and controlgear: contactors and motor-starters (electromechanical)', 'Utilisation categories AC-1 to AC-4, overload relay trip classes and limits, phase-loss sensitivity, type 1 / type 2 coordination'],
         ['IEC 60947-4-2 – Low-voltage switchgear and controlgear: semiconductor motor controllers and starters (AC)', 'Soft starters, utilisation categories AC-53a and AC-53b'],
-        ['IEC 60034-1 – Rotating electrical machines: rating and performance', 'Motor rating and thermal classes referred to by the PI values']]) +
+        ['IEC 60034-1 – Rotating electrical machines: rating and performance', 'Motor rating']]) +
       `<p>Class rules (of the vessel’s classification society), SOLAS and the makers’ manuals give the requirements for automatic restart, emergency stops, voltage dip limits and acceptance values for each vessel.</p>` + NOTE
     ]
   ];
   ETO.page({
-    title: 'Motor Starters & Insulation Testing (Guide)', icon: '🔌', accent: '#16a34a',
-    subtitle: 'What the ETO should know about motor starters and insulation testing – DOL, star-delta, auto-transformer and soft starters, control circuits and interlocks, contactor categories, overload trip classes, coordination, IEEE 43 megger testing, trending and troubleshooting.',
-    refs: ['IEEE 43-2013', 'IEC 60947-4-1', 'IEC 60947-4-2', 'IEC 60034-1'],
+    title: 'Motor Starters (Guide)', icon: '🔌', accent: '#16a34a',
+    subtitle: 'What the ETO should know about motor starters – DOL, star-delta, auto-transformer and soft starters, reversing and two-speed starters, control circuits and interlocks, MPCBs, contactor categories, overload trip classes, coordination, maintenance and troubleshooting.',
+    refs: ['IEC 60947-4-1', 'IEC 60947-4-2', 'IEC 60034-1'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });
 })();
