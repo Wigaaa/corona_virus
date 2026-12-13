@@ -77,6 +77,56 @@
     start: ['Start push-button (NO)', 'Momentary – energises the coil. Released, the circuit is held by the auxiliary contact.'],
     aux: ['Auxiliary contact KM 13-14 (seal-in)', 'Closes with the contactor and bypasses the Start button, so the motor keeps running after the button is released. Also gives undervoltage release: on a voltage loss the coil drops and the motor does not restart by itself.'],
     coil: ['Contactor coil KM', 'Energised through OL, Stop and Start / seal-in in series. Coil voltage is marked on the coil.'] } }); };
+  // ---------- Figure: reversing DOL starter ----------
+  // contactor main contact (semicircle = contactor function), drawn closed / open by the step player
+  const KC = (x, y1, y2, k, b, p) => { const m = (y1 + y2) / 2; return `<polyline class="w" data-p="${p}" points="${x},${y1} ${x},${m - 9}"/><polyline class="w" data-p="${p}" points="${x},${m + 9} ${x},${y2}"/>` +
+    ETO.D.hs(k, `<g class="brk op" data-b="${b}"><rect class="hit" x="${x - 12}" y="${m - 14}" width="26" height="28"/><path class="bx" d="M${x} ${m - 9}a4 4 0 0 0 0 -8"/><line class="bc" data-p="${p}" x1="${x}" y1="${m + 9}" x2="${x}" y2="${m - 9}"/><line class="bo" x1="${x}" y1="${m + 9}" x2="${x - 11}" y2="${m - 6}"/></g>`); };
+  const FIGR = () => { const D = ETO.D;
+    const pw = D.t(60, 22, 'L1', 'lb') + D.t(90, 22, 'L2', 'lb') + D.t(120, 22, 'L3', 'lb') +
+      D.w('60,30 60,100', 'sup') + D.w('90,30 90,100', 'sup') + D.w('120,30 120,100', 'sup') +
+      D.w('60,50 170,50 170,100', 'sup') + D.w('90,62 200,62 200,100', 'sup') + D.w('120,74 230,74 230,100', 'sup') + D.dot(60, 50) + D.dot(90, 62) + D.dot(120, 74) +
+      KC(60, 100, 150, 'k1', 'k1', 'f') + KC(90, 100, 150, 'k1', 'k1', 'f') + KC(120, 100, 150, 'k1', 'k1', 'f') +
+      KC(170, 100, 150, 'k2', 'k2', 'r') + KC(200, 100, 150, 'k2', 'k2', 'r') + KC(230, 100, 150, 'k2', 'k2', 'r') +
+      D.t(40, 130, 'K1', 'lb', 'end') + D.t(246, 130, 'K2', 'lb', 'start') +
+      D.w('60,150 60,200', 'f') + D.w('90,150 90,200', 'f') + D.w('120,150 120,200', 'f') +
+      D.w('230,150 230,170 60,170', 'r') + D.w('200,150 200,182 90,182', 'r') + D.w('170,150 170,194 120,194', 'r') + D.dot(60, 170) + D.dot(90, 182) + D.dot(120, 194) +
+      D.w('60,200 60,214', 'mot') + D.w('90,200 90,214', 'mot') + D.w('120,200 120,214', 'mot') +
+      D.box(40, 214, 100, 36, 'Overload', '', 'ol', 'mot') +
+      D.w('60,250 60,272 78,290', 'mot') + D.w('90,250 90,284', 'mot') + D.w('120,250 120,272 102,290', 'mot') +
+      D.mot(90, 300, '', 'mot', 'mot') + D.t(116, 305, 'M 3~', 'lb', 'start');
+    const ct = D.t(320, 32, 'Control circuit', 'zn', 'start') + `<line class="bus" x1="320" y1="50" x2="320" y2="320"/><line class="bus" x1="760" y1="50" x2="760" y2="320"/>` +
+      D.w('320,110 344,110', 'c0') + D.ct(350, 110, 'olc', 'OL', true) + D.w('356,110 404,110', 'c0') + D.ct(410, 110, 'stop', 'Stop', true, true) + D.w('416,110 450,110', 'c0') +
+      D.dot(450, 110) + D.w('450,110 484,110', 'c1') + D.ct(490, 110, 'fwd', 'Fwd', false, true) + D.w('496,110 574,110', 'c1') + D.dot(530, 110) +
+      D.ct(580, 110, 'il1', 'K2 NC', true) + D.w('586,110 630,110', 'c1') +
+      D.hs('c1', `<rect class="sym" data-p="c1" x="630" y="94" width="44" height="32" rx="4"/>` + D.t(652, 115, 'K1', 'sy')) + D.w('674,110 760,110', 'c1') +
+      D.w('450,170 484,170', 'c1') + D.ct(490, 170, 's1', 'K1 NO', false) + D.w('496,170 530,170 530,110', 'c1') + D.dot(450, 170) +
+      D.w('450,110 450,240', 'c0') + D.w('450,240 484,240', 'c2') + D.ct(490, 240, 'rev', 'Rev', false, true) + D.w('496,240 574,240', 'c2') + D.dot(530, 240) + D.dot(450, 240) +
+      D.ct(580, 240, 'il2', 'K1 NC', true) + D.w('586,240 630,240', 'c2') +
+      D.hs('c2', `<rect class="sym" data-p="c2" x="630" y="224" width="44" height="32" rx="4"/>` + D.t(652, 245, 'K2', 'sy')) + D.w('674,240 760,240', 'c2') +
+      D.w('450,240 450,300 484,300', 'c2') + D.ct(490, 300, 's2', 'K2 NO', false) + D.w('496,300 530,300 530,240', 'c2') +
+      D.hs('mi', `<rect class="hit" x="680" y="126" width="40" height="98"/><path class="w" stroke-dasharray="4 4" d="M686 118H700V232H686"/>`) + D.t(708, 180, 'mech.', 'bs', 'start') + D.t(708, 194, 'interlock', 'bs', 'start');
+    return ETO.fig({ id: 'rev', title: 'Reversing DOL starter – power and control circuit', w: 800, h: 340, minw: 640, svg: pw + ct,
+      steps: [
+        { t: 'Off', d: 'Both contactors open. The supply is present up to K1 and K2.', live: ['sup'], open: ['k1', 'k2'] },
+        { t: 'Forward start', d: 'Fwd pressed: the K1 coil is energised through OL, Stop, Fwd and the K2 NC contact. K1 closes, its NO contact latches the coil, and its NC contact opens the K2 coil path.', live: ['sup', 'f', 'mot', 'c0', 'c1'], open: ['k2'] },
+        { t: 'Rev pressed while running forward', d: 'Nothing happens: the open K1 NC contact blocks the K2 coil, and the mechanical interlock blocks K2 as well. Both closed together would short-circuit two phases.', live: ['sup', 'f', 'mot', 'c0', 'c1'], open: ['k2'] },
+        { t: 'Stop', d: 'Stop opens the coil circuit; K1 drops out and the latch is lost. Let the motor slow down or stop before reversing, unless the starter is rated for plugging.', live: ['sup'], open: ['k1', 'k2'] },
+        { t: 'Reverse start', d: 'Rev pressed: K2 closes and latches through its own NO contact. K2 feeds the motor with L1 and L3 swapped, so the rotating field and the motor turn the other way.', live: ['sup', 'r', 'mot', 'c0', 'c2'], open: ['k1'] }],
+      keys: {
+        k1: ['K1 – forward contactor', 'Connects L1-L2-L3 to the motor in the normal order. The semicircle on the fixed contact is the IEC contactor symbol.'],
+        k2: ['K2 – reverse contactor', 'Fed with L1 and L3 swapped (L2 stays). Swapping any two phases reverses the direction of rotation.'],
+        ol: ['Overload relay', 'One overload relay after the two contactors protects the motor in both directions. Its NC contact (95-96) is in the common part of the control circuit.'],
+        mot: ['Motor', 'Three-phase squirrel-cage motor. Crossing lines without a dot are not connected.'],
+        olc: ['Overload contact (NC, 95-96)', 'Opens on overload and drops whichever contactor is closed.'],
+        stop: ['Stop push-button (NC)', 'Common to both directions.'],
+        fwd: ['Forward push-button (NO)', 'Energises K1 – only if K2 is open.'],
+        rev: ['Reverse push-button (NO)', 'Energises K2 – only if K1 is open.'],
+        s1: ['K1 NO auxiliary contact (latch)', 'Keeps K1 energised after Fwd is released.'],
+        s2: ['K2 NO auxiliary contact (latch)', 'Keeps K2 energised after Rev is released.'],
+        il1: ['K2 NC contact – electrical interlock', 'In the K1 coil path: K1 cannot be energised while K2 is closed.'],
+        il2: ['K1 NC contact – electrical interlock', 'In the K2 coil path: K2 cannot be energised while K1 is closed.'],
+        mi: ['Mechanical interlock', 'A mechanical link between K1 and K2 so both cannot close at the same moment – used together with the electrical interlock. Makers supply both on reversing contactor combinations.'],
+        c1: ['K1 coil', 'Forward contactor coil.'], c2: ['K2 coil', 'Reverse contactor coil.'] } }); };
   const NOTE = '<p>General guidance only. The maker’s starter / soft-starter / motor documentation, the vessel’s approved drawings, class rules and the standards named on this page always govern. Values labelled “common practice” must be confirmed with the maker / class.</p>';
 
   const S = [
@@ -85,7 +135,7 @@
       `<p>The <b>insulation resistance (megger) test</b> is the most common preventive test of the motor winding and its cable. For rotating machines, <b>IEEE 43-2013</b> gives the recommended test voltages, the minimum insulation resistance and polarization index (PI) values and the temperature correction to 40 °C.</p>` +
       H('What this guide covers') + L([
         'Starting methods: <b>DOL, star-delta, auto-transformer, soft starter</b> – and when a VFD is used instead.',
-        'Control circuits: start / stop latch, interlocks, local / remote, emergency stop, undervoltage release.',
+        'Control circuits: start / stop latch, reversing starter, interlocks, local / remote, emergency stop, undervoltage release.',
         'Contactor utilisation categories (<b>AC-3 / AC-4</b>), overload relay <b>trip classes</b> and <b>type 1 / type 2 coordination</b> (IEC 60947-4-1).',
         'Insulation testing of motors to IEEE 43-2013: method, minimum values, PI, temperature correction and trending.']) +
       `<p>Calculations (FLC, starting current, star-delta, cable size for motors) are on ${A('motor.html', 'Motors calculator')}. Insulation calculations (correction to 40 °C, PI / DAR, IT-system earth faults) are on ${A('insulation.html', 'Earthing &amp; Insulation')}. How to use the tester itself: ${A('instruments.html', 'ETO Instruments (megger)')}. Variable-speed drives: ${A('vfd.html', 'VFDs & Drives')}.</p>` + NOTE
@@ -157,6 +207,11 @@
         'A contactor drops out when the control voltage falls – it acts as an <b>undervoltage release</b>. A maintained (two-wire) control switch instead of a latch makes the motor restart when voltage returns.',
         'Some essential consumers (e.g. steering gear, and others defined by SOLAS / class rules) must restart automatically after power is restored; the PMS often <b>restarts essential motors sequentially</b> after a blackout so the generators are not overloaded. Check the approved sequential-restart list.',
         'Breakers with an <b>undervoltage (UV) coil</b> open when the voltage disappears and cannot be closed until voltage is present.']) +
+      H('Reversing starter') + FIGR() + L([
+        'Two contactors: K1 forward and K2 reverse. K2 swaps two of the phases, which reverses the rotating field.',
+        'The two must never close together – that is a phase-to-phase short circuit. Use both an <b>electrical interlock</b> (each contactor’s NC contact in the other’s coil circuit) and a <b>mechanical interlock</b>; makers supply reversing contactor combinations with both.',
+        'Normally stop before reversing. Reversing a running motor (plugging) and frequent inching are a heavier duty – utilisation category <b>AC-4</b> in IEC 60947-4-1 – and the contactors must be rated for it.',
+        'On board: winches, capstans, cranes, hatch covers, davits and fan dampers often use reversing starters, many with limit switches in each direction.']) +
       H('Interlocks') + L([
         '<b>Electrical interlock</b>: an NC auxiliary contact of one contactor in the coil circuit of the other (reversing, star-delta).',
         '<b>Mechanical interlock</b>: a mechanical link between two contactors that physically prevents both closing – used together with the electrical interlock.',
