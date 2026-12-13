@@ -94,6 +94,24 @@
         sdf: ['Diffuse sensor', 'Light operate: output on when light is received. Dark operate: output on when no light is received. Selectable on many sensors.'],
         tg3: ['Target', 'A dark or matt target reflects less light and is detected at a shorter distance.'] } }); };
 
+  // ---------- Figure 5: incremental encoder quadrature ----------
+  const FIG5 = () => { const D = ETO.D;
+    const wave = (y, edges, x0, x1) => { const pts = [[x0, 0]]; let h = 0; edges.forEach(x => { pts.push([x, h]); h = 1 - h; pts.push([x, h]); }); pts.push([x1, h]);
+      return `<polyline class="w" points="${pts.map(([x, v]) => `${x},${v ? y - 24 : y}`).join(' ')}"/>`; };
+    const seq = (a, n) => Array.from({ length: n }, (_, i) => a + 40 * i);
+    const rows = [['ra', 'A', 90], ['rb', 'B', 150], ['rz', 'Z', 210]];
+    let s = D.t(260, 22, 'Forward – A leads B', 'zn') + D.t(570, 22, 'Reverse – B leads A', 'zn') +
+      `<line x1="420" y1="34" x2="420" y2="222" stroke="var(--line-2)" stroke-dasharray="6 5"/>` +
+      `<path class="tl" d="M140 40v8M160 40v8M140 44H160"/>` + D.t(176, 48, '90°', 'bs', 'start');
+    const ed = { ra: [seq(140, 7), seq(480, 6)], rb: [seq(160, 6), seq(460, 6)], rz: [[290, 300], [590, 600]] };
+    rows.forEach(([k, n, y]) => { s += D.hs(k, `<rect class="hit" x="0" y="${y - 34}" width="710" height="52"/>` + D.t(40, y - 6, n, 'lb') + wave(y, ed[k][0], 70, 400) + wave(y, ed[k][1], 440, 700)); });
+    s += D.t(295, 232, 'once per revolution', 'bs');
+    return ETO.fig({ id: 'quad', title: 'Incremental encoder – A / B channels in quadrature and the Z (index) pulse', w: 720, h: 244, minw: 560, svg: s,
+      keys: {
+        ra: ['Channel A', 'A square wave – one pulse per line (step) of the encoder disc. Counting the edges gives the distance turned.'],
+        rb: ['Channel B', 'The same wave shifted by 90°. Whether A or B changes first tells the counter which way the shaft turns.'],
+        rz: ['Channel Z (index)', 'One pulse per revolution – a reference mark used when the machine is homed.'] } }); };
+
   const SRC = [
     ['Siemens – STEP 2000 self-study courses (E&amp;M distributor page; includes the course “Basics of Sensors”, the source of the limit-switch terms, correction factors and wiring basics on this page)', 'https://www.eandm.com/Products/Content/Siemens/Training/Siemens_Courses.aspx'],
     ['Pepperl+Fuchs – Sensing range of inductive sensors (standard target, assured sensing distance to IEC 60947-5-2)', 'https://www.pepperl-fuchs.com/en/gp28808'],
@@ -112,6 +130,11 @@
     ['IEC 60947-5-1 preview (Annex K: control switches with direct opening action)', 'https://webstore.ansi.org/preview-pages/IEC/preview_iec60947-5-1%7Bed3.1%7Db.pdf'],
     ['ifm – Capacitive sensors: technology', 'https://www.ifm.com/no/en/shared/technologies/kapazitiv/technologie-kapazitiv'],
     ['ifm – Photoelectric sensors: operating principles and terms', 'https://www.ifm.com/no/en/shared/technologies/magic-cube/photoelectric-sensors'],
+    ['Oriental Motor – Incremental vs absolute encoders', 'https://blog.orientalmotor.com/incremental-encoders-vs-absolute-encoders'],
+    ['Dynapar – Incremental and absolute encoders (white paper)', 'https://www.dynapar.com/hs-fs/file-285198286-pdf/white_papers/New_incremental_absolute_7_29_13.pdf?hsLang=en'],
+    ['Arrow – Hall effect sensor vs reed switch', 'https://www.arrow.com/research-and-events/articles/hall-effect-sensor-vs-reed-switch'],
+    ['KJ Magnetics – Reed switches and Hall effect sensors', 'https://www.kjmagnetics.com/blog/reed-switches-and-hall-effect-sensors'],
+    ['Control.com – Encoders vs resolvers: applications and characteristics', 'https://control.com/technical-articles/encoders-vs-resolvers-applications-and-characteristics/'],
     ['TDK – Ultrasonic sensors FAQ: temperature and the speed of sound', 'https://product.tdk.com/en/contact/faq/sensor-0041.html']];
 
   const S = [
@@ -123,6 +146,7 @@
         '<b>Wiring</b>: PNP and NPN outputs, 2-wire and 3-wire sensors, wire colours and PLC input types.',
         '<b>NAMUR sensors</b> for hazardous areas with isolating switch amplifiers.',
         '<b>Capacitive, ultrasonic and photoelectric</b> sensors – what affects them.',
+        '<b>Magnetic sensors and encoders</b>: reed switches, Hall-effect sensors, incremental and absolute encoders, resolvers.',
         '<b>Fault-finding</b> and what the ETO should know.']) +
       `<p>Related: ${A('iasplc.html', 'IAS, PLC &amp; Alarms')} (input cards), ${A('mesensors.html', 'Engine Sensors &amp; Instrumentation')} (pressure, temperature, speed pick-ups), ${A('valves.html', 'Remote Control Valve Systems')} (valve position feedback), ${A('hazardous.html', 'Hazardous Areas &amp; Ex Equipment')}, ${A('indcomms.html', 'Industrial Communications')} (IO-Link) and the limit-switch symbols in ${A('drawings.html', 'Electrical Drawings &amp; Symbols')}.</p>` + NOTE
     ],
@@ -210,6 +234,19 @@
         'At sea, salt, oil mist and condensation on lenses and reflectors are the usual cause of trouble. Clean, then check the stability or margin LED if fitted.',
         'Line the units up using the LED, then fix the brackets firmly – vibration slowly moves them off the beam.']) + NOTE
     ],
+    ['magnetic', '🧭', 'Magnetic sensors & encoders', () =>
+      TB(['Sensor', 'How it works', 'What to know'], [
+        ['Reed switch', 'Two magnetic contact blades sealed in a glass tube, pulled together (or apart) by a magnet', 'Needs no supply – a 2-wire switch. Small contacts: limited current, and inductive loads (coils) need a diode or RC suppressor or the contacts wear quickly. Follow the maker’s diagram for where the magnet must pass'],
+        ['Hall-effect sensor', 'A semiconductor chip whose output changes in a magnetic field', 'Needs a supply (usually 3-wire, like a proximity sensor). No contacts, so no bounce or wear. Its output stage switches only a small current – check the data sheet'],
+        ['Incremental encoder', 'A disc with lines gives pulses on two channels, A and B, 90° apart; Z gives one pulse per revolution', 'Gives distance and direction, not absolute position: after a power loss the position is lost and the machine must be homed'],
+        ['Absolute encoder', 'Gives a unique code for every shaft position', 'Keeps its position through a power cut, so the machine can carry on without homing. Multi-turn types count revolutions as well – some use a battery for this'],
+        ['Resolver', 'A rotating transformer: a rotor coil and two stator windings 90° apart give sine and cosine signals', 'No electronics in the sensor, so it stands heat, dust and vibration well; needs a converter. Swapped sine wires reverse the direction it reports']]) +
+      FIG5() +
+      L([
+        'A magnet on a moving part – a piston, a float, a door – with a reed switch or Hall sensor outside is a common way to detect position through a non-magnetic wall.',
+        'An encoder that counts the wrong way has A and B swapped (or the direction set wrongly in the counter) – it follows from how the direction is decoded.',
+        'Encoders and resolvers are found on cranes, winches, jacking systems and thruster steering feedback – see ' + A('craneguide.html', 'Cranes') + ' and ' + A('thrusterazimuth.html', 'Azimuth Thrusters') + '. Engine speed pick-ups and crank-angle sensors are in ' + A('mesensors.html', 'Engine Sensors &amp; Instrumentation') + '.']) + NOTE
+    ],
     ['faults', '🔍', 'Fault-finding', () =>
       TB(['Symptom', 'Check'], [
         ['Input never comes on', 'Supply between BN and BU at the sensor; target within the assured distance and of the right metal; sensor LED; PNP / NPN and input type match; wire break'],
@@ -233,6 +270,7 @@
         'How a NAMUR sensor and its isolating amplifier work, and that intrinsic safety depends on the whole loop.',
         'Positive-opening limit switches for safety functions, and the limit-switch travel terms.',
         'What affects capacitive, ultrasonic and photoelectric sensors: medium, blind zone, temperature, dirt and alignment.',
+        'That an incremental encoder loses its position on power loss and an absolute one does not, and how A and B give the direction.',
         'To keep a spares list with the full type of each sensor, not just the size.']) + NOTE
     ],
     ['sources', '📚', 'Sources & further reading', () =>
@@ -241,7 +279,7 @@
   ];
   ETO.page({
     title: 'Position & Proximity Sensors (Guide)', icon: '📡', accent: '#0f766e',
-    subtitle: 'Limit switches, inductive proximity sensors with sensing distance and mounting, PNP / NPN and 2-wire wiring to PLC inputs, NAMUR sensors in hazardous areas, capacitive, ultrasonic and photoelectric sensors, and fault-finding.',
+    subtitle: 'Limit switches, inductive proximity sensors with sensing distance and mounting, PNP / NPN and 2-wire wiring to PLC inputs, NAMUR sensors in hazardous areas, capacitive, ultrasonic and photoelectric sensors, magnetic sensors and encoders, and fault-finding.',
     refs: ['IEC 60947-5-1', 'IEC 60947-5-2', 'IEC 60947-5-6', 'IEC 61131-2'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

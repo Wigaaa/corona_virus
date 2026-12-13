@@ -126,7 +126,7 @@
         'Check the range on the transmitter label against the alarm system scaling – a 0–10 bar transmitter scaled as 0–16 bar gives wrong values and wrong alarms.',
         'Pressure sensors on engines sit on vibrating pipework: use the snubbers / damping and flexible hoses fitted by the maker, and support the cable.',
         'Use test valves / test cocks to raise or lower the pressure at the sensor during tests.']) + GP +
-      L(['Calculators: ' + A('signals.html', 'Signals & Loops') + ' scales 4–20 mA and checks loop voltage budgets.']) + NOTE
+      L(['Calculators: ' + A('signals.html', 'Signals & Loops') + ' scales 4–20 mA and checks loop voltage budgets. Level and flow methods in detail: ' + A('levelflow.html', 'Level & Flow Measurement') + '.']) + NOTE
     ],
     ['speed', '⚙️', 'Speed & position', () =>
       F4() +
