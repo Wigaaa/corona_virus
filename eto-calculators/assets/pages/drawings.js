@@ -319,7 +319,12 @@
         'US coils are circles marked with letters – CR control relay, M motor starter, TR time-delay relay. Every contact of that device carries the same letters.',
         'US timed contacts are named by what happens after the coil changes state: <b>NOTC</b> (normally open, timed closed) and <b>NCTO</b> act after energising – on-delay; <b>NOTO</b> and <b>NCTC</b> act after de-energising – off-delay.',
         'In ladder diagrams power-circuit wiring is often drawn with a heavier line and control wiring with a lighter one; a dot at a crossing means connected.',
-        'The same symbol can differ between makers and drawing ages – the drawing’s own legend always wins.']) + NOTE
+        'The same symbol can differ between makers and drawing ages – the drawing’s own legend always wins.']) +
+      H('Reading a US ladder (line) diagram') + L([
+        'Read each rung from left to right – from the L1 rail through the control devices to the load and on to L2.',
+        'Only <b>one control load</b> (coil, lamp) per rung, connected to the L2 side – directly or through the overload contacts. Loads are not wired in series: they would share the voltage and one failure would stop both.',
+        'Control devices (buttons, switches, contacts) sit between L1 and the load. Devices in <b>series</b> must all be closed (AND); devices in <b>parallel</b> – either one is enough (OR).',
+        'Rungs are numbered down the left side. Numbers next to a coil list the rungs where its contacts are – follow them to find every contact of that device.']) + NOTE
     ],
     ['abbr', '🔤', 'Abbreviations (US drawings)', () =>
       '<p>Common abbreviations on US-style control drawings, from the Siemens course list. The last column gives the <b>IEC 81346-2 main class</b> letter a European drawing would use for the same object, where it maps clearly to one of the classes in the letter-code table under Reference designations; “—” means it is not an object (a state, a direction, a quantity) or the mapping is not clear.</p>' +

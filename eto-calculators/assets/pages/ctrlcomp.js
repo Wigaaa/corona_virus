@@ -74,7 +74,40 @@
         aux: ['KM NO auxiliary contact (latch)', 'Keeps the coil energised after Start is released; lost when the MR contact opens.'],
         coil: ['KM coil', 'Contactor coil.'] } }); };
 
+  // ---------- Figure 4: Hand / Off / Auto selector with target table ----------
+  // horizontal switch contact drawn closed or open by the step player
+  const SW = (x, y, k, b, p) => ETO.D.w(`${x - 30},${y} ${x - 14},${y}`, p) + ETO.D.w(`${x + 14},${y} ${x + 30},${y}`, p) +
+    ETO.D.hs(k, `<g class="brk" data-b="${b}"><rect class="hit" x="${x - 18}" y="${y - 18}" width="36" height="28"/><circle class="jn" cx="${x - 14}" cy="${y}" r="2.6"/><circle class="jn" cx="${x + 14}" cy="${y}" r="2.6"/><line class="bc" data-p="${p}" x1="${x - 14}" y1="${y}" x2="${x + 14}" y2="${y}"/><line class="bo" x1="${x - 14}" y1="${y}" x2="${x + 11}" y2="${y - 12}"/></g>`);
+  const FIG4 = () => { const D = ETO.D;
+    let s = `<line class="bus" x1="40" y1="50" x2="40" y2="220"/><line class="bus" x1="600" y1="50" x2="600" y2="220"/>` + D.t(40, 38, 'L', 'lb') + D.t(600, 38, 'N', 'lb') +
+      D.w('40,100 120,100', 'c1') + SW(150, 100, 'ssa', 'a', 'c1') + D.t(150, 126, 'SS contact A', 'lb') + D.t(150, 141, 'Hand', 'bs') + D.w('180,100 410,100', 'c1') +
+      D.w('40,180 120,180', 'c2') + SW(150, 180, 'ssb', 'b', 'c2') + D.t(150, 206, 'SS contact B', 'lb') + D.t(150, 221, 'Auto', 'bs') + D.w('180,180 250,180', 'c2') +
+      SW(280, 180, 'lv', 'lv', 'c3') + D.t(280, 206, 'Level switch', 'lb') + D.w('310,180 380,180 380,100', 'c3') + D.dot(380, 100) +
+      D.hs('coil', `<rect class="sym" data-p="c1 c3" x="410" y="84" width="44" height="32" rx="4"/>` + D.t(432, 105, 'M', 'sy')) + D.t(432, 140, 'pump starter', 'bs') +
+      D.w('454,100 504,100', 'c1 c3') + D.ct(510, 100, 'ol', 'OL', true) + D.w('516,100 600,100', 'c1 c3');
+    const tx = 626, cw = [62, 30, 30, 30], hd = ['Contact', 'H', 'O', 'A'], rows = [['A', 'X', '', ''], ['B', '', '', 'X']];
+    let xx = tx; hd.forEach((h, i) => { s += `<rect x="${xx}" y="64" width="${cw[i]}" height="28" fill="none" stroke="var(--line-2)"/>` + D.t(xx + cw[i] / 2, 83, h, 'lb'); xx += cw[i]; });
+    rows.forEach((r, j) => { let x2 = tx; r.forEach((c, i) => { s += `<rect x="${x2}" y="${92 + 28 * j}" width="${cw[i]}" height="28" fill="none" stroke="var(--line-2)"/>` + D.t(x2 + cw[i] / 2, 111 + 28 * j, c, i ? 'sy' : 'lb'); x2 += cw[i]; }); });
+    s = D.hs('tt', `<rect class="hit" x="${tx - 4}" y="40" width="160" height="116"/>` + D.t(tx + 76, 52, 'Target table', 'bs')) + s + D.t(tx + 76, 176, 'X = contact closed', 'bs');
+    return ETO.fig({ id: 'hoa', title: 'Hand / Off / Auto selector switch with its target table', w: 790, h: 236, minw: 600, svg: s,
+      steps: [
+        { t: 'Off', d: 'Both selector contacts open (no X in the O column). The pump cannot run, whatever the level switch does.', live: [], open: ['a', 'b', 'lv'] },
+        { t: 'Hand', d: 'Contact A closes: the starter coil is energised directly and the pump runs. The level switch is bypassed – the pump keeps running until someone turns the selector to Off.', live: ['c1'], open: ['b', 'lv'] },
+        { t: 'Auto – level switch open', d: 'Contact B closes, but the level switch is open, so the pump waits.', live: ['c2'], open: ['a', 'lv'] },
+        { t: 'Auto – level switch closed', d: 'At the set level the level switch closes and the pump starts; at the other set level it opens and the pump stops.', live: ['c2', 'c3'], open: ['a'] }],
+      keys: {
+        ssa: ['Selector contact A (Hand)', 'Closed only in position H – see the X in the target table.'],
+        ssb: ['Selector contact B (Auto)', 'Closed only in position A. The automatic control device (here a level switch) is in series with it.'],
+        lv: ['Level switch', 'Closes at one set level and opens at another. Could equally be a pressure switch or a PLC / IAS output.'],
+        coil: ['Starter coil M', 'Contactor coil of the pump starter.'],
+        ol: ['Overload contact (NC)', 'Protects the motor in both Hand and Auto.'],
+        tt: ['Target (truth) table', 'Shows which contacts are closed (X) in each switch position. Read it on the drawing beside the selector symbol, or on the contact block chart of the switch.'] } }); };
+
   const SRC = [
+    ['Schneider Electric – Push-button and pilot light colours to IEC 60204-1 (FAQ)', 'https://www.se.com/uk/en/faqs/FA28043/'],
+    ['Omron – Solid-state relays: precautions for correct use (leakage current, heat, failure mode)', 'https://www.ia.omron.com/product/cautions/18/precautions_for_correct_use.html'],
+    ['Omron – Solid-state relays: safety precautions (short-circuit failure)', 'https://www.ia.omron.com/product/cautions/18/safety_precautions.html'],
+    ['Panasonic – Solid-state relay terms (ON-state voltage drop, off-state leakage current)', 'https://industry.panasonic.com/global/en/products/control/relay/solid-state/term'],
     ['IEC – IEC 61812-1:2023 Time relays and coupling relays for industrial and residential use – Part 1: Requirements and tests', 'https://webstore.iec.ch/publication/86153'],
     ['Siemens – SIRIUS 3RP25 timing relays, flyer (up to 27 time functions to IEC 61812)', 'https://assets.new.siemens.com/siemens/assets/api/uuid:aa309a55-d6c8-4798-a0d4-a775bc863a1b/sirius-3rp25-flyer.pdf'],
     ['Siemens – 3RP electronic timing relays, catalogue (functions; set function and range only when de-energised)', 'https://assets.new.siemens.com/siemens/assets/api/uuid:93007e04-2b50-4b69-9eda-437d57cfc4b7/02-catalogue-3rp-electronic-timer.pdf'],
@@ -96,7 +129,9 @@
       H('What this guide covers') + L([
         '<b>Control supply</b>: why the control circuit has its own lower voltage, primary and secondary fusing, and how the transformer is sized for coil inrush.',
         '<b>Timer relays</b>: on-delay, off-delay, interval and flasher functions, setting them, and where they are used on board.',
-        '<b>Monitoring relays</b>: phase failure, phase sequence, voltage, imbalance, current and thermistor (PTC) relays – the closed-circuit principle and the limits.']) +
+        '<b>Monitoring relays</b>: phase failure, phase sequence, voltage, imbalance, current and thermistor (PTC) relays – the closed-circuit principle and the limits.',
+        '<b>Pilot devices</b>: push-buttons, selector switches with their target tables, indicator lamps and colours.',
+        '<b>Solid-state relays</b>: voltage drop and heat, leakage current and the short-circuit failure mode.']) +
       `<p>Related: ${A('starters.html', 'Motor Starters')} (DOL, star-delta, reversing, interlocks), ${A('protrelays.html', 'Protection Relays')} (generator and feeder protection), ${A('earthfault.html', 'Earth Fault Hunting')} and the timed-contact symbols in ${A('drawings.html', 'Electrical Drawings &amp; Symbols')}.</p>` + NOTE
     ],
     ['supply', '🔌', 'Control supply & control transformers', () =>
@@ -151,6 +186,32 @@
         'At a shore connection, a meter or lamps showing the correct phase sequence are required by the UK MCA code for small vessels (MGN 629, 8.13.4). Check what your own shore panel has – see the shore power part of ' + A('hybrid.html', 'Hybrid Power &amp; Shore Power') + '.',
         'Generator and switchboard protection (reverse power, under / overvoltage and frequency trips) is in ' + A('protrelays.html', 'Protection Relays') + '; insulation monitoring is in ' + A('earthfault.html', 'Earth Fault Hunting') + '.']) + NOTE
     ],
+    ['pilot', '🔘', 'Pilot devices', () =>
+      '<p><b>Pilot devices</b> are the parts the operator uses or looks at: push-buttons, selector switches and indicator lamps. They switch or show the control circuit, never the motor current. Panel-mounted types fit standard mounting holes – 16 mm, 22 mm and 30.5 mm (US heavy duty).</p>' +
+      TB(['Device', 'Types', 'Notes'], [
+        ['Push-button', 'Flush, extended, mushroom head; momentary or maintained (latching); illuminated', 'Contact blocks (NO / NC) clip on the back and can be added; the same blocks fit selector switches'],
+        ['Emergency stop', 'Red mushroom head, latching, NC contact', 'Released by turning or pulling; resetting it must not restart the machine'],
+        ['Selector switch', '2, 3 or 4 positions; maintained, spring return or key operated', 'Hand / Off / Auto, Local / Remote, Low / High speed, duty / standby pump'],
+        ['Indicator lamp', 'LED or lamp with coloured lens; push-to-test types', 'Usually wired in parallel with the coil it reports, so a failed lamp does not stop the motor']]) +
+      FIG4() + L([
+        'A selector switch on a drawing shows its contacts with a <b>target (truth) table</b>: one row per contact, one column per position, X where the contact is closed. Some drawings show it with solid and dashed lines instead.',
+        'Check the target table before changing a contact block – a block moved to the wrong place on the switch changes what each position does.',
+        '<b>Colours.</b> IEC 60204-1 (machinery) reserves red for emergency stop and yellow for abnormal conditions; it lists white as the preferred start colour, with green allowed. Lamp colours are not the same everywhere: the US course used here has red = running and green = stopped, and many other panels use the opposite. The vessel’s legend and the panel labels decide.',
+        'Typical faults: a contact block that has come loose from the operator, a seized button, a dead lamp, and water ingress in deck-mounted stations – check the IP rating and gaskets.']) + NOTE
+    ],
+    ['ssr', '🔲', 'Solid-state relays', () =>
+      '<p>A <b>solid-state relay (SSR)</b> switches its load with semiconductors (thyristors, triacs or MOSFETs) instead of moving contacts. It is silent, does not wear and can switch very often – used for heaters, temperature control, lamps and fast PLC outputs.</p>' +
+      TB(['Property', 'What to know'], [
+        ['On-state voltage drop', 'A small voltage across the SSR while it conducts – it turns into heat. Larger SSRs need a heat sink; the current rating depends on the ambient temperature and the heat sink.'],
+        ['Off-state leakage current', 'A few mA still flow when the SSR is “off”. A small load (a relay coil, a PLC input) may not drop out, and a meter shows voltage on the load side.'],
+        ['Main failure mode', 'Short circuit – the output stays on and the load cannot be switched off. Inrush and surges above the rating are common causes.'],
+        ['Isolation', 'An SSR does not give a safe isolation gap. Isolate upstream before working on the load.']]) +
+      L([
+        'Use an SSR rated for the load type and inrush (heater, lamp, motor), on the right heat sink.',
+        'When an SSR-controlled heater will not switch off, suspect a shorted SSR; when a small load will not drop out, suspect leakage current.',
+        'Measure with the load connected – an open-circuit SSR output can read full voltage because of leakage.',
+        'An ordinary relay (electromechanical) is the better choice where a true open contact is needed or where switching is rare.']) + NOTE
+    ],
     ['eto', '🎓', 'What the ETO should know', () =>
       L([
         'The control voltage of each starter panel and where its control transformer and fuses are – a dead control circuit is the first check when a motor will not start.',
@@ -160,6 +221,8 @@
         'To record the function, range and setting before changing a timer, and to set the new one the same way.',
         'Which monitoring relays protect which motors, what their LEDs mean, and that most are energised when healthy.',
         'That a phase-sequence relay or check is needed after any work on supply cables, and at shore connection.',
+        'How to read a selector switch target table, and to check it before moving a contact block.',
+        'That an SSR leaks a few mA when off and usually fails short-circuited.',
         'Spares: one timer and one monitoring relay of each type and supply voltage used on board, with a note of the settings.']) + NOTE
     ],
     ['sources', '📚', 'Sources & further reading', () =>
@@ -168,8 +231,8 @@
   ];
   ETO.page({
     title: 'Control Components & Relays (Guide)', icon: '🎛️', accent: '#0f766e',
-    subtitle: 'The small devices around the contactors: control transformers and the control supply, timer relays and their functions, and monitoring relays for phase, voltage, current and motor temperature.',
-    refs: ['IEC 61812-1', 'IEC 60947-8', 'IEC 60092-201', 'MGN 629'],
+    subtitle: 'The small devices around the contactors: control transformers and the control supply, timer relays and their functions, and monitoring relays for phase, voltage, current and motor temperature, pilot devices with selector target tables, and solid-state relays.',
+    refs: ['IEC 61812-1', 'IEC 60947-8', 'IEC 60204-1', 'IEC 60092-201', 'MGN 629'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });
 })();

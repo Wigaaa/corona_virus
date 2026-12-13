@@ -80,7 +80,7 @@
   // ---------- Figure: reversing DOL starter ----------
   // contactor main contact (semicircle = contactor function), drawn closed / open by the step player
   const KC = (x, y1, y2, k, b, p) => { const m = (y1 + y2) / 2; return `<polyline class="w" data-p="${p}" points="${x},${y1} ${x},${m - 9}"/><polyline class="w" data-p="${p}" points="${x},${m + 9} ${x},${y2}"/>` +
-    ETO.D.hs(k, `<g class="brk op" data-b="${b}"><rect class="hit" x="${x - 12}" y="${m - 14}" width="26" height="28"/><path class="bx" d="M${x} ${m - 9}a4 4 0 0 0 0 -8"/><line class="bc" data-p="${p}" x1="${x}" y1="${m + 9}" x2="${x}" y2="${m - 9}"/><line class="bo" x1="${x}" y1="${m + 9}" x2="${x - 11}" y2="${m - 6}"/></g>`); };
+    ETO.D.hs(k, `<g class="brk" data-b="${b}"><rect class="hit" x="${x - 12}" y="${m - 14}" width="26" height="28"/><path class="bx" d="M${x} ${m - 9}a4 4 0 0 0 0 -8"/><line class="bc" data-p="${p}" x1="${x}" y1="${m + 9}" x2="${x}" y2="${m - 9}"/><line class="bo" x1="${x}" y1="${m + 9}" x2="${x - 11}" y2="${m - 6}"/></g>`); };
   const FIGR = () => { const D = ETO.D;
     const pw = D.t(60, 22, 'L1', 'lb') + D.t(90, 22, 'L2', 'lb') + D.t(120, 22, 'L3', 'lb') +
       D.w('60,30 60,100', 'sup') + D.w('90,30 90,100', 'sup') + D.w('120,30 120,100', 'sup') +
@@ -127,6 +127,53 @@
         il2: ['K1 NC contact – electrical interlock', 'In the K2 coil path: K2 cannot be energised while K1 is closed.'],
         mi: ['Mechanical interlock', 'A mechanical link between K1 and K2 so both cannot close at the same moment – used together with the electrical interlock. Makers supply both on reversing contactor combinations.'],
         c1: ['K1 coil', 'Forward contactor coil.'], c2: ['K2 coil', 'Reverse contactor coil.'] } }); };
+  // ---------- Figure: two-speed starters ----------
+  const STAR = (x, y, p) => `<path class="w" data-p="${p}" d="M${x} ${y}v10M${x} ${y + 10}l-9 8M${x} ${y + 10}l9 8"/>`;
+  const FIGS2 = () => { const D = ETO.D;
+    const L = D.t(40, 30, 'Two separate windings', 'zn', 'start') + D.bus(40, 330, 50, 'sup', '') + D.t(330, 42, 'L1 L2 L3', 'bs', 'end') +
+      D.dot(110, 50) + KC(110, 50, 104, 'a1', 'a1', 'l1') + D.t(96, 80, 'K1', 'lb', 'end') + D.box(80, 112, 60, 28, 'OL1', '', 'aol1', 'l1') + D.w('110,140 110,186', 'l1') +
+      D.dot(260, 50) + KC(260, 50, 104, 'a2', 'a2', 'h1') + D.t(246, 80, 'K2', 'lb', 'end') + D.box(230, 112, 60, 28, 'OL2', '', 'aol2', 'h1') + D.w('260,140 260,186', 'h1') +
+      D.hs('ail', `<rect class="hit" x="120" y="62" width="110" height="26"/><path class="w" stroke-dasharray="4 4" d="M124 74H236"/>`) + D.t(180, 100, 'interlocked', 'bs') +
+      D.box(60, 186, 250, 56, 'Motor – two windings', 'low-speed + high-speed winding', 'am', 'l1 h1') +
+      D.t(110, 180, 'low', 'bs', 'end') + D.t(260, 180, 'high', 'bs', 'start');
+    const R = D.t(430, 30, 'One tapped winding (Dahlander)', 'zn', 'start') + D.bus(430, 770, 50, 'sup', '') + D.t(770, 42, 'L1 L2 L3', 'bs', 'end') +
+      D.dot(500, 50) + KC(500, 50, 104, 'd1', 'd1', 'lo') + D.t(486, 80, 'K1', 'lb', 'end') + D.box(470, 112, 60, 28, 'OL1', '', 'dol1', 'lo') + D.w('500,140 500,170', 'lo') +
+      D.w('500,170 500,250', 'lo hi') + D.dot(500, 170) + D.w('500,170 600,170', 'hi') + KC(600, 170, 224, 'd3', 'd3', 'hi') + STAR(600, 224, 'hi') + D.t(614, 200, 'K3 bridge', 'lb', 'start') +
+      D.dot(700, 50) + KC(700, 50, 104, 'd2', 'd2', 'hi') + D.t(686, 80, 'K2', 'lb', 'end') + D.box(670, 112, 60, 28, 'OL2', '', 'dol2', 'hi') + D.w('700,140 700,250', 'hi') +
+      D.t(492, 244, '1U 1V 1W', 'bs', 'end') + D.t(708, 244, '2U 2V 2W', 'bs', 'start') +
+      D.box(450, 250, 300, 50, 'Motor – one tapped winding', 'low: Δ on 1U 1V 1W · high: YY on 2U 2V 2W', 'dm', 'lo hi');
+    return ETO.fig({ id: 'spd2', title: 'Two-speed starters – separate windings and Dahlander (single-line)', w: 800, h: 316, minw: 640, svg: L + R,
+      steps: [
+        { t: 'Off', d: 'All contactors open.', live: ['sup'], open: ['a1', 'a2', 'd1', 'd2', 'd3'] },
+        { t: 'Low speed', d: 'Left: K1 feeds the low-speed winding (more poles). Right: K1 feeds 1U 1V 1W – the winding works in delta with the higher number of poles; K2 and K3 stay open.', live: ['sup', 'l1', 'lo'], open: ['a2', 'd2', 'd3'] },
+        { t: 'High speed', d: 'Left: K1 opens, K2 feeds the high-speed winding. Right: K1 opens, K3 joins 1U 1V 1W together and K2 feeds 2U 2V 2W – double star (YY), half the poles, about twice the speed.', live: ['sup', 'h1', 'hi'], open: ['a1', 'd1'] }],
+      keys: {
+        a1: ['K1 – low-speed contactor', 'Feeds the low-speed winding.'], a2: ['K2 – high-speed contactor', 'Feeds the high-speed winding.'],
+        aol1: ['Overload for low speed', 'Each speed has its own full-load current on the nameplate, so each gets its own overload set to it.'], aol2: ['Overload for high speed', 'Set to the high-speed full-load current.'],
+        ail: ['Interlock', 'K1 and K2 are electrically (and usually mechanically) interlocked so only one speed can be connected at a time.'],
+        am: ['Motor with two separate windings', 'Any speed ratio is possible (e.g. 4 and 6 poles). Simpler control, but a bigger, dearer motor.'],
+        d1: ['K1 – low speed (Δ)', 'Supply to 1U 1V 1W; the 2U 2V 2W terminals stay open.'], d2: ['K2 – high speed (YY)', 'Supply to 2U 2V 2W.'],
+        d3: ['K3 – star bridge', 'Joins 1U 1V 1W together for high speed. K1 must never close with K3 or K2 – interlocks.'],
+        dol1: ['Overload for low speed', 'Set to the low-speed full-load current.'], dol2: ['Overload for high speed', 'Set to the high-speed full-load current.'],
+        dm: ['Dahlander (pole-changing) motor', 'One winding with taps: delta for low speed, double star (YY) for high speed. Low speed is half of high speed (e.g. 8 / 4 poles). Check the terminal diagram in the motor terminal box.'] } }); };
+
+  // ---------- Figure: MPCB + contactor ----------
+  const FIGM = () => { const D = ETO.D;
+    const svg = D.t(120, 24, 'Supply 3~ (single-line)', 'lb') + D.brk(120, 34, 110, 'q', '', 'sup') + D.t(136, 64, 'Q1 MPCB', 'lb', 'start') +
+      D.hs('th', `<rect class="sym" x="210" y="34" width="34" height="30" rx="2"/><path class="w" d="M227 34v7h-7v9h7v14"/>`) + D.t(252, 54, 'thermal (overload) release', 'bs', 'start') +
+      D.hs('mg', `<rect class="sym" x="210" y="80" width="34" height="30" rx="2"/>` + D.t(227, 100, 'I&gt;', 'lb')) + D.t(252, 100, 'magnetic (short-circuit) release', 'bs', 'start') +
+      `<path class="w" stroke-dasharray="4 4" d="M132 72H210M190 72V95H210"/>` +
+      D.w('120,110 120,140', 'sup') + KC(120, 140, 196, 'km', 'km', 'sup') + D.t(104, 172, 'KM', 'lb', 'end') + D.w('120,196 120,226', 'sup') +
+      D.mot(120, 242, '', 'mot', 'sup') +
+      D.box(330, 140, 230, 56, 'Auxiliary contacts', 'on / off and tripped → alarm', 'aux', '', 'alt') + D.pa('134,86 170,86 170,168 330,168', 'dash');
+    return ETO.fig({ id: 'mpcb', title: 'Motor protection circuit breaker (MPCB) with contactor', w: 580, h: 276, minw: 480, svg,
+      keys: {
+        q: ['Q1 – motor protection circuit breaker', 'One device for isolation, overload and short-circuit protection of a motor. It can be switched by hand; a contactor below it does the frequent switching.'],
+        th: ['Thermal (overload) release', 'Set on the dial to the motor full-load current. Inverse-time trip – on the Siemens 3RV2 to trip class 10. It also trips on phase failure or heavy imbalance.'],
+        mg: ['Magnetic (short-circuit) release', 'Instantaneous trip at a fixed multiple of the rated current – 13 × on many Siemens 3RV2 motor-protection types. Check the data sheet of the actual breaker.'],
+        km: ['KM – contactor', 'Starts and stops the motor from the control circuit (start / stop, PMS, interlocks). Together with the MPCB it forms a combination starter.'],
+        mot: ['Motor', 'Small and medium motors on board are often protected this way.'],
+        aux: ['Auxiliary contacts', 'Add-on contact blocks report “on / off” and “tripped” – often wired to the IAS as a motor fault alarm. Dashed = signal.'] } }); };
   const NOTE = '<p>General guidance only. The maker’s starter / soft-starter / motor documentation, the vessel’s approved drawings, class rules and the standards named on this page always govern. Values labelled “common practice” must be confirmed with the maker / class.</p>';
 
   const S = [
@@ -134,9 +181,9 @@
       `<p>Most motors on board are three-phase squirrel-cage induction motors. The <b>starter</b> connects the motor to the supply, limits (where needed) the starting current and torque, protects the motor against overload and phase loss, and provides the control functions – start, stop, interlocks, remote / emergency stop. Low-voltage starters and their contactors and overload relays are covered by <b>IEC 60947-4-1</b>; semiconductor motor controllers and soft starters by <b>IEC 60947-4-2</b>.</p>` +
       `<p>The <b>insulation resistance (megger) test</b> is the most common preventive test of the motor winding and its cable. For rotating machines, <b>IEEE 43-2013</b> gives the recommended test voltages, the minimum insulation resistance and polarization index (PI) values and the temperature correction to 40 °C.</p>` +
       H('What this guide covers') + L([
-        'Starting methods: <b>DOL, star-delta, auto-transformer, soft starter</b> – and when a VFD is used instead.',
+        'Starting methods: <b>DOL, star-delta, auto-transformer, soft starter</b> – and when a VFD is used instead. Two-speed starters (separate windings and Dahlander).',
         'Control circuits: start / stop latch, reversing starter, interlocks, local / remote, emergency stop, undervoltage release.',
-        'Contactor utilisation categories (<b>AC-3 / AC-4</b>), overload relay <b>trip classes</b> and <b>type 1 / type 2 coordination</b> (IEC 60947-4-1).',
+        'Motor protection circuit breakers (MPCB); contactor utilisation categories (<b>AC-3 / AC-4</b>), overload relay <b>trip classes</b> and <b>type 1 / type 2 coordination</b> (IEC 60947-4-1).',
         'Insulation testing of motors to IEEE 43-2013: method, minimum values, PI, temperature correction and trending.']) +
       `<p>Calculations (FLC, starting current, star-delta, cable size for motors) are on ${A('motor.html', 'Motors calculator')}. Insulation calculations (correction to 40 °C, PI / DAR, IT-system earth faults) are on ${A('insulation.html', 'Earthing &amp; Insulation')}. How to use the tester itself: ${A('instruments.html', 'ETO Instruments (megger)')}. Variable-speed drives: ${A('vfd.html', 'VFDs & Drives')}.</p>` + NOTE
     ],
@@ -198,6 +245,17 @@
         ['Typical use', 'Pumps, fans, compressors run at fixed speed', 'Thrusters, cranes, pumps and fans needing speed control']]) +
       `<p>More on drives: ${A('vfd.html', 'VFDs & Drives')}. <b>Always disconnect a soft starter before insulation testing the motor or cable</b> – the test voltage can damage the thyristors and electronics.</p>` + NOTE
     ],
+    ['speeds', '⏩', 'Two-speed starters', () =>
+      '<p>An induction motor runs close to its synchronous speed n = 120 × f ÷ p (f in Hz, p = number of poles). A two-speed motor changes the number of poles, so it has two fixed speeds – common on ventilation fans, some winches and refrigeration plant.</p>' +
+      FIGS2() + L([
+        '<b>Separate windings</b>: one winding for each speed; the low-speed winding has more poles. Control is simple – two interlocked contactors – but the motor is bigger and dearer.',
+        '<b>One tapped winding (consequent-pole / Dahlander)</b>: the winding is reconnected. Low speed is half of high speed. The usual Dahlander connection is delta for low speed and double star (YY) for high speed, with three contactors: low, high and a star bridge.',
+        'Load types: <b>constant torque</b> (conveyors, hoists), <b>variable torque</b> – torque rising with the square of speed (fans, centrifugal pumps) – and <b>constant power</b>. The motor and its connection must suit the load.',
+        'Speed selection: <b>selective</b> (start at either speed), <b>compelling</b> (must start at low speed and step up by hand) or <b>progressive</b> (starts at low and steps up automatically).',
+        'Each speed has its own full-load current on the nameplate – each needs its own overload relay set to that current.',
+        'All speed contactors are interlocked electrically and mechanically so that two speeds can never be connected together.',
+        'For variable speed with energy saving, a VFD is now often used instead – see ' + A('vfd.html', 'VFDs &amp; Drives') + '.']) + NOTE
+    ],
     ['control', '🔒', 'Control circuits & interlocks', () =>
       H('Start / stop latch (seal-in)') + L([
         'The start push-button (NO) energises the contactor coil; an auxiliary NO contact of the contactor in parallel with the start button keeps the coil energised after the button is released.',
@@ -222,6 +280,12 @@
         'An e-stop must be reset deliberately; resetting it must not restart the motor by itself.']) + NOTE
     ],
     ['contactors', '🧲', 'Contactors, overloads & coordination', () =>
+      H('Motor protection circuit breakers (MPCB)') + FIGM() + L([
+        'An MPCB (US: motor starter protector, MSP) combines isolation, overload and short-circuit protection for one motor in one compact breaker.',
+        'Set the overload dial to the motor full-load current from the nameplate. The magnetic release trips instantly on a short circuit (13 × rated current on many Siemens 3RV2 types).',
+        'Many MPCBs trip on phase failure or heavy phase imbalance as well.',
+        'After a trip, find the cause before resetting – an overload trip means the motor or its load needs checking; a magnetic trip means a short circuit or earth fault.',
+        'With a contactor below it, the MPCB forms a <b>combination starter</b>. The maker’s coordination tables give the MPCB / contactor pairs tested for type 1 or type 2 coordination.']) +
       H('Contactor utilisation categories (IEC 60947-4-1)') + TB(['Category', 'Typical application (IEC 60947-4-1)'], [
         ['AC-1', 'Non-inductive or slightly inductive loads, resistance furnaces'],
         ['AC-2', 'Slip-ring motors: starting, switching off'],

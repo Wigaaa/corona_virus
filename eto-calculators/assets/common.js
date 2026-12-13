@@ -86,8 +86,8 @@
     { f: 'protbasics.html', n: 'Protection Basics (Guide)', i: '🛑', c: '#b45309', lvl: 3, d: 'Overload vs short circuit, fuses, MCB B/C/D curves, MCCB and ACB, thermal-magnetic trip, breaking capacity, discrimination, preferential trips, reverse power, under-voltage, motor overloads and RCDs' },
     { f: 'hvsystems.html', n: 'High-Voltage Systems (Guide)', i: '⚡', c: '#b91c1c', lvl: 3, d: 'HV switchgear & interlocks, system earthing, cables, switching programmes, safe isolation & earthing, IR / PI & cable testing, troubleshooting' },
     { f: 'protrelays.html', n: 'Protection Relays & Coordination (Guide)', i: '🛡️', c: '#7c2d12', lvl: 3, d: 'Relay functions & ANSI codes, CTs / VTs, overcurrent & earth-fault, generator protection, discrimination, settings & secondary injection testing' },
-    { f: 'starters.html', n: 'Motor Starters & Insulation Testing (Guide)', i: '🔌', c: '#16a34a', lvl: 3, d: 'DOL, star-delta, auto-transformer & soft starters, control circuits, contactors & overloads, megger (IR / PI) testing & trending' },
-    { f: 'ctrlcomp.html', n: 'Control Components & Relays (Guide)', i: '🎛️', c: '#0f766e', lvl: 3, d: 'Control transformers & control supply, coil inrush sizing, timer relays (on / off-delay, interval, flasher), monitoring relays for phase, sequence, voltage, current & PTC thermistors' },
+    { f: 'starters.html', n: 'Motor Starters & Insulation Testing (Guide)', i: '🔌', c: '#16a34a', lvl: 3, d: 'DOL, star-delta, auto-transformer & soft starters, reversing & two-speed starters, MPCBs, control circuits, contactors & overloads, megger (IR / PI) testing & trending' },
+    { f: 'ctrlcomp.html', n: 'Control Components & Relays (Guide)', i: '🎛️', c: '#0f766e', lvl: 3, d: 'Control transformers & control supply, coil inrush sizing, timer relays (on / off-delay, interval, flasher), monitoring relays for phase, sequence, voltage, current & PTC thermistors, pilot devices & selector target tables, solid-state relays' },
     { f: 'hybrid.html', n: 'Hybrid Power, Batteries & Shore Power (Guide)', i: '🔋', c: '#0d9488', lvl: 3, d: 'Hybrid architectures & modes, battery ESS & BMS, Li-ion safety, class notations, shore power rules (FuelEU, IMO), HV / LV shore connection & step-by-step procedure' },
     { f: 'steering.html', n: 'Steering Gear (Guide)', i: '🧭', c: '#0369a1', lvl: 3, d: 'Steering gear types & power units, SOLAS II-1/29–30 requirements, control & alarms, SOLAS V/26 tests & drills, troubleshooting' },
     { f: 'deckmach.html', n: 'Deck Machinery & Hydraulics (Guide)', i: '⚓', c: '#0f766e', lvl: 3, d: 'Windlass, mooring winches & capstans, drives, brakes, auto-tension, OCIMF MEG4 principles, hydraulic power units, valves & ISO 4406' },
@@ -182,7 +182,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.01.90';
+  const VERSION = '2027.01.91';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
