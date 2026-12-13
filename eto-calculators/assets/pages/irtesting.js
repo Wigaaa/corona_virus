@@ -5,9 +5,9 @@
   svg: D.box(400, 80, 200, 120, 'Motor', 'windings to frame', 'mot') +
     D.hs('link', `<rect class="blk alt" x="430" y="40" width="140" height="30" rx="6"/>${D.t(500, 60, 'U – V – W linked', 'bs')}`) + D.w('500,70 500,80') +
     D.hs('cab', `<path class="w" d="M60 55H250"/>${D.t(268, 60, '✂', 'warn')}`) + D.t(150, 45, 'supply cable – disconnected', 'bs') +
-    D.box(40, 90, 170, 60, 'VFD / soft starter', 'PF caps, surge arresters', 'elec', '', 'red') + D.t(125, 170, 'disconnect before testing', 'warn') +
+    D.box(40, 90, 170, 60, 'VFD / soft starter', 'PF caps, surge arresters', 'elec', '', 'alt') + D.t(125, 170, 'disconnect before testing', 'warn') +
     D.box(150, 200, 160, 56, 'Insulation tester', 'IEEE 43 DC voltage', 'meg', '', 'grn') +
-    D.hs('line', `<path class="w" style="stroke:#dc2626" d="M310 215H370V30H500V40"/>`) + D.t(376, 120, 'Line', 'bs', 'start') +
+    D.hs('line', `<path class="w" d="M310 215H370V30H500V40"/>`) + D.t(362, 120, 'Line lead', 'bs', 'end') +
     D.hs('earth', `<path class="w" d="M310 245H600V200"/>`) + D.earth(600, 245) + D.t(470, 262, 'Earth lead to frame', 'bs'),
   keys: {
     mot: ['Motor', 'Isolated, locked out, proved dead, and the winding earthed to discharge it before connecting the tester.'],

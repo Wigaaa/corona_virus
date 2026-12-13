@@ -7,9 +7,9 @@
     D.box(240, 150, 200, 80, 'Motor windings', '6 terminals', 'mot', 'mot') + D.t(310, 146, 'U1 V1 W1', 'bs', 'start') + D.t(340, 246, 'U2 V2 W2', 'bs') +
     D.brk(560, 40, 270, 'k2', 'k2', 'k2') + D.t(548, 205, 'KM2 delta', 'lb', 'end') + D.w('560,270 400,270 400,230', 'k2') +
     D.brk(280, 230, 290, 'k3', 'k3', 'k3') + D.t(266, 300, 'KM3 star', 'lb', 'end') + D.t(296, 318, 'star point', 'bs', 'start') + D.hs('k3', `<path class="w" data-p="k3" d="M270 290h20M280 290v12M280 302l-9 8M280 302l9 8"/>`) +
-    D.box(40, 120, 130, 50, 'Timer', 'on-delay', 'tmr', '', 'alt') + D.box(40, 200, 130, 50, 'Interlock', 'KM2 ⟷ KM3', 'il', '', 'red') +
-    D.pa('105,120 105,88 610,88 610,155 574,155', 'dash') + D.pa('40,145 25,145 25,268 266,268', 'dash') +
-    `<path class="w dsh" style="stroke:#dc2626" d="M170 225H228V252H266M105 250V330H600V160H574"/>` + D.t(430, 344, 'dashed = control (timer / interlock)', 'bs'),
+    D.box(40, 120, 130, 50, 'Timer', 'on-delay', 'tmr', '', 'alt') + D.box(40, 200, 130, 50, 'Interlock', 'KM2 ⟷ KM3', 'il') +
+    D.pa('105,120 105,88 610,88 610,146 574,146', 'dash') + D.pa('40,145 25,145 25,268 266,268', 'dash') +
+    D.pa('170,225 228,225 228,252 266,252', 'dash') + D.pa('105,250 105,330 600,330 600,168 574,168', 'dash') + D.t(430, 344, 'dashed = control (timer / interlock)', 'bs'),
   steps: [
     { t: 'Off', d: 'All contactors open.', live: ['sup'], open: ['k1', 'k2', 'k3'] },
     { t: 'Start in star', d: 'KM1 and KM3 close: the windings are in star, each sees phase voltage (÷ √3) – line current and torque about one third of DOL.', live: ['sup', 'k1', 'k3', 'mot'], open: ['k2'] },
@@ -21,7 +21,7 @@
     k3: ['KM3 – star contactor', 'Joins U2 V2 W2 together to make the star point during starting.'],
     mot: ['Motor with six terminals', 'Must be rated delta at the supply voltage. Overload relay often in the phase circuit – then set to FLC ÷ √3 (check the wiring diagram).'],
     tmr: ['Timer (on-delay)', 'Drops out KM3 and then allows KM2 to close (dashed). Set so the motor is near full speed in star. Too short: big current peak at change-over. Too long: runs in star with reduced torque and may overheat.'],
-    il: ['Mechanical + electrical interlock', 'KM2 and KM3 closed together = phase-to-phase short circuit. An NC auxiliary contact of each is in the coil circuit of the other (red dashed).'],
+    il: ['Mechanical + electrical interlock', 'KM2 and KM3 closed together = phase-to-phase short circuit. An NC auxiliary contact of each is in the coil circuit of the other (dashed).'],
     q1: ['Q1 – breaker / fuses', 'Short-circuit protection and isolation for the whole starter.'],
     ol: ['Overload relay', 'Shown in the phase (delta) circuit after KM1 – then set to the phase current, motor FLC ÷ √3. Check the maker’s diagram for where it is fitted.'] } }); };
   const FIG3 = () => { const D = ETO.D; return ETO.fig({ id: 'soft', title: 'Soft starter with bypass contactor (one phase shown)', w: 720, h: 270, minw: 580,
@@ -119,7 +119,7 @@
       D.dot(260, 50) + KC(260, 50, 104, 'a2', 'a2', 'h1') + D.t(246, 80, 'K2', 'lb', 'end') + D.box(230, 112, 60, 28, 'OL2', '', 'aol2', 'h1') + D.w('260,140 260,186', 'h1') +
       D.hs('ail', `<rect class="hit" x="120" y="62" width="110" height="26"/><path class="w" stroke-dasharray="4 4" d="M124 74H236"/>`) + D.t(180, 100, 'interlocked', 'bs') +
       D.box(60, 186, 250, 56, 'Motor – two windings', 'low-speed + high-speed winding', 'am', 'l1 h1') +
-      D.t(110, 180, 'low', 'bs', 'end') + D.t(260, 180, 'high', 'bs', 'start');
+      D.t(102, 180, 'low', 'bs', 'end') + D.t(268, 180, 'high', 'bs', 'start');
     const R = D.t(430, 30, 'One tapped winding (Dahlander)', 'zn', 'start') + D.bus(430, 770, 50, 'sup', '') + D.t(770, 42, 'L1 L2 L3', 'bs', 'end') +
       D.dot(500, 50) + KC(500, 50, 104, 'd1', 'd1', 'lo') + D.t(486, 80, 'K1', 'lb', 'end') + D.box(470, 112, 60, 28, 'OL1', '', 'dol1', 'lo') + D.w('500,140 500,170', 'lo') +
       D.w('500,170 500,250', 'lo hi') + D.dot(500, 170) + D.w('500,170 600,170', 'hi') + KC(600, 170, 224, 'd3', 'd3', 'hi') + STAR(600, 224, 'hi') + D.t(614, 200, 'K3 bridge', 'lb', 'start') +
@@ -146,10 +146,10 @@
     const svg = D.t(120, 24, 'Supply 3~ (single-line)', 'lb') + D.brk(120, 34, 110, 'q', '', 'sup') + D.t(136, 64, 'Q1 MPCB', 'lb', 'start') +
       D.hs('th', `<rect class="sym" x="210" y="34" width="34" height="30" rx="2"/><path class="w" d="M227 34v7h-7v9h7v14"/>`) + D.t(252, 54, 'thermal (overload) release', 'bs', 'start') +
       D.hs('mg', `<rect class="sym" x="210" y="80" width="34" height="30" rx="2"/>` + D.t(227, 100, 'I&gt;', 'lb')) + D.t(252, 100, 'magnetic (short-circuit) release', 'bs', 'start') +
-      `<path class="w" stroke-dasharray="4 4" d="M132 72H210M190 72V95H210"/>` +
+      `<path class="w" stroke-dasharray="4 4" d="M124 72H210M190 72V95H210"/>` +
       D.w('120,110 120,140', 'sup') + KC(120, 140, 196, 'km', 'km', 'sup') + D.t(104, 172, 'KM', 'lb', 'end') + D.w('120,196 120,226', 'sup') +
       D.mot(120, 242, '', 'mot', 'sup') +
-      D.box(330, 140, 230, 56, 'Auxiliary contacts', 'on / off and tripped → alarm', 'aux', '', 'alt') + D.pa('134,86 170,86 170,168 330,168', 'dash');
+      D.box(330, 140, 230, 56, 'Auxiliary contacts', 'on / off and tripped → alarm', 'aux', '', 'alt') + D.pa('160,72 160,168 330,168', 'dash') + D.dot(160, 72);
     return ETO.fig({ id: 'mpcb', title: 'Motor protection circuit breaker (MPCB) with contactor', w: 580, h: 276, minw: 480, svg,
       keys: {
         q: ['Q1 – motor protection circuit breaker', 'One device for isolation, overload and short-circuit protection of a motor. It can be switched by hand; a contactor below it does the frequent switching.'],

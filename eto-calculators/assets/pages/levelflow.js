@@ -35,8 +35,8 @@
     const ox = 380;
     s += D.t(ox + 180, 24, 'Guided-wave radar', 'zn') + tank(ox) +
       D.hs('gwr', `<rect class="sym" x="${ox + 160}" y="38" width="40" height="22" rx="3"/><line class="w" x1="${ox + 180}" y1="60" x2="${ox + 180}" y2="258" stroke-width="3"/>`) +
-      D.pa(`${ox + 168},76 ${ox + 168},164`, 'dash') + D.pa(`${ox + 194},164 ${ox + 194},76`, 'dash') + D.t(ox + 236, 120, 'pulse runs', 'bs') + D.t(ox + 236, 136, 'along the probe', 'bs') +
-      D.t(ox + 236, 210, 'probe', 'bs') + D.t(ox + 236, 226, '(rod or cable)', 'bs');
+      D.pa(`${ox + 168},76 ${ox + 168},164`, 'dash') + D.pa(`${ox + 194},164 ${ox + 194},76`, 'dash') + D.t(ox + 208, 120, 'pulse runs', 'bs', 'start') + D.t(ox + 208, 136, 'along the probe', 'bs', 'start') +
+      D.t(ox + 208, 210, 'probe', 'bs', 'start') + D.t(ox + 208, 226, '(rod or cable)', 'bs', 'start');
     return ETO.fig({ id: 'radar', title: 'Non-contact radar and guided-wave radar', w: 740, h: 290, minw: 580, svg: s,
       keys: {
         ant: ['Antenna (horn, rod or parabolic)', 'Sends the microwave signal into the tank. Common frequencies are about 6, 10, 26 and 80 GHz (Endress+Hauser); higher frequencies give a narrower beam for tight spaces.'],
@@ -49,7 +49,7 @@
       `<circle cx="360" cy="160" r="12" fill="none" stroke="var(--ink-2)" stroke-width="2"/><path d="M352 152l16 16M368 152l-16 16" stroke="var(--ink-2)" stroke-width="2"/>` + D.t(110, 100, '⊗ = flow into the page', 'bs', 'start') +
       D.hs('coil', `<rect class="sym" x="320" y="44" width="80" height="22" rx="3"/><rect class="sym" x="320" y="254" width="80" height="22" rx="3"/>`) + D.t(410, 60, 'coil', 'lb', 'start') + D.t(410, 270, 'coil', 'lb', 'start') +
       D.pa('330,70 330,248', 'dash') + D.pa('390,70 390,248', 'dash') + D.t(360, 112, 'B', 'lb') +
-      D.hs('el', `<rect class="sym" x="274" y="152" width="10" height="16"/><rect class="sym" x="436" y="152" width="10" height="16"/>`) + D.t(279, 140, 'electrode', 'bs') + D.t(441, 140, 'electrode', 'bs') +
+      D.hs('el', `<rect class="sym" x="274" y="152" width="10" height="16"/><rect class="sym" x="436" y="152" width="10" height="16"/>`) + D.t(268, 146, 'electrode', 'bs', 'end') + D.t(452, 146, 'electrode', 'bs', 'start') +
       D.w('274,160 230,160 230,300 620,300 620,190') + D.w('446,160 560,160') + D.dot(620, 190) + D.dot(560, 160) +
       D.box(560, 130, 120, 60, 'Transmitter', 'U ∝ B · v · D', 'tx');
     return ETO.fig({ id: 'magf', title: 'Magnetic flow meter – cross-section through the pipe', w: 720, h: 320, minw: 560, svg: s,
