@@ -4,7 +4,7 @@
 
 Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any browser on a phone, tablet or laptop, no install. `ETO-Handbook.html` is the single-file build that is uploaded to the site; `index.html` is the multi-page development version.
 
-**137 pages · 29 calculator pages (267 calculators) + 108 guides · 105 quizzes / 843 questions · 180+ standards cited · 326-term glossary** – v2027.01.98
+**138 pages · 29 calculator pages (267 calculators) + 109 guides · 106 quizzes / 851 questions · 180+ standards cited · 326-term glossary** – v2027.01.99
 
 ### 🧮 Calculators
 | Group | Pages |
@@ -35,7 +35,8 @@ Guides in groups 1–7 end with a **📝 Quick quiz** tab (8 questions each, ins
 | 7 – Safety Systems & Hazardous Areas | Emergency shutdown (ESD), offshore fire & gas, ship fire detection (SOLAS II-2/7, FSS Code Ch. 9, detectors, addressable loops, 2-minute rule, testing), general alarm & public address (signal, sound levels, amplifiers and loops, blackout power, tests, loop faults), electrical safety & isolation, Ex / hazardous areas |
 | 8 – Operations | Troubleshooting assistant (with fault-finding flowcharts and Yes/No walk-throughs: motor won't start, breaker trips, generator won't sync, generator won't build voltage), emergency first actions (blackout, electrical fire, electric shock, steering & propulsion power loss), cable fault location (continuity & insulation tests, fault-type flowchart, tone tracing, TDR note), earth fault hunting (IT / DC systems, feeder-by-feeder hunt, tools), insulation resistance testing (IEEE 43, PI / DAR, cables & switchboards, HV withstand & step-voltage tests), preventive maintenance guide (with critical spares, storage, reorder calculator), thermography & condition monitoring |
 | Future Smart Marine Technologies | Autonomous ships – MASS (IMO MASS Code, remote control centre & link, sensors, fallback), wind-assisted propulsion (rotor, suction & wing sails), hybrid power, batteries & shore power, fully electric ships & charging (Ampere, Ellen, Tycho Brahe, China Zorrilla, Yara Birkeland specs, energy per trip, automatic charging), lithium-ion battery systems, fuel cells & DC grids (PEM cell, types, DC protection, IMO MSC.1/Circ.1647 fuel cell space), SEEMP & energy efficiency (EEXI, CII, DCS, EU ETS / FuelEU, drive saving estimate) |
-| 9 – Practical Skills & Career | Workshop tools, handover & documentation, survey / audit / class tips, offshore interview preparation |
+| Rules & Regulations | SOLAS electrical rules (II-1 Part D: main & emergency source, durations, emergency generator starting, shock & fire precautions) · surveys, audits & class |
+| 9 – Practical Skills & Career | Workshop tools, handover & documentation, offshore interview preparation |
 
 - Shared engine `assets/common.js`, styles `assets/style.css`, one file per page in `assets/pages/`.
 - `python3 build_single_file.py` rebuilds `ETO-Handbook.html` after edits. For the release file set `TERSER=/path/to/terser` (or have `terser` on PATH) – the code is then scrambled (minified + mangled). `node tests/bundle.js` checks the built file.
