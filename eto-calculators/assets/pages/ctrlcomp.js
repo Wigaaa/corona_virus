@@ -132,7 +132,7 @@
         '<b>Monitoring relays</b>: phase failure, phase sequence, voltage, imbalance, current and thermistor (PTC) relays – the closed-circuit principle and the limits.',
         '<b>Pilot devices</b>: push-buttons, selector switches with their target tables, indicator lamps and colours.',
         '<b>Solid-state relays</b>: voltage drop and heat, leakage current and the short-circuit failure mode.']) +
-      `<p>Related: ${A('starters.html', 'Motor Starters')} (DOL, star-delta, reversing, interlocks), ${A('protrelays.html', 'Protection Relays')} (generator and feeder protection), ${A('earthfault.html', 'Earth Fault Hunting')} and the timed-contact symbols in ${A('drawings.html', 'Electrical Drawings &amp; Symbols')}.</p>` + NOTE
+      `<p>Related: ${A('starters.html', 'Motor Starters')} (DOL, star-delta, reversing, interlocks), ${A('protrelays.html', 'Protection Relays')} (generator and feeder protection), ${A('earthfault.html', 'Earth Fault Hunting')}, ${A('proxsensors.html', 'Position &amp; Proximity Sensors')} and the timed-contact symbols in ${A('drawings.html', 'Electrical Drawings &amp; Symbols')}.</p>` + NOTE
     ],
     ['supply', '🔌', 'Control supply & control transformers', () =>
       FIG1() + L([
