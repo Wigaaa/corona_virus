@@ -16,6 +16,8 @@ def protect(js):
 root = pathlib.Path(__file__).parent
 subprocess.run(['python3', str(root / 'tools/build_search_index.py')], check=True)  # refresh the section search index
 rd = lambda p: (root / p).read_text(encoding='utf-8')
+# Cloudflare Web Analytics (cookieless). Public site token.
+CF_BEACON = '<!-- Cloudflare Web Analytics --><script type=\'module\' src=\'https://static.cloudflareinsights.com/beacon.min.js\' data-cf-beacon=\'{"token": "a3d13539ab32447cb13b05362314cae0"}\'></script><!-- End Cloudflare Web Analytics -->'
 idx = rd('index.html')
 # keep the home-page counters right on first paint (the page script recounts the same way after load)
 _cjs = rd('assets/common.js')
@@ -59,6 +61,6 @@ for f in pages:
     js = rd('assets/pages/%s.js' % f[:-5])
     assert '</script' not in js
     out.append("<script>window.ETO_FILE='%s';</script>\n<script>\n%s\n</script>\n" % (f, protect(js)))
-out.append('<script>\n' + protect(about_script) + '\n</script>\n<script>\n' + protect(idx_script) + '\n</script>\n<script>ETO.start();</script>\n</body>\n</html>\n')
+out.append('<script>\n' + protect(about_script) + '\n</script>\n<script>\n' + protect(idx_script) + '\n</script>\n<script>ETO.start();</script>\n' + CF_BEACON + '\n</body>\n</html>\n')
 (root / outname).write_text(''.join(out), encoding='utf-8')
 print(outname, 'written', 'build ' + build, 'scrambled' if terser else 'NOT scrambled (terser not found)', len(''.join(out)) // 1024, 'KB')
