@@ -82,53 +82,6 @@ return ETO.fig({ id: 'gpw', title: 'GMDSS power – main, emergency and the rese
     r220: ['GNSS position input', 'If radio equipment needs an uninterrupted input such as the GNSS position, it must continue if the main or emergency source fails (SOLAS IV/13).'],
     bat: ['Reserve source of energy', 'Independent of the propelling power and of the ship’s electrical system. Battery capacity checked at intervals not exceeding 12 months, when the ship is not at sea. Labelled for GMDSS use only.'],
     lt: ['Light for the radio controls', 'Reliable, permanently arranged and independent of the main and emergency sources (SOLAS IV/6). Commonly fed from the reserve source – check the drawings and test it on battery.'] } }); };
-  const NF4 = () => { const D = ETO.D; const ep = (x, y) => `<rect x="${x - 7}" y="${y - 16}" width="14" height="30" rx="4" style="fill:#f59e0b;stroke:#b45309;stroke-width:1.6"/><line x1="${x}" y1="${y - 16}" x2="${x}" y2="${y - 32}" stroke="currentColor" stroke-width="2"/>`;
-const hull = `<path class="blk" d="M40 120H420L390 175H70Z"/><rect class="blk" x="300" y="72" width="80" height="48" rx="3"/>`;
-return ETO.fig({ id: 'gep', title: 'Float-free EPIRB – from release to rescue', w: 860, h: 380, minw: 680,
-  svg: `<rect x="0" y="150" width="480" height="230" style="fill:color-mix(in srgb,#2563eb 9%,transparent)"/>` + D.hs('sea', `<path d="M0 150q20-8 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#2563eb" stroke-width="2"/>`) + D.t(12, 142, 'sea', 'bs', 'start') +
-    `<g data-v="a">` + D.hs('ship', hull) + D.hs('ep', ep(340, 56) + `<rect x="330" y="62" width="20" height="10" fill="currentColor" opacity=".6"/>`) + D.t(360, 44, 'EPIRB in bracket', 'lb', 'start') + D.t(360, 60, 'with HRU', 'bs', 'start') + `</g>` +
-    `<g data-v="b c d"><g transform="translate(0 175) rotate(-8 230 120)" opacity=".55">${hull}</g>` + D.hs('ep2', ep(250, 140)) + D.t(270, 128, 'floats free · activates', 'lb', 'start') + D.t(90, 200, 'HRU releases at depth', 'bs', 'start') + `</g>` +
-    D.hs('sat', `<rect x="548" y="40" width="26" height="18" rx="3" class="sym"/><rect x="516" y="44" width="28" height="10" style="fill:#2563eb;opacity:.6"/><rect x="578" y="44" width="28" height="10" style="fill:#2563eb;opacity:.6"/>`) + D.t(561, 82, 'Cospas-Sarsat satellite', 'bs') +
-    `<g data-v="c d"><line class="ar dash c2" x1="258" y1="110" x2="540" y2="58" marker-end="url(#ah)"/>` + D.t(410, 72, '406 MHz alert', 'lb') + `</g>` +
-    `<polyline class="ar" data-p="g" points="606,50 740,50 740,168" marker-end="url(#ah)"/>` + D.box(640, 170, 200, 50, 'Ground segment', 'receiving station → MCC', 'gs', 'g') +
-    `<polyline class="ar" data-p="r" points="740,220 740,258" marker-end="url(#ah)"/>` + D.box(640, 260, 200, 50, 'RCC', 'rescue co-ordination centre', 'rcc', 'r', 'grn') +
-    `<polyline class="ar" data-p="r" points="640,285 620,285" marker-end="url(#ah)"/>` + D.box(450, 260, 170, 50, 'SAR units', 'aircraft · ships', 'sar', 'r') +
-    `<g data-v="d"><line class="ar dash" x1="470" y1="260" x2="262" y2="156" marker-end="url(#ah)"/>` + D.t(432, 190, '121.5 MHz homing', 'bs', 'start') + `</g>`,
-  steps: [
-    { t: 'Stowed', d: 'Float-free EPIRB in its bracket with a hydrostatic release unit (HRU), where it can float free. It can also be activated manually.', show: ['a'] },
-    { t: 'Ship sinks', d: 'At depth the HRU releases the EPIRB; it floats to the surface and activates automatically.', show: ['b'] },
-    { t: 'Distress alert', d: 'The EPIRB transmits a 406 MHz distress message through the Cospas-Sarsat system, with the beacon identity and – for GNSS-equipped beacons – the position. The battery must run it for at least 48 hours (IMO performance standard).', show: ['c'] },
-    { t: 'Rescue', d: 'The alert is passed through the Cospas-Sarsat ground segment to the rescue co-ordination centre, which tasks SAR units. They home in on the 121.5 MHz signal (newer beacons may also carry an AIS locating signal).', show: ['d'], live: ['g', 'r'] }],
-  keys: {
-    sea: ['Sea surface', 'The EPIRB floats on the surface after release.'],
-    ship: ['Ship', 'Mount the EPIRB where it can float free, clear of obstructions.'],
-    ep: ['EPIRB in bracket with HRU', 'Check the battery and HRU expiry dates, registration and coding. Disposable HRUs replaced when expired; serviceable HRUs serviced at intervals not exceeding 12 months (SOLAS III/20).'],
-    ep2: ['EPIRB floating', 'Transmitting on 406 MHz with a 121.5 MHz homing signal.'],
-    sat: ['Cospas-Sarsat satellite', 'Receives the 406 MHz distress message.'],
-    gs: ['Ground segment', 'Ground receiving stations and mission control centres pass the alert to the responsible RCC.'],
-    rcc: ['Rescue co-ordination centre', 'Uses the registration data – it must match the ship (checked at survey and in the annual test).'],
-    sar: ['Search and rescue units', 'Home in on the 121.5 MHz signal.'] } }); };
-  const NF5 = () => { const D = ETO.D; const cx = 190, cy = 175, b = 50 * Math.PI / 180, P = r => [cx + r * Math.sin(b), cy - r * Math.cos(b)];
-const dots = [...Array(12)].map((_, i) => { const p = P(80 + i * 6); return `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.6" fill="#16a34a"/>`; }).join('');
-const S = P(80);
-return ETO.fig({ id: 'gsr', title: 'How a SART and an AIS-SART appear on the displays (qualitative)', w: 860, h: 340, minw: 640,
-  svg: D.t(190, 18, 'RADAR (9 GHz X-band)', 'zn') + D.hs('ppi', `<circle cx="${cx}" cy="${cy}" r="150" style="fill:color-mix(in srgb,#16a34a 6%,var(--card));stroke:currentColor;stroke-width:1.6"/>`) +
-    D.hs('own', `<circle cx="${cx}" cy="${cy}" r="6" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4"/>`) + D.t(cx - 10, cy + 20, 'own ship', 'bs', 'end') +
-    D.hs('dots', dots + `<line class="hitp" x1="${S[0]}" y1="${S[1]}" x2="${P(150)[0]}" y2="${P(150)[1]}"/>`) + D.hs('sp', `<circle cx="${S[0].toFixed(1)}" cy="${S[1].toFixed(1)}" r="7" fill="none" stroke="#dc2626" stroke-width="2"/>`) +
-    `<line x1="${cx}" y1="${cy}" x2="${P(150)[0].toFixed(1)}" y2="${P(150)[1].toFixed(1)}" stroke="currentColor" stroke-dasharray="3 5" opacity=".5"/>` +
-    D.t(S[0] - 12, S[1] + 4, 'SART', 'warn', 'end') + D.t(276, 46, 'dots lead outward', 'bs', 'start') + D.t(276, 60, 'along its bearing', 'bs', 'start') +
-    `<line x1="430" y1="20" x2="430" y2="330" stroke="currentColor" stroke-dasharray="4 6" opacity=".45"/>` +
-    D.t(640, 18, 'AIS DISPLAY / ECDIS', 'zn') + `<rect x="470" y="30" width="340" height="230" rx="10" style="fill:var(--card);stroke:var(--line-2)"/>` +
-    D.hs('own2', `<path d="M600 210l8 -22 8 22z" class="sym"/>`) + D.t(624, 214, 'own ship', 'bs', 'start') +
-    D.hs('as', `<circle cx="640" cy="100" r="13" fill="none" stroke="#dc2626" stroke-width="2.6"/><path d="M631 91l18 18M649 91l-18 18" stroke="#dc2626" stroke-width="2.6"/>`) + D.t(662, 96, 'AIS-SART', 'warn', 'start') + D.t(662, 112, '“SART ACTIVE”', 'bs', 'start') +
-    D.t(640, 286, 'Test transmissions show “SART TEST”.', 'bs') + D.t(640, 306, 'Symbol per the display standard (IEC 62288).', 'bs'),
-  keys: {
-    ppi: ['Radar display', 'A radar SART replies when it is interrogated by a 9 GHz X-band radar.'],
-    own: ['Own ship', 'Centre of the display.'],
-    dots: ['SART reply', 'A line of 12 dots leading outward from the SART position along its bearing.'],
-    sp: ['SART position', 'The SART is at the dot nearest own ship.'],
-    own2: ['Own ship', 'On the AIS display or ECDIS.'],
-    as: ['AIS-SART', 'Transmits position and identity on the AIS channels; reported as an AIS-SART on AIS displays and ECDIS.'] } }); };
   const S = [
     ['overview', '📻', 'Overview', () =>
       `<p>The <b>Global Maritime Distress and Safety System (GMDSS)</b> is the internationally agreed system of equipment, procedures and services for distress, urgency and safety communications at sea. Its carriage requirements are in <b>SOLAS Chapter IV</b> (Radiocommunications); the operating procedures and frequencies are in the <b>ITU Radio Regulations</b>. SOLAS Chapter IV applies to all passenger ships and to cargo ships of <b>300 gross tonnage and upwards</b> on international voyages (SOLAS IV/1).</p>` +
@@ -205,28 +158,10 @@ return ETO.fig({ id: 'gsr', title: 'How a SART and an AIS-SART appear on the dis
         'Equipment shall conform to IMO performance standards and be type approved; IEC 61097 series gives the GMDSS equipment test standards, IEC 60945 the general environmental and EMC requirements for navigation and radiocommunication equipment.']) + NOTE
     ],
     ['survival', '🛟', 'EPIRB, SART & survival craft VHF', () =>
-      H('Satellite EPIRB') + L([
-        'Transmits a <b>406 MHz</b> distress message through the <b>Cospas-Sarsat</b> system, which carries the beacon identity (coded with the ship’s MMSI or other approved coding) and – for GNSS-equipped beacons – the position.',
-        'A low-power <b>121.5 MHz homing signal</b> lets aircraft and rescue units home in on the beacon; newer beacons may also carry an AIS locating signal.',
-        'Float-free type, mounted in a bracket with a <b>hydrostatic release unit (HRU)</b> so that it releases and activates automatically if the ship sinks; it can also be activated manually.',
-        'IMO performance standards require the battery to operate the EPIRB for at least <b>48 hours</b>.',
-        'The beacon must be <b>registered</b> with the flag State (or its nominated registry) and the registration and coding must match the ship – checked at survey and in the annual test.',
-        'SOLAS IV/15: satellite EPIRBs shall be tested at intervals not exceeding <b>12 months</b> (Administration may extend to <b>17 months</b>) and subjected to <b>shore-based maintenance</b> at intervals not exceeding <b>5 years</b> – see the maintenance tab.']) +
-      NF4() + H('SART and AIS-SART') + L([
-        'Radar SART: when interrogated by a 9 GHz X-band radar it replies with a series of dots on the radar display, leading outward from the SART position along its bearing.',
-        'AIS-SART: transmits position and an identity reported as an AIS-SART on AIS displays and ECDIS.',
-        'Per IMO performance standards a radar SART must operate for <b>96 hours in standby</b> followed by <b>8 hours</b> of transmission while being interrogated.',
-        'SOLAS III/6: at least one SART (radar or AIS) on each side of every passenger ship and of every cargo ship of 500 GT and upwards; at least one on cargo ships of 300 GT up to 500 GT.',
-        'Stow so they can be rapidly placed in any survival craft; mark the position. Battery expiry date marked on the unit.']) +
-      NF5() + H('Portable two-way VHF radiotelephones') + L([
-        'SOLAS III/6: at least <b>three</b> on every passenger ship and every cargo ship of 500 GT and upwards; at least <b>two</b> on cargo ships of 300 GT up to 500 GT.',
-        'Per IMO performance standards the primary battery is sized for at least <b>8 hours</b> operation at the specified duty cycle; the sealed primary battery is kept for emergency use and replaced by its expiry date.',
-        'Channel 16 and at least one other channel are required; the units must be watertight and suitable for use in survival craft per the IMO performance standard.',
-        'Portable VHFs used daily for cargo or mooring work should not be the GMDSS units unless they are fitted with a separate rechargeable battery – common practice, follow flag guidance.']) +
-      H('Hydrostatic release units (SOLAS III/20)') + L([
-        'Disposable HRUs shall be <b>replaced when their date of expiry has passed</b>; the expiry date is marked by the maker.',
-        'Non-disposable (serviceable) HRUs shall be <b>serviced at intervals not exceeding 12 months</b> at an approved servicing station (extension to 17 months possible per SOLAS III/20 where the Administration allows).',
-        'Check the HRU is the type approved for the EPIRB bracket and that the weak link and lanyard arrangement is correct per the maker.']) + NOTE
+      L([
+        '<b>Satellite EPIRB</b>: float-free, 406 MHz distress alert through Cospas-Sarsat with 121.5 MHz homing; tested at intervals not exceeding 12 months and shore-based maintenance at intervals not exceeding 5 years (SOLAS IV/15).',
+        '<b>SART / AIS-SART</b> and <b>portable two-way VHF</b>: numbers carried per SOLAS III/6.',
+        'Performance standards, the float-free bracket and HRU, annual test, shore-based maintenance, expiry dates and survey points: ' + A('epirbsart.html', 'EPIRB, SART &amp; Portable VHF') + '.']) + NOTE
     ],
     ['power', '🔋', 'Power supply & reserve source', () =>
       H('Supply arrangements (SOLAS IV/13)') + L([
@@ -344,7 +279,7 @@ return ETO.fig({ id: 'gsr', title: 'How a SART and an AIS-SART appear on the dis
         'Record all tests in the GMDSS radio log with time (UTC), result and signature.',
         'Keep EPIRB annual test reports and shore-based maintenance certificates on board for the surveyor.',
         'Plan battery and HRU replacements well before the expiry dates; check spares are not themselves near expiry.',
-        'After any repair to a radio unit, carry out the full functional test (including DSC test call) before declaring it operational.']) + NOTE
+        'After any repair to a radio unit, carry out the full functional test (including DSC test call) before declaring it operational.', 'EPIRB annual test and shore-based maintenance in detail: ' + A('epirbsart.html', 'EPIRB, SART &amp; Portable VHF') + '.']) + NOTE
     ],
     ['trouble', '🧰', 'Troubleshooting', () =>
       TB(['Symptom', 'Likely causes', 'Checks / actions'], [
@@ -356,10 +291,8 @@ return ETO.fig({ id: 'gsr', title: 'How a SART and an AIS-SART appear on the dis
         ['Satellite terminal not logged in', 'Antenna obstructed, GNSS position missing, subscription / commissioning issue, cable fault', 'Check sky view, GNSS, cable and terminal status; contact the service provider per procedure'],
         ['Reserve battery low voltage alarm', 'Charger fault, AC supply lost, battery aged, load left on', 'Check AC supplies and charger output; measure cell / block voltages; check loads; plan capacity test or replacement'],
         ['Charger output but battery not charging', 'Open fuse or breaker, loose or corroded terminal, faulty changeover', 'Check fuses and terminals; measure charge current; inspect changeover circuit'],
-        ['EPIRB self-test fails', 'Battery depleted or expired, internal fault, GNSS test failure', 'Check expiry; repeat per maker; send to approved station; arrange replacement – a failed EPIRB affects the certificate'],
-        ['SART self-test fails', 'Battery depleted or expired, unit fault', 'Replace battery or unit per maker; record and inform the Master'],
         ['DSC equipment shows wrong MMSI', 'Unit replaced or reset, wrong programming', 'Do not transmit; have it reprogrammed per maker / flag procedure; check EPIRB coding too'],
-        ['Inadvertent distress alert transmitted', 'Button pressed during test or cleaning, EPIRB activated when removed', 'Cancel immediately per the false alerts tab; record in log; report per company procedure']]) + NOTE
+        ['Inadvertent distress alert transmitted', 'Button pressed during test or cleaning, EPIRB activated when removed', 'Cancel immediately per the false alerts tab; record in log; report per company procedure']]) + L(['EPIRB, SART and portable VHF faults: ' + A('epirbsart.html', 'EPIRB, SART &amp; Portable VHF') + '.']) + NOTE
     ],
     ['survey', '🔍', 'Survey & audit points', () =>
       H('Radio survey (SOLAS Chapter I)') + L([
@@ -372,13 +305,12 @@ return ETO.fig({ id: 'gsr', title: 'How a SART and an AIS-SART appear on the dis
         ['VHF, MF and MF/HF', 'Operational test including DSC test call where possible; correct MMSI; position input; distress button covers'],
         ['Satellite terminal and EGC', 'Logged in to the recognised service; test function; MSI reception'],
         ['NAVTEX', 'Operational; correct station selection; message reception'],
-        ['EPIRB', 'Registration, coding matching the ship, annual test report, shore-based maintenance record, battery and HRU expiry dates, correct mounting'],
-        ['SART / AIS-SART and portable VHF', 'Number per SOLAS III/6, self-test, battery expiry, stowage'],
+        ['EPIRB, SART and portable VHF', 'See the EPIRB, SART &amp; Portable VHF guide (link below)'],
         ['Reserve source of energy', 'Battery condition, automatic charging, alarms, record of annual capacity check; changeover to battery demonstrated'],
         ['Emergency light for radio controls', 'Works independent of main and emergency sources'],
         ['Maintenance methods', 'Duplicated equipment working, shore-based maintenance agreement on board, or qualified person / spares for at-sea maintenance as stated on the Record of Equipment'],
         ['Antennas and installation', 'Condition of antennas, insulators, cables and earthing; equipment location and protection'],
-        ['Operator familiarity (PSC)', 'Officers can demonstrate distress procedures and cancellation of a false alert']]) + NOTE
+        ['Operator familiarity (PSC)', 'Officers can demonstrate distress procedures and cancellation of a false alert']]) + L(['EPIRB, SART and portable VHF survey points: ' + A('epirbsart.html', 'EPIRB, SART &amp; Portable VHF') + '.']) + NOTE
     ],
     ['refs', '📚', 'References', () =>
       TB(['Document', 'What this guide uses it for'], [
@@ -393,7 +325,7 @@ return ETO.fig({ id: 'gsr', title: 'How a SART and an AIS-SART appear on the dis
   ];
   ETO.page({
     title: 'GMDSS & Radio Equipment (Guide)', icon: '📻', accent: '#0369a1',
-    subtitle: 'The ETO’s view of GMDSS – sea areas and functions, VHF / MF / HF DSC, recognised satellite services, NAVTEX and EGC, EPIRB, SART and portable VHF, the 2024 modernisation, reserve source of energy and batteries, antennas and earthing, maintenance methods, tests, false alerts and the radio survey.',
+    subtitle: 'The ETO’s view of GMDSS – sea areas and functions, VHF / MF / HF DSC, recognised satellite services, NAVTEX and EGC, a summary of EPIRB, SART and portable VHF, the 2024 modernisation, reserve source of energy and batteries, antennas and earthing, maintenance methods, tests, false alerts and the radio survey.',
     refs: ['SOLAS Ch. IV', 'SOLAS Ch. I', 'ITU Radio Regulations', 'IMO MSC/Circ.1039', 'IMO MSC/Circ.1040', 'IEC 61097 series'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

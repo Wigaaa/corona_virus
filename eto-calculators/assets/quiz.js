@@ -1413,3 +1413,12 @@ Object.assign(window.ETO_QUIZ,{vhfmfhf:[
 ['Minimum MF/HF transmitter output power (MSC.512(105))?',['6 W','25 W','60 W','400 W'],2,'At least 60 W; over 400 W on MF must be reducible to 400 W.'],
 ['How fast must a scanning MF/HF DSC watch receiver cover all selected channels?',['Within 2 seconds','Within 10 seconds','Within 1 minute','Within 5 minutes'],0,'MSC.512(105) A 2.4.7.'],
 ['A VHF DSC manual position older than how long triggers an alert?',['10 minutes','1 hour','24 hours','4 hours'],3,'MSC.511(105) D 1.2.7; over 23.5 h it is erased.']]});
+Object.assign(window.ETO_QUIZ,{epirbsart:[
+['How long must the battery of a 406 MHz EPIRB operate it?',['24 hours','At least 48 hours','96 hours','8 hours'],1,'MSC.471(101) A 2.4.'],
+['Before what depth must an installed EPIRB release and float free?',['10 m','20 m','4 m','1 m'],2,'MSC.471(101) A 2.6.3 – at any list or trim.'],
+['What should the EPIRB lanyard NOT be tied to?',['The ship or the bracket','A liferaft','A lifeboat','A person in the water'],0,'MSC.471(101) A 2.3.10; MSC.1/Circ.1040/Rev.2 4.15.'],
+['A radar SART must work on standby for 96 h and then transmit for how long?',['1 hour','4 hours','48 hours','8 hours'],3,'A.802(19) 2.2, continuously interrogated at 1 kHz.'],
+['Within what time after activation must an AIS-SART transmit?',['5 seconds','1 minute','5 minutes','15 minutes'],1,'MSC.246(83) 2.6.'],
+['What is the minimum effective radiated power of a survival craft portable VHF?',['1 W','5 W','0.25 W','25 W'],2,'MSC.515(105) 7; above 1 W a switch reduces it to 1 W or less.'],
+['How is the expiry date of a portable VHF primary battery worked out?',['Date of manufacture of the cells + shelf life','Date of installation + 5 years','Date of first use + 8 hours','Date of last survey + 12 months'],0,'MSC.515(105) 13.2; a broken seal voids it.'],
+['Shore-based maintenance of an EPIRB is required at intervals not exceeding…',['12 months','17 months','2 years','5 years'],3,'SOLAS IV/15; MSC.1/Circ.1039/Rev.1 4.2.']]});
