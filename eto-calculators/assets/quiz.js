@@ -1349,3 +1349,13 @@ Object.assign(window.ETO_QUIZ, { drilling: [
   ['Lighting and electrical equipment in the derrick must be…', ['Ex-certified or tripped on gas detection', 'IP20', 'Fed only from the emergency switchboard', 'Switched off during drilling'], 0, 'DNV-OS-E101 Ch.2 Sec.5 [2.2.4].'],
   ['An older drilling unit with SCR drives uses which motors for the drawworks and mud pumps?', ['Synchronous motors', 'Stepper motors', 'Single-phase motors', 'DC motors fed with controlled DC from thyristor bridges'], 3, 'SCR systems convert AC to variable DC for DC motors (from search results on drilling SCR systems).']
 ] });
+Object.assign(window.ETO_QUIZ, { ssas: [
+  ['What happens on board when an SSAS activation point is operated?', ['The general alarm sounds', 'Nothing – no alarm or indication is raised on board', 'A red lamp flashes on the bridge', 'The VHF sends a DSC call to nearby ships'], 1, 'MSC.147(77) 5.1: the alert is covert.'],
+  ['How many SSAS activation points are required at least?', ['One, anywhere', 'Three', 'Two, one of them on the navigation bridge', 'One in every cabin'], 2, 'MSC.147(77) 1.1 and MSC/Circ.1072.'],
+  ['What must the SSAS transmission include?', ['Ship identity and current position with date and time', 'Only the ship name', 'A voice message from the master', 'The cargo manifest'], 0, 'MSC.147(77) 6.1.'],
+  ['Who is the ship security alert addressed to?', ['All ships within 20 NM', 'The nearest coast radio station by VHF', 'The pilot station', 'A shore station – a competent authority designated by the Administration'], 3, 'MSC.147(77): addressed to a shore station, not to ship stations.'],
+  ['What must activation points be protected against?', ['Water only', 'Inadvertent operation – but without seals, lids or covers to break', 'Being used from the bridge', 'Power failure'], 1, 'MSC.147(77) 4.1.'],
+  ['If the SSAS is powered from the main source, what else is needed?', ['Nothing', 'A second antenna', 'The ability to operate it from an alternative source of power', 'A dedicated generator'], 2, 'MSC.147(77) 3.1.'],
+  ['What must be done before an SSAS test?', ['Notify those concerned so the test does not cause an emergency response', 'Nothing – tests are silent', 'Sound the general alarm', 'Switch off the GMDSS'], 0, 'MSC/Circ.1155 part II.'],
+  ['How long does an activated SSAS alert continue?', ['One transmission only', '10 minutes', 'Until the GMDSS is reset', 'Until it is deactivated and / or reset'], 3, 'MSC.147(77) 6.2.']
+] });
