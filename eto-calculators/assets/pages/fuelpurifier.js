@@ -237,7 +237,7 @@
       H('Fire risks') + L([
         'Fuel leaks spraying on <b>hot surfaces</b> (above about 220 °C, e.g. exhaust manifolds, turbochargers) are a major cause of engine room fires (SOLAS II-2 requires insulation of hot surfaces).',
         'Fuel pipes must have spray shields on flanges near hot surfaces; high-pressure pipes are jacketed with leak detection.',
-        'Separator rooms are often fitted with local fire protection (water mist) and separate ventilation – know the release and fan stops.',
+        'Separator rooms are often fitted with local fire protection (water mist) and separate ventilation – know the release and fan stops – see ' + A('watermist.html', 'Water Mist Fire Protection') + '.',
         'Oil mist and leaks from separator covers, heater flanges and filters – report and fix leaks immediately.',
         'Electric heaters and motors in oily areas: keep terminal boxes closed and clean, no oily rags near equipment.']) +
       H('Personal safety') + L([

@@ -1298,3 +1298,14 @@ Object.assign(window.ETO_QUIZ, { hospcall: [
   ['After a blackout test, what should you do with the hospital call system?', ['Nothing', 'Check it restarted and test a call', 'Replace all call units', 'Switch it off until the next port'], 1, 'Confirm the control unit restarted and that a call reaches the indicators.'],
   ['A bathroom call unit gives false calls. Likely cause?', ['Moisture in the unit', 'Wrong lamp colour', 'Too many beds', 'High ambient light'], 0, 'Moisture, a stuck button or cable damage; dry and reseal wet units.']
 ] });
+
+Object.assign(window.ETO_QUIZ, { watermist: [
+  ['SOLAS II-2/10.5.6 local application systems are required in category A machinery spaces above what volume?', ['100 m³', '500 m³', '1,000 m³', '5,000 m³'], 1, 'Category A machinery spaces above 500 m³ (passenger ships ≥ 500 GT, cargo ships ≥ 2,000 GT).'],
+  ['Which of these is NOT listed as an area to protect by local application?', ['Boiler fronts', 'Purifiers for heated fuel oil', 'The steering gear hydraulic unit', 'Fire hazard portions of engines for propulsion and power generation'], 2, 'SOLAS 10.5.6.3: engines, boiler fronts, incinerators and purifiers for heated fuel oil.'],
+  ['In a periodically unattended machinery space, how must the local application system be released?', ['Manual only', 'Automatic only', 'Both automatic and manual', 'From shore only'], 2, 'UMS spaces need automatic and manual release; continuously manned spaces need only manual.'],
+  ['Where must the local application alarm sound when the system is activated?', ['In the protected space and at continuously manned stations', 'Only in the Master’s cabin', 'Only on deck', 'Nowhere – it is silent'], 0, 'SOLAS 10.5.6.4: visual and distinct audible alarm, naming the system activated.'],
+  ['Should activating the local application system require stopping the engine?', ['Yes, always', 'Only on cargo ships', 'Only at night', 'No – it must work without engine shutdown, evacuation or sealing'], 3, 'SOLAS 10.5.6.3 and MSC/Circ.1082.'],
+  ['Which IMO circular revised MSC/Circ.913 for local application systems?', ['MSC.1/Circ.1387', 'MSC/Circ.1165', 'A.800(19)', 'MSC.1/Circ.1432'], 0, 'MSC.1/Circ.1387; Circ.1165 is total flooding, A.800(19) accommodation, Circ.1432 maintenance.'],
+  ['Minimum enclosure rating for local application components inside the protected space?', ['IP00', 'IPX4', 'IP20', 'No requirement'], 1, 'IPX4, and only for components in the protected space (MSC/Circ.1082 interpretation).'],
+  ['A section valve does not open on test, but the pump starts. What do you check first?', ['The fresh water tank level', 'The boiler burner', 'Voltage at the valve actuator and its coil / cable', 'The galley exhaust fan'], 2, 'The pump start proves the panel released; check the output to that section’s valve.']
+] });

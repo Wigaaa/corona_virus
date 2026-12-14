@@ -1,5 +1,5 @@
 (function () {
-  const { heading: H, stepList: L, table: TB } = ETO.ui;
+  const { heading: H, stepList: L, table: TB, pageLink: A } = ETO.ui;
   const NOTE = '<p>Set-points, intervals and actions shown are typical industry values. The installation’s Cause &amp; Effect charts, Safety Requirement Specification, maker manuals and class / flag requirements always govern.</p>';
 
   const NF1 = () => { const D = ETO.D; const ins = [['Fire detectors', 'flame · heat · smoke', 'fd'], ['Gas detectors', '4–20 mA · point / open-path', 'gd'], ['Manual call points', 'break-glass · Ex outdoors', 'mcp'], ['Fire alarm panel', 'addressable loops', 'fap']];
@@ -227,7 +227,7 @@ return ETO.fig({ id: 'fgp', title: 'Gas detector placement – light gas high, h
     ['outputs', '🚿', 'Protective actions & suppression', () =>
       TB(['System', 'How it is released', 'ETO points'], [
         ['Deluge (open nozzles)', 'Deluge valve opened by solenoid / pilot (or fusible-plug pneumatic loop)', 'Solenoid coil and line monitoring; manual release stations; test with release blocked where design allows'],
-        ['Water mist', 'Section valves + pump unit', 'Pump control panel, pressure switches, section valve position feedback'],
+        ['Water mist', 'Section valves + pump unit', 'Pump control panel, pressure switches, section valve position feedback – see ' + A('watermist.html', 'Water Mist Fire Protection')],
         ['Fire pumps', 'Automatic start on fire / pressure drop', 'Start circuits, diesel-pump batteries & charger, controller in auto'],
         ['Foam', 'Foam pumps / proportioners with water systems (helideck, process)', 'Valve actuators, low-level alarms of foam tanks'],
         ['CO₂ total flooding', 'Manual release after evacuation; pre-discharge alarm + delay', 'LOCK-OUT valve / system isolated before entry for maintenance; ventilation & door interlocks; release alarms'],
