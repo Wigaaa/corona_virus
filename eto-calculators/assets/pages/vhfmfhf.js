@@ -192,7 +192,7 @@
     ]
   ];
   ETO.page({
-    title: 'VHF & MF/HF Radio (Guide)', icon: '📻', accent: '#9333ea',
+    title: 'VHF & MF/HF Radio (Guide)', icon: '📻', accent: '#1d4ed8',
     subtitle: 'VHF and MF/HF radio for the ETO: VHF DSC and channel 70 watch, MF/HF transceivers, tuners and DSC watch receivers, distress frequencies, DSC distress alerting, antennas and SWR, supplies, position input, MSC.511(105) and MSC.512(105), maintenance and troubleshooting.',
     refs: ['MSC.511(105)', 'MSC.512(105)', 'SOLAS IV'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))

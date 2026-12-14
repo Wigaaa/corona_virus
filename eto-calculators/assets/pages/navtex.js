@@ -166,7 +166,7 @@
     ]
   ];
   ETO.page({
-    title: 'NAVTEX (Guide)', icon: '📠', accent: '#9333ea',
+    title: 'NAVTEX (Guide)', icon: '📠', accent: '#1d4ed8',
     subtitle: 'NAVTEX for the ETO: 518, 490 and 4209.5 kHz services, message format B1B2B3B4 and subjects that cannot be rejected, station selection, receiver and antenna, MSC.148(77), maintenance and troubleshooting.',
     refs: ['SOLAS IV/7.1.4', 'MSC.148(77)', 'NAVTEX Manual'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
