@@ -64,7 +64,8 @@
       '<p>NAVTEX is the automatic broadcast of maritime safety information (MSI) – navigational and meteorological warnings, forecasts and search and rescue information – to ships in coastal waters. The receiver prints or displays it without any operator action.</p>' +
       L([
         'SOLAS IV/7.1.4 requires a receiver for International NAVTEX; SOLAS IV/12.2 requires every ship at sea to keep a watch for MSI broadcasts for its area (quoted in the NAVTEX Manual).',
-        'Where there is no NAVTEX coverage, MSI comes by satellite EGC – see ' + A('gmdss.html', 'GMDSS &amp; Radio Equipment') + '.']) + NOTE
+        'Where there is no NAVTEX coverage, MSI comes by satellite EGC – see ' + A('gmdss.html', 'GMDSS &amp; Radio Equipment') + '.',
+        'Radio installations: ' + A('vhfmfhf.html', 'VHF &amp; MF/HF Radio') + '.']) + NOTE
     ],
     ['how', '📡', 'How NAVTEX works', () =>
       FIG1() +

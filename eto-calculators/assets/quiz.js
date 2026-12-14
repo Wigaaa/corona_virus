@@ -1404,3 +1404,12 @@ Object.assign(window.ETO_QUIZ,{navtex:[
 ['Why is a repeated message not printed again?',['The printer is off','The station stops sending','Its identity B1B2B3B4 is stored for about 72 hours','The B2 character changes'],2,'Message identities are stored and erased after 60–72 h.'],
 ['What marks the start and end of a NAVTEX message?',['ZCZC … NNNN','START … END','SOS … AR','BT … SK'],0,'ZCZC B1B2B3B4 at the start, NNNN at the end.'],
 ['How long must B1/B2 selections survive a power interruption (MSC.148(77))?',['1 minute','10 minutes','30 minutes','Interruptions shorter than 6 h'],3,'MSC.148(77) 6.3.1.']]});
+Object.assign(window.ETO_QUIZ,{vhfmfhf:[
+['On which VHF channel is the dedicated DSC watch kept?',['16','70','13','6'],1,'MSC.511(105) A 2.4.6.'],
+['What is the VHF transmitter output power range (MSC.511(105))?',['1 to 5 W','50 to 100 W','6 to 25 W, reducible to under 1 W','Exactly 60 W'],2,'MSC.511(105) B 3.'],
+['How long must the distress button be held to send a DSC distress alert?',['At least 3 seconds','0.5 seconds','10 seconds','Until a reply is heard'],0,'Flashing light and intermittent sound start at once; the alert goes after 3 s.'],
+['What counts as the first of the two independent actions for a distress alert?',['Selecting the channel','Entering the MMSI','Pressing PTT','Lifting the protective lid'],3,'MSC.511(105) A 2.8.'],
+['Which is the MF DSC distress frequency?',['2182 kHz','2187.5 kHz','2177 kHz','518 kHz'],1,'2182 kHz is MF voice; 2177 kHz is DSC routine; 518 kHz is NAVTEX.'],
+['Minimum MF/HF transmitter output power (MSC.512(105))?',['6 W','25 W','60 W','400 W'],2,'At least 60 W; over 400 W on MF must be reducible to 400 W.'],
+['How fast must a scanning MF/HF DSC watch receiver cover all selected channels?',['Within 2 seconds','Within 10 seconds','Within 1 minute','Within 5 minutes'],0,'MSC.512(105) A 2.4.7.'],
+['A VHF DSC manual position older than how long triggers an alert?',['10 minutes','1 hour','24 hours','4 hours'],3,'MSC.511(105) D 1.2.7; over 23.5 h it is erased.']]});
