@@ -203,7 +203,8 @@
     ['guide', '5', 'Jack-up & Offshore Systems', 'Jacking, raw water pumps, jetting, drilling rig electrical, cranes, helideck', '#0e7490', 'jackingguide rawwater jetting drilling craneguide helideck'],
     ['guide', '6', 'Auxiliary & Marine Systems', 'Deck machinery & hydraulics, watertight doors, pumps, remote valves, air, fuel & purifiers, boilers & burners, fresh water, sewage, oily water separator & 15 ppm alarm, ballast water, chillers, reefer containers, cathodic protection & antifouling', '#0f766e', 'deckmach wtdoors pumps valves aircomp fuelpurifier boiler watermaker sewage owsguide bwms chiller reefer cathodic'],
     ['guide', 'H', 'Accommodation & Hotel Systems', 'Galley & laundry equipment, telephones & talk-back, TV & CCTV, hot water & heating, cabin electrics, hospital call, lifts', '#b45309', 'galley laundry telephones entertainment hotwater cabinelec hospcall shiplift'],
-    ['guide', '7', 'Safety Systems & Hazardous Areas', 'ESD, fire & gas, ship fire detection, water mist, fixed CO₂, fire pumps, fire doors & ventilation stops, general alarm & PA, lifeboat launching, electrical safety & isolation, Ex / hazardous areas', '#ea580c', 'esd firegas firedet watermist co2fixed firepumps firedoors gapa lsadavit safety hazardous'],
+    ['guide', 'Q', 'Fire & Gas Protection', 'Ship fire detection, offshore fire & gas, water mist, fixed CO₂, fire pumps & emergency fire pump, fire doors, dampers & ventilation stops', '#dc2626', 'firedet firegas watermist co2fixed firepumps firedoors'],
+    ['guide', '7', 'Safety & Emergency Systems', 'ESD, general alarm & PA, lifeboat launching, electrical safety & isolation, Ex / hazardous areas', '#ea580c', 'esd gapa lsadavit safety hazardous'],
     ['guide', '8', 'Operations', 'Troubleshooting assistant, emergency first actions, earth fault hunting, insulation resistance testing, cable fault location, preventive maintenance, condition monitoring', '#16a34a', 'troubleshoot emergency earthfault irtesting cablefault maintenance condition'],
     ['guide', 'X', 'Future Smart Marine Technologies', 'Autonomous ships (MASS), wind-assisted propulsion, hybrid power & shore power, fully electric ships & charging, Li-ion batteries, fuel cells & DC grids, SEEMP & energy efficiency', '#059669', 'mass waps hybrid eship liion fuelcell energyeff'],
     ['guide', 'R', 'Rules & Regulations', 'SOLAS, Port State Control, STCW, surveys & class', '#475569', 'solasel psc stcw survey'],
@@ -213,7 +214,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.02.23';
+  const VERSION = '2027.02.24';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
