@@ -4,7 +4,7 @@
 
 Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any browser on a phone, tablet or laptop, no install. `ETO-Handbook.html` is the single-file build that is uploaded to the site; `index.html` is the multi-page development version.
 
-**157 pages · 29 calculator pages (267 calculators) + 128 guides · 125 quizzes / 1003 questions · 180+ standards cited · 326-term glossary** – v2027.02.20
+**158 pages · 29 calculator pages (267 calculators) + 129 guides · 126 quizzes / 1011 questions · 180+ standards cited · 326-term glossary** – v2027.02.21
 
 ### 🧮 Calculators
 | Group | Pages |
@@ -29,7 +29,7 @@ Guides in groups 1–7 end with a **📝 Quick quiz** tab (8 questions each, ins
 | 2 – DP & Steering | Dynamic positioning, steering gear |
 | Thrusters & Propulsion | Thruster systems overview (all families, sea trials), tunnel thrusters, azimuth & retractable thrusters, pods & rim-driven thrusters, Voith-Schneider propellers |
 | 3 – Navigation Equipment | Gyrocompass & heading systems · GNSS receivers · speed log · anemometer & wind sensors · echo sounder · radar & ARPA · ECDIS · AIS · autopilot · BNWAS · bridge alert management · VDR / S-VDR · navigation lights · bridge windows, wipers & clear-view screens · ship’s whistle & sound signals · lightning protection & antenna earthing |
-| 4 – ICT & Communications | Cyber & OT security · GMDSS & radio equipment · ship security alert system (SSAS) · onboard networks & satcom |
+| 4 – ICT & Communications | Cyber & OT security · GMDSS & radio equipment · NAVTEX · ship security alert system (SSAS) · onboard networks & satcom |
 | 5 – Jack-up & Offshore Systems | Jacking systems, raw water pumps, jetting system, drilling rig electrical systems (drives, drawworks braking, DNV-OS-E101), cranes, helideck lighting & monitoring |
 | 6 – Auxiliary & Marine Systems | Deck machinery & hydraulics (windlass, mooring winches, brakes, HPUs), watertight doors (SOLAS times and alarms, bridge console modes, local controls, hydraulics, drills and faults), pumps, remote control valves, air compressors, fuel oil & purifiers, fresh water maker, sewage treatment, oily water separator & 15 ppm bilge alarm (MARPOL Annex I, MEPC.107(49), automatic stop, data recording, calibration, faults), ballast water management, chiller & refrigeration, cathodic protection & antifouling (ICCP, anodes, MGPS) |
 | Accommodation & Hotel Systems | Galley equipment (galley supply, heating elements & controls, SOLAS II-2 deep-fat fryer and exhaust duct fire safety, faults) · laundry equipment (washer-extractors, tumble dryers, VFD drives, door interlocks, dryer lint fire risk) · telephones & talk-back (exchange, sound-powered telephones, talk-back, bridge–engine–steering gear rules, engineers’ alarm) · TV, entertainment & CCTV (satellite TV antennas, multiswitch distribution, IP CCTV & PoE, passenger-ship TV surveillance, MLC crew connectivity) · hot water, heating & Legionella (calorifiers, immersion heater controls, Legionella control in water and AC systems, accommodation heating) · cabin & accommodation electrical installation (distribution boards, sockets & shaver units, wet spaces, personal appliances, cabin fire risks) · hospital call system (MGN 481 bed call, call system operation, hospital lighting & portable lamp, testing) · lifts on ships |

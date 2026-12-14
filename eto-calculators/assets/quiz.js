@@ -1395,3 +1395,12 @@ Object.assign(window.ETO_QUIZ,{lightning:[
 ['What is a common sign that a coax surge arrester has worn out?',['The antenna turns red','The breaker trips','High VSWR','The GNSS shows a wrong date'],2,'Arresters often fail as a source of high VSWR rather than an open circuit (general radio guidance).'],
 ['Why are earth connections arranged so circulating currents do not flow through them?',['To avoid interference with radio, radar, communication and control circuits','To save copper','To reduce cable weight','To allow hull return distribution'],0,'DNV Sec.2 C 103 b (IACS UR E11).'],
 ['After a lightning strike near the ship, what should the ETO do?',['Nothing if the lights stay on','Only reset the GNSS','Wait for the next survey','Check all nav and radio equipment, conductors and bonds, then record and report'],3,'Damage can appear on equipment far from the strike.']]});
+Object.assign(window.ETO_QUIZ,{navtex:[
+['On which frequency is the International NAVTEX service broadcast?',['490 kHz','518 kHz','2187.5 kHz','4209.5 kHz only'],1,'518 kHz in English; 490 and 4209.5 kHz are national services.'],
+['Which B2 subjects cannot be deselected on the receiver?',['C, E, F','G, H, J','A, B, D and L','Only Z'],2,'NAVTEX Manual 5.3.4.'],
+['What does B2 = D mean?',['Search and rescue information, piracy warnings, tsunamis – sounds the alarm','Meteorological forecasts','Ice reports','No message on hand'],0,'D sets off the receiver alarm, reset only manually.'],
+['A message numbered B3B4 = 00…',['Is a test message','Is ignored','Is printed only once a day','Cannot be rejected and overrides all selections'],3,'NAVTEX Manual 5.4.3.'],
+['What is the designed maximum range of a NAVTEX transmitter?',['50 nm','About 400 nm','1000 nm','Worldwide'],1,'NAVTEX Manual 5.2.3.'],
+['Why is a repeated message not printed again?',['The printer is off','The station stops sending','Its identity B1B2B3B4 is stored for about 72 hours','The B2 character changes'],2,'Message identities are stored and erased after 60–72 h.'],
+['What marks the start and end of a NAVTEX message?',['ZCZC … NNNN','START … END','SOS … AR','BT … SK'],0,'ZCZC B1B2B3B4 at the start, NNNN at the end.'],
+['How long must B1/B2 selections survive a power interruption (MSC.148(77))?',['1 minute','10 minutes','30 minutes','Interruptions shorter than 6 h'],3,'MSC.148(77) 6.3.1.']]});
