@@ -1287,3 +1287,14 @@ Object.assign(window.ETO_QUIZ, { cabinelec: [
   ['Where sockets are supplied at different voltages, what is required?', ['They are clearly marked and plugs of one supply do not fit the other', 'They are painted red', 'They are all fitted with RCDs', 'Only one voltage may be used per deck'], 0, '46 CFR 111.79-13 (US) and MGN 629 8.1.8 (UK fishing vessels).'],
   ['On an insulated (IT) system, a cabin light fitting fills with water. What do you expect first?', ['The main breaker trips', 'An earth-fault alarm on the insulation monitor', 'The generator stops', 'Nothing can happen'], 1, 'A single earth fault on an IT system gives an alarm; isolate the fitting and trace the fault.']
 ] });
+
+Object.assign(window.ETO_QUIZ, { hospcall: [
+  ['According to MGN 481, what should each hospital bed have for calling help?', ['A telephone to the bridge', 'An electric bell push communicating with the sleeping room of the person in charge of the patient', 'A PA microphone', 'A fire alarm call point'], 1, 'MGN 481 19.7(d).'],
+  ['How bright should the portable lamp in a permanent hospital be (MGN 481)?', ['100 lumens', '200 lumens', '600 lumens', '1000 lumens'], 2, '19.6: 600 lm in a permanent hospital, 400 lm in a hospital ward.'],
+  ['On many maker systems, why must someone go to the room to clear a call?', ['The visual alarm stays on until reset in the room', 'The buzzer cannot be silenced anywhere', 'The bridge must log it first', 'The system restarts automatically'], 0, 'Reset is at the bed call unit or a reset unit in the room.'],
+  ['Which other call alarm is often part of the same maker system as the hospital call?', ['The engine telegraph', 'The navigation lights alarm', 'The bilge alarm', 'The refrigerated-room (man-trapped) alarm'], 3, 'Makers combine hospital and refrigerator-room alarms in one system.'],
+  ['Hospital beds per crew under MGN 481 19.3?', ['One bed per 50 seafarers (or fraction), up to 4', 'One per 10, no limit', 'Two beds always', 'One per 100, up to 2'], 0, '19.3: one bed per 50 seafarers or fraction, up to a maximum of 4.'],
+  ['What lighting level does the MGN 481 annex give at general measurement points in a hospital ward?', ['10 lux', '300 lux', '50 lux', '500 lux'], 2, 'Annex: 50 lux general, 100 lux at any washbasin.'],
+  ['After a blackout test, what should you do with the hospital call system?', ['Nothing', 'Check it restarted and test a call', 'Replace all call units', 'Switch it off until the next port'], 1, 'Confirm the control unit restarted and that a call reaches the indicators.'],
+  ['A bathroom call unit gives false calls. Likely cause?', ['Moisture in the unit', 'Wrong lamp colour', 'Too many beds', 'High ambient light'], 0, 'Moisture, a stuck button or cable damage; dry and reseal wet units.']
+] });
