@@ -153,7 +153,7 @@ return ETO.fig({ id: 'prs', title: 'Restart after blackout – sequential groups
         ['Earth fault / insulation', 'Insulation failure in IT systems', 'Insulation monitoring device, earth-fault relays on larger motors']]) +
       L([
         'Overload relays are normally set to the motor <b>nameplate current</b> (for star-delta: the phase current, i.e. about 0.58 × line current when the relay is in the delta loop) – follow the starter diagram.',
-        'Fire pumps: protection philosophy may differ – some class / flag rules require that overload only alarms and does not trip. Check the vessel documentation before changing settings.']) + NOTE
+        'Fire pumps: protection is set as shown on the approved drawings – never change fire pump protection settings on board without the drawings and class approval. See ' + A('firepumps.html', 'Fire Pumps &amp; Emergency Fire Pump') + '.']) + NOTE
     ],
     ['eto', '🎓', 'What the ETO should know', () =>
       H('Affinity laws (centrifugal pumps, same impeller)') + L([
