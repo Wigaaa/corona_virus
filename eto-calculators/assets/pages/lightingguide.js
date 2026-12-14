@@ -112,16 +112,11 @@
     ],
     ['nav', '🚁', 'Helideck & obstruction lights', () =>
       `<p>Navigation and signal lights (COLREG lanterns, navigation light panel, signal lamps) are now in the ${A('navlights.html', 'Navigation Lights')} guide.</p>` +
-      H('Helideck lighting (CAP 437 – qualitative)') + TB(['Light', 'Purpose'], [
-        ['Perimeter lights', 'Green lights around the landing area edge to define the deck at night'],
-        ['TD/PM circle & H lighting', 'Touchdown / positioning marking and H lit (modern standard on many installations)'],
-        ['Floodlights', 'Illuminate the deck surface, positioned to avoid dazzling the pilot'],
-        ['Status lights', 'Red flashing lights warning that the deck is unsafe for landing (e.g. gas release, unsafe condition)'],
-        ['Wind sock lighting', 'Wind direction indicator illuminated at night'],
-        ['Obstacle lights', 'Red lights on obstacles near the helideck approach']]) +
-      L(['Helideck lighting must be supplied from a source that remains available on loss of main power (emergency / UPS) per the applicable rules.', 'CAP 437 and national aviation / flag requirements govern specifications; the HLO and helideck inspections (e.g. HCA) verify compliance.']) +
+      L([
+        'Helideck lighting – perimeter lights, floodlights, status lights, the wind indicator light and obstruction lights – must stay available on loss of main power.',
+        'Light colours and intensities, the supply arrangement, status light logic, tests and faults are in the ' + A('helideck.html', 'Helideck Lighting &amp; Monitoring') + ' guide.']) +
       H('Obstruction / aviation lights (rigs and units)') + L([
-        'Tall structures (derricks, cranes, flare booms) carry <b>aviation obstruction lights</b> – red or white, steady or flashing, according to the coastal state / aviation authority.',
+        'Tall structures (derricks, cranes, flare booms) carry <b>aviation obstruction lights</b> according to the coastal state / aviation authority – helideck obstruction lights: see the Helideck guide.',
         'Fixed installations may also need <b>marine navigation aids</b> (white flashing Morse “U” lights, fog horn) per coastal state rules.',
         'Supplies are typically backed by battery / UPS with failure alarm to the control room.',
         'Access for lamp change on high structures needs work-at-height control and permits.']) + NOTE
@@ -186,7 +181,7 @@
         ['Weekly', 'Emergency generator test run with emergency lighting check; insulation monitor readings for lighting systems'],
         ['Monthly', 'Functional test of emergency and self-contained lighting (simulate supply failure, check all fittings light); exit signs; LLL visual check'],
         ['Monthly', 'Navigation light failure alarm test and changeover between main and emergency supply'],
-        ['Monthly / per HLO', 'Helideck lighting check: perimeter, floodlights, status lights, wind sock light'],
+        ['Monthly / per HLO', 'Helideck lighting check – see the Helideck guide'],
         ['3-monthly', 'Ex lighting visual inspection in hazardous areas; obstruction lights check'],
         ['Yearly', 'Duration test of self-contained and central battery emergency lighting for the required period (per rules / maker)'],
         ['Yearly', 'Insulation resistance test of lighting circuits; inspection of deck fittings, gaskets and junction boxes'],
@@ -206,7 +201,7 @@
         ['LED fitting flickers', 'Failing driver, loose connection, incompatible dimmer, voltage fluctuation', 'Check connections, driver, dimmer compatibility'],
         ['Radio / GNSS interference', 'EMC noise from LED drivers or dimmers', 'Switch circuits off to identify source, replace with EMC-compliant fittings'],
         ['Floodlights not switching on at night', 'Photocell dirty or failed, contactor or timer fault', 'Clean / bypass photocell, check contactor and control circuit'],
-        ['Helideck status lights fault', 'Lamp failure, controller fault, supply lost', 'Check controller alarms, supply, lamps; inform HLO'],
+        ['Helideck status lights fault', 'Lamp failure, controller fault, supply lost', 'See the Helideck guide troubleshooting; inform HLO'],
         ['Ex fitting with broken glass or missing bolts', 'Mechanical damage, corrosion', 'Isolate, replace with certified parts, update Ex register']]) + NOTE
     ],
     ['lessons', '📚', 'Safety & lessons', () =>
@@ -229,7 +224,7 @@
   ETO.page({
     title: 'Lighting Systems (Guide)', icon: '💡', accent: '#65a30d',
     subtitle: 'Main, emergency, transitional and battery lighting, low-location lighting, helideck and obstruction lights, Ex lighting and LED retrofits – with maintenance, testing and troubleshooting for the ETO.',
-    refs: ['SOLAS Ch. II-1 & II-2', 'IMO MODU Code', 'COLREG', 'CAP 437', 'IEC 60092', 'IEC 60079'],
+    refs: ['SOLAS Ch. II-1 & II-2', 'IMO MODU Code', 'COLREG', 'IEC 60092', 'IEC 60079'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });
 })();
