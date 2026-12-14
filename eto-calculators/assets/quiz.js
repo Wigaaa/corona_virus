@@ -1422,3 +1422,12 @@ Object.assign(window.ETO_QUIZ,{epirbsart:[
 ['What is the minimum effective radiated power of a survival craft portable VHF?',['1 W','5 W','0.25 W','25 W'],2,'MSC.515(105) 7; above 1 W a switch reduces it to 1 W or less.'],
 ['How is the expiry date of a portable VHF primary battery worked out?',['Date of manufacture of the cells + shelf life','Date of installation + 5 years','Date of first use + 8 hours','Date of last survey + 12 months'],0,'MSC.515(105) 13.2; a broken seal voids it.'],
 ['Shore-based maintenance of an EPIRB is required at intervals not exceeding…',['12 months','17 months','2 years','5 years'],3,'SOLAS IV/15; MSC.1/Circ.1039/Rev.1 4.2.']]});
+Object.assign(window.ETO_QUIZ,{magcompass:[
+['Apart from its lighting, what electrical supply does a magnetic compass need to operate?',['24 V DC','None','The emergency switchboard','A UPS'],1,'A.382(X) 7.2.'],
+['What must every THD heading output indicate?',['Magnetic heading','Compass heading','True heading','Heading relative to the bow'],2,'MSC.116(73) 4.2.1.'],
+['What must be kept near each magnetic compass?',['Its table or curve of residual deviations','The radio log','The gyro settling log','The VDR test report'],0,'A.382(X) annex I 3.'],
+['Equipment installed near the compass must be marked with…',['Its IP rating','Its weight','Its supply voltage','Its minimum safe distance from the compass'],3,'A.694(17) 6.3.'],
+['The static error of a THD must be less than…',['±0.2°','±1.0°','±1.5°','±5°'],1,'MSC.116(73) 4.3.2.2.'],
+['Steering compass safe distances may be reduced to 65 % of the standard compass values, but not below…',['0.3 m','0.5 m','1 m','3 m'],2,'A.382(X) 8.3.'],
+['What illumination must a magnetic compass have?',['Primary and emergency, with dimming','Daylight only','Emergency only','A torch kept nearby'],0,'A.382(X) 7.1.'],
+['Which ships must carry a THD (or other means) under SOLAS V/19?',['All ships','Only ships of 50 000 GT and upwards','Only tankers','300 GT and upwards and passenger ships'],3,'Feeds heading to radar, plotting aid and AIS.']]});

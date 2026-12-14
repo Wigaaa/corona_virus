@@ -59,39 +59,6 @@ return ETO.fig({ id: 'gyd', title: 'Heading distribution – one source, many us
     ap: ['Autopilot', 'Must follow the selected source after a gyro changeover.'],
     vdr: ['VDR', 'Records heading with the other sensor data.'],
     rep: ['Repeaters', 'Steering repeater at the helm, bearing repeaters on the wings, heading repeater at the emergency steering position (if provided), digital repeaters in cabins / ECR. Step-type repeaters must be realigned after a supply interruption.'] } }); };
-  const NF3 = () => { const D = ETO.D; const cx = 190, cy = 200, P = (r, a) => [(cx + r * Math.sin(a * Math.PI / 180)).toFixed(1), (cy - r * Math.cos(a * Math.PI / 180)).toFixed(1)];
-const arc = (r, a1, a2) => { const p = P(r, a1), q = P(r, a2); return `M${p[0]} ${p[1]}A${r} ${r} 0 0 1 ${q[0]} ${q[1]}`; };
-const ln = (a, r) => { const q = P(r, a); return `M${cx} ${cy}L${q[0]} ${q[1]}`; };
-const tk = [...Array(12)].map((_, i) => { const p = P(150, i * 30), q = P(142, i * 30); return `M${p[0]} ${p[1]}L${q[0]} ${q[1]}`; }).join('');
-return ETO.fig({ id: 'cmp', title: 'Compass, magnetic and true heading', w: 800, h: 380, minw: 620,
-  svg: `<circle cx="${cx}" cy="${cy}" r="150" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="${tk}" stroke="currentColor" stroke-width="1.6"/>` +
-    D.t(352, 205, 'E', 'zn') + D.t(cx, 368, 'S', 'zn') + D.t(28, 205, 'W', 'zn') +
-    D.hs('tn', `<path class="crv c1" style="stroke-width:2.6" d="${ln(0, 150)}"/><path class="hitp" d="${ln(0, 150)}"/>`) + D.t(cx, 40, 'TN', 'lb') +
-    D.hs('mn', `<path class="crv c2" style="stroke-width:2.6" d="${ln(-12, 150)}"/><path class="hitp" d="${ln(-12, 150)}"/>`) + D.t(P(162, -12)[0], P(162, -12)[1], 'MN', 'lb') +
-    D.hs('cn', `<path class="crv c3" style="stroke-width:2.6" d="${ln(-24, 150)}"/><path class="hitp" d="${ln(-24, 150)}"/>`) + D.t(P(164, -25)[0], P(164, -25)[1], 'CN', 'lb') +
-    D.hs('var', `<path class="crv c2" style="stroke-width:5" d="${arc(118, -12, 0)}"/><path class="hitp" d="${arc(118, -12, 0)}"/>`) +
-    D.hs('dev', `<path class="crv c3" style="stroke-width:5" d="${arc(118, -24, -12)}"/><path class="hitp" d="${arc(118, -24, -12)}"/>`) +
-    D.t(16, 24, 'angles exaggerated', 'bs', 'start') + D.t(16, 40, '– not to scale', 'bs', 'start') + D.t(212, 72, 'variation', 'bs', 'start') + D.t(112, 96, 'deviation', 'bs', 'end') +
-    D.hs('sh', `<path class="crv" style="stroke:var(--ink);stroke-width:3.4" d="${ln(60, 140)}" marker-end="url(#ah)"/><path class="hitp" d="${ln(60, 140)}"/>`) + D.t(P(150, 60)[0], +P(150, 60)[1] - 8, 'ship’s head', 'lb', 'start') +
-    D.hs('th', `<path class="crv c1" style="stroke-width:2" d="${arc(62, 0, 60)}"/><path class="hitp" d="${arc(62, 0, 60)}"/>`) + D.t(198, 128, 'true heading', 'bs', 'start') +
-    `<circle cx="${cx}" cy="${cy}" r="4" fill="currentColor"/>` +
-    D.box(440, 30, 230, 48, 'Compass heading', 'read on the compass / THD', 'ch', '', 'alt') +
-    D.pa('555,78 555,136') + D.t(567, 104, 'deviation (E +, W −)', 'lb', 'start') + D.t(567, 120, 'from the deviation card', 'bs', 'start') +
-    D.box(440, 138, 230, 48, 'Magnetic heading', '', 'mh', '', 'alt') +
-    D.pa('555,186 555,244') + D.t(567, 212, 'variation (E +, W −)', 'lb', 'start') + D.t(567, 228, 'from the chart / GNSS model', 'bs', 'start') +
-    D.box(440, 246, 230, 48, 'True heading', '', 'thb', '', 'grn') +
-    D.t(440, 326, 'THD sentence HDG: heading + deviation + variation fields', 'bs', 'start') + D.t(440, 346, 'HDT / THS: true heading', 'bs', 'start'),
-  keys: {
-    tn: ['True north (TN)', 'The geographic meridian – what a settled gyrocompass points to.'],
-    mn: ['Magnetic north (MN)', 'Direction of the earth’s magnetic field at the ship’s position.'],
-    cn: ['Compass north (CN)', 'Where the compass card actually points: magnetic north disturbed by the ship’s own magnetism.'],
-    var: ['Variation', 'Angle between true and magnetic north – depends on position; taken from the chart or the GNSS receiver’s model. A wrong variation shifts the “true” heading by the same amount.'],
-    dev: ['Deviation', 'Angle between magnetic and compass north – caused by the ship’s own magnetism and changes with heading. Reduced by the compass adjuster; the residual is on the deviation card. Respect every equipment’s compass safe distance (IEC 60945).'],
-    sh: ['Ship’s head', 'The direction the ship is heading.'],
-    th: ['True heading', 'Angle from true north to the ship’s head.'],
-    ch: ['Compass heading', 'What the standard magnetic compass (or a THD on it) indicates.'],
-    mh: ['Magnetic heading', 'Compass heading corrected for deviation.'],
-    thb: ['True heading', 'Magnetic heading corrected for variation. Only this may be fed to equipment that expects true heading (HDT / THS).'] } }); };
   const NF4 = () => { const D = ETO.D; return ETO.fig({ id: 'rot', title: 'Rate of turn – derived from the change of heading', w: 880, h: 340, minw: 640,
   svg: `<path class="ax" d="M60 24V150H460"/>` + D.t(54, 34, 'heading', 'bs', 'end') +
     `<path class="ax" d="M60 190V320M60 262H460"/>` + D.t(54, 200, 'ROT', 'bs', 'end') + D.t(460, 336, 'time →', 'bs', 'end') +
@@ -183,18 +150,11 @@ return ETO.fig({ id: 'cmp', title: 'Compass, magnetic and true heading', w: 800,
         'Output or repeater fault.',
         'On newer bridges, alerts are handled in line with the IMO performance standard for bridge alert management – see ' + A('bam.html', 'Bridge Alert Management') + '.']) + NOTE
     ],
-    ['magthd', '🧲', 'Magnetic compass & THD', () =>
-      H('Magnetic compass') + L([
-        'The <b>standard magnetic compass</b> is the heading reference that works <b>without electrical power</b>. It indicates compass heading; true heading = compass heading corrected for <b>deviation</b> (ship’s own magnetism, varies with heading) and <b>variation</b> (local earth’s field, from the chart).',
-        'Deviation is reduced by a <b>compass adjuster</b> using correctors and the residual is recorded on a <b>deviation card</b>; when and how the compass is adjusted is set by flag / company requirements.',
-        'Deviation changes after structural work, cargo of magnetic material, new electrical equipment or cables near the compass. Every equipment maker states a <b>compass safe distance</b> (marked per IEC 60945) – respect it when installing anything on the bridge or monkey island.',
-        'Compass lighting is often from the emergency supply – a classic defect item.',
-        'The spare magnetic compass (150 GT and upwards and passenger ships, SOLAS V/19) must be interchangeable with the standard compass – keep it stowed and protected.']) +
-      NF3() + H('Transmitting heading device (THD)') + L([
-        'A THD transmits heading electronically (IEC 61162 output). A <b>transmitting magnetic compass</b> uses a sensor (e.g. fluxgate or optical pick-up) on the standard compass; its heading is magnetic and must be corrected for deviation and variation before use as true heading.',
-        'Smaller ships use the THD to feed radar, plotting aid and AIS where no gyro is required (300 GT and upwards, SOLAS V/19). The IMO performance standard for THDs covers accuracy and outputs.',
-        'The magnetic heading sentence HDG carries heading with deviation and variation fields; HDT / THS carry true heading – check which one each consumer expects.',
-        'Variation can be entered manually or taken from GNSS (from the receiver’s model); a wrong variation shifts the “true” heading by the same amount.']) +
+    ['magthd', '🧲', 'Magnetic compass, THD & GNSS compass', () =>
+      H('Magnetic compass & THD') + L([
+        'The <b>standard magnetic compass</b> is the heading reference that works without electrical power; it must be corrected for deviation and variation.',
+        'A <b>transmitting heading device (THD)</b> sends heading, corrected to true, to radar, AIS and ECDIS – the usual back-up when the gyro fails.',
+        'Standard, steering and spare compass, deviation card, compass safe distance, THD accuracy and set-up: ' + A('magcompass.html', 'Magnetic Compass &amp; THD') + '.']) +
       H('GNSS compass') + L([
         'GNSS (satellite) compasses with two or more antennas derive heading from carrier phase; they are used as heading sensors on many ships – use only within their type approval.',
         'They share GNSS vulnerabilities (jamming / spoofing, poor sky view); the antenna baseline and alignment to the ship’s centre line are critical – see ' + A('gnss.html', 'GNSS Receivers') + '.']) + NOTE
@@ -266,8 +226,7 @@ return ETO.fig({ id: 'cmp', title: 'Compass, magnetic and true heading', w: 800,
         'The <b>heading interface diagram</b>: every talker, listener, distribution / changeover unit, repeater, baud rate and sentence – and which consumer uses which source.',
         'How to read gyro error from the bridge compass error records and how to apply a correction per maker.',
         'How to realign step repeaters to the master after a supply interruption.',
-        'Magnetic compass basics: deviation, variation, deviation card, compass lighting, and compass safe distances before installing any new equipment on the bridge or monkey island.',
-        'THD set-up: variation source, magnetic vs true output, and where it is used as back-up.',
+        'Magnetic compass, deviation card, compass safe distance and THD set-up: ' + A('magcompass.html', 'Magnetic Compass &amp; THD') + '.',
         'How to read and check heading sentences with a serial listener / laptop (read-only, isolated) and the ' + A('network.html', 'NMEA decoder') + '.',
         'Power supplies, UPS / battery back-up and emergency supply for each gyro.',
         'That the officers are the users: agree every change, test or isolation with the OOW / Master and record it.']) + NOTE
@@ -299,10 +258,8 @@ return ETO.fig({ id: 'cmp', title: 'Compass, magnetic and true heading', w: 800,
         ['Heading deviation alarm between gyros', 'One gyro drifting or failed, wrong source on one consumer', 'Compare both against compass error; change over to good gyro; investigate faulty unit'],
         ['Radar / ECDIS heading frozen, other displays OK', 'Lost serial link or listener port, wrong baud rate', 'Check heading data with a listener at the port; check polarity, distribution unit output, configuration'],
         ['AIS shows wrong heading or no heading', 'Heading not connected or wrong sentence / talker to AIS', 'Check AIS sensor port configuration and data; see AIS guide'],
-        ['THD heading differs from gyro by a steady amount', 'Variation wrong or missing, deviation changed, magnetic vs true confusion', 'Check variation source and value, deviation card, HDG vs HDT set-up'],
-        ['Magnetic compass deviation changed', 'New equipment or cables near compass, structural work, magnetic cargo', 'Check compass safe distances of recent installations; report for compass adjustment'],
         ['Gyro on DC back-up alarm', 'AC supply lost or changeover fault', 'Check AC supply and breaker; check back-up battery state and charger; restore AC before battery runs down'],
-        ['ROT indicator reads a value with steady heading', 'Zero offset, stale or frozen input', 'Compare with heading trend; check ROT source and data; calibrate per maker']]) + NOTE
+        ['ROT indicator reads a value with steady heading', 'Zero offset, stale or frozen input', 'Compare with heading trend; check ROT source and data; calibrate per maker']]) + L(['Magnetic compass and THD faults: ' + A('magcompass.html', 'Magnetic Compass &amp; THD') + '.']) + NOTE
     ],
     ['survey', '🔍', 'Survey & audit points', () =>
       L([
@@ -328,7 +285,7 @@ return ETO.fig({ id: 'cmp', title: 'Compass, magnetic and true heading', w: 800,
   ];
   ETO.page({
     title: 'Gyrocompass & Heading Systems (Guide)', icon: '🧭', accent: '#1d4ed8',
-    subtitle: 'The ETO’s view of heading sensors – SOLAS V carriage, gyrocompass principle, settling and speed / latitude correction, repeaters and heading distribution, magnetic compass and THD, fibre-optic gyro, rate of turn, interfaces, power supply, maintenance and troubleshooting.',
+    subtitle: 'The ETO’s view of heading sensors – SOLAS V carriage, gyrocompass principle, settling and speed / latitude correction, repeaters and heading distribution, a summary of the magnetic compass and THD, fibre-optic gyro, rate of turn, interfaces, power supply, maintenance and troubleshooting.',
     refs: ['SOLAS Chapter V', 'IMO A.424(XI)', 'IMO MSC.116(73)', 'ISO 8728', 'IEC 61162 series', 'IEC 60945'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });
