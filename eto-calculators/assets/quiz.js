@@ -1431,3 +1431,12 @@ Object.assign(window.ETO_QUIZ,{magcompass:[
 ['Steering compass safe distances may be reduced to 65 % of the standard compass values, but not below…',['0.3 m','0.5 m','1 m','3 m'],2,'A.382(X) 8.3.'],
 ['What illumination must a magnetic compass have?',['Primary and emergency, with dimming','Daylight only','Emergency only','A torch kept nearby'],0,'A.382(X) 7.1.'],
 ['Which ships must carry a THD (or other means) under SOLAS V/19?',['All ships','Only ships of 50 000 GT and upwards','Only tankers','300 GT and upwards and passenger ships'],3,'Feeds heading to radar, plotting aid and AIS.']]});
+Object.assign(window.ETO_QUIZ,{provref:[
+['Under SI 1997/1508 reg 31(7), what must be fitted inside every cold store room?',['A CO₂ detector','An internal means of sounding an external alarm','A telephone','A fire extinguisher'],1,'Plus a means of releasing the door fastenings from the inside.'],
+['Where is the red warning light for a cold store room?',['Inside the room, on the cooler','In the ECR','Outside the room or group of rooms, in its lighting circuit','On the compressor panel'],2,'SI 1997/1508 reg 31(7).'],
+['From where should a cold store room be entered?',['A passageway, galley, pantry or another cold store room','The engine room','An open deck only','A cabin'],0,'Reg 31(4); MGN 481 18.2.'],
+['On a pump-down plant, what stops the compressor when all room solenoids are closed?',['The room thermostat','The HP switch','The oil pressure switch','The LP switch'],3,'Suction pressure falls and the LP switch stops it; it restarts when pressure rises.'],
+['Why are evaporator fans restarted only after a delay at the end of defrost?',['To save power','So water drips off and the coil cools before air is blown','To reset the timer','To test the alarm'],1,'Fan delay – typical sequence, maker’s settings govern.'],
+['What normally ends an electric defrost?',['The man-trapped alarm','The LP switch','The termination thermostat, with a maximum time as back-up','The door switch'],2,'Typical sequence – check the maker.'],
+['Water and ice on the floor under a freezer cooler most likely means…',['A failed drain line heater or blocked drain','Too much refrigerant','A failed HP switch','A wrong room temperature setting'],0,'Measure the drain heater current and clear the drain.'],
+['How must fire detectors in refrigerated compartments be tested on ships built on or after 1 July 2014?',['They are not tested','Only at dry dock','By the maker every 5 years','With procedures suited to cold spaces'],3,'FSS Code ch. 9 as amended by MSC.339(91).']]});

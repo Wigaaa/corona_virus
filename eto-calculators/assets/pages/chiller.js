@@ -2,38 +2,6 @@
   const { heading: H, stepList: L, table: TB, pageLink: A } = ETO.ui;
   const NOTE = '<p>General guidance for typical shipboard chiller and provision refrigeration plants. Maker manuals, refrigerant (F-gas / ozone) regulations, flag and class rules and the company SMS always govern. Values shown are typical only.</p>';
 
-  const NF1 = () => { const D = ETO.D; return ETO.fig({ id: 'cpd', title: 'Provision plant compressor on pump-down control (typical)', w: 860, h: 380, minw: 680,
-  svg: D.box(60, 260, 140, 50, 'Compressor', '', 'cp') + D.w('130,260 130,100') + D.pa('130,200 130,180', '') +
-    D.dot(130, 225) + D.w('130,225 104,225') + D.hs('hp', `<circle class="sym" cx="92" cy="225" r="12"/>`) + D.t(92, 229, 'HP', 'bs') +
-    D.box(60, 50, 140, 50, 'Condenser', 'sea water cooled', 'cd') + D.w('200,75 240,75') +
-    D.box(240, 55, 100, 40, 'Receiver', '', 'rc') + D.w('340,75 372,75') + D.box(372, 60, 80, 30, 'drier', '', 'fd') + D.w('452,75 490,75') +
-    D.box(490, 55, 110, 40, 'Liquid solenoid', '', 'sv', '', 'alt') + D.w('600,75 630,75') + D.box(630, 58, 60, 34, 'TXV', '', 'tx') + D.w('690,75 770,75') + D.pa('770,75 770,106', '') +
-    D.box(700, 108, 140, 110, 'Evaporator', 'room air cooler', 'ev') + D.w('770,218 770,285 200,285') + D.pa('500,285 470,285', '') +
-    D.dot(560, 285) + D.w('560,285 560,318') + D.hs('lp', `<circle class="sym" cx="560" cy="330" r="12"/>`) + D.t(560, 334, 'LP', 'bs') + D.pa('548,330 202,300', 'dash') +
-    D.box(480, 150, 150, 44, 'Room thermostat', '', 'th') + D.pa('545,150 545,97', 'dash') +
-    `<g data-v="sl"><rect x="470" y="22" width="140" height="22" rx="4" fill="var(--card)"/>` + D.t(540, 38, 'solenoid OPEN', 'lb') + `</g>` +
-    `<g data-v="sc"><rect x="470" y="22" width="140" height="22" rx="4" fill="var(--card)"/>` + D.t(540, 38, 'solenoid CLOSED', 'warn') + `</g>` +
-    `<g data-v="run">` + D.t(130, 340, 'RUNNING', 'lb') + `</g><g data-v="stp">` + D.t(130, 340, 'STOPPED (LP)', 'warn') + `</g><g data-v="sth">` + D.t(130, 340, 'STOPPED (HP)', 'warn') + `</g>` +
-    `<g data-v="pf">` + D.t(380, 276, 'suction pressure falling', 'warn') + `</g><g data-v="pr">` + D.t(380, 276, 'suction pressure rising', 'lb') + `</g>` +
-    `<g data-v="lpc">` + D.t(380, 276, 'LP cut-out reached', 'warn') + `</g>` +
-    `<g data-v="hpt">` + D.t(146, 240, 'HP trip – manual reset', 'warn', 'start') + `</g>`,
-  steps: [
-    { t: 'Room cooling', d: 'The room thermostat opens the liquid line solenoid; the compressor runs.', show: ['sl', 'run'] },
-    { t: 'Room at temperature', d: 'The thermostat closes the solenoid. The compressor keeps pumping refrigerant out of the evaporator.', show: ['sc', 'run', 'pf'] },
-    { t: 'Pump-down complete', d: 'When all room solenoids are closed the suction pressure falls and the LP switch stops the compressor.', show: ['sc', 'stp', 'lpc'] },
-    { t: 'Restart', d: 'The room warms, the thermostat opens the solenoid, suction pressure rises and the LP switch restarts the compressor – an anti-short-cycle timer may delay the restart.', show: ['sl', 'run', 'pr'] },
-    { t: 'HP switch', d: 'Excessive discharge pressure (e.g. condenser cooling lost) trips the HP switch – usually manual reset. A stuck HP switch is a hidden failure: test it. Set-points are refrigerant- and maker-specific.', show: ['hpt', 'sth'] }],
-  keys: {
-    cp: ['Compressor', 'Raises pressure and temperature of the vapour. Motor thermistors, phase monitoring relay, oil pressure differential switch (reciprocating).'],
-    hp: ['HP switch', 'Stops the compressor on excessive discharge pressure; usually manual reset.'],
-    cd: ['Condenser', 'Rejects heat to sea water / fresh water; vapour condenses to liquid.'],
-    rc: ['Receiver', 'Stores high-pressure liquid.'],
-    fd: ['Filter drier / sight glass', 'Removes moisture and dirt; bubbles in the sight glass = possible shortage.'],
-    sv: ['Liquid line solenoid valve', 'One per room, opened by the room thermostat.'],
-    tx: ['Thermostatic expansion valve', 'Drops pressure and meters liquid into the evaporator, controlling superheat with a bulb on the suction line.'],
-    ev: ['Evaporator (air cooler)', 'Refrigerant boils and absorbs heat from the room air; fans and defrost heaters.'],
-    lp: ['LP switch', 'Pump-down control and low suction pressure protection – auto reset for pump-down.'],
-    th: ['Room thermostat', 'Opens / closes the solenoid; high temperature alarm, typically with delay.'] } }); };
   const S = [
     ['overview', '❄️', 'Overview & refrigeration cycle', () =>
       `<p>Ships carry two main refrigeration systems: the <b>HVAC chiller plant</b>, which produces chilled water (or direct-expansion cooling) for accommodation, control rooms and equipment spaces, and the <b>provision refrigeration plant</b>, which keeps cold rooms and freezer rooms for food stores. Both use the <b>vapour-compression cycle</b>; the ETO looks after motors, starters, controls, safety switches, sensors and alarms.</p>` +
@@ -84,20 +52,11 @@
         'Low chilled-water temperature (anti-freeze) and low evaporating pressure protections stop the compressor before ice forms in the evaporator tubes.',
         'Condenser fouling (sea water side) is a frequent cause of high-pressure trips in warm waters.']) + NOTE
     ],
-    ['prov', '🥩', 'Provision plant (cold rooms, defrost)', () =>
-      TB(['Room', 'Typical temperature', 'Notes'], [
-        ['Meat / fish freezer room', 'Typical about −18 to −25 °C', 'Defrost needed; door and drain heaters'],
-        ['Vegetable / fruit room', 'Typical about +2 to +8 °C', 'Often off-cycle defrost'],
-        ['Dairy / chill room', 'Typical about 0 to +4 °C', 'Some plants use electric defrost'],
-        ['Lobby / handling room', 'Typical cooled, above freezing', 'Reduces warm air entering freezers']]) +
-      H('Plant arrangement') + L([
-        'Usually <b>two compressors</b> (duty / standby, sometimes both running at high load) with a common condenser or one each, cooled by sea water or the central cooling system.',
-        'Each room has an evaporator (air cooler) with <b>fans</b>, a <b>liquid line solenoid valve</b> controlled by the room thermostat, and an expansion valve.',
-        'Compressor runs on <b>pump-down</b>: when all room solenoids close, suction pressure falls and the LP switch stops the compressor; it restarts when pressure rises.',
-        '<b>Defrost</b>: electric heaters in the cooler fins and drip tray, or hot-gas defrost; started by a timer or controller several times per day (typical), terminated by time or by a defrost termination thermostat. Fans are stopped during defrost and restarted after a fan-delay so water drips off before blowing.',
-        '<b>Drain line heaters</b> keep the defrost water drain from freezing; <b>door frame heaters</b> stop doors freezing shut.',
-        '<b>Man-trapped alarm</b>: push button inside each cold room (lit, easy to find) sounding an alarm at a manned place; doors must open from inside.',
-        'Room temperature recording / alarm is used for food safety (high temperature alarm, typically with delay).']) + NOTE
+    ['prov', '🥩', 'Provision plant (summary)', () =>
+      L([
+        'The provision plant cools the freezer, chill and vegetable rooms, usually with two compressors on <b>pump-down</b> control and one air cooler, solenoid and expansion valve per room.',
+        'Freezer coolers need <b>defrost</b>, with drain line and door frame heaters. Every cold room needs a <b>man-trapped alarm</b> and an inside door release.',
+        'Room layout, pump-down drawing, defrost sequence, man-trapped alarm rules, maintenance and faults: ' + A('provref.html', 'Provision Refrigeration') + '.']) + NOTE
     ],
     ['elec', '⚙️', 'Electrical components & motor starting', () =>
       TB(['Starting method', 'Typical use', 'Notes'], [
@@ -130,7 +89,8 @@
         ['Solenoid valves', 'Liquid line, hot gas, unloaders', 'Open on coil energised (typical)'],
         ['Anti-short-cycle timer', 'Minimum off-time / starts per hour', 'Delays restart'],
         ['Phase monitoring relay', 'Phase loss, sequence, unbalance', 'Prevents start / stops compressor']]) +
-      NF1() + H('Notes') + L([
+      H('Notes') + L([
+        'Pump-down control of a provision compressor is shown step by step in ' + A('provref.html', 'Provision Refrigeration') + '.',
         'Set-points of pressure switches depend on the <b>refrigerant, application and maker</b> – always use the maker’s settings list; do not copy values from another plant.',
         'Pressure transducers (typical 4–20 mA or ratiometric) feed electronic controllers; check them against calibrated gauges.',
         'Temperature sensors are usually NTC, PTC or Pt100/Pt1000 – see ' + A('tempsensors.html', 'Temperature Sensors') + ' for resistance tables and checks.',
@@ -145,8 +105,6 @@
         ['Oil failure', 'Low oil level, oil foaming, pump fault, oil logging in system', 'Local panel, IAS'],
         ['High discharge temperature', 'High superheat, low charge, high compression ratio, valve damage', 'Local panel, IAS'],
         ['Refrigerant leak detector', 'Leak in machinery or plant room', 'Local, IAS; may start extraction fan'],
-        ['Cold room high temperature', 'Door open, defrost fault, compressor / fan failure', 'Galley / ECR / IAS'],
-        ['Man-trapped alarm', 'Person inside a cold room pressed the button', 'Galley / bridge / ECR as designed'],
         ['Chilled water low flow / low temperature', 'Pump stopped, valve closed, freezing risk', 'Chiller panel, IAS'],
         ['Common fault / power failure', 'Control power lost, breaker tripped', 'IAS']]) +
       H('Interfaces') + L([
@@ -162,18 +120,17 @@
         'The refrigeration cycle well enough to read suction / discharge pressures, superheat and subcooling with the engineers.',
         'Compressor starting method, starter timers, crankcase heater circuit and anti-short-cycle timers.',
         'Settings of controllers, thermostats and pressure switches – keep a <b>settings list</b> and backup of controller parameters.',
-        'Defrost sequence: timer / controller, heaters, termination thermostat, fan delay, drain heaters.',
-        'Man-trapped alarm circuits and cold room door heaters.',
         'Fire damper and ventilation shutdown circuits and their test procedure.',
         'Refrigerant leak detector type, calibration and alarm set-points (maker-specific).',
+        'Defrost sequence, door and drain heaters and man-trapped alarm circuits: ' + A('provref.html', 'Provision Refrigeration') + '.',
         'Pumps and fans: duty / standby changeover logic – see ' + A('pumps.html', 'Pumps guide') + '.',
         'Your role vs. the certified refrigeration engineer: the ETO does electrical and controls; refrigerant circuit work only if qualified and authorised.']) + NOTE
     ],
     ['maint', '🛠️', 'Maintenance & testing', () =>
       TB(['Interval (typical)', 'Task'], [
         ['Daily', 'Check room temperatures and logs, compressor running hours / starts, suction and discharge pressures, oil level sight glass, liquid sight glass, alarm list'],
-        ['Weekly', 'Check evaporators for ice build-up and defrost operation, door seals and heaters, drain lines, chilled water pumps and flow, panel indications'],
-        ['Monthly', 'Test man-trapped alarms, high temperature alarms, leak detector function (as per maker), check heaters current, inspect contactors'],
+        ['Weekly', 'Chilled water pumps and flow, panel indications (cold room checks: see Provision Refrigeration)'],
+        ['Monthly', 'Leak detector function (as per maker), inspect contactors (man-trapped alarm tests: see Provision Refrigeration)'],
         ['3-monthly', 'Test HP / LP / oil pressure switches (where safe and per procedure), verify sensors vs. reference thermometer / gauge, check fan motors'],
         ['6-monthly', 'Tighten terminals (isolated), thermographic check of panels under load, check VFD / soft starter fans and filters, clean condenser / coil (with engineers)'],
         ['Yearly', 'Insulation resistance of motors and heaters (per maker), calibration of leak detectors, fire damper and ventilation shutdown tests, controller backups'],
@@ -186,15 +143,13 @@
         ['LP trip', 'Refrigerant shortage / leak, iced evaporator, blocked filter drier, TXV / EEV fault, solenoid not opening, low load', 'Sight glass, superheat, solenoid coil voltage, EEV driver, defrost status, leak check'],
         ['Compressor will not start', 'Safety chain open, control fuse, anti-short-cycle timer, phase relay, contactor coil, thermistor module tripped', 'Follow the safety chain with a meter; check reset states and timer; phase relay LEDs'],
         ['Short cycling', 'LP differential too small, low charge, thermostat differential, oversized plant at low load, leaking solenoid', 'Check switch settings vs. maker list, starts per hour, solenoid tightness'],
-        ['High temperature in cold room', 'Door left open, fans stopped, evaporator iced, solenoid fault, compressor trips, sensor fault', 'Check door, fans, ice, thermostat / sensor, solenoid coil, compressor status'],
-        ['Ice build-up / defrost failure', 'Defrost timer or controller fault, heater open circuit, termination thermostat fault, drain heater failed', 'Measure heater currents / resistance, check timer output and termination sensor, clear drain'],
         ['Oil failure trip', 'Low oil level, foaming (refrigerant in oil), crankcase heater failed, oil pump fault, oil logging', 'Check oil level, crankcase heater, oil pressure switch delay; inform engineers'],
         ['Motor overload / thermistor trip', 'High condensing pressure, low voltage, phase unbalance, bearing or winding fault, low suction flow cooling', 'Measure currents and voltages, insulation resistance, thermistor resistance'],
         ['High discharge temperature', 'High superheat, low charge, high condensing pressure, valve plate damage', 'Check superheat and pressures; with engineers'],
         ['Chiller trip on low water flow / freeze', 'Chilled water pump stopped, flow switch fault, closed valve, air in system', 'Check pump, flow switch, strainer, valves'],
         ['Star-delta / soft starter fault', 'Timer, contactor, overload setting, thyristor fault', 'Check transition, contactors, starter alarm codes'],
-        ['False leak alarm', 'Sensor drift, contamination, cleaning chemicals, end of sensor life', 'Check with calibration gas per maker, replace sensor if due'],
-        ['Man-trapped alarm not working', 'Lamp / button fault, cable damage, alarm unit fault', 'Test from inside each room, repair immediately – safety-critical']]) + NOTE
+        ['False leak alarm', 'Sensor drift, contamination, cleaning chemicals, end of sensor life', 'Check with calibration gas per maker, replace sensor if due']]) + L(['Cold room, defrost and man-trapped alarm faults: ' + A('provref.html', 'Provision Refrigeration') + '.']) + NOTE
+
     ],
     ['safety', '⚠️', 'Safety & lessons', () =>
       H('Refrigerant hazards') + L([
@@ -211,15 +166,14 @@
         'Do not run compressors with safety devices bridged; restore and test after any temporary measure.']) +
       H('Lessons') + L([
         'Repeated HP / LP trips are symptoms – find the cause rather than resetting again.',
-        'A failed man-trapped alarm or a door that cannot be opened from inside has caused fatalities – test them.',
         'Crankcase heater failures cause oil loss and compressor damage after long stops.',
         'Many leaks are found by the leak detector – keep detectors calibrated and alarms connected.',
-        'Keep a spare thermostat, contactor, solenoid coil, defrost heater and timer on board for critical provision plant items.']) + NOTE
+        'Man-trapped alarm and cold room lessons: ' + A('provref.html', 'Provision Refrigeration') + '.']) + NOTE
     ]
   ];
   ETO.page({
     title: 'Chiller & Refrigeration Plant (Guide)', icon: '❄️', accent: '#0ea5e9',
-    subtitle: 'What the ETO should know about HVAC chillers and provision refrigeration plants – refrigeration cycle, refrigerants, plant structure, cold rooms and defrost, motor starting, controls and safety switches, alarms, maintenance, troubleshooting and safety.',
+    subtitle: 'What the ETO should know about HVAC chillers and provision refrigeration plants – refrigeration cycle, refrigerants, plant structure, a provision plant summary, motor starting, controls and safety switches, alarms, maintenance, troubleshooting and safety.',
     refs: ['MARPOL Annex VI Reg. 12', 'F-gas regulations (e.g. EU)', 'Maker manuals', 'Class rules'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });
