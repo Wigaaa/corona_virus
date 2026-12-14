@@ -1377,3 +1377,12 @@ Object.assign(window.ETO_QUIZ,{whistle:[
 ['On an air whistle, what does the whistle panel operate?',['The air compressor','The reducing valve','A solenoid valve that lets working air to the whistle','The receiver drain'],2,'The panel opens the solenoid valve; the whistle sounds while it is open.'],
 ['Why is a whistle heater fitted?',['To keep the valve and whistle free of ice','To change the tone','To dry the push buttons','To charge the battery'],0,'Ice in the whistle, valve or air line can silence it.'],
 ['IACS Rec 95 places whistle control buttons at which bridge-wing workstation?',['Planning','Communication','Safety operations','Docking'],3,'Rec 95 lists whistle control buttons at the docking workstations on the bridge wings.']]});
+Object.assign(window.ETO_QUIZ,{helideck:[
+['What colour are helideck perimeter lights (MODU Code 13.5.20)?',['White','Green','Yellow','Blue'],1,'Green, omnidirectional, at not more than 3 m intervals around the TLOF.'],
+['What does a flashing red helideck status light mean to the pilot?',['Deck ready','Refuelling available','Do not land / move clear of landing area','Wind over limits only'],2,'MODU Code 13.5.26 footnote.'],
+['At what rate do status lights flash with no helicopter on deck?',['120 flashes per minute','60 flashes per minute','30 flashes per minute','Steady, not flashing'],0,'120 per minute, reduced to 60 per minute with a helicopter on deck.'],
+['How long must the MODU emergency source supply the helideck perimeter and status lights?',['30 min','3 h','4 days','18 h'],3,'MODU Code 5.4.6.1.8 – emergency lighting for 18 h.'],
+['If an H₂S alarm at the main control point is not answered, after how long is the status light activated automatically?',['30 s','2 min','5 min','10 min'],1,'MODU Code 9.12.1.'],
+['Perimeter lights brighter than 60 cd are allowed only if…',['They are LED','The deck is grated','A control can reduce them to 60 cd for night use','They are flush-fitted'],2,'MODU Code table 13-2 footnote.'],
+['What does the helideck motion-sensing system measure or calculate?',['Pitch, roll and heave at the helideck','Only wind speed','Only deck temperature','Rotor speed'],0,'MODU Code 13.6.'],
+['Where should the HMS display be located?',['At the helideck edge','In the engine control room','In the HLO cabin','At the aeromobile VHF radio station'],3,'So the information can be relayed to the pilot (MODU Code 13.6).']]});
