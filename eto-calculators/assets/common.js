@@ -192,7 +192,7 @@
     ['calc', 'E', 'Instrumentation & Networks', 'Signals & loops, sensors, process, calibration, network calculators', '#0d9488', 'signals tempsensors process calibration network'],
     ['calc', 'F', 'Testing & Commissioning', 'Field test evaluation', '#0369a1', 'testing'],
     ['calc', 'G', 'Maths & Conversions', 'Unit converters, maths, geometry & tanks, circuit theory, mechanical / thermal', '#db2777', 'unitsmech unitselec mathbasic geometry circuits mechthermal'],
-    ['guide', '0', 'Electrical Fundamentals', 'Start here: DC circuits, AC fundamentals, three-phase, power & PF, magnetism & machines, electronics, earthing, protection, glossary, test instruments, meter tricks, electrical drawings & symbols – the basics before marine systems', '#2563eb', 'dcbasics acbasics threephase pfbasics magbasics elecbasics earthbasics protbasics glossary instruments metertricks drawings'],
+    ['guide', '0', 'Electrical Fundamentals', 'Start here: DC circuits, AC fundamentals, three-phase, power & PF, magnetism & machines, electronics, earthing, protection, glossary, electrical drawings & symbols – the basics before marine systems', '#2563eb', 'dcbasics acbasics threephase pfbasics magbasics elecbasics earthbasics protbasics glossary drawings'],
     ['guide', '1', 'Power & Electrical', 'PMS, generators, shaft generators, MSB & ESB, transformers, motors, HV systems, protection relays, motor starters, batteries & UPS, lighting', '#be123c', 'pmsguide dieselgen shaftgen switchboards trafoguide motorguide hvsystems protrelays starters upsguide lightingguide'],
     ['guide', 'P', 'Automation & Control', 'IAS, PLCs & alarms, unmanned machinery space (UMS), PID & closed-loop control, control valves & positioners, control components & relays, position & proximity sensors, level & flow measurement, industrial communications', '#0f766e', 'iasplc ums pidcontrol ctrlvalves ctrlcomp proxsensors levelflow indcomms'],
     ['guide', 'M', 'Diesel Engines', 'Engine basics (cycles, parts, turbocharger, supporting systems), main engine remote control, safety & alarm system, sensors & instrumentation, oil mist detection & crankcase safety, electronically controlled engines, starting & auxiliaries, dual-fuel & gas engines, emission control, engine troubleshooting (generator engines: see Diesel Generators in Power)', '#92400e', 'dieselbasics meremote mesafety mesensors meomd meelec mestart medf meemis metrouble'],
@@ -209,13 +209,13 @@
     ['guide', '8', 'Operations', 'Troubleshooting assistant, emergency first actions, earth fault hunting, insulation resistance testing, cable fault location, preventive maintenance, condition monitoring', '#16a34a', 'troubleshoot emergency earthfault irtesting cablefault maintenance condition'],
     ['guide', 'X', 'Future Smart Marine Technologies', 'Autonomous ships (MASS), wind-assisted propulsion, hybrid power & shore power, fully electric ships & charging, Li-ion batteries, fuel cells & DC grids, SEEMP & energy efficiency', '#059669', 'mass waps hybrid eship liion fuelcell energyeff'],
     ['guide', 'R', 'Rules & Regulations', 'SOLAS, Port State Control, STCW, surveys & class', '#475569', 'solasel psc stcw survey'],
-    ['guide', '9', 'Practical Skills & Career', 'Workshop, handover, interview', '#7c3aed', 'workshop handover interview']
+    ['guide', '9', 'Practical Skills & Career', 'Workshop tools, test instruments, multimeter & clamp-meter tricks, handover, interview', '#7c3aed', 'workshop instruments metertricks handover interview']
   ].map(g => ({ sec: g[0], key: g[1], name: g[2], sub: g[3], c: g[4], files: g[5].split(' ').map(f => f + '.html') }));
   const ORDERED = LAYOUT === 'A' ? GROUPS.flatMap(g => g.files).map(f => PAGES.find(p => p.f === f)).filter(Boolean) : PAGES;
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.02.25';
+  const VERSION = '2027.02.26';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 

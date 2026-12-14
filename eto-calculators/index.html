@@ -111,7 +111,7 @@
   const slug=ETO.slug;
   const pagesOf=g=>g.files.map(f=>P.find(p=>p.f===f)).filter(Boolean);
   const short=n=>n.replace(/\s*\((Guide|Offshore)\)$/,'');
-  const NEW=['6','K'];
+  const NEW=['9'];
   const card=p=>`<a class="pc" style="--c:${p.c}" href="${p.f}"><span class="badge ${p.t}">${p.t==='calc'?'🧮 Calculator':'📘 Guide'}</span><div class="ic" aria-hidden="true">${p.i}</div><b>${esc(short(p.n))}</b><p>${esc(p.d)}</p><span class="num">Open</span></a>`;
   const tile=g=>{const ps=pagesOf(g),n=ps.length,ex=ps.slice(0,3).map(p=>short(p.n)).join(' · ')+(n>3?` · +${n-3} more`:'');
     const nw=g.sec==='guide'&&NEW.includes(g.key)?'<span class="new">NEW</span>':'';return `<a class="tile" style="--c:${g.c}" href="#topic/${slug(g)}"><span class="th"><span class="ti">${IC[g.key]||''}</span><span><b>${esc(g.name)}</b><br><span class="tn">${n} ${g.sec==='calc'?(n>1?'calculator pages':'calculator page'):(n>1?'guides':'guide')}</span>${nw}</span></span><p class="tx">${esc(ex)}</p><span class="tg">Open topic <i aria-hidden="true">→</i></span></a>`;};
