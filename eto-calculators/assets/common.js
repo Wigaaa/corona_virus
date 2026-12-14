@@ -200,8 +200,9 @@
     ['guide', 'T', 'Thrusters & Propulsion', 'Thruster overview, tunnel thrusters, azimuth & retractable units, pods & rim drives, Voith-Schneider', '#1e40af', 'thrusterguide thrustertunnel thrusterazimuth thrusterpod thrustervsp'],
     ['guide', '3', 'Navigation Equipment', 'Gyro, GNSS, speed log, wind, echo sounder, radar, ECDIS, AIS, autopilot, BNWAS, BAM, VDR, navigation lights, bridge windows, whistle, lightning protection, NAVTEX, VHF & MF/HF', '#1d4ed8', 'gyro gnss speedlog anemometer echosounder radar ecdis ais autopilot bnwas bam vdr navlights bridgewin whistle lightning navtex vhfmfhf'],
     ['guide', '4', 'ICT & Communications', 'Cyber & OT security, GMDSS & radio, ship security alert (SSAS), onboard networks & satcom', '#9333ea', 'cyber gmdss ssas shipnet'],
-    ['guide', '5', 'Jack-up & Offshore Systems', 'Jacking, raw water pumps, jetting, drilling rig electrical, cranes, helideck', '#0e7490', 'jackingguide rawwater jetting drilling craneguide helideck'],
-    ['guide', '6', 'Auxiliary & Marine Systems', 'Deck machinery & hydraulics, watertight doors, pumps, remote valves, air, fuel & purifiers, boilers & burners, fresh water, sewage, oily water separator & 15 ppm alarm, ballast water, chillers, reefer containers, cathodic protection & antifouling', '#0f766e', 'deckmach wtdoors pumps valves aircomp fuelpurifier boiler watermaker sewage owsguide bwms chiller reefer cathodic'],
+    ['guide', '5', 'Jack-up & Offshore Systems', 'Jacking, raw water pumps, jetting, drilling rig electrical, helideck', '#0e7490', 'jackingguide rawwater jetting drilling helideck'],
+    ['guide', '6', 'Engine Room Systems', 'Pumps, remote valves, air compressors, fuel & purifiers, boilers & burners, fresh water, sewage, oily water separator & 15 ppm alarm, ballast water, chillers, cathodic protection & antifouling', '#0f766e', 'pumps valves aircomp fuelpurifier boiler watermaker sewage owsguide bwms chiller cathodic'],
+    ['guide', 'K', 'Deck & Hull Systems', 'Deck machinery & hydraulics, cranes, watertight doors, reefer containers', '#a16207', 'deckmach craneguide wtdoors reefer'],
     ['guide', 'H', 'Accommodation & Hotel Systems', 'Galley & laundry equipment, telephones & talk-back, TV & CCTV, hot water & heating, cabin electrics, hospital call, lifts', '#b45309', 'galley laundry telephones entertainment hotwater cabinelec hospcall shiplift'],
     ['guide', 'Q', 'Fire & Gas Protection', 'Ship fire detection, offshore fire & gas, water mist, fixed CO₂, fire pumps & emergency fire pump, fire doors, dampers & ventilation stops', '#dc2626', 'firedet firegas watermist co2fixed firepumps firedoors'],
     ['guide', '7', 'Safety & Emergency Systems', 'ESD, general alarm & PA, lifeboat launching, electrical safety & isolation, Ex / hazardous areas', '#ea580c', 'esd gapa lsadavit safety hazardous'],
@@ -214,7 +215,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.02.24';
+  const VERSION = '2027.02.25';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
