@@ -15,7 +15,7 @@ return ETO.fig({ id: 'gyp', title: 'Mechanical gyrocompass – how it settles on
     `<polyline class="ar" data-p="cor" points="380,240 380,186" marker-end="url(#ah)"/>` + D.box(300, 240, 160, 48, 'Speed & latitude', 'log / GNSS or manual', 'cor', 'cor') +
     D.t(690, 24, 'PATH OF THE SPIN-AXIS NORTH END (shape only)', 'zn') +
     D.hs('mer', `<line class="ax" x1="${cx}" y1="44" x2="${cx}" y2="300"/><rect class="hit" x="${cx - 8}" y="44" width="16" height="256"/>`) + D.t(cx + 6, 56, 'meridian (true N)', 'bs', 'start') +
-    `<line class="ax" x1="520" y1="${cy}" x2="870" y2="${cy}"/>` + D.t(520, cy + 26, 'west of meridian', 'bs', 'start') + D.t(880, cy + 26, 'east of meridian', 'bs', 'end') +
+    `<line class="ax" x1="520" y1="${cy}" x2="870" y2="${cy}"/>` + D.t(500, 322, '← west of meridian', 'bs', 'start') + D.t(880, 322, 'east of meridian →', 'bs', 'end') +
     D.t(cx - 6, 56, 'N end tilted up', 'bs', 'end') + D.t(cx - 6, 296, 'N end tilted down', 'bs', 'end') +
     `<g data-v="s1 s2 s3">` + D.hs('start', `<circle cx="820" cy="${cy}" r="6" fill="#d97706"/>`) + D.t(826, cy - 10, 'switch-on', 'lb', 'start') + `</g>` +
     `<g data-v="s2">` + D.hs('und', `<polyline class="crv c2 dsh" points="${und}"/><polyline class="hitp" points="${und}"/>`) + D.t(612, 112, 'undamped', 'lb', 'end') + `</g>` +
@@ -64,7 +64,7 @@ return ETO.fig({ id: 'gyd', title: 'Heading distribution – one source, many us
     `<path class="ax" d="M60 190V320M60 262H460"/>` + D.t(54, 200, 'ROT', 'bs', 'end') + D.t(460, 336, 'time →', 'bs', 'end') +
     `<line x1="180" y1="30" x2="180" y2="318" stroke="currentColor" stroke-dasharray="3 5" opacity=".45"/><line x1="340" y1="30" x2="340" y2="318" stroke="currentColor" stroke-dasharray="3 5" opacity=".45"/>` +
     D.hs('hdg', `<polyline class="crv c3" points="60,130 180,130 340,50 460,50"/><polyline class="hitp" points="60,130 180,130 340,50 460,50"/>`) +
-    D.t(120, 122, 'steady', 'bs') + D.t(262, 76, 'turning to starboard', 'bs', 'end') + D.t(400, 42, 'new heading', 'bs') +
+    D.t(120, 122, 'steady', 'bs') + D.t(328, 166, 'turning to starboard', 'bs', 'end') + D.t(400, 42, 'new heading', 'bs') +
     D.hs('rv', `<polyline class="crv c1" points="60,262 180,262 196,218 324,218 340,262 460,262"/><polyline class="hitp" points="60,262 180,262 196,218 324,218 340,262 460,262"/>`) +
     D.t(260, 210, 'constant rate', 'bs') + D.t(66, 254, '+ starboard', 'bs', 'start') + D.t(66, 282, '− port', 'bs', 'start') +
     D.hs('ind', `<path class="sym" d="M520 150A90 90 0 0 1 700 150Z"/><path d="M610 66v10M546 86l7 7M674 86l-7 7M528 150h10M692 150h-10" stroke="currentColor" stroke-width="2"/><line class="ptr" x1="610" y1="150" x2="660" y2="86"/><circle cx="610" cy="150" r="6" fill="currentColor"/>`) +
