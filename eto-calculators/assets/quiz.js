@@ -1440,3 +1440,31 @@ Object.assign(window.ETO_QUIZ,{provref:[
 ['What normally ends an electric defrost?',['The man-trapped alarm','The LP switch','The termination thermostat, with a maximum time as back-up','The door switch'],2,'Typical sequence – check the maker.'],
 ['Water and ice on the floor under a freezer cooler most likely means…',['A failed drain line heater or blocked drain','Too much refrigerant','A failed HP switch','A wrong room temperature setting'],0,'Measure the drain heater current and clear the drain.'],
 ['How must fire detectors in refrigerated compartments be tested on ships built on or after 1 July 2014?',['They are not tested','Only at dry dock','By the maker every 5 years','With procedures suited to cold spaces'],3,'FSS Code ch. 9 as amended by MSC.339(91).']]});
+Object.assign(window.ETO_QUIZ, {
+  cableguide: [
+    ["What does the rating 0.6/1 kV on a power cable mean?",
+      ["0.6 kV between conductors, 1 kV to earth", "0.6 kV conductor-to-earth (U0), 1 kV between conductors (U)", "0.6 kV test voltage, 1 kV breakdown voltage", "0.6 kV continuous, 1 kV for one minute"], 1,
+      "U0/U: 0.6 kV is the rated voltage between conductor and earth, 1 kV between conductors."],
+    ["Which services need fire-resistant cable where they pass through high fire-risk areas they do not serve (IACS UR E15)?",
+      ["Galley ranges and laundry dryers", "Accommodation sockets", "Emergency lighting, fire and general alarms, PA and the emergency fire pump", "Main engine lube oil pumps only"], 2,
+      "UR E15 lists services that must work in a fire, such as emergency lighting, fire and general alarms, PA, fire detection and the emergency fire pump."],
+    ["How must the braid of a normal multicore power cable be earthed (DNV-OS-D201)?",
+      ["At both ends", "At the consumer end only", "Not at all", "Through the neutral conductor"], 0,
+      "Metal coverings of power cables are earthed at both ends; one-end earthing applies to single-core AC cables, high-ripple DC cables and instrument screens."],
+    ["What is the minimum internal bending radius for a braided 0.6/1 kV cable (DNV-OS-D201 Table 10-2)?",
+      ["2 D", "4 D", "12 D", "6 D"], 3,
+      "Metal-braided, screened or wire-armoured cables: 6 times the overall diameter."],
+    ["In an A, B or F class cable transit, what is the maximum share of the inside cross-section that cables should take up?",
+      ["25 %", "40 %", "60 %", "80 %"], 1,
+      "DNV-OS-D201 Sec.10 [3.4.5] interpretation: not more than 40 % of the transit's inside cross-section."],
+    ["Which statement about high-voltage and low-voltage cables is correct?",
+      ["They may share a tray if the HV cables are screened", "They may share a junction box if the terminals are marked", "They must not be bunched together, share a pipe or box, or share a tray", "They may share a pipe below 6.6 kV"], 2,
+      "DNV-OS-D201 Sec.10 [3.2.2] (ref. IACS UR E11): no bunching, shared pipes, shared boxes or shared trays."],
+    ["What is the minimum insulation resistance for a newly installed 440 V circuit tested at 500 V DC (DNV-OS-D201 Table 10-5)?",
+      ["1 MΩ", "0.5 MΩ", "10 MΩ", "100 MΩ"], 0,
+      "For 250 V < Un ≤ 1 000 V: test at 500 V, minimum 1 MΩ – an acceptance minimum, not a healthy-trend value."],
+    ["Why must a cable be fixed on both sides of a bulkhead penetration?",
+      ["To earth the braid to the bulkhead", "To allow the cable to slide through the seal", "So the transit can be uncompressed", "So tray and ship movement does not pull on the seal and chafe the cable"], 3,
+      "DNV-OS-D201 Sec.10 [3.3.7] requires mechanical fixing on both sides; penetrations must not take up hull forces or chafe the cable."]
+  ]
+});
