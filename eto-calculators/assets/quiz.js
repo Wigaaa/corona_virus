@@ -1468,3 +1468,31 @@ Object.assign(window.ETO_QUIZ, {
       "DNV-OS-D201 Sec.10 [3.3.7] requires mechanical fixing on both sides; penetrations must not take up hull forces or chafe the cable."]
   ]
 });
+Object.assign(window.ETO_QUIZ, {
+  harmguide: [
+    ["On a 60 Hz ship, what is the frequency of the 5th harmonic?",
+      ["250 Hz", "300 Hz", "120 Hz", "420 Hz"], 1,
+      "A harmonic is a whole-number multiple of the supply frequency: 5 × 60 Hz = 300 Hz."],
+    ["What is the THD limit for a ship's distribution system in IACS UR E24?",
+      ["3 %", "5 %", "8 %", "15 %"], 2,
+      "UR E24: total harmonic distortion of the distribution system not to exceed 8 %, unless all equipment is designed and documented for a higher level."],
+    ["Which harmonic orders does an ideal 6-pulse rectifier produce?",
+      ["5, 7, 11, 13 …", "2, 4, 6, 8 …", "3, 9, 15 …", "11, 13, 23, 25 only"], 0,
+      "A p-pulse bridge makes the orders k·p ± 1; for 6-pulse that is 5, 7, 11, 13, 17, 19 …"],
+    ["Why does starting a second generator usually reduce busbar voltage distortion?",
+      ["It filters out the 5th harmonic", "It raises the frequency", "It switches the drives to 12-pulse", "It lowers the source impedance, so the same harmonic current gives less harmonic voltage"], 3,
+      "Harmonic voltage = harmonic current × source impedance; generators in parallel lower the impedance."],
+    ["On a ship with harmonic filters on the main busbars, what does UR E24 require for monitoring (newer ships)?",
+      ["A yearly shore laboratory test only", "Continuous monitoring of busbar distortion with an alert to the crew", "Monitoring only during sea trials", "A THD meter on each drive only"], 1,
+      "UR E24 2.1: continuous monitoring of main busbar distortion, alerting the crew above the limit, with readings logged."],
+    ["What must happen when the protection of one phase of a harmonic filter operates (UR E24)?",
+      ["Only that phase disconnects", "Nothing until the next survey", "The complete filter disconnects automatically and the crew is alerted", "The generator trips"], 2,
+      "UR E24 4: per-phase protection; operation in one phase disconnects the whole filter, with an alarm and independent unbalance detection."],
+    ["Above which share of semiconductor load does DNV-OS-D201 require harmonic distortion testing?",
+      ["More than 20 % of connected generating capacity", "More than 50 %", "Any drive above 100 kW", "Only on ships with electric propulsion"], 0,
+      "DNV-OS-D201 Sec.10 [4.4.7]: testing when more than 20 % of the connected load is semiconductor assemblies relative to generating capacity."],
+    ["The neutral of a 230 V lighting and computer supply runs hot. What is the likely cause?",
+      ["5th harmonics from a 6-pulse drive", "Low frequency", "Too many generators online", "3rd harmonics from single-phase electronic loads adding in the neutral"], 3,
+      "3rd harmonics from single-phase electronic loads add in the neutral instead of cancelling; measure with a true-RMS clamp."]
+  ]
+});
