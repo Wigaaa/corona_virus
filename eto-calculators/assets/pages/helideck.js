@@ -114,7 +114,8 @@
         'Objects more than 15 m above the landing area: intermediate red lights every 10 m down to landing-area level, unless obscured (13.5.24 .1).',
         'Flare booms, towers and jack-up legs may be floodlit instead, without spoiling the pilot’s night vision (13.5.24 .2–.3).',
         'Highest point of the unit: omnidirectional red, 25 to 200 cd; on self-elevating units also near the top of each leg (13.5.25).',
-        'Crane booms and legs near the helideck must be visible by day – painted bands where needed (13.5.23). Cranes: ' + A('craneguide.html', 'Cranes') + '.']) + NOTE
+        'Crane booms and legs near the helideck must be visible by day – painted bands where needed (13.5.23). Cranes: ' + A('craneguide.html', 'Cranes') + '.',
+        'Marine marking lights, fog signals and aviation lights away from the helideck: ' + A('offmark.html', 'Obstruction &amp; Offshore Marking Lights') + '.']) + NOTE
     ],
     ['wdi', '🎏', 'Wind direction indicator', () =>
       L([

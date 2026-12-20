@@ -134,7 +134,8 @@ return ETO.fig({ id: 'nls', title: 'Signal lights – vertical all-round lights 
       NF3() + H('ETO points') + L([
         'NUC and RAM lights are rarely used – test them regularly so they work when needed.',
         'Signalling lamp battery and charger are easy to forget; include them in the PMS.',
-        'Helideck and obstruction lights: ' + A('lightingguide.html', 'Lighting Systems guide (helideck &amp; obstruction lights)') + '.']) + NOTE
+        'Helideck and obstruction lights: ' + A('lightingguide.html', 'Lighting Systems guide (helideck &amp; obstruction lights)') + '.',
+        'Marking lights and fog signals of offshore installations: ' + A('offmark.html', 'Obstruction &amp; Offshore Marking Lights') + '.']) + NOTE
     ],
     ['lanterns', '🏮', 'Lantern types & double lanterns', () =>
       H('Lantern types (generic)') + TB(['Type', 'Notes'], [

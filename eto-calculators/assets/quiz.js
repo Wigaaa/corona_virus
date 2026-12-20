@@ -1525,3 +1525,32 @@ Object.assign(window.ETO_QUIZ, {
       "IEC 61701 is the salt mist corrosion test for PV modules – relevant to open-deck and offshore installations."]
   ]
 });
+
+Object.assign(window.ETO_QUIZ, {
+  offmark: [
+    ["What character does the main white light of a UK offshore installation show?",
+      ["Fixed white", "Morse letter “U” every 15 seconds", "Quick flashing white", "Morse letter “A” every 10 seconds"], 1,
+      "DECC Standard Marking Schedule 3.1(a): flashing white, Morse “U” every 15 s."],
+    ["When the main white light fails, what must happen (UK schedule)?",
+      ["The control room switches a spare lamp in manually", "Nothing until the next inspection", "A secondary light comes on automatically and runs at least 96 h from an independent supply", "The red lights change to white"], 2,
+      "Schedule 3.1(f): the secondary lighting system comes on automatically, at least 1,200 cd, at least 96 h from a source independent of the main light’s supply."],
+    ["When must the fog signal sound (UK schedule)?",
+      ["Whenever visibility in any direction is 2 sea miles or less", "Only at night", "Only when a ship is detected by radar", "Whenever visibility is 5 sea miles or less"], 0,
+      "Schedule 4(b): whenever the meteorological visibility in any direction is 2 sea miles or less."],
+    ["What is the period of the fog signal’s Morse “U” (UK schedule)?",
+      ["6 seconds", "15 seconds", "60 seconds", "30 seconds – 6 s for the letter and 24 s silent"], 3,
+      "Schedule 4(c): blast 0.75, silent 1, blast 0.75, silent 1, blast 2.5 (6 s), then 24 s silent – 30 s total."],
+    ["From what height does UK ANO article 223 require an aviation light on a wind turbine at sea?",
+      ["150 m above ground", "60 m or more above sea level at highest astronomical tide, including the blade tip", "30 m above MHWS", "Any turbine, whatever its height"], 1,
+      "ANO 2016 art. 223(1) and (12): 60 m or more above sea level at HAT; height includes the maximum vertical extent of a blade."],
+    ["Under ANO article 223, when may the turbine aviation lights be dimmed?",
+      ["During daylight only", "Never", "When visibility from every turbine in the group is more than 5 km – to not less than 10 % of minimum peak intensity", "When no aircraft is expected"], 2,
+      "ANO 2016 art. 223(8)."],
+    ["The main light is found to be much weaker than the schedule requires. Besides repairing it, who must be advised (UK)?",
+      ["The UK Hydrographic Office, copied to the Department that issued the consent", "Only the class society", "The nearest coast radio station only", "No one, if the secondary light is working"], 0,
+      "Schedule 1(b): advise the UK Hydrographic Office so it can decide on warnings, and copy the report to the Department."],
+    ["What must the identification panels of a UK offshore installation show?",
+      ["White letters on red", "The flag of the operator", "A QR code for the consent", "Black letters at least 1 m high on yellow, lit unless retro-reflective"], 3,
+      "Schedule 5: black letters / figures at least 1 m high on a yellow background, visible from any direction, illuminated unless retro-reflective."]
+  ]
+});

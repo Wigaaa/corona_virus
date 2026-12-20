@@ -120,7 +120,8 @@
         'Fixed installations may also need <b>marine navigation aids</b> (white flashing Morse “U” lights, fog horn) per coastal state rules.',
         'Supplies are typically backed by battery / UPS with failure alarm to the control room.',
         'Remote and unmanned navigation aids are often solar powered – see ' + A('solarpv.html', 'Solar PV on Ships &amp; Offshore') + '.',
-        'Access for lamp change on high structures needs work-at-height control and permits.']) + NOTE
+        'Access for lamp change on high structures needs work-at-height control and permits.',
+        'Marking lights, fog signals and aviation lights in detail: ' + A('offmark.html', 'Obstruction &amp; Offshore Marking Lights') + '.']) + NOTE
     ],
     ['ex', '⚠️', 'Ex lighting in hazardous areas', () =>
       TB(['Protection type', 'Use in lighting (typical)'], [
