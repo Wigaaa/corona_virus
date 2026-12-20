@@ -139,7 +139,8 @@
         '<b>Power converter</b>: DC/DC or DC/AC, controls the charge / discharge current, and often supports grid-forming or grid-following operation (maker-dependent).',
         '<b>EMS / PMS</b>: decides the operating mode, set-points and limits.',
         '<b>Battery space</b> with cooling, ventilation, gas / fire detection and fire-extinguishing system as approved by class.']) +
-      L(['Which architecture is installed, and how faults are cleared in it, is a vessel-specific design approved by class – read the single-line diagram and the maker’s functional description before working on it.']) + NOTE
+      L(['Which architecture is installed, and how faults are cleared in it, is a vessel-specific design approved by class – read the single-line diagram and the maker’s functional description before working on it.',
+        'Some hybrid systems also include solar PV generation – see ' + A('solarpv.html', 'Solar PV on Ships &amp; Offshore') + '.']) + NOTE
     ],
     ['modes', '🎛️', 'Operating modes & EMS / PMS', () =>
       FIG2() + TB(['Mode (names vary by maker)', 'What the battery does', 'Typical use'], [

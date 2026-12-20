@@ -3,3 +3,10 @@
 - `node tests/fuzz.js` – runs every calculator with default / min / max / random inputs and reports NaN, Infinity or exceptions.
 - `node tests/browser.js` – opens every calculator in Chromium (needs Playwright; set CHROME=/path/to/chrome if required).
 Run all three after any change, then `python3 build_single_file.py`.
+
+## Release QA tools (`tools/`, run on the built `ETO-Handbook.html`)
+- `node tools/qa.js [--links slug1,slug2]` – home stats and version, hub tiles and topic cards, page search, every quiz scores n / n, glossary, internal links in every section (and, for the guides named with `--links`, link text = page name), page/console errors. Ends `QA PASSED` or `QA FAILED`.
+- `node tools/figaudit.js slug[,slug] [outdir]` – every step of every drawing on those pages: text overlapping text, lines crossing labels, text outside the drawing; one PNG per step. Ends `issues 0 errors []` when clean.
+- `node tools/figaudit.js slug [outdir] --phone` – the same pages at 360 px in light and dark: page overflow check and drawing PNGs.
+- `node tools/og.js` – writes `marketing/og-image.png` (1200 × 627 social preview); convert to JPG for release.
+Release scrambling needs terser: `TERSER=/path/to/terser python3 build_single_file.py`.

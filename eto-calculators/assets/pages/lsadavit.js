@@ -148,7 +148,7 @@
       F4() +
       L([
         '<b>Recharging</b> – means must be provided for recharging all engine starting, radio and searchlight batteries (LSA Code 4.4.6.11).',
-        '<b>From the ship</b> – from the ship’s power supply at a supply voltage not exceeding 50 V, disconnectable at the lifeboat embarkation station – or by a solar battery charger.',
+        '<b>From the ship</b> – from the ship’s power supply at a supply voltage not exceeding 50 V, disconnectable at the lifeboat embarkation station – or by a solar battery charger (see ' + A('solarpv.html', 'Solar PV on Ships &amp; Offshore') + ').',
         '<b>Radio batteries</b> – must not be used to start the engine.',
         '<b>Weekly</b> – lifeboat and rescue boat engines are test-run (SOLAS III/20.6.2); a weak starting battery shows up here.']) +
       H('Battery and charger checks') +

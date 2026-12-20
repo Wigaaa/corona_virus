@@ -56,6 +56,7 @@
         ['Shaft generator', 'Main engine makes the electrical power instead of auxiliary engines', `See ${A('shaftgen.html', 'Shaft Generators')}`],
         ['Shore power', 'Generators stopped at berth; FuelEU requires it for container and passenger ships in covered EU ports from 1 January 2030', `See ${A('hybrid.html', 'Hybrid Power, Batteries & Shore Power')}`],
         ['Batteries / hybrid', 'Spinning reserve and peak shaving with fewer generators running', 'Battery health, PMS integration'],
+        ['Solar PV', 'Modules supply part of the electrical load in daylight; average output is far below the rated power', `See ${A('solarpv.html', 'Solar PV on Ships &amp; Offshore')}`],
         ['LED lighting and controls', 'Lower load and less heat in the HVAC', `See ${A('lightingguide.html', 'Lighting Systems')}`],
         ['HVAC and refrigeration', 'Compressors and fans are large continuous loads', `Set points, drives, condenser cleaning – see ${A('chiller.html', 'Chillers')}`],
         ['Switch off what is not needed', 'Standby pumps, deck lighting, galley and laundry equipment', 'Clear labelling and routines']]) +

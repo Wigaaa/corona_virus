@@ -1496,3 +1496,32 @@ Object.assign(window.ETO_QUIZ, {
       "3rd harmonics from single-phase electronic loads add in the neutral instead of cancelling; measure with a true-RMS clamp."]
   ]
 });
+
+Object.assign(window.ETO_QUIZ, {
+  solarpv: [
+    ["In MEPC.1/Circ.896, what solar irradiance is used for the route-average PV output (the 'frad' factor)?",
+      ["1000 W/m², so frad = 1.0", "200 W/m² against 1000 W/m² at STC, so frad = 0.2", "500 W/m², so frad = 0.5", "It is measured on each voyage"], 1,
+      "Circ.896: the average solar irradiance on the main global shipping routes is taken as 200 W/m², against 1000 W/m² at standard test conditions, giving frad = 0.2."],
+    ["What module temperature does MEPC.1/Circ.896 use to calculate the temperature loss?",
+      ["25 °C, the STC temperature", "60 °C", "40 °C, giving Ltemp = ftemp × (40 − 25)", "The deck air temperature on the day of survey"], 2,
+      "Circ.896 takes the module temperature as 40 °C, so the loss is the module's temperature coefficient times 15 K."],
+    ["Which 'other losses' does MEPC.1/Circ.896 allow for a PV system?",
+      ["10 % in total: 5 % in the power conditioner and 5 % other", "2 % for cables only", "20 % for dirt and shading", "None – the inverter is counted at 100 %"], 0,
+      "Circ.896 uses Lothers = 10 %: 5 % power conditioner loss and 5 % other losses such as cabling."],
+    ["You open the DC isolator and the AC breaker of a deck PV array in daylight. What is still live?",
+      ["Nothing – the system is isolated", "Only the inverter", "Only the switchboard incoming panel", "The modules and the DC cables up to the isolator"], 3,
+      "BRE: parts of the system are always live while the modules are in daylight. Cover the modules or work at night and prove dead."],
+    ["In the BRE study of UK fires caused by PV systems, which part was most often where the fire started?",
+      ["PV modules", "DC isolators", "AC cables", "Batteries"], 1,
+      "DC isolators were the most common origin (16–18 of 46 incidents), mostly from poor installation, often water ingress."],
+    ["Which of these does BRE say must never be done with PV DC connectors?",
+      ["Use crimped contacts", "Fit them with a tool", "Mix connector halves of different types or makers", "Keep them off the deck surface"], 2,
+      "BRE P100874-1006: never mix connector halves of different types or makers – a common cause of connector faults and fires."],
+    ["What does the IMO LSA Code (4.4.6.11) allow for charging a lifeboat's batteries?",
+      ["A solar battery charger", "Only the ship's mains through a shore cable", "Only the lifeboat engine", "Nothing – batteries must be swapped"], 0,
+      "LSA Code 4.4.6.11 allows lifeboat batteries to be charged from the ship's supply or by a solar battery charger."],
+    ["Which IEC standard tests PV modules for salt mist corrosion (search only)?",
+      ["IEC 61683", "IEC 62446-1", "IEC 61215", "IEC 61701"], 3,
+      "IEC 61701 is the salt mist corrosion test for PV modules – relevant to open-deck and offshore installations."]
+  ]
+});
