@@ -225,7 +225,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.02.42';
+  const VERSION = '2027.02.43';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -452,6 +452,49 @@
       tabs.appendChild(a);
     });
 
+    // ---- phones / tablets: bottom section bar (◀ current ▶), section menu sheet, and a "Next section" card ----
+    const tabHref = c => '#' + (BUNDLE ? cfg.file + ':' : '') + c.id;
+    const SN = cfg.calcs.length > 1 ? (() => {
+      const nav = el('nav', { class: 'snav', 'aria-label': 'Section navigation' },
+        `<a class="sn-b sn-p" aria-label="Previous section">◀</a><button type="button" class="sn-cur" aria-haspopup="dialog" aria-label="All sections"><span class="ti"></span><span class="sn-tx"><span class="sn-ct"></span><span class="sn-nm"></span></span><span class="sn-mn" aria-hidden="true">☰</span></button><a class="sn-b sn-n" aria-label="Next section">▶</a>`);
+      const bd = el('div', { class: 'sn-bd', hidden: '' });
+      const sh = el('div', { class: 'sn-sh', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Sections of this page', hidden: '' },
+        `<div class="sn-gr" aria-hidden="true"></div><div class="sn-hd"><span>Sections · ${cfg.calcs.length}</span><button type="button" class="sn-x" aria-label="Close">✕</button></div><div class="sn-ls">${cfg.calcs.map((c, j) => `<a href="${tabHref(c)}" data-id="${c.id}"><span class="sn-i">${j + 1}</span><span class="ti">${c.icon || '•'}</span><span>${esc(c.title)}</span></a>`).join('')}</div>`);
+      app.append(nav, bd, sh);
+      let open = false, pend = null;
+      const openSh = () => {
+        if (open) return; open = true; bd.hidden = sh.hidden = false; document.documentElement.classList.add('sn-on');
+        try { history.pushState({ sn: 1 }, '', location.href); } catch (e) { }
+        const on = sh.querySelector('a.on'); if (on) on.scrollIntoView({ block: 'center' });
+        (on || sh.querySelector('.sn-x')).focus({ preventScroll: true });
+      };
+      const shut = () => { open = false; bd.hidden = sh.hidden = true; document.documentElement.classList.remove('sn-on'); nav.querySelector('.sn-cur').focus({ preventScroll: true }); };
+      const closeSh = h => { if (!open) return; pend = h || null; shut(); try { history.back(); } catch (e) { if (pend) location.hash = pend; } };
+      window.addEventListener('popstate', () => { if (open) shut(); if (pend) { const h = pend; pend = null; SN.top = true; location.hash = h; } });
+      nav.querySelector('.sn-cur').onclick = openSh;
+      sh.querySelector('.sn-x').onclick = () => closeSh();
+      bd.onclick = () => closeSh();
+      sh.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); if (a.classList.contains('on')) closeSh(); else closeSh(a.getAttribute('href')); });
+      document.addEventListener('keydown', e => { if (open && e.key === 'Escape') { e.preventDefault(); closeSh(); } });
+      nav.addEventListener('click', e => { const a = e.target.closest('a.sn-b'); if (!a) return; if (a.getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; } SN.top = true; });
+      return {
+        nav, sh, top: false,
+        set(c) {
+          const i = cfg.calcs.indexOf(c), n = cfg.calcs.length, pv = cfg.calcs[i - 1], nx = cfg.calcs[i + 1];
+          nav.querySelector('.ti').textContent = c.icon || '•';
+          nav.querySelector('.sn-ct').textContent = `Section ${i + 1} of ${n}`;
+          nav.querySelector('.sn-nm').textContent = c.title;
+          [[nav.querySelector('.sn-p'), pv], [nav.querySelector('.sn-n'), nx]].forEach(([a, t]) => {
+            if (t) { a.href = tabHref(t); a.removeAttribute('aria-disabled'); a.removeAttribute('tabindex'); a.title = t.title; }
+            else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.setAttribute('tabindex', '-1'); a.removeAttribute('title'); }
+          });
+          sh.querySelectorAll('a').forEach(a => { const on = a.dataset.id === c.id; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+          return nx ? `<a class="sn-nx" href="${tabHref(nx)}"><span class="ti">${nx.icon || '•'}</span><span class="sn-tx"><small>Next section · ${i + 2} of ${n}</small><b>${esc(nx.title)}</b></span><span class="sn-ar" aria-hidden="true">→</span></a>` : '';
+        }
+      };
+    })() : null;
+    if (SN) panel.addEventListener('click', e => { if (e.target.closest('.sn-nx')) SN.top = true; });
+
     const key = c => 'eto:' + cfg.file + ':' + c.id;
     const typeOf = i => i.t || (i.opts ? 'sel' : 'num');
     const defaults = c => {
@@ -532,6 +575,10 @@
       card.appendChild(out);
       if (c.html) card.appendChild(el('div', { class: 'ref' }, c.html));
       panel.appendChild(card);
+      if (SN) {
+        const nx = SN.set(c); if (nx) panel.insertAdjacentHTML('beforeend', nx);
+        if (SN.top) { SN.top = false; const hd = app.querySelector('header.top'), off = hd && getComputedStyle(hd).position === 'sticky' ? hd.offsetHeight + 8 : 8; window.scrollTo({ top: Math.max(0, panel.getBoundingClientRect().top + window.scrollY - off), behavior: 'instant' }); }
+      }
 
       function recompute() {
         save(c, vals);
