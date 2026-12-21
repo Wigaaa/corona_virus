@@ -1612,3 +1612,32 @@ Object.assign(window.ETO_QUIZ, {
       "ISM 14.2 – 14.3 (MSC.104(73))."]
   ]
 });
+
+Object.assign(window.ETO_QUIZ, {
+  tankgauge: [
+    ["What does SOLAS II-2/4.2.2.3.5 require for oil fuel tanks?",
+      ["A radar gauge on every tank", "Safe and efficient means of ascertaining the amount of oil fuel in any oil fuel tank", "Only a sounding pipe", "Remote gauging only on passenger ships"], 1,
+      "SOLAS II-2/4.2.2.3.5, as quoted by IACS SSE 10/12/1."],
+    ["A ballast tank set up for sea water is filled with fresh water. What does a bottom pressure transmitter show?",
+      ["The correct level", "A higher level than real", "A lower level than real, because fresh water is less dense", "Zero"], 2,
+      "Derived: same height of lighter liquid gives less pressure; with the sea water density set, the level is shown about 2.5 % low."],
+    ["Which reference is used to check a remote tank reading?",
+      ["A manual sounding through the sounding pipe", "The previous day’s reading", "The IAS trend only", "The draught marks"], 0,
+      "Common practice: the manual sounding stays the reference."],
+    ["A bubbler gauge reads higher than the sounding. What is a likely cause?",
+      ["Broken dip tube", "No purge air", "Wrong tank name in the IAS", "Dip tube partly blocked or purge flow too high"], 3,
+      "Typical bubbler faults: restriction or high flow raises the back-pressure."],
+    ["Why is a separate high-level switch fitted on a fuel tank that already has a level gauge?",
+      ["To save cost", "So one failure does not lose both the reading and the alarm", "Because radar cannot read high levels", "To measure density"], 1,
+      "Common design – see Level & Flow Measurement."],
+    ["Trim is 1 m by the stern over 100 m. A sensor is 6 m aft of the tank centre. About how much higher does it read than the mean level?",
+      ["0.6 m", "1 m", "0.06 m", "0.006 m"], 2,
+      "Derived: slope 1 : 100 × 6 m = 0.06 m."],
+    ["What converts a corrected level into volume?",
+      ["The ship’s approved tank (sounding / ullage) tables", "The density setting", "The 4–20 mA scaling", "The bunker delivery note"], 0,
+      "Tank tables give volume for level and trim; density then gives mass."],
+    ["A tank reading is stuck at maximum and the loop current is above 20 mA or zero. Where do you look first?",
+      ["The tank tables", "The density setting", "The purge air regulator", "The 4–20 mA loop: cable, junction box, IS barrier and sensor"], 3,
+      "Frozen or out-of-range readings point to the loop – measure loop current and check barrier and junction box."]
+  ]
+});

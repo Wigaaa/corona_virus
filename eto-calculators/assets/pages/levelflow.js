@@ -133,7 +133,8 @@
         ['Bilge wells in unattended machinery spaces', 'IMO recommends alarms when liquid collects at an unusual rate or reaches an abnormal level (Res. A.211(VII)); class UMS rules apply', 'Bilge level switches are part of the UMS alarm test'],
         ['Cargo tanks (chemical / gas tankers)', 'For some cargoes, a high-level alarm and an overflow control or alarm that are independent of each other and of the gauging system (US 46 CFR 153.408 shown as an example; IBC / IGC Code and class for your ship)', 'Test before every cargo operation as the procedures require']]) +
       L([
-        'Remote tank gauging (pneumatic, hydrostatic or radar) is checked against manual soundings and the tank tables.']) + NOTE
+        'Remote tank gauging (pneumatic, hydrostatic or radar) is checked against manual soundings and the tank tables.',
+        'The gauging system on board – density, trim, tank tables, alarms and faults: ' + A('tankgauge.html', 'Tank Gauging &amp; Remote Sounding') + '.']) + NOTE
     ],
     ['flow', '🌊', 'Flow meters', () =>
       TB(['Type', 'Principle', 'Use and limits'], [
