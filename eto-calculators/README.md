@@ -4,7 +4,7 @@
 
 Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any browser on a phone, tablet or laptop, no install. `ETO-Handbook.html` is the single-file build that is uploaded to the site; `index.html` is the multi-page development version.
 
-**167 pages · 29 calculator pages (267 calculators) + 138 guides · 135 quizzes / 1083 questions · 180+ standards cited · 326-term glossary** – v2027.02.37
+**168 pages · 29 calculator pages (267 calculators) + 139 guides · 136 quizzes / 1091 questions · 180+ standards cited · 326-term glossary** – v2027.02.38
 
 ### 🧮 Calculators
 | Group | Pages |
@@ -38,7 +38,7 @@ Guides in groups 1–7 end with a **📝 Quick quiz** tab (8 questions each, ins
 | 7 – Safety & Emergency Systems | Emergency shutdown (ESD), general alarm & public address (signal, sound levels, amplifiers and loops, blackout power, tests, loop faults), lifeboat & rescue boat launching, electrical safety & isolation, Ex / hazardous areas, gas detectors & enclosed space entry (SOLAS XI-1/7, IMO MSC.581(110), drills) |
 | 8 – Operations | Troubleshooting assistant (with fault-finding flowcharts and Yes/No walk-throughs: motor won't start, breaker trips, generator won't sync, generator won't build voltage), emergency first actions (blackout, electrical fire, electric shock, steering & propulsion power loss), cable fault location (continuity & insulation tests, fault-type flowchart, tone tracing, TDR note), earth fault hunting (IT / DC systems, feeder-by-feeder hunt, tools), insulation resistance testing (IEEE 43, PI / DAR, cables & switchboards, HV withstand & step-voltage tests), preventive maintenance guide (with critical spares, storage, reorder calculator), thermography & condition monitoring |
 | Future Smart Marine Technologies | Autonomous ships – MASS (IMO MASS Code, remote control centre & link, sensors, fallback), wind-assisted propulsion (rotor, suction & wing sails), hybrid power, batteries & shore power, solar PV on ships & offshore (IMO MEPC.1/Circ.896 output method, DC safety & fire lessons, navaid solar), fully electric ships & charging (Ampere, Ellen, Tycho Brahe, China Zorrilla, Yara Birkeland specs, energy per trip, automatic charging), lithium-ion battery systems, fuel cells & DC grids (PEM cell, types, DC protection, IMO MSC.1/Circ.1647 fuel cell space), SEEMP & energy efficiency (EEXI, CII, DCS, EU ETS / FuelEU, drive saving estimate) |
-| Rules & Regulations | SOLAS electrical rules (II-1 Part D: main & emergency source, durations, emergency generator starting, shock & fire precautions) · Port State Control (regimes, inspection steps, detainable electrical deficiencies, pre-arrival checklist) · STCW ETO competences (III/6 certificate, A-III/6 competences, revalidation) · surveys, audits & class |
+| Rules & Regulations | SOLAS electrical rules (II-1 Part D: main & emergency source, durations, emergency generator starting, shock & fire precautions) · Port State Control (regimes, inspection steps, detainable electrical deficiencies, pre-arrival checklist) · ISM Code & SMS for the ETO (DOC / SMC, DPA, section 10 critical equipment, reports, document control, audits) · STCW ETO competences (III/6 certificate, A-III/6 competences, revalidation) · surveys, audits & class |
 | 9 – Practical Skills & Career | Workshop tools, test instruments & how to use them, multimeter & clamp-meter tricks, handover & documentation, offshore interview preparation |
 
 - Shared engine `assets/common.js`, styles `assets/style.css`, one file per page in `assets/pages/`.

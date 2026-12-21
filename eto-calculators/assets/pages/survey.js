@@ -1,5 +1,5 @@
 (function () {
-  const { heading: H, stepList: L, table: TB } = ETO.ui;
+  const { heading: H, stepList: L, table: TB, pageLink: A } = ETO.ui;
   const NOTE = '<p>Requirements differ by flag, class, vessel type and client. Use this as a practical guide alongside the class survey checklist and company procedures.</p>';
 
   const S = [
@@ -12,7 +12,7 @@
         ['Port State Control (PSC)', 'Port authority (Paris / Tokyo MoU, USCG …)', 'Emergency generator, emergency lights, nav lights, fire detection, alarms'],
         ['Vetting / client inspection', 'Charterer / oil major (SIRE, OVID, CMID / eCMID)', 'Maintenance records, critical equipment, competence'],
         ['DP annual trials / FMEA proving', 'DP surveyor / class', 'Redundancy, blackout recovery, UPS, power management'],
-        ['ISM internal / external audit', 'Company / flag / class', 'Procedures, records, permits, training']]) + NOTE
+        ['ISM internal / external audit', 'Company / flag / class', 'Procedures, records, permits, training – ' + A('ismcode.html', 'ISM Code &amp; SMS for the ETO')]]) + NOTE
     ],
     ['check', '🔍', 'What inspectors usually check', () =>
       TB(['Area', 'Typical checks'], [

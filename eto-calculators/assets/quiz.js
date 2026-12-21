@@ -1583,3 +1583,32 @@ Object.assign(window.ETO_QUIZ, {
       "Common practice and makers’ manuals: zero and calibrate in clean air; SOLAS XI-1/7 requires suitable means of calibration."]
   ]
 });
+
+Object.assign(window.ETO_QUIZ, {
+  ismcode: [
+    ["Who holds the Document of Compliance (DOC) under the ISM Code?",
+      ["The ship", "The company – with a copy on board", "The master personally", "The class society"], 1,
+      "ISM 13.1 – 13.3: the DOC is issued to the company; a copy is kept on board."],
+    ["Within which window is the annual DOC verification carried out?",
+      ["Within 1 month of the anniversary date", "Any time in the year", "Within 3 months before or after the anniversary date", "Only at renewal"], 2,
+      "ISM 13.4 (MSC.104(73))."],
+    ["If only one intermediate verification of a 5-year SMC is done, when must it take place?",
+      ["Between the 2nd and 3rd anniversary dates", "In the first year", "Within 6 months of renewal", "In the 5th year"], 0,
+      "ISM 13.8 (MSC.104(73))."],
+    ["What does ISM section 10.3 require for equipment whose sudden failure may cause hazardous situations?",
+      ["Nothing beyond class surveys", "Replacement every 5 years", "A spare on board only", "Specific reliability measures, including regular testing of stand-by arrangements and equipment not in continuous use"], 3,
+      "ISM 10.3, integrated in the maintenance routine (10.4)."],
+    ["What is the role of the designated person ashore (DPA)?",
+      ["To command the ship in emergencies", "Link between company and ship, with direct access to the highest level of management, monitoring safety and pollution prevention", "To issue the SMC", "To sign the oil record book"], 1,
+      "ISM section 4."],
+    ["Under the ISM Code, who has the overriding authority to make decisions on safety and pollution prevention on board?",
+      ["The DPA", "The chief engineer", "The master", "The flag State"], 2,
+      "ISM 5.2."],
+    ["What must happen to obsolete SMS documents and drawings?",
+      ["They are promptly removed", "They are kept next to the new ones for reference", "They are sent to class", "Nothing – any revision may be used"], 0,
+      "ISM 11.2.3: valid documents at all relevant locations; changes approved; obsolete documents promptly removed."],
+    ["How long may an interim Safety Management Certificate be issued for?",
+      ["12 months", "5 years", "3 months", "Up to 6 months – extendable by up to 6 months in special cases"], 3,
+      "ISM 14.2 – 14.3 (MSC.104(73))."]
+  ]
+});
