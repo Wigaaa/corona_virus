@@ -239,7 +239,7 @@
         'Look at trends: a slow drift usually means a real process change or a fouled sensor; a sudden jump to the end of the range usually means a wiring or sensor fault.',
         'Ask the engineers on watch what they saw and did – resets, pump changeovers, fuel changes.',
         'Change one thing at a time and note it – otherwise you cannot tell what fixed it.',
-        'Never bypass or override a safety function to keep running without the chief engineer’s authorisation and a record.']) + GP +
+        'Never bypass or override a safety function to keep running without the chief engineer’s authorisation and a record.', 'After the repair, find out why it failed: ' + A('faultrca.html', 'Fault Investigation &amp; Root Cause') + '.']) + GP +
       L(['Interactive help: ' + A('troubleshoot.html', 'Troubleshooting Assistant') + ' · meters: ' + A('metertricks.html', 'Multimeter & Clamp-Meter Tricks') + '.']) + NOTE
     ],
     ['sensor', '🔍', 'Sensor vs real fault', () =>

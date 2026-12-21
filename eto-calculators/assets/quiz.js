@@ -1641,3 +1641,32 @@ Object.assign(window.ETO_QUIZ, {
       "Frozen or out-of-range readings point to the loop – measure loop current and check barrier and junction box."]
   ]
 });
+
+Object.assign(window.ETO_QUIZ, {
+  faultrca: [
+    ["What is the main aim of a fault investigation, compared with fault-finding?",
+      ["To get the equipment running as fast as possible", "To find why it failed so it does not happen again", "To decide who is to blame", "To order spares"], 1,
+      "Fault-finding restores; investigation finds the causes and prevents a repeat."],
+    ["How does IMO MSC-MEPC.7/Circ.7 define a near miss?",
+      ["Any alarm that is acknowledged late", "An accident with no injury", "A sequence of events and/or conditions that could have resulted in loss, prevented only by a fortuitous break in the chain", "A defect found during planned maintenance"], 2,
+      "MSC-MEPC.7/Circ.7, 2.1."],
+    ["A motor overload relay trips because a dry bearing makes the motor draw high current. The greasing job was never in the PMS. Which is the root cause?",
+      ["The missing greasing job in the PMS", "The overload relay", "The high current", "The motor stopping"], 0,
+      "The root cause is the deepest cause the ship or company can control and change."],
+    ["What should the ETO do first after a breaker trips on a critical consumer, once it is safe?",
+      ["Reset it and see if it holds", "Replace the breaker", "Change the protection setting", "Record the trip flags, alarm list and fault records before resetting"], 3,
+      "Some fault records are lost on reset – save the evidence first."],
+    ["A signal path has six parts. Using half-split, at most how many measurements are needed to find the faulty part?",
+      ["Six", "Three", "One", "Twelve"], 1,
+      "Derived: 6 → 3 → 2 → 1, three measurements."],
+    ["Which tool suits a blackout on a redundant power plant, to show what had to fail together?",
+      ["A fishbone diagram", "5-whys", "A fault tree with AND / OR gates", "A spares list"], 2,
+      "A fault tree (IEC 61025) breaks the top event into basic events through AND / OR gates."],
+    ["According to IMO MSC-MEPC.7/Circ.7, what is a just culture?",
+      ["Responsible behaviour and trust, where people report without fear – while acceptable and unacceptable behaviour are still distinguished", "No one is ever held responsible", "Only officers may report", "Reports go only to the flag State"], 0,
+      "MSC-MEPC.7/Circ.7, 1.3."],
+    ["Which action stops the same cause on other equipment and ships?",
+      ["Correction", "Resetting the alarm", "Replacing the failed part", "Preventive action, such as changing the procedure and checking the fleet"], 3,
+      "Correction fixes this occurrence; corrective action fixes it here; preventive action fixes it everywhere."]
+  ]
+});

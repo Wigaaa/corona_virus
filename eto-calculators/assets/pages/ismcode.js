@@ -96,7 +96,8 @@
         'What happened, where, when, which equipment (tag number) and what the plant was doing.',
         'Immediate action taken and the present condition – safe, temporary repair, or out of service.',
         'Possible cause as far as known; evidence (alarm list, trend, photos, readings).',
-        'What is needed: spares, service engineer, class involvement, drawings.']) + NOTE
+        'What is needed: spares, service engineer, class involvement, drawings.',
+        'How to investigate and find the root cause: ' + A('faultrca.html', 'Fault Investigation &amp; Root Cause') + '.']) + NOTE
     ],
     ['emerg', '🚨', 'Emergency preparedness (section 8)', () =>
       L([
