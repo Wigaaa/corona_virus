@@ -33,6 +33,27 @@
     iso: ['Isochronous', 'Frequency stays constant at any load; the controllers talk to each other (load-sharing line or bus) to share kW equally.'],
     nom: ['Nominal frequency', '50 or 60 Hz – the value the PMS or operator brings the bus back to.'],
     trim: ['Frequency trim', 'With droop, the PMS (or the operator) raises the speed set-points so the bus returns to nominal frequency while the sets keep sharing.'] } }); };
+  // ---------- Figure 4: manual synchronising and load transfer (stepper) ----------
+  const FIG4 = () => { const D = ETO.D;
+    const bar = (y, kw, v) => `<g data-v="${v}"><rect x="660" y="${y}" width="${Math.max(2, kw * 0.22)}" height="30" rx="3" style="fill:color-mix(in srgb,#16a34a 35%,var(--card));stroke:#16a34a;stroke-width:1.5"/>` + D.t(660, y + 50, kw + ' kW', 'bs', 'start') + `</g>`;
+    let s = D.gen(150, 90, '', 'g1', 'g1') + D.t(150, 56, 'G1 – running', 'lb') + D.w('169,90 240,90', 'g1') + D.hbrk(240, 360, 90, 'b1', 'b1', 'g1') + D.w('360,90 560,90', 'g1');
+    s += D.gen(150, 220, '', 'g2', 'g2') + D.t(150, 186, 'G2 – incoming', 'lb') + D.w('169,220 240,220', 'g2') + D.hbrk(240, 360, 220, 'b2', 'b2', 'g2') + D.w('360,220 560,220', 'g2');
+    s += D.hs('bus', `<rect class="hit" x="551" y="40" width="18" height="230"/><line class="bus" data-p="bus" x1="560" y1="40" x2="560" y2="270"/>`) + D.t(574, 46, 'Main bus', 'zn', 'start') + D.dot(560, 90) + D.dot(560, 220);
+    s += D.t(660, 46, 'Load (kW)', 'lb', 'start');
+    s += bar(70, 600, 'v0 v1 v2') + bar(200, 0, 'v0 v1 v2') + bar(70, 300, 'v3') + bar(200, 300, 'v3') + bar(70, 40, 'v4') + bar(200, 560, 'v4');
+    s += `<g data-v="v1">` + D.box(250, 250, 220, 44, 'Synchroscope', 'slowly clockwise', 'sc', '', 'alt') + `</g>`;
+    return ETO.fig({ id: 'msync', title: 'Putting a second generator on the bus and taking one off – manual procedure (typical values)', w: 820, h: 310, minw: 640, svg: s,
+      steps: [
+        { t: 'Start and check G2', d: 'Start G2 and let it reach rated speed. With its breaker open, check voltage and frequency on the incoming meters and that no alarms are active (typical).', live: ['bus', 'g1', 'g2'], open: ['b2'], show: ['v0'] },
+        { t: 'Match voltage and speed', d: 'Set G2 voltage to the bus voltage with the AVR (typically within ±5 %), and adjust speed until the synchroscope turns slowly clockwise – incoming slightly faster. Details in the synchroscope drawing above.', live: ['bus', 'g1', 'g2'], open: ['b2'], show: ['v1'] },
+        { t: 'Close and check', d: 'Close just before 12 o’clock. G2 is now on the bus but carries almost no load – it may even show a little reverse power if it was slow. Act at once on the next step (typical).', live: ['bus', 'g1', 'g2'], show: ['v2'] },
+        { t: 'Share the load', d: 'Raise G2’s speed set-point (and lower G1’s if the frequency rises) until both carry the same share of kW; then check the currents and power factors are equal – unequal values mean kVAr is not shared (AVR droop). With PMS in automatic this is done by the load-sharing controller (typical).', live: ['bus', 'g1', 'g2'], show: ['v3'] },
+        { t: 'Take G1 off', d: 'To stop G1: transfer its load to G2 until G1 carries only a small load (often around 5–10 % – maker / PMS practice), then open its breaker. Opening at high load shocks the bus; lowering too far gives a reverse-power trip. Let G1 run unloaded to cool down before stopping (typical).', live: ['bus', 'g2'], open: ['b1'], show: ['v4'] }],
+      keys: {
+        g1: ['G1 – running set', 'Carries the ship’s load before the change.'], g2: ['G2 – incoming set', 'Speed with the governor, voltage with the AVR.'],
+        b1: ['G1 breaker', 'Opened only after G1 has been unloaded.'], b2: ['G2 breaker', 'Closed only when voltage, frequency and phase match.'],
+        bus: ['Main bus', 'Frequency and voltage are set by the sets online.'], sc: ['Synchroscope', 'See the synchroscope drawing for how to read it.'] } });
+  };
   const FIG = () => { const D = ETO.D; return ETO.fig({ id: 'dg', title: 'Generator set – what controls what', w: 800, h: 300, minw: 600,
   svg: D.box(20, 20, 130, 50, 'Governor', 'speed / kW', 'gov', '', 'alt') + D.arrow(85, 70, 85, 108) + D.t(92, 94, 'fuel', 'bs', 'start') +
     D.box(20, 110, 130, 70, 'Diesel engine', 'prime mover', 'eng') +
@@ -71,7 +92,7 @@
         ['Speed', 'Medium-speed 720 / 900 rpm (60 Hz) or high-speed 1800 rpm (60 Hz); 750 / 1000 / 1500 rpm at 50 Hz'],
         ['Power factor rating', 'Alternator rated at 0.8 pf lagging (kVA = kW / 0.8)'],
         ['Emergency generator', 'Typically 100–500 kW, high-speed, radiator-cooled, own fuel tank']]) +
-      `<p>Related pages: ${A('generator.html', 'Generator calculations')}, ${A('plant.html', 'Power Plant &amp; Load Balance')}, ${A('pmssim.html', 'PMS / blackout simulator')}, ${A('switchboards.html', 'Main &amp; Emergency Switchboards guide')}.</p>` + NOTE
+      `<p>Related pages: ${A('generator.html', 'Generators')}, ${A('plant.html', 'Power Plant &amp; Load Balance')}, ${A('pmssim.html', 'PMS / DP / Blackout Simulator')}, ${A('switchboards.html', 'Main &amp; Emergency Switchboards')}.</p>` + NOTE
     ],
     ['structure', '🏗️', 'Genset structure', () =>
       FIG() + TB(['Part', 'Main components', 'ETO interest'], [
@@ -112,7 +133,7 @@
         ['Oil mist in crankcase (engines of 2250 kW and above or bore over 300 mm)', 'Alarm and automatic shutdown (IACS UR M10.8, M36)'],
         ['Emergency stop', 'Immediate shutdown (fuel cut-off, stop solenoid)']]) +
       L([
-        'Oil mist detection, alarm levels and what to do after an alarm: ' + A('meomd.html', 'Crankcase Explosion &amp; Oil Mist Detection') + '.',
+        'Oil mist detection, alarm levels and what to do after an alarm: ' + A('meomd.html', 'Oil Mist Detection &amp; Crankcase Safety') + '.',
         'Safety system is <b>separate from the alarm system</b> and normally works independently of the governor / control system.',
         '<b>Shutdown override</b> exists on some installations (e.g. emergency generator or DP) – only selected shutdowns (overspeed always remains active).',
         '<b>Pre-lubrication</b>: pre-lube pump runs continuously or intermittently on standby engines so bearings are oiled before a start.',
@@ -161,6 +182,21 @@
         ['Heavy consumer start', 'Requests are held until enough spare power is online'],
         ['Preferential trip', 'Non-essential loads tripped on generator overload (typically in 2–3 stages)'],
         ['Frequency / load control', 'Keeps frequency at nominal and balances kW between sets']]) + NOTE
+    ],
+    ['msync', '🤝', 'Manual synchronising & load transfer step by step', () =>
+      FIG4() +
+      H('Synchronising lamps (classic back-up method)') + L([
+        '<b>Dark-lamp method</b>: one lamp across each pole of the open breaker. All three go dark and bright together when the phase sequence is right; close in the middle of the dark period (textbook method).',
+        'If the lamps go dark one after the other (rotating), the phase sequence is wrong – do not close; check the connections (textbook method).',
+        'Lamps cannot show a small phase error or which set is faster – the synchroscope is the main instrument; lamps are a back-up (common practice).']) +
+      H('Droop worked example (derived)') + TB(['Item', 'Value'], [
+        ['Two identical sets', '1000 kW each, 4 % speed droop, 50 Hz'],
+        ['Droop line', 'f = f<sub>no-load</sub> − 2 Hz × (P ÷ 1000 kW) – 4 % of 50 Hz is 2 Hz'],
+        ['No-load set-points', 'G1 52.0 Hz, G2 51.8 Hz (0.2 Hz apart)'],
+        ['Total load 1000 kW', 'Bus settles at 50.9 Hz: G1 carries 550 kW, G2 450 kW'],
+        ['Result', 'A 0.2 Hz difference in set-points gives a 100 kW (10 %) imbalance – equal droop alone does not share equally if the set-points differ']]) +
+      L(['Arithmetic: (52.0 − f) × 500 + (51.8 − f) × 500 = 1000 → f = 50.9 Hz; G1 = (52.0 − 50.9) × 500 = 550 kW (derived).',
+        'The PMS or the operator trims the set-points to share equally and bring the frequency back to 50 Hz. Faults when sets will not share: see Troubleshooting.']) + NOTE
     ],
     ['protect', '🛡️', 'Protection & alarms', () =>
       TB(['Protection', 'ANSI', 'Typical setting', 'Purpose'], [
