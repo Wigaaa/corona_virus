@@ -225,7 +225,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.02.40';
+  const VERSION = '2027.02.41';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -740,9 +740,9 @@
     const ctr = steps.length ? `<div class="ef-steps"><button type="button" class="ef-b" data-a="prev" aria-label="Previous step">◀</button><button type="button" class="ef-b ef-play" data-a="play">▶ Play</button><button type="button" class="ef-b" data-a="next" aria-label="Next step">▶</button><span class="ef-dots">${steps.map((s, i) => `<i class="${i ? '' : 'on'}" data-i="${i}"></i>`).join('')}</span></div>` : '';
     const first = steps.length ? `<b>Step 1 of ${steps.length} – ${steps[0].t}</b> ${steps[0].d}` : `<span class="ef-hint">👆 Tap any part of the drawing to see what it does.</span>`;
     return `<figure class="efig${steps.length ? ' stp' : ''}" id="fg-${o.id}" data-id="${o.id}" data-s="0">${css ? `<style>${css}</style>` : ''}` +
-      `<figcaption><span class="ef-t">${o.title}</span><span class="ef-n">Typical arrangement – your vessel’s drawings govern</span></figcaption>` +
+      `<figcaption><span class="ef-t">${o.title}</span><span class="ef-n">Typical arrangement – your vessel’s drawings govern</span><button type="button" class="ef-fs" aria-label="Open drawing full screen" title="Full screen">⤢</button><button type="button" class="ef-x" aria-label="Close full screen">✕</button></figcaption>` +
       `<div class="ef-wrap"><svg viewBox="0 0 ${o.w} ${o.h}" style="min-width:${o.minw || 560}px" role="img" aria-label="${o.title}"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>${o.svg}</svg></div>` +
-      '<p class="ef-sw">↔ Swipe the drawing sideways to see all of it.</p>' + ctr + `<div class="ef-info" aria-live="polite">${first}</div>${steps.length ? '<p class="ef-tip">👆 You can also tap any part of the drawing.</p>' : ''}</figure>`;
+      '<p class="ef-sw">👆 Tap the drawing to zoom in · ⤢ opens it full screen.</p><p class="ef-zh">Pinch or double-tap to zoom · drag to move</p>' + ctr + `<div class="ef-info" aria-live="polite">${first}</div>${steps.length ? '<p class="ef-tip">👆 You can also tap any part of the drawing.</p>' : ''}</figure>`;
   }
   if (typeof document !== 'undefined' && document.addEventListener) {
     const info = (f, h) => { f.querySelector('.ef-info').innerHTML = h; };
@@ -751,7 +751,129 @@
       f.dataset.s = i; f.querySelectorAll('.ef-dots i').forEach((d, j) => d.classList.toggle('on', j === i));
       f.querySelectorAll('.hs.sel').forEach(x => x.classList.remove('sel'));
       info(f, `<b>Step ${i + 1} of ${n} – ${o.steps[i].t}</b> ${o.steps[i].d}`);
+      if (Z && Z.f === f) follow(f, i);
     };
+    // ---- full-screen viewer: pinch / drag / double-tap zoom; on phones the page shows the whole drawing and a tap opens it here ----
+    let Z = null, reY = null;
+    const fitMode = () => window.matchMedia && matchMedia('(max-width:760px)').matches;
+    const zsv = f => f.querySelector('.ef-wrap svg');
+    const zvp = () => Z.f.querySelector('.ef-wrap');
+    const zo = () => FIGS[Z.f.dataset.id];
+    const fitS = () => { const v = zvp(), o = zo(); return Math.min(v.clientWidth / o.w, v.clientHeight / o.h) || 1; };
+    const maxS = () => Math.max(3, fitS() * 1.5);
+    const clamp = () => {
+      const v = zvp(), o = zo(), vw = v.clientWidth, vh = v.clientHeight;
+      Z.s = Math.min(Math.max(Z.s, fitS()), maxS());
+      const W = o.w * Z.s, H = o.h * Z.s;
+      Z.tx = W <= vw ? (vw - W) / 2 : Math.min(0, Math.max(vw - W, Z.tx));
+      Z.ty = H <= vh ? (vh - H) / 2 : Math.min(0, Math.max(vh - H, Z.ty));
+    };
+    const show = anim => {
+      clamp();
+      const v = zvp(), sv = zsv(Z.f);
+      Z.cx = (v.clientWidth / 2 - Z.tx) / Z.s; Z.cy = (v.clientHeight / 2 - Z.ty) / Z.s; Z.atFit = Z.s <= fitS() * 1.01;
+      sv.style.transition = anim ? 'transform .45s ease' : 'none';
+      sv.style.transform = `translate(${Z.tx}px,${Z.ty}px) scale(${Z.s})`;
+    };
+    const centre = (x, y, s) => { const v = zvp(); Z.s = s; Z.tx = v.clientWidth / 2 - x * s; Z.ty = v.clientHeight / 2 - y * s; };
+    // point of a tap in drawing units
+    const svPt = (f, cx, cy) => { const R = zsv(f).getBoundingClientRect(), o = FIGS[f.dataset.id]; return { x: (cx - R.left) / R.width * o.w, y: (cy - R.top) / R.height * o.h }; };
+    const zopen = (f, pt) => {
+      if (Z) zclose();
+      const y0 = window.scrollY, o = FIGS[f.dataset.id], sv = zsv(f), ph = document.createElement('div');
+      ph.className = 'ef-ph'; ph.style.height = f.offsetHeight + 'px'; f.classList.add('fs'); f.before(ph); window.scrollTo({ top: y0, behavior: 'instant' });
+      Z = { f, ph, s: 1, tx: 0, ty: 0, mw: sv.style.minWidth, y: y0 };
+      f.classList.add('fs'); f.setAttribute('role', 'dialog'); f.setAttribute('aria-modal', 'true'); f.setAttribute('aria-label', o.title);
+      document.documentElement.classList.add('efz-on');
+      sv.style.minWidth = '0'; sv.style.width = o.w + 'px'; sv.style.height = o.h + 'px';
+      try { history.pushState({ efz: 1 }, '', location.href); Z.h = 1; } catch (e) { }
+      if (pt) centre(pt.x, pt.y, Math.max(fitS(), 1)); else centre(o.w / 2, o.h / 2, fitS());
+      show(false);
+      const x = f.querySelector('.ef-x'); if (x) x.focus({ preventScroll: true });
+      let seen = false; try { seen = sessionStorage.getItem('efRot') === '1'; } catch (e) { }
+      if (!seen && innerHeight > innerWidth && o.w > o.h * 1.25 && matchMedia('(pointer:coarse)').matches) {
+        try { sessionStorage.setItem('efRot', '1'); } catch (e) { }
+        const t = document.createElement('div'); t.className = 'ef-rot'; t.textContent = '📱 Turn your phone sideways for a bigger view';
+        zvp().appendChild(t); setTimeout(() => t.remove(), 4500);
+      }
+    };
+    const zclose = pop => {
+      if (!Z) return;
+      const { f, ph, h, mw, y: Z0y } = Z, sv = zsv(f);
+      Z = null;
+      sv.style.transform = sv.style.transition = sv.style.width = sv.style.height = ''; sv.style.minWidth = mw;
+      f.classList.remove('fs'); f.removeAttribute('role'); f.removeAttribute('aria-modal'); f.removeAttribute('aria-label');
+      f.querySelectorAll('.ef-rot').forEach(t => t.remove());
+      ph.remove(); document.documentElement.classList.remove('efz-on'); window.scrollTo({ top: Z0y, behavior: 'instant' });
+      const b = f.querySelector('.ef-fs'); if (b) b.focus({ preventScroll: true });
+      if (h && !pop) try { reY = Z0y; history.back(); } catch (e) { }
+    };
+    // follow the step: move the view to what changed in this step
+    const follow = (f, i) => {
+      const o = FIGS[f.dataset.id], n = o.steps.length, st = o.steps[i], pv = o.steps[(i - 1 + n) % n];
+      const L = (s, k) => s[k] || [], nw = (k) => L(st, k).filter(x => !L(pv, k).includes(x));
+      const q = st => [...st.live.map(p => `[data-p~="${p}"]`), ...st.show.map(v => `[data-v~="${v}"]`), ...st.open.map(b => `[data-b="${b}"]`)];
+      const ch = [...nw('open'), ...L(pv, 'open').filter(b => !L(st, 'open').includes(b))];
+      if (Z.atFit) return;
+      // what changed, most compact first: breakers switched, new parts shown, then newly live wires, then the whole step
+      const sets = [q({ live: [], show: [], open: ch }), q({ live: [], show: nw('show'), open: [] }), q({ live: nw('live'), show: [], open: [] }), q({ live: L(st, 'live'), show: L(st, 'show'), open: L(st, 'open') })];
+      const sv = zsv(f), R = sv.getBoundingClientRect(); let a = null;
+      for (const sel of sets) {
+        if (!sel.length) continue;
+        sv.querySelectorAll(sel.join(',')).forEach(el => {
+          const r = el.getBoundingClientRect(); if (!r.width && !r.height) return;
+          const b = [(r.left - R.left) / R.width * o.w, (r.top - R.top) / R.height * o.h, (r.right - R.left) / R.width * o.w, (r.bottom - R.top) / R.height * o.h];
+          a = a ? [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])] : b;
+        });
+        if (a) break;
+      }
+      if (!a) return;
+      const v = zvp(), bw = a[2] - a[0] + 40, bh = a[3] - a[1] + 40;
+      // keep the reader's zoom; zoom out a little only if the change does not fit, never below readable size
+      const s = Math.max(Math.min(Z.s, .95 * v.clientWidth / bw, .95 * v.clientHeight / bh), Math.min(Z.s, .85));
+      centre((a[0] + a[2]) / 2, (a[1] + a[3]) / 2, s); show(true);
+    };
+    const P = new Map(); let G = null, moved = false, tap = null;
+    const inVp = e => Z && e.target.closest && e.target.closest('.efig.fs .ef-wrap');
+    const base = () => {
+      const p = [...P.values()], v = zvp().getBoundingClientRect();
+      if (p.length === 1) G = { m: 1, x: p[0].x, y: p[0].y, tx: Z.tx, ty: Z.ty };
+      else if (p.length >= 2) { const mx = (p[0].x + p[1].x) / 2 - v.left, my = (p[0].y + p[1].y) / 2 - v.top; G = { m: 2, d: Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) || 1, s: Z.s, wx: (mx - Z.tx) / Z.s, wy: (my - Z.ty) / Z.s }; }
+      else G = null;
+    };
+    document.addEventListener('pointerdown', e => { if (!inVp(e)) return; if (!P.size) moved = false; P.set(e.pointerId, { x: e.clientX, y: e.clientY }); base(); });
+    window.addEventListener('pointermove', e => {
+      if (!Z || !P.has(e.pointerId) || !G) return;
+      P.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      const p = [...P.values()];
+      if (G.m === 1) { const dx = p[0].x - G.x, dy = p[0].y - G.y; if (Math.abs(dx) + Math.abs(dy) > 6) moved = true; if (!moved) return; Z.tx = G.tx + dx; Z.ty = G.ty + dy; }
+      else if (p.length >= 2) {
+        moved = true; const v = zvp().getBoundingClientRect(), mx = (p[0].x + p[1].x) / 2 - v.left, my = (p[0].y + p[1].y) / 2 - v.top;
+        Z.s = Math.min(Math.max(G.s * Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) / G.d, fitS()), maxS()); Z.tx = mx - G.wx * Z.s; Z.ty = my - G.wy * Z.s;
+      }
+      show(false);
+    });
+    const up = e => {
+      if (!P.has(e.pointerId)) return;
+      const one = P.size === 1; P.delete(e.pointerId); base();
+      if (!Z || !one || moved || e.type !== 'pointerup') return;
+      const now = Date.now();
+      if (tap && now - tap.t < 320 && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 30) {
+        tap = null; const pt = svPt(Z.f, e.clientX, e.clientY);
+        if (Z.atFit) centre(pt.x, pt.y, Math.max(1.15, fitS() * 2)); else centre(Z.cx, Z.cy, fitS());
+        show(true);
+      } else tap = { t: now, x: e.clientX, y: e.clientY };
+    };
+    window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+    document.addEventListener('click', e => { if (moved && inVp(e)) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+    document.addEventListener('wheel', e => {
+      if (!inVp(e)) return; e.preventDefault();
+      const v = zvp().getBoundingClientRect(), mx = e.clientX - v.left, my = e.clientY - v.top, wx = (mx - Z.tx) / Z.s, wy = (my - Z.ty) / Z.s;
+      Z.s = Math.min(Math.max(Z.s * Math.exp(-e.deltaY * .0015), fitS()), maxS()); Z.tx = mx - wx * Z.s; Z.ty = my - wy * Z.s; show(false);
+    }, { passive: false });
+    window.addEventListener('popstate', () => { if (Z) zclose(true); else if (reY != null) { const y = reY; reY = null; window.scrollTo({ top: y, behavior: 'instant' }); requestAnimationFrame(() => window.scrollTo({ top: y, behavior: 'instant' })); } });
+    window.addEventListener('hashchange', () => { if (Z) { Z.h = 0; zclose(true); } });
+    window.addEventListener('resize', () => { if (!Z) return; if (Z.atFit) Z.s = 0; centre(Z.cx, Z.cy, Z.s); show(false); });
     const stop = f => { clearInterval(f._play); f._play = null; const b = f.querySelector('.ef-play'); if (b) b.textContent = '▶ Play'; };
     const pick = h => {
       const f = h.closest('.efig'), o = FIGS[f.dataset.id], k = o && o.keys && o.keys[h.dataset.k];
@@ -760,6 +882,13 @@
       info(f, `<b>${k[0]}</b> ${k[1]}`);
     };
     document.addEventListener('click', e => {
+      const fb = e.target.closest && e.target.closest('.efig .ef-fs, .efig .ef-x');
+      if (fb) { if (fb.classList.contains('ef-x')) zclose(); else zopen(fb.closest('.efig')); return; }
+      const w = !Z && fitMode() && e.target.closest && e.target.closest('.efig .ef-wrap');
+      if (w) {
+        const f = w.closest('.efig'), h0 = e.target.closest('.efig .hs');
+        zopen(f, svPt(f, e.clientX, e.clientY)); if (h0) pick(h0); return;
+      }
       const h = e.target.closest && e.target.closest('.efig .hs');
       if (h) { pick(h); return; }
       const b = e.target.closest && e.target.closest('.efig .ef-b, .efig .ef-dots i');
@@ -771,6 +900,7 @@
       else if (f._play) stop(f);
       else { b.textContent = '⏸ Pause'; go(f, i + 1); f._play = setInterval(() => { if (!document.body.contains(f)) return clearInterval(f._play); go(f, +f.dataset.s + 1); }, 3200); }
     });
+    document.addEventListener('keydown', e => { if (Z && e.key === 'Escape') { e.preventDefault(); zclose(); } });
     document.addEventListener('keydown', e => { const h = e.target.closest && e.target.closest('.efig .hs'); if (h && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(h); } });
   }
 
