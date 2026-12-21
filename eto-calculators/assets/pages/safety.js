@@ -1,6 +1,6 @@
 (function () {
   const { esc } = ETO;
-  const { heading: H, stepList: L } = ETO.ui;
+  const { heading: H, stepList: L, pageLink: A } = ETO.ui;
   const T = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : `<span class="kb">${esc(c)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const O = arr => `<ol class="steps">${arr.map(x => `<li>${x}</li>`).join('')}</ol>`;
   const NF1 = () => { const D = ETO.D; const ph = [['L1', 90], ['L2', 130], ['L3', 170]];
@@ -159,7 +159,7 @@ return ETO.fig({ id: 'sdc', title: 'DC-link discharge – the guide example: 9.4
       H('Before starting') + L(['Toolbox talk – hazards, controls, emergency arrangements.', 'Isolation verified by the person doing the work.', 'Tools and test equipment checked; PPE worn.', 'Permit displayed at the work site.'])
     ],
     ['special', '🔋', 'Batteries, heights, confined spaces & hazardous areas', () =>
-      L(['<b>Batteries</b>: high short-circuit current (thousands of amps) – insulated tools, remove jewellery, cover terminals; hydrogen gas – ventilate, no sparks or naked flames; electrolyte – goggles, gloves, eyewash available.', '<b>Working at height</b> (masts, nav lights, deck lighting): harness and permit; a minor shock can cause a fatal fall – isolate whenever possible.', '<b>Confined spaces</b> (tanks, void spaces): gas test, ventilation, standby person; use low-voltage (e.g. 24 V) or Ex-rated portable lighting and tools.', '<b>Hazardous areas</b>: gas-free certificate and hot-work permit before opening Ex enclosures or using non-Ex test equipment.', '<b>Portable equipment</b>: inspected and tested; supply via RCD / isolating transformer in wet areas.'])
+      L(['<b>Batteries</b>: high short-circuit current (thousands of amps) – insulated tools, remove jewellery, cover terminals; hydrogen gas – ventilate, no sparks or naked flames; electrolyte – goggles, gloves, eyewash available.', '<b>Working at height</b> (masts, nav lights, deck lighting): harness and permit; a minor shock can cause a fatal fall – isolate whenever possible.', '<b>Confined spaces</b> (tanks, void spaces): gas test, ventilation, standby person; use low-voltage (e.g. 24 V) or Ex-rated portable lighting and tools – full entry procedure: ' + A('gasentry.html', 'Gas Detectors &amp; Enclosed Space Entry') + '.', '<b>Hazardous areas</b>: gas-free certificate and hot-work permit before opening Ex enclosures or using non-Ex test equipment.', '<b>Portable equipment</b>: inspected and tested; supply via RCD / isolating transformer in wet areas.'])
     ],
     ['emergency', '🚑', 'Emergency response to electric shock & electrical fire', () =>
       H('Electric shock') + O(['<b>Do not touch</b> the casualty while they may still be in contact with the supply.', '<b>Switch off</b> the supply / emergency stop. If impossible at LV, separate the person with dry non-conductive material (wood, plastic) – never at HV.', 'Raise the alarm; call the medical officer / bridge.', 'Check response and breathing – start <b>CPR</b> and use an <b>AED</b> as soon as available.', 'Treat burns (cool with water), and keep the casualty under observation – delayed heart problems are possible; seek medical advice even if the person seems well.']) +

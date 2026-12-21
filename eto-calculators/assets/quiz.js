@@ -1554,3 +1554,32 @@ Object.assign(window.ETO_QUIZ, {
       "Schedule 5: black letters / figures at least 1 m high on a yellow background, visible from any direction, illuminated unless retro-reflective."]
   ]
 });
+
+Object.assign(window.ETO_QUIZ, {
+  gasentry: [
+    ["Which gases must the SOLAS XI-1/7 portable atmosphere testing instrument measure as a minimum?",
+      ["O₂ and CO₂ only", "Oxygen, flammable gases or vapours, hydrogen sulphide and carbon monoxide", "Flammable gas only", "Oxygen and nitrogen"], 1,
+      "SOLAS XI-1/7 (MSC.380(94)): at least O₂, flammable gases or vapours, H₂S and CO, with suitable means of calibration."],
+    ["What oxygen reading does IMO MSC.581(110) require before entry?",
+      ["At least 18 %", "Between 19.5 and 23.5 %", "A steady 20.9 % by volume", "Any value if breathing apparatus is carried"], 2,
+      "MSC.581(110) 6.5.3 and 7.4.1: 20.9 % oxygen; less than that means the space is treated as unsafe."],
+    ["What flammable gas reading does MSC.581(110) give for safe entry, where flammable gas is possible?",
+      ["Less than 1 % of the lower flammable limit", "Less than 10 % LFL", "Less than 50 % LFL", "Less than 100 ppm"], 0,
+      "MSC.581(110) 7.4.3: less than 1 % LFL on a suitably sensitive combustible gas indicator."],
+    ["Why is the ventilation stopped for about 10 minutes before the pre-entry test?",
+      ["To save power", "To cool the space", "Because fans make the detector alarm", "So conditions stabilise and the readings are accurate"], 3,
+      "MSC.581(110) 7.6 and permit note 2: test with ventilation stopped after conditions have stabilised."],
+    ["How often must crew with entry or rescue duties take part in an enclosed space entry and rescue drill?",
+      ["Every month", "At least once every two months", "Every three months", "Once a year"], 1,
+      "SOLAS III/19.3.3 (MSC.350(92)): at least once every two months."],
+    ["What is the default maximum validity of an enclosed space entry permit in MSC.581(110)?",
+      ["24 hours", "One watch (4 hours)", "8 hours", "Until the job is finished"], 2,
+      "MSC.581(110) 5.2 and permit note 1: never longer than 8 hours; leaving the space unattended voids the permit."],
+    ["What is the ETO’s first step for pumps and valve actuators inside a tank before entry?",
+      ["Isolate, lock, tag and prove dead – under an electrical isolation permit where the SMS uses one", "Switch them to manual", "Remove the fuses only after entry", "Nothing – mechanical isolation is enough"], 0,
+      "MSC.581(110) 6.5.1 and 5.3: hazards isolated or made safe; permits may include electrical isolation permits."],
+    ["Where should a gas detector be calibrated and zeroed?",
+      ["Inside the space to match its conditions", "In the engine control room only", "Anywhere – it does not matter", "On deck in clean air, never inside the space"], 3,
+      "Common practice and makers’ manuals: zero and calibrate in clean air; SOLAS XI-1/7 requires suitable means of calibration."]
+  ]
+});

@@ -203,6 +203,7 @@ return ETO.fig({ id: 'fgp', title: 'Gas detector placement – light gas high, h
         ['Ultrasonic', '≈ 6 dB above background', 'Time-delayed confirmation']]) +
       H('Placement basics') + L([
         'Light gases (methane, hydrogen) rise – detectors high; heavy gases (propane, H₂S, condensate vapour) sink – detectors low.',
+        'Portable detectors and enclosed space entry: ' + A('gasentry.html', 'Gas Detectors &amp; Enclosed Space Entry') + '.',
         'Locate according to the <b>gas-detection layout</b> / dispersion study: leak sources, air inlets, enclosed modules, boundaries.',
         'Fit weather / splash guards and keep sensors accessible for calibration (remote calibration adapters where access is difficult).']) + NF5() + NOTE
     ],
