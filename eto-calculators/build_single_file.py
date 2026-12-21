@@ -26,9 +26,20 @@ _guides = set(re.findall(r"'([a-z0-9]+)'", re.search(r'const GUIDES = \[(.*?)\];
 _n = {'nPages': len(_pages), 'nGuide': sum(f in _guides for f in _pages)}
 _n['nCalc'] = _n['nPages'] - _n['nGuide']
 _n['nCalcs'] = int(subprocess.run(['node', str(root / 'tools/count_calcs.js')], check=True, capture_output=True, text=True).stdout)  # sections with inputs on calculator pages
+def _count_figs():  # interactive drawings: unique (page, figure id) across the page files
+    seen = set()
+    for f in sorted((root / 'assets/pages').glob('*.js')):
+        t = f.read_text(encoding='utf-8')
+        ids = re.findall(r"fig\(\{ *id: *'([\w-]+)'", t)
+        if f.stem == 'drawings': ids += re.findall(r"\b(?:chart|pair)\('([\w-]+)'", t)   # symbol chart helpers
+        if f.stem == 'troubleshoot': ids += re.findall(r"\bfig: *'([\w-]+)'", t)      # fault-finding flowcharts
+        seen.update((f.stem, i) for i in ids)
+    return len(seen)
+_n['nFigs'] = _count_figs()
 _rd = rd('README.md')
 _rd2 = re.sub(r'\*\*\d+ pages · \d+ calculator pages \(\d+\+? calculators\) \+ \d+ guides',
               '**%d pages · %d calculator pages (%d calculators) + %d guides' % (_n['nPages'], _n['nCalc'], _n['nCalcs'], _n['nGuide']), _rd, count=1)
+_rd2 = re.sub(r'\d+ interactive drawings', '%d interactive drawings' % _n['nFigs'], _rd2, count=1)
 if _rd2 != _rd: (root / 'README.md').write_text(_rd2, encoding='utf-8')
 _ab = rd('about.html')
 _ab2 = re.sub(r'<b data-cnt="\d+"( data-suf="\+")?>\d+\+?</b>calculators', '<b data-cnt="%d">%d</b>calculators' % (_n['nCalcs'], _n['nCalcs']), _ab, count=1)

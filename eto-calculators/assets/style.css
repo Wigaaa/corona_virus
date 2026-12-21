@@ -541,14 +541,16 @@ footer .disc{flex-basis:100%;padding:12px 16px;border-radius:var(--r);background
 .hero.home .hmain{container-type:inline-size;min-width:0}
 .hero.home h1{max-width:none;white-space:nowrap;font-size:clamp(18px,3.75cqi,54px);margin:16px 0 8px}
 @media (max-width:520px){.hero.home h1{white-space:normal;font-size:clamp(22px,7vw,30px);text-wrap:balance}}
-/* six figures incl. the training simulators */
-.hero.home .stats{grid-template-columns:repeat(6,minmax(0,1fr));max-width:860px}
+/* seven figures incl. the training simulators: one row on desktop; when wrapping, a lone last box spans its row */
+.hero.home .stats{grid-template-columns:repeat(7,minmax(0,1fr));max-width:900px}
+.hero.home .stat{padding-left:12px;padding-right:12px}.hero.home .stat span{letter-spacing:.03em}
 .hero.home .stat-link{text-decoration:none;color:inherit;border-color:rgba(110,231,183,.45);transition:transform .2s var(--ease),border-color .2s}
 .hero.home .stat-link:hover{transform:translateY(-2px);border-color:#6ee7b7}
 .hero.home .stat-link b{color:#fde68a;text-shadow:0 0 14px rgba(253,230,138,.45)}
 .hero.home .stat-link .led{background:#fbbf24;box-shadow:0 0 8px #fbbf24}
 .projects{scroll-margin-top:90px}
-@media (max-width:1100px){.hero.home .stats{grid-template-columns:repeat(3,minmax(0,1fr));max-width:560px}}
+@media (max-width:1100px){.hero.home .stats{grid-template-columns:repeat(3,minmax(0,1fr));max-width:560px}.hero.home .stats>:last-child:nth-child(3n+1){grid-column:1/-1}}
+@media (max-width:380px){.hero.home .stats>:last-child:nth-child(3n+1){grid-column:auto}.hero.home .stats>:last-child:nth-child(odd){grid-column:1/-1}}
 @media (max-width:700px){.acad .txt{display:none}}
 .hread{white-space:nowrap}
 .hread b{font-size:12px}
