@@ -1698,3 +1698,31 @@ Object.assign(window.ETO_QUIZ, {
       "Replace it as the maker recommends (typical)."]
   ]
 });
+Object.assign(window.ETO_QUIZ, {
+  cpp: [
+    ["How does a ship with a controllable pitch propeller go astern?",
+      ["It stops and reverses the main engine", "It turns the propeller blades – the engine keeps turning the same way", "It uses the bow thruster only", "It reverses the shaft generator"], 1,
+      "Everllence: the CPP decouples thrust direction from engine rotation – the blades are turned for astern."],
+    ["Which CPP operating mode lets a synchronous shaft generator run without a frequency converter?",
+      ["Fixed combinator curve", "Pitch and speed controlled individually", "Constant engine speed", "Zero pitch only"], 2,
+      "Everllence, Basic principles of ship propulsion, ch. 3."],
+    ["What must the bridge show for a CPP under the SOLAS II-1 machinery-control rules (UK reg. 72(2)(h))?",
+      ["Propeller speed and pitch position", "Only engine load", "Only shaft generator frequency", "Servo oil temperature"], 0,
+      "Reg. 72(2)(h)(ii)."],
+    ["What does the load control in a CPP controller do when the lever is pushed to full ahead at low ship speed?",
+      ["Opens the main switchboard", "Stops the engine", "Sets pitch to zero", "Holds pitch back so the engine is not overloaded"], 3,
+      "Reg. 72(2)(b): means of preventing overload of the propulsion machinery."],
+    ["What should happen if the propulsion remote control system fails (reg. 72(2)(g))?",
+      ["Pitch goes to full astern", "An alarm is given and the pre-set speed and direction of thrust are kept until local control is in operation", "The engine stops automatically", "Nothing – it is silent"], 1,
+      "Reg. 72(2)(g)."],
+    ["Where is the actual pitch usually measured for feedback?",
+      ["At the bridge lever", "At the hydraulic pump motor", "At the oil distribution (OD) box", "At the rudder"], 2,
+      "The feedback transmitter sits at the OD box (MAN brochure, search only – typical)."],
+    ["The bridge, ECR and local pitch indicators disagree. What is a good first check?",
+      ["Compare each with the mechanical pitch scale at the OD box", "Replace the propeller", "Change the servo oil", "Reset the PMS"], 0,
+      "Common practice: the OD box scale is the reference; then check each indicator loop."],
+    ["How many stations may control the propulsion remotely at one time (reg. 72(2)(e))?",
+      ["All stations together", "Two – bridge and ECR", "Any station that moves its lever", "One"], 3,
+      "Reg. 72(2)(e): only one location at a time, without a significant change of thrust on transfer."]
+  ]
+});

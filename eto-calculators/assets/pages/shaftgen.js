@@ -63,7 +63,7 @@ return ETO.fig({ id: 'sgn', title: 'Shaft generator – fixed-ratio and converte
     ['speed', '🎚️', 'Frequency & engine speed', () =>
       L([
         '<b>The basic problem:</b> a generator’s frequency is set by its speed. The main engine speed changes with the propeller load, but the switchboard needs a steady frequency.',
-        '<b>Fixed-ratio SG:</b> the engine must run at constant speed – normally with a controllable-pitch propeller, where thrust is changed by pitch instead of rpm. If the engine slows (manoeuvring, heavy weather, an engine slowdown), the frequency falls with it.',
+        '<b>Fixed-ratio SG:</b> the engine must run at constant speed – normally with a controllable-pitch propeller, where thrust is changed by pitch instead of rpm (see ' + A('cpp.html', 'Controllable Pitch Propeller – CPP') + '). If the engine slows (manoeuvring, heavy weather, an engine slowdown), the frequency falls with it.',
         '<b>Combinator mode:</b> with a CPP the speed and pitch can be changed together for the best propeller efficiency – this needs a shaft generator that tolerates speed changes (mechanical constant-frequency gear or a converter).',
         '<b>Converter-fed SG:</b> the converter gives constant voltage and frequency from a varying engine speed. Wärtsilä quotes a shaft-generator speed range of, for example, 60–100 % of main engine speed at constant output.',
         '<b>ETO points:</b> know the lowest engine speed at which the SG can stay on line, what the PMS does when the engine goes below it (start and connect a diesel generator, transfer the load, open the SG breaker) and whether manoeuvring requires the diesel generators on line.']) + NOTE

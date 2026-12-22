@@ -143,7 +143,7 @@
       H('Speed control') + L([
         'The lever gives a speed set point; the governor / engine control system adjusts fuel to hold it.',
         'Load limits protect the engine – for example limits on fuel versus scavenge air pressure, and a load programme that raises speed slowly at sea.',
-        'With a fixed-pitch propeller, speed and direction set the thrust; with a CPP the engine often runs at constant speed and the pitch is controlled (MAN).']) +
+        'With a fixed-pitch propeller, speed and direction set the thrust; with a CPP the engine often runs at constant speed and the pitch is controlled (MAN) – see ' + A('cpp.html', 'Controllable Pitch Propeller – CPP') + '.']) +
       F4() +
       H('Barred speed range (BSR)') + L([
         'All direct-coupled two-stroke plants have torsional resonances in their operating speed range; where the stress is too high, a BSR is imposed and must be passed rapidly (DNV).',
@@ -173,8 +173,8 @@
       H('Related guides') + L([
         A('dieselbasics.html', 'Diesel Engine Basics') + ' – how the engine works.',
         A('steering.html', 'Steering Gear') + ' – the other main bridge control system.',
-        A('iasplc.html', 'IAS, PLCs & Alarms') + ' – alarm and automation systems.',
-        A('troubleshoot.html', 'Troubleshooting assistant') + ' – fault-finding walk-throughs.']) + NOTE
+        A('iasplc.html', 'IAS, PLC & Alarms') + ' – alarm and automation systems.',
+        A('troubleshoot.html', 'Troubleshooting Assistant') + ' – fault-finding walk-throughs.']) + NOTE
     ],
     ['sources', '📚', 'Sources & further reading', () => '<p>Public sources used to check the facts in this guide. Links open the publisher’s own page in a new tab; pages can move or change. Your system’s manuals, flag and class rules always come first.</p><ol class="srcs">' +
       [['https://www.legislation.gov.uk/uksi/1998/2514/regulation/72', 'UK Merchant Shipping (Passenger Ship Construction: Ships of Classes I, II and II(A)) Regulations 1998, reg. 72 – machinery controls (UK text of the SOLAS II-1 bridge-control rules)'],
