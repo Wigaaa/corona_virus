@@ -104,6 +104,7 @@
       FIG2() +
       L([
         'Main inlets and outlets of all ventilation systems can be closed from outside the spaces; marked, with open / closed shown (SOLAS II-2/5.2.1.1).',
+        'The machinery space fans themselves – starters, speed control and the CO₂ interlock – are in ' + A('ervent.html', 'Engine Room Ventilation &amp; Fans') + '.',
         'Power ventilation of accommodation, service and cargo spaces, control stations and machinery spaces: stopped from an easily accessible position outside the space, not readily cut off by a fire there (SOLAS II-2/5.2.1.2).',
         'Machinery spaces: stops grouped and operable from two positions, one outside; entirely separate from the stops for other spaces (SOLAS II-2/5.2.2.2).',
         'Passenger ships with more than 36 passengers: all other fans can be stopped from either of two positions as far apart as practicable (SOLAS II-2/5.2.1.3).']) + NOTE

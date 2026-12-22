@@ -1726,3 +1726,31 @@ Object.assign(window.ETO_QUIZ, {
       "Reg. 72(2)(e): only one location at a time, without a significant change of thrust on transfer."]
   ]
 });
+Object.assign(window.ETO_QUIZ, {
+  ervent: [
+    ["What two jobs must engine room ventilation do (MAN project guide)?",
+      ["Cool the cargo and dry the bilges", "Supply combustion air for all consumers and carry away the heat", "Pressurise the fuel tanks and cool the shaft", "Only remove smoke during a fire"], 1,
+      "Ventilator capacity must cover combustion air of all consumers and the air to carry off the heat emission."],
+    ["What room pressure does the MAN L16/24 project guide ask the fans to keep in an auxiliary engine room?",
+      ["−50 Pa", "0 Pa exactly", "+50 Pa (5 mmWC) in all running conditions", "+5 bar"], 2,
+      "MAN project guide B 15 00 0."],
+    ["Under SOLAS II-2/5.2.2.2, how must machinery space fan stops be arranged?",
+      ["Grouped, operable from two positions with one outside the space, and separate from stops for other spaces", "One stop inside the engine room only", "Combined with the accommodation fan stops", "Only on the bridge"], 0,
+      "SOLAS II-2/5.2.2.2 (MSN 1901 Annex C)."],
+    ["Why must engine room fans be stopped before a CO₂ release?",
+      ["To save power", "To protect the fan motors from CO₂", "So the alarm can be heard", "So the gas is not blown out of the space and the concentration is reached"], 3,
+      "Fans stopped and dampers closed first – see the Fixed CO₂ guide."],
+    ["A second generator starts and the engine room pressure falls. What does a VFD fan control do?",
+      ["Stops the fans", "Raises fan speed until the pressure is back at the set point", "Opens the CO₂ cabinet", "Trips the generator"], 1,
+      "Closed-loop pressure control (example in the drawing)."],
+    ["Where should the ventilation outlet of a lead-acid battery room be?",
+      ["At floor level", "In the middle of the wall", "At the top – hydrogen is lighter than air", "There is no need for ventilation"], 2,
+      "See the Battery & UPS Systems guide."],
+    ["An axial fan was rewired after motor repair and the room is now hot. What is a likely cause?",
+      ["Reversed rotation – an axial fan still moves some air the wrong way or weakly", "The fan runs too fast", "The CO₂ system is armed", "The louvres are too large"], 0,
+      "Check rotation against the arrow on the casing (common practice)."],
+    ["ISO 8861 (search only) sets total engine room airflow at not less than…",
+      ["The boiler air only", "Half the combustion air", "The accommodation airflow", "Combustion air plus 50 %"], 3,
+      "ISO 8861:1998 – paid standard, checked by search only."]
+  ]
+});
