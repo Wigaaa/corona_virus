@@ -24,7 +24,8 @@ _cjs = rd('assets/common.js')
 _pages = re.findall(r"\{ f: '([a-z0-9]+)\.html'", re.search(r'const PAGES = \[(.*?)\n  \];', _cjs, re.S).group(1))
 _guides = set(re.findall(r"'([a-z0-9]+)'", re.search(r'const GUIDES = \[(.*?)\];', _cjs, re.S).group(1)))
 _n = {'nPages': len(_pages), 'nGuide': sum(f in _guides for f in _pages)}
-_n['nCalc'] = _n['nPages'] - _n['nGuide']
+_nm = sum(f.endswith('3d') for f in _pages)  # 3D model pages
+_n['nCalc'] = _n['nPages'] - _n['nGuide'] - _nm
 _n['nCalcs'] = int(subprocess.run(['node', str(root / 'tools/count_calcs.js')], check=True, capture_output=True, text=True).stdout)  # sections with inputs on calculator pages
 def _count_figs():  # interactive drawings: unique (page, figure id) across the page files
     seen = set()
@@ -39,6 +40,7 @@ _n['nFigs'] = _count_figs()
 _rd = rd('README.md')
 _rd2 = re.sub(r'\*\*\d+ pages · \d+ calculator pages \(\d+\+? calculators\) \+ \d+ guides',
               '**%d pages · %d calculator pages (%d calculators) + %d guides' % (_n['nPages'], _n['nCalc'], _n['nCalcs'], _n['nGuide']), _rd, count=1)
+_rd2 = re.sub(r'\+ \d+ guides( \+ \d+ 3D models?)?', '+ %d guides + %d 3D model%s' % (_n['nGuide'], _nm, '' if _nm == 1 else 's'), _rd2, count=1)
 _rd2 = re.sub(r'\d+ interactive drawings', '%d interactive drawings' % _n['nFigs'], _rd2, count=1)
 if _rd2 != _rd: (root / 'README.md').write_text(_rd2, encoding='utf-8')
 _ab = rd('about.html')

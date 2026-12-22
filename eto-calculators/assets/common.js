@@ -201,10 +201,11 @@
   };
 
   // page type: knowledge guides vs calculators (badge + home filter)
-  const GUIDES = ['alternator3d', 'dprefs', 'dpdrills', 'dpcontrol', 'dpfmea', 'dppower', 'dpsensors', 'dieselelectric', 'ervent', 'cpp', 'masterclock', 'faultrca', 'metrouble', 'meemis', 'medf', 'mestart', 'meelec', 'meomd', 'mesensors', 'mesafety', 'meremote', 'dieselbasics', 'waps', 'dcbasics', 'acbasics', 'threephase', 'pfbasics', 'magbasics', 'elecbasics', 'boiler', 'earthbasics', 'protbasics', 'pmsguide', 'cablefault', 'emergency', 'condition', 'earthfault', 'iasplc', 'energyeff', 'shaftgen', 'cathodic', 'upsguide', 'liion', 'trafoguide', 'motorguide', 'hvsystems', 'protrelays', 'starters', 'irtesting', 'ctrlcomp', 'proxsensors', 'levelflow', 'tankgauge', 'pidcontrol', 'ctrlvalves', 'ums', 'solasel', 'psc', 'ismcode', 'stcw', 'hybrid', 'solarpv', 'eship', 'fuelcell', 'steering', 'deckmach', 'wtdoors', 'cyber', 'gmdss', 'ssas', 'shipnet', 'mass', 'gyro', 'magcompass', 'gnss', 'speedlog', 'anemometer', 'echosounder', 'radar', 'ecdis', 'ais', 'autopilot', 'bnwas', 'bam', 'vdr', 'navlights', 'bridgewin', 'whistle', 'lightning', 'navtex', 'vhfmfhf', 'epirbsart', 'lightingguide', 'cableguide', 'harmguide', 'rawwater', 'jetting', 'drilling', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'owsguide', 'bwms', 'dpsystem', 'thrusterguide', 'thrustertunnel', 'thrusterazimuth', 'thrusterpod', 'thrustervsp', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'firedet', 'watermist', 'co2fixed', 'firepumps', 'firedoors', 'gapa', 'lsadavit', 'pumps', 'craneguide', 'helideck', 'offmark', 'chiller', 'provref', 'reefer', 'shiplift', 'galley', 'laundry', 'telephones', 'entertainment', 'hotwater', 'cabinelec', 'hospcall', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'gasentry', 'instruments', 'metertricks', 'workshop', 'handover', 'drawings', 'survey', 'interview', 'glossary'];
-  PAGES.forEach(p => { p.t = GUIDES.includes(p.f.slice(0, -5)) ? 'guide' : 'calc'; });
+  const GUIDES = ['dprefs', 'dpdrills', 'dpcontrol', 'dpfmea', 'dppower', 'dpsensors', 'dieselelectric', 'ervent', 'cpp', 'masterclock', 'faultrca', 'metrouble', 'meemis', 'medf', 'mestart', 'meelec', 'meomd', 'mesensors', 'mesafety', 'meremote', 'dieselbasics', 'waps', 'dcbasics', 'acbasics', 'threephase', 'pfbasics', 'magbasics', 'elecbasics', 'boiler', 'earthbasics', 'protbasics', 'pmsguide', 'cablefault', 'emergency', 'condition', 'earthfault', 'iasplc', 'energyeff', 'shaftgen', 'cathodic', 'upsguide', 'liion', 'trafoguide', 'motorguide', 'hvsystems', 'protrelays', 'starters', 'irtesting', 'ctrlcomp', 'proxsensors', 'levelflow', 'tankgauge', 'pidcontrol', 'ctrlvalves', 'ums', 'solasel', 'psc', 'ismcode', 'stcw', 'hybrid', 'solarpv', 'eship', 'fuelcell', 'steering', 'deckmach', 'wtdoors', 'cyber', 'gmdss', 'ssas', 'shipnet', 'mass', 'gyro', 'magcompass', 'gnss', 'speedlog', 'anemometer', 'echosounder', 'radar', 'ecdis', 'ais', 'autopilot', 'bnwas', 'bam', 'vdr', 'navlights', 'bridgewin', 'whistle', 'lightning', 'navtex', 'vhfmfhf', 'epirbsart', 'lightingguide', 'cableguide', 'harmguide', 'rawwater', 'jetting', 'drilling', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'owsguide', 'bwms', 'dpsystem', 'thrusterguide', 'thrustertunnel', 'thrusterazimuth', 'thrusterpod', 'thrustervsp', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'firedet', 'watermist', 'co2fixed', 'firepumps', 'firedoors', 'gapa', 'lsadavit', 'pumps', 'craneguide', 'helideck', 'offmark', 'chiller', 'provref', 'reefer', 'shiplift', 'galley', 'laundry', 'telephones', 'entertainment', 'hotwater', 'cabinelec', 'hospcall', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'gasentry', 'instruments', 'metertricks', 'workshop', 'handover', 'drawings', 'survey', 'interview', 'glossary'];
+  // page type: guide, model (3D model pages, named …3d.html) or calc
+  PAGES.forEach(p => { p.t = GUIDES.includes(p.f.slice(0, -5)) ? 'guide' : /3d\.html$/.test(p.f) ? 'model' : 'calc'; });
 
-  // home layout: 'A' = two sections (Calculators | Guides) with groups (chosen); 'B' = 8 levels
+  // home layout: 'A' = three sections (Guides | Calculators | 3D Models) with groups (chosen); 'B' = 8 levels
   const LAYOUT = 'A';
   const GROUPS = [
     ['calc', 'A', 'Power & Distribution', 'Power, PF, cables, generators, transformers, batteries & UPS', '#2563eb', 'power powerfactor cable generator transformer battery'],
@@ -232,13 +233,13 @@
     ['guide', 'X', 'Future Smart Marine Technologies', 'Autonomous ships (MASS), wind-assisted propulsion, hybrid power & shore power, solar PV, fully electric ships & charging, Li-ion batteries, fuel cells & DC grids, SEEMP & energy efficiency', '#059669', 'mass waps hybrid solarpv eship liion fuelcell energyeff'],
     ['guide', 'R', 'Rules & Regulations', 'SOLAS, Port State Control, ISM Code, STCW, surveys & class', '#475569', 'solasel psc ismcode stcw survey'],
     ['guide', '9', 'Practical Skills & Career', 'Workshop tools, test instruments, multimeter & clamp-meter tricks, handover, interview', '#7c3aed', 'workshop instruments metertricks handover interview'],
-    ['guide', 'V', '3D Models', 'Machines you can turn, cut open, take apart and run on the screen: brushless alternator (first model)', '#0e7490', 'alternator3d']
+    ['model', 'V', '3D Models', 'Machines you can turn, cut open, take apart and run on the screen', '#0e7490', 'alternator3d']
   ].map(g => ({ sec: g[0], key: g[1], name: g[2], sub: g[3], c: g[4], files: g[5].split(' ').map(f => f + '.html') }));
   const ORDERED = LAYOUT === 'A' ? GROUPS.flatMap(g => g.files).map(f => PAGES.find(p => p.f === f)).filter(Boolean) : PAGES;
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.02.60';
+  const VERSION = '2027.02.61';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -329,7 +330,7 @@
   const BUNDLE = !!window.ETO_BUNDLE, REG = {};
   const href = f => (BUNDLE ? (f === 'index.html' ? '#' : '#' + f) : f);
   // home-page topic slug (#topic/<slug>) and link to it
-  const slug = g => (g.sec === 'calc' ? 'calc-' : 'guide-') + g.name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const slug = g => (g.sec === 'calc' ? 'calc-' : g.sec === 'model' ? '' : 'guide-') + g.name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const topicHref = g => (BUNDLE ? '' : 'index.html') + '#topic/' + slug(g);
 
   // generic unit-converter calculator. unit = [key, label, factorToBase] or [key, label, toBase(fn), fromBase(fn)]
@@ -413,7 +414,7 @@
     const opts = (k < 0 ? `<option selected disabled>${cfg.icon}  ${esc(cfg.title)}</option>` : '') + ORDERED.map(p => `<option value="${p.f}" ${p.f === cfg.file ? 'selected' : ''}>${p.i}  ${esc(p.n)}</option>`).join('');
     const lv = LEVELS[me.lvl];
     const grp = GROUPS.find(g => g.files.includes(cfg.file));
-    const crumb = LAYOUT === 'A' && grp ? `<div class="crumb"><b>${grp.sec === 'calc' ? '🧮 Calculators' : '📘 Guides'}</b><a href="${topicHref(grp)}" title="All pages in this topic">${esc(grp.name)}</a></div>` : lv ? `<div class="crumb"><b>Level ${me.lvl}</b>${esc(lv[0])}</div>` : '';
+    const crumb = LAYOUT === 'A' && grp ? `<div class="crumb"><b>${grp.sec === 'calc' ? '🧮 Calculators' : grp.sec === 'model' ? '🧊 3D Models' : '📘 Guides'}</b><a href="${topicHref(grp)}" title="All pages in this topic">${grp.sec === 'model' ? 'All models' : esc(grp.name)}</a></div>` : lv ? `<div class="crumb"><b>Level ${me.lvl}</b>${esc(lv[0])}</div>` : '';
     return `
 <a class="skip" href="#panel">Skip to content</a>
 <header class="top nt pg"><a class="home" href="${href('index.html')}" aria-label="ETO Handbook – home"><span class="back" aria-hidden="true">◀</span><span class="logo" aria-hidden="true">📘</span><span class="txt">ETO Handbook</span></a>

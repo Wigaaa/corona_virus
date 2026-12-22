@@ -1,4 +1,4 @@
-/* ETO Handbook – 3D model viewer (used by the pages in the “3D Models” group).
+/* ETO Handbook – 3D model viewer (used by the pages in the “3D Models” section).
    A page calls ETO.v3d.model({ id, title, alt, poster, parts, path, views, build }) to get the HTML; the page engine calls
    ETO.v3d.scan(container) after a section is drawn, and the viewer starts itself. The 3D library (three.min.js) is
    read only when a model is opened, so other pages are not slowed down. */
@@ -20,13 +20,19 @@
   function model(o) {
     REG[o.id] = o;
     const tb = (a, i, t, on) => `<button type="button" class="v3-b${on ? ' on' : ''}" data-a="${a}" aria-pressed="${!!on}"><span aria-hidden="true">${i}</span> ${t}</button>`;
-    return `<figure class="v3" data-v3="${o.id}"><figcaption><b>${esc(o.title)}</b><button type="button" class="v3-fs" data-a="fs" aria-label="Full screen" title="Full screen">⤢</button><small>${esc(o.sub || '')}</small></figcaption>
-<div class="v3-st" tabindex="0" role="img" aria-label="${esc(o.alt)}"><img class="v3-p" src="${o.poster || ''}" alt=""><div class="v3-tag" hidden></div><div class="v3-ms">Loading the 3D model…</div></div>
-<div class="v3-z"><p class="v3-h"></p><button type="button" data-a="in" aria-label="Zoom in">＋</button><button type="button" data-a="out" aria-label="Zoom out">−</button></div>
+    const ar = (m, n, d) => `<button type="button" class="v3-a ${n}" data-m="${m}" aria-label="Arrow ${n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></button>`;
+    const md = (a, t, d, on) => `<button type="button" data-a="${a}" class="${on ? 'on' : ''}" aria-pressed="${!!on}" title="Arrows ${t.toLowerCase()} the model"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg><span>${t}</span></button>`;
+    return `<figure class="v3" data-v3="${o.id}"><figcaption><button type="button" class="v3-bk" data-a="back" aria-label="Back to the whole machine">◀ Back</button><b class="v3-ti">${esc(o.title)}</b><button type="button" class="v3-fs" data-a="fs" aria-label="Full screen" title="Full screen">⤢</button><small>${esc(o.sub || '')}</small></figcaption>
+<div class="v3-w"><div class="v3-st" tabindex="0" role="img" aria-label="${esc(o.alt)}"><img class="v3-p" src="${o.poster || ''}" alt=""><div class="v3-tag" hidden></div><div class="v3-ms">Loading the 3D model…</div></div>
+<div class="v3-ov"><div class="v3-ar" role="group" aria-label="Arrows: hold to keep moving">${ar('0,1', 'up', 'M5 15l7-7 7 7')}${ar('-1,0', 'left', 'M15 5l-7 7 7 7')}${ar('0,-1', 'down', 'M5 9l7 7 7-7')}${ar('1,0', 'right', 'M9 5l7 7-7 7')}</div>
+<div class="v3-md" role="group" aria-label="What the arrows do">${md('mv', 'Move', 'M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3', 1)}${md('tn', 'Turn', 'M19.5 12a7.5 7.5 0 1 1-2.4-5.5M17.5 2.5v4.3h-4.3')}</div>
+<div class="v3-z"><button type="button" data-a="out" aria-label="Zoom out">−</button><button type="button" data-a="in" aria-label="Zoom in">＋</button></div></div></div>
+<p class="v3-h"></p>
 <div class="v3-bar" role="group" aria-label="Model controls">${tb('cut', '✂️', 'Cut open', 1)}${tb('ex', '🧩', 'Take apart')}${tb('run', '▶', 'Run')}${tb('reset', '↺', 'Reset')}</div>
+<div class="v3-sb" role="group" aria-label="Part controls"><button type="button" class="v3-b" data-a="pp" aria-label="Previous part">◀ Prev</button><button type="button" class="v3-b" data-a="dt">ℹ️ Details</button><button type="button" class="v3-b" data-a="wh" aria-label="Show where it sits in the machine">📍 Where</button><button type="button" class="v3-b" data-a="pn" aria-label="Next part">Next ▶</button></div>
 <div class="v3-pw"><b>${esc(o.pathTitle)}</b><div class="v3-sr"><button type="button" class="v3-b" data-a="pv" aria-label="Previous step">◀</button><button type="button" class="v3-b v3-pl" data-a="play">▶ Play</button><button type="button" class="v3-b" data-a="nx" aria-label="Next step">▶</button><span class="v3-dt" aria-hidden="true">${o.path.map((s, i) => `<i data-i="${i}"></i>`).join('')}</span></div></div>
 <div class="v3-in" aria-live="polite"></div>
-<div class="v3-ls"><b>Parts – tap one to find it</b><div>${o.parts.map(([k, n], i) => `<button type="button" class="v3-c" data-k="${k}"><i>${i + 1}</i>${esc(n)}</button>`).join('')}</div></div></figure>`;
+<div class="v3-ls"><b>Parts – tap one to open it on its own</b><div>${o.parts.map(([k, n], i) => `<button type="button" class="v3-c" data-k="${k}"><i>${i + 1}</i>${esc(n)}</button>`).join('')}</div></div></figure>`;
   }
 
   // ---- geometry kit: everything is built along the X axis (shaft line), Y is up, +Z is towards the viewer ----
@@ -49,7 +55,8 @@
       at: (g, deg) => g.rotateX(deg * Math.PI / 180),
       // position on a circle around the shaft (same angle convention as sector)
       pol: (x, r, deg) => { const a = deg * Math.PI / 180; return [x, r * Math.sin(a), -r * Math.cos(a)]; },
-      group: (k, ex, spin) => { const G = { k, ex, spin, b: {}, add(g, c, m, r, mode) { const M = mat(k, c, m, r), id = M.uuid + (mode || 'a'); (G.b[id] || (G.b[id] = { M, mode: mode || 'a', gs: [] })).gs.push(g); return G; } }; groups.push(G); return G; },
+      // ex = where the group goes when taken apart, so = where it goes when only this part is shown (parts made of several pieces)
+      group: (k, ex, spin, so) => { const G = { k, ex, spin, so: so || [0, 0, 0], b: {}, add(g, c, m, r, mode) { const M = mat(k, c, m, r), id = M.uuid + (mode || 'a'); (G.b[id] || (G.b[id] = { M, mode: mode || 'a', gs: [] })).gs.push(g); return G; } }; groups.push(G); return G; },
       lead: (id, pts, c, o = {}) => { (leads[id] || (leads[id] = [])).push(Object.assign({ pts, c }, o)); }
     };
     return K;
@@ -57,29 +64,43 @@
 
   function mount(fig) {
     const o = REG[fig.dataset.v3], st = fig.querySelector('.v3-st'), info = fig.querySelector('.v3-in'), tag = fig.querySelector('.v3-tag'), ms = fig.querySelector('.v3-ms'), hint = fig.querySelector('.v3-h');
-    const S = { cut: true, ex: false, run: false, sel: null, step: -1, play: 0, fs: false };
-    const part = k => o.parts.find(p => p[0] === k);
-    let V = null, dead = false;
-    const IDLE = `<span class="v3-id">${o.idle}</span>`;
-    const setHint = () => { hint.textContent = S.fs ? 'Drag to turn, two fingers to zoom. Tap a part to read about it.' : 'Drag sideways to turn. Tap a part to read about it. ⤢ gives full screen.'; };
-    setHint(); info.innerHTML = IDLE;
+    // solo = the part shown on its own, wh = “where it sits” (the other parts as ghosts), mode = what the arrows do, det = text open
+    const S = { cut: true, ex: false, run: false, sel: null, step: -1, play: 0, fs: false, solo: null, wh: false, mode: 'mv', det: innerWidth >= 900 };
+    const part = k => o.parts.find(p => p[0] === k), idx = k => o.parts.findIndex(p => p[0] === k);
+    let V = null, dead = false, was = null, skip = false; const lay = [];
+    const IDLE = `<span class="v3-id">${o.idle}</span>`, ti = fig.querySelector('.v3-ti'), fsB = fig.querySelector('.v3-fs');
+    const text = k => { const [, n, does, fails, check] = part(k); return `<b>${esc(n)}</b><p>${does}</p><p><em>What fails</em>${fails}</p><p><em>What to check</em>${check}</p>`; };
 
     function paint() { // buttons, chips, info box
-      fig.querySelectorAll('.v3-bar .v3-b').forEach(b => { const a = b.dataset.a; if (a === 'reset') return; const on = !!S[a]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); if (a === 'run') b.innerHTML = on ? '<span aria-hidden="true">⏸</span> Stop' : '<span aria-hidden="true">▶</span> Run'; });
+      const p = S.solo && part(S.solo);
+      fig.classList.toggle('solo', !!p); fig.classList.toggle('nocut', !!(p && V && !V.cuts(S.solo))); fig.classList.toggle('nodet', !!(p && !S.det));
+      ti.innerHTML = p ? `${esc(p[1])} <span class="v3-no">${idx(S.solo) + 1} of ${o.parts.length}</span>` : esc(o.title);
+      const on = (b, x) => { b.classList.toggle('on', !!x); b.setAttribute('aria-pressed', !!x); };
+      fig.querySelectorAll('.v3-bar .v3-b').forEach(b => { const a = b.dataset.a; if (a === 'reset') return; on(b, S[a]); if (a === 'run') b.innerHTML = S.run ? '<span aria-hidden="true">⏸</span> Stop' : '<span aria-hidden="true">▶</span> Run'; });
+      on(fig.querySelector('[data-a=dt]'), S.det); on(fig.querySelector('[data-a=wh]'), S.wh); on(fig.querySelector('[data-a=mv]'), S.mode === 'mv'); on(fig.querySelector('[data-a=tn]'), S.mode === 'tn');
       fig.querySelectorAll('.v3-c').forEach(b => b.classList.toggle('on', b.dataset.k === S.sel));
       fig.querySelectorAll('.v3-dt i').forEach((d, i) => d.classList.toggle('on', i === S.step));
       fig.querySelector('.v3-pl').textContent = S.play ? '⏸ Pause' : '▶ Play';
+      hint.textContent = S.fs ? 'Drag to turn, two fingers to zoom. Tap a part to open it.' : 'Drag sideways to turn. Hold an arrow to move. Tap a part to open it on the full screen.';
       if (S.step >= 0) { const s = o.path[S.step]; info.innerHTML = `<b>Step ${S.step + 1} of ${o.path.length} – ${s.t}</b>${s.d}`; }
-      else if (S.sel) { const [, n, does, fails, check] = part(S.sel); info.innerHTML = `<b>${esc(n)}</b><p>${does}</p><p><em>What fails</em>${fails}</p><p><em>What to check</em>${check}</p>`; }
+      else if (S.solo || S.sel) info.innerHTML = text(S.solo || S.sel);
       else info.innerHTML = S.run && o.runText ? `<b>Running</b>${o.runText}` : IDLE;
     }
 
     function act(a) {
+      if (a === 'in' || a === 'out') { if (V) V.zoom(a === 'in' ? 0.8 : 1.25); return; }
+      if (a === 'mv' || a === 'tn') { S.mode = a; paint(); return; }
+      if (a === 'back') { endSolo(); return; }
+      if (S.solo) { // buttons of the single-part view
+        if (a === 'pp' || a === 'pn') { const n = o.parts.length; solo(o.parts[(idx(S.solo) + (a === 'pn' ? 1 : n - 1)) % n][0]); return; }
+        if (a === 'cut') S.cut = !S.cut; else if (a === 'dt') S.det = !S.det; else if (a === 'wh') { S.wh = !S.wh; S.cut = S.wh || soloCut(S.solo); } else if (a === 'reset') { S.wh = false; S.cut = soloCut(S.solo); }
+        paint(); if (V) { V.apply(); if (a === 'wh' || a === 'reset') V.home(); if (a === 'dt') { V.size(); V.home(true); } }
+        return;
+      }
       if (a === 'cut') { S.cut = !S.cut; if (!S.cut) stop(); }
-      else if (a === 'ex') { S.ex = !S.ex; if (S.ex) { S.run = false; stop(); } S.sel = null; if (V) V.home(); }
-      else if (a === 'run') { S.run = !S.run; if (S.run && S.ex) { S.ex = false; if (V) V.home(); } if (!S.run) stop(); else if (S.step < 0) S.sel = null; }
+      else if (a === 'ex') { S.ex = !S.ex; if (S.ex) { S.run = false; stop(); } if (V) V.home(); }
+      else if (a === 'run') { S.run = !S.run; if (S.run && S.ex) { S.ex = false; if (V) V.home(); } if (!S.run) stop(); }
       else if (a === 'reset') { stop(); Object.assign(S, { cut: true, ex: false, run: false, sel: null }); if (V) V.home(); }
-      else if (a === 'in' || a === 'out') { if (V) V.zoom(a === 'in' ? 0.8 : 1.25); return; }
       else if (a === 'fs') { full(!S.fs); return; }
       else if (a === 'nx' || a === 'pv') { pause(); step(S.step + (a === 'nx' ? 1 : -1)); return; }
       else if (a === 'play') { if (S.play) { pause(); paint(); } else { step(S.step + 1 >= o.path.length ? 0 : S.step + 1); S.play = setInterval(() => { if (dead) return pause(); if (S.step + 1 >= o.path.length) { pause(); paint(); } else step(S.step + 1); }, 6000); paint(); } return; }
@@ -88,30 +109,47 @@
     function pause() { if (S.play) clearInterval(S.play); S.play = 0; }
     function stop() { pause(); S.step = -1; }
     function step(i) {
-      const n = o.path.length, was = S.step; S.step = (i + n) % n; S.sel = null; S.cut = true; S.run = !reduced();
-      const wasEx = S.ex; S.ex = false; paint(); if (V) { V.apply(); if (was < 0 || wasEx) V.home(); }
+      const n = o.path.length, from = S.step; S.step = (i + n) % n; S.sel = null; S.cut = true; S.run = !reduced();
+      const wasEx = S.ex; S.ex = false; paint(); if (V) { V.apply(); if (from < 0 || wasEx) V.home(); }
     }
-    function select(k, fly) {
-      stop(); S.sel = S.sel === k && fly ? null : k; paint();
-      if (V) { V.ghost = !!(fly && S.sel); V.apply(); if (fly) S.sel ? V.focus(S.sel) : V.home(); }
+
+    // ---- full screen and single-part view. Each one adds a step to the history, so the phone's back button closes it
+    const push = () => { let h = false; try { history.pushState({ v3: 1 }, '', location.href); h = true; } catch (e) { /* ignore */ } lay.push(h); };
+    const pop = via => { if (lay.pop() && !via) { skip = true; setTimeout(() => { skip = false; }, 500); try { history.back(); } catch (e) { /* ignore */ } } };
+    function screen(on) { S.fs = on; fig.classList.toggle('fs', on); document.documentElement.classList.toggle('v3-on', on); fsB.textContent = on ? '✕' : '⤢'; fsB.setAttribute('aria-label', on ? 'Close full screen' : 'Full screen'); }
+    function full(on, via) { if (on === S.fs) return; on ? push() : pop(via); screen(on); paint(); if (V) { V.touch(); V.size(); V.home(true); } }
+    const soloCut = k => !!(o.soloCut && o.soloCut.includes(k)); // parts that show nothing when closed (terminal box)
+    function solo(k) {
+      if (!V) { S.sel = S.sel === k ? null : k; stop(); paint(); return; } // no 3D: text only
+      if (!S.solo) { pause(); was = { cut: S.cut, ex: S.ex, run: S.run, step: S.step, fs: S.fs, cam: V.cam(), el: document.activeElement }; push(); if (!S.fs) screen(true); }
+      Object.assign(S, { solo: k, sel: null, cut: soloCut(k), run: false, step: -1, wh: false });
+      paint(); V.touch(); V.size(); V.apply(); V.home(true); fig.querySelector('.v3-bk').focus({ preventScroll: true });
     }
-    function full(on, viaBack) {
-      if (on === S.fs) return; S.fs = on; fig.classList.toggle('fs', on); document.documentElement.classList.toggle('v3-on', on);
-      fig.querySelector('.v3-fs').textContent = on ? '✕' : '⤢'; fig.querySelector('.v3-fs').setAttribute('aria-label', on ? 'Close full screen' : 'Full screen');
-      if (on) { try { history.pushState({ v3: 1 }, '', location.href); } catch (e) { /* ignore */ } } else if (!viaBack) { try { history.back(); } catch (e) { /* ignore */ } }
-      setHint(); if (V) { V.touch(); V.size(); V.home(true); }
+    function endSolo(via) {
+      if (!S.solo) return; const w = was; was = null; pop(via);
+      Object.assign(S, { solo: null, wh: false, cut: w.cut, ex: w.ex, run: w.run, step: w.step }); if (!w.fs) screen(false);
+      paint(); if (V) { V.touch(); V.size(); V.apply(); V.cam(w.cam); } if (w.el && w.el.focus) w.el.focus({ preventScroll: true });
     }
-    const onPop = () => { if (S.fs) full(false, true); };
-    const onKey = e => { if (e.key === 'Escape' && S.fs) full(false); };
+    const onPop = () => { if (skip) { skip = false; return; } if (S.solo) endSolo(true); else if (S.fs) full(false, true); };
+    const onKey = e => { if (e.key !== 'Escape') return; if (S.solo) endSolo(); else if (S.fs) full(false); };
     window.addEventListener('popstate', onPop); document.addEventListener('keydown', onKey);
 
     fig.addEventListener('click', e => {
-      const b = e.target.closest('[data-a]'), c = e.target.closest('.v3-c'), d = e.target.closest('.v3-dt i');
-      if (b) act(b.dataset.a); else if (c) { select(c.dataset.k, true); if (S.fs || innerWidth < 760) st.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' }); } else if (d) { pause(); step(+d.dataset.i); }
+      const b = e.target.closest('[data-a]'), c = e.target.closest('.v3-c'), d = e.target.closest('.v3-dt i'), m = e.target.closest('[data-m]');
+      if (b) act(b.dataset.a); else if (c) solo(c.dataset.k); else if (d) { pause(); step(+d.dataset.i); }
+      else if (m && e.detail === 0 && V) nudge(m.dataset.m); // keyboard: one short push
     });
-    st.addEventListener('keydown', e => { if (!V) return; const m = { ArrowLeft: [-0.15, 0], ArrowRight: [0.15, 0], ArrowUp: [0, -0.12], ArrowDown: [0, 0.12] }[e.key]; if (m) { e.preventDefault(); V.orbit(m[0], m[1]); } else if (e.key === '+' || e.key === '=') V.zoom(0.8); else if (e.key === '-') V.zoom(1.25); });
+    // arrows: one touch = one step, hold = keep going
+    const nudge = m => { const [x, y] = m.split(',').map(Number); V.push(x, y); setTimeout(() => { if (V) V.push(0, 0); }, 160); };
+    fig.querySelectorAll('.v3-a').forEach(b => {
+      let t0 = 0; const end = () => { if (!t0) return; const w = Math.max(0, 160 - (performance.now() - t0)); t0 = 0; b.classList.remove('dn'); setTimeout(() => { if (V && !fig.querySelector('.v3-a.dn')) V.push(0, 0); }, w); };
+      b.addEventListener('pointerdown', e => { if (!V || e.button) return; t0 = performance.now(); b.classList.add('dn'); try { b.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ } const [x, y] = b.dataset.m.split(',').map(Number); V.push(x, y); });
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => b.addEventListener(n, end)); b.addEventListener('contextmenu', e => e.preventDefault());
+    });
+    st.addEventListener('keydown', e => { if (!V) return; const m = { ArrowLeft: '-1,0', ArrowRight: '1,0', ArrowUp: '0,1', ArrowDown: '0,-1' }[e.key]; if (m) { e.preventDefault(); nudge(m); } else if (e.key === '+' || e.key === '=') V.zoom(0.8); else if (e.key === '-') V.zoom(1.25); });
+    paint();
 
-    const api = { fig, S, act, select, step, get V() { return V; }, dispose() { dead = true; pause(); window.removeEventListener('popstate', onPop); document.removeEventListener('keydown', onKey); document.documentElement.classList.remove('v3-on'); if (V) V.dispose(); V = null; } };
+    const api = { fig, S, act, solo, endSolo, step, get V() { return V; }, dispose() { dead = true; pause(); window.removeEventListener('popstate', onPop); document.removeEventListener('keydown', onKey); document.documentElement.classList.remove('v3-on'); if (V) V.dispose(); V = null; } };
 
     const fail = m => { ms.hidden = false; ms.className = 'v3-ms v3-er'; ms.textContent = m; fig.classList.add('no3d'); st.classList.remove('on'); };
     // let the page paint first, then read the library
@@ -130,11 +168,11 @@
       const cv = R.domElement; cv.setAttribute('aria-hidden', 'true'); st.insertBefore(cv, tag);
       const sc = new T.Scene(), pm = new T.PMREMGenerator(R), room = new T.RoomEnvironment(); sc.environment = pm.fromScene(room, 0.04).texture; sc.environmentIntensity = 0.75; pm.dispose();
       sc.add(new T.HemisphereLight(0xffffff, 0x8090a0, 0.7)); const sun = new T.DirectionalLight(0xffffff, 1.7); sun.position.set(4, 7, 6); sc.add(sun);
-      const cam = new T.PerspectiveCamera(32, 1, 0.1, 200), C = new T.OrbitControls(cam, cv);
+      const cam = new T.PerspectiveCamera(32, 1, 0.05, 200), C = new T.OrbitControls(cam, cv);
       C.enableDamping = true; C.dampingFactor = 0.12; C.minDistance = 1.2; C.maxDistance = 60; C.rotateSpeed = 0.9;
       const meshes = [];
       K.groups.forEach(G => {
-        G.o = new T.Group(); sc.add(G.o);
+        G.o = new T.Group(); G.o.userData.G = G; sc.add(G.o);
         Object.values(G.b).forEach(b => {
           const gs = b.gs.map(g => { const n = g.index ? g.toNonIndexed() : g; Object.keys(n.attributes).forEach(a => { if (a !== 'position' && a !== 'normal') n.deleteAttribute(a); }); return n; });
           const m = new T.Mesh(T.mergeGeometries(gs), b.M); m.userData = { k: G.k, mode: b.mode }; G.o.add(m); meshes.push(m); gs.forEach(g => g.dispose());
@@ -151,51 +189,61 @@
         g.visible = false; (l.spin ? K.groups.find(G => G.spin).o : sc).add(g); L.push({ id, g, cu, beads });
       }));
 
-      const v = { ghost: false }, box = new T.Box3(), tmp = new T.Vector3();
+      const v = {}, box = new T.Box3(), tmp = new T.Vector3(), UP = new T.Vector3(0, 1, 0);
       let raf = 0, last = 0, exT = S.ex ? 1 : 0, exE = exT, ang = 0, fly = null, seen = true, ph = 0;
-      const place = () => K.groups.forEach(G => { G.o.position.set(G.ex[0] * exE, G.ex[1] * exE, G.ex[2] * exE); if (G.spin) G.o.rotation.x = ang; });
-      const visBox = (keys, t) => { box.makeEmpty(); K.groups.forEach(G => { if (keys && !keys.includes(G.k)) return; const p = G.o.position.clone(), r = G.o.rotation.x; G.o.position.set(G.ex[0] * t, G.ex[1] * t, G.ex[2] * t); G.o.rotation.x = 0; G.o.updateMatrixWorld(true); G.o.children.forEach(m => { if (m.isMesh && m.visible) box.expandByObject(m); }); G.o.position.copy(p); G.o.rotation.x = r; }); return box.clone(); };
+      const alone = () => S.solo && !S.wh; // only one part on the screen
+      const set = (G, e, a) => { const q = alone() ? G.so : G.ex, f = alone() ? 1 : S.solo ? 0 : e; G.o.position.set(q[0] * f, q[1] * f, q[2] * f); if (G.spin) G.o.rotation.x = S.solo ? 0 : a; };
+      const place = () => K.groups.forEach(G => set(G, exE, ang));
+      const visBox = (keys, t) => { box.makeEmpty(); K.groups.forEach(G => { if (keys ? !keys.includes(G.k) : !G.o.visible) return; set(G, t, 0); G.o.updateMatrixWorld(true); G.o.children.forEach(m => { if (m.isMesh && m.visible) box.expandByObject(m); }); set(G, exE, ang); }); return box.clone(); };
       // camera distance so that the whole box is inside the picture
-      const fit = (b, dir, mg) => { const c = b.getCenter(new T.Vector3()), d = dir.clone().normalize(), rt = new T.Vector3(0, 1, 0).cross(d).normalize(), up = d.clone().cross(rt), tv = Math.tan(cam.fov * Math.PI / 360), th = tv * cam.aspect; let D = 0;
-        for (let i = 0; i < 8; i++) { tmp.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).sub(c); const f = tmp.dot(d); D = Math.max(D, Math.abs(tmp.dot(rt)) / th + f, Math.abs(tmp.dot(up)) / tv + f); }
-        return { t: c, p: c.clone().addScaledVector(d, D * mg) }; };
-      const go = (q, quick) => { if (quick || reduced()) { cam.position.copy(q.p); C.target.copy(q.t); C.update(); fly = null; } else fly = { t: 0, p0: cam.position.clone(), t0: C.target.clone(), p1: q.p, t1: q.t }; kick(); };
-      v.home = quick => { const d = o.views[S.ex ? 'ex' : 'home']; v.ghost = false; vis(); go(fit(visBox(null, S.ex ? 1 : 0), new T.Vector3(d[0], d[1], d[2]), S.ex ? 0.93 : 0.86), quick); };
-      v.focus = k => { const d = (o.views.parts && o.views.parts[k]) || o.views[S.ex ? 'ex' : 'home']; vis(); go(fit(visBox([k], S.ex ? 1 : 0), new T.Vector3(d[0], d[1], d[2]), k === o.big ? 1 : 1.55)); };
-      v.zoom = f => { tmp.copy(cam.position).sub(C.target); const l = Math.min(Math.max(tmp.length() * f, C.minDistance), C.maxDistance); cam.position.copy(C.target).add(tmp.setLength(l)); fly = null; kick(); };
-      v.orbit = (a, p) => { tmp.copy(cam.position).sub(C.target); tmp.applyAxisAngle(new T.Vector3(0, 1, 0), -a); const rt = new T.Vector3(0, 1, 0).cross(tmp).normalize(), pol = tmp.angleTo(new T.Vector3(0, 1, 0)); if (pol + p > 0.1 && pol + p < 3.04) tmp.applyAxisAngle(rt, p); cam.position.copy(C.target).add(tmp); fly = null; kick(); };
+      const fit = (b, dir, mg, mw) => { const c = b.getCenter(new T.Vector3()), d = dir.clone().normalize(), rt = new T.Vector3(0, 1, 0).cross(d).normalize(), up = d.clone().cross(rt), tv = Math.tan(cam.fov * Math.PI / 360), th = tv * cam.aspect; let D = 0;
+        for (let i = 0; i < 8; i++) { tmp.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).sub(c); const f = tmp.dot(d); D = Math.max(D, (Math.abs(tmp.dot(rt)) / th + f) * mw, (Math.abs(tmp.dot(up)) / tv + f) * mg); }
+        return { t: c, p: c.clone().addScaledVector(d, D), r: b.getSize(new T.Vector3()).length() / 2 }; };
+      // the arrows and two-finger moves cannot push the model out of the picture
+      const hold = q => { C.cursor.copy(q.t); C.maxTargetRadius = q.r; };
+      const go = (q, quick) => { C.minDistance = Math.min(1.2, q.r * 0.6); C.maxTargetRadius = Infinity; if (quick || reduced()) { cam.position.copy(q.p); C.target.copy(q.t); hold(q); C.update(); fly = null; } else fly = { t: 0, q, p0: cam.position.clone(), t0: C.target.clone() }; kick(); };
+      const land = () => { if (fly) { hold(fly.q); fly = null; } };
+      v.home = quick => { const pv = alone() && o.views.parts && o.views.parts[S.solo], d = alone() ? pv || o.views.part : o.views[S.ex && !S.solo ? 'ex' : 'home']; vis(); place(); go(fit(visBox(null, S.ex ? 1 : 0), new T.Vector3(d[0], d[1], d[2]), alone() ? 1.04 : S.ex && !S.solo ? 0.93 : 0.86, alone() ? 1.04 : 1), quick); };
+      v.cam = c => { if (c) { fly = null; C.minDistance = c.m; cam.position.copy(c.p); C.target.copy(c.t); C.cursor.copy(c.c); C.maxTargetRadius = c.r; C.update(); kick(); return c; } const q = fly && fly.q; return { p: (q ? q.p : cam.position).clone(), t: (q ? q.t : C.target).clone(), c: (q ? q.t : C.cursor).clone(), r: q ? q.r : C.maxTargetRadius, m: C.minDistance }; };
+      v.cuts = k => meshes.some(m => m.userData.k === k && m.userData.mode === 'c');
+      v.zoom = f => { land(); tmp.copy(cam.position).sub(C.target); const l = Math.min(Math.max(tmp.length() * f, C.minDistance), C.maxDistance); cam.position.copy(C.target).add(tmp.setLength(l)); kick(); };
+      const orbit = (a, p) => { tmp.copy(cam.position).sub(C.target); tmp.applyAxisAngle(UP, -a); const rt = UP.clone().cross(tmp).normalize(), pol = tmp.angleTo(UP); if (pol + p > 0.1 && pol + p < 3.04) tmp.applyAxisAngle(rt, p); cam.position.copy(C.target).add(tmp); };
+      const pan = (x, y) => { tmp.copy(cam.position).sub(C.target); const h = 2 * tmp.length() * Math.tan(cam.fov * Math.PI / 360), rt = UP.clone().cross(tmp).normalize(), up = tmp.normalize().cross(rt), d = rt.multiplyScalar(-x * h).addScaledVector(up, -y * h); cam.position.add(d); C.target.add(d); };
+      const vel = { x: 0, y: 0, tx: 0, ty: 0 }; // arrow speed now and wanted
+      v.push = (x, y) => { land(); vel.tx = x; vel.ty = y; if (x || y) { vel.x = x * 0.6; vel.y = y * 0.6; if (!raf) last = performance.now(); } kick(); }; // speed follows real time, so a slow phone moves as far as a fast one
       v.touch = () => { cv.style.touchAction = S.fs ? 'none' : 'pan-y'; C.enablePan = S.fs; };
       v.size = () => { const w = st.clientWidth, h = st.clientHeight; if (!w || !h) return; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); kick(); };
-      const vis = () => meshes.forEach(m => { m.visible = m.userData.mode === 'a' || (m.userData.mode === 'c') === S.cut; });
+      const vis = () => meshes.forEach(m => { m.visible = m.userData.mode === 'a' || (m.userData.mode === 'c') === S.cut; }) || K.groups.forEach(G => { G.o.visible = !alone() || G.k === S.solo; });
       const skin = () => {
-        const s = S.step >= 0 ? o.path[S.step] : null, on = s ? s.on : S.sel ? [S.sel] : [], gh = s || v.ghost;
+        const s = S.step >= 0 ? o.path[S.step] : null, on = s ? s.on : S.wh ? [S.solo] : [], gh = s || S.wh;
         Object.values(K.mats).forEach(M => {
           const k = M.userData.k, hit = on.includes(k), g = gh && !hit;
-          M.emissive.set(hit ? (s ? 0x16a34a : 0xf59e0b) : 0x000000); M.emissiveIntensity = hit ? (s ? 0.16 : gh ? 0.1 : 0.42) : 0;
+          M.emissive.set(hit ? (s ? 0x16a34a : 0xf59e0b) : 0x000000); M.emissiveIntensity = hit ? (s ? 0.16 : 0.1) : 0;
           if (M.transparent !== !!g) { M.transparent = !!g; M.depthWrite = !g; M.needsUpdate = true; } M.opacity = g ? (s ? 0.13 : 0.1) : 1;
         });
-        L.forEach(l => { l.g.visible = s ? !!(s.leads && s.leads.includes(l.id)) : l.id === 'air' && S.run && !S.ex; });
+        L.forEach(l => { l.g.visible = s ? !!(s.leads && s.leads.includes(l.id)) : l.id === 'air' && S.run && !S.ex && !S.solo; });
       };
-      v.apply = () => { if (!S.sel) v.ghost = false; vis(); skin(); kick(); };
+      v.apply = () => { vis(); skin(); kick(); };
       const label = () => {
-        const k = S.sel; if (!k) { tag.hidden = true; return; }
+        const k = S.wh && S.solo; if (!k) { tag.hidden = true; return; }
         const b = visBox([k], exE), w = st.clientWidth, h = st.clientHeight; b.getCenter(tmp); tmp.y = b.max.y; tmp.project(cam);
         tag.hidden = false; tag.textContent = part(k)[1]; const tw = tag.offsetWidth / 2 + 6, x = Math.min(Math.max((tmp.x + 1) / 2 * w, tw), w - tw), y = Math.min(Math.max((1 - tmp.y) / 2 * h - 8, 34), h - 8); tag.style.transform = `translate(${x}px,${y}px) translate(-50%,-100%)`;
       };
       const frame = now => {
         raf = 0; if (dead) return; if (!st.isConnected) { api.dispose(); if (cur === api) cur = null; return; }
-        const dt = Math.min((now - last) / 1000, 0.05) || 0.016; last = now; let more = false;
-        const want = S.ex ? 1 : 0; if (exT !== want) { exT = reduced() ? want : want > exT ? Math.min(1, exT + dt * 1.1) : Math.max(0, exT - dt * 1.4); more = true; }
+        const real = Math.min(Math.max((now - last) / 1000, 0), 0.3), dt = Math.min(real, 0.05) || 0.016; last = now; let more = false;
+        const want = S.ex ? 1 : 0; if (exT !== want && !S.solo) { exT = reduced() ? want : want > exT ? Math.min(1, exT + dt * 1.1) : Math.max(0, exT - dt * 1.4); more = true; }
         if (S.run) { ang += dt * 1.5; ph = (ph + dt * 0.45) % 1; more = true; }
         exE = exT * exT * (3 - 2 * exT); place();
         L.forEach(l => { if (l.g.visible) l.beads.forEach((b, i) => b.position.copy(l.cu.getPointAt((ph + i / 3) % 1))); });
-        if (fly) { fly.t = Math.min(1, fly.t + dt * 1.5); const q = fly.t * fly.t * (3 - 2 * fly.t); cam.position.lerpVectors(fly.p0, fly.p1, q); C.target.lerpVectors(fly.t0, fly.t1, q); if (fly.t >= 1) fly = null; more = true; }
+        if (fly) { fly.t = Math.min(1, fly.t + dt * 1.5); const q = fly.t * fly.t * (3 - 2 * fly.t); cam.position.lerpVectors(fly.p0, fly.q.p, q); C.target.lerpVectors(fly.t0, fly.q.t, q); if (fly.t >= 1) land(); more = true; }
+        if (vel.tx || vel.ty || vel.x || vel.y) { const f = 1 - Math.exp(-real * 12); vel.x += (vel.tx - vel.x) * f; vel.y += (vel.ty - vel.y) * f; if (!vel.tx && !vel.ty && Math.hypot(vel.x, vel.y) < 0.02) vel.x = vel.y = 0; else if (S.mode === 'mv') pan(vel.x * real * 0.5, vel.y * real * 0.5); else orbit(vel.x * real * 1.3, vel.y * real * 1.1); more = true; }
         if (C.update()) more = true;
         R.render(sc, cam); label();
         if (more && seen && st.clientWidth) kick();
       };
       const kick = () => { if (!raf && !dead) raf = requestAnimationFrame(frame); };
-      C.addEventListener('change', kick); C.addEventListener('start', () => { fly = null; kick(); });
+      C.addEventListener('change', kick); C.addEventListener('start', () => { land(); kick(); });
       // the page keeps scrolling with the mouse wheel; the wheel zooms only in full screen or with Ctrl
       const wheel = e => { if (!S.fs && !e.ctrlKey) e.stopPropagation(); }; st.addEventListener('wheel', wheel, { capture: true, passive: true });
       // tap = pick a part
@@ -204,15 +252,19 @@
       cv.addEventListener('pointerup', e => {
         if (!dn || Math.hypot(e.clientX - dn.x, e.clientY - dn.y) > 8 || e.timeStamp - dn.t > 700) return; dn = null;
         const r = cv.getBoundingClientRect(); ray.setFromCamera(new T.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), cam);
+        if (alone()) return;
         const h = ray.intersectObjects(meshes.filter(m => m.visible && m.material.opacity > 0.5), false)[0] || ray.intersectObjects(meshes.filter(m => m.visible), false)[0];
-        if (h) select(h.object.userData.k, false); else { stop(); S.sel = null; paint(); v.apply(); }
+        if (h) solo(h.object.userData.k);
       });
       cv.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!dead) { const f = fail; api.dispose(); f('The 3D view was stopped by the device. Reopen this section to start it again.'); } });
       const ro = new ResizeObserver(() => v.size()); ro.observe(st);
       const io = new IntersectionObserver(x => { seen = x[x.length - 1].isIntersecting; if (seen) { last = performance.now(); kick(); } }); io.observe(st);
       v.dispose = () => { ro.disconnect(); io.disconnect(); if (raf) cancelAnimationFrame(raf); C.dispose(); meshes.forEach(m => m.geometry.dispose()); Object.values(K.mats).forEach(m => m.dispose()); L.forEach(l => l.g.children.forEach(m => m.geometry.dispose())); sc.environment && sc.environment.dispose(); R.dispose(); cv.remove(); if (R.forceContextLoss) R.forceContextLoss(); };
+      v.seen = () => { const b = visBox(null, exE), q = { keys: [...new Set(K.groups.filter(G => G.o.visible).map(G => G.k))], x: 0, y: 0, w: 0, h: 0, a: Math.atan2(cam.position.x - C.target.x, cam.position.z - C.target.z) }; let x0 = 9, x1 = -9, y0 = 9, y1 = -9; cam.updateMatrixWorld();
+        for (let i = 0; i < 8; i++) { tmp.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).project(cam); x0 = Math.min(x0, tmp.x); x1 = Math.max(x1, tmp.x); y0 = Math.min(y0, tmp.y); y1 = Math.max(y1, tmp.y); }
+        q.x = (x0 + x1) / 2; q.y = (y0 + y1) / 2; q.w = (x1 - x0) / 2; q.h = (y1 - y0) / 2; return q; };
       v.stats = () => ({ tris: R.info.render.triangles, calls: R.info.render.calls });
-      v.snap = (w, h, type, q) => { R.setPixelRatio(1); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); exE = exT = S.ex ? 1 : 0; place(); v.home(true); C.update(); R.render(sc, cam); const u = cv.toDataURL(type, q); R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); v.size(); return u; };
+      v.snap = (w, h, type, q) => { R.setPixelRatio(1); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); exE = exT = S.ex ? 1 : 0; place(); v.home(true); v.zoom(1.12); C.update(); R.render(sc, cam); const u = cv.toDataURL(type, q); R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); v.size(); return u; };
       v.touch(); v.size(); vis(); skin(); place(); v.home(true); R.render(sc, cam);
       return v;
     }

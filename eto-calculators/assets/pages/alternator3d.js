@@ -87,16 +87,16 @@
     for (let i = 0; i < 12; i++) { const g = box(-1.68, 0.44, -0.015, -1.43, 0.82, 0.015); fg.add(at(g, i * 30), 0xe0a92e, 0.35, 0.45); }
 
     // 6 end brackets: rim, spokes, bearing housing
-    const bracket = (x, ex, hub, hx, hl) => { const g = K.group('brackets', ex); both(g, 1.18, 1.44, x, 0.1, PAINT2, 0.3, 0.5); g.add(ext(sector(hub, hub + 0.1), hx, hl, 40), PAINT2, 0.3, 0.5); g.add(ext(sector(hub, hub + 0.16), x, 0.1, 40), PAINT2, 0.3, 0.5);
+    const bracket = (x, ex, hub, hx, hl, so) => { const g = K.group('brackets', ex, false, so); both(g, 1.18, 1.44, x, 0.1, PAINT2, 0.3, 0.5); g.add(ext(sector(hub, hub + 0.1), hx, hl, 40), PAINT2, 0.3, 0.5); g.add(ext(sector(hub, hub + 0.16), x, 0.1, 40), PAINT2, 0.3, 0.5);
       for (let i = 0; i < 8; i++) { const a = 22.5 + i * 45, b = box(x + 0.01, hub + 0.1, -0.055, x + 0.09, 1.2, 0.055); g.add(at(b, a), PAINT2, 0.3, 0.5, kept(90 + a) ? 'a' : 'f'); }
       for (let i = 0; i < 8; i++) { const q = pol(0, 1.38, i * 45 + 5), b = cyl(0.045, x - 0.02, 0.14, q[1], q[2], 6); g.add(b, STEEL, 0.8, 0.3, kept(i * 45 + 5) ? 'a' : 'f'); } return g; };
-    bracket(-1.86, [-1.75, 0, 0], 0.42, -2.0, 0.26);
-    const nb = bracket(1.76, [2.0, 0, 0], 0.38, 1.76, 0.3);
+    bracket(-1.86, [-1.75, 0, 0], 0.42, -2.0, 0.26, [0.75, 0, 0]);
+    const nb = bracket(1.76, [2.0, 0, 0], 0.38, 1.76, 0.3, [-0.65, 0, 0]);
     for (let i = 0; i < 4; i++) { const q = pol(0, 0.77, 45 + 90 * i); nb.add(cyl(0.03, 1.5, 0.3, q[1], q[2], 10), STEEL, 0.8, 0.35); }
 
     // 7 bearings
-    const bearing = (x, w, ri, ro, ex) => { const g = K.group('bearings', ex, true), m = (ri + ro) / 2, d = (ro - ri) * 0.24; g.add(ext(sector(ri, m - d), x, w, 40), STEEL, 0.9, 0.2); g.add(ext(sector(m + d, ro), x, w, 40), STEEL, 0.9, 0.2); for (let i = 0; i < 11; i++) { const q = pol(x + w / 2, m, i * 360 / 11), s = new T.SphereGeometry(d * 1.35, 14, 10); s.translate(...q); g.add(s, 0xe5e9ee, 0.95, 0.12); } };
-    bearing(-1.98, 0.17, 0.24, 0.42, [-2.45, 0, 0]); bearing(1.8, 0.17, 0.2, 0.38, [2.95, 0, 0]);
+    const bearing = (x, w, ri, ro, ex, so) => { const g = K.group('bearings', ex, true, so), m = (ri + ro) / 2, d = (ro - ri) * 0.24; g.add(ext(sector(ri, m - d), x, w, 40), STEEL, 0.9, 0.2); g.add(ext(sector(m + d, ro), x, w, 40), STEEL, 0.9, 0.2); for (let i = 0; i < 11; i++) { const q = pol(x + w / 2, m, i * 360 / 11), s = new T.SphereGeometry(d * 1.35, 14, 10); s.translate(...q); g.add(s, 0xe5e9ee, 0.95, 0.12); } };
+    bearing(-1.98, 0.17, 0.24, 0.42, [-2.45, 0, 0], [1.5, 0, 0]); bearing(1.8, 0.17, 0.2, 0.38, [2.95, 0, 0], [-1.45, 0, 0]);
 
     // 8 exciter stator: ring with 8 inward poles and coils
     const es = K.group('exstator', [3.9, 2.7, 0]);
@@ -117,19 +117,20 @@
     { const q = pol(0, 0.39, 180); rc.add(cyl(0.062, RX + 0.05, 0.04, q[1], q[2], 24), 0x7c3aed, 0.05, 0.5); }
 
     // 11 PMG: magnet rotor, wound stator, cover
-    const pr = K.group('pmg', [3.45, 0, 0], true);
+    const pr = K.group('pmg', [3.45, 0, 0], true, [-0.55, 0, 0]);
     pr.add(cyl(0.22, 2.14, 0.24, 0, 0, 32), FE2, 0.6, 0.5);
     for (let i = 0; i < 8; i++) pr.add(ext(sector(0.215, 0.275, i * 45 + 2, i * 45 + 43), 2.14, 0.24, 8), i % 2 ? 0xc0392b : 0x2f6fb5, 0.3, 0.4);
     const ps = K.group('pmg', [4.2, 0, 0]);
     both(ps, 0.4, 0.49, 2.13, 0.26, FE, 0.6, 0.5);
     for (let i = 0; i < 12; i++) { const a = i * 30 + 15, m = kept(a) && kept(a - 11) && kept(a + 11) ? 'a' : 'f'; ps.add(ext(sector(0.295, 0.41, a - 5, a + 5), 2.13, 0.26, 4), FE, 0.6, 0.5, m); ps.add(ext(sector(0.32, 0.39, a - 11, a + 11), 2.1, 0.32, 5), CU, 0.45, 0.45, m); }
-    const pc = K.group('pmg', [4.85, 0, 0]);
+    const pc = K.group('pmg', [4.85, 0, 0], false, [0.6, 0, 0]);
     both(pc, 0.52, 0.55, 2.06, 0.5, PAINT, 0.25, 0.5); both(pc, 0.52, 0.62, 2.06, 0.03, PAINT, 0.25, 0.5); pc.add(ext(sector(0, 0.55), 2.56, 0.03, 40), PAINT, 0.25, 0.5, 'f'); pc.add(ext(sector(0, 0.55, C0, C1), 2.56, 0.03, 40), PAINT, 0.25, 0.5, 'c');
 
     // 12 terminal box: the front panel is left out in the cut-open view
     const tb = K.group('tbox', [-1.5, 4.3, 0]), BX = [-0.95, 1.05], Y = [1.34, 2.12];
     tb.add(box(BX[0], Y[0], -0.64, BX[1], Y[1], -0.61), PAINT, 0.25, 0.5); tb.add(box(BX[0], Y[0], -0.64, BX[0] + 0.03, Y[1], 0.64), PAINT, 0.25, 0.5); tb.add(box(BX[1] - 0.03, Y[0], -0.64, BX[1], Y[1], 0.64), PAINT, 0.25, 0.5);
     tb.add(box(BX[0], Y[0], 0.61, BX[1], Y[1], 0.64), PAINT, 0.25, 0.5, 'f'); tb.add(box(BX[0] - 0.04, Y[1], -0.68, BX[1] + 0.04, Y[1] + 0.05, 0.68), PAINT2, 0.25, 0.5, 'f'); tb.add(box(BX[0] - 0.04, Y[1], -0.68, BX[1] + 0.04, Y[1] + 0.05, -0.1), PAINT2, 0.25, 0.5, 'c');
+    tb.add(box(BX[0], Y[0] + 0.03, -0.61, BX[1], Y[0] + 0.06, 0.61), PAINT, 0.25, 0.5);
     tb.add(box(BX[0] + 0.05, Y[0] + 0.06, 0.05, BX[0] + 1.35, Y[0] + 0.1, 0.5), 0x9a5b34, 0, 0.8);
     [0, 1, 2, 3].forEach(i => { const x = BX[0] + 0.24 + i * 0.32, c = [0x8b5a2b, 0x222831, 0x9aa3ad, 0x2563eb][i]; tb.add(box(x - 0.07, Y[0] + 0.1, 0.1, x + 0.07, Y[0] + 0.24, 0.45), c, 0.05, 0.6); tb.add(box(x - 0.045, Y[0] + 0.24, 0.12, x + 0.045, Y[0] + 0.27, 0.43), CU, 0.75, 0.3); [0.19, 0.36].forEach(z => { const b = new T.CylinderGeometry(0.03, 0.03, 0.08, 6); b.translate(x, Y[0] + 0.3, z); tb.add(b, STEEL, 0.85, 0.3); }); });
 
@@ -156,9 +157,9 @@
 
   const MODEL = {
     id: 'alternator', title: 'Brushless alternator', sub: 'Typical arrangement – not to scale. Your alternator’s manual governs.', alt: '3D model of a brushless alternator, cut open: shaft with fan, main rotor, exciter rotor and rotating diodes inside the stator, terminal box on top',
-    poster: (window.ETO_P3D || {}).alternator, parts: PARTS, big: 'frame', build,
-    views: { home: [0.55, 0.36, 1], ex: [0.18, 0.3, 1], parts: { rect: [1, 0.25, 0.75], exrotor: [0.8, 0.3, 1], pmg: [1, 0.3, 0.9], fan: [-0.8, 0.3, 1], avr: [0.2, 0.3, 1], heater: [0.5, 0.5, 1] } },
-    idle: 'Drive end on the left, non-drive end on the right. Tap a part to read what it does, what fails and what to check.',
+    poster: (window.ETO_P3D || {}).alternator, parts: PARTS, soloCut: ['tbox'], build,
+    views: { home: [0.55, 0.36, 1], ex: [0.18, 0.3, 1], part: [0.75, 0.34, 1], parts: { rect: [1, 0.25, 0.75], pmg: [0.9, 0.34, 1], fan: [-0.8, 0.3, 1], avr: [0.35, 0.25, 1], heater: [0.9, 0.5, 0.8], shaft: [0.35, 0.3, 1], bearings: [0.95, 0.3, 1], tbox: [0.35, 0.4, 1] } },
+    idle: 'Drive end on the left, non-drive end on the right. Tap a part to open it on the full screen, with what it does, what fails and what to check.',
     runText: 'Slowed down so you can follow it. It turns clockwise seen from the drive end, as standard in the Stamford range. The shaft turns the main rotor, fan, exciter rotor, diodes and PMG magnets together. Everything else stands still. Blue arrows: cooling air goes in at the non-drive end and out at the drive end.',
     pathTitle: 'Follow the power',
     path: [

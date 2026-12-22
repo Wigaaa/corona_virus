@@ -28,13 +28,14 @@ const path = require('path');
   // ---- home stats and version
   const st = await pg.evaluate(() => ({ p: +document.getElementById('nPages').textContent, c: +document.getElementById('nCalc').textContent, g: +document.getElementById('nGuide').textContent, v: (document.getElementById('etoVer') || {}).textContent }));
   const nCalc = M.pages.filter(p => p.t === 'calc').length;
-  if (st.p !== M.pages.length || st.c !== nCalc || st.g !== M.pages.length - nCalc) fail(`home stats ${JSON.stringify(st)} vs pages ${M.pages.length}`);
+  if (st.p !== M.pages.length || st.c !== nCalc || st.g !== M.pages.filter(p => p.t === 'guide').length) fail(`home stats ${JSON.stringify(st)} vs pages ${M.pages.length}`);
   if (st.v !== 'v' + M.version) fail(`home version ${st.v} vs v${M.version}`);
 
   // ---- hub tiles and topic pages
-  const tiles = await pg.evaluate(() => ({ g: document.querySelectorAll('#guideTiles .tile').length, c: document.querySelectorAll('#calcTiles .tile').length }));
+  const tiles = await pg.evaluate(() => ({ g: document.querySelectorAll('#guideTiles .tile').length, c: document.querySelectorAll('#calcTiles .tile').length, m: document.querySelectorAll('#modelCards .mc').length }));
   const nG = M.groups.filter(g => g.sec === 'guide').length, nC = M.groups.filter(g => g.sec === 'calc').length;
-  if (tiles.g !== nG || tiles.c !== nC) fail(`hub tiles guide ${tiles.g}/${nG} calc ${tiles.c}/${nC}`);
+  const nM = M.pages.filter(p => p.t === 'model').length;
+  if (tiles.g !== nG || tiles.c !== nC || tiles.m !== nM) fail(`hub tiles guide ${tiles.g}/${nG} calc ${tiles.c}/${nC} models ${tiles.m}/${nM}`);
   const inGroups = new Set(M.groups.flatMap(g => g.files));
   M.pages.filter(p => !inGroups.has(p.f) && !/glossary|drawings/.test(p.f)).forEach(p => warns.push('not in any hub group: ' + p.f));
   for (const g of M.groups) {
@@ -96,7 +97,7 @@ const path = require('path');
       }
     }
   }
-  console.log(`pages ${M.pages.length} · groups ${M.groups.length} (guide tiles ${tiles.g}, calc tiles ${tiles.c}) · quizzes ${M.quiz.length} · glossary ${M.gloss} · sections ${secs} · search misses ${sMiss}`);
+  console.log(`pages ${M.pages.length} · groups ${M.groups.length} (guide tiles ${tiles.g}, calc tiles ${tiles.c}, model cards ${tiles.m}) · quizzes ${M.quiz.length} · glossary ${M.gloss} · sections ${secs} · search misses ${sMiss}`);
   if (warns.length) console.log('WARN ' + warns.length + '\n  ' + warns.slice(0, 60).join('\n  '));
   console.log('errors ' + JSON.stringify(errs.slice(0, 20)));
   console.log(fails.length || errs.length ? `QA FAILED (${fails.length} fails, ${errs.length} errors)` : 'QA PASSED');
