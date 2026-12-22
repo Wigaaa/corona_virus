@@ -50,7 +50,7 @@
         'Emergency lighting must come on <b>automatically</b> on loss of main power.',
         'Transitional (battery) lighting bridges the gap until the emergency generator takes the load.',
         'Lighting in hazardous areas must be certified for the zone, gas group and temperature class.']) +
-      `<p>Related pages: ${A('lighting.html', 'Lighting calculations')}, ${A('switchboards.html', 'Main &amp; Emergency Switchboards guide')}, ${A('hazardous.html', 'Hazardous Areas & Ex Equipment (Guide)')}, ${A('upsguide.html', 'Battery &amp; UPS guide')}.</p>` + NOTE
+      `<p>Related pages: ${A('lighting.html', 'Lighting')}, ${A('switchboards.html', 'Main &amp; Emergency Switchboards')}, ${A('hazardous.html', 'Hazardous Areas & Ex Equipment')}, ${A('upsguide.html', 'Battery &amp; UPS Systems')}.</p>` + NOTE
     ],
     ['main', '🔌', 'Main lighting distribution', () =>
       TB(['Item', 'Typical arrangement'], [
@@ -83,6 +83,7 @@
         'Lifts (passenger ships) and certain public spaces per the rules.']) +
       H('Duration') + L([
         'SOLAS and the MODU Code specify a minimum emergency power duration for lighting, which differs between <b>passenger ships, cargo ships and MODUs</b>. Check the applicable regulation and the vessel’s approved emergency load balance – do not rely on a general figure.',
+        'For the SOLAS emergency lighting durations (18 h cargo ships, 36 h passenger ships) see the <b>Emergency supply durations</b> section of the ' + A('solasel.html', 'SOLAS Electrical Rules') + ' guide.',
         'The emergency generator must start and take the load automatically within the time required by the rules.']) +
       H('Typical arrangement') + L([
         'Emergency light fittings are often <b>marked</b> (e.g. red dot or “E” label) so crew can recognise them.',
@@ -108,7 +109,7 @@
         'Photoluminescent (PL) types need adequate normal lighting to charge – check that luminaires near PL strips are working.',
         'Electrically powered LLL is fed from emergency / battery supply and must be tested and maintained like emergency lighting.',
         'Damaged, painted-over or dirty strips must be replaced or cleaned – surveyors check continuity of the marked route.']) +
-      `<p>See ${A('upsguide.html', 'Battery &amp; UPS guide')} for battery types, charging and testing.</p>` + NOTE
+      `<p>See ${A('upsguide.html', 'Battery &amp; UPS Systems')} for battery types, charging and testing.</p>` + NOTE
     ],
     ['nav', '🚁', 'Helideck & obstruction lights', () =>
       `<p>Navigation and signal lights (COLREG lanterns, navigation light panel, signal lamps) are now in the ${A('navlights.html', 'Navigation Lights')} guide.</p>` +
@@ -137,7 +138,7 @@
         'Inspect gaskets, glass, cable glands and earthing; corrosion and broken glasses are common on open deck.',
         'Isolate before opening; in Zone 1 work under permit with gas testing.',
         'Keep the Ex register up to date after any lamp or fitting change.']) +
-      `<p>See ${A('hazardous.html', 'Hazardous Areas & Ex Equipment (Guide)')} for zones, protection concepts and inspection grades.</p>` + NOTE
+      `<p>See ${A('hazardous.html', 'Hazardous Areas & Ex Equipment')} for zones, protection concepts and inspection grades.</p>` + NOTE
     ],
     ['led', '🔆', 'LED technology & retrofits', () =>
       TB(['Topic', 'What to watch (typical)'], [
@@ -161,7 +162,7 @@
         'Bridge lighting is dimmable (red / dimmed lighting at night) to preserve night vision; dimmers must not cause EMC interference.',
         'LED dimming types: 1–10 V, DALI, phase-cut (leading / trailing edge) – driver and dimmer must match.',
         'Photocells / timers switch deck and floodlights automatically; check that they do not switch off lights required for operations.',
-        'Lux levels: see ' + A('lighting.html', 'Lighting calculations') + ' for illuminance and lumen-method calculations.']) + NOTE
+        'Lux levels: see ' + A('lighting.html', 'Lighting') + ' for illuminance and lumen-method calculations.']) + NOTE
     ],
     ['eto', '🎓', 'What the ETO should know', () =>
       L([
