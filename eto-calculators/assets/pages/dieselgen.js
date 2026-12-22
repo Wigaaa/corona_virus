@@ -140,6 +140,7 @@
         '<b>Preheating</b>: jacket water heater keeps standby engines warm (typically 40–60 °C) for quick, low-wear starts and to allow fast loading.']) + NOTE
     ],
     ['alternator', '🔌', 'Alternator, excitation & AVR', () =>
+      `<p>🧊 See it in 3D, cut open and turning: ${A('alternator3d.html', 'Brushless Alternator 3D Model')}.</p>` +
       H('Brushless alternator – how it works') + L([
         'The <b>main field</b> is on the rotor; the <b>main stator</b> carries the three-phase output windings.',
         'The <b>exciter</b> is a small inverted alternator: field on the stator, armature on the rotor. Its AC output is rectified by the <b>rotating diode bridge</b> on the shaft and feeds the main field – no brushes or slip rings.',

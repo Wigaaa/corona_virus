@@ -4,7 +4,7 @@
 
 Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any browser on a phone, tablet or laptop, no install. `ETO-Handbook.html` is the single-file build that is uploaded to the site; `index.html` is the multi-page development version.
 
-**180 pages · 29 calculator pages (267 calculators) + 151 guides · 519 interactive drawings · 148 quizzes / 1191 questions · 180+ standards cited · 326-term glossary** – v2027.02.59
+**181 pages · 29 calculator pages (267 calculators) + 152 guides · 519 interactive drawings · 148 quizzes / 1191 questions · 180+ standards cited · 326-term glossary** – v2027.02.60
 
 ### 🧮 Calculators
 | Group | Pages |
@@ -40,6 +40,7 @@ Guides in groups 1–7 end with a **📝 Quick quiz** tab (8 questions each, ins
 | Future Smart Marine Technologies | Autonomous ships – MASS (IMO MASS Code, remote control centre & link, sensors, fallback), wind-assisted propulsion (rotor, suction & wing sails), hybrid power, batteries & shore power, solar PV on ships & offshore (IMO MEPC.1/Circ.896 output method, DC safety & fire lessons, navaid solar), fully electric ships & charging (Ampere, Ellen, Tycho Brahe, China Zorrilla, Yara Birkeland specs, energy per trip, automatic charging), lithium-ion battery systems, fuel cells & DC grids (PEM cell, types, DC protection, IMO MSC.1/Circ.1647 fuel cell space), SEEMP & energy efficiency (EEXI, CII, DCS, EU ETS / FuelEU, drive saving estimate) |
 | Rules & Regulations | SOLAS electrical rules (II-1 Part D: main & emergency source, durations, emergency generator starting, shock & fire precautions) · Port State Control (regimes, inspection steps, detainable electrical deficiencies, pre-arrival checklist) · ISM Code & SMS for the ETO (DOC / SMC, DPA, section 10 critical equipment, reports, document control, audits) · STCW ETO competences (III/6 certificate, A-III/6 competences, revalidation) · surveys, audits & class |
 | 9 – Practical Skills & Career | Workshop tools, test instruments & how to use them, multimeter & clamp-meter tricks, handover & documentation, offshore interview preparation |
+| 3D Models | Brushless alternator: turn, cut open, take apart, run, follow the power; parts and checks. Viewer: `assets/v3d.js` (uses `assets/three.min.js`, three.js, MIT licence); `node tools/poster3d.js` redraws the still pictures in `assets/p3d.js` |
 
 - Shared engine `assets/common.js`, styles `assets/style.css`, one file per page in `assets/pages/`.
 - `python3 build_single_file.py` rebuilds `ETO-Handbook.html` after edits. For the release file set `TERSER=/path/to/terser` (or have `terser` on PATH) – the code is then scrambled (minified + mangled). `node tests/bundle.js` checks the built file.
