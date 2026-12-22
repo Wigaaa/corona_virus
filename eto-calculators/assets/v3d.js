@@ -43,7 +43,11 @@
   /* Machines that do not turn (breakers, valves): give the model `flat: true` (no shaft line) and `motion: { start, speed, run }`.
      start = resting state, e.g. { closed: 0, spring: 0 }; speed = how fast each value moves (per second; [up, down] when they differ); run(t) = wanted state while “Run” is on.
      A step of the path has its own wanted state in `st` (an object, or a function of the time in seconds).
-     group.mv = (object, state) => {…} puts a group in its place for that state; a lead with `when: state => true/false` shows only then. */
+     group.mv = (object, state, a) => {…} puts a group in its place for that state; a lead with `when: state => true/false` shows only then.
+     a = angle of the main shaft in radians. It grows while “Run” is on and during the steps, so pistons, gears and a second shaft follow it: K.about(object, 'y', a * 4.2, x, y, z).
+     motion.turn = state => factor sets how fast the main shaft turns (1 = normal, 0 = stands still). A lead can follow a moving part with the same kind of function in `mv`.
+   Parts on another axis than the shaft line: build them along X as usual (turn, ext, sector, cut faces), then K.put(g, 'y', x, y, z) stands them upright
+     (built x becomes height; sector angle 90 = left, 180 = towards the viewer, 270 = right); 'z' lays them towards the viewer. Texture, round shading and red cut faces stay right. */
   // ---- geometry kit: everything is built along the X axis (shaft line), Y is up, +Z is towards the viewer ----
   function kit(T) {
     const groups = [], leads = {};
@@ -106,10 +110,13 @@
       // twist around the shaft, degrees per unit of length (skewed rotor bars)
       twist: (g, d, x0 = 0) => { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const a = (p.getX(i) - x0) * d * Math.PI / 180, y = p.getY(i), z = p.getZ(i); p.setXYZ(i, p.getX(i), y * Math.cos(a) - z * Math.sin(a), y * Math.sin(a) + z * Math.cos(a)); } g.computeVertexNormals(); return g; },
       at: (g, deg) => g.rotateX(deg * Math.PI / 180),
+      // put = place a part that was built along X on another axis (see above); about = turn a moving object around a line through x, y, z
+      put: (g, ax, x = 0, y = 0, z = 0) => { const m = new T.Matrix4(); if (ax === 'y') m.makeRotationZ(Math.PI / 2); if (ax === 'z') m.makeRotationY(-Math.PI / 2); m.setPosition(x, y, z); g.userData.fr = m; return g; },
+      about: (o, ax, a, x = 0, y = 0, z = 0) => { const v = new T.Vector3(+(ax === 'x'), +(ax === 'y'), +(ax === 'z')), p = new T.Vector3(x, y, z), q = o.quaternion.clone().setFromAxisAngle(v, a); o.position.sub(p).applyQuaternion(q).add(p); o.quaternion.premultiply(q); return o; },
       // position on a circle around the shaft (same angle convention as sector)
       pol: (x, r, deg) => { const a = deg * Math.PI / 180; return [x, r * Math.sin(a), -r * Math.cos(a)]; },
       // ex = where the group goes when taken apart, so = where it goes when only this part is shown (parts made of several pieces)
-      group: (k, ex, spin, so) => { const G = { k, ex, spin, so: so || [0, 0, 0], b: {}, add(g, c, m, r, mode) { if (typeof m === 'string') { mode = m; m = undefined; } if (mode === 'c' && (g.userData.cutX !== undefined || /^(paint|castp|cast)$/.test(c.look))) { const [A, B] = cutSplit(g); if (B) { G.add(B, CUT, 'c'); if (!A) return G; g = A; } } if (g.userData.ends && /plastic|rubber/.test(c.look)) g.userData.ends.forEach(([p, q]) => { if (q < 0.009) return; const e = new T.SphereGeometry(q * 0.995, 14, 10); e.translate(p[0], p[1], p[2]); G.add(e, c, mode); }); const M = mat(k, c, m, r), id = M.uuid + (mode || 'a'); (G.b[id] || (G.b[id] = { M, mode: mode || 'a', gs: [] })).gs.push(g); return G; } }; groups.push(G); return G; },
+      group: (k, ex, spin, so) => { const G = { k, ex, spin, so: so || [0, 0, 0], b: {}, add(g, c, m, r, mode) { if (typeof m === 'string') { mode = m; m = undefined; } const fr = g.userData.fr; if (mode === 'c' && (g.userData.cutX !== undefined || /^(paint|castp|cast)$/.test(c.look))) { const [A, B] = cutSplit(g); if (fr) [A, B].forEach(q => { if (q) q.userData.fr = fr; }); if (B) { G.add(B, CUT, 'c'); if (!A) return G; g = A; } } if (g.userData.ends && /plastic|rubber/.test(c.look)) g.userData.ends.forEach(([p, q]) => { if (q < 0.009) return; const e = new T.SphereGeometry(q * 0.995, 14, 10); e.translate(p[0], p[1], p[2]); if (fr) e.userData.fr = fr; G.add(e, c, mode); }); const M = mat(k, c, m, r), id = M.uuid + (mode || 'a'); (G.b[id] || (G.b[id] = { M, mode: mode || 'a', gs: [] })).gs.push(g); return G; } }; groups.push(G); return G; },
       lead: (id, pts, c, o = {}) => { (leads[id] || (leads[id] = [])).push(Object.assign({ pts, c }, o)); }
     };
     return K;
@@ -325,7 +332,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
       K.groups.forEach(G => {
         G.o = new T.Group(); G.o.userData.G = G; sc.add(G.o);
         Object.values(G.b).forEach(b => {
-          const gs = b.gs.map(g => { const w = g.userData.uv, n = g.index ? g.toNonIndexed() : g, uv = texAt(n, b.M.userData.l.look, w, o.flat); Object.keys(n.attributes).forEach(a => { if (a !== 'position' && a !== 'normal') n.deleteAttribute(a); }); if (!w && !o.flat) smooth(n); n.setAttribute('uv', new n.attributes.position.constructor(uv, 2)); n.setAttribute('edge', new T.Float32BufferAttribute(g.userData.edge || new Float32Array(n.attributes.position.count), 1)); return n; });
+          const gs = b.gs.map(g => { const w = g.userData.uv, n = g.index ? g.toNonIndexed() : g, fr = g.userData.fr, uv = texAt(n, b.M.userData.l.look, w, o.flat && !fr); Object.keys(n.attributes).forEach(a => { if (a !== 'position' && a !== 'normal') n.deleteAttribute(a); }); if (!w && (!o.flat || fr)) smooth(n); n.setAttribute('uv', new n.attributes.position.constructor(uv, 2)); n.setAttribute('edge', new T.Float32BufferAttribute(g.userData.edge || new Float32Array(n.attributes.position.count), 1)); if (fr) n.applyMatrix4(fr); return n; });
           const m = new T.Mesh(T.mergeGeometries(gs), b.M); m.userData = { k: G.k, mode: b.mode }; m.castShadow = m.receiveShadow = true; G.o.add(m); meshes.push(m); gs.forEach(g => g.dispose());
         }); delete G.b;
       });
@@ -342,13 +349,13 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
       const L = [];
       Object.entries(K.leads).forEach(([id, arr]) => arr.forEach(l => {
         // geo = own shape instead of a line (a magnetic pole); rate = turning speed, 1 = as fast as the shaft
-        if (l.geo) { const g = new T.Group(), M = new T.MeshStandardMaterial({ color: l.c, emissive: l.c, emissiveIntensity: 0.25, roughness: 0.5, metalness: 0, transparent: !!l.op, opacity: l.op || 1, depthWrite: !l.op }); l.geo.forEach(q => g.add(new T.Mesh(q, M))); g.visible = false; sc.add(g); L.push({ id, g, rate: l.rate || 0, beads: [], when: l.when, run: l.run }); if (l.glow) M.emissiveIntensity = l.glow; return; }
+        if (l.geo) { const g = new T.Group(), M = new T.MeshStandardMaterial({ color: l.c, emissive: l.c, emissiveIntensity: 0.25, roughness: 0.5, metalness: 0, transparent: !!l.op, opacity: l.op || 1, depthWrite: !l.op }); l.geo.forEach(q => g.add(new T.Mesh(q, M))); g.visible = false; sc.add(g); L.push({ id, g, rate: l.rate || 0, beads: [], when: l.when, run: l.run, mv: l.mv }); if (l.glow) M.emissiveIntensity = l.glow; return; }
         const cu = new T.CatmullRomCurve3(l.pts.map(p => new T.Vector3(p[0], p[1], p[2])), false, 'centripetal'), g = new T.Group(), r = l.r || 0.028;
         const M = new T.MeshStandardMaterial({ color: l.c, emissive: l.c, emissiveIntensity: 0.3, roughness: 0.6, metalness: 0 });
         if (l.dash) { const n = l.dash; for (let i = 0; i < n; i++) { const a = i / n, b = (i + 0.55) / n; const sub = new T.CatmullRomCurve3([0, 0.5, 1].map(q => cu.getPointAt(a + (b - a) * q))); g.add(new T.Mesh(new T.TubeGeometry(sub, 4, r, 6, false), M)); } } else g.add(new T.Mesh(new T.TubeGeometry(cu, 40, r, 8, false), M));
         const hd = new T.Mesh(new T.CylinderGeometry(0, r * 3.4, r * 8, 14), M), tn = cu.getTangentAt(1); hd.position.copy(cu.getPointAt(1)).addScaledVector(tn, r * 1.5); hd.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), tn); g.add(hd);
         const beads = [0, 1, 2].map(() => { const b = new T.Mesh(new T.SphereGeometry(r * 2, 12, 8), M); g.add(b); return b; });
-        g.visible = false; (l.spin ? K.groups.find(G => G.spin).o : sc).add(g); L.push({ id, g, cu, beads, when: l.when, run: l.run });
+        g.visible = false; (l.spin ? K.groups.find(G => G.spin).o : sc).add(g); L.push({ id, g, cu, beads, when: l.when, run: l.run, mv: l.mv });
       }));
 
       const v = {}, box = new T.Box3(), tmp = new T.Vector3(), UP = new T.Vector3(0, 1, 0);
@@ -358,7 +365,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
       const MO = o.motion, ST = MO ? Object.assign({}, MO.start) : {}; let mt = 0, mk = '';
       const move = t => { if (!MO) return false; const k = S.step + (S.run ? 'r' : ''); if (k !== mk) { mk = k; mt = 0; } mt += t; const f = S.ex || alone() ? null : S.step >= 0 ? o.path[S.step].st : S.run ? MO.run : null, jump = reduced(), w = typeof f === 'function' ? f(jump && S.step >= 0 ? 99 : mt) : f; let on = false;
         Object.keys(MO.start).forEach(q => { const to = w && w[q] !== undefined ? w[q] : MO.start[q], d = to - ST[q], sp = MO.speed[q] || 2, m = (sp.length ? sp[d > 0 ? 0 : 1] : sp) * t; if (!d) return; ST[q] = jump || Math.abs(d) <= m ? to : ST[q] + Math.sign(d) * m; on = true; }); return on; };
-      const set = (G, e, a) => { const q = alone() ? G.so : G.ex, f = alone() ? 1 : S.solo ? 0 : e; G.o.position.set(q[0] * f, q[1] * f, q[2] * f); if (G.spin) G.o.rotation.x = S.solo ? 0 : a; if (G.mv) { G.o.rotation.set(0, 0, 0); G.o.scale.set(1, 1, 1); G.mv(G.o, alone() ? MO.start : ST); } };
+      const set = (G, e, a) => { const q = alone() ? G.so : G.ex, f = alone() ? 1 : S.solo ? 0 : e; G.o.position.set(q[0] * f, q[1] * f, q[2] * f); if (G.spin) G.o.rotation.x = S.solo ? 0 : a; if (G.mv) { G.o.rotation.set(0, 0, 0); G.o.scale.set(1, 1, 1); G.mv(G.o, alone() ? MO.start : ST, S.solo ? 0 : a); } };
       const place = () => K.groups.forEach(G => set(G, exE, ang));
       const visBox = (keys, t) => { box.makeEmpty(); K.groups.forEach(G => { if (keys ? !keys.includes(G.k) : !G.o.visible) return; set(G, t, 0); G.o.updateMatrixWorld(true); G.o.children.forEach(m => { if (m.isMesh && m.visible) box.expandByObject(m); }); set(G, exE, ang); }); return box.clone(); };
       // camera distance so that the whole box is inside the picture
@@ -408,10 +415,10 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
         raf = 0; if (dead) return; if (!st.isConnected) { api.dispose(); if (cur === api) cur = null; return; }
         const real = Math.min(Math.max((now - last) / 1000, 0), 0.3), dt = Math.min(real, 0.05) || 0.016; last = now; let more = false;
         const want = S.ex ? 1 : 0; if (exT !== want && !S.solo) { exT = reduced() ? want : want > exT ? Math.min(1, exT + dt * 1.1) : Math.max(0, exT - dt * 1.4); more = dirty = true; }
-        if (S.run) { ang += dt * 1.5; ph = (ph + dt * 0.45) % 1; more = true; }
+        if (S.run) { ang += dt * 1.5 * (MO && MO.turn ? MO.turn(ST) : 1); ph = (ph + dt * 0.45) % 1; more = true; }
         if (move(real)) { more = true; if (level < 1) dirty = true; }
         exE = exT * exT * (3 - 2 * exT); place();
-        L.forEach(l => { if (l.when) l.g.visible = l.on && l.when(ST); if (l.rate) l.g.rotation.x = ang * l.rate; if (l.g.visible) l.beads.forEach((b, i) => b.position.copy(l.cu.getPointAt((ph + i / 3) % 1))); });
+        L.forEach(l => { if (l.when) l.g.visible = l.on && l.when(ST); if (l.rate) l.g.rotation.x = ang * l.rate; if (l.mv && l.g.visible) { l.g.position.set(0, 0, 0); l.g.rotation.set(0, 0, 0); l.mv(l.g, ST, ang); } if (l.g.visible) l.beads.forEach((b, i) => b.position.copy(l.cu.getPointAt((ph + i / 3) % 1))); });
         if (fly) { fly.t = Math.min(1, fly.t + dt * 1.5); const q = fly.t * fly.t * (3 - 2 * fly.t); cam.position.lerpVectors(fly.p0, fly.q.p, q); C.target.lerpVectors(fly.t0, fly.q.t, q); if (fly.t >= 1) land(); more = true; }
         if (vel.tx || vel.ty || vel.x || vel.y) { const f = 1 - Math.exp(-real * 12); vel.x += (vel.tx - vel.x) * f; vel.y += (vel.ty - vel.y) * f; if (!vel.tx && !vel.ty && Math.hypot(vel.x, vel.y) < 0.02) vel.x = vel.y = 0; else if (S.mode === 'mv') pan(vel.x * real * 0.5, vel.y * real * 0.5); else orbit(vel.x * real * 1.3, vel.y * real * 1.1); more = true; }
         if (C.update()) more = true;
