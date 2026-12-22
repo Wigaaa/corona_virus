@@ -91,7 +91,7 @@
         ['Steering duration', 'At least 30 minutes for ships of 10,000 GT and upwards, 10 minutes for others', 'MSC.1/Circ.1416']]) +
       '<p>Summaries from secondary copies of the texts – check the current consolidated SOLAS and the ship’s documents for the exact wording.</p>' +
       TB(['Card', 'Section'], [['Blackout', 'Blackout'], ['Electrical fire', 'Electrical fire'], ['Electric shock casualty', 'Electric shock'], ['Steering gear / propulsion power loss', 'Steering & propulsion']]) +
-      `<p>See also: ${A('troubleshoot.html', 'Troubleshooting Assistant')} (generator and breaker flowcharts), ${A('pmsguide.html', 'Power Management (PMS)')}, ${A('earthfault.html', 'Earth Fault Hunting')}.</p>` + NOTE
+      `<p>See also: ${A('troubleshoot.html', 'Troubleshooting Assistant')} (generator and breaker flowcharts), ${A('pmsguide.html', 'Power Management System')}, ${A('earthfault.html', 'Earth Fault Hunting')}.</p>` + NOTE
     ],
     ['blackout', '🌑', 'Blackout', () =>
       OL([

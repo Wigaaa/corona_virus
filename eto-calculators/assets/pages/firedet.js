@@ -109,11 +109,11 @@
 
   const S = [
     ['overview', '🔥', 'Overview', () =>
-      `<p>Every SOLAS ship has a fixed fire detection and fire alarm system: detectors and call points around the ship, a control panel on the bridge or in the fire control station, and alarms that call the crew. This guide covers the systems on cargo and passenger ships built to SOLAS II-2 and the FSS Code. The offshore fire &amp; gas systems are in ${A('firegas.html', 'Fire & Gas Systems')}.</p>` +
+      `<p>Every SOLAS ship has a fixed fire detection and fire alarm system: detectors and call points around the ship, a control panel on the bridge or in the fire control station, and alarms that call the crew. This guide covers the systems on cargo and passenger ships built to SOLAS II-2 and the FSS Code. The offshore fire &amp; gas systems are in ${A('firegas.html', 'Fire &amp; Gas Systems – Offshore')}.</p>` +
       F1() +
       H('Related pages') + L([
         `General alarm and PA: ${A('gapa.html', 'General Alarm & Public Address')}.`,
-        `Emergency power: ${A('switchboards.html', 'Switchboards (MSB & ESB)')}, ${A('upsguide.html', 'UPS & Batteries')}.`,
+        `Emergency power: ${A('switchboards.html', 'Main &amp; Emergency Switchboards')}, ${A('upsguide.html', 'Battery &amp; UPS Systems')}.`,
         `Earth faults: ${A('earthfault.html', 'Earth Fault Hunting')}.`]) + NOTE
     ],
     ['rules', '📜', 'Rules & where required', () =>

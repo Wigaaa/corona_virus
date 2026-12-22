@@ -74,7 +74,7 @@ return ETO.fig({ id: 'vfs', title: 'Spring-return pneumatic actuator – why it 
         'Valve systems are <b>electro-mechanical</b>: actuator motors, solenoid valves, limit switches, 4–20 mA signals, PLC I/O, UPS / 24 V DC and networks are all ETO responsibilities.',
         'A failed valve can stop ballasting, cargo work or jacking – and in an emergency (flooding, fire, fuel leak) it can be safety-critical.',
         'On DP vessels, remote-controlled valves (e.g. cooling water, fuel) are part of the redundancy concept and appear in the DP FMEA.']) +
-      `<p>Related pages: ${A('signals.html', 'Signals &amp; Loops')}, ${A('pumps.html', 'Pumps guide')}, ${A('indcomms.html', 'Industrial Communications')}.</p>` + NOTE
+      `<p>Related pages: ${A('signals.html', 'Signals &amp; Loops')}, ${A('pumps.html', 'Pumps')}, ${A('indcomms.html', 'Industrial Communications')}.</p>` + NOTE
     ],
     ['types', '🔩', 'Valve types & uses', () =>
       TB(['Valve type', 'Operation', 'Typical marine use', 'Notes'], [

@@ -169,7 +169,7 @@
         'Control circuits: start / stop latch, reversing starter, interlocks, local / remote, emergency stop, undervoltage release.',
         'Motor protection circuit breakers (MPCB); contactor utilisation categories (<b>AC-3 / AC-4</b>), overload relay <b>trip classes</b> and <b>type 1 / type 2 coordination</b> (IEC 60947-4-1).',
         'Maintenance and troubleshooting of starters.']) +
-      `<p>Calculations (FLC, starting current, star-delta, cable size for motors) are on ${A('motor.html', 'Motors calculator')}. Insulation calculations (correction to 40 °C, PI / DAR, IT-system earth faults) are on ${A('insulation.html', 'Earthing &amp; Insulation')}. How to use the tester itself: ${A('instruments.html', 'ETO Instruments (megger)')}. Variable-speed drives: ${A('vfd.html', 'VFDs & Drives')}.</p>` + NOTE
+      `<p>Calculations (FLC, starting current, star-delta, cable size for motors) are on ${A('motor.html', 'Motors')}. Insulation calculations (correction to 40 °C, PI / DAR, IT-system earth faults) are on ${A('insulation.html', 'Earthing &amp; Insulation')}. How to use the tester itself: ${A('instruments.html', 'Test Instruments &amp; How to Use Them')}. Variable-speed drives: ${A('vfd.html', 'VFDs & Drives')}.</p>` + NOTE
     ],
     ['methods', '⚖️', 'Starting methods compared', () =>
       `<p>The table compares the methods <b>qualitatively</b>. Actual starting currents and torques depend on the motor design and the load – take them from the motor data sheet and the starter maker. The star-delta and auto-transformer ratios follow from the circuit (physics), not from a standard.</p>` +
@@ -196,7 +196,7 @@
         'The overload relay is often placed in the motor phase (delta) circuit; it is then set to the <b>phase current</b>, i.e. motor FLC divided by √3 – check the maker’s wiring diagram for where the relay is fitted.',
         '<b>Open transition</b>: the motor is briefly disconnected between star and delta; when it is reconnected a high transient current and torque peak can occur because the motor’s residual voltage is not in phase with the supply.',
         '<b>Closed transition</b>: an extra contactor and resistors keep the motor connected during change-over, reducing the transient – more components, used where the transient is not acceptable.']) +
-      `<p>Star / delta current comparison and motor FLC: ${A('motor.html', 'Motors calculator')}.</p>` + NOTE
+      `<p>Star / delta current comparison and motor FLC: ${A('motor.html', 'Motors')}.</p>` + NOTE
     ],
     ['soft', '📶', 'Soft starters', () =>
       FIG3() + H('Principle') + L([
@@ -295,7 +295,7 @@
       L([
         'Coordination is proven by test for a specific combination of <b>short-circuit protective device (fuse or breaker), contactor and overload relay</b> – use the maker’s coordination tables. Replacing one component with a different make or size can invalidate it.',
         'Type 2 is the usual choice for essential services where quick return to service matters – confirm the requirement with the specification / class.']) +
-      `<p>Motor protection settings and FLC: ${A('motor.html', 'Motors calculator')}.</p>` + NOTE
+      `<p>Motor protection settings and FLC: ${A('motor.html', 'Motors')}.</p>` + NOTE
     ],
     ['eto', '🎓', 'What the ETO should know', () =>
       L([
@@ -308,7 +308,7 @@
         'Type 1 / type 2 coordination – use the maker’s coordination tables when replacing fuses, breakers, contactors or overloads.',
         'Which motors restart automatically after a blackout and the PMS sequential restart order.',
         'Always disconnect soft starters, VFDs and other electronics before a megger test – see ' + A('irtesting.html', 'Insulation Resistance Testing') + '.']) +
-      `<p>See also ${A('motor.html', 'Motors calculator')}, ${A('irtesting.html', 'Insulation Resistance Testing')}, ${A('insulation.html', 'Earthing &amp; Insulation')}, ${A('instruments.html', 'ETO Instruments (megger)')} and ${A('vfd.html', 'VFDs & Drives')}.</p>` + NOTE
+      `<p>See also ${A('motor.html', 'Motors')}, ${A('irtesting.html', 'Insulation Resistance Testing')}, ${A('insulation.html', 'Earthing &amp; Insulation')}, ${A('instruments.html', 'Test Instruments &amp; How to Use Them')} and ${A('vfd.html', 'VFDs & Drives')}.</p>` + NOTE
     ],
     ['maint', '🛠️', 'Maintenance & testing', () =>
       TB(['Interval (common practice – confirm with maker / PMS / class)', 'Task'], [

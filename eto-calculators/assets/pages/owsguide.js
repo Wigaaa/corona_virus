@@ -111,9 +111,9 @@
       `<p>Machinery-space bilge water may only go overboard through approved oil filtering equipment, with less than 15 ppm oil. The 15 ppm bilge alarm watches the effluent and, on larger ships, stops the discharge automatically. It is also one of the most inspected items on board – port State control and prosecutions for by-passing it are common. The ETO looks after the alarm, its sensor, its calibration and the recorder.</p>` +
       F1() +
       H('Related pages') + L([
-        `${A('sewage.html', 'Sewage Treatment')}, ${A('bwms.html', 'Ballast Water Management')}, ${A('pumps.html', 'Pumps')}.`,
-        `Instrument basics: ${A('instruments.html', 'Instruments')}.`,
-        `Surveys and inspections: ${A('survey.html', 'Surveys')}.`]) + NOTE
+        `${A('sewage.html', 'Sewage Treatment Plant')}, ${A('bwms.html', 'Ballast Water Management System')}, ${A('pumps.html', 'Pumps')}.`,
+        `Instrument basics: ${A('instruments.html', 'Test Instruments &amp; How to Use Them')}.`,
+        `Surveys and inspections: ${A('survey.html', 'Surveys, Audits &amp; Class')}.`]) + NOTE
     ],
     ['rules', '📜', 'Rules (MARPOL Annex I)', () =>
       TB(['Rule', 'What it covers (summary – read the text in force)'], [

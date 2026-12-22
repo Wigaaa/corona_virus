@@ -94,7 +94,7 @@
       H('Before you work on anything') + L([`Read ${A('safety.html', 'Electrical Safety & Isolation')} – even 24 V batteries can deliver very large short-circuit currents and burn or start fires.`]) +
       H('In this group') + L([
         `Next: ${A('acbasics.html', 'AC Fundamentals')}, then three-phase, power & power factor, magnetism & machines, electronics, earthing and protection.`,
-        `Tools: ${A('instruments.html', 'Test Instruments')}, ${A('metertricks.html', 'Multimeter & Clamp-Meter Tricks')}, ${A('drawings.html', 'Electrical Drawings & Symbols')}, ${A('glossary.html', 'Glossary')}.`]) + NOTE
+        `Tools: ${A('instruments.html', 'Test Instruments &amp; How to Use Them')}, ${A('metertricks.html', 'Multimeter & Clamp-Meter Tricks')}, ${A('drawings.html', 'Electrical Drawings & Symbols')}, ${A('glossary.html', 'Glossary &amp; Abbreviations')}.`]) + NOTE
     ],
     ['units', '📏', 'Quantities & units', () =>
       L([
@@ -164,7 +164,7 @@
         'KCL at a node, KVL around a loop.',
         'Cable heat is I² × R; voltage drop is I × R of both conductors.',
         'Batteries: series adds voltage, parallel adds capacity.',
-        `Next: ${A('acbasics.html', 'AC Fundamentals')}. Tools: ${A('metertricks.html', 'Multimeter tricks')}.`]) + NOTE
+        `Next: ${A('acbasics.html', 'AC Fundamentals')}. Tools: ${A('metertricks.html', 'Multimeter &amp; Clamp-Meter Tricks')}.`]) + NOTE
     ],
     ['sources', '📚', 'Sources & further reading', () =>
       '<p>Reference pages for the definitions and values used here. Links open in a new tab; pages can move or change.</p>' +

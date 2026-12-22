@@ -201,7 +201,7 @@
         'IGF 15.8.5: gas detection is designed, installed and tested to a recognised standard.']) +
       H('Related guides') + L([
         A('esd.html', 'Emergency Shutdown – ESD') + ' – shutdown levels and executive actions.',
-        A('firegas.html', 'Fire & Gas Systems') + ' – gas detectors, voting and calibration.',
+        A('firegas.html', 'Fire &amp; Gas Systems – Offshore') + ' – gas detectors, voting and calibration.',
         A('hazardous.html', 'Hazardous Areas & Ex Equipment') + ' – Ex equipment around gas pipes.',
         A('mesafety.html', 'Engine Safety & Alarm System') + ' – shutdowns and slowdowns.']) + NOTE
     ],

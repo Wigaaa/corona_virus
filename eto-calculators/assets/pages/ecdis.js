@@ -83,7 +83,7 @@ return ETO.fig({ id: 'ebk', title: 'ECDIS back-up – two independent units', w:
       H('Typical installation') + L([
         'Two ECDIS workstations (master and back-up), each with its own processor, monitor, keyboard / trackball, and sensor interfaces.',
         'Connections to GNSS, gyro, log, AIS, radar (overlay / target data), echo sounder and, often, the autopilot / track control system and the VDR.',
-        'LAN between workstations for route, chart and permit synchronisation – part of the vessel’s OT network, see the ' + A('cyber.html', 'Cyber &amp; OT Security guide') + '.',
+        'LAN between workstations for route, chart and permit synchronisation – part of the vessel’s OT network, see the ' + A('cyber.html', 'Cyber &amp; OT Security') + ' guide.',
         'Power from the ship’s supplies as required by SOLAS / class, commonly via a UPS so that a supply changeover does not stop the system.']) +
       NF1() + H('Key functions') + L([
         'Route planning and route checking against the safety contour and safety depth set by the navigator.',
@@ -146,15 +146,15 @@ return ETO.fig({ id: 'ebk', title: 'ECDIS back-up – two independent units', w:
       H('Outputs') + L([
         'Route / cross-track data to the autopilot or track control system where fitted.',
         'Screen image / data to the VDR, and alerts to the bridge alert management system where fitted.',
-        'Data uses IEC 61162 (NMEA 0183) serial lines or IEC 61162-450 Ethernet – see ' + A('indcomms.html', 'Industrial Communications') + ' and decode captured sentences with ' + A('network.html', 'Network &amp; Serial Calculators') + '.',
+        'Data uses IEC 61162 (NMEA 0183) serial lines or IEC 61162-450 Ethernet – see ' + A('indcomms.html', 'Industrial Communications') + ' and decode captured sentences with ' + A('network.html', 'Networks &amp; Serial Links') + '.',
         'Check the <b>sensor status</b> page after any sensor, GNSS or gyro change, and confirm the position source datum is WGS 84.']) +
       H('Power supply') + L([
         'Supply from main and emergency sources as required by SOLAS / class; UPS fitted as common practice so that a blackout / changeover does not reboot the ECDIS.',
-        'Check UPS battery condition and alarm routing (common practice – confirm with maker / company procedure) – see ' + A('upsguide.html', 'UPS') + '.',
+        'Check UPS battery condition and alarm routing (common practice – confirm with maker / company procedure) – see ' + A('upsguide.html', 'Battery &amp; UPS Systems') + '.',
         'Know where each workstation’s breaker and UPS are, and which unit is on which supply – a back-up on the same supply as the master is not much of a back-up.']) + NOTE
     ],
     ['cyber', '🛡️', 'Cyber hygiene for chart updates', () =>
-      `<p>Chart and permit updates are the most frequent way external data enters the ECDIS, and so one of the main cyber exposure points on the bridge. Cyber risk is managed in the company SMS (ISM Code) using the IMO guidelines on maritime cyber risk management – see the ${A('cyber.html', 'Cyber &amp; OT Security guide')}.</p>` +
+      `<p>Chart and permit updates are the most frequent way external data enters the ECDIS, and so one of the main cyber exposure points on the bridge. Cyber risk is managed in the company SMS (ISM Code) using the IMO guidelines on maritime cyber risk management – see the ${A('cyber.html', 'Cyber &amp; OT Security')} guide.</p>` +
       H('Good practice (common practice – confirm with company procedure)') + L([
         'Use <b>dedicated USB media</b> for chart / permit transfer only; scan them on a designated, updated computer before inserting in the ECDIS.',
         'Never use the ECDIS for e-mail, web browsing or personal media, and never charge phones from its USB ports.',
@@ -170,7 +170,7 @@ return ETO.fig({ id: 'ebk', title: 'ECDIS back-up – two independent units', w:
         'The user permit, permit files, SA certificate, update loading and chart status checks.',
         'Software and presentation library versions on each unit, and the maker’s latest bulletins.',
         'The bridge interface diagram: which GNSS, gyro, log, AIS and radar feed each ECDIS and what the ECDIS outputs to autopilot and VDR.',
-        'The basics of IEC 61162 / NMEA 0183 sentences and how to listen to a line – see ' + A('network.html', 'Network &amp; Serial Calculators') + '.',
+        'The basics of IEC 61162 / NMEA 0183 sentences and how to listen to a line – see ' + A('network.html', 'Networks &amp; Serial Links') + '.',
         'Power supplies and UPS for each workstation.',
         'Cyber hygiene for media and remote access – see ' + A('cyber.html', 'Cyber &amp; OT Security') + '.',
         'What you may do yourself and what is maker-only (installation / configuration menus, software updates) – and to record every change.']) + NOTE

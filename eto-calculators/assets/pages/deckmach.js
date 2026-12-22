@@ -83,7 +83,7 @@ return ETO.fig({ id: 'dhp', title: 'Hydraulic power unit – circuit and stored 
       H('Key ideas') + L([
         'Deck machinery stores large amounts of energy (line tension, suspended anchor and chain, pressurised hydraulics) – isolate and release stored energy before work.',
         'Winch brakes are designed to render (slip) before the line breaks – OCIMF MEG4.']) +
-      `<p>Related pages: ${A('steering.html', 'Steering Gear guide')}, ${A('valves.html', 'Remote Control Valves guide')}, ${A('pumps.html', 'Pumps guide')}, ${A('craneguide.html', 'Cranes guide')} and ${A('motor.html', 'Motors')}.</p>` + NOTE
+      `<p>Related pages: ${A('steering.html', 'Steering Gear')}, ${A('valves.html', 'Remote Control Valve Systems')}, ${A('pumps.html', 'Pumps')}, ${A('craneguide.html', 'Cranes')} and ${A('motor.html', 'Motors')}.</p>` + NOTE
     ],
     ['deck', '🪢', 'Winches, windlass & mooring winches', () =>
       H('Drives') + TB(['Drive', 'How it works', 'Points for the ETO'], [
@@ -95,7 +95,7 @@ return ETO.fig({ id: 'dhp', title: 'Hydraulic power unit – circuit and stored 
         '<b>Windlass</b>: gypsy (cable lifter) for the anchor chain with band brake and declutching; often combined with warping ends or mooring drums.',
         '<b>Mooring winch</b>: storage or split drum for the line, drum brake (band or disc), clutch, warping head.',
         '<b>Capstan</b>: vertical-axis warping head for lines.',
-        'Cranes use similar drives and brakes – see the ' + A('craneguide.html', 'Cranes guide') + '.']) +
+        'Cranes use similar drives and brakes – see the ' + A('craneguide.html', 'Cranes') + ' guide.']) +
       H('Control stands & emergency stop') + L([
         'Local control stands with spring-return levers or joysticks (dead-man principle), speed / direction selection, brake and clutch indications.',
         '<b>Emergency stop</b> at each control position – test it regularly and confirm what it actually does (stops pump / motor, applies brake) per the maker’s description.',
@@ -137,7 +137,7 @@ return ETO.fig({ id: 'dhp', title: 'Hydraulic power unit – circuit and stored 
         ['Servo valve', 'High-accuracy flow control in closed loop', 'Torque motor with low current input; needs very clean oil'],
         ['Relief valve', 'Limits maximum system pressure', 'Usually mechanical; some are pilot-operated with solenoid unloading'],
         ['Check / counterbalance valves', 'Hold loads and prevent free fall', 'Mechanical; affect how the system behaves on loss of power']]) +
-      `<p>Valve actuation and remote valve control systems: see ${A('valves.html', 'Remote Control Valves guide')}.</p>` +
+      `<p>Valve actuation and remote valve control systems: see ${A('valves.html', 'Remote Control Valve Systems')}.</p>` +
       H('Sensors and electrical interfaces') + L([
         '<b>Pressure</b> switches and transmitters (often 4–20 mA), <b>level</b> switches, <b>temperature</b> sensors, filter <b>differential pressure</b> switches, position feedback (rudder, cylinder, valve spool).',
         '<b>4–20 mA</b> feedback: a reading at or near 0 mA usually means an open loop (broken wire, failed transmitter), not zero pressure – check the loop before trusting the value.',

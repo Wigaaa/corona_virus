@@ -58,9 +58,9 @@
         ['Batteries / hybrid', 'Spinning reserve and peak shaving with fewer generators running', 'Battery health, PMS integration'],
         ['Solar PV', 'Modules supply part of the electrical load in daylight; average output is far below the rated power', `See ${A('solarpv.html', 'Solar PV on Ships &amp; Offshore')}`],
         ['LED lighting and controls', 'Lower load and less heat in the HVAC', `See ${A('lightingguide.html', 'Lighting Systems')}`],
-        ['HVAC and refrigeration', 'Compressors and fans are large continuous loads', `Set points, drives, condenser cleaning – see ${A('chiller.html', 'Chillers')}`],
+        ['HVAC and refrigeration', 'Compressors and fans are large continuous loads', `Set points, drives, condenser cleaning – see ${A('chiller.html', 'Chiller &amp; Refrigeration Plant')}`],
         ['Switch off what is not needed', 'Standby pumps, deck lighting, galley and laundry equipment', 'Clear labelling and routines']]) +
-      `<p>The ${A('vfd.html', 'VFD calculator')} has the affinity laws; the next section estimates fuel and CO2 savings.</p>` + NOTE
+      `<p>The ${A('vfd.html', 'VFDs &amp; Drives')} page has the affinity laws; the next section estimates fuel and CO2 savings.</p>` + NOTE
     ]
   ];
   const CF = [[3.206, 'MGO / MDO (3.206)'], [3.151, 'LFO (3.151)'], [3.114, 'HFO (3.114)'], [2.750, 'LNG (2.750)']];

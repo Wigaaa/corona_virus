@@ -91,7 +91,7 @@
       L([
         'Whistle: any sound signalling appliance that can produce the prescribed blasts and meets COLREG Annex III. Short blast about 1 s; prolonged blast 4 to 6 s (Rule 32).',
         'A vessel of 12 m or more carries a whistle and a bell; 100 m or more also a gong whose tone cannot be confused with the bell (Rule 33 as published in the UK 1989 text).',
-        'Related: ' + A('navlights.html', 'Navigation Lights') + ' (the manoeuvring light is linked to whistle signals), ' + A('bridgewin.html', 'Bridge Windows, Wipers &amp; Clear-View Screens') + ' (sound reception system), ' + A('aircomp.html', 'Air Compressors') + '.']) + NOTE
+        'Related: ' + A('navlights.html', 'Navigation Lights') + ' (the manoeuvring light is linked to whistle signals), ' + A('bridgewin.html', 'Bridge Windows, Wipers &amp; Clear-View Screens') + ' (sound reception system), ' + A('aircomp.html', 'Air Compressors &amp; Air System') + '.']) + NOTE
     ],
     ['annex3', '📏', 'COLREG Annex III – whistles', () =>
       TB(['Ship length', 'Fundamental frequency', '1/3-octave level at 1 m', 'Audibility range (for information)'], [
@@ -148,7 +148,7 @@
     ['supply', '🔌', 'Power supply & emergency source', () =>
       L([
         'Normal supply from the bridge distribution – check the drawings for panel and breaker.',
-        'SOLAS lists the whistle among the services the emergency source must supply – see ' + A('solasel.html', 'SOLAS Electrical Requirements') + ' for the periods.',
+        'SOLAS lists the whistle among the services the emergency source must supply – see ' + A('solasel.html', 'SOLAS Electrical Rules') + ' for the periods.',
         'MODUs: the emergency source supplies the navigation lights, other lights and sound signals required by COLREG for 18 h (MODU Code 5.4.6.2).',
         'Emergency switchboard: ' + A('switchboards.html', 'Main &amp; Emergency Switchboards') + '.']) + NOTE
     ],
@@ -180,7 +180,7 @@
         ['Air line', 'Drained; reducing valve setting'],
         ['Emergency supply', 'Whistle works on the emergency source'],
         ['Bell / gong', 'Striker (if power-driven) and manual operation']]) +
-      L(['Planned maintenance: ' + A('maintenance.html', 'Maintenance Planner') + '.']) + NOTE
+      L(['Planned maintenance: ' + A('maintenance.html', 'Preventive Maintenance &amp; Spares') + '.']) + NOTE
     ],
     ['trouble', '🔧', 'Troubleshooting', () =>
       TB(['Symptom', 'Likely causes', 'Check'], [

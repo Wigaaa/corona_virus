@@ -114,7 +114,7 @@
         '<b>Capacitor kvar needed</b>: Q<sub>C</sub> = P × (tan φ<sub>1</sub> − tan φ<sub>2</sub>). Example: 400 kW from PF 0.80 (tan φ = 0.75) to PF 0.95 (tan φ ≈ 0.329) → 400 × 0.421 ≈ 168 kvar.',
         '<b>Resonance</b> – capacitors and the supply inductance form a resonant circuit. If it is tuned near a harmonic, currents and voltages rise and capacitors can fail. With drives on the network, use detuned (reactor) banks or harmonic filters, as designed.',
         '<b>Over-correction</b> – too much capacitance makes the PF leading; generators have only limited leading capability (see the capability chart below).',
-        '<b>Safety</b> – capacitors store charge after switch-off. Allow the maker’s discharge time and prove dead before touching. See ' + A('safety.html', 'Electrical Safety') + '.']) +
+        '<b>Safety</b> – capacitors store charge after switch-off. Allow the maker’s discharge time and prove dead before touching. See ' + A('safety.html', 'Electrical Safety &amp; Isolation') + '.']) +
       CALC('powerfactor.html', 'Power Factor') + NOTE
     ],
     ['onboard', '🚢', 'Power on board', () =>
@@ -122,8 +122,8 @@
       L([
         '<b>Generator ratings</b> – marine generators are rated in kVA at a stated PF, commonly 0.8 (some makers also give 0.9). 1000 kVA at PF 0.8 = 800 kW. Read the nameplate.',
         '<b>Two limits</b> – the engine limits kW; the generator windings limit current (kVA). At low PF the current limit is reached before the engine is fully loaded.',
-        '<b>Load sharing</b> – in parallel, the governors share the kW and the AVRs share the kvar. Unequal kvar sharing shows as different amps and different PF readings on generators with the same kW. See ' + A('dieselgen.html', 'Diesel Generators') + ' and ' + A('pmsguide.html', 'PMS') + '.',
-        '<b>Switchboard meters</b> – compare kW, A and PF on each generator panel: equal kW with unequal amps points to kvar sharing (AVR / droop settings). See ' + A('switchboards.html', 'Switchboards') + '.',
+        '<b>Load sharing</b> – in parallel, the governors share the kW and the AVRs share the kvar. Unequal kvar sharing shows as different amps and different PF readings on generators with the same kW. See ' + A('dieselgen.html', 'Diesel Generators') + ' and ' + A('pmsguide.html', 'Power Management System') + '.',
+        '<b>Switchboard meters</b> – compare kW, A and PF on each generator panel: equal kW with unequal amps points to kvar sharing (AVR / droop settings). See ' + A('switchboards.html', 'Main &amp; Emergency Switchboards') + '.',
         '<b>PMS</b> starts standby generators on kW load, and on many systems on current too – check your system’s settings.']) +
       CALC('generator.html', 'Generators') + NOTE
     ],

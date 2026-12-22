@@ -161,7 +161,7 @@ return ETO.fig({ id: 'esi', title: 'Echo history – what false echoes look like
         'Never ignore a sudden change in depth reading near the coast – treat it as real until proved false.']) + NOTE
     ],
     ['deps', '🕸️', 'Interfaces & dependencies', () =>
-      `<p>Depth is sent mainly as <b>IEC 61162-1</b> (NMEA 0183) serial sentences – talker ID <b>SD</b> (sounder, depth) – and on newer bridges over Ethernet (<b>IEC 61162-450</b>). Wiring, RS-422 and network detail are in ${A('indcomms.html', 'Industrial Communications')}; decode a sentence with the ${A('network.html', 'Network &amp; Serial Calculators')} (NMEA decoder).</p>` +
+      `<p>Depth is sent mainly as <b>IEC 61162-1</b> (NMEA 0183) serial sentences – talker ID <b>SD</b> (sounder, depth) – and on newer bridges over Ethernet (<b>IEC 61162-450</b>). Wiring, RS-422 and network detail are in ${A('indcomms.html', 'Industrial Communications')}; decode a sentence with the ${A('network.html', 'Networks &amp; Serial Links')} page (NMEA decoder).</p>` +
       H('Outputs') + TB(['Output', 'Notes'], [
         ['DPT', 'Depth below transducer plus offset (and on newer versions the range scale in use)'],
         ['DBT / DBK / DBS', 'Depth below transducer / keel / surface (older sentences)'],
@@ -173,7 +173,7 @@ return ETO.fig({ id: 'esi', title: 'Echo history – what false echoes look like
         ['Bridge alert management', 'Shallow-depth alarm'],
         ['DP / autopilot (some systems)', 'Depth shown for information (per maker)']]) +
       H('Power supply') + L([
-        'Normally fed from the bridge navigation distribution panel (main and emergency); some installations have UPS back-up – see ' + A('upsguide.html', 'Battery &amp; UPS') + '.',
+        'Normally fed from the bridge navigation distribution panel (main and emergency); some installations have UPS back-up – see ' + A('upsguide.html', 'Battery &amp; UPS Systems') + '.',
         'As a SOLAS V/19 navigational aid it must be supplied by the emergency source (SOLAS II-1 Reg. 43 – 18 hours cargo ships; Reg. 42 – 36 hours passenger ships).',
         'The transceiver may have its own supply near the transducer – know both breakers.']) + NOTE
     ],
@@ -183,7 +183,7 @@ return ETO.fig({ id: 'esi', title: 'Echo history – what false echoes look like
         'The offset set for each displayed reference, and which reference the bridge expects (normally depth below keel).',
         'How the shallow-depth alarm is set and where the alert goes (local, BAM, VDR).',
         'Frequency, gain and range settings, and how to recognise false echoes and interference.',
-        'Output sentences, baud rate and distribution – and how to check them read-only with a serial listener and the ' + A('network.html', 'NMEA decoder') + '.',
+        'Output sentences, baud rate and distribution – and how to check them read-only with a serial listener and the ' + A('network.html', 'Networks &amp; Serial Links') + ' page.',
         'Power supply, emergency supply and breakers.',
         'What must be done at dry-docking: transducer inspection, no paint on the face, tank refilling, offset check.',
         'That the officers are the users: agree every change, test or isolation with the OOW / Master and record it.']) + NOTE

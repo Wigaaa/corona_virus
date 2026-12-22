@@ -98,7 +98,7 @@
         ['Protection', 'Breaker trip units (electronic / thermal-magnetic) + generator protection relay', 'Numerical multifunction relays fed from CTs / VTs, differential protection'],
         ['Short-circuit level', 'High currents (tens of kA)', 'Lower current for the same power, but higher energy and arc risk'],
         ['Access', 'Authorised engineers', 'Authorised HV persons only, permit-to-work and switching programme']]) +
-      `<p>Related pages: ${A('protection.html', 'Short-circuit &amp; Protection')}, ${A('insulation.html', 'Earthing &amp; Insulation')}, ${A('dieselgen.html', 'Diesel Generators guide')}, ${A('safety.html', 'Electrical Safety &amp; Isolation')}.</p>` + NOTE
+      `<p>Related pages: ${A('protection.html', 'Short-circuit &amp; Protection')}, ${A('insulation.html', 'Earthing &amp; Insulation')}, ${A('dieselgen.html', 'Diesel Generators')}, ${A('safety.html', 'Electrical Safety &amp; Isolation')}.</p>` + NOTE
     ],
     ['msb', '🏗️', 'MSB structure & components', () =>
       TB(['Section / component', 'Function', 'ETO notes (typical)'], [

@@ -207,13 +207,13 @@ return ETO.fig({ id: 'rtt', title: 'Target tracking – true and relative vector
         ['Alerts', 'Bridge alert management system where fitted'],
         ['Radar image / overlay', 'ECDIS where the radar overlay function is fitted']]) +
       L([
-        'Data is exchanged as IEC 61162 (NMEA 0183) sentences over serial lines or IEC 61162-450 Ethernet on newer bridges – see ' + A('indcomms.html', 'Industrial Communications') + ' and decode captured sentences with the ' + A('network.html', 'Network &amp; Serial Calculators') + '.',
+        'Data is exchanged as IEC 61162 (NMEA 0183) sentences over serial lines or IEC 61162-450 Ethernet on newer bridges – see ' + A('indcomms.html', 'Industrial Communications') + ' and decode captured sentences with the ' + A('network.html', 'Networks &amp; Serial Links') + ' page.',
         'Heading must be high-rate and low-latency for stable tracking – confirm the gyro output used is the one the radar maker specified (sentence type and update rate).',
         'Check the <b>sensor source and status</b> page on the radar after any sensor or interswitch change.']) +
       H('Power supply') + L([
         'Fed from the main switchboard via the navigation distribution as designed; SOLAS Chapter II-1 requires the emergency source of electrical power to supply the navigational aids required by SOLAS V/19 (with allowances by the Administration) – check which radar units are on the emergency board on your ship.',
         'Turning unit motor and transceiver may have separate supplies and breakers – know where they are before working aloft.',
-        'See ' + A('switchboards.html', 'MSB &amp; ESB') + ' and ' + A('upsguide.html', 'UPS') + ' for the supply side.']) + NOTE
+        'See ' + A('switchboards.html', 'Main &amp; Emergency Switchboards') + ' and ' + A('upsguide.html', 'Battery &amp; UPS Systems') + ' for the supply side.']) + NOTE
     ],
     ['eto', '🎓', 'What the ETO should know', () =>
       L([
@@ -222,10 +222,10 @@ return ETO.fig({ id: 'rtt', title: 'Target tracking – true and relative vector
         'How to read <b>TX hours</b> and run the <b>performance monitor</b>, and the reference value for each radar.',
         'How to make a radar <b>safe for work aloft</b>: transmit off, scanner safety switch, isolation and tag, permit for working aloft, RF hazard distance from the manual.',
         'The bridge interface diagram: which gyro, log, GNSS and AIS feed each radar, and via which distribution units – see ' + A('gyro.html', 'Gyrocompass &amp; Heading Systems') + ' and ' + A('gnss.html', 'GNSS Receivers') + '.',
-        'The basics of IEC 61162 / NMEA 0183 sentences and how to listen to a line with a serial adapter – see ' + A('network.html', 'Network &amp; Serial Calculators') + '.',
+        'The basics of IEC 61162 / NMEA 0183 sentences and how to listen to a line with a serial adapter – see ' + A('network.html', 'Networks &amp; Serial Links') + '.',
         'Power supplies for each radar unit, including emergency supply routing.',
         'What you may do yourself and what is maker-only (installation menus, heading-line and CCRP / offset settings, software updates) – and to record every change.',
-        'That radar SARTs respond only to X-band – relevant for ' + A('gmdss.html', 'GMDSS') + ' and SAR drills.']) + NOTE
+        'That radar SARTs respond only to X-band – relevant for ' + A('gmdss.html', 'GMDSS &amp; Radio Equipment') + ' and SAR drills.']) + NOTE
     ],
     ['maint', '🛠️', 'Maintenance & testing', () =>
       TB(['Interval', 'Task'], [

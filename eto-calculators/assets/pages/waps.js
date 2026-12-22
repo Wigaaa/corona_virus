@@ -195,14 +195,14 @@
     ['onboard', '🧰', 'On board: checks & faults', () =>
       H('Routine checks') + L([
         'Bridge panel and alarm list each watch: mode, status, active alarms.',
-        'Compare the WAPS wind reading with the ship’s anemometer – see the ' + A('anemometer.html', 'Anemometer') + ' guide.',
+        'Compare the WAPS wind reading with the ship’s anemometer – see the ' + A('anemometer.html', 'Anemometer &amp; Wind Sensors') + ' guide.',
         'Drive and fan cabinets: temperatures, cooling fans, filters, any drive fault log.',
         'Tilting or folding systems: test before the port or bridge where reduced air draft is needed.']) + GP +
       H('Before working on or inside a sail') + L([
         'The rotor or wing must be stopped and secured as the maker says before any work – a sail is a large moving machine in the wind.',
         'Isolate and lock the drive / fan / actuation supply at the switchboard and prove dead; wait for drive DC-link discharge time on the label.',
         'Work aloft needs the ship’s permit to work, fall protection and the weather limits in the maker’s manual.',
-        'On tankers and gas carriers check the hazardous-area zone and the equipment’s Ex marking – see ' + A('hazardous.html', 'Hazardous Areas') + '.']) + GP +
+        'On tankers and gas carriers check the hazardous-area zone and the equipment’s Ex marking – see ' + A('hazardous.html', 'Hazardous Areas &amp; Ex Equipment') + '.']) + GP +
       TB(['Symptom', 'Likely causes', 'First checks'], [
         ['Sail will not start or select automatic', 'Feeder tripped, drive fault, wind-sensor fault, wind outside limits', 'Breaker, drive fault code, wind reading, alarm list'],
         ['Rotor or fan trips on start', 'Drive overcurrent, motor insulation, cable damage', 'Drive log, insulation test with drive isolated, cable inspection'],

@@ -71,7 +71,7 @@ return ETO.fig({ id: 'ans', title: 'Wind sensors on the mast – siting and supp
       H('Carriage') + L([
         'SOLAS Chapter V Regulation 19 does not list a wind sensor among the carriage requirements; an anemometer is nevertheless fitted on most ships and may be required by class (e.g. DP notations), by helideck standards, or by the owner – check the ship’s documents.',
         'Where a suitable wind sensor is fitted, the VDR performance standard requires wind speed and direction to be recorded (IMO Resolution MSC.333(90)).']) +
-      `<p>Related guides: ${A('gyro.html', 'Gyrocompass &amp; Heading Systems')}, ${A('speedlog.html', 'Speed Log')}, ${A('gnss.html', 'GNSS Receivers')}, ${A('vdr.html', 'VDR / S-VDR')}, ${A('dpsystem.html', 'DP System')}.</p>` + NOTE
+      `<p>Related guides: ${A('gyro.html', 'Gyrocompass &amp; Heading Systems')}, ${A('speedlog.html', 'Speed Log')}, ${A('gnss.html', 'GNSS Receivers')}, ${A('vdr.html', 'VDR / S-VDR')}, ${A('dpsystem.html', 'Dynamic Positioning – DP')}.</p>` + NOTE
     ],
     ['sensors', '🌀', 'Cup / vane & ultrasonic', () =>
       H('Mechanical: cups and vane') + L([
@@ -120,7 +120,7 @@ return ETO.fig({ id: 'ans', title: 'Wind sensors on the mast – siting and supp
         'Lightning and surge protection per maker; bond the mounting as specified.']) + NOTE
     ],
     ['deps', '🕸️', 'Interfaces, users & power', () =>
-      `<p>Wind data is sent mainly as <b>IEC 61162-1</b> (NMEA 0183) serial sentences – talker ID <b>WI</b> (weather instruments), sentences MWV and MWD – and on newer bridges over Ethernet (<b>IEC 61162-450</b>). Wiring, RS-422 / RS-485 and network detail are in ${A('indcomms.html', 'Industrial Communications')}; decode a sentence with the ${A('network.html', 'Network &amp; Serial Calculators')} (NMEA decoder).</p>` +
+      `<p>Wind data is sent mainly as <b>IEC 61162-1</b> (NMEA 0183) serial sentences – talker ID <b>WI</b> (weather instruments), sentences MWV and MWD – and on newer bridges over Ethernet (<b>IEC 61162-450</b>). Wiring, RS-422 / RS-485 and network detail are in ${A('indcomms.html', 'Industrial Communications')}; decode a sentence with the ${A('network.html', 'Networks &amp; Serial Links')} page (NMEA decoder).</p>` +
       H('Inputs and outputs') + TB(['Direction', 'Data'], [
         ['In', 'Heading (gyro / heading system), speed (log or GNSS), sometimes COG from GNSS'],
         ['Out', 'Apparent and true wind speed and direction (MWV, MWD), sensor status / alarms']]) +
@@ -132,7 +132,7 @@ return ETO.fig({ id: 'ans', title: 'Wind sensors on the mast – siting and supp
         ['VDR', 'Wind speed and direction recorded where a suitable sensor is fitted (MSC.333(90))'],
         ['Weather routing / reports', 'Observed wind for voyage reports and weather observations']]) +
       L([
-        'DP sensor redundancy and wind feed-forward are covered in the ' + A('dpsystem.html', 'DP System') + ' guide; a wind sensor giving false readings can cause a DP position excursion – DP systems normally compare and reject faulty sensors.',
+        'DP sensor redundancy and wind feed-forward are covered in the ' + A('dpsystem.html', 'Dynamic Positioning – DP') + ' guide; a wind sensor giving false readings can cause a DP position excursion – DP systems normally compare and reject faulty sensors.',
         'Crane wind limits are given in the crane maker’s manual and the company lifting procedure.',
         'VDR recording: see ' + A('vdr.html', 'VDR / S-VDR') + '.']) +
       H('Power supply') + L([

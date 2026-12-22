@@ -94,7 +94,7 @@ return ETO.fig({ id: 'aps', title: 'Steering modes – who commands the rudder',
         ['Rudder feedback unit', 'Rudder angle transmitter on the tiller / rudder stock giving the actual rudder angle back to the autopilot'],
         ['Mode / changeover switch', 'Selects autopilot, hand (follow-up), non-follow-up or other modes on the steering console']]) +
       H('Related guides') +
-      `<p>Heading comes from the ${A('gyro.html', 'Gyrocompass &amp; Heading Systems')}, speed from the ${A('speedlog.html', 'Speed Log')} or ${A('gnss.html', 'GNSS Receivers')}, and in track control the route from the ${A('ecdis.html', 'ECDIS')}. The steering gear, its power units and SOLAS II-1 requirements are in the ${A('steering.html', 'Steering Gear guide')}. The BNWAS is often switched to automatic mode by the autopilot – see ${A('bnwas.html', 'BNWAS')}.</p>` + NOTE
+      `<p>Heading comes from the ${A('gyro.html', 'Gyrocompass &amp; Heading Systems')}, speed from the ${A('speedlog.html', 'Speed Log')} or ${A('gnss.html', 'GNSS Receivers')}, and in track control the route from the ${A('ecdis.html', 'ECDIS')}. The steering gear, its power units and SOLAS II-1 requirements are in the ${A('steering.html', 'Steering Gear')} guide. The BNWAS is often switched to automatic mode by the autopilot – see ${A('bnwas.html', 'BNWAS – Bridge Watch Alarm')}.</p>` + NOTE
     ],
     ['hcs', '🧭', 'Heading control', () =>
       `<p>In <b>heading control</b> the officer sets a heading; the autopilot compares it with the actual heading from the gyro / THD and moves the rudder to remove the error. Course changes are made by the officer on the autopilot panel.</p>` +
@@ -135,7 +135,7 @@ return ETO.fig({ id: 'aps', title: 'Steering modes – who commands the rudder',
         'Re-test the ECDIS–autopilot interface after any ECDIS or autopilot software update.']) + NOTE
     ],
     ['steering', '🔁', 'Steering interface & changeover', () =>
-      `<p>The autopilot is one of several steering control modes selected on the bridge steering console. The steering gear itself, its power units and SOLAS II-1 requirements are in the ${A('steering.html', 'Steering Gear guide')}.</p>` +
+      `<p>The autopilot is one of several steering control modes selected on the bridge steering console. The steering gear itself, its power units and SOLAS II-1 requirements are in the ${A('steering.html', 'Steering Gear')} guide.</p>` +
       NF3() + H('Steering modes (generic)') + TB(['Mode', 'How the rudder is commanded'], [
         ['Autopilot (heading / track)', 'Autopilot computes the rudder order from heading / track error and drives the steering gear via follow-up control'],
         ['Hand (follow-up, FU)', 'Helmsman sets a rudder angle with the wheel or tiller; the system moves the rudder to that angle using rudder feedback'],
@@ -148,7 +148,7 @@ return ETO.fig({ id: 'aps', title: 'Steering modes – who commands the rudder',
         'The <b>manual steering shall be tested</b> after prolonged use of heading and/or track control systems, and before entering areas where navigation demands special caution.']) +
       H('SOLAS V/25 and V/26') + L([
         '<b>V/25</b>: in areas where navigation demands special caution, ships shall have more than one steering gear power unit in operation when such units are capable of simultaneous operation.',
-        '<b>V/26</b>: steering gear checks and tests within 12 hours before departure, and emergency steering drills at least once every three months – details in the ' + A('steering.html', 'Steering Gear guide') + '.',
+        '<b>V/26</b>: steering gear checks and tests within 12 hours before departure, and emergency steering drills at least once every three months – details in the ' + A('steering.html', 'Steering Gear') + ' guide.',
         'SOLAS V/26 also requires simple operating instructions with a block diagram of the changeover procedures to be displayed on the bridge and in the steering gear compartment.']) +
       H('What the ETO looks at in the interface') + L([
         'Mode selector switch contacts and relays – a worn contact can leave the autopilot “in command” but with no rudder output, or block NFU.',
@@ -167,13 +167,13 @@ return ETO.fig({ id: 'aps', title: 'Steering modes – who commands the rudder',
         ['In / out – rudder', 'RSA (rudder sensor angle), ROR (rudder order status), or analogue / solenoid signals', 'Rudder feedback unit, steering gear control, VDR'],
         ['Out – alerts', 'Alert sentences or dry contacts', 'Bridge alarm panel / bridge alert management']]) +
       L([
-        'Sentence structure, baud rates and IEC 61162-1 / -450 are covered in ' + A('indcomms.html', 'Industrial Communications') + '; decode captured sentences (HDT, THS, ROT, RSA, VBW …) with the NMEA decoder in ' + A('network.html', 'Network &amp; Serial Calculators') + '.',
+        'Sentence structure, baud rates and IEC 61162-1 / -450 are covered in ' + A('indcomms.html', 'Industrial Communications') + '; decode captured sentences (HDT, THS, ROT, RSA, VBW …) with the NMEA decoder in ' + A('network.html', 'Networks &amp; Serial Links') + '.',
         'Heading must be high-rate and low-latency – confirm the gyro output used is the one the autopilot maker specified – see ' + A('gyro.html', 'Gyrocompass &amp; Heading Systems') + '.',
         'Alerts are presented on the bridge alarm panel or the ' + A('bam.html', 'Bridge Alert Management') + ' system where fitted.',
         'The VDR records rudder order and response and the autopilot status – see ' + A('vdr.html', 'VDR / S-VDR') + '.',
-        'The BNWAS in automatic mode is activated by the “heading / track control engaged” signal – see ' + A('bnwas.html', 'BNWAS') + '.']) +
+        'The BNWAS in automatic mode is activated by the “heading / track control engaged” signal – see ' + A('bnwas.html', 'BNWAS – Bridge Watch Alarm') + '.']) +
       H('Power supply') + L([
-        'The autopilot and the steering control systems have their own supplies with failure alarms on the bridge; SOLAS II-1/29 sets the supply arrangements for the bridge steering control systems – see the ' + A('steering.html', 'Steering Gear guide') + '.',
+        'The autopilot and the steering control systems have their own supplies with failure alarms on the bridge; SOLAS II-1/29 sets the supply arrangements for the bridge steering control systems – see the ' + A('steering.html', 'Steering Gear') + ' guide.',
         'Where the autopilot is fed from a UPS or from the steering control supply, follow the approved drawings; a supply failure must alarm and must not prevent manual steering.',
         'Know which emergency-source circuits feed the steering control and the autopilot (emergency load list / drawings).']) + NOTE
     ],
@@ -237,7 +237,7 @@ return ETO.fig({ id: 'aps', title: 'Steering modes – who commands the rudder',
         ['IMO performance standards for track control systems', 'Track control functions and alarms'],
         ['ISO 11674 – Ships and marine technology: Heading control systems', 'Test standard for heading control systems'],
         ['IEC 62065 – Maritime navigation and radiocommunication equipment and systems: Track control systems', 'Test standard for track control systems']]) +
-      `<p>Also referred to in the text: IEC 61162 series (NMEA 0183 / IEC 61162-450 – HDT, THS, ROT, HTC, HTD, RSA, ROR sentences), and the ${A('steering.html', 'Steering Gear guide')} for SOLAS II-1/29–30. Class rules and the makers’ manuals give the actual values for each vessel.</p>` + NOTE
+      `<p>Also referred to in the text: IEC 61162 series (NMEA 0183 / IEC 61162-450 – HDT, THS, ROT, HTC, HTD, RSA, ROR sentences), and the ${A('steering.html', 'Steering Gear')} guide for SOLAS II-1/29–30. Class rules and the makers’ manuals give the actual values for each vessel.</p>` + NOTE
     ]
   ];
   ETO.page({

@@ -106,7 +106,7 @@
     ['overview', '🔩', 'Overview', () =>
       `<p>Three-phase cage induction motors drive most of the ship: pumps, fans, compressors, separators, winches, thrusters. They are robust, but bearings, insulation and cooling decide how long they last – and inverter-fed motors add bearing-current problems.</p>` +
       H('Related pages') + L([
-        `Calculations – full-load and starting current, slip, torque, overload settings, thermal capacity: ${A('motor.html', 'Motor Calculations')}.`,
+        `Calculations – full-load and starting current, slip, torque, overload settings, thermal capacity: ${A('motor.html', 'Motors')}.`,
         `Starters: ${A('starters.html', 'Motor Starters')}; the insulation test method (IEEE 43, PI, trending): ${A('irtesting.html', 'Insulation Resistance Testing')}.`,
         `Drives: ${A('vfd.html', 'VFDs & Drives')}. Vibration and thermography: ${A('condition.html', 'Thermography & Condition Monitoring')}.`]) + NOTE
     ],
@@ -142,7 +142,7 @@
         'Star-delta starting needs a motor rated for delta at the line voltage, with all six ends brought to the starter.',
         'Direction of rotation: swap any two supply leads. Check rotation uncoupled after any reconnection.',
         'Tighten links and lugs to the maker’s torque; check the gasket and gland after closing – the IP rating depends on them.',
-        `More on star-delta starting and its circuit: ${A('starters.html', 'Motor Starters')} and the star-delta drawing on ${A('motor.html', 'Motor Calculations')}.`]) + NOTE
+        `More on star-delta starting and its circuit: ${A('starters.html', 'Motor Starters')} and the star-delta drawing on ${A('motor.html', 'Motors')}.`]) + NOTE
     ],
     ['bearings', '🛞', 'Bearings & lubrication', () =>
       H('Greasing') + L([

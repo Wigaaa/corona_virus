@@ -84,7 +84,7 @@ return ETO.fig({ id: 'nls', title: 'Signal lights – vertical all-round lights 
         ['Minimum visibility ranges', 'COLREG Rule 22'],
         ['Positioning, sectors, colour and intensity', 'COLREG Annex I'],
         ['Panel, supplies, changeover and alarms', 'Class rules and the flag Administration']]) +
-      `<p>Helideck and obstruction lights on offshore units are covered in the ${A('lightingguide.html', 'Lighting Systems guide (helideck &amp; obstruction lights)')}.</p>` + NOTE
+      `<p>Helideck and obstruction lights on offshore units are covered in the ${A('lightingguide.html', 'Lighting Systems')} guide.</p>` + NOTE
     ],
     ['colreg', '📐', 'COLREG Rules 21/22 & Annex I', () =>
       H('Main COLREG lights (Rule 21 arcs, Rule 22 ranges for vessels of 50 m or more)') + TB(['Light', 'Colour / arc (COLREG Rule 21)', 'Minimum visibility, vessel ≥ 50 m (Rule 22)'], [
@@ -113,7 +113,7 @@ return ETO.fig({ id: 'nls', title: 'Signal lights – vertical all-round lights 
         'Double lanterns are selected primary / spare from the panel – see the lanterns tab.']) +
       NF2() + H('Two supplies and changeover') + L([
         'Typically <b>two independent supplies</b>: one from the MSB and one from the ESB (or main + emergency), with automatic or manual changeover – class rules govern.',
-        'Navigation lights are among the services the emergency source of power must supply (SOLAS Chapter II-1 emergency source requirements) – see the ' + A('switchboards.html', 'Main &amp; Emergency Switchboards guide') + '.',
+        'Navigation lights are among the services the emergency source of power must supply (SOLAS Chapter II-1 emergency source requirements) – see the ' + A('switchboards.html', 'Main &amp; Emergency Switchboards') + ' guide.',
         'Test the changeover periodically: with the main supply off, all lights must stay lit or be restored as the panel design intends.']) +
       H('Failure alarms') + L([
         'Each main navigation light circuit has a <b>failure alarm</b> (lamp / circuit failure detected by current monitoring) – audible and visual on the bridge.',
@@ -134,7 +134,7 @@ return ETO.fig({ id: 'nls', title: 'Signal lights – vertical all-round lights 
       NF3() + H('ETO points') + L([
         'NUC and RAM lights are rarely used – test them regularly so they work when needed.',
         'Signalling lamp battery and charger are easy to forget; include them in the PMS.',
-        'Helideck and obstruction lights: ' + A('lightingguide.html', 'Lighting Systems guide (helideck &amp; obstruction lights)') + '.',
+        'Helideck and obstruction lights: ' + A('lightingguide.html', 'Lighting Systems') + '.',
         'Marking lights and fog signals of offshore installations: ' + A('offmark.html', 'Obstruction &amp; Offshore Marking Lights') + '.']) + NOTE
     ],
     ['lanterns', '🏮', 'Lantern types & double lanterns', () =>
@@ -175,7 +175,7 @@ return ETO.fig({ id: 'nls', title: 'Signal lights – vertical all-round lights 
         ['Failure and supply alarms', 'Out', 'Audible and visual on the panel; on some installations also to the bridge alarm / alert system'],
         ['Signalling lamp battery', 'Internal', 'Independent supply for the Morse / daylight signalling lamp on many ships'],
         ['Data link (where fitted)', 'Out', 'Some modern panels report status over serial or network – per maker']]) +
-      `<p>Where the panel has a data link, protocol detail is in ${A('indcomms.html', 'Industrial Communications')} and ${A('network.html', 'Network &amp; Serial Calculators')}. Alert handling on the bridge: ${A('bam.html', 'Bridge Alert Management')}. Main and emergency supplies: ${A('switchboards.html', 'Main &amp; Emergency Switchboards guide')}.</p>` + NOTE
+      `<p>Where the panel has a data link, protocol detail is in ${A('indcomms.html', 'Industrial Communications')} and ${A('network.html', 'Networks &amp; Serial Links')}. Alert handling on the bridge: ${A('bam.html', 'Bridge Alert Management')}. Main and emergency supplies: ${A('switchboards.html', 'Main &amp; Emergency Switchboards')}.</p>` + NOTE
     ],
     ['eto', '🎓', 'What the ETO should know', () =>
       L([

@@ -111,8 +111,8 @@
       `<p>The general emergency alarm calls everyone to muster; the public address (PA) system tells them what is happening. Both must work in every space, in a blackout, and above the noise of the machinery. On many ships one combined system does both. The ETO keeps it working: amplifiers, loudspeaker lines, power supplies and the weekly test.</p>` +
       F1() +
       H('Related pages') + L([
-        `Emergency power: ${A('switchboards.html', 'Switchboards (MSB & ESB)')}, ${A('upsguide.html', 'UPS & Batteries')}.`,
-        `Other alarm systems: ${A('firegas.html', 'Fire & Gas')}, ${A('bam.html', 'Bridge Alert Management')}.`,
+        `Emergency power: ${A('switchboards.html', 'Main &amp; Emergency Switchboards')}, ${A('upsguide.html', 'Battery &amp; UPS Systems')}.`,
+        `Other alarm systems: ${A('firegas.html', 'Fire &amp; Gas Systems – Offshore')}, ${A('bam.html', 'Bridge Alert Management')}.`,
         `Earth faults on the loops: ${A('earthfault.html', 'Earth Fault Hunting')}.`]) + NOTE
     ],
     ['rules', '📜', 'Rules & signals', () =>

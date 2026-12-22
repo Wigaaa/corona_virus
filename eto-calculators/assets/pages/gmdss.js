@@ -97,7 +97,7 @@ return ETO.fig({ id: 'gpw', title: 'GMDSS power – main, emergency and the rese
         ['Locating devices', 'Satellite EPIRB (406 MHz with 121.5 MHz homing) and SART / AIS-SART for locating survivors'],
         ['Survival craft equipment', 'Portable two-way VHF radiotelephones and SARTs carried to the survival craft'],
         ['Power and maintenance', 'Supply from main and emergency source plus a reserve source of energy; maintenance methods chosen per sea area']]) +
-      `<p>Related pages: ${A('upsguide.html', 'Battery &amp; UPS guide')}, ${A('switchboards.html', 'Main &amp; Emergency Switchboards guide')}, ${A('shipnet.html', 'Onboard Networks &amp; Satcom guide')} and ${A('cyber.html', 'Cyber &amp; OT Security guide')}.</p>` + NOTE
+      `<p>Related pages: ${A('upsguide.html', 'Battery &amp; UPS Systems')}, ${A('switchboards.html', 'Main &amp; Emergency Switchboards')}, ${A('shipnet.html', 'Onboard Networks &amp; Satcom')} and ${A('cyber.html', 'Cyber &amp; OT Security')}.</p>` + NOTE
     ],
     ['areas', '🌍', 'Functions, sea areas & 2024 modernisation', () =>
       H('Functional requirements (SOLAS IV/4)') +
@@ -181,7 +181,7 @@ return ETO.fig({ id: 'gpw', title: 'GMDSS power – main, emergency and the rese
         ['Distribution', 'Dedicated fuses or breakers per radio unit; no non-GMDSS loads on the reserve source unless the arrangement is approved'],
         ['Emergency light for radio controls', 'Independent of main and emergency sources (SOLAS IV/6); test with the battery supply'],
         ['GNSS / UPS', 'Position source kept powered as required; UPS units for computer-based terminals maintained and battery-tested']]) +
-      `<p>Battery types, charging regimes and capacity testing in more depth: ${A('upsguide.html', 'Battery &amp; UPS guide')}. Emergency switchboard supplies: ${A('switchboards.html', 'Main &amp; Emergency Switchboards guide')}.</p>` +
+      `<p>Battery types, charging regimes and capacity testing in more depth: ${A('upsguide.html', 'Battery &amp; UPS Systems')}. Emergency switchboard supplies: ${A('switchboards.html', 'Main &amp; Emergency Switchboards')}.</p>` +
       H('Annual battery capacity check – practical points') + L([
         'Agree the method in advance with the company / surveyor: usually a controlled <b>discharge test</b> against the required load and duration, or a method recommended by the battery maker.',
         'Do it in port (SOLAS requires the check when the ship is not at sea) and make sure the batteries are <b>recharged</b> before sailing.',
@@ -208,7 +208,7 @@ return ETO.fig({ id: 'gpw', title: 'GMDSS power – main, emergency and the rese
         'Typical sources: switching power supplies, variable frequency drives, LED lighting drivers, poorly bonded cable screens, and other on-board transmitters.',
         'SOLAS IV/6 requires radio installations to be located so that no harmful interference affects their proper use; IEC 60945 covers EMC of the navigation and radio equipment itself.',
         'Find the source by switching suspect circuits off one at a time (with permission) while listening on the affected receiver; fix with filtering, screening, re-routing or proper bonding.']) +
-      `<p>Satcom networking and IP terminals: ${A('shipnet.html', 'Onboard Networks &amp; Satcom guide')}. Remote access and software updates of radio equipment: ${A('cyber.html', 'Cyber &amp; OT Security guide')}.</p>` + NOTE
+      `<p>Satcom networking and IP terminals: ${A('shipnet.html', 'Onboard Networks &amp; Satcom')}. Remote access and software updates of radio equipment: ${A('cyber.html', 'Cyber &amp; OT Security')}.</p>` + NOTE
     ],
     ['methods', '🧭', 'Maintenance methods & radio log', () =>
       H('Maintenance requirements (SOLAS IV/15)') + L([
@@ -261,7 +261,7 @@ return ETO.fig({ id: 'gpw', title: 'GMDSS power – main, emergency and the rese
         'Antenna locations, coax runs, couplers and earth points; how to measure VSWR / forward and reflected power.',
         'Typical interference sources on board and how to find them.',
         'What the radio surveyor will check, so the ship is ready – see the survey tab.',
-        'How GMDSS equipment connects to ship networks, and the cyber rules for updates and remote access – see ' + A('cyber.html', 'Cyber &amp; OT Security guide') + '.']) + NOTE
+        'How GMDSS equipment connects to ship networks, and the cyber rules for updates and remote access – see ' + A('cyber.html', 'Cyber &amp; OT Security') + '.']) + NOTE
     ],
     ['maint', '🛠️', 'Maintenance & testing', () =>
       TB(['Interval', 'Task'], [

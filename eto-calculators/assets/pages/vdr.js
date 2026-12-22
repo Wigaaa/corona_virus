@@ -91,7 +91,7 @@ return ETO.fig({ id: 'vds', title: 'Saving VDR data after an incident', w: 860, 
       H('Related guides') + L([
         'Sensors feeding the VDR: ' + A('gyro.html', 'Gyrocompass &amp; Heading Systems') + ', ' + A('gnss.html', 'GNSS Receivers') + ', ' + A('speedlog.html', 'Speed Log') + ', ' + A('echosounder.html', 'Echo Sounder') + ', ' + A('anemometer.html', 'Anemometer &amp; Wind Sensors') + '.',
         'Displays and systems recorded: ' + A('radar.html', 'Radar &amp; ARPA') + ', ' + A('ecdis.html', 'ECDIS') + ', ' + A('ais.html', 'AIS') + ', ' + A('autopilot.html', 'Autopilot – Heading &amp; Track Control') + ', ' + A('bam.html', 'Bridge Alert Management') + '.',
-        'Bridge power and batteries: ' + A('upsguide.html', 'Battery &amp; UPS guide') + '.']) + NOTE
+        'Bridge power and batteries: ' + A('upsguide.html', 'Battery &amp; UPS Systems') + '.']) + NOTE
     ],
     ['components', '🧱', 'Components & capsules', () =>
       H('Main components') + TB(['Component', 'Function'], [
@@ -139,8 +139,8 @@ return ETO.fig({ id: 'vds', title: 'Saving VDR data after an incident', w: 860, 
         'The reserve battery has a replacement date marked by the maker – check it during rounds and at the annual test.',
         'After a blackout, check the VDR has come back to normal recording and has no power alarm.']) +
       NF2() + H('Interfaces with other power systems') + L([
-        'Main and emergency supplies on board: ' + A('switchboards.html', 'Main &amp; Emergency Switchboards guide') + '.',
-        'Batteries and UPS on the bridge: ' + A('upsguide.html', 'Battery &amp; UPS guide') + '.']) + NOTE
+        'Main and emergency supplies on board: ' + A('switchboards.html', 'Main &amp; Emergency Switchboards') + '.',
+        'Batteries and UPS on the bridge: ' + A('upsguide.html', 'Battery &amp; UPS Systems') + '.']) + NOTE
     ],
     ['test', '📝', 'Annual test & carriage', () =>
       H('Annual performance test (SOLAS V/18)') + L([
@@ -170,7 +170,7 @@ return ETO.fig({ id: 'vds', title: 'Saving VDR data after an incident', w: 860, 
       H('Be ready before it happens') + L([
         'Know where the save function is and how the company procedure describes its use.',
         'Know where the maker’s download software and a suitable external medium are kept.',
-        'Data exchanged over the bridge network is also a cyber-security topic – see ' + A('cyber.html', 'Cyber Security') + '.']) + NOTE
+        'Data exchanged over the bridge network is also a cyber-security topic – see ' + A('cyber.html', 'Cyber &amp; OT Security') + '.']) + NOTE
     ],
     ['interfaces', '🔌', 'Interfaces & dependencies', () =>
       TB(['Interface', 'Direction', 'Typical connection'], [
@@ -185,7 +185,7 @@ return ETO.fig({ id: 'vds', title: 'Saving VDR data after an incident', w: 860, 
         ['VDR status and alarms', 'Out', 'To the VDR bridge panel and the bridge alarm / alert system'],
         ['Main power', 'In', 'Ship’s supply per installation design'],
         ['Dedicated reserve power source', 'Internal', 'Keeps bridge audio recording for 2 hours after loss of ship’s power']]) +
-      `<p>Protocol details, sentence structure and serial / network troubleshooting are in ${A('indcomms.html', 'Industrial Communications')} and ${A('network.html', 'Network &amp; Serial Calculators')}. Which sentences and signals your VDR actually takes is in the installation interface list from the maker.</p>` +
+      `<p>Protocol details, sentence structure and serial / network troubleshooting are in ${A('indcomms.html', 'Industrial Communications')} and ${A('network.html', 'Networks &amp; Serial Links')}. Which sentences and signals your VDR actually takes is in the installation interface list from the maker.</p>` +
       H('Dependencies to remember') + L([
         'The VDR can only record what the sensors send: a sensor fault becomes a VDR channel alarm.',
         'Replacing or re-configuring any bridge sensor or display can break the VDR input – check the VDR status after the work.',

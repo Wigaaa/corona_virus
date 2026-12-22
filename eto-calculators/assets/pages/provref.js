@@ -177,7 +177,7 @@
         ['Monthly', 'Test man-trapped alarm from inside every room, high temperature alarms, inside door release; measure defrost, door and drain heater currents'],
         ['3-monthly', 'Room sensors against a reference thermometer; fan motors and bearings'],
         ['Yearly', 'Insulation resistance of fan motors and heaters (per maker), controller parameter backup, terminals tightened (isolated)']]) +
-      L(['Intervals are common practice – follow the maker and company PMS: ' + A('maintenance.html', 'Maintenance Planner') + '.']) + NOTE
+      L(['Intervals are common practice – follow the maker and company PMS: ' + A('maintenance.html', 'Preventive Maintenance &amp; Spares') + '.']) + NOTE
     ],
     ['trouble', '🔧', 'Troubleshooting', () =>
       TB(['Symptom', 'Likely causes', 'Checks / actions'], [

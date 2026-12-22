@@ -91,7 +91,7 @@
         ['Fluke', 'Ti thermal imagers, 810 vibration tester', 'Thermography; vibration with plain-text diagnosis'],
         ['SKF', 'Microlog analyzer (dBX)', 'Route-based vibration data collection and analysis'],
         ['Megger', 'MIT insulation testers', 'Insulation resistance and PI tests']]) +
-      `<p>Maker pages: ${X(SRC[4][1], 'FLIR electrical inspections')}, ${X(SRC[5][1], 'Fluke Ti32')}, ${X(SRC[10][1], 'Fluke 810')}, ${X(SRC[11][1], 'SKF Microlog dBX')}, ${X(SRC[12][1], 'Megger PI test')}. See also ${A('maintenance.html', 'Preventive Maintenance')}.</p>` + NOTE
+      `<p>Maker pages: ${X(SRC[4][1], 'FLIR electrical inspections')}, ${X(SRC[5][1], 'Fluke Ti32')}, ${X(SRC[10][1], 'Fluke 810')}, ${X(SRC[11][1], 'SKF Microlog dBX')}, ${X(SRC[12][1], 'Megger PI test')}. See also ${A('maintenance.html', 'Preventive Maintenance &amp; Spares')}.</p>` + NOTE
     ],
     ['thermo', '🌡️', 'Thermography surveys', () =>
       F1() +

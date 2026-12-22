@@ -122,7 +122,7 @@ return ETO.fig({ id: 'eic', title: 'Ignition source control – shunt-trip group
         'Designed to be <b>fail-safe</b> – loss of power, signal or air drives equipment to the safe state.',
         'Specified and verified to a <b>Safety Integrity Level (SIL)</b> per IEC 61508 / IEC 61511.',
         'Works together with the Fire &amp; Gas system – F&amp;G detects, ESD executes many of the protective actions.']) +
-      `<p>Related pages: ${A('firegas.html', 'Fire &amp; Gas System')}, ${A('hazardous.html', 'Hazardous Areas & Ex Equipment (Guide)')}, ${A('safety.html', 'Electrical Safety &amp; Isolation')}.</p>` + NOTE
+      `<p>Related pages: ${A('firegas.html', 'Fire &amp; Gas Systems – Offshore')}, ${A('hazardous.html', 'Hazardous Areas &amp; Ex Equipment')}, ${A('safety.html', 'Electrical Safety &amp; Isolation')}.</p>` + NOTE
     ],
     ['levels', '🪜', 'ESD levels & philosophy', () =>
       `<p>Shutdowns are arranged in a <b>hierarchy</b>: a higher level always includes all actions of the levels below it. <b>Names and numbering are installation-specific</b> – on one platform “ESD 1” is the most severe, on another it is the least. Always check your own ESD philosophy and C&amp;E charts.</p>` +
@@ -177,7 +177,7 @@ return ETO.fig({ id: 'eic', title: 'Ignition source control – shunt-trip group
         'Equipment that must stay on is <b>Ex certified for the zone</b> (often Zone 1) and is classed <b>essential</b>: emergency lighting, F&amp;G, ESD, PA / GA, comms, fire pumps, emergency generator, navigation aids.',
         'ISC is implemented by tripping <b>shunt-trip breakers</b> or contactors in switchboards and distribution boards – the ETO should know which consumers are on which ISC group.',
         'Generators and engines may be stopped on gas at their air intakes (air-intake shut-off / rig-saver valves for diesel engines).',
-        'See also the ' + A('hazardous.html', 'Hazardous Areas & Ex Equipment (Guide)') + ' for zones and protection concepts.']) + NOTE + NF4()
+        'See also the ' + A('hazardous.html', 'Hazardous Areas &amp; Ex Equipment') + ' guide for zones and protection concepts.']) + NOTE + NF4()
     ],
     ['ship', '🚢', 'Ship emergency stops (SOLAS)', () =>
       `<p>Conventional ships do not have a “platform ESD”, but SOLAS requires <b>remote emergency stops and closures</b> that serve the same purpose in a machinery-space fire: stop the fuel, stop the air, contain the fire.</p>` +
@@ -232,7 +232,7 @@ return ETO.fig({ id: 'eic', title: 'Ignition source control – shunt-trip group
       L([
         'Critical interfaces are normally <b>hardwired</b>, de-energise-to-trip; serial links are for status and alarms only.',
         'Check every interface during C&amp;E testing – many incidents come from interfaces nobody owned.',
-        'Fire &amp; Gas details: ' + A('firegas.html', 'Fire &amp; Gas System') + '.']) + NOTE
+        'Fire &amp; Gas details: ' + A('firegas.html', 'Fire &amp; Gas Systems – Offshore') + '.']) + NOTE
     ],
     ['eto', '🎓', 'What the ETO should know', () =>
       L([
@@ -246,7 +246,7 @@ return ETO.fig({ id: 'eic', title: 'Ignition source control – shunt-trip group
         'Fail-safe wiring: end-of-line resistors, de-energise-to-trip, solenoid valve and shunt-trip circuits.',
         'Proof-test procedures and how to record results for SIL verification.',
         'Reset sequence and restoration of power after an ESD, including emergency generator and blackout recovery.',
-        'Ex requirements for working on field devices in hazardous areas – see ' + A('hazardous.html', 'Hazardous Areas & Ex Equipment (Guide)') + '.',
+        'Ex requirements for working on field devices in hazardous areas – see ' + A('hazardous.html', 'Hazardous Areas &amp; Ex Equipment') + '.',
         'Safe isolation before working on ESD circuits – see ' + A('safety.html', 'Electrical Safety &amp; Isolation') + '.']) + NOTE
     ],
     ['maint', '🛠️', 'Maintenance, testing & proof tests', () =>

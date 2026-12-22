@@ -102,7 +102,7 @@
     ['overview', '🧭', 'Overview', () =>
       '<p>A container ship can carry hundreds or thousands of refrigerated containers (reefers). Each one is a small refrigeration plant on a plug. The ETO keeps the reefer power system, sockets, monitoring and alarms healthy, and works with the carrier’s reefer technicians on the units.</p>' +
       L(['Reefer power supply – transformers, boards, sockets, plugs and earth faults.', 'The reefer unit and its controller – how it makes cold, chilled and frozen modes.', 'Load and PMS – generator sizing, load shedding and restart after blackout.', 'Monitoring, alarms and fault-finding.']) +
-      `<p>Related: ${A('pmsguide.html', 'Power Management')} · ${A('earthfault.html', 'Earth Fault Hunting')} · ${A('chiller.html', 'Chillers')} · ${A('safety.html', 'Electrical Safety & Isolation')}.</p>` + NOTE
+      `<p>Related: ${A('pmsguide.html', 'Power Management System')} · ${A('earthfault.html', 'Earth Fault Hunting')} · ${A('chiller.html', 'Chiller &amp; Refrigeration Plant')} · ${A('safety.html', 'Electrical Safety & Isolation')}.</p>` + NOTE
     ],
     ['power', '🔌', 'Reefer power supply', () =>
       F1() +
@@ -133,7 +133,7 @@
         '<b>Generator sizing</b> – with any one generator out of order, the rest must still supply sea-going conditions plus all certified reefer sockets and hold fans (E.4.3); all generators together must cover reefers and fans on top of manoeuvring load (E.4.4).',
         '<b>Diversity</b> – a simultaneous factor for group supply cables and transformers may be agreed case by case (E.4.5).',
         '<b>Restart</b> – gradual restart of reefers after a blackout should be possible from a central location, dependent on available power (E.4.9).',
-        `<b>Shedding</b> – which reefer groups the PMS trips, and in what order, is set in the PMS (general practice). See ${A('pmsguide.html', 'Power Management')}.`]) +
+        `<b>Shedding</b> – which reefer groups the PMS trips, and in what order, is set in the PMS (general practice). See ${A('pmsguide.html', 'Power Management System')}.`]) +
       H('Derived example – how fast reefers add up') +
       '<p class="muted">Derived arithmetic, not a rule: 300 forty-foot reefers × 11.0 kW (the RCP worked-example figure) = 3300 kW – the output of several diesel generators. This is why reefer load drives how many sets run in port and at sea.</p>' + NOTE
     ],
@@ -162,7 +162,7 @@
         'Restart reefers gradually after a blackout.',
         'Türk Loydu RCP notation: more than 150 reefer positions – remote monitoring to e.g. ISO 10368 (check your own class).',
         'Chilled mode controls on supply air, frozen mode on return air.',
-        `Related: ${A('pmsguide.html', 'Power Management')} · ${A('earthfault.html', 'Earth Fault Hunting')}.`]) + NOTE
+        `Related: ${A('pmsguide.html', 'Power Management System')} · ${A('earthfault.html', 'Earth Fault Hunting')}.`]) + NOTE
     ],
     ['sources', '📚', 'Sources & further reading', () =>
       '<p>Rules and references for the values and methods used here. Links open in a new tab; pages can move or change. Your class society and flag state may have their own rules.</p>' +

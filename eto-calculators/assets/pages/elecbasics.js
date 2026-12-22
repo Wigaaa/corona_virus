@@ -139,7 +139,7 @@
         '<b>UPS</b> – rectifier/charger → battery on the DC side → inverter; if the input fails the battery keeps the inverter running. See ' + A('upsguide.html', 'Battery & UPS Systems') + '.',
         '<b>Heat and cooling</b> – every semiconductor loses a little voltage while it conducts and a little energy each time it switches. Keep filters clean and fans running; an overheated drive trips or derates.',
         '<b>Harmonics</b> – rectifiers draw current in pulses, which distorts the supply. See ' + A('harmonics.html', 'Harmonics & THD') + '.',
-        '<b>Stored energy</b> – DC link and filter capacitors stay charged after isolation. Wait the time on the label and measure the DC bus before touching. See ' + A('safety.html', 'Electrical Safety') + '.']) +
+        '<b>Stored energy</b> – DC link and filter capacitors stay charged after isolation. Wait the time on the label and measure the DC bus before touching. See ' + A('safety.html', 'Electrical Safety &amp; Isolation') + '.']) +
       CALC('vfd.html', 'VFDs & Drives') + NOTE
     ],
     ['onboard', '🚢', 'Electronics on board', () =>
@@ -148,7 +148,7 @@
         '<b>4–20 mA signals</b> – the standard sensor loop. 4 mA = 0 % of range, 20 mA = 100 %. The “live zero” means 0 mA shows a broken loop rather than a zero reading. Example: 12 mA on a 0–10 bar transmitter → (12 − 4) ÷ 16 × 10 = 5 bar. See ' + A('signals.html', 'Signals & Loops') + ' and ' + A('calibration.html', 'Calibration & Loop Check') + '.',
         '<b>PLC I/O</b> – digital inputs and outputs at 24 V DC, analogue inputs 4–20 mA or 0–10 V. Most faults are in the field wiring, terminals and sensors, not the card.',
         '<b>ESD</b> – static from your body can damage electronic cards without any visible sign. Use a wrist strap, hold cards by the edges and store them in anti-static bags.',
-        '<b>Testing</b> – use the diode-test range for diodes, bridge rectifiers and the freewheel diodes inside IGBT modules: power off, capacitors discharged. A bad reading in circuit should be confirmed out of circuit. See ' + A('instruments.html', 'Test Instruments') + ' and ' + A('metertricks.html', 'Meter tricks') + '.']) +
+        '<b>Testing</b> – use the diode-test range for diodes, bridge rectifiers and the freewheel diodes inside IGBT modules: power off, capacitors discharged. A bad reading in circuit should be confirmed out of circuit. See ' + A('instruments.html', 'Test Instruments &amp; How to Use Them') + ' and ' + A('metertricks.html', 'Multimeter &amp; Clamp-Meter Tricks') + '.']) +
       CALC('signals.html', 'Signals & Loops') + NOTE
     ],
     ['eto', '🎓', 'What to remember', () =>

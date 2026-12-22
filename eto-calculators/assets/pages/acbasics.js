@@ -84,7 +84,7 @@
     ['overview', '〰️', 'Overview', () =>
       `<p>Ship power is alternating current (AC): the voltage reverses direction many times a second. This guide explains the sine wave, how resistors, coils and capacitors behave in AC, impedance and phase angle, and what it means on board. It builds on ${A('dcbasics.html', 'DC Circuits')}.</p>` +
       H('In this group') + L([`Before: ${A('dcbasics.html', 'DC Circuits')}. Next: three-phase systems and power & power factor (coming next).`,
-        `Measuring AC: ${A('metertricks.html', 'Multimeter & Clamp-Meter Tricks')}, ${A('instruments.html', 'Test Instruments')}.`]) + NOTE
+        `Measuring AC: ${A('metertricks.html', 'Multimeter & Clamp-Meter Tricks')}, ${A('instruments.html', 'Test Instruments &amp; How to Use Them')}.`]) + NOTE
     ],
     ['sine', '📈', 'Sine wave basics', () =>
       F1() +
@@ -121,7 +121,7 @@
         '<b>Peak voltage</b> – insulation tests, surge protection and drive electronics deal with peak values, and drive outputs can have higher peaks than the supply.',
         '<b>True-RMS meters</b> – an average-responding meter reads correctly only on a clean sine wave; on drives, UPS and LED loads use a true-RMS meter. Fluke gives the error of an averaging meter on distorted waves as up to 40 % low or 10 % high.',
         '<b>Reactance changes with frequency</b> – the same coil or capacitor behaves differently at 50 and 60 Hz, and very differently at harmonic frequencies.']) +
-      L([`Related: ${A('hybrid.html', 'Hybrid, batteries & shore power')}, ${A('harmonics.html', 'Harmonics & THD')}, ${A('vfd.html', 'VFDs & Drives')}.`]) + NOTE
+      L([`Related: ${A('hybrid.html', 'Hybrid Power, Batteries &amp; Shore Power')}, ${A('harmonics.html', 'Harmonics & THD')}, ${A('vfd.html', 'VFDs & Drives')}.`]) + NOTE
     ],
     ['eto', '🎓', 'What to remember', () =>
       L([

@@ -219,7 +219,7 @@ return ETO.fig({ id: 'gsr', title: 'How a SART and an AIS-SART appear on the dis
       L([
         'Make a list of every expiry date: EPIRB battery, HRU, SART and AIS-SART batteries, VHF primary batteries. Order replacements well before they expire, and check that spares are not close to expiry themselves.',
         'Never carry out a live test of the EPIRB on board. If a distress signal is sent by accident, stop it at once and inform the nearest RCC and the Cospas-Sarsat MCC (Circ.1040/Rev.2 3).',
-        'Planned maintenance: ' + A('maintenance.html', 'Maintenance Planner') + '.']) + NOTE
+        'Planned maintenance: ' + A('maintenance.html', 'Preventive Maintenance &amp; Spares') + '.']) + NOTE
     ],
     ['trouble', '🔧', 'Troubleshooting', () =>
       TB(['Symptom', 'Likely causes', 'Check'], [

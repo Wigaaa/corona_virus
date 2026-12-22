@@ -170,8 +170,8 @@
         ['Starting air', 'Compressed air turns the engine to start it', 'Compressors with auto start / stop, receiver pressure, start-valve solenoids'],
         ['Charge / scavenge air', 'Supplies compressed, cooled air to the cylinders', 'Auxiliary blowers (two-stroke), air-cooler and scavenge temperatures']]) +
       L([
-        'Starting air: nominal 30 bar on, for example, the Wärtsilä 31 and MAN B&W S80ME-C7; a reducing station gives lower-pressure control air – see ' + A('aircomp.html', 'Air Compressors') + '.',
-        'Fuel treatment – see ' + A('fuelpurifier.html', 'Fuel & Purifiers') + '. Pumps and their starters – see ' + A('pumps.html', 'Pumps') + '.',
+        'Starting air: nominal 30 bar on, for example, the Wärtsilä 31 and MAN B&W S80ME-C7; a reducing station gives lower-pressure control air – see ' + A('aircomp.html', 'Air Compressors &amp; Air System') + '.',
+        'Fuel treatment – see ' + A('fuelpurifier.html', 'Fuel Oil System &amp; Purifiers') + '. Pumps and their starters – see ' + A('pumps.html', 'Pumps') + '.',
         'MAN two-stroke auxiliary blowers start automatically when scavenge air pressure is low and are started before the engine is started; if one is out of service the other compensates on some engines.']) +
       H('Standby and duty pumps') + L([
         'Most engine support pumps are in pairs: one running (duty), one on standby that starts automatically on low pressure.',
@@ -194,8 +194,8 @@
       H('Related guides') + L([
         A('dieselgen.html', 'Diesel Generators') + ' – governor, AVR, synchronising, protection, emergency generator.',
         A('shaftgen.html', 'Shaft Generators') + ' – electrical power taken from the main engine.',
-        A('condition.html', 'Condition Monitoring') + ' – trending, vibration and thermography.',
-        A('troubleshoot.html', 'Troubleshooting assistant') + ' – fault-finding walk-throughs.']) + NOTE
+        A('condition.html', 'Thermography &amp; Condition Monitoring') + ' – trending, vibration and thermography.',
+        A('troubleshoot.html', 'Troubleshooting Assistant') + ' – fault-finding walk-throughs.']) + NOTE
     ],
     ['sources', '📚', 'Sources & further reading', () => '<p>Public sources used to check the facts in this guide. Links open the publisher’s own page in a new tab; pages can move or change. Your engine maker’s manuals and class rules always come first.</p><ol class="srcs">' +
       [['https://www.man-es.com/docs/default-source/document-sync/basic-principles-of-ship-propulsion-eng.pdf', 'MAN Energy Solutions (now Everllence) – Basic principles of ship propulsion: two- and four-stroke engines, uniflow, crosshead, electronic control'],

@@ -82,7 +82,7 @@
         '<b>Main and back-up</b>: if the nearest device fails, the next upstream device must clear the fault, with a time delay.',
         'The <b>maximum</b> fault level governs breaker breaking capacity; the <b>minimum</b> fault level governs whether the trip settings will actually detect the fault.',
         'Protection settings are a <b>system</b> decision documented in the coordination study – never change one setting in isolation.']) +
-      `<p>Calculations (fault level, breaker capacity, LSI settings, selectivity, IDMT curves, CT burden / ALF) are on the ${A('protection.html', 'Short-circuit &amp; Protection calculators')} page. See also ${A('generator.html', 'Generator calculations')}, ${A('switchboards.html', 'Main &amp; Emergency Switchboards guide')} and ${A('hvsystems.html', 'High-Voltage Systems guide')}.</p>` + NOTE
+      `<p>Calculations (fault level, breaker capacity, LSI settings, selectivity, IDMT curves, CT burden / ALF) are on the ${A('protection.html', 'Short-circuit &amp; Protection')} page. See also ${A('generator.html', 'Generators')}, ${A('switchboards.html', 'Main &amp; Emergency Switchboards')} and ${A('hvsystems.html', 'High-Voltage Systems')}.</p>` + NOTE
     ],
     ['types', '🔧', 'Relay types', () =>
       TB(['Type', 'How it works', 'Points for the ETO'], [
@@ -142,7 +142,7 @@
         '<b>Curve type</b> – chosen to run parallel to the devices it must discriminate with.',
         '<b>High-set / instantaneous (50)</b> – a definite-time element for close-in faults, set above the through-fault current seen for downstream faults.',
         '<b>Definite-time</b> (DT) elements: fixed delay above pick-up – common on generator short-circuit protection.']) +
-      `<p>Operating time, TMS calculation and curve plotting: use ${A('protection.html', 'Short-circuit &amp; Protection calculators')} (IDMT relay). This page does not repeat that maths.</p>` +
+      `<p>Operating time, TMS calculation and curve plotting: use ${A('protection.html', 'Short-circuit &amp; Protection')} (IDMT relay). This page does not repeat that maths.</p>` +
       L(['Older and some ANSI/IEEE-curve relays use different curve equations – check which family the relay is set to before comparing timings.']) + NOTE
     ],
     ['coord', '📈', 'Discrimination & coordination study', () =>
@@ -158,7 +158,7 @@
         'It also checks that cables and equipment are protected against overload and short-circuit (thermal withstand) and that the minimum fault still trips the device.',
         'Breakers used for time discrimination must withstand the fault for the delay: IEC 60947-2 <b>utilisation category B</b> breakers have a rated short-time withstand current (Icw); category A breakers have no intended short-time delay.',
         'The study is part of the approved electrical documentation; it must be updated after modifications (new loads, generators, transformers, breakers).']) +
-      `<p>Check two devices quickly with the selectivity calculator on ${A('protection.html', 'Short-circuit &amp; Protection calculators')}.</p>` + NOTE
+      `<p>Check two devices quickly with the selectivity calculator on ${A('protection.html', 'Short-circuit &amp; Protection')}.</p>` + NOTE
     ],
     ['gen', '⚙️', 'Generator & feeder protection set', () =>
       H('Generator protection (typical set)') + TB(['Function', 'Purpose', 'Setting source'], [
@@ -179,7 +179,7 @@
         'Feeders: overcurrent / short-circuit (50/51), with earth fault (50N/51N) on earthed systems.',
         'Transformers: overcurrent on primary, often thermal (49) via winding temperature; differential (87) on large / HV units per study.',
         'Motors: thermal overload (49), short-circuit (50), unbalance / phase loss (46), stall / locked rotor, undervoltage (27) and earth fault – see the motor protection calculator on the protection page.']) +
-      `<p>Generator ratings, load sharing and related calculations: ${A('generator.html', 'Generator calculations')}.</p>` + NOTE
+      `<p>Generator ratings, load sharing and related calculations: ${A('generator.html', 'Generators')}.</p>` + NOTE
     ],
     ['acb', '🔋', 'ACB trip units (LSIG) & preferential trip', () =>
       FIG4() + `<p>Air circuit breakers (ACBs) and many MCCBs to IEC 60947-2 have <b>electronic trip units</b>. The functions are commonly labelled LSIG (maker terminology):</p>` +
@@ -198,7 +198,7 @@
         'Preferential trip operates <b>before</b> the generator overcurrent protection – its current and time settings must be below / faster than the generator 51 curve (see the coordination study).',
         'Can be a separate relay, a function in the generator protection relay or the PMS / load-shedding function.',
         'Test it periodically by injection or with the PMS test function, and confirm which breakers actually open.']) +
-      `<p>Switchboard arrangement and breaker types: ${A('switchboards.html', 'Main &amp; Emergency Switchboards guide')}.</p>` + NOTE
+      `<p>Switchboard arrangement and breaker types: ${A('switchboards.html', 'Main &amp; Emergency Switchboards')}.</p>` + NOTE
     ],
     ['eto', '🎓', 'What the ETO should know', () =>
       L([
@@ -211,7 +211,7 @@
         'How lockout (86) works and who may reset it after a trip.',
         'Settings management: no setting change without authorisation from the chief engineer / company, a revised settings sheet and, where required, class acceptance.',
         'Keep backups of relay setting files and the software / firmware version for each relay.',
-        'On HV systems: the HV safety rules and permits apply – see the ' + A('hvsystems.html', 'High-Voltage Systems guide') + '.']) + NOTE
+        'On HV systems: the HV safety rules and permits apply – see the ' + A('hvsystems.html', 'High-Voltage Systems') + ' guide.']) + NOTE
     ],
     ['maint', '🛠️', 'Maintenance & testing', () =>
       TB(['Interval (typical – follow the PMS / maker / class)', 'Task'], [

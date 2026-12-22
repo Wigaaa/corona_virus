@@ -90,8 +90,8 @@ return ETO.fig({ id: 'gyd', title: 'Heading distribution – one source, many us
         'One wrong or frozen heading can corrupt radar target vectors, ECDIS radar overlay, AIS reports, autopilot steering and VDR records at the same time.',
         'Most faults are not in the sensitive element itself but in <b>power, cabling, repeaters, serial interfaces and distribution / changeover units</b> – the ETO’s home ground.',
         'Mechanical gyros need hours to settle after a power loss, so the <b>back-up supply</b> matters as much as the gyro.',
-        'Serial data uses NMEA 0183 / IEC 61162-1 (and Ethernet IEC 61162-450 on newer bridges) – see ' + A('indcomms.html', 'Industrial Communications') + ' and the ' + A('network.html', 'Network &amp; Serial Calculators') + '.']) +
-      `<p>Related guides: ${A('gnss.html', 'GNSS Receivers')}, ${A('speedlog.html', 'Speed Log')}, ${A('radar.html', 'Radar &amp; ARPA')}, ${A('ecdis.html', 'ECDIS')}, ${A('ais.html', 'AIS')}, ${A('autopilot.html', 'Autopilot – Heading &amp; Track Control')}, ${A('vdr.html', 'VDR / S-VDR')}, ${A('bam.html', 'Bridge Alert Management')}, ${A('steering.html', 'Steering Gear')} and ${A('dpsystem.html', 'DP System')}.</p>` + NOTE
+        'Serial data uses NMEA 0183 / IEC 61162-1 (and Ethernet IEC 61162-450 on newer bridges) – see ' + A('indcomms.html', 'Industrial Communications') + ' and the ' + A('network.html', 'Networks &amp; Serial Links') + ' page.']) +
+      `<p>Related guides: ${A('gnss.html', 'GNSS Receivers')}, ${A('speedlog.html', 'Speed Log')}, ${A('radar.html', 'Radar &amp; ARPA')}, ${A('ecdis.html', 'ECDIS')}, ${A('ais.html', 'AIS')}, ${A('autopilot.html', 'Autopilot – Heading &amp; Track Control')}, ${A('vdr.html', 'VDR / S-VDR')}, ${A('bam.html', 'Bridge Alert Management')}, ${A('steering.html', 'Steering Gear')} and ${A('dpsystem.html', 'Dynamic Positioning – DP')}.</p>` + NOTE
     ],
     ['solas', '📜', 'SOLAS V carriage', () =>
       `<p>SOLAS Chapter V, <b>Regulation 19</b> sets the carriage requirements for shipborne navigational systems and equipment, stepped by ship size (gross tonnage) and ship type. <b>Regulation 18</b> requires the equipment to be type-approved and to conform to performance standards not inferior to those adopted by IMO, and requires it to be maintained. Below are the heading-related rows only – always check the current consolidated text, flag requirements and the ship’s Record of Equipment.</p>` +
@@ -210,13 +210,13 @@ return ETO.fig({ id: 'gyd', title: 'Heading distribution – one source, many us
       L([
         'One heading source failing can therefore raise alarms on many systems at once – start fault finding at the <b>gyro and distribution unit</b>.',
         'Know, for each consumer, <b>which</b> heading source it is using now and how it is switched to the back-up.',
-        'Protocol detail (sentences, RS-422 wiring, IEC 61162-450 networks) is in ' + A('indcomms.html', 'Industrial Communications') + '; decode sentences with the ' + A('network.html', 'Network &amp; Serial Calculators') + '.',
-        'DP sensor redundancy and voting are covered in the ' + A('dpsystem.html', 'DP System guide') + '; consumer set-up in ' + A('radar.html', 'Radar &amp; ARPA') + ', ' + A('ecdis.html', 'ECDIS') + ', ' + A('ais.html', 'AIS') + ', ' + A('autopilot.html', 'Autopilot') + ' and ' + A('vdr.html', 'VDR / S-VDR') + '; true wind in ' + A('anemometer.html', 'Anemometer &amp; Wind Sensors') + '.']) +
+        'Protocol detail (sentences, RS-422 wiring, IEC 61162-450 networks) is in ' + A('indcomms.html', 'Industrial Communications') + '; decode sentences with the ' + A('network.html', 'Networks &amp; Serial Links') + ' page.',
+        'DP sensor redundancy and voting are covered in the ' + A('dpsystem.html', 'Dynamic Positioning – DP') + ' guide; consumer set-up in ' + A('radar.html', 'Radar &amp; ARPA') + ', ' + A('ecdis.html', 'ECDIS') + ', ' + A('ais.html', 'AIS') + ', ' + A('autopilot.html', 'Autopilot – Heading &amp; Track Control') + ' and ' + A('vdr.html', 'VDR / S-VDR') + '; true wind in ' + A('anemometer.html', 'Anemometer &amp; Wind Sensors') + '.']) +
       H('Power supply and reserve') + L([
         'Gyros are normally fed from the main and emergency switchboard (bridge navigation distribution panel), often with an automatic changeover and a <b>UPS or 24 V DC battery</b> back-up.',
         'The emergency source must supply the navigational aids required by SOLAS V/19 – for 18 hours on cargo ships (SOLAS II-1 Reg. 43) and 36 hours on passenger ships (SOLAS II-1 Reg. 42).',
         'Mechanical gyros benefit from an uninterrupted supply – a short black-out without back-up can mean hours of re-settling.',
-        'Check UPS / battery autonomy and alarms periodically – see ' + A('upsguide.html', 'Battery &amp; UPS guide') + '.',
+        'Check UPS / battery autonomy and alarms periodically – see ' + A('upsguide.html', 'Battery &amp; UPS Systems') + '.',
         'Know which breakers feed each gyro, distribution unit and repeater – label them, and never isolate a heading sensor at sea without the OOW’s agreement.']) + NOTE
     ],
     ['eto', '🎓', 'What the ETO should know', () =>
@@ -227,7 +227,7 @@ return ETO.fig({ id: 'gyd', title: 'Heading distribution – one source, many us
         'How to read gyro error from the bridge compass error records and how to apply a correction per maker.',
         'How to realign step repeaters to the master after a supply interruption.',
         'Magnetic compass, deviation card, compass safe distance and THD set-up: ' + A('magcompass.html', 'Magnetic Compass &amp; THD') + '.',
-        'How to read and check heading sentences with a serial listener / laptop (read-only, isolated) and the ' + A('network.html', 'NMEA decoder') + '.',
+        'How to read and check heading sentences with a serial listener / laptop (read-only, isolated) and the ' + A('network.html', 'Networks &amp; Serial Links') + ' page.',
         'Power supplies, UPS / battery back-up and emergency supply for each gyro.',
         'That the officers are the users: agree every change, test or isolation with the OOW / Master and record it.']) + NOTE
     ],

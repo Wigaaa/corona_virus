@@ -166,7 +166,7 @@
         ['Obstruction lights', 'All lit, including highest point'],
         ['Emergency supply', 'Lights stay on with main power off'],
         ['HMS', 'Values sensible, display at the radio station working']]) +
-      L(['Test before flights as the operator and HLO require. Planned maintenance: ' + A('maintenance.html', 'Maintenance Planner') + '.']) + NOTE
+      L(['Test before flights as the operator and HLO require. Planned maintenance: ' + A('maintenance.html', 'Preventive Maintenance &amp; Spares') + '.']) + NOTE
     ],
     ['trouble', '🔧', 'Troubleshooting', () =>
       TB(['Symptom', 'Likely causes', 'Check'], [

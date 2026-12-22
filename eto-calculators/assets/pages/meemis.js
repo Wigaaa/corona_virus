@@ -298,7 +298,7 @@
       F6() +
       H('Electrical and control') + L([
         'ME-ECS handles the EGR control: the EGR valves, the EGR blowers and part of the water handling system – the receiving tank unit, the supply unit and the interface to the water treatment system (Everllence).',
-        'Each EGR blower (up to two) has its own frequency converter with a local operating panel. The power cable between converter and blower has special requirements for EMC compliance; the interface between the blower control and the ERCS is hardwired (Everllence). See ' + A('vfd.html', 'Variable Frequency Drives') + '.',
+        'Each EGR blower (up to two) has its own frequency converter with a local operating panel. The power cable between converter and blower has special requirements for EMC compliance; the interface between the blower control and the ERCS is hardwired (Everllence). See ' + A('vfd.html', 'VFDs &amp; Drives') + '.',
         'The electrical load of an EGR system is mainly the blower and depends on engine load and EGR rate; EcoEGR uses more, and also in Tier II mode (Everllence).',
         'Cooling: fresh water from the central cooling system (stainless steels in the EGR unit cannot take seawater). EGR cooler and scavenge air cooler as cold as possible but not below 10 °C – a 10 °C set point on the central cooler 3-way valve. An optimised system can shut off the EGR cooler water in Tier II mode; the cooling pumps then need variable-flow control by VFD or two-speed operation (Everllence).',
         'If the emission control system fails, ME-ECS gives an alarm code and text and removes both Tier III compliance signals (Everllence).']) +
@@ -353,8 +353,8 @@
         'Discharge water monitors: calibrate to the maker’s specification so pH stays within 0.2 units, PAH within 5 % and turbidity within 2 FNU / NTU (10.2.2).',
         'SCR NOx sensors: calibrate or exchange as the Technical File and maker require – they may be the evidence for catalyst condition.']) +
       H('Related guides') + L([
-        A('calibration.html', 'Calibration') + ' – instrument calibration basics.',
-        A('vfd.html', 'Variable Frequency Drives') + ' – scrubber pump drives.',
+        A('calibration.html', 'Calibration &amp; Loop Check') + ' – instrument calibration basics.',
+        A('vfd.html', 'VFDs &amp; Drives') + ' – scrubber pump drives.',
         A('mesensors.html', 'Engine Sensors & Instrumentation') + ' – temperature and pressure sensors.']) + NOTE
     ],
     ['sources', '📚', 'Sources & further reading', () => '<p>Public sources used to check the facts in this guide. Links open the publisher’s own page in a new tab; pages can move or change. MARPOL Annex VI, the flag Administration and the approved Technical File or Technical Manual always come first.</p><ol class="srcs">' +

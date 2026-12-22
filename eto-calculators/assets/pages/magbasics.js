@@ -117,7 +117,7 @@
         '<b>Only change counts</b> – steady DC flux induces nothing, which is why transformers work on AC only.',
         '<b>Lenz’s law</b> – the induced current opposes the change that caused it. In a motor this is the back-EMF; in a coil being switched off it is the voltage spike.',
         '<b>Switching off a coil</b> – the collapsing field can induce a spike many times the supply voltage. DC relay coils usually have a diode or suppressor across them – do not remove it.',
-        '<b>Self-inductance</b> – a coil opposes changes in its own current; this is the inductance L (henry) behind XL = 2πfL in the ' + A('acbasics.html', 'AC guide') + '.']) +
+        '<b>Self-inductance</b> – a coil opposes changes in its own current; this is the inductance L (henry) behind XL = 2πfL in the ' + A('acbasics.html', 'AC Fundamentals') + ' guide.']) +
       CALC('transformer.html', 'Transformers') + NOTE
     ],
     ['action', '🔄', 'Motor & generator action', () =>
@@ -140,7 +140,7 @@
         '<b>Transformers</b> – Faraday’s law with no moving parts: AC flux in the core links two windings; voltage ratio = turns ratio. See ' + A('trafoguide.html', 'Transformers') + '.',
         '<b>Relays, contactors and solenoid valves</b> – electromagnets pulling an armature. Coil open-circuit or low voltage → drops out or fails to pull in. See ' + A('starters.html', 'Motor Starters') + ' and ' + A('iasplc.html', 'IAS, PLC & Alarms') + '.',
         '<b>Electromagnetic brakes</b> – many crane, winch and windlass motors have spring-applied brakes released by an electromagnet, so the brake sets on power loss. See ' + A('craneguide.html', 'Cranes') + '.',
-        '<b>Current transformers (CTs)</b> – the primary current induces a small secondary current for meters and relays. Never open the secondary of a CT while primary current flows: short it first. See ' + A('protrelays.html', 'Protection Relays') + ' and ' + A('safety.html', 'Electrical Safety') + '.']) +
+        '<b>Current transformers (CTs)</b> – the primary current induces a small secondary current for meters and relays. Never open the secondary of a CT while primary current flows: short it first. See ' + A('protrelays.html', 'Protection Relays &amp; Coordination') + ' and ' + A('safety.html', 'Electrical Safety &amp; Isolation') + '.']) +
       CALC('generator.html', 'Generators') + NOTE
     ],
     ['eto', '🎓', 'What to remember', () =>

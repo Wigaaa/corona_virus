@@ -136,7 +136,7 @@
     ['overview', '🧭', 'Overview', () =>
       '<p>A fuel cell turns the chemical energy of a fuel directly into electricity and heat by electrochemical oxidation (IMO MSC.1/Circ.1647, 1.4.3) – no combustion, no rotating generator. Hydrogen fuel cells already power ferries and yachts, usually with batteries on a DC grid. For the ETO this means new DC power electronics, DC protection, and a gas-safety system around the fuel cell space.</p>' +
       L(['Fuel cell basics and types – PEM, SOFC and others, fuels and reformers, ships in service.', 'DC grid and power electronics – converters, battery buffer, DC protection.', 'Safety and rules – the IMO interim guidelines, zones, ventilation, gas detection, shutdowns.']) +
-      `<p>Not repeated here: battery ESS and BMS (${A('liion.html', 'Lithium-ion Battery Systems')}), hybrid architectures, DC bus modes and shore power (${A('hybrid.html', 'Hybrid Power, Batteries & Shore Power')}), Ex equipment and zones in general (${A('hazardous.html', 'Hazardous Areas')}), and gas detector types (${A('firegas.html', 'Fire & Gas Systems')}).</p>` + NOTE
+      `<p>Not repeated here: battery ESS and BMS (${A('liion.html', 'Lithium-ion Battery Systems')}), hybrid architectures, DC bus modes and shore power (${A('hybrid.html', 'Hybrid Power, Batteries & Shore Power')}), Ex equipment and zones in general (${A('hazardous.html', 'Hazardous Areas &amp; Ex Equipment')}), and gas detector types (${A('firegas.html', 'Fire &amp; Gas Systems – Offshore')}).</p>` + NOTE
     ],
     ['basics', '💧', 'Fuel cell basics & types', () =>
       F1() +

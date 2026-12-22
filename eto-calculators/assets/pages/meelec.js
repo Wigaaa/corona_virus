@@ -69,7 +69,7 @@
         ccu: ['CCU (cylinder control unit)', 'One per cylinder: drives that cylinder’s fuel injection (FIVA / ELFI) and exhaust valve, starting air valve and cylinder lubricator. If a CCU fails, only its cylinder is cut out (MAN project guide).'],
         lop: ['LOP (local operating panel)', 'Local control on the engine (MAN).'],
         net: ['Network A and B', 'The controllers are connected by a double network – the operating panels have dual Arcnet connections (Everllence 5.16). Drawn here as two lines with every unit on both.'],
-        tc: ['Tacho system', 'Crankshaft position sensors (MAN). MAN ME engines use two redundant sets, A and B – see ' + A('mesensors.html', 'Engine Sensors') + '.'] } }); };
+        tc: ['Tacho system', 'Crankshaft position sensors (MAN). MAN ME engines use two redundant sets, A and B – see ' + A('mesensors.html', 'Engine Sensors &amp; Instrumentation') + '.'] } }); };
 
   // ---------- Figure 3: injection cycle (stepper) ----------
   const F3 = () => { const D = ETO.D;
@@ -165,7 +165,7 @@
         'All the control units are the same hardware – a multi-purpose controller – and adapt to the function of the location where they are installed, including when replaced by a spare (MAN paper). The same controllers are used in the gas extension of ME-GI engines (Everllence 16.00).',
         'One CCU per cylinder: a CCU failure cuts out only its own cylinder; the engine keeps running on the others (MAN project guide).',
         'The operating panels have dual Arcnet network connections; the ECR also has a managed switch and VPN router with firewall for the engine management PC (Everllence 5.16).',
-        'Power supplies: follow the engine maker’s wiring diagrams – the ECS is supplied as required for an essential service with its own redundancy (see ' + A('upsguide.html', 'UPS & Battery Systems') + ' for the general principles).']) +
+        'Power supplies: follow the engine maker’s wiring diagrams – the ECS is supplied as required for an essential service with its own redundancy (see ' + A('upsguide.html', 'Battery &amp; UPS Systems') + ' for the general principles).']) +
       GP.replace('this list', 'the last point of this list') + NOTE
     ],
     ['hyd', '🛢️', 'Hydraulics & actuators', () =>

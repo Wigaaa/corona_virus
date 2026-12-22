@@ -138,11 +138,11 @@
     ['onboard', '🚢', '3-phase on board', () =>
       F3() +
       L([
-        '<b>Voltages</b> – main LV distribution is commonly 440 V 60 Hz (or 400 V 50 Hz), often three-wire; 690 V is used on many drive and offshore systems; large ships use high voltage (' + A('hvsystems.html', 'HV Systems') + '). Lighting and small power come through transformers at 230 V or 115 V.',
+        '<b>Voltages</b> – main LV distribution is commonly 440 V 60 Hz (or 400 V 50 Hz), often three-wire; 690 V is used on many drive and offshore systems; large ships use high voltage (' + A('hvsystems.html', 'High-Voltage Systems') + '). Lighting and small power come through transformers at 230 V or 115 V.',
         '<b>Phase sequence</b> – check it after any work on supply cables, generator terminals or a shore connection, before running motors. A wrong sequence reverses every motor on that supply.',
-        '<b>Paralleling generators</b> – the incoming generator must have the same sequence, voltage and frequency, and be in phase when the breaker closes; the synchroscope shows the phase difference. See ' + A('dieselgen.html', 'Diesel Generators') + ' and ' + A('pmsguide.html', 'PMS') + '.',
+        '<b>Paralleling generators</b> – the incoming generator must have the same sequence, voltage and frequency, and be in phase when the breaker closes; the synchroscope shows the phase difference. See ' + A('dieselgen.html', 'Diesel Generators') + ' and ' + A('pmsguide.html', 'Power Management System') + '.',
         '<b>Single-phasing</b> – loss of one phase (blown fuse, loose terminal, failed contactor pole). A running motor keeps turning on two phases but draws more current and overheats; a stopped motor hums and will not start. Overload relays in each phase and phase-failure relays protect against it – see ' + A('motorguide.html', 'Electric Motors') + '.',
-        '<b>Measure all three</b> – line-to-line voltages and all three currents; a big difference between phases points to a supply, connection or winding problem. See ' + A('instruments.html', 'Test Instruments') + ' and ' + A('metertricks.html', 'Meter tricks') + '.']) +
+        '<b>Measure all three</b> – line-to-line voltages and all three currents; a big difference between phases points to a supply, connection or winding problem. See ' + A('instruments.html', 'Test Instruments &amp; How to Use Them') + ' and ' + A('metertricks.html', 'Multimeter &amp; Clamp-Meter Tricks') + '.']) +
       CALC('motor.html', 'Motors') + NOTE
     ],
     ['eto', '🎓', 'What to remember', () =>
@@ -152,7 +152,7 @@
         'P = √3 × V<sub>L</sub> × I<sub>L</sub> × cos φ.',
         'Swap two phases → motor reverses. Check sequence after cable work.',
         'Single-phasing: running motor overheats, stopped motor won’t start.',
-        `Next: ${A('pfbasics.html', 'Power & Power Factor')}. Before: ${A('acbasics.html', 'AC Fundamentals')}. Safety first: ${A('safety.html', 'Electrical Safety')}.`]) + NOTE
+        `Next: ${A('pfbasics.html', 'Power & Power Factor')}. Before: ${A('acbasics.html', 'AC Fundamentals')}. Safety first: ${A('safety.html', 'Electrical Safety &amp; Isolation')}.`]) + NOTE
     ],
     ['sources', '📚', 'Sources & further reading', () =>
       '<p>Reference pages for the definitions and formulas used here. Links open in a new tab; pages can move or change.</p>' +

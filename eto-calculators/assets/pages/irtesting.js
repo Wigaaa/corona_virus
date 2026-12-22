@@ -81,10 +81,10 @@
         '<b>Cables, switchboards and the ship installation</b>: test values used by class and the MCA.',
         '<b>HV machines and cables</b>: withstand tests after installation and the step-voltage test.',
         'Finding the cause of a low reading.']) +
-      `<p>Related: ${A('insulation.html', 'Earthing &amp; Insulation')} (calculators for correction to 40 °C and PI / DAR), ${A('instruments.html', 'Test Instruments')} (using the tester), ${A('earthfault.html', 'Earth Fault Hunting')} (live systems with an insulation monitor), ${A('cablefault.html', 'Cable Fault Location')}, ${A('condition.html', 'Thermography &amp; Condition Monitoring')}, ${A('motorguide.html', 'Electric Motors')}, ${A('hvsystems.html', 'High-Voltage Systems')} and ${A('starters.html', 'Motor Starters')}.</p>` + NOTE
+      `<p>Related: ${A('insulation.html', 'Earthing &amp; Insulation')} (calculators for correction to 40 °C and PI / DAR), ${A('instruments.html', 'Test Instruments &amp; How to Use Them')} (using the tester), ${A('earthfault.html', 'Earth Fault Hunting')} (live systems with an insulation monitor), ${A('cablefault.html', 'Cable Fault Location')}, ${A('condition.html', 'Thermography &amp; Condition Monitoring')}, ${A('motorguide.html', 'Electric Motors')}, ${A('hvsystems.html', 'High-Voltage Systems')} and ${A('starters.html', 'Motor Starters')}.</p>` + NOTE
     ],
     ['irtest', '🔩', 'Testing motors & generators (IEEE 43)', () =>
-      `<p><b>IEEE 43-2013</b> (Recommended Practice for Testing Insulation Resistance of Electric Machinery) applies to the windings of rotating machines. The tester itself and its safe use are described on ${A('instruments.html', 'ETO Instruments (megger)')}.</p>` +
+      `<p><b>IEEE 43-2013</b> (Recommended Practice for Testing Insulation Resistance of Electric Machinery) applies to the windings of rotating machines. The tester itself and its safe use are described on ${A('instruments.html', 'Test Instruments &amp; How to Use Them')}.</p>` +
       H('Recommended DC test voltage (IEEE 43-2013, Table 1)') + TB(['Winding rated voltage (V)', 'Insulation resistance test direct voltage (V)'], [
         ['Less than 1000', '500'],
         ['1000 – 2500', '500 – 1000'],

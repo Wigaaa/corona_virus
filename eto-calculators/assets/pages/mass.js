@@ -94,7 +94,7 @@
     ['overview', '🧭', 'Overview', () =>
       '<p>Autonomous and remotely operated ships – Maritime Autonomous Surface Ships (MASS) – are moving from trials into regulation. In May 2026 IMO adopted the non-mandatory MASS Code. For the ETO, MASS means more sensors, more data links, more automation to keep alive – and a ship that must look after itself when something fails.</p>' +
       L(['Degrees of autonomy (2021 scoping exercise) and how the MASS Code classifies instead.', 'The Remote Operations Centre and the ship–shore link.', 'Sensors and situational awareness.', 'Fallback states, redundancy and fault-finding.']) +
-      `<p>Not repeated here: satcom hardware and LAN (${A('shipnet.html', 'Onboard Networks & Satcom')}), cyber rules UR E26/E27 (${A('cyber.html', 'Cyber & OT Security')}), and trend monitoring (${A('condition.html', 'Condition Monitoring')}).</p>` + NOTE
+      `<p>Not repeated here: satcom hardware and LAN (${A('shipnet.html', 'Onboard Networks & Satcom')}), cyber rules UR E26/E27 (${A('cyber.html', 'Cyber & OT Security')}), and trend monitoring (${A('condition.html', 'Thermography &amp; Condition Monitoring')}).</p>` + NOTE
     ],
     ['levels', '🤖', 'Autonomy degrees & the MASS Code', () =>
       F1() +

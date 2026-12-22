@@ -78,7 +78,7 @@
       L([
         'The galley is normally fed from its own distribution board on the main switchboard, with a breaker for each appliance.',
         'It is a non-essential consumer: on generator overload the PMS sheds it early – see ' + A('pmsguide.html', 'Power Management System') + '.',
-        'Ship systems are usually insulated (IT). An element or dishwasher earth fault does not trip a breaker; it shows as a low-insulation alarm – see ' + A('earthfault.html', 'Earth Fault Finding') + '.',
+        'Ship systems are usually insulated (IT). An element or dishwasher earth fault does not trip a breaker; it shows as a low-insulation alarm – see ' + A('earthfault.html', 'Earth Fault Hunting') + '.',
         'Many large appliances are three-phase. Check that all three element groups draw current – a lost group gives slow heating, not a trip.']) + NOTE
     ],
     ['elements', '🔥', 'Heating elements & controls', () =>

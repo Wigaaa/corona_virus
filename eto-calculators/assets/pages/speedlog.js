@@ -140,7 +140,7 @@ return ETO.fig({ id: 'sog', title: 'STW, current and SOG – and what dual-axis 
         'A sudden change usually means fouling, air or a fault – not a calibration problem.']) + NOTE
     ],
     ['deps', '🕸️', 'Interfaces & dependencies', () =>
-      `<p>Speed data is sent mainly as <b>IEC 61162-1</b> (NMEA 0183) serial sentences, on newer bridges also over Ethernet (<b>IEC 61162-450</b>). Wiring, RS-422 and network detail are in ${A('indcomms.html', 'Industrial Communications')}; decode a sentence with the ${A('network.html', 'Network &amp; Serial Calculators')} (NMEA decoder).</p>` +
+      `<p>Speed data is sent mainly as <b>IEC 61162-1</b> (NMEA 0183) serial sentences, on newer bridges also over Ethernet (<b>IEC 61162-450</b>). Wiring, RS-422 and network detail are in ${A('indcomms.html', 'Industrial Communications')}; decode a sentence with the ${A('network.html', 'Networks &amp; Serial Links')} page (NMEA decoder).</p>` +
       H('Outputs') + TB(['Output', 'Notes'], [
         ['VBW sentence', 'Dual ground / water speed: longitudinal and transverse water speed and ground speed with status flags'],
         ['VHW sentence', 'Water speed and heading'],
@@ -160,7 +160,7 @@ return ETO.fig({ id: 'sog', title: 'STW, current and SOG – and what dual-axis 
         'Links: ' + A('gyro.html', 'Gyrocompass &amp; Heading Systems') + ', ' + A('radar.html', 'Radar &amp; ARPA') + ', ' + A('ecdis.html', 'ECDIS') + ', ' + A('vdr.html', 'VDR / S-VDR') + ', ' + A('autopilot.html', 'Autopilot – Heading &amp; Track Control') + ', ' + A('bam.html', 'Bridge Alert Management') + '.',
         'A log failure can raise alarms on several systems at once – start fault finding at the log electronics and distribution unit.']) +
       H('Power supply') + L([
-        'Normally fed from the bridge navigation distribution panel (main and emergency supply); some installations have UPS back-up – see ' + A('upsguide.html', 'Battery &amp; UPS') + '.',
+        'Normally fed from the bridge navigation distribution panel (main and emergency supply); some installations have UPS back-up – see ' + A('upsguide.html', 'Battery &amp; UPS Systems') + '.',
         'As a SOLAS V/19 navigational aid it must be supplied by the emergency source (SOLAS II-1 Reg. 43 – 18 hours cargo ships; Reg. 42 – 36 hours passenger ships).',
         'Know which breaker feeds the bridge unit and which feeds the transceiver near the sensor – they may be different.']) + NOTE
     ],
@@ -171,7 +171,7 @@ return ETO.fig({ id: 'sog', title: 'STW, current and SOG – and what dual-axis 
         'The difference between STW and SOG, and which speed each consumer (radar, ECDIS, gyro, wind, VDR) is using now.',
         'How the log indicates water track vs bottom track, and how that status reaches the consumers.',
         'The calibration procedure, where the correction factors are entered, and the last calibration record.',
-        'The output sentences, baud rate and distribution – and how to check them read-only with a serial listener and the ' + A('network.html', 'NMEA decoder') + '.',
+        'The output sentences, baud rate and distribution – and how to check them read-only with a serial listener and the ' + A('network.html', 'Networks &amp; Serial Links') + ' page.',
         'The sea valve / sensor withdrawal procedure and the watertight-integrity precautions.',
         'Power supply, emergency supply and breakers for the bridge unit and the sensor electronics.',
         'That the officers are the users: agree every change, test or isolation with the OOW / Master and record it.']) + NOTE

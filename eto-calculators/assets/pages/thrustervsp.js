@@ -62,7 +62,7 @@ return ETO.fig({ id: 'tvs', title: 'Voith-Schneider propeller – side view and 
       L([
         'Voith launched the eVSP in 2020: a permanent-magnet synchronous motor is built into the propeller, so the separate motor and the two-stage speed reduction of a conventional VSP are no longer needed.',
         'Voith supplies eVSPs to offshore wind service vessels – for example eight units for four Østensjø vessels built by Gondan.',
-        'ETO points: the motor is always VFD-fed; a PM motor generates voltage whenever it turns – the windmilling warning in the ' + A('thrusterpod.html', 'Pods & Rim-Driven') + ' guide applies; motor insulation and cooling are now part of the propeller.']) + NOTE
+        'ETO points: the motor is always VFD-fed; a PM motor generates voltage whenever it turns – the windmilling warning in the ' + A('thrusterpod.html', 'Pods &amp; Rim-Driven Thrusters') + ' guide applies; motor insulation and cooling are now part of the propeller.']) + NOTE
     ],
     ['eto', '🎓', 'What the ETO should know', () =>
       L([

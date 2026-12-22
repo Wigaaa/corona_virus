@@ -77,7 +77,7 @@
         ['Navigation equipment', 'Gyro, ECDIS, radar consoles, VDR (VDR has its own reserve source)', 'UPS or 24 V DC'],
         ['Switchboard control', 'Breaker closing / tripping, protection relays, synchronising', '24 V or 110 V DC from battery / UPS'],
         ['Hybrid / ESS (brief)', 'Peak shaving, spinning reserve, zero-emission harbour mode', 'Large Li-ion battery systems with BMS and DC converters']]) +
-      H('Related pages') + `<p>${A('battery.html', 'Battery &amp; UPS calculations')} (capacity, autonomy, charger sizing), ${A('instruments.html', 'ETO Instruments (battery tester)')}, ${A('switchboards.html', 'Main &amp; Emergency Switchboards guide')}.</p>` + NOTE
+      H('Related pages') + `<p>${A('battery.html', 'Battery &amp; UPS')} (capacity, autonomy, charger sizing), ${A('instruments.html', 'Test Instruments &amp; How to Use Them')}, ${A('switchboards.html', 'Main &amp; Emergency Switchboards')}.</p>` + NOTE
     ],
     ['types', '🧪', 'Battery types', () =>
       TB(['Type', 'Nominal cell voltage', 'Characteristics', 'Ventilation / gas', 'Typical life (typical)'], [
@@ -110,7 +110,7 @@
         'An <b>earth-fault (insulation) monitor</b> alarms on low insulation on either pole; a second fault on the other pole is a short circuit and can cause false operation of control circuits (e.g. a relay energised without its contact).',
         'Find DC earth faults by sectioning circuits (with permission), or with a portable DC earth-fault locator (injection + clamp) – avoid disconnecting safety circuits without informing the bridge / ECR.',
         'Distribution boards have fuses or MCBs per circuit; selectivity matters so one fault does not lose a whole board.']) +
-      `<p>Charger and autonomy calculations: ${A('battery.html', 'Battery &amp; UPS calculations')}.</p>` + NOTE
+      `<p>Charger and autonomy calculations: ${A('battery.html', 'Battery &amp; UPS')}.</p>` + NOTE
     ],
     ['ups', '🔄', 'UPS topologies & bypass', () =>
       FIG() + TB(['Topology', 'How it works', 'Transfer on mains loss', 'Typical use'], [
@@ -181,7 +181,7 @@
         'Battery room safety, hydrogen hazard, PPE and first aid for electrolyte.',
         'Li-ion: BMS alarms, emergency procedure, fire-fighting arrangement.',
         'Battery replacement planning: lead times, approved types, disposal as hazardous waste.',
-        `Autonomy and charger calculations – see ${A('battery.html', 'Battery &amp; UPS calculations')}.`]) + NOTE
+        `Autonomy and charger calculations – see ${A('battery.html', 'Battery &amp; UPS')}.`]) + NOTE
     ],
     ['maint', '🛠️', 'Maintenance & testing', () =>
       TB(['Interval (typical)', 'Task'], [
@@ -204,7 +204,7 @@
         'UPS log: alarms, transfers, autonomy test results, firmware and settings.',
         'GMDSS battery checks are recorded in the GMDSS radio log.',
         'Keep records in the PMS (planned maintenance system) – checked by class, flag, PSC and clients.']) +
-      `<p>Testers: ${A('instruments.html', 'ETO Instruments (battery tester)')}.</p>` + NOTE
+      `<p>Testers: ${A('instruments.html', 'Test Instruments &amp; How to Use Them')}.</p>` + NOTE
     ],
     ['trouble', '🧰', 'Troubleshooting', () =>
       TB(['Symptom', 'Likely causes', 'Checks / actions'], [

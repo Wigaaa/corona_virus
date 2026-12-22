@@ -78,7 +78,7 @@
         '<b>Type approval</b> – originally IMO Guidelines <b>G8</b>; replaced by the mandatory <b>BWMS Code</b> for systems installed from late 2020. Systems using active substances (e.g. chlorine, ozone) also need IMO <b>G9</b> (GESAMP) approval.',
         '<b>USCG type approval</b> (46 CFR 162.060) is required for discharge in US waters; it uses its own test protocols, and some systems have different operating limits under USCG and IMO certificates.',
         '<b>Commissioning testing</b> (sampling and analysis after installation) is now required for new installations – see the maintenance tab.']) +
-      `<p>Related pages: ${A('pumps.html', 'Pumps guide')}, ${A('valves.html', 'Remote Control Valves guide')}, ${A('harmonics.html', 'Harmonics & THD')}.</p>` + NOTE
+      `<p>Related pages: ${A('pumps.html', 'Pumps')}, ${A('valves.html', 'Remote Control Valve Systems')}, ${A('harmonics.html', 'Harmonics & THD')}.</p>` + NOTE
     ],
     ['tech', '🧪', 'Treatment technologies', () =>
       `<p>Almost all systems use two stages: <b>solid–liquid separation</b> (filtration, sometimes cyclone) to remove larger organisms and sediment, followed by <b>disinfection</b>. The two most common disinfection methods on ships are <b>UV</b> and <b>electro-chlorination</b>.</p>` +
@@ -136,7 +136,7 @@
         'Repeated backflush or continuous high dP means heavy sediment, mesh damage or backflush failure – flow may need to be reduced.',
         'Backflush water goes overboard at the uptake location (this is allowed since it returns to the same place).']) +
       H('Valves') + L([
-        'Remote-controlled (pneumatic / hydraulic / electric) valves select treatment, bypass, backflush and overboard routes – see the ' + A('valves.html', 'Remote Control Valves guide') + '.',
+        'Remote-controlled (pneumatic / hydraulic / electric) valves select treatment, bypass, backflush and overboard routes – see the ' + A('valves.html', 'Remote Control Valve Systems') + ' guide.',
         'Position feedback (limit switches) is critical: the BWMS logs valve positions to prove that water was treated and that <b>bypass was not used</b> without record.',
         'A <b>flow-control valve</b> after the reactor / dosing point limits flow to the treatment rated capacity.',
         'Interlocks prevent ballast pumps running through the system unless the system is ready.']) +
@@ -145,7 +145,7 @@
         'Flow meters need straight pipe runs, correct earthing and a full pipe – air and partial filling give false readings.',
         'Flow signals (4–20 mA) are logged; a failed flow meter usually stops treatment.']) +
       H('Pumps') + L([
-        'Ballast pumps must not exceed the treatment rated capacity; VFDs or throttling may be needed – see the ' + A('pumps.html', 'Pumps guide') + '.',
+        'Ballast pumps must not exceed the treatment rated capacity; VFDs or throttling may be needed – see the ' + A('pumps.html', 'Pumps') + ' guide.',
         'Filter and reactor pressure drop reduce pump capacity – check after retrofit.']) + NOTE
     ],
     ['elec', '⚡', 'Electrical, power & control system', () =>

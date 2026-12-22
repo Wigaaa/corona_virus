@@ -132,7 +132,7 @@
         '<b>Monitoring relays</b>: phase failure, phase sequence, voltage, imbalance, current and thermistor (PTC) relays – the closed-circuit principle and the limits.',
         '<b>Pilot devices</b>: push-buttons, selector switches with their target tables, indicator lamps and colours.',
         '<b>Solid-state relays</b>: voltage drop and heat, leakage current and the short-circuit failure mode.']) +
-      `<p>Related: ${A('starters.html', 'Motor Starters')} (DOL, star-delta, reversing, interlocks), ${A('protrelays.html', 'Protection Relays')} (generator and feeder protection), ${A('earthfault.html', 'Earth Fault Hunting')}, ${A('proxsensors.html', 'Position &amp; Proximity Sensors')} and the timed-contact symbols in ${A('drawings.html', 'Electrical Drawings &amp; Symbols')}.</p>` + NOTE
+      `<p>Related: ${A('starters.html', 'Motor Starters')} (DOL, star-delta, reversing, interlocks), ${A('protrelays.html', 'Protection Relays &amp; Coordination')} (generator and feeder protection), ${A('earthfault.html', 'Earth Fault Hunting')}, ${A('proxsensors.html', 'Position &amp; Proximity Sensors')} and the timed-contact symbols in ${A('drawings.html', 'Electrical Drawings &amp; Symbols')}.</p>` + NOTE
     ],
     ['supply', '🔌', 'Control supply & control transformers', () =>
       FIG1() + L([
@@ -183,8 +183,8 @@
         'Adjustable delays (for example 0–20 s on a Siemens 3UG4615) let the relay ride through short voltage dips and motor starting without nuisance trips.',
         '<b>Regenerative voltage</b>: after one phase fails, a running motor can generate up to about 90 % of line voltage on the failed phase. A simple relay may not see the fault – the maker names models that do.',
         'A thermistor relay protects the winding directly – it also catches blocked cooling, high ambient and frequent starts that a current-based overload relay cannot see. The PTC sensors are built into the winding (“Mark A” sensors in IEC 60947-8); the 2021 edition of the standard adds requirements for detecting a short circuit or a broken wire in the sensor circuit.',
-        'At a shore connection, a meter or lamps showing the correct phase sequence are required by the UK MCA code for small vessels (MGN 629, 8.13.4). Check what your own shore panel has – see the shore power part of ' + A('hybrid.html', 'Hybrid Power &amp; Shore Power') + '.',
-        'Generator and switchboard protection (reverse power, under / overvoltage and frequency trips) is in ' + A('protrelays.html', 'Protection Relays') + '; insulation monitoring is in ' + A('earthfault.html', 'Earth Fault Hunting') + '.']) + NOTE
+        'At a shore connection, a meter or lamps showing the correct phase sequence are required by the UK MCA code for small vessels (MGN 629, 8.13.4). Check what your own shore panel has – see the shore power part of ' + A('hybrid.html', 'Hybrid Power, Batteries &amp; Shore Power') + '.',
+        'Generator and switchboard protection (reverse power, under / overvoltage and frequency trips) is in ' + A('protrelays.html', 'Protection Relays &amp; Coordination') + '; insulation monitoring is in ' + A('earthfault.html', 'Earth Fault Hunting') + '.']) + NOTE
     ],
     ['pilot', '🔘', 'Pilot devices', () =>
       '<p><b>Pilot devices</b> are the parts the operator uses or looks at: push-buttons, selector switches and indicator lamps. They switch or show the control circuit, never the motor current. Panel-mounted types fit standard mounting holes – 16 mm, 22 mm and 30.5 mm (US heavy duty).</p>' +

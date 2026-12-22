@@ -16,7 +16,7 @@
         '<b>Subcooling</b> = condensing (saturation) temperature minus liquid line temperature. It shows the condenser and charge condition and ensures solid liquid at the expansion valve.',
         'Saturation temperatures are read from the refrigerant’s pressure–temperature table or gauge scale – they are <b>refrigerant-specific</b>.',
         '<b>TXV</b> (thermostatic expansion valve) controls superheat mechanically with a bulb on the suction line; <b>EEV</b> (electronic expansion valve) is driven by a controller using pressure and temperature sensors (stepper motor or pulse-width valve).']) +
-      `<p>Related pages: ${A('motor.html', 'Motors')}, ${A('tempsensors.html', 'Temperature Sensors')}, ${A('pumps.html', 'Pumps guide')}.</p>` + NOTE
+      `<p>Related pages: ${A('motor.html', 'Motors')}, ${A('tempsensors.html', 'Temperature Sensors')}, ${A('pumps.html', 'Pumps')}.</p>` + NOTE
     ],
     ['refrig', '🧪', 'Refrigerants & environment', () =>
       TB(['Refrigerant', 'Type', 'Typical marine use', 'Notes'], [
@@ -123,7 +123,7 @@
         'Fire damper and ventilation shutdown circuits and their test procedure.',
         'Refrigerant leak detector type, calibration and alarm set-points (maker-specific).',
         'Defrost sequence, door and drain heaters and man-trapped alarm circuits: ' + A('provref.html', 'Provision Refrigeration') + '.',
-        'Pumps and fans: duty / standby changeover logic – see ' + A('pumps.html', 'Pumps guide') + '.',
+        'Pumps and fans: duty / standby changeover logic – see ' + A('pumps.html', 'Pumps') + '.',
         'Your role vs. the certified refrigeration engineer: the ETO does electrical and controls; refrigerant circuit work only if qualified and authorised.']) + NOTE
     ],
     ['maint', '🛠️', 'Maintenance & testing', () =>

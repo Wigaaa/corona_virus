@@ -68,7 +68,7 @@ return ETO.fig({ id: 'svc', title: 'Vacuum toilet system – control and the cla
         ['pH', 'About 6 to 8.5'],
         ['Total residual chlorine', 'As low as reasonably practicable, about 0.5 mg/l max'],
         ['Nitrogen / phosphorus', 'Only for special-area (Baltic passenger ship) approval']]) +
-      `<p>Related pages: ${A('pumps.html', 'Pumps guide')}, ${A('motor.html', 'Motors')}.</p>` + NOTE
+      `<p>Related pages: ${A('pumps.html', 'Pumps')}, ${A('motor.html', 'Motors')}.</p>` + NOTE
     ],
     ['types', '🧪', 'Plant types', () =>
       TB(['Type', 'Principle', 'Pros', 'Cons / ETO notes'], [
@@ -138,7 +138,7 @@ return ETO.fig({ id: 'svc', title: 'Vacuum toilet system – control and the cla
         'Chemical tank low level.',
         'Common alarm to the engine room alarm / monitoring system (AMS) and often to the bridge.']) +
       L(['Motors and pumps in wet, corrosive, H2S-rich spaces suffer from corrosion – check IP rating, glands and terminal boxes.',
-        'See ' + A('motor.html', 'Motors') + ' and ' + A('pumps.html', 'Pumps guide') + ' for motor and pump fault finding.']) + NOTE
+        'See ' + A('motor.html', 'Motors') + ' and ' + A('pumps.html', 'Pumps') + ' for motor and pump fault finding.']) + NOTE
     ],
     ['ops', '🚦', 'Operation & discharge rules', () =>
       H('Discharge conditions – qualitative (check current rules)') + TB(['Effluent', 'General MARPOL condition (typical)'], [

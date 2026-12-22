@@ -134,12 +134,12 @@
     ],
     ['onboard', '🚢', 'Earthing on board', () =>
       L([
-        '<b>No hull return</b> – the hull must not be used as a return conductor for power, heating or lighting distribution. The exceptions listed in the rules include impressed-current cathodic protection, limited locally earthed systems and insulation monitoring devices with a circulating current of no more than 30 mA. See ' + A('cathodic.html', 'Cathodic Protection') + '.',
+        '<b>No hull return</b> – the hull must not be used as a return conductor for power, heating or lighting distribution. The exceptions listed in the rules include impressed-current cathodic protection, limited locally earthed systems and insulation monitoring devices with a circulating current of no more than 30 mA. See ' + A('cathodic.html', 'Cathodic Protection &amp; Antifouling') + '.',
         '<b>Insulation monitoring</b> – a distribution system that is not earthed must have its insulation continuously monitored, with audible and visual indication of abnormally low insulation values.',
         '<b>Equipment earthing</b> – every frame, enclosure and cable armour bonded to the hull; check earth straps and PE terminals after maintenance, and on anything mounted on rubber or isolated foundations.',
-        '<b>High voltage</b> – HV systems are often earthed through a neutral earthing resistor that limits the earth-fault current; check your vessel’s HV drawings. See ' + A('hvsystems.html', 'HV Systems') + '.',
-        '<b>Shore connection</b> – shore systems are often earthed (TN). Follow the shore-connection procedure for the earthing/bonding link between ship and shore before connecting. See ' + A('hybrid.html', 'Shore Power') + '.',
-        '<b>Safety</b> – a first earth fault on an IT system does not trip, so a circuit can be faulty and still live. See ' + A('safety.html', 'Electrical Safety') + '.']) +
+        '<b>High voltage</b> – HV systems are often earthed through a neutral earthing resistor that limits the earth-fault current; check your vessel’s HV drawings. See ' + A('hvsystems.html', 'High-Voltage Systems') + '.',
+        '<b>Shore connection</b> – shore systems are often earthed (TN). Follow the shore-connection procedure for the earthing/bonding link between ship and shore before connecting. See ' + A('hybrid.html', 'Hybrid Power, Batteries &amp; Shore Power') + '.',
+        '<b>Safety</b> – a first earth fault on an IT system does not trip, so a circuit can be faulty and still live. See ' + A('safety.html', 'Electrical Safety &amp; Isolation') + '.']) +
       CALC('testing.html', 'Testing & Commissioning') + NOTE
     ],
     ['eto', '🎓', 'What to remember', () =>

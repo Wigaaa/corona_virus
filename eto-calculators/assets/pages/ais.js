@@ -69,7 +69,7 @@ return ETO.fig({ id: 'aisd', title: 'AIS VHF data link – two channels, time sl
         ['Display', 'Minimum keyboard and display (MKD) plus outputs to radar / ECDIS', 'Often no display of its own; connected to a plotter'],
         ['Reporting', 'Fixed reporting intervals by speed and course change (see VHF data link tab)', 'Less frequent reporting and lower transmit priority (ITU-R M.1371)']]) +
       H('Where AIS data goes') +
-      `<p>AIS targets are shown on the ${A('radar.html', 'Radar &amp; ARPA')} and ${A('ecdis.html', 'ECDIS')} displays and recorded by the ${A('vdr.html', 'VDR / S-VDR')}. The transponder takes heading from the ${A('gyro.html', 'Gyrocompass &amp; Heading Systems')} and position from the ${A('gnss.html', 'GNSS Receivers')}. Decode captured !AIVDM / !AIVDO sentences with the ${A('network.html', 'Network &amp; Serial Calculators (NMEA / AIS decoder)')}. AIS-SARTs are part of the survival craft equipment covered in the ${A('gmdss.html', 'GMDSS &amp; Radio Equipment guide')}.</p>` + NOTE
+      `<p>AIS targets are shown on the ${A('radar.html', 'Radar &amp; ARPA')} and ${A('ecdis.html', 'ECDIS')} displays and recorded by the ${A('vdr.html', 'VDR / S-VDR')}. The transponder takes heading from the ${A('gyro.html', 'Gyrocompass &amp; Heading Systems')} and position from the ${A('gnss.html', 'GNSS Receivers')}. Decode captured !AIVDM / !AIVDO sentences with the ${A('network.html', 'Networks &amp; Serial Links')} page. AIS-SARTs are part of the survival craft equipment covered in the ${A('gmdss.html', 'GMDSS &amp; Radio Equipment')} guide.</p>` + NOTE
     ],
     ['datalink', '📡', 'VHF data link & reporting intervals', () =>
       H('Channels (ITU-R M.1371)') + TB(['Channel', 'Frequency', 'Use'], [
@@ -121,7 +121,7 @@ return ETO.fig({ id: 'aisd', title: 'AIS VHF data link – two channels, time sl
         ['Rate of turn', '-128 in the raw field'],
         ['Latitude / longitude', '91 degrees / 181 degrees']]) +
       L([
-        'Paste an !AIVDO (own ship) sentence from the transponder’s output into the ' + A('network.html', 'NMEA / AIS decoder') + ' to see exactly what other ships receive – a heading of 511 means the gyro input is missing.',
+        'Paste an !AIVDO (own ship) sentence from the transponder’s output into the ' + A('network.html', 'Networks &amp; Serial Links') + ' page to see exactly what other ships receive – a heading of 511 means the gyro input is missing.',
         'The <b>position accuracy flag</b> is 1 for high accuracy (better than 10 m, e.g. DGNSS) and 0 for low accuracy (ITU-R M.1371).',
         'IMO guidance on operational use (IMO Res. A.1106(29), Revised guidelines for the onboard operational use of shipborne AIS) reminds the bridge to check static data and update voyage data and navigational status.']) + NOTE
     ],
@@ -158,7 +158,7 @@ return ETO.fig({ id: 'aisd', title: 'AIS VHF data link – two channels, time sl
         ['EPIRB-AIS', '974XXYYYY', 'AIS locating signal of an EPIRB']]) +
       H('AIS-SART') + L([
         'An <b>AIS-SART</b> transmits AIS position reports from a survival craft; it shows on AIS displays, radar and ECDIS as a SART symbol.',
-        'An AIS-SART may be carried instead of a radar SART under SOLAS / GMDSS rules – it relies on other ships’ AIS receivers rather than X-band radar. Numbers carried and stowage are in the ' + A('gmdss.html', 'GMDSS &amp; Radio Equipment guide') + ' (SOLAS III/6).',
+        'An AIS-SART may be carried instead of a radar SART under SOLAS / GMDSS rules – it relies on other ships’ AIS receivers rather than X-band radar. Numbers carried and stowage are in the ' + A('gmdss.html', 'GMDSS &amp; Radio Equipment') + ' guide (SOLAS III/6).',
         'Test only in the maker’s <b>test mode</b>, which uses a test status so it is not treated as a real distress; follow the maker’s instructions.']) +
       H('AIS MOB and EPIRB-AIS') + L([
         'Personal AIS MOB devices (972) and the AIS locating signal of newer EPIRBs (974) appear on the AIS / ECDIS display as distress targets – crews should know what they look like.',
@@ -177,14 +177,14 @@ return ETO.fig({ id: 'aisd', title: 'AIS VHF data link – two channels, time sl
         ['Out – alerts', 'ALR / ALC / ALF (as fitted)', 'Bridge alert management / alarm panel'],
         ['Binary and safety messages', 'ABM, BBM, ABK', 'ECDIS / INS application (maker option)']]) +
       L([
-        'Sentence structure, baud rates, IEC 61162-1 / -2 / -450 and how to listen to a line with a serial adapter are covered in ' + A('indcomms.html', 'Industrial Communications') + '; decode sentences with ' + A('network.html', 'Network &amp; Serial Calculators') + '.',
+        'Sentence structure, baud rates, IEC 61162-1 / -2 / -450 and how to listen to a line with a serial adapter are covered in ' + A('indcomms.html', 'Industrial Communications') + '; decode sentences with ' + A('network.html', 'Networks &amp; Serial Links') + '.',
         'Alerts from the AIS are handled by the bridge alert management system where fitted – see ' + A('bam.html', 'Bridge Alert Management') + '.',
         'The VDR records AIS data – see ' + A('vdr.html', 'VDR / S-VDR') + '.']) +
       H('Power supply') + L([
         'The AIS is fed from the ship’s main supply with a supply from the emergency source as required by SOLAS II-1 for navigational aids and by class – check the ship’s emergency load list and drawings.',
-        'Some installations take AIS power from a UPS or the radio battery system; follow the approved drawings – see the ' + A('upsguide.html', 'Battery &amp; UPS guide') + '.',
+        'Some installations take AIS power from a UPS or the radio battery system; follow the approved drawings – see the ' + A('upsguide.html', 'Battery &amp; UPS Systems') + ' guide.',
         'A supply interruption stops transmissions; after restart the unit must regain GNSS timing before it transmits again.']) +
-      H('Cyber') + `<p>The AIS link to ECDIS and the bridge network is part of the OT network – see the ${A('cyber.html', 'Cyber &amp; OT Security guide')}. AIS messages themselves are not authenticated, so unexpected targets or messages should be cross-checked with radar.</p>` + NOTE
+      H('Cyber') + `<p>The AIS link to ECDIS and the bridge network is part of the OT network – see the ${A('cyber.html', 'Cyber &amp; OT Security')} guide. AIS messages themselves are not authenticated, so unexpected targets or messages should be cross-checked with radar.</p>` + NOTE
     ],
     ['eto', '🎓', 'What the ETO should know', () =>
       L([
@@ -192,9 +192,9 @@ return ETO.fig({ id: 'aisd', title: 'AIS VHF data link – two channels, time sl
         'How to read and check <b>static data</b> (MMSI, IMO number, name, call sign, type, dimensions, A/B/C/D for both antennas) – and that it is changed only under a documented procedure.',
         'The channels (AIS 1 161.975 MHz, AIS 2 162.025 MHz), SOTDMA principle and reporting intervals (ITU-R M.1371) – enough to explain why heading and GNSS timing matter.',
         'Internal vs external GNSS: which is in use, and what the MKD shows when the unit falls back to the internal receiver.',
-        'How to capture an !AIVDO / !AIVDM sentence and decode it with the ' + A('network.html', 'NMEA / AIS decoder') + ' to prove what is being transmitted.',
+        'How to capture an !AIVDO / !AIVDM sentence and decode it with the ' + A('network.html', 'Networks &amp; Serial Links') + ' page to prove what is being transmitted.',
         'How to read the transponder’s alarm list and VSWR / self-test information in the service menu.',
-        'The identities of AIS-SART (970), AIS MOB (972) and EPIRB-AIS (974) per ITU-R M.585, and how to test an AIS-SART safely in test mode – see the ' + A('gmdss.html', 'GMDSS &amp; Radio Equipment guide') + '.',
+        'The identities of AIS-SART (970), AIS MOB (972) and EPIRB-AIS (974) per ITU-R M.585, and how to test an AIS-SART safely in test mode – see the ' + A('gmdss.html', 'GMDSS &amp; Radio Equipment') + ' guide.',
         'The <b>annual AIS test</b> (SOLAS V/18, MSC.1/Circ.1252): who may do it, what is checked, and where the report is kept.',
         'That AIS must be kept in operation at all times (SOLAS V/19) unless the master decides otherwise under the recognised exceptions – the ETO does not switch it off for maintenance without the master’s agreement and a log entry.']) + NOTE
     ],
@@ -238,7 +238,7 @@ return ETO.fig({ id: 'aisd', title: 'AIS VHF data link – two channels, time sl
         '<b>Pilot plug</b> fitted near the conning position and working.',
         '<b>AIS in operation</b> at all times (SOLAS V/19); any switch-off logged with the reason.',
         'AIS targets displayed on radar / ECDIS; MKD free of standing alarms.',
-        'AIS-SART (where carried) in date and stowed per SOLAS III – see the ' + A('gmdss.html', 'GMDSS &amp; Radio Equipment guide') + '.',
+        'AIS-SART (where carried) in date and stowed per SOLAS III – see the ' + A('gmdss.html', 'GMDSS &amp; Radio Equipment') + ' guide.',
         'Defects recorded, reported to the company and, where required, to flag / class – PSC may treat inoperative required navigation equipment as a detainable deficiency.']) + NOTE
     ],
     ['refs', '📚', 'References', () =>

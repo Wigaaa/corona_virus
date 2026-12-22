@@ -112,7 +112,7 @@
         ['Generator panel / switchboard', 'Breakers, protection relays, synchroniser, load-sharing unit, metering', 'Connects the set to the bus and protects it'],
         ['PMS', 'PMS controllers / PLCs or integrated genset controllers', 'Plant-level decisions: start / stop, standby, sync, sharing, shedding, blackout recovery'],
         ['IAS / HMI', 'Alarm and monitoring system, operator stations', 'Operator interface, alarms, trends, event log']]) +
-      `<p>Related pages: ${A('plant.html', 'Power Plant &amp; Load Balance')}, ${A('pmssim.html', 'PMS / blackout simulator')}, ${A('dieselgen.html', 'Diesel Generators guide')} (governor, AVR, engine side), ${A('switchboards.html', 'Main &amp; Emergency Switchboards guide')}, ${A('dpsystem.html', 'DP System guide')}.</p>` + NOTE
+      `<p>Related pages: ${A('plant.html', 'Power Plant &amp; Load Balance')}, ${A('pmssim.html', 'PMS / DP / Blackout Simulator')}, ${A('dieselgen.html', 'Diesel Generators')} (governor, AVR, engine side), ${A('switchboards.html', 'Main &amp; Emergency Switchboards')}, ${A('dpsystem.html', 'Dynamic Positioning – DP')}.</p>` + NOTE
     ],
     ['arch', '🏗️', 'Architecture', () =>
       FIG2() + TB(['Component', 'Function', 'Redundancy / notes (typical)'], [
@@ -170,7 +170,7 @@
         'Shared by AVR <b>voltage droop</b> (reactive droop compensation via a CT) or by cross-current / network-based kVAr sharing.',
         'Unequal kVAr shows as unequal current and power factor at equal kW – check AVR droop settings and CT wiring.',
         'Loss of excitation on one set causes it to absorb kVAr from the others; protection must detect it.']) +
-      `<p>Governor and AVR details: ${A('dieselgen.html', 'Diesel Generators guide')}.</p>` + NOTE
+      `<p>Governor and AVR details: ${A('dieselgen.html', 'Diesel Generators')}.</p>` + NOTE
     ],
     ['shed', '✂️', 'Load shedding, preferential trip & heavy consumers', () =>
       H('Heavy consumer start request / blocking') + L([
@@ -232,7 +232,7 @@
         'Interlocks prevent shore breaker and generator breakers from closing together unless parallel transfer is approved.',
         'PMS load-dependent start and blackout start are disabled or adapted in shore mode; on loss of shore power the PMS may start generators automatically (design-dependent).',
         'Check phase sequence, voltage, frequency and earthing system before connecting (see high-voltage shore connection rules where applicable).']) +
-      `<p>Switchboard layout and interlocks: ${A('switchboards.html', 'Main &amp; Emergency Switchboards guide')}.</p>` + NOTE
+      `<p>Switchboard layout and interlocks: ${A('switchboards.html', 'Main &amp; Emergency Switchboards')}.</p>` + NOTE
     ],
     ['dp', '🛰️', 'DP vessel specifics', () =>
       L([
@@ -242,7 +242,7 @@
         '<b>Closed-bus DP</b> requires advanced generator protection (detecting faulty governor / AVR, over / under excitation, load-sharing faults) and proven ride-through, normally verified by tests in DP trials.',
         'Minimum generators online and bus configuration are defined in the CAM / TAM tables and ASOG – the ETO must not change PMS modes during DP without DPO agreement.',
         'Blackout recovery on DP must restore thrusters quickly and in an orderly way; the time is tested in DP trials.']) +
-      `<p>See ${A('dpsystem.html', 'DP System guide')} for redundancy groups, FMEA and ASOG.</p>` + NOTE
+      `<p>See ${A('dpsystem.html', 'Dynamic Positioning – DP')} for redundancy groups, FMEA and ASOG.</p>` + NOTE
     ],
     ['protection', '🛡️', 'Protection supervision & alarms', () =>
       TB(['Function', 'Purpose', 'Typical setting / note'], [

@@ -70,7 +70,7 @@ return ETO.fig({ id: 'bmc', title: 'Central alert management (CAM-HMI) – alert
         'Equipment type-approved to BAM-related standards exchanges alerts over the bridge network or serial lines; older equipment uses simple dry contacts to a conventional alarm panel.',
         'The detailed test standard for BAM is <b>IEC 62923</b> (Part 1: operational and performance requirements, methods of testing and required test results).']) +
       H('Why the ETO cares') + L([
-        'BAM ties together the ' + A('radar.html', 'Radar & ARPA') + ', ' + A('ecdis.html', 'ECDIS') + ', ' + A('autopilot.html', 'Autopilot – Heading & Track Control') + ', ' + A('bnwas.html', 'BNWAS') + ' and other bridge equipment – a fault in one interface can hide alerts from the OOW.',
+        'BAM ties together the ' + A('radar.html', 'Radar & ARPA') + ', ' + A('ecdis.html', 'ECDIS') + ', ' + A('autopilot.html', 'Autopilot – Heading & Track Control') + ', ' + A('bnwas.html', 'BNWAS – Bridge Watch Alarm') + ' and other bridge equipment – a fault in one interface can hide alerts from the OOW.',
         'Replacing a single bridge unit with a newer model changes how its alerts are handled – check before and after.']) + NOTE
     ],
     ['priorities', '🚦', 'Alert priorities & categories', () =>
@@ -122,7 +122,7 @@ return ETO.fig({ id: 'bmc', title: 'Central alert management (CAM-HMI) – alert
         ['Sensors (gyro, GNSS, speed log, echo sounder)', 'Sensor failure, data invalid, depth alarm', 'Alerts sent to the CAM-HMI and to the equipment using the data'],
         ['Engine / machinery alarm system', 'Machinery alerts relevant to the bridge', 'Shown on the bridge for information (category C) where connected']]) +
       L([
-        'See the individual guides: ' + A('radar.html', 'Radar & ARPA') + ', ' + A('ecdis.html', 'ECDIS') + ', ' + A('autopilot.html', 'Autopilot – Heading & Track Control') + ', ' + A('bnwas.html', 'BNWAS') + ', ' + A('gyro.html', 'Gyrocompass & Heading Systems') + ', ' + A('gnss.html', 'GNSS Receivers') + ', ' + A('speedlog.html', 'Speed Log') + ', ' + A('echosounder.html', 'Echo Sounder') + '.',
+        'See the individual guides: ' + A('radar.html', 'Radar & ARPA') + ', ' + A('ecdis.html', 'ECDIS') + ', ' + A('autopilot.html', 'Autopilot – Heading & Track Control') + ', ' + A('bnwas.html', 'BNWAS – Bridge Watch Alarm') + ', ' + A('gyro.html', 'Gyrocompass & Heading Systems') + ', ' + A('gnss.html', 'GNSS Receivers') + ', ' + A('speedlog.html', 'Speed Log') + ', ' + A('echosounder.html', 'Echo Sounder') + '.',
         'Bridge alerts are recorded by the ' + A('vdr.html', 'VDR / S-VDR') + ' as required by its performance standard.']) + NOTE
     ],
     ['interfaces', '🔌', 'Interfaces & dependencies', () =>
@@ -132,7 +132,7 @@ return ETO.fig({ id: 'bmc', title: 'Central alert management (CAM-HMI) – alert
         'A bridge network that carries alerts also needs cyber-security attention – see the ' + A('cyber.html', 'Cyber & OT Security') + ' guide.']) +
       H('Power supply') + L([
         'The CAM-HMI and network switches are fed as the integrator / class drawings show; loss of the alert display or network must itself be indicated.',
-        'Check which units are on the main and emergency / reserve source and on bridge UPS – see the ' + A('upsguide.html', 'Battery & UPS Systems guide') + '.']) +
+        'Check which units are on the main and emergency / reserve source and on bridge UPS – see the ' + A('upsguide.html', 'Battery &amp; UPS Systems') + ' guide.']) +
       H('Typical dependency problems') + L([
         'Network switch or serial converter failure – several equipment alerts disappear at once from the CAM-HMI.',
         'Mismatched software versions after replacing one unit – alerts not recognised or not acknowledgeable centrally.',
@@ -186,7 +186,7 @@ return ETO.fig({ id: 'bmc', title: 'Central alert management (CAM-HMI) – alert
         ['IEC 61162 series – Digital interfaces for navigation and radiocommunication equipment', 'Alert sentences and bridge network interfaces'],
         ['IMO Resolution MSC.128(75) – Performance standards for a bridge navigational watch alarm system (BNWAS)', 'BNWAS reset by acknowledging interfaced bridge equipment'],
         ['SOLAS Chapter V – Safety of Navigation', 'Carriage of the bridge equipment whose alerts are managed']]) +
-      `<p>Equipment-specific alerts come from each equipment’s IMO performance standard and the maker’s documentation. See also ${A('bnwas.html', 'BNWAS')} and ${A('ecdis.html', 'ECDIS')}.</p>` + NOTE
+      `<p>Equipment-specific alerts come from each equipment’s IMO performance standard and the maker’s documentation. See also ${A('bnwas.html', 'BNWAS – Bridge Watch Alarm')} and ${A('ecdis.html', 'ECDIS')}.</p>` + NOTE
     ]
   ];
   ETO.page({

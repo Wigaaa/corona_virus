@@ -125,7 +125,7 @@
         'Battery ESS, BMS and Li-ion safety, class rules and notations.',
         'HV and LV shore connection, frequency conversion, connection and disconnection.',
         'ETO knowledge, maintenance, troubleshooting and references.']) +
-      `<p>Small battery and UPS systems (lead-acid, NiCd, chargers, UPS topologies, battery rooms) are covered in the ${A('upsguide.html', 'Battery &amp; UPS guide')}. Shore supply compatibility and cable sizing calculations are on the ${A('plant.html', 'Power Plant &amp; shore power calculator')} page. See also the ${A('pmsguide.html', 'PMS guide')} and the ${A('switchboards.html', 'Main &amp; Emergency Switchboards guide')}.</p>` + NOTE
+      `<p>Small battery and UPS systems (lead-acid, NiCd, chargers, UPS topologies, battery rooms) are covered in the ${A('upsguide.html', 'Battery &amp; UPS Systems')} guide. Shore supply compatibility and cable sizing calculations are on the ${A('plant.html', 'Power Plant &amp; Load Balance')} page. See also the ${A('pmsguide.html', 'Power Management System')} guide and the ${A('switchboards.html', 'Main &amp; Emergency Switchboards')} guide.</p>` + NOTE
     ],
     ['arch', '🏗️', 'Hybrid architectures', () =>
       FIG() + TB(['Architecture', 'How it works', 'Points for the ETO'], [
@@ -156,7 +156,7 @@
         'Generator start / stop thresholds, battery SOC limits for each mode and load-shedding settings are vessel-specific – they are in the PMS / EMS settings list and the maker’s functional description.',
         'Know what happens on <b>loss of battery</b> (BMS trip, converter trip, string isolation): the PMS should start / connect generators or shed load according to the approved design.',
         'Know what happens on <b>loss of communication</b> between BMS, converter and PMS – the failure mode is defined by the maker and verified in the FMEA / tests.']) +
-      `<p>PMS functions in general (load-dependent start / stop, blackout recovery, load shedding): ${A('pmsguide.html', 'PMS guide')}.</p>` +
+      `<p>PMS functions in general (load-dependent start / stop, blackout recovery, load shedding): ${A('pmsguide.html', 'Power Management System')}.</p>` +
       H('DP considerations (qualitative)') + L([
         'On DP vessels, using a battery as spinning reserve or as a redundant source must be part of the approved <b>DP redundancy concept and FMEA</b> for the vessel’s DP class notation; requirements differ between class societies and DP notations.',
         'The DP worst-case failure and the battery’s available energy and power must be considered together – e.g. how long the battery can support the load after a failure.',
@@ -200,7 +200,7 @@
         'No unrelated equipment or combustible stores in the space; access restricted.',
         'Emergency stop / disconnection of the battery from outside the space where required by class.',
         'Clear signage and the maker’s safety instructions at the entrance.']) +
-      `<p>Smaller Li-ion and other battery rooms: ${A('upsguide.html', 'Battery &amp; UPS guide')}.</p>` + NOTE
+      `<p>Smaller Li-ion and other battery rooms: ${A('upsguide.html', 'Battery &amp; UPS Systems')}.</p>` + NOTE
     ],
     ['class', '📜', 'Class rules & notations', () =>
       `<p>Class rules for battery systems cover design approval, the battery space, BMS, safety systems, testing and survey. Each class society has its own rules and notations – read the rules of the vessel’s class.</p>` +
@@ -226,7 +226,7 @@
         'Know which ports on the ship’s trade require shore power, and the voltage, frequency and ship-type annex of their connections.',
         'Keep the shore connection certificate, drawings and the approved procedure on board and up to date.',
         'Keep records of each connection (times, energy, any failure to connect and why) – these can be needed for compliance reporting.',
-        `Energy-efficiency and FuelEU background: ${A('energyeff.html', 'Energy Efficiency')}.`]) + NOTE
+        `Energy-efficiency and FuelEU background: ${A('energyeff.html', 'SEEMP &amp; Energy Efficiency')}.`]) + NOTE
     ],
     ['hvsc', '⚡', 'Shore power – HV (IEC/IEEE 80005-1)', () =>
       `<p><b>IEC/IEEE 80005-1:2019</b> (Utility connections in port – Part 1: High voltage shore connection (HVSC) systems – General requirements) covers the whole HVSC system: shore supply, connection equipment (cables, plugs and sockets, cable management) and the ship-side installation, including safety circuits and procedures.</p><p>The current text is the 2019 edition with Amendments 1 and 2 (consolidated edition 2.2, 2023). The standard expects HVSC to be practicable for ships needing about 1 MVA or more, or ships with an HV main supply. Ship-specific annexes add requirements for particular ship types (for example cruise and container ships) – check which annex applies to your ship.</p>` +
@@ -262,7 +262,7 @@
         'The converter may be on shore (common for terminals serving many ships) or on board – the approved design defines which.',
         'A converter-fed supply has limited short-circuit current compared to the grid – protection settings on the ship side must be suitable for the shore supply (part of the design / coordination study).',
         'Converters introduce harmonics and have their own protection and trip behaviour – know the alarms and the trip signals passed to the ship.']) +
-      `<p>Check voltage, frequency, earthing compatibility, current and number of cables with the ${A('plant.html', 'Power Plant &amp; shore power calculator')}.</p>` + NOTE
+      `<p>Check voltage, frequency, earthing compatibility, current and number of cables with the ${A('plant.html', 'Power Plant &amp; Load Balance')} page.</p>` + NOTE
     ],
     ['proc', '🔁', 'Connection / disconnection procedure', () =>
       H('Transfer methods') + TB(['Method', 'How it works', 'Points for the ETO'], [
@@ -291,7 +291,7 @@
         'Never bypass BMS protection, ventilation interlocks or shore connection safety circuits.',
         'The class notation(s) of the vessel and what the class requires at annual / renewal survey for the battery and shore connection systems.',
         'Shore connection: transfer method, safety loop, earthing switch and interlocks, phase-sequence and voltage / frequency checks, communication with the terminal.',
-        'HV shore connection is HV work – HV safety rules, permits and authorised persons apply (see the ' + A('switchboards.html', 'Main &amp; Emergency Switchboards guide') + ' for switchboard arrangements).',
+        'HV shore connection is HV work – HV safety rules, permits and authorised persons apply (see the ' + A('switchboards.html', 'Main &amp; Emergency Switchboards') + ' guide for switchboard arrangements).',
         'Keep battery and converter software versions and settings documented; changes only with maker, company and (where required) class acceptance.']) + NOTE
     ],
     ['maint', '🛠️', 'Maintenance & testing', () =>

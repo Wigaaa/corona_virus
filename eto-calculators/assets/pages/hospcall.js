@@ -94,7 +94,7 @@
       TB(['Call', 'Where it is covered'], [
         ['Refrigerated room (man-trapped) alarm', A('chiller.html', 'Chiller &amp; Refrigeration Plant')],
         ['Engineers’ alarm', A('telephones.html', 'Telephones &amp; Talk-back')],
-        ['Dead-man / single watch alarm (UMS)', A('ums.html', 'Unmanned Machinery Space')],
+        ['Dead-man / single watch alarm (UMS)', A('ums.html', 'Unmanned Machinery Space – UMS')],
         ['General emergency alarm', A('gapa.html', 'General Alarm &amp; Public Address')]]) +
       L(['Makers such as Zenitel and Unicont offer one call system covering the hospital, refrigerated rooms and similar spaces, reporting to the watch officer (from makers’ literature).']) + NOTE
     ],

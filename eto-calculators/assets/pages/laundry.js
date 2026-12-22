@@ -83,7 +83,7 @@
         'The laundry is a non-essential load that the PMS sheds early on generator overload – see ' + A('pmsguide.html', 'Power Management System') + '.',
         'Washer-extractors use a VFD on the drum motor for slow reversing wash and fast spin. Fault codes from the drive (overcurrent, overvoltage on braking, earth fault) are common – see ' + A('vfd.html', 'VFDs &amp; Drives') + '.',
         'Dryer drum and fan motors are usually small three-phase motors with simple contactors – see ' + A('starters.html', 'Motor Starters') + '.',
-        'On an insulated (IT) system a wet heater or a leaking machine shows as a low-insulation alarm, not a trip – the laundry is a usual suspect in ' + A('earthfault.html', 'Earth Fault Finding') + '.',
+        'On an insulated (IT) system a wet heater or a leaking machine shows as a low-insulation alarm, not a trip – the laundry is a usual suspect in ' + A('earthfault.html', 'Earth Fault Hunting') + '.',
         'VFDs have EMC filters with capacitors to earth. They can affect insulation readings and the earth-fault monitor – follow the maker’s advice before megger tests.']) + NOTE
     ],
     ['heaters', '🔥', 'Heaters & controls', () =>

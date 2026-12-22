@@ -72,7 +72,7 @@
         'The <b>PLC / control panel</b>, sensors (pressure, flow, conductivity, temperature, level) and the <b>salinometer + dump valve</b>.',
         'UV steriliser lamp ballasts, dosing pumps, chlorinator, heaters and alarm interfaces to the AMS.',
         'Calibration, fault finding and records that port-health and flag inspectors may check.']) +
-      `<p>Related pages: ${A('pumps.html', 'Pumps guide')}, ${A('motor.html', 'Motors')}, ${A('signals.html', 'Signals & Loops')}.</p>` + NOTE
+      `<p>Related pages: ${A('pumps.html', 'Pumps')}, ${A('motor.html', 'Motors')}, ${A('signals.html', 'Signals & Loops')}.</p>` + NOTE
     ],
     ['ro', '🧪', 'Reverse osmosis plant structure', () =>
       `<p>Osmosis moves water from the dilute side to the concentrated side of a membrane. Applying a pressure higher than the <b>osmotic pressure</b> of seawater (typically about 25–27 bar at normal salinity) reverses the flow: fresh water (<b>permeate</b>) passes the membrane, salts stay in the <b>brine / concentrate</b>.</p>` +
@@ -171,7 +171,7 @@
         ['High product tank level', 'Production stop'],
         ['Low vacuum / high boiling temp (evaporator)', 'Alarm – check ejector and air leaks'],
         ['Low engine jacket-water temperature (evaporator)', 'Reduce heat input or stop – protect engine']]) +
-      `<p>See ${A('motor.html', 'Motors')} and ${A('pumps.html', 'Pumps guide')}.</p>` + NOTE
+      `<p>See ${A('motor.html', 'Motors')} and ${A('pumps.html', 'Pumps')}.</p>` + NOTE
     ],
     ['ops', '🚦', 'Operation & water quality rules', () =>
       H('Where NOT to produce water') + L([

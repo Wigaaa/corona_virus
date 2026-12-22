@@ -42,7 +42,7 @@ return ETO.fig({ id: 'ttn', title: 'Bow tunnel thruster – transverse section (
         ['CP at constant speed', 'Motor runs at full speed; pitch varied hydraulically', 'Starting method (DOL, star-delta, auto-transformer, soft starter); zero-pitch start interlock; PMS power reserve'],
         ['Permanent-magnet motor', 'PM motor on the thruster', 'Generates voltage whenever the propeller turns – windmilling hazard'],
         ['Rim-driven tunnel', 'PM motor built into the tunnel rim; blades on the rotor ring; no gearbox', 'e.g. Kongsberg RD-TT, Brunvoll RDT, Schottel SRT – no gear oil, but rim bearing, seals and stator cooling to watch'],
-        ['Combined azimuth / tunnel', 'Retractable unit used as a tunnel thruster when raised', 'See the ' + A('thrusterazimuth.html', 'Azimuth & Retractable') + ' guide']]) + NF1() + NOTE
+        ['Combined azimuth / tunnel', 'Retractable unit used as a tunnel thruster when raised', 'See the ' + A('thrusterazimuth.html', 'Azimuth &amp; Retractable Thrusters') + ' guide']]) + NF1() + NOTE
     ],
     ['hydro', '🌊', 'Speed, cavitation & ventilation', () =>
       L([

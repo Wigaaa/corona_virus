@@ -245,7 +245,7 @@
       L([
         'A magnet on a moving part – a piston, a float, a door – with a reed switch or Hall sensor outside is a common way to detect position through a non-magnetic wall.',
         'An encoder that counts the wrong way has A and B swapped (or the direction set wrongly in the counter) – it follows from how the direction is decoded.',
-        'Encoders and resolvers are found on cranes, winches, jacking systems and thruster steering feedback – see ' + A('craneguide.html', 'Cranes') + ' and ' + A('thrusterazimuth.html', 'Azimuth Thrusters') + '. Engine speed pick-ups and crank-angle sensors are in ' + A('mesensors.html', 'Engine Sensors &amp; Instrumentation') + '.']) + NOTE
+        'Encoders and resolvers are found on cranes, winches, jacking systems and thruster steering feedback – see ' + A('craneguide.html', 'Cranes') + ' and ' + A('thrusterazimuth.html', 'Azimuth &amp; Retractable Thrusters') + '. Engine speed pick-ups and crank-angle sensors are in ' + A('mesensors.html', 'Engine Sensors &amp; Instrumentation') + '.']) + NOTE
     ],
     ['faults', '🔍', 'Fault-finding', () =>
       TB(['Symptom', 'Check'], [

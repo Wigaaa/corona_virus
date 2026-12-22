@@ -300,7 +300,7 @@
         'One line stands for all phases of a circuit, so the whole power system fits on one or a few sheets.',
         'Read it from the sources (generators, shore, emergency generator) to the loads, section by section.',
         'Look for every possible supply into a section before planning an isolation: generators, bus-ties, interconnectors, shore connection and transformer back-feed.',
-        'Protection is often written as IEEE C37.2 device numbers next to breakers and relays – see ' + A('protrelays.html', 'Protection Relays') + ' for the meanings.',
+        'Protection is often written as IEEE C37.2 device numbers next to breakers and relays – see ' + A('protrelays.html', 'Protection Relays &amp; Coordination') + ' for the meanings.',
         'The emergency switchboard and the 230 V / 24 V systems are usually on their own sheets – follow the cross-references.']) + NOTE
     ],
     ['symbols', '🔣', 'Symbols (IEC 60617)', () =>

@@ -74,7 +74,7 @@
         ['CCTV', 'IP cameras, PoE switch, recorder (NVR), monitors', 'Watch-keeping aid; on some passenger ships a rule requirement']]) +
       L([
         'Satcom links, the ship LAN, Wi-Fi and network segmentation are covered in ' + A('shipnet.html', 'Onboard Networks &amp; Satcom') + ' – this guide does not repeat them.',
-        'Keeping crew and guest networks apart from ship systems: ' + A('cyber.html', 'Cyber Security') + '.']) + NOTE
+        'Keeping crew and guest networks apart from ship systems: ' + A('cyber.html', 'Cyber &amp; OT Security') + '.']) + NOTE
     ],
     ['tvro', '🛰️', 'Satellite TV reception (TVRO)', () =>
       FIG1() +
@@ -110,7 +110,7 @@
         'The 2022 amendments to the Maritime Labour Convention (in force 23 December 2024) add social connectivity to the recreational facilities the ship must provide (Standard A3.1).',
         'The guidance (Guideline B3.1.11) speaks of reasonable access to ship-to-shore telephone, e-mail and internet, with any charges reasonable.',
         'In the UK, MGN 707 explains how this applies and warns of the cyber risk of crew access (from search results – the MCA page could not be opened here).',
-        'For the ETO this usually means keeping the crew Wi-Fi, access points and the crew network working – and kept separate from ship systems: ' + A('cyber.html', 'Cyber Security') + '.']) + NOTE
+        'For the ETO this usually means keeping the crew Wi-Fi, access points and the crew network working – and kept separate from ship systems: ' + A('cyber.html', 'Cyber &amp; OT Security') + '.']) + NOTE
     ],
     ['power', '🔌', 'Power & cabling', () =>
       L([

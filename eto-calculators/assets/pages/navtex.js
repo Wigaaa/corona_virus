@@ -150,7 +150,7 @@
         ['Printer', 'Paper, print quality'],
         ['Antenna & coax', 'Secure, connector sealed, no damage'],
         ['Alarm', 'D alarm sounds at the bridge']]) +
-      L(['Planned maintenance: ' + A('maintenance.html', 'Maintenance Planner') + '.']) + NOTE
+      L(['Planned maintenance: ' + A('maintenance.html', 'Preventive Maintenance &amp; Spares') + '.']) + NOTE
     ],
     ['trouble', '🔧', 'Troubleshooting', () =>
       TB(['Symptom', 'Likely causes', 'Check'], [

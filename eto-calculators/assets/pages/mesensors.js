@@ -122,7 +122,7 @@
         ['Differential pressure', '4–20 mA or contact', 'Filter clogging (lube oil, fuel)'],
         ['Level switch / transmitter', 'Contact or 4–20 mA', 'Expansion tanks, sump, fuel service tank']]) +
       L([
-        'NAMUR NE 43: a 4–20 mA signal below 3.6 mA or above 21 mA is a failure (wire break, short or transmitter fault), not a value – see ' + A('iasplc.html', 'IAS, PLCs & Alarms') + '.',
+        'NAMUR NE 43: a 4–20 mA signal below 3.6 mA or above 21 mA is a failure (wire break, short or transmitter fault), not a value – see ' + A('iasplc.html', 'IAS, PLC &amp; Alarms') + '.',
         'Check the range on the transmitter label against the alarm system scaling – a 0–10 bar transmitter scaled as 0–16 bar gives wrong values and wrong alarms.',
         'Pressure sensors on engines sit on vibrating pipework: use the snubbers / damping and flexible hoses fitted by the maker, and support the cable.',
         'Use test valves / test cocks to raise or lower the pressure at the sensor during tests.']) + GP +
@@ -151,7 +151,7 @@
         'Agree with the engineer on watch before work – a sensor out can trigger a slowdown or shutdown, or blind one.',
         'After replacing a sensor, check type, range, wiring (2/3/4-wire, polarity) and the alarm-system scaling.']) + GP +
       H('Related guides') + L([
-        A('instruments.html', 'Instruments & Measurement') + ' – meters, calibrators and measurement basics.',
+        A('instruments.html', 'Test Instruments &amp; How to Use Them') + ' – meters, calibrators and measurement basics.',
         A('mesafety.html', 'Engine Safety & Alarm System') + ' – what the sensors trigger.',
         A('dieselgen.html', 'Diesel Generators') + ' – governor and pickups on generator engines.']) + NOTE
     ],

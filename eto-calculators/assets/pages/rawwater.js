@@ -111,7 +111,7 @@ return ETO.fig({ id: 'rwf', title: 'Fire water on an elevated jack-up – redund
         ['Deck wash and utility', 'Hoses, washdown, sanitary flushing (where sea water is used)'],
         ['Fresh water maker feed', 'Feed for reverse osmosis or evaporator water makers'],
         ['Service to other systems', 'Cement unit, mud mixing, electro-chlorination (MGPS) feed, sewage dilution']]) +
-      `<p>Related pages: ${A('pumps.html', 'Pumps guide')} (general pump theory, starters, protection), ${A('jackingguide.html', 'Jacking Systems guide')}, ${A('jetting.html', 'Jetting System guide')}, ${A('insulation.html', 'Earthing &amp; Insulation')}.</p>` + NOTE
+      `<p>Related pages: ${A('pumps.html', 'Pumps')} (general pump theory, starters, protection), ${A('jackingguide.html', 'Jacking Systems')}, ${A('jetting.html', 'Jetting System – Jack-ups')}, ${A('insulation.html', 'Earthing &amp; Insulation')}.</p>` + NOTE
     ],
     ['install', '🏗️', 'Pump types & installation', () =>
       TB(['Type', 'Arrangement', 'Pros / cons (typical)'], [
@@ -154,7 +154,7 @@ return ETO.fig({ id: 'rwf', title: 'Fire water on an elevated jack-up – redund
         'Fire pumps are normally fed from the main switchboard with an alternative supply arrangement (and / or a diesel-driven or emergency-supplied pump) – see the fire-water tab.',
         'Large raw water pumps are heavy consumers – PMS heavy-consumer request / start blocking may apply.',
         'Voltage drop on long cables at start: check motor terminal voltage at starting meets maker minimum.',
-        `See ${A('pumps.html', 'Pumps guide')} for general starter and VFD theory.`]) + NOTE
+        `See ${A('pumps.html', 'Pumps')} for general starter and VFD theory.`]) + NOTE
     ],
     ['protect', '🛡️', 'Motor protection & insulation monitoring', () =>
       TB(['Protection', 'Why it matters for submersibles', 'Typical device'], [
@@ -240,7 +240,7 @@ return ETO.fig({ id: 'rwf', title: 'Fire water on an elevated jack-up – redund
         'Pump pulling procedure, lifting equipment, and how to disconnect / reconnect the cable safely.',
         'MGPS / electro-chlorination system: rectifier, cells, flow and hydrogen interlocks.',
         'Interaction with jacking and preloading – do not change pump status during critical jacking without coordination.',
-        `Background: ${A('jackingguide.html', 'Jacking Systems guide')}, ${A('jetting.html', 'Jetting System guide')}.`]) + NOTE
+        `Background: ${A('jackingguide.html', 'Jacking Systems')}, ${A('jetting.html', 'Jetting System – Jack-ups')}.`]) + NOTE
     ],
     ['maint', '🛠️', 'Maintenance & testing', () =>
       TB(['Interval (typical)', 'Task'], [

@@ -25,26 +25,26 @@
         '<b>UK example (MSN 1860):</b> a ship need not carry an ETO unless agreed with the flag Administration and shown on the Safe Manning Document – but anyone employed as ETO must hold the ETO certificate. Others may work as electrician or systems engineer under paragraph 5.',
         '<b>UK example:</b> the cadet route needs at least 6 months at sea on ships of 750 kW or more and 3 months of workshop skills training, an approved HND or Foundation Degree, the safety courses, an HV management-level course, a valid ENG1 medical and an MCA oral examination.',
         '<b>UK example:</b> without the AMERC navigation equipment (ENEM) and GMDSS radio maintenance courses the certificate carries limitations.',
-        'Interview preparation and the wider career path: ' + A('interview.html', 'ETO Interview Preparation') + '.']) + NOTE
+        'Interview preparation and the wider career path: ' + A('interview.html', 'ETO Interview Preparation – Offshore') + '.']) + NOTE
     ],
     ['competences', '🧩', 'What the ETO must be competent in', () =>
       '<p>Section A-III/6 of the STCW Code sets the competences at the <b>operational level</b> in three functions. The UK numbers them as function 3, 5 and 6. The UK oral examination syllabus (MSN 1860, Annex C) follows column 1 of Table A-III/6; its topics are listed below with the handbook guides that cover them. The guide links are the handbook’s own mapping, not part of STCW.</p>' +
       TB(['Function', 'Competence (UK oral syllabus topic)', 'Handbook guides'], [
-        ['Electrical, electronic and control engineering', 'Monitor the operation of electrical, electronic and control systems', A('motorguide.html', 'Motors') + ', ' + A('ctrlcomp.html', 'Control components')],
-        ['', 'Monitor the operation of automatic control systems of propulsion and auxiliary machinery', A('iasplc.html', 'IAS & PLC') + ', ' + A('ums.html', 'UMS')],
-        ['', 'Operate generators and distribution systems', A('pmsguide.html', 'PMS') + ', ' + A('switchboards.html', 'Switchboards')],
-        ['', 'Operate and maintain power systems in excess of 1 000 V', A('hvsystems.html', 'HV systems')],
-        ['', 'Operate computers and computer networks on ships', A('shipnet.html', 'Ship networks')],
-        ['', 'Use internal communication systems', A('indcomms.html', 'Internal comms')],
-        ['Maintenance and repair', 'Maintenance and repair of electrical and electronic equipment', A('safety.html', 'Safety & isolation') + ', ' + A('troubleshoot.html', 'Troubleshooting') + ', ' + A('firedet.html', 'Fire detection')],
-        ['', 'Maintenance and repair of automation and control systems of main propulsion and auxiliary machinery', A('pidcontrol.html', 'PID control') + ', ' + A('instruments.html', 'Instruments')],
-        ['', 'Maintenance and repair of bridge navigation equipment and ship communication systems', A('radar.html', 'Radar') + ', ' + A('ecdis.html', 'ECDIS') + ', ' + A('gmdss.html', 'GMDSS')],
-        ['', 'Maintenance and repair of electrical, electronic and control systems of deck machinery and cargo-handling equipment', A('deckmach.html', 'Deck machinery') + ', ' + A('craneguide.html', 'Cranes')],
-        ['', 'Maintenance and repair of control and safety systems of hotel equipment', A('chiller.html', 'Chillers & HVAC')],
-        ['Controlling the operation of the ship and care for persons on board', 'Safety-related competences, together with the chapter VI safety training listed in the certificate section', A('safety.html', 'Electrical Safety') + ', ' + A('psc.html', 'Port State Control')]]) +
+        ['Electrical, electronic and control engineering', 'Monitor the operation of electrical, electronic and control systems', A('motorguide.html', 'Electric Motors') + ', ' + A('ctrlcomp.html', 'Control Components &amp; Relays')],
+        ['', 'Monitor the operation of automatic control systems of propulsion and auxiliary machinery', A('iasplc.html', 'IAS, PLC &amp; Alarms') + ', ' + A('ums.html', 'Unmanned Machinery Space – UMS')],
+        ['', 'Operate generators and distribution systems', A('pmsguide.html', 'Power Management System') + ', ' + A('switchboards.html', 'Main &amp; Emergency Switchboards')],
+        ['', 'Operate and maintain power systems in excess of 1 000 V', A('hvsystems.html', 'High-Voltage Systems')],
+        ['', 'Operate computers and computer networks on ships', A('shipnet.html', 'Onboard Networks &amp; Satcom')],
+        ['', 'Use internal communication systems', A('indcomms.html', 'Industrial Communications')],
+        ['Maintenance and repair', 'Maintenance and repair of electrical and electronic equipment', A('safety.html', 'Electrical Safety &amp; Isolation') + ', ' + A('troubleshoot.html', 'Troubleshooting Assistant') + ', ' + A('firedet.html', 'Fire Detection – Ships')],
+        ['', 'Maintenance and repair of automation and control systems of main propulsion and auxiliary machinery', A('pidcontrol.html', 'PID &amp; Closed-Loop Control') + ', ' + A('instruments.html', 'Test Instruments &amp; How to Use Them')],
+        ['', 'Maintenance and repair of bridge navigation equipment and ship communication systems', A('radar.html', 'Radar &amp; ARPA') + ', ' + A('ecdis.html', 'ECDIS') + ', ' + A('gmdss.html', 'GMDSS &amp; Radio Equipment')],
+        ['', 'Maintenance and repair of electrical, electronic and control systems of deck machinery and cargo-handling equipment', A('deckmach.html', 'Deck Machinery &amp; Hydraulics') + ', ' + A('craneguide.html', 'Cranes')],
+        ['', 'Maintenance and repair of control and safety systems of hotel equipment', A('chiller.html', 'Chiller &amp; Refrigeration Plant')],
+        ['Controlling the operation of the ship and care for persons on board', 'Safety-related competences, together with the chapter VI safety training listed in the certificate section', A('safety.html', 'Electrical Safety &amp; Isolation') + ', ' + A('psc.html', 'Port State Control')]]) +
       L([
         'The HV topic in the UK syllabus includes permit to work and sanction to test, switching plans to isolate a fault, earthing, circuit-breaker checks, polarisation index and trending of insulation tests.',
-        'The maintenance topics repeat the same core skills: safe isolation, reading drawings (' + A('drawings.html', 'Reading Drawings') + '), using test instruments, fault finding and function tests of protective devices.']) + NOTE
+        'The maintenance topics repeat the same core skills: safe isolation, reading drawings (' + A('drawings.html', 'Electrical Drawings &amp; Symbols') + '), using test instruments, fault finding and function tests of protective devices.']) + NOTE
     ],
     ['reval', '🔄', 'Keeping the certificate valid', () =>
       '<p>Regulation I/11: every officer serving at sea, or returning to sea, must <b>at intervals not exceeding five years</b> meet the medical fitness standard (regulation I/9) and establish continued professional competence (section A-I/11).</p>' +

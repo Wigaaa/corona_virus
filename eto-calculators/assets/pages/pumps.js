@@ -61,7 +61,7 @@ return ETO.fig({ id: 'prs', title: 'Restart after blackout – sequential groups
         'Protection and alarms: overload, dry-run, low suction / discharge pressure, high temperature, seal leakage.',
         'Emergency stops and remote stops (fuel / lube oil pumps, ventilation) required by SOLAS.',
         'Ex-certified motors and instrumentation on pumps in hazardous areas (cargo, drilling, tankers).']) +
-      `<p>Related pages: ${A('motor.html', 'Motors')}, ${A('vfd.html', 'VFDs & Drives')}, ${A('mechthermal.html', 'Pump power calculator')}.</p>` + NOTE
+      `<p>Related pages: ${A('motor.html', 'Motors')}, ${A('vfd.html', 'VFDs & Drives')}, ${A('mechthermal.html', 'Mechanical, Fluid &amp; Thermal')}.</p>` + NOTE
     ],
     ['types', '⚙️', 'Pump types & where used', () =>
       TB(['Type', 'Principle', 'Typical services on board'], [
@@ -162,7 +162,7 @@ return ETO.fig({ id: 'prs', title: 'Restart after blackout – sequential groups
         'Power ∝ speed³: <b>P2 / P1 = (n2 / n1)³</b> – at 80 % speed the ideal shaft power is about 51 %.',
         'Real savings are lower when the system has a large static head (e.g. lifting to a high tank or overcoming fixed back-pressure) – the pump may deliver nothing below a certain speed.',
         'Throttling a valve wastes energy; reducing speed with a VFD saves it – the main reason for VFDs on SW cooling and ballast pumps.',
-        `Calculate hydraulic and motor power with the ${A('mechthermal.html', 'Pump power calculator')}.`]) +
+        `Calculate hydraulic and motor power with the ${A('mechthermal.html', 'Mechanical, Fluid &amp; Thermal')} page.`]) +
       H('Cavitation') + L([
         'Occurs when suction pressure falls below the vapour pressure of the liquid – vapour bubbles form and collapse at the impeller, causing noise (“gravel”), vibration, pitting and loss of flow.',
         'Causes: blocked suction strainer / sea chest, low tank level, high liquid temperature, suction valve partly closed, too high flow (pump running far right on its curve), air leaks.',

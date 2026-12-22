@@ -148,7 +148,7 @@
         'IACS UR M10.8: engines of 2250 kW and above, or with cylinder bore over 300 mm, need oil mist detection (or engine bearing temperature monitors or equivalent devices).',
         '<b>Low-speed engines</b> (below 300 rpm – the cross-head main engine): high oil mist gives <b>alarm and slowdown</b> (UR M10.8; UR M35 Table 1).',
         '<b>Medium- and high-speed engines</b> (300 rpm and above – trunk-piston main engines and generator engines): high oil mist gives <b>alarm and automatic shutdown</b> (UR M10.8; UR M35 Table 2; UR M36 for generator engines).',
-        'Detector types, alarm levels and what to do after an alarm: ' + A('meomd.html', 'Crankcase Explosion & Oil Mist Detection') + '.']) +
+        'Detector types, alarm levels and what to do after an alarm: ' + A('meomd.html', 'Oil Mist Detection &amp; Crankcase Safety') + '.']) +
       F2() +
       H('Overspeed') + L([
         'IACS UR M3: each main engine has a speed governor set so the speed cannot exceed rated speed by more than 15 %.',
@@ -164,7 +164,7 @@
         'Line monitoring (resistors at the sensor) lets the input tell a trip from a broken or shorted cable and raise a line-fault alarm.',
         'Analogue safety sensors (4–20 mA) are monitored the same way: below about 4 mA or far above 20 mA is a wire or sensor fault, not a value.',
         'Speed / overspeed pickups: check the gap, cabling and screens – the safety system’s overspeed is independent of the governor’s pickups on engines that need a separate overspeed device.']) + GP +
-      L(['See ' + A('instruments.html', 'Instruments & Measurement') + ' for 4–20 mA loops, and ' + A('earthfault.html', 'Earth Fault Hunting') + ' for earth faults on 24 V DC systems.']) + NOTE
+      L(['See ' + A('instruments.html', 'Test Instruments &amp; How to Use Them') + ' for 4–20 mA loops, and ' + A('earthfault.html', 'Earth Fault Hunting') + ' for earth faults on 24 V DC systems.']) + NOTE
     ],
     ['tests', '🔧', 'Testing & faults', () =>
       TB(['Symptom', 'Look at first'], [
@@ -181,8 +181,8 @@
         'Test the bridge override and its indication, and the alarm transfer to cabins and the bridge.']) + GP +
       H('Related guides') + L([
         A('meremote.html', 'Main Engine Remote Control') + ' – stations, emergency stop, start and reverse.',
-        A('iasplc.html', 'IAS, PLCs & Alarms') + ' – alarm systems in general.',
-        A('troubleshoot.html', 'Troubleshooting assistant') + ' – fault-finding walk-throughs.']) + NOTE
+        A('iasplc.html', 'IAS, PLC &amp; Alarms') + ' – alarm systems in general.',
+        A('troubleshoot.html', 'Troubleshooting Assistant') + ' – fault-finding walk-throughs.']) + NOTE
     ],
     ['sources', '📚', 'Sources & further reading', () => '<p>Public sources used to check the facts in this guide. Links open the publisher’s own page in a new tab; pages can move or change. Class rules, flag requirements and the engine maker’s manuals always come first.</p><ol class="srcs">' +
       [['https://bartec.com/fileadmin/Products/Automation_Interfaces/Resitive_Coupling_Element/ESS-AI-71/443273-en.pdf', 'BARTEC – Resistive coupling element 1 kΩ / 10 kΩ data sheet: fitted at the contact to detect open and short circuits'],

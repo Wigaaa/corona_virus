@@ -118,7 +118,7 @@ return ETO.fig({ id: 'cin', title: 'Cyber incident on board – safe, isolate, r
         'The ETO is usually the person on board who knows the <b>OT networks physically</b>: which switches, firewalls, cables, serial links and remote-access boxes exist and where they are.',
         'The ETO typically keeps the <b>asset inventory</b> and network drawings up to date, controls maker access and USB use on OT, supports patching and backups, and is first responder when an OT system behaves strangely.',
         'Cyber security is part of safety: treat an unexplained OT behaviour as a possible technical fault <b>and</b> a possible cyber event until shown otherwise.']) +
-      `<p>Related pages: ${A('indcomms.html', 'Industrial Communications')}, ${A('shipnet.html', 'Onboard Networks &amp; Satcom guide')}, ${A('dpsystem.html', 'DP System guide')}, ${A('pmsguide.html', 'PMS guide')} and the ${A('network.html', 'Network &amp; Serial Calculators')}.</p>` + NOTE
+      `<p>Related pages: ${A('indcomms.html', 'Industrial Communications')}, ${A('shipnet.html', 'Onboard Networks &amp; Satcom')}, ${A('dpsystem.html', 'Dynamic Positioning – DP')}, ${A('pmsguide.html', 'Power Management System')} and the ${A('network.html', 'Networks &amp; Serial Links')} page.</p>` + NOTE
     ],
     ['iacs', '🏛️', 'IACS UR E26 & UR E27', () =>
       `<p>IACS has two unified requirements on cyber resilience. They work together: <b>UR E26</b> is about the <b>ship as a whole</b> (shipyard / integrator and owner), <b>UR E27</b> is about the <b>systems and equipment</b> delivered by suppliers.</p>` +
@@ -161,7 +161,7 @@ return ETO.fig({ id: 'cin', title: 'Cyber incident on board – safe, isolate, r
         ['Least privilege', 'Each user, account and connection gets only the access it needs – no shared admin accounts, no any-to-any firewall rules']]) + NOTE
     ],
     ['network', '🧱', 'Network segmentation & firewalls', () =>
-      `<p>Segmentation is the single most effective technical control on board: if the crew Wi-Fi or office PC is infected, it must not be able to reach the PMS, DP or ESD. Physical networks are described in the ${A('shipnet.html', 'Onboard Networks &amp; Satcom guide')} and fieldbuses in ${A('indcomms.html', 'Industrial Communications')}.</p>` +
+      `<p>Segmentation is the single most effective technical control on board: if the crew Wi-Fi or office PC is infected, it must not be able to reach the PMS, DP or ESD. Physical networks are described in the ${A('shipnet.html', 'Onboard Networks &amp; Satcom')} guide and fieldbuses in ${A('indcomms.html', 'Industrial Communications')}.</p>` +
       H('Typical zone layout') + TB(['Zone', 'Typical contents', 'Connections allowed (common practice – confirm with design / maker)'], [
         ['Safety systems', 'ESD, fire & gas, emergency shutdown logic', 'Ideally standalone; at most a one-way / read-only link to monitoring through a defined conduit'],
         ['Control – power and propulsion', 'PMS, generator and switchboard controllers, propulsion / thruster drives', 'Own redundant control networks; link to ICMS via defined gateway; no direct internet'],
@@ -207,8 +207,8 @@ return ETO.fig({ id: 'cin', title: 'Cyber incident on board – safe, isolate, r
         '<b>Backup first</b> – full image / configuration of the system to be updated, verified readable.',
         'Prefer testing on a maker test bench or on one redundant unit first; update redundant controllers one at a time, confirming the updated unit is healthy before touching the other.',
         'Plan the timing: DP and PMS updates in port or in a safe, low-risk condition agreed with the Master / DPO / Chief Engineer, not during critical operations.',
-        'For DP: assess the effect on the <b>DP FMEA</b> and redundancy concept; after software changes the relevant <b>DP trials / proving tests</b> are carried out as required by the FMEA, company procedures and class – see the ' + A('dpsystem.html', 'DP System guide') + '.',
-        'For PMS: after updates verify blackout prevention, load sharing, standby start and breaker logic as appropriate – see the ' + A('pmsguide.html', 'PMS guide') + '.',
+        'For DP: assess the effect on the <b>DP FMEA</b> and redundancy concept; after software changes the relevant <b>DP trials / proving tests</b> are carried out as required by the FMEA, company procedures and class – see the ' + A('dpsystem.html', 'Dynamic Positioning – DP') + ' guide.',
+        'For PMS: after updates verify blackout prevention, load sharing, standby start and breaker logic as appropriate – see the ' + A('pmsguide.html', 'Power Management System') + ' guide.',
         'Update the asset inventory with new software / firmware versions.']) +
       H('Backups & recovery') + TB(['What to back up', 'Notes (common practice – confirm with maker / company procedure)'], [
         ['Controller programs and parameters', 'PLC / controller application, parameter sets, setpoints – after every change'],
@@ -305,7 +305,7 @@ return ETO.fig({ id: 'cin', title: 'Cyber incident on board – safe, isolate, r
         ['IMO Resolution MSC.428(98) – Maritime cyber risk management in safety management systems', 'Cyber risk in the SMS no later than the first annual DOC verification after 1 January 2021'],
         ['IMO MSC-FAL.1/Circ.3 – Guidelines on maritime cyber risk management (current revision)', 'Five functional elements; high-level approach used in company procedures'],
         ['The Guidelines on Cyber Security Onboard Ships (BIMCO and industry associations)', 'Practical on-board measures: removable media, remote access, segmentation, incident response']]) +
-      `<p>Related pages: ${A('indcomms.html', 'Industrial Communications')}, ${A('shipnet.html', 'Onboard Networks &amp; Satcom guide')}, ${A('dpsystem.html', 'DP System guide')}, ${A('pmsguide.html', 'PMS guide')}, ${A('network.html', 'Network &amp; Serial Calculators')}. The class rules of the vessel’s classification society and the makers’ documentation give the actual requirements for each vessel.</p>` + NOTE
+      `<p>Related pages: ${A('indcomms.html', 'Industrial Communications')}, ${A('shipnet.html', 'Onboard Networks &amp; Satcom')}, ${A('dpsystem.html', 'Dynamic Positioning – DP')}, ${A('pmsguide.html', 'Power Management System')}, ${A('network.html', 'Networks &amp; Serial Links')}. The class rules of the vessel’s classification society and the makers’ documentation give the actual requirements for each vessel.</p>` + NOTE
     ]
   ];
   ETO.page({

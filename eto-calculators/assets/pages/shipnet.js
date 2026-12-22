@@ -153,11 +153,11 @@ return ETO.fig({ id: 'sph', title: 'Voice systems on board – which still work 
         'Edge devices: PCs, Wi-Fi access points, IP cameras, IP phones, printers – many powered by <b>PoE</b> (IEEE 802.3).',
         'Safety systems (GA, PA, sound-powered telephones) are designed to work <b>independently</b> of the IT network and of the main power supply – see the Telephones and PA / GA tabs.']) +
       NF1() + H('Related pages') + L([
-        'IPv4 subnetting and PoE budgets: ' + A('network.html', 'Network &amp; Serial Calculators') + '.',
-        'Cyber risk management, IACS UR E26 / E27, OT security: ' + A('cyber.html', 'Cyber &amp; OT Security guide') + '.',
-        'GMDSS equipment, radio surveys and L-band safety services: ' + A('gmdss.html', 'GMDSS &amp; Radio guide') + '.',
-        'Ex equipment in hazardous areas (cameras, APs, phones): ' + A('hazardous.html', 'Hazardous Areas & Ex Equipment (Guide)') + '.',
-        'UPS for network racks, satcom and PA amplifiers: ' + A('upsguide.html', 'Battery &amp; UPS guide') + '.']) + NOTE
+        'IPv4 subnetting and PoE budgets: ' + A('network.html', 'Networks &amp; Serial Links') + '.',
+        'Cyber risk management, IACS UR E26 / E27, OT security: ' + A('cyber.html', 'Cyber &amp; OT Security') + '.',
+        'GMDSS equipment, radio surveys and L-band safety services: ' + A('gmdss.html', 'GMDSS &amp; Radio Equipment') + '.',
+        'Ex equipment in hazardous areas (cameras, APs, phones): ' + A('hazardous.html', 'Hazardous Areas &amp; Ex Equipment') + '.',
+        'UPS for network racks, satcom and PA amplifiers: ' + A('upsguide.html', 'Battery &amp; UPS Systems') + '.']) + NOTE
     ],
     ['satcom', '🛰️', 'Satcom: VSAT, LEO & L-band', () =>
       `<p>Most vessels now combine a high-throughput primary link (geostationary <b>VSAT</b> and / or a <b>LEO</b> service) with a lower-throughput but very robust <b>L-band</b> backup. The router / firewall decides which link carries which traffic.</p>` +
@@ -183,12 +183,12 @@ return ETO.fig({ id: 'sph', title: 'Voice systems on board – which still work 
       H('L-band backup (e.g. Inmarsat FleetBroadband, Iridium Certus)') + L([
         'Small terminals with low data rates compared with VSAT / LEO, but less affected by rain fade and with wide coverage. FleetBroadband uses geostationary satellites; Iridium Certus uses a LEO constellation with pole-to-pole coverage.',
         'Typical use: backup data and voice, e-mail when the main link is down, telemetry and alerts.',
-        'Some L-band terminals also provide GMDSS / maritime safety services – those are covered by radio survey requirements; see the ' + A('gmdss.html', 'GMDSS &amp; Radio guide') + '.']) +
+        'Some L-band terminals also provide GMDSS / maritime safety services – those are covered by radio survey requirements; see the ' + A('gmdss.html', 'GMDSS &amp; Radio Equipment') + ' guide.']) +
       H('Failover and routing') + L([
         'A <b>multi-WAN router / firewall</b> monitors each link (link state and reachability checks) and moves traffic to the next link when the primary fails.',
         'Routing policy usually sends business and OT-remote-support traffic over the most reliable link and keeps crew internet off the expensive L-band backup.',
         'Test failover deliberately (unplug primary, observe switchover and return) – a failover that has never been tested often does not work when needed.',
-        'Keep the satcom equipment, router and core switch on <b>UPS</b> – see the ' + A('upsguide.html', 'Battery &amp; UPS guide') + '.']) + NF4() + NOTE
+        'Keep the satcom equipment, router and core switch on <b>UPS</b> – see the ' + A('upsguide.html', 'Battery &amp; UPS Systems') + ' guide.']) + NF4() + NOTE
     ],
     ['lan', '🔀', 'Ship LAN design', () =>
       `<p>A ship LAN is usually a <b>star / tree</b>: a core switch (often redundant) in the IT / server room, with access switches in each zone. Distances between zones and electrical noise from drives and HV equipment favour <b>fibre</b> backbones.</p>` +
@@ -208,7 +208,7 @@ return ETO.fig({ id: 'sph', title: 'Voice systems on board – which still work 
         ['CCTV', 'IP cameras and NVR', 'Separate VLAN; cameras should not reach the internet'],
         ['Voice', 'IP phones and IP-PABX', 'Separate VLAN, often with priority (QoS)']]) +
       H('IP addressing, DHCP and DNS') + L([
-        'Use private address ranges (RFC 1918: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) inside the ship and give each VLAN its own subnet – plan subnets with the ' + A('network.html', 'Network &amp; Serial Calculators') + ' (IPv4 subnet calculator).',
+        'Use private address ranges (RFC 1918: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) inside the ship and give each VLAN its own subnet – plan subnets with the ' + A('network.html', 'Networks &amp; Serial Links') + ' page (IPv4 subnet calculator).',
         'A device can only talk directly to devices in the same subnet; anything else goes via its default gateway (router / firewall). Wrong mask or gateway is a classic fault.',
         '<b>DHCP</b> hands out addresses to PCs, phones and crew devices; give servers, switches, cameras, NVRs and OT equipment <b>fixed addresses or DHCP reservations</b> and record them.',
         '<b>DNS</b> resolves names to addresses; if “internet is down” but pinging an IP address works, suspect DNS.',
@@ -221,7 +221,7 @@ return ETO.fig({ id: 'sph', title: 'Voice systems on board – which still work 
         'Many low-power APs placed in corridors or inside cabins work better than a few high-power ones – the signal rarely passes more than one steel bulkhead usefully.',
         'Fire doors, steel cabin doors and machinery casings form hard boundaries; open-plan areas (mess rooms, bridge) are easier.',
         'APs are usually PoE-powered from access switches and managed by a controller (hardware or software) for consistent settings, roaming and firmware.',
-        'In hazardous areas only certified Ex equipment may be used – see the ' + A('hazardous.html', 'Hazardous Areas & Ex Equipment (Guide)') + '.',
+        'In hazardous areas only certified Ex equipment may be used – see the ' + A('hazardous.html', 'Hazardous Areas &amp; Ex Equipment') + ' guide.',
         'Do a <b>site survey</b> (signal-strength walk test) after installation and after refits.']) +
       H('Channel planning') + L([
         '<b>2.4 GHz</b>: longer range but few channels; with 20 MHz channels only three do not overlap (commonly 1, 6 and 11). Neighbouring APs must use different non-overlapping channels.',
@@ -231,12 +231,12 @@ return ETO.fig({ id: 'sph', title: 'Voice systems on board – which still work 
         'Keep AP transmit power moderate so clients roam to the nearest AP instead of sticking to a distant one.']) +
       NF5() + H('Crew Wi-Fi separation') + L([
         'Crew Wi-Fi uses its own SSID mapped to the <b>crew VLAN</b>, with client isolation so crew devices cannot see each other.',
-        'Business and OT networks are never reachable from crew or guest SSIDs; personal devices are a common entry route for malware – see the ' + A('cyber.html', 'Cyber &amp; OT Security guide') + '.',
+        'Business and OT networks are never reachable from crew or guest SSIDs; personal devices are a common entry route for malware – see the ' + A('cyber.html', 'Cyber &amp; OT Security') + ' guide.',
         'Use WPA2 / WPA3 encryption with strong passphrases; change guest passwords regularly (common practice – confirm with company procedure).',
         'Captive portal / voucher systems are often used to control crew data allowances.']) + NOTE
     ],
     ['firewall', '🧱', 'Firewalls & segmentation', () =>
-      `<p>Segmentation means dividing the network into <b>zones</b> and allowing only the traffic that is needed between them. IACS UR E26 (cyber resilience of ships) requires ships in its scope to group computer-based systems into <b>security zones</b> with controlled communication (“conduits”) between them. Details of UR E26 / E27 are in the ${A('cyber.html', 'Cyber &amp; OT Security guide')}.</p>` +
+      `<p>Segmentation means dividing the network into <b>zones</b> and allowing only the traffic that is needed between them. IACS UR E26 (cyber resilience of ships) requires ships in its scope to group computer-based systems into <b>security zones</b> with controlled communication (“conduits”) between them. Details of UR E26 / E27 are in the ${A('cyber.html', 'Cyber &amp; OT Security')} guide.</p>` +
       H('Why OT is separated') + L([
         'OT systems (alarm and monitoring, PMS, propulsion and steering controls, navigation) affect <b>safety of the ship</b> – a malware infection or misconfiguration can cause blackout or loss of control.',
         'OT equipment often runs old operating systems that cannot be patched quickly and must not be scanned or updated without maker approval.',
@@ -266,13 +266,13 @@ return ETO.fig({ id: 'sph', title: 'Voice systems on board – which still work 
         ['Fibre / media converters', 'For long runs to masts, cranes and the forecastle']]) +
       H('PoE budget') + L([
         'IEEE 802.3 PoE classes: 802.3af up to 15.4 W per port at the switch, 802.3at up to 30 W, 802.3bt up to 60 W (Type 3) or 90 W (Type 4) at the switch. Cameras with heaters, IR illuminators or PTZ motors often need 802.3at or 802.3bt.',
-        'Sum the worst-case port powers and compare with the switch’s total PoE budget – use the PoE power budget calculator on ' + A('network.html', 'Network &amp; Serial Calculators') + '.',
+        'Sum the worst-case port powers and compare with the switch’s total PoE budget – use the PoE power budget calculator on ' + A('network.html', 'Networks &amp; Serial Links') + '.',
         'Cable length per copper channel is limited to 100 m (IEEE 802.3); beyond that use fibre and a local PoE switch or injector.',
         'Cold weather: heater start-up raises power demand – a camera that works in summer may reboot in winter if the budget is tight.']) +
       H('Cameras in hazardous areas') + L([
         'Cameras on tanker decks, in pump rooms, near gas handling or drilling areas must be <b>certified Ex equipment</b> for the zone, gas group and temperature class.',
         'Ex cameras use flameproof or other protected housings and certified cable glands; do not open them or alter glands outside the Ex maintenance rules.',
-        'PoE / data circuits entering a hazardous area also have to comply with the Ex installation concept – see the ' + A('hazardous.html', 'Hazardous Areas & Ex Equipment (Guide)') + '.']) + NOTE
+        'PoE / data circuits entering a hazardous area also have to comply with the Ex installation concept – see the ' + A('hazardous.html', 'Hazardous Areas &amp; Ex Equipment') + ' guide.']) + NOTE
     ],
     ['phones', '☎️', 'Telephones & talk-back', () =>
       `<p>Ships carry several independent voice systems so that orders can still be passed when one system fails.</p>` +
@@ -290,7 +290,7 @@ return ETO.fig({ id: 'sph', title: 'Voice systems on board – which still work 
         'Often powered from the emergency switchboard or a battery-backed supply – check the drawings for each ship.',
         'In noisy spaces, use acoustic hoods, headsets or visual call indication.']) +
       NF6() + H('Portable radios') + L([
-        'UHF / VHF handheld radios are widely used for operational communication; GMDSS two-way VHF radiotelephone apparatus is a separate, surveyed requirement – see the ' + A('gmdss.html', 'GMDSS &amp; Radio guide') + '.']) + NOTE
+        'UHF / VHF handheld radios are widely used for operational communication; GMDSS two-way VHF radiotelephone apparatus is a separate, surveyed requirement – see the ' + A('gmdss.html', 'GMDSS &amp; Radio Equipment') + ' guide.']) + NOTE
     ],
     ['pa_ga', '📢', 'PA / GA alarm', () =>
       `<p>The <b>general emergency alarm (GA)</b> and the <b>public address (PA)</b> system are life-saving appliances. SOLAS Chapter III, Regulation 6 requires a general emergency alarm system complying with the LSA Code (chapter 7, section 7.2.1) on all ships, and a public address system complying with the LSA Code (section 7.2.2) on passenger ships. Many cargo ships use a combined PA / GA system.</p>` +
@@ -307,7 +307,7 @@ return ETO.fig({ id: 'sph', title: 'Voice systems on board – which still work 
         'Protected against unauthorised use, and with an <b>override</b> so that emergency messages are broadcast even if a loudspeaker has been switched off or turned down or the system is in use for other purposes.',
         'Passenger ships have additional SOLAS III/6.5 requirements for the PA system arrangement – check the ship’s approved drawings and flag / class.']) +
       H('Supplies, loops and zones') + L([
-        'Main and emergency supplies as above; the emergency source must supply the general alarm for the period required by SOLAS II-1 (18 h on cargo ships under II-1/43, 36 h on passenger ships under II-1/42). Amplifiers are often backed by their own batteries / UPS as well – see the ' + A('upsguide.html', 'Battery &amp; UPS guide') + '.',
+        'Main and emergency supplies as above; the emergency source must supply the general alarm for the period required by SOLAS II-1 (18 h on cargo ships under II-1/43, 36 h on passenger ships under II-1/42). Amplifiers are often backed by their own batteries / UPS as well – see the ' + A('upsguide.html', 'Battery &amp; UPS Systems') + ' guide.',
         '<b>Loop / line monitoring</b>: the amplifier supervises loudspeaker lines for open circuit, short circuit and earth fault and gives a fault alarm – a fault alarm on a PA / GA loop must be followed up immediately.',
         'Loudspeakers are usually split over two or more loops / amplifiers so that one cable or amplifier failure does not silence a whole area (design per approved drawings).',
         '<b>Zone selection</b>: routine announcements can be made to selected zones; GA activation and emergency calls override zone selection and volume controls.',
@@ -331,7 +331,7 @@ return ETO.fig({ id: 'sph', title: 'Voice systems on board – which still work 
         'Sound-powered telephone stations and how to test them; independent communication routes for steering gear and engine orders.',
         'PoE budget and cable-length limits when adding cameras or APs.',
         'Ex requirements for any network equipment in hazardous areas.',
-        'Cyber-security responsibilities under the ship’s SMS / cyber plan – see the ' + A('cyber.html', 'Cyber &amp; OT Security guide') + '.']) + NOTE
+        'Cyber-security responsibilities under the ship’s SMS / cyber plan – see the ' + A('cyber.html', 'Cyber &amp; OT Security') + ' guide.']) + NOTE
     ],
     ['maint', '🛠️', 'Maintenance & testing', () =>
       TB(['Interval', 'Task'], [
@@ -367,7 +367,7 @@ return ETO.fig({ id: 'sph', title: 'Voice systems on board – which still work 
         '<b>Safety equipment survey</b> (class / flag on behalf of the Administration): general emergency alarm and PA systems, their supplies from main and emergency sources, and operation on emergency power.',
         '<b>Class survey of new ships under IACS UR E26</b>: inventory of computer-based systems, network zoning / segmentation, security of remote access and documented cyber-resilience measures.',
         '<b>ISM / company audits</b>: cyber risk management in the SMS, network drawing and asset list up to date, user accounts and passwords controlled, backups, incident response plan.',
-        '<b>Radio surveys</b> cover GMDSS equipment, including any L-band terminal used for GMDSS – see the ' + A('gmdss.html', 'GMDSS &amp; Radio guide') + '.',
+        '<b>Radio surveys</b> cover GMDSS equipment, including any L-band terminal used for GMDSS – see the ' + A('gmdss.html', 'GMDSS &amp; Radio Equipment') + ' guide.',
         'Communication between bridge and steering gear compartment and between bridge and engine control position (SOLAS II-1/29 and II-1/37) is checked at surveys and steering gear tests.',
         'Ex certification and condition of any network / camera equipment in hazardous areas.',
         'Typical findings: GA not audible in noisy spaces, PA / GA loop faults left unresolved, no records of tests, no network documentation, OT and business networks connected without a firewall, default passwords on cameras and switches.']) + NOTE

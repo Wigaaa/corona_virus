@@ -65,7 +65,7 @@ return ETO.fig({ id: 'jex', title: 'Leg extraction with jetting (side view, not 
         'Self-elevating drilling rigs, accommodation / liftboats, wind-turbine installation vessels and jack-up barges working on clay or silty seabed.',
         'Most important on sites with deep leg penetration (soft clay) and long stand-by periods – suction increases with time on location.',
         'On hard sand / rock sites jetting may hardly be needed, but the system must still be ready.']) +
-      `<p>Related pages: ${A('jackingguide.html', 'Jacking Systems guide')}, ${A('rawwater.html', 'Raw Water Pumps guide')}, ${A('pmsguide.html', 'PMS guide')}.</p>` + NOTE
+      `<p>Related pages: ${A('jackingguide.html', 'Jacking Systems')}, ${A('rawwater.html', 'Raw Water Pumps – Jack-ups')}, ${A('pmsguide.html', 'Power Management System')}.</p>` + NOTE
     ],
     ['structure', '🏗️', 'System structure', () =>
       TB(['Component', 'Function', 'Typical design'], [
@@ -146,7 +146,7 @@ return ETO.fig({ id: 'jex', title: 'Leg extraction with jetting (side view, not 
         ['3', 'Add jetting pump motor load (rated or measured)'],
         ['4', 'Compare with online generator capacity; keep a margin (often around 15–20 % typical) for motor starting and transients'],
         ['5', 'Decide number of generators online and the start order']]) +
-      `<p>See the ${A('pmsguide.html', 'PMS guide')} for heavy-consumer logic and load shedding.</p>` + NOTE
+      `<p>See the ${A('pmsguide.html', 'Power Management System')} guide for heavy-consumer logic and load shedding.</p>` + NOTE
     ],
     ['eto', '🎓', 'What the ETO should know', () =>
       L([

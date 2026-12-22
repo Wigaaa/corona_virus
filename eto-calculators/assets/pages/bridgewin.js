@@ -157,7 +157,7 @@
         ['ISO 8468', 'Bridge layout – referred to by MGN 610 for windscreen wipers etc.'],
         ['ISO 17899', 'Marine electric window wipers – referred to by Rec 95'],
         ['ISO 3434', 'Heated glass panes for ships’ rectangular windows (title from search results)']]) +
-      L(['Statutory equipment overview: ' + A('solasel.html', 'SOLAS Electrical Requirements') + '. Inspections: ' + A('psc.html', 'Port State Control') + '.']) + NOTE
+      L(['Statutory equipment overview: ' + A('solasel.html', 'SOLAS Electrical Rules') + '. Inspections: ' + A('psc.html', 'Port State Control') + '.']) + NOTE
     ],
     ['eto', '🎓', 'What the ETO should know', () =>
       L([
@@ -177,7 +177,7 @@
         ['Heated windows', 'Each pane warms; controller and indications work'],
         ['Sound reception', 'Signals heard on all sides, direction shown, microphones clean and undamaged'],
         ['Panels', 'Lamps, dimming and labels']]) +
-      L(['Planned maintenance: ' + A('maintenance.html', 'Maintenance Planner') + '.']) + NOTE
+      L(['Planned maintenance: ' + A('maintenance.html', 'Preventive Maintenance &amp; Spares') + '.']) + NOTE
     ],
     ['trouble', '🔧', 'Troubleshooting', () =>
       TB(['Symptom', 'Likely causes', 'Check'], [

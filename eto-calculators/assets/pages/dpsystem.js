@@ -155,7 +155,7 @@ return ETO.fig({ id: 'ddo', title: 'Drift-off, drive-off and force-off – top v
         'Class notations: e.g. DNV DPS 1/2/3 (formerly DYNPOS AUT / AUTR / AUTRO), ABS DPS-1/2/3, LR DP(AM)/(AA)/(AAA), BV DYNAPOS.',
         '<b>IMCA</b> guidance (e.g. M 103 design &amp; operation, M 166 FMEA, M 190 annual trials) and <b>MTS DP Operations guidance</b>.',
         'Client / charterer requirements and the vessel’s own DP operations manual.']) +
-      `<p>Related pages: ${A('thruster.html', 'Thrusters')} (calculations), ${A('plant.html', 'Power Plant &amp; Load Balance')}, ${A('pmssim.html', 'PMS / DP / blackout simulator')}.</p>` + NF1() + NOTE
+      `<p>Related pages: ${A('thruster.html', 'Thrusters')} (calculations), ${A('plant.html', 'Power Plant &amp; Load Balance')}, ${A('pmssim.html', 'PMS / DP / Blackout Simulator')}.</p>` + NF1() + NOTE
     ],
     ['arch', '🏗️', 'System architecture', () =>
       TB(['Component', 'Function', 'Redundancy (typical)'], [

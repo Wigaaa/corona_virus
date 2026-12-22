@@ -166,7 +166,7 @@
       H('Boiler drum level – three-element control') + FIG3() + L([
         '<b>Shrink and swell</b>: when steam demand rises, the drum pressure falls and bubbles in the water expand, so the level rises for a moment although water is being lost (swell). A falling demand does the opposite (shrink). A level-only controller reacts the wrong way.',
         'Three-element control uses the steam flow as feed-forward and a feed-flow inner loop, with the level controller only trimming. One textbook notes it is used above about 20–25 % load, with single-element (level only) control at low load.',
-        'See ' + A('boiler.html', 'Boilers') + ' for the boiler itself and its safety trips.']) +
+        'See ' + A('boiler.html', 'Boiler &amp; Burner Management') + ' for the boiler itself and its safety trips.']) +
       H('Fuel viscosity control') + L([
         'A viscometer measures the fuel viscosity, a PID controller compares it with the setpoint and moves the steam valve (or electric heater) of the fuel heater.',
         'An older MAN fuel specification gives 10–15 cSt after the heaters (about 12–18 cSt at the engine). A MAN change-over procedure raises the viscosity controller setpoint to 18 cSt during change-over and says the viscosity controller alone should control the heater steam valve. MAN sources give a minimum of 2 cSt at engine inlet and a maximum temperature change of 2 °C per minute. Use the figures for your own engine.',

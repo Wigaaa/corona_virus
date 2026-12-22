@@ -120,7 +120,7 @@
         'Inrush current on energising and the protection of transformers.',
         'Insulation, ratio and winding-resistance tests, oil analysis and routine checks.']) +
       H('Related pages') + L([
-        `Calculations – currents, loading, taps, regulation, temperature rise, losses, impedance, short-circuit current and inrush: ${A('transformer.html', 'Transformer Calculations')}.`,
+        `Calculations – currents, loading, taps, regulation, temperature rise, losses, impedance, short-circuit current and inrush: ${A('transformer.html', 'Transformers')}.`,
         `HV switchgear and safety: ${A('hvsystems.html', 'High-Voltage Systems')}. Protection settings: ${A('protrelays.html', 'Protection Relays & Coordination')}.`]) + NOTE
     ],
     ['types', '🏷️', 'Types, cooling & nameplate', () =>

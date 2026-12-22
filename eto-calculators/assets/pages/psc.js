@@ -95,7 +95,7 @@
         ['Navigation equipment', 'Absence or failure of the proper operation of navigation equipment (taking SOLAS V/16.2 into account); in the UK, a compulsory VDR that is not working always means detention'],
         ['Tankers', 'Absence of non-sparking exhaust ventilation for cargo pump rooms'],
         ['Chemical and gas carriers', 'Electrical installations not intrinsically safe or not to the Code; sources of ignition in hazardous locations (chemical); defective gas or toxic gas detection (gas)'],
-        ['Pollution', 'Failure of the oily-water filtering equipment, oil discharge monitoring or 15 ppm alarm – see ' + A('owsguide.html', 'Oily Water Separator')]]) +
+        ['Pollution', 'Failure of the oily-water filtering equipment, oil discharge monitoring or 15 ppm alarm – see ' + A('owsguide.html', 'Oily Water Separator &amp; 15 ppm Alarm')]]) +
       L([
         'Fire safety (SOLAS II-2) and structural and electrical items (SOLAS II-1) are among the largest shares of deficiencies in the Paris MoU 2025 annual report – about 17 % and 12 % respectively.',
         'Emergency systems were the subject of a joint Paris / Tokyo MoU concentrated inspection campaign in 2019, because detainable deficiencies in this area had been among the most frequent for years.',
@@ -116,7 +116,7 @@
         ['Tankers / gas / chemical carriers: certified equipment in hazardous areas, no ignition sources, gas detection and pump-room fans working', 'Detainable under the IBC / IGC items'],
         ['Known defects reported, spares ordered and a safe alternative arrangement in place; any accidental damage reported to the flag State and class before arrival', 'Shows the defect is under control; accidental damage reported in time is not a ground for detention']]) +
       L([
-        'Related guides: ' + A('emergency.html', 'Emergency Power') + ', ' + A('solasel.html', 'SOLAS Electrical Rules') + ', ' + A('gmdss.html', 'GMDSS') + ', ' + A('vdr.html', 'VDR') + ', ' + A('firedet.html', 'Fire Detection') + ', ' + A('steering.html', 'Steering Gear') + ', ' + A('hazardous.html', 'Hazardous Areas') + '.']) + NOTE
+        'Related guides: ' + A('emergency.html', 'Emergency First Actions') + ', ' + A('solasel.html', 'SOLAS Electrical Rules') + ', ' + A('gmdss.html', 'GMDSS &amp; Radio Equipment') + ', ' + A('vdr.html', 'VDR / S-VDR') + ', ' + A('firedet.html', 'Fire Detection – Ships') + ', ' + A('steering.html', 'Steering Gear') + ', ' + A('hazardous.html', 'Hazardous Areas &amp; Ex Equipment') + '.']) + NOTE
     ],
     ['sources', '📚', 'Sources & further reading', () =>
       '<p>Regulations and IMO / MoU documents used to check the facts on this page. The current IMO procedures are A.1206(34) (2025); the details here were checked against the UK 2026 regulations and A.1185(33), which A.1206(34) replaced. Links open in a new tab; pages can move or change.</p>' + sourceList(SRC)

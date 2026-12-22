@@ -139,17 +139,17 @@
         '<b>Changing a setting or a fuse size</b> can destroy the discrimination. Use the ship’s protection study / settings list.']) +
       F4() +
       L([
-        '<b>Preferential trips</b> – on generator overload, non-essential feeders are shed in timed stages so the main breaker stays in. One published example: air conditioning and ventilation at 5 s, refrigerated cargo at 10 s, deck equipment at 15 s – the order varies with ship type. See ' + A('pmsguide.html', 'PMS') + '.']) +
+        '<b>Preferential trips</b> – on generator overload, non-essential feeders are shed in timed stages so the main breaker stays in. One published example: air conditioning and ventilation at 5 s, refrigerated cargo at 10 s, deck equipment at 15 s – the order varies with ship type. See ' + A('pmsguide.html', 'Power Management System') + '.']) +
       CALC('protection.html', 'Short-circuit & Protection') + NOTE
     ],
     ['onboard', '🚢', 'Protection on board', () =>
       L([
-        '<b>Generator protection</b> – overcurrent (long-time and short-time), short circuit, reverse power, under-voltage, and often others (over/under frequency, differential on large sets). See ' + A('protrelays.html', 'Protection Relays') + ' and ' + A('dieselgen.html', 'Diesel Generators') + '.',
+        '<b>Generator protection</b> – overcurrent (long-time and short-time), short circuit, reverse power, under-voltage, and often others (over/under frequency, differential on large sets). See ' + A('protrelays.html', 'Protection Relays &amp; Coordination') + ' and ' + A('dieselgen.html', 'Diesel Generators') + '.',
         '<b>Reverse power</b> – stops a generator in parallel running as a motor and driving its engine. It is set as a small percentage of rated power with a time delay of seconds – for example one generator controller defaults to 5 % for 5 s. Use the settings on your switchboard drawings.',
         '<b>Under-voltage</b> – trips the breaker on loss of voltage and stops it closing onto a dead generator.',
         '<b>Motors</b> – overload relay set to the motor full-load current, short-circuit protection by fuse or MCCB, often phase-failure protection. See ' + A('starters.html', 'Motor Starters') + ' and ' + A('motorguide.html', 'Electric Motors') + '.',
-        '<b>People</b> – RCDs (residual current devices) disconnect earth-leakage currents too small for a breaker to see; 30 mA devices are used for personal protection on earthed (TN) socket and wet-area circuits. Check which circuits on your vessel have them. See ' + A('safety.html', 'Electrical Safety') + '.',
-        '<b>After a trip</b> – find the cause before resetting: insulation test, check the load, look for damage. Never reset repeatedly. See ' + A('switchboards.html', 'Switchboards') + '.']) +
+        '<b>People</b> – RCDs (residual current devices) disconnect earth-leakage currents too small for a breaker to see; 30 mA devices are used for personal protection on earthed (TN) socket and wet-area circuits. Check which circuits on your vessel have them. See ' + A('safety.html', 'Electrical Safety &amp; Isolation') + '.',
+        '<b>After a trip</b> – find the cause before resetting: insulation test, check the load, look for damage. Never reset repeatedly. See ' + A('switchboards.html', 'Main &amp; Emergency Switchboards') + '.']) +
       CALC('protection.html', 'Short-circuit & Protection') + NOTE
     ],
     ['eto', '🎓', 'What to remember', () =>

@@ -113,7 +113,7 @@ return ETO.fig({ id: 'cel', title: 'All-electric crane – common DC bus and low
         '<b>Slew</b> – rotation of the upper structure on the slewing ring (hydraulic or electric slew drives with brakes).',
         '<b>Telescope / knuckle</b> – extra boom motions on knuckle and telescopic cranes.',
         '<b>Travel</b> – gantry and trolley travel on rails.']) +
-      `<p>Related pages: ${A('crane.html', 'Crane calculations')}, ${A('vfd.html', 'VFDs & Drives')}, ${A('dieselgen.html', 'Diesel Generators guide')}.</p>` + NOTE
+      `<p>Related pages: ${A('crane.html', 'Cranes')}, ${A('vfd.html', 'VFDs & Drives')}, ${A('dieselgen.html', 'Diesel Generators')}.</p>` + NOTE
     ],
     ['prime', '⚙️', 'Prime movers: electric vs diesel', () =>
       `<p>The <b>prime mover</b> is what supplies the energy: either an <b>electric motor</b> fed from the ship / platform switchboard, or a <b>diesel engine</b> on the crane itself. Most cranes then convert this into hydraulic power; all-electric cranes use the motor power directly via VFDs.</p>` +
@@ -231,7 +231,7 @@ return ETO.fig({ id: 'cel', title: 'All-electric crane – common DC bus and low
     ['eto', '🎓', 'What the ETO should know', () =>
       L([
         'Crane <b>power supply</b>: which switchboard / breaker feeds it, cable rating, and the effect of starting the HPU motor or running VFD cranes on the generators.',
-        'Inform the engine room before starting large crane motors; <b>heavy-consumer start</b> via PMS may be required. See ' + A('dieselgen.html', 'Diesel Generators guide') + '.',
+        'Inform the engine room before starting large crane motors; <b>heavy-consumer start</b> via PMS may be required. See ' + A('dieselgen.html', 'Diesel Generators') + '.',
         'All-electric cranes with AFE can <b>regenerate</b> into the switchboard – watch reverse power with low ship load.',
         'Starter type (DOL, star-delta, soft starter, VFD) and its settings and protection.',
         'Control circuit and E-stop philosophy; where the PLC program and backups are kept.',

@@ -108,7 +108,7 @@
       L([
         'A control valve <b>modulates</b> – it works anywhere between closed and open. On/off remote valves, their actuators and fail-safe springs are covered in ' + A('valves.html', 'Remote Control Valve Systems') + '.',
         'The controller and its tuning are in ' + A('pidcontrol.html', 'PID &amp; Closed-Loop Control') + '. A loop can only be as good as its valve: a sticking or badly calibrated valve cannot be tuned away.',
-        'Instrument air quality and pressure: see ' + A('aircomp.html', 'Air Compressors') + '.']) + NOTE
+        'Instrument air quality and pressure: see ' + A('aircomp.html', 'Air Compressors &amp; Air System') + '.']) + NOTE
     ],
     ['bodies', '🔩', 'Valve bodies', () =>
       TB(['Body', 'How it throttles', 'Notes'], [
@@ -163,7 +163,7 @@
       H('Stroke check') + L([
         'With the loop in manual, set for example 0, 25, 50, 75 and 100 % (4, 8, 12, 16, 20 mA) and check the valve position on the travel indicator. Go up and then down: a difference between the two directions shows hysteresis or dead band.',
         'Also check that the valve closes fully at 0 % (or opens fully, for air-to-close) and that it reaches its fail position when the air is removed.',
-        'A loop calibrator sources the mA signal and can read back the position feedback – see ' + A('instruments.html', 'Test Instruments') + '.']) +
+        'A loop calibrator sources the mA signal and can read back the position feedback – see ' + A('instruments.html', 'Test Instruments &amp; How to Use Them') + '.']) +
       H('Smart positioner diagnostics') + L([
         '<b>Valve signature</b>: actuator pressure plotted against position while the valve strokes slowly – shows friction, spring settings and closure force.',
         '<b>Step response</b>: the valve is moved in set steps and the actual travel recorded – checks calibration and positioner tuning.',
@@ -198,7 +198,7 @@
       L([
         '<b>Main engine jacket water</b>: MAN’s project guide uses a three-way regulating valve that sends part of the water through the cooler and the rest past it, with an electric or pneumatic actuator.',
         '<b>Fuel viscosity / fuel heater</b>: the viscosity controller moves the steam control valve of the fuel heater – see ' + A('pidcontrol.html', 'PID &amp; Closed-Loop Control') + '.',
-        '<b>Boiler feed water</b>: the feed water control valve is the final element of the three-element level loop – see ' + A('pidcontrol.html', 'PID &amp; Closed-Loop Control') + ' and ' + A('boiler.html', 'Boilers') + '.',
+        '<b>Boiler feed water</b>: the feed water control valve is the final element of the three-element level loop – see ' + A('pidcontrol.html', 'PID &amp; Closed-Loop Control') + ' and ' + A('boiler.html', 'Boiler &amp; Burner Management') + '.',
         'For each control valve on board, find in the documents: valve action and fail position, Kvs, positioner make and model, signal range (and split range if any), and where the as-left calibration is recorded.']) + NOTE
     ],
     ['eto', '🎓', 'What the ETO should know', () =>

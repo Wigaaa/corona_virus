@@ -71,7 +71,7 @@
         'HFO is heated to get the injection viscosity required by the engine maker (typically around 10–15 cSt at the engine inlet).',
         'Heaters are steam, thermal oil or electric; a <b>viscometer</b> (viscosity controller) adjusts heating, often with temperature control as back-up.',
         'Change-over between HFO and MGO must be gradual to avoid thermal shock and pump seizure – follow the engine maker’s procedure.']) +
-      `<p>Related pages: ${A('pumps.html', 'Pumps guide')}, ${A('esd.html', 'ESD guide (remote stops)')}, ${A('tempsensors.html', 'Temperature Sensors')}.</p>` + NOTE
+      `<p>Related pages: ${A('pumps.html', 'Pumps')}, ${A('esd.html', 'Emergency Shutdown – ESD')}, ${A('tempsensors.html', 'Temperature Sensors')}.</p>` + NOTE
     ],
     ['tanks', '🛢️', 'Tanks, transfer & level monitoring', () =>
       TB(['Item', 'Function', 'ETO interest'], [
@@ -95,7 +95,7 @@
         'Oil spills overboard must be prevented: save-alls, scuppers plugged during bunkering, alarms tested.']) + NOTE
     ],
     ['qcv', '🚨', 'Quick-closing valves & remote stops', () =>
-      `<p><b>SOLAS II-2</b> requires that fuel oil tanks above the double bottom, whose damage would release oil, have a valve that can be <b>closed from a safe position outside the space</b> (quick-closing valve, QCV). Pumps for fuel transfer and separator feed must be <b>stoppable from outside the space</b> as well. See ${A('esd.html', 'ESD guide (remote stops)')}.</p>` +
+      `<p><b>SOLAS II-2</b> requires that fuel oil tanks above the double bottom, whose damage would release oil, have a valve that can be <b>closed from a safe position outside the space</b> (quick-closing valve, QCV). Pumps for fuel transfer and separator feed must be <b>stoppable from outside the space</b> as well. See ${A('esd.html', 'Emergency Shutdown – ESD')}.</p>` +
       TB(['Function', 'Typical design', 'Checks'], [
         ['Quick-closing valves', 'Pneumatic (air bottle / ring main) or hydraulic trip; sometimes wire-pulled; valve closes and must be reset locally', 'Test closing per planned maintenance, check air pressure, no valve blocked open, labels'],
         ['Remote stops (fuel pumps, separators, purifier feed pumps, ventilation)', 'Push buttons outside the engine room, often in fire control station; open the starter coil circuit or trip breakers', 'Test stops, check wire-break monitoring where fitted, labels match the actual consumer'],
@@ -187,7 +187,7 @@
         'The engine room and purifier room are <b>normally not classified hazardous areas</b> for fuels with flash point above 60 °C, so ordinary industrial equipment is used.',
         'Low flash point fuels (e.g. methanol, LNG) and some special designs are different – follow the specific rules.',
         'Equipment must still be suitable for the hot, oily environment: IP rating, temperature class of cables, sealed glands.']) +
-      `<p>Pump motors and starters: ${A('pumps.html', 'Pumps guide')}.</p>` + NOTE
+      `<p>Pump motors and starters: ${A('pumps.html', 'Pumps')}.</p>` + NOTE
     ],
     ['eto', '🎓', 'What the ETO should know', () =>
       L([

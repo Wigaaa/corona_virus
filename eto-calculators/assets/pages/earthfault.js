@@ -160,7 +160,7 @@
         'Typical intermittent sources: rain and wash-down on deck equipment, condensation in junction boxes, heaters and heating cables, galley and laundry equipment, cables that move (cranes, hatches, winches).',
         'Use the leakage clamp on feeders while the fault is present; compare with the same feeders when it has gone.',
         'Dry out and re-test before closing the job – a fault that “went away” after the rain will come back.']) +
-      `<p>Meter tips: ${A('metertricks.html', 'Multimeter & Clamp-Meter Tricks (Guide)')}; insulation test values: ${A('irtesting.html', 'Insulation Resistance Testing')}.</p>` + NOTE
+      `<p>Meter tips: ${A('metertricks.html', 'Multimeter &amp; Clamp-Meter Tricks')}; insulation test values: ${A('irtesting.html', 'Insulation Resistance Testing')}.</p>` + NOTE
     ],
     ['eto', '🎓', 'What the ETO should know', () =>
       L([

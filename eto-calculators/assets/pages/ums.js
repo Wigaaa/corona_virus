@@ -75,7 +75,7 @@
         ['Class notation', 'Class societies have their own notations – for example DNV <b>E0</b> (and AUT from the former GL rules) and ABS <b>ACCU</b>. The notation on the class certificate decides which rules apply'],
         ['Designated duty engineer', 'STCW recognises the officer serving as designated duty engineer for periodically unmanned machinery spaces']]) +
       L([
-        'Several UMS items are covered in more detail elsewhere: ' + A('iasplc.html', 'IAS, PLC &amp; Alarms') + ' (extension alarm panels, watch call), ' + A('mesafety.html', 'Engine Safety &amp; Alarm System') + ' (IACS UR M35 alarms and shutdowns), ' + A('boiler.html', 'Boiler &amp; Burner Management') + ', ' + A('firedet.html', 'Fire Detection') + ' and ' + A('levelflow.html', 'Level &amp; Flow') + ' (bilge-well alarms).']) + NOTE
+        'Several UMS items are covered in more detail elsewhere: ' + A('iasplc.html', 'IAS, PLC &amp; Alarms') + ' (extension alarm panels, watch call), ' + A('mesafety.html', 'Engine Safety &amp; Alarm System') + ' (IACS UR M35 alarms and shutdowns), ' + A('boiler.html', 'Boiler &amp; Burner Management') + ', ' + A('firedet.html', 'Fire Detection – Ships') + ' and ' + A('levelflow.html', 'Level &amp; Flow Measurement') + ' (bilge-well alarms).']) + NOTE
     ],
     ['solas', '📜', 'SOLAS Part E requirements', () =>
       '<p>Summary from Schedule 9 of the UK’s MSN 1671, which puts these SOLAS requirements into UK law, with the SOLAS regulation numbers.</p>' +
@@ -135,7 +135,7 @@
         'DNV’s list of what the periodic test plan should cover: parameters causing shutdown; independent alarms before shutdown; standby start sensors; fire alarms (boiler air casings and uptakes, scavenge air belts, crankcase oil mist detector); and bilge wells. Calibration of test equipment and sensors is expected.',
         'E0 needs an approved test plan; DNV suggests the “E0 list” (field instruments periodic test plan) showing when each alarm was last tested.',
         'Canada’s Marine Personnel Regulations, for example, allow unattended operation only if the remote control and monitoring systems are inspected at intervals of not more than 12 months.',
-        'Use the planned maintenance system to spread the sensor tests over the year, and record the result of every test – see ' + A('iasplc.html', 'IAS, PLC &amp; Alarms') + ' and ' + A('mesensors.html', 'Engine Sensors') + '.']) + NOTE
+        'Use the planned maintenance system to spread the sensor tests over the year, and record the result of every test – see ' + A('iasplc.html', 'IAS, PLC &amp; Alarms') + ' and ' + A('mesensors.html', 'Engine Sensors &amp; Instrumentation') + '.']) + NOTE
     ],
     ['eto', '🎓', 'What the ETO should know', () =>
       L([

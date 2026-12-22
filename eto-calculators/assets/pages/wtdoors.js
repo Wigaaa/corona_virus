@@ -118,9 +118,9 @@
       `<p>Watertight doors keep the ship’s subdivision intact. On passenger ships most doors in watertight bulkheads are power-operated sliding doors that can be closed from the bridge; the ETO looks after their controls, indication, alarms, power supplies and – with the engineers – the hydraulics. A door that does not close, or shows the wrong state, is a stability problem, and a door closing on a person can kill.</p>` +
       F1() +
       H('Related pages') + L([
-        `Hydraulic power units and valves: ${A('deckmach.html', 'Deck Machinery & Hydraulics')}, ${A('valves.html', 'Remote Valves')}.`,
-        `Emergency power: ${A('switchboards.html', 'Switchboards (MSB & ESB)')}. Bridge alarms: ${A('bam.html', 'Bridge Alert Management')}.`,
-        `Survey preparation: ${A('survey.html', 'Surveys')}.`]) + NOTE
+        `Hydraulic power units and valves: ${A('deckmach.html', 'Deck Machinery & Hydraulics')}, ${A('valves.html', 'Remote Control Valve Systems')}.`,
+        `Emergency power: ${A('switchboards.html', 'Main &amp; Emergency Switchboards')}. Bridge alarms: ${A('bam.html', 'Bridge Alert Management')}.`,
+        `Survey preparation: ${A('survey.html', 'Surveys, Audits &amp; Class')}.`]) + NOTE
     ],
     ['rules', '📜', 'Rules & door types', () =>
       `<p>The main rules are in SOLAS chapter II-1, part B-2. Passenger and cargo ships have different regulations.</p>` +

@@ -98,7 +98,7 @@
         ['Means of communication to order and respond to steering commands between the bridge and the steering gear compartment', 'MSN 1671 Schedule 6 (SOLAS II-1/29)'],
         ['On UMS ships, vocal communication between engine room / ECR, bridge and engineers’ accommodation', 'MSN 1671 Schedule 9 (SOLAS II-1/E)'],
         ['On passenger ships, internal communication equipment required in an emergency supplied from the emergency source', 'MSN 1698 Schedule 7 (SOLAS II-1/42)']]) +
-      L(['Emergency power arrangements: ' + A('solasel.html', 'SOLAS Electrical Rules') + '. UMS alarms: ' + A('ums.html', 'Unmanned Machinery Space') + '.']) + NOTE
+      L(['Emergency power arrangements: ' + A('solasel.html', 'SOLAS Electrical Rules') + '. UMS alarms: ' + A('ums.html', 'Unmanned Machinery Space – UMS') + '.']) + NOTE
     ],
     ['power', '🔋', 'Power supply & emergency power', () =>
       L([

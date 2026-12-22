@@ -185,7 +185,7 @@ return ETO.fig({ id: 'jops', title: 'Jack-up operation sequence (side view, not 
       H('Why it matters') + L([
         'Jacking operations are among the most critical operations on a jack-up – leg damage, punch-through or loss of hull level can lead to loss of the unit.',
         'The ETO is responsible for most of the drives, brakes, control and monitoring – reliability during a jacking window is essential.']) +
-      `<p>Related pages: ${A('jacking.html', 'Jacking calculations')}, ${A('vfd.html', 'VFDs & Drives')}, ${A('plant.html', 'Power Plant &amp; Load Balance')}.</p>` + NOTE
+      `<p>Related pages: ${A('jacking.html', 'Jacking System')}, ${A('vfd.html', 'VFDs & Drives')}, ${A('plant.html', 'Power Plant &amp; Load Balance')}.</p>` + NOTE
     ],
     ['electric', '⚙️', 'Electric rack-and-pinion system', () =>
       `<p>Each leg chord carries a <b>rack</b> (one or two-sided). Each leg has a number of <b>jacking units</b> (pinions) arranged on the chords inside the jack-house / leg well. Large units may have many pinions per leg (often in the order of 12–24 per leg on a 3-chord truss leg – design dependent).</p>` +
@@ -287,7 +287,7 @@ return ETO.fig({ id: 'jops', title: 'Jack-up operation sequence (side view, not 
         'Run enough generators with margin for the peak (start / breakaway torque, preload, extraction); agree the configuration before the operation.',
         'During <b>jack down</b> regenerated energy is burned in resistors or returned (AFE) – low generator load and reverse power may become an issue.',
         'Avoid starting other heavy consumers during jacking; blackout during jacking applies all brakes – plan for recovery.',
-        'See ' + A('plant.html', 'Power Plant &amp; Load Balance') + ' for load calculations and ' + A('jacking.html', 'Jacking calculations') + '.']) +
+        'See ' + A('plant.html', 'Power Plant &amp; Load Balance') + ' for load calculations and ' + A('jacking.html', 'Jacking System') + '.']) +
       H('Weather and sea-state limits') + L([
         'Jacking (leg touch-down, preload, extraction) is allowed only within the wave height, period, wind and current limits of the operations manual – leg impact on the seabed in waves can damage legs and pinions.',
         'Elevated survival limits and afloat limits differ; check the marine operations manual and the site-specific assessment.']) + NOTE

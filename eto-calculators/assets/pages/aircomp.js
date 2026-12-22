@@ -69,7 +69,7 @@ return ETO.fig({ id: 'alt', title: 'Lead / lag control of the starting air compr
         'Control air passes through <b>filters and an air dryer</b> before a dedicated control air receiver and distribution.',
         'An <b>emergency air compressor</b> and emergency receiver allow a start from dead-ship condition.',
         'Cross-connections allow one system to back up another (e.g. starting air feeding service air through a reducing station).']) +
-      `<p>Related pages: ${A('motor.html', 'Motors')}, ${A('valves.html', 'Remote Control Valves guide')}, ${A('dieselgen.html', 'Diesel Generators guide')}.</p>` + NOTE
+      `<p>Related pages: ${A('motor.html', 'Motors')}, ${A('valves.html', 'Remote Control Valve Systems')}, ${A('dieselgen.html', 'Diesel Generators')}.</p>` + NOTE
     ],
     ['types', '⚙️', 'Compressor types', () =>
       TB(['Type', 'Typical use', 'Characteristics', 'ETO notes'], [
@@ -115,7 +115,7 @@ return ETO.fig({ id: 'alt', title: 'Lead / lag control of the starting air compr
         'In cold areas wet air can freeze in deck lines and valve actuators.',
         'Quality is often specified using ISO 8573-1 classes (particles, water / dew point, oil) – the maker of the control equipment states what is required.',
         'Typical checks: dryer dew point indication, auto drains working, filter differential pressure, no water at low-point drains of the control air system.',
-        'Pneumatic valves and positioners are described in the ' + A('valves.html', 'Remote Control Valves guide') + '.']) + NOTE
+        'Pneumatic valves and positioners are described in the ' + A('valves.html', 'Remote Control Valve Systems') + ' guide.']) + NOTE
     ],
     ['elec', '🔌', 'Electrical: motors, starters & VFD', () =>
       TB(['Item', 'Typical arrangement', 'ETO points'], [
@@ -165,7 +165,7 @@ return ETO.fig({ id: 'alt', title: 'Lead / lag control of the starting air compr
         'Keep the emergency receiver charged and its isolating valve in the correct position.',
         'Test the emergency compressor and its supply (battery, fuel, starter, emergency board feed) at regular intervals.',
         'Check that an electric emergency compressor really is on the emergency switchboard and not on a load-shed group.',
-        'Link with the ' + A('dieselgen.html', 'Diesel Generators guide') + ' for engine starting and blackout recovery.']) + NOTE
+        'Link with the ' + A('dieselgen.html', 'Diesel Generators') + ' guide for engine starting and blackout recovery.']) + NOTE
     ],
     ['eto', '🎓', 'What the ETO should know', () =>
       L([

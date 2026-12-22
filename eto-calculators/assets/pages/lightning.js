@@ -57,7 +57,7 @@
       L([
         'Class rules require lightning protection on masts or topmasts of non-conductive material (DNV Pt.4 Ch.8 Sec.2 I 601; DNV-OS-D201 9.6 for offshore units).',
         'Earthing and system types: ' + A('earthbasics.html', 'Earthing &amp; System Types') + '.',
-        'Equipment most at risk: ' + A('gmdss.html', 'GMDSS &amp; Radio Equipment') + ', ' + A('gnss.html', 'GNSS Receivers') + ', ' + A('radar.html', 'Radar') + ', ' + A('anemometer.html', 'Anemometer &amp; Wind Sensors') + ', ' + A('shipnet.html', 'Onboard Networks &amp; Satcom') + '.']) + NOTE
+        'Equipment most at risk: ' + A('gmdss.html', 'GMDSS &amp; Radio Equipment') + ', ' + A('gnss.html', 'GNSS Receivers') + ', ' + A('radar.html', 'Radar &amp; ARPA') + ', ' + A('anemometer.html', 'Anemometer &amp; Wind Sensors') + ', ' + A('shipnet.html', 'Onboard Networks &amp; Satcom') + '.']) + NOTE
     ],
     ['damage', '⚡', 'How lightning damages equipment', () =>
       L([
@@ -134,7 +134,7 @@
         ['Coax connectors', 'Sealed and dry'],
         ['Arresters', 'Not burnt; spare on board'],
         ['After a strike', 'Check every nav and radio unit, GNSS positions, radar, VHF and satcom; inspect conductors and bonds; record and report']]) +
-      L(['Planned maintenance: ' + A('maintenance.html', 'Maintenance Planner') + '. Insulation testing after damage: ' + A('irtesting.html', 'Insulation Resistance Testing') + ' – disconnect electronics first.']) + NOTE
+      L(['Planned maintenance: ' + A('maintenance.html', 'Preventive Maintenance &amp; Spares') + '. Insulation testing after damage: ' + A('irtesting.html', 'Insulation Resistance Testing') + ' – disconnect electronics first.']) + NOTE
     ],
     ['trouble', '🔧', 'Troubleshooting', () =>
       TB(['Symptom', 'Likely causes', 'Check'], [

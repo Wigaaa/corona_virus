@@ -80,7 +80,7 @@ return ETO.fig({ id: 'cmp', title: 'Compass, magnetic and true heading', w: 800,
       L([
         'Gyrocompass, heading distribution, repeaters and rate of turn: ' + A('gyro.html', 'Gyrocompass &amp; Heading Systems') + '.',
         'GNSS (satellite) compasses: ' + A('gnss.html', 'GNSS Receivers') + '.',
-        'Heading users: ' + A('radar.html', 'Radar &amp; ARPA') + ', ' + A('ais.html', 'AIS') + ', ' + A('ecdis.html', 'ECDIS') + ', ' + A('autopilot.html', 'Autopilot') + '.']) + NOTE
+        'Heading users: ' + A('radar.html', 'Radar &amp; ARPA') + ', ' + A('ais.html', 'AIS') + ', ' + A('ecdis.html', 'ECDIS') + ', ' + A('autopilot.html', 'Autopilot – Heading &amp; Track Control') + '.']) + NOTE
     ],
     ['compass', '🧭', 'Standard, steering & spare compass', () =>
       H('Definitions (A.382(X))') + L([
@@ -146,7 +146,7 @@ return ETO.fig({ id: 'cmp', title: 'Compass, magnetic and true heading', w: 800,
         ['After any change near the compass', 'Check deviation after structural or electrical changes', 'A.382(X) 8.4; common practice'],
         ['Per flag / company', 'Compass adjustment and a new deviation table by a compass adjuster', 'Flag / company requirements'],
         ['After THD repair or update', 'Check settings, alarm and output on every user', 'Common practice']]) +
-      L(['Planned maintenance: ' + A('maintenance.html', 'Maintenance Planner') + '.']) + NOTE
+      L(['Planned maintenance: ' + A('maintenance.html', 'Preventive Maintenance &amp; Spares') + '.']) + NOTE
     ],
     ['trouble', '🔧', 'Troubleshooting', () =>
       TB(['Symptom', 'Likely causes', 'Checks / actions'], [

@@ -173,7 +173,7 @@ return ETO.fig({ id: 'bnr', title: 'Where the BNWAS alarms sound (accommodation,
       H('Power supply') + L([
         'Supply source and any battery backup are per the maker’s design and class rules – check the drawings for main and emergency / reserve source.',
         'A supply failure should give an indication / alarm (confirm with maker / class); check it during tests.',
-        'Bridge UPS arrangements are covered in the ' + A('upsguide.html', 'Battery & UPS Systems guide') + '.']) + NOTE
+        'Bridge UPS arrangements are covered in the ' + A('upsguide.html', 'Battery &amp; UPS Systems') + ' guide.']) + NOTE
     ],
     ['eto', '🎓', 'What the ETO should know', () =>
       L([
