@@ -1818,3 +1818,15 @@ Object.assign(window.ETO_QUIZ, {
     ["What must be ready before you connect a replacement managed switch?", ["A new label only", "A longer cable", "The next port call", "Its correct settings, already loaded"], 3, "A switch with factory settings can create a loop or stop the traffic."]
   ]
 });
+Object.assign(window.ETO_QUIZ, {
+  dpdrills: [
+    ["What is the first question in a DP emergency?", ["Which part failed?", "Who is controlling the vessel now?", "Who made the mistake?", "Where is the spare part?"], 1, "Position first. The cause comes later."],
+    ["A thruster goes to full thrust by itself. What is the first answer?", ["Reset the drive", "Start another generator", "Emergency-stop that thruster", "Recalibrate the references"], 2, "This is a drive-off. Take the wrong thrust away."],
+    ["What makes a drift-off different from a drive-off?", ["In a drift-off there is too little thrust", "A drift-off is always faster", "A drift-off needs no weather", "A drift-off only happens on DP 1"], 0, "JDP01: a drift-off is insufficient thrust. A drive-off is wrong thrust, and one fault can be enough."],
+    ["One group has blacked out and the other holds the vessel. What do you NOT do?", ["Watch the load of the live group", "Tell the bridge", "Check the UPS of the dead group", "Close the bus-tie onto the dead board at once"], 3, "The fault may still be on the dead board. Closing could take the live group too."],
+    ["All position references are lost. What does the DP do?", ["It stops all thrusters", "It keeps position by its model for a time, and slowly walks away", "It changes to the back-up station", "It drops the anchor"], 1, "This is dead reckoning. The screen can look calm while the real position moves."],
+    ["A thruster drive trips again with the same alarm after a reset. What now?", ["Reset it faster", "Raise the alarm limit", "Keep it out until the cause is found", "Change the operator station"], 2, "In an IMCA case the repeated restarts ended in a partial blackout."],
+    ["When may a full blackout drill be done live?", ["Only if the situation is safe and manageable", "Every week beside the platform", "Never, not even as a talk", "Whenever the ETO has time"], 0, "IMCA: it does not have to be a live test. A workshop on board comes first."],
+    ["Three UPSs were all fed from the emergency switchboard. What did the real event show?", ["Three UPSs are always redundant", "The batteries were too large", "The UPSs were not needed", "One bad supply upset all three and all thrusters dropped out"], 3, "Trace the input of each UPS. Three with one supply are one."]
+  ]
+});

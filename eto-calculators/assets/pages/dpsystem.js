@@ -8,7 +8,7 @@
     ['IMCA DPE 04/18 – Position reference systems, a timely reminder (which IMO guideline applies to which vessel)', 'https://www.imca-int.com/resources/dp/dp-incidents/position-reference-systems-a-timely-reminder/'],
     ['IMCA DPE 03/23 – Important PRS considerations when operating close to an asset that is not rigidly fixed to the seabed (follow-target mode)', 'https://www.imca-int.com/resources/dp/dp-incidents/important-prs-considerations-when-operating-close-to-an-asset-that-is-not-rigidly-fixed-to-the-seabed/'],
     ['IMCA – DP event bulletins (free to read)', 'https://www.imca-int.com/resources/dp/dp-incidents/']];
-  const MORE = `<p>The DP guides: ${A('dpcontrol.html', 'DP Control System, Networks &amp; UPS')}, ${A('dpsensors.html', 'DP Sensors &amp; Position Reference Systems')}, ${A('dppower.html', 'DP Power, Thrusters &amp; Redundancy')}, ${A('dpfmea.html', 'DP FMEA, Trials &amp; ASOG')}.</p>`;
+  const MORE = `<p>The DP guides: ${A('dpcontrol.html', 'DP Control System, Networks &amp; UPS')}, ${A('dpsensors.html', 'DP Sensors &amp; Position Reference Systems')}, ${A('dppower.html', 'DP Power, Thrusters &amp; Redundancy')}, ${A('dpfmea.html', 'DP FMEA, Trials &amp; ASOG')}, ${A('dpdrills.html', 'DP Emergencies &amp; Drills')}.</p>`;
 
   const NF1 = () => { const D = ETO.D; return ETO.fig({ id: 'dov', title: 'DP control loop – measure, calculate, act (typical)', w: 860, h: 350, minw: 680,
   svg: D.box(250, 10, 160, 40, 'Set-point', 'DPO console', 'sp') + D.pa('330,50 330,74') +
@@ -55,18 +55,6 @@ return ETO.fig({ id: 'dar', title: 'DP architecture – everything split into re
     swa: ['Switchboard section A', 'Generators and thrusters of group A. Cables of different groups run on separate routes; on DP3 in different fire / flood zones.'],
     swb: ['Switchboard section B', 'Generators and thrusters of group B.'],
     bt: ['Bus-tie breaker', 'Open bus: groups fully independent. Closed bus: needs proven protection against fault propagation – see the DP Power, Thrusters & Redundancy guide.'] } }); };
-  const NF7 = () => { const D = ETO.D; const hull = (dx, c) => `<g transform="translate(${dx} 0)"><path d="M280 125H550Q600 140 612 160Q600 180 550 195H280Z" fill="${c}" stroke="var(--ink-2)" stroke-width="2"/></g>`;
-const RA = pts => `<polyline class="ar" style="color:#dc2626;stroke:#dc2626;stroke-width:3.4" points="${pts}" marker-end="url(#ah)"/>`;
-return ETO.fig({ id: 'ddo', title: 'Drift-off, drive-off and force-off – top view (typical)', w: 860, h: 300, minw: 680,
-  svg: `<g fill="none" stroke="var(--mut)" stroke-width="1.6" stroke-dasharray="5 4"><path d="M280 125H550Q600 140 612 160Q600 180 550 195H280Z"/></g>` +
-    `<path d="M430 148v24M418 160h24" stroke="var(--mut)" stroke-width="2"/>` + D.t(430, 112, 'set-point', 'bs') + D.t(60, 46, 'wind · waves · current', 'bs', 'start') +
-    `<g data-v="d">` + D.pa('60,60 200,60', 'c3') + D.pa('60,260 200,260', 'c3') + hull(130, 'color-mix(in srgb,#dc2626 12%,var(--card))') + D.pa('752,160 830,160', 'c3') + D.t(430, 240, 'no thrust – the vessel drifts with wind and current', 'warn') + `</g>` +
-    `<g data-v="v">` + D.pa('60,60 200,60', 'c3') + D.pa('60,260 200,260', 'c3') + hull(-110, 'color-mix(in srgb,#dc2626 12%,var(--card))') + RA('150,160 90,160') + D.t(430, 240, 'thrusters push the vessel away – wrong reference or thruster at full thrust', 'warn') + `</g>` +
-    `<g data-v="f">` + `<g style="stroke-width:5">` + D.pa('40,60 220,60', 'c3') + D.pa('40,260 220,260', 'c3') + `</g>` + hull(90, 'color-mix(in srgb,#f59e0b 16%,var(--card))') + D.pa('380,160 340,160', 'c1') + D.t(430, 240, 'weather exceeds the thruster capability', 'warn') + `</g>`,
-  steps: [
-    { t: 'Drift-off', d: 'Loss of thrust; the vessel drifts with wind and current – e.g. blackout or thrusters lost. Secure power first.', show: ['d'] },
-    { t: 'Drive-off', d: 'Thrusters push the vessel away – e.g. a wrong position reference or a thruster failing to full thrust. Fast reaction: deselect the reference / emergency-stop the thruster.', show: ['v'] },
-    { t: 'Force-off', d: 'Environmental forces exceed the thruster capability. The consequence analysis and capability plots warn before this happens.', show: ['f'] }] }); };
   const S = [
     ['overview', '🛰️', 'DP overview', () =>
       ETO.promoDP('PRACTISE') + `<p><b>Dynamic Positioning (DP)</b> keeps a vessel at a fixed position and heading (or on a planned track) using only its own thrusters and propellers. A computer compares the measured position and heading with the set-point, calculates the forces needed against wind, waves and current, and commands the thrusters.</p>` +
@@ -179,7 +167,7 @@ return ETO.fig({ id: 'ddo', title: 'Drift-off, drive-off and force-off – top v
         '<b>Drift-off</b> – loss of thrust; the vessel drifts with wind and current (e.g. blackout, thrusters lost).',
         '<b>Drive-off</b> – thrusters push the vessel away (e.g. wrong reference, thruster failure to full thrust).',
         '<b>Force-off</b> – environmental forces exceed thruster capability.',
-        'Electrical faults (blackout, thruster drive failures, faulty references) are common causes – fast, correct reaction and clear communication with the DPO are critical.']) + NF7() + NOTE
+        'Electrical faults (blackout, thruster drive failures, faulty references) are common causes – fast, correct reaction and clear communication with the DPO are critical.']) + `<p>Drawing, first actions, drills and real cases: ${A('dpdrills.html', 'DP Emergencies &amp; Drills')}.</p>` + NOTE
     ],
     ['lessons', '📚', 'DP incidents & lessons', () =>
       H('Common causes of DP incidents') + L([
@@ -203,7 +191,7 @@ return ETO.fig({ id: 'ddo', title: 'Drift-off, drive-off and force-off – top v
   ];
   ETO.page({
     title: 'Dynamic Positioning – DP (Guide)', icon: '🛰️', accent: '#0369a1',
-    subtitle: 'The starting point for DP: how it works, classes, system architecture, operating modes, what the ETO should know, maintenance, troubleshooting, drift-off and drive-off, and lessons. Four more guides cover the control system, sensors, power and FMEA.',
+    subtitle: 'The starting point for DP: how it works, classes, system architecture, operating modes, what the ETO should know, maintenance, troubleshooting, drift-off and drive-off, and lessons. Five more guides cover the control system, sensors, power, FMEA and emergencies.',
     refs: ['IMO MSC/Circ.645', 'MSC.1/Circ.1580', 'Türk Loydu Ch. 22 (DP)', 'OCIMF / IMCA / MTS JDP01', 'IMCA DP event bulletins'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });
