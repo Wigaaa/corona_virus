@@ -1,7 +1,11 @@
 /* ETO Handbook – 3D model viewer (used by the pages in the “3D Models” section).
    A page calls ETO.v3d.model({ id, title, alt, poster, parts, path, views, build }) to get the HTML; the page engine calls
    ETO.v3d.scan(container) after a section is drawn, and the viewer starts itself. The 3D library (three.min.js) is
-   read only when a model is opened, so other pages are not slowed down. */
+   read only when a model is opened, so other pages are not slowed down.
+
+   STANDARD FOR EVERY 3D MODEL (see README, “3D model standard”): realistic look. Use the materials of LOOKS below
+   (paint, cast, lam, lamf, wind, bare, turned, zinc, plastic, rubber, pcb, label) and not plain colours for metal parts,
+   real small parts (bolts, cables with lugs and glands, labels), bevelled edges, the shared studio light and shadows. */
 (function () {
   const REG = {}; let cur = null, libP = null;
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -25,10 +29,11 @@
     return `<figure class="v3" data-v3="${o.id}"><figcaption><button type="button" class="v3-bk" data-a="back" aria-label="Back to the whole machine">◀ Back</button><b class="v3-ti">${esc(o.title)}</b><button type="button" class="v3-fs" data-a="fs" aria-label="Full screen" title="Full screen">⤢</button><small>${esc(o.sub || '')}</small></figcaption>
 <div class="v3-w"><div class="v3-st" tabindex="0" role="img" aria-label="${esc(o.alt)}"><img class="v3-p" src="${o.poster || ''}" alt=""><div class="v3-tag" hidden></div><div class="v3-ms">Loading the 3D model…</div></div>
 <div class="v3-ov"><div class="v3-ar" role="group" aria-label="Arrows: hold to keep moving">${ar('0,1', 'up', 'M5 15l7-7 7 7')}${ar('-1,0', 'left', 'M15 5l-7 7 7 7')}${ar('0,-1', 'down', 'M5 9l7 7 7-7')}${ar('1,0', 'right', 'M9 5l7 7-7 7')}</div>
+<select class="v3-vw" aria-label="Choose a view"><option value="">View</option>${(o.views.quick || []).map((q, i) => `<option value="${i}">${esc(q[0])}</option>`).join('')}</select><button type="button" class="v3-hd" data-a="show" hidden></button>
 <div class="v3-md" role="group" aria-label="What the arrows do">${md('mv', 'Move', 'M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3', 1)}${md('tn', 'Turn', 'M19.5 12a7.5 7.5 0 1 1-2.4-5.5M17.5 2.5v4.3h-4.3')}</div>
 <div class="v3-z"><button type="button" data-a="out" aria-label="Zoom out">−</button><button type="button" data-a="in" aria-label="Zoom in">＋</button></div></div></div>
 <p class="v3-h"></p>
-<div class="v3-bar" role="group" aria-label="Model controls">${tb('cut', '✂️', 'Cut open', 1)}${tb('ex', '🧩', 'Take apart')}${tb('run', '▶', 'Run')}${tb('reset', '↺', 'Reset')}</div>
+<div class="v3-bar" role="group" aria-label="Model controls">${tb('cut', '✂️', 'Cut open', 1)}${tb('ex', '🧩', 'Take apart')}${tb('run', '▶', 'Run')}<button type="button" class="v3-b" data-a="hide"></button>${tb('reset', '↺', 'Reset')}</div>
 <div class="v3-sb" role="group" aria-label="Part controls"><button type="button" class="v3-b" data-a="pp" aria-label="Previous part">◀ Prev</button><button type="button" class="v3-b" data-a="dt">ℹ️ Details</button><button type="button" class="v3-b" data-a="wh" aria-label="Show where it sits in the machine">📍 Where</button><button type="button" class="v3-b" data-a="pn" aria-label="Next part">Next ▶</button></div>
 <div class="v3-pw"><b>${esc(o.pathTitle)}</b><div class="v3-sr"><button type="button" class="v3-b" data-a="pv" aria-label="Previous step">◀</button><button type="button" class="v3-b v3-pl" data-a="play">▶ Play</button><button type="button" class="v3-b" data-a="nx" aria-label="Next step">▶</button><span class="v3-dt" aria-hidden="true">${o.path.map((s, i) => `<i data-i="${i}"></i>`).join('')}</span></div></div>
 <div class="v3-in" aria-live="polite"></div>
@@ -39,10 +44,12 @@
   function kit(T) {
     const groups = [], leads = {};
     const mats = {};
-    const mat = (k, c, m = 0.55, r = 0.45) => mats[k + c] || (mats[k + c] = Object.assign(new T.MeshStandardMaterial({ color: c, metalness: m, roughness: r }), { userData: { k } }));
+    // c = colour number, or a look: { look: 'paint', c: 0x1d4f6e }, or a label made by K.label
+    const mat = (k, c, m = 0.05, r = 0.55) => { const l = c.look ? c : { c }, id = [k, l.look || '', l.c, l.id || ''].join(); return mats[id] || (mats[id] = Object.assign(new T.MeshStandardMaterial({ color: l.c, metalness: m, roughness: r }), { userData: { k, l } })); };
+    const own = (g, su = 1, sv = 1) => { g.userData.uv = [su, sv]; return g; }; // keep the texture direction of the shape itself (tubes, coils)
     const K = {
       T, groups, leads, mats,
-      ext: (shape, x0, len, seg = 24) => { const g = new T.ExtrudeGeometry(shape, { depth: len, bevelEnabled: false, curveSegments: seg }); g.rotateY(Math.PI / 2); g.translate(x0, 0, 0); return g; },
+      ext: (shape, x0, len, seg = 24, b = 0) => { const g = new T.ExtrudeGeometry(shape, { depth: len - 2 * b, bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: 1, curveSegments: seg }); g.rotateY(Math.PI / 2); g.translate(x0 + b, 0, 0); return g; },
       // ring sector; angles in degrees, 90 = top, 180 = towards the viewer
       sector: (ri, ro, a0 = 0, a1 = 360) => { const R = Math.PI / 180, s = new T.Shape();
         if (a1 - a0 >= 360) { s.absarc(0, 0, ro, 0, 2 * Math.PI, false); if (ri > 0) { const h = new T.Path(); h.absarc(0, 0, ri, 0, 2 * Math.PI, true); s.holes.push(h); } return s; }
@@ -51,21 +58,80 @@
       cyl: (r, x0, len, y = 0, z = 0, seg = 24, r2) => { const g = new T.CylinderGeometry(r2 === undefined ? r : r2, r, len, seg); g.rotateZ(-Math.PI / 2); g.translate(x0 + len / 2, y, z); return g; },
       lathe: (pts, seg = 40) => { const g = new T.LatheGeometry(pts.map(([x, r]) => new T.Vector2(r, x)), seg); g.rotateZ(-Math.PI / 2); return g; },
       box: (x0, y0, z0, x1, y1, z1) => { const g = new T.BoxGeometry(x1 - x0, y1 - y0, z1 - z0); g.translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); return g; },
-      tube: (pts, r, n = 14, rs = 6) => new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p => new T.Vector3(p[0], p[1], p[2]))), n, r, rs, false),
+      // box with bevelled edges (b) – for housings, covers and electronic parts
+      rbox: (x0, y0, z0, x1, y1, z1, b = 0.012) => { const w = x1 - x0, h = y1 - y0, s = new T.Shape(); s.moveTo(0, 0); s.lineTo(w, 0); s.lineTo(w, h); s.lineTo(0, h); s.closePath(); const g = new T.ExtrudeGeometry(s, { depth: z1 - z0 - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: 1 }); g.translate(x0, y0, z0 + b); return g; },
+      // rod or disc along x, y or z, starting at (x, y, z)
+      rod: (ax, r, x, y, z, len, seg = 16, r2) => { const g = new T.CylinderGeometry(r2 === undefined ? r : r2, r, len, seg); g.translate(0, len / 2, 0); if (ax === 'x') g.rotateZ(-Math.PI / 2); if (ax === 'z') g.rotateX(Math.PI / 2); g.translate(x, y, z); return g; },
+      tube: (pts, r, n = 14, rs = 6) => { const g = own(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p => new T.Vector3(p[0], p[1], p[2]))), n, r, rs, false), 1, 1); g.userData.ends = [pts[0], pts[pts.length - 1]].map(p => [p, r]); return g; }, // plastic and rubber cables get closed ends by themselves
+      ring: (x, R, r, seg = 48) => { const g = new T.TorusGeometry(R, r, 10, seg); g.rotateY(Math.PI / 2); g.translate(x, 0, 0); return own(g, 1, 1); },
+      // wound coil: the shape is the loop, d its height; wires run along the loop on the sides, the faces stay smooth (varnish)
+      coil: (shape, d, seg = 6, b = 0.008) => { const g = new T.ExtrudeGeometry(shape, { depth: d - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: 1, curveSegments: seg }), u = g.attributes.uv, q = g.attributes.normal, p = g.attributes.position; g.translate(0, 0, b); for (let i = 0; i < u.count; i++) u.setXY(i, 0, Math.abs(q.getZ(i)) > 0.5 ? 0.0625 : p.getZ(i) * 5); return own(g); },
+      // label or name plate: draw(ctx, w, h) paints it; face = 'x' or 'z' (the side it looks to)
+      label: (id, w, h, draw) => ({ look: 'label', c: 0xffffff, id, w, h, draw }),
+      plate: (l, x, y, z, face = 'z') => { const g = new T.PlaneGeometry(l.w, l.h); if (face === 'x') g.rotateY(Math.PI / 2); g.translate(x, y, z); return own(g); },
       at: (g, deg) => g.rotateX(deg * Math.PI / 180),
       // position on a circle around the shaft (same angle convention as sector)
       pol: (x, r, deg) => { const a = deg * Math.PI / 180; return [x, r * Math.sin(a), -r * Math.cos(a)]; },
       // ex = where the group goes when taken apart, so = where it goes when only this part is shown (parts made of several pieces)
-      group: (k, ex, spin, so) => { const G = { k, ex, spin, so: so || [0, 0, 0], b: {}, add(g, c, m, r, mode) { const M = mat(k, c, m, r), id = M.uuid + (mode || 'a'); (G.b[id] || (G.b[id] = { M, mode: mode || 'a', gs: [] })).gs.push(g); return G; } }; groups.push(G); return G; },
+      group: (k, ex, spin, so) => { const G = { k, ex, spin, so: so || [0, 0, 0], b: {}, add(g, c, m, r, mode) { if (typeof m === 'string') { mode = m; m = undefined; } if (g.userData.ends && /plastic|rubber/.test(c.look)) g.userData.ends.forEach(([p, q]) => { if (q < 0.009) return; const e = new T.SphereGeometry(q * 0.995, 14, 10); e.translate(p[0], p[1], p[2]); G.add(e, c, mode); }); const M = mat(k, c, m, r), id = M.uuid + (mode || 'a'); (G.b[id] || (G.b[id] = { M, mode: mode || 'a', gs: [] })).gs.push(g); return G; } }; groups.push(G); return G; },
       lead: (id, pts, c, o = {}) => { (leads[id] || (leads[id] = [])).push(Object.assign({ pts, c }, o)); }
     };
     return K;
   }
 
+  // ---- the look of real materials: small drawn textures (no photo files) ----
+  function looks(T, R) {
+    let a = 7; const rnd = () => { a = (a * 16807) % 2147483647; return a / 2147483647; }, an = Math.min(8, R.capabilities.getMaxAnisotropy()), all = [];
+    const tex = (w, h, f, wrap = true) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); if (wrap) t.wrapS = t.wrapT = 1000; t.anisotropy = an; all.push(t); return t; };
+    const sized = (t, x, y) => { const q = t.clone(); q.repeat.set(x, y); q.needsUpdate = true; all.push(q); return q; };
+    const grain = n => (g, w, h) => { const d = g.createImageData(w, h); for (let i = 0; i < d.data.length; i += 4) { d.data[i] = d.data[i + 1] = d.data[i + 2] = 40 + rnd() * 175; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); g.globalAlpha = 0.5; for (let i = 1; i <= n; i++) { g.drawImage(g.canvas, i, 0); g.drawImage(g.canvas, 0, i); g.drawImage(g.canvas, i - w, 0); g.drawImage(g.canvas, 0, i - h); } g.globalAlpha = 1; };
+    const lazy = f => { let t; return () => t || (t = f()); };
+    const skin = lazy(() => tex(256, 256, grain(2))), rough = lazy(() => tex(256, 256, grain(1)));
+    // thin steel sheets, seen from the edge: fine lines across the shaft
+    const sheets = lazy(() => tex(512, 4, (g, w, h) => { const n = 64; for (let i = 0; i < n; i++) { const v = 205 + rnd() * 50; g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(i * w / n, 0, w / n, h); g.fillStyle = 'rgb(118,118,120)'; g.fillRect(i * w / n, 0, 2.2, h); } }));
+    const turned = lazy(() => tex(512, 4, (g, w, h) => { for (let i = 0; i < w; i++) { const v = 222 + rnd() * 33; g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(i, 0, 1, h); } }));
+    const wires = lazy(() => tex(4, 256, (g, w, h) => { const n = 8; for (let i = 0; i < n; i++) { const y = i * h / n, l = g.createLinearGradient(0, y, 0, y + h / n); l.addColorStop(0, '#6f6f6f'); l.addColorStop(0.22, '#e6e6e6'); l.addColorStop(0.5, '#fff'); l.addColorStop(0.78, '#e6e6e6'); l.addColorStop(1, '#6f6f6f'); g.fillStyle = l; g.fillRect(0, y, w, h / n); } }));
+    const tracks = lazy(() => tex(256, 256, (g, w, h) => { g.fillStyle = '#d9d9d9'; g.fillRect(0, 0, w, h); g.strokeStyle = '#fff'; g.lineWidth = 3; for (let i = 0; i < 26; i++) { let x = rnd() * w, y = rnd() * h; g.beginPath(); g.moveTo(x, y); for (let j = 0; j < 4; j++) { if (j % 2) x += (rnd() - 0.5) * 120; else y += (rnd() - 0.5) * 120; g.lineTo(x, y); } g.stroke(); g.beginPath(); g.arc(x, y, 4, 0, 7); g.fillStyle = '#fff'; g.fill(); } }));
+    const set = (M, o) => { Object.assign(M, o); };
+    const LOOKS = {
+      paint: M => set(M, { metalness: 0, roughness: 0.4, bumpMap: sized(skin(), 3, 3), bumpScale: 0.0011 }),          // machinery paint
+      cast: M => set(M, { metalness: 0.65, roughness: 0.52, bumpMap: sized(rough(), 4, 4), bumpScale: 0.0018 }),       // cast aluminium, cast iron
+      lam: M => { const t = sized(sheets(), 0.55, 1); set(M, { metalness: 0.6, roughness: 0.47, map: t, bumpMap: t, bumpScale: 0.004 }); }, // laminated core
+      lamf: M => { const t = sized(sheets(), 1.15, 1); set(M, { metalness: 0.6, roughness: 0.47, map: t, bumpMap: t, bumpScale: 0.003 }); }, // the same with finer sheets, for small cores
+      wind: M => { const t = sized(wires(), 1, 1); set(M, { metalness: 0.35, roughness: 0.32, map: t, bumpMap: t, bumpScale: 0.006 }); },    // varnished winding
+      bare: M => set(M, { metalness: 0.95, roughness: 0.3 }),                                                            // bare copper, brass
+      turned: M => set(M, { metalness: 1, roughness: 0.27, map: sized(turned(), 1.5, 1) }),                              // machined steel
+      zinc: M => set(M, { metalness: 0.9, roughness: 0.36, bumpMap: sized(rough(), 5, 5), bumpScale: 0.0006 }),          // plated bolts, eyes
+      plastic: M => set(M, { metalness: 0, roughness: 0.48 }), rubber: M => set(M, { metalness: 0, roughness: 0.78 }),
+      pcb: M => set(M, { metalness: 0.05, roughness: 0.45, map: sized(tracks(), 2.4, 2.4) }),
+      label: (M, l) => set(M, { metalness: 0, roughness: 0.5, map: Object.assign(tex(Math.round(l.w * 900), Math.round(l.h * 900), l.draw, false), { colorSpace: T.SRGBColorSpace }) })
+    };
+    return { on: M => { const l = M.userData.l; if (l.look) { if (!LOOKS[l.look]) throw new Error('unknown look ' + l.look); LOOKS[l.look](M, l); } }, tex, all };
+  }
+  // round surfaces around the shaft: true round normals instead of flat strips
+  function smooth(n) {
+    const p = n.attributes.position, q = n.attributes.normal;
+    for (let i = 0; i < p.count; i += 3) { const v = []; for (let j = i; j < i + 3; j++) { const y = p.getY(j), z = p.getZ(j), l = Math.hypot(y, z) || 1, d = (q.getY(j) * y + q.getZ(j) * z) / l; if (Math.abs(d) < 0.9955) break; v.push(Math.sign(d) * y / l, Math.sign(d) * z / l); } if (v.length === 6) for (let k = 0; k < 3; k++) q.setXYZ(i + k, 0, v[k * 2], v[k * 2 + 1]); }
+  }
+  // texture position of every corner: along and around the shaft for sheets, windings and turned steel; flat from the nearest side for the rest
+  function texAt(n, look, own) {
+    const p = n.attributes.position, q = n.attributes.normal, o = n.attributes.uv, u = new Float32Array(p.count * 2), shaft = /^(lamf?|wind|turned)$/.test(look);
+    for (let i = 0; i < p.count; i += 3) {
+      const nx = Math.abs(q.getX(i) + q.getX(i + 1) + q.getX(i + 2)), ny = Math.abs(q.getY(i) + q.getY(i + 1) + q.getY(i + 2)), nz = Math.abs(q.getZ(i) + q.getZ(i + 1) + q.getZ(i + 2)); let a0 = 0;
+      for (let j = i; j < i + 3; j++) { const x = p.getX(j), y = p.getY(j), z = p.getZ(j); let s, t;
+        if (own) { s = o.getX(j) * own[0]; t = o.getY(j) * own[1]; }
+        else if (shaft && nx > 2.1) { s = 0.018; t = look === 'wind' ? Math.hypot(y, z) * 5 : 0; }
+        else if (shaft) { let a = Math.atan2(z, y); if (j === i) a0 = a; else if (a - a0 > Math.PI) a -= 2 * Math.PI; else if (a0 - a > Math.PI) a += 2 * Math.PI; s = x; t = a * Math.max(0.15, Math.hypot(y, z)) * 5; }
+        else if (nx >= ny && nx >= nz) { s = z; t = y; } else if (ny >= nz) { s = x; t = z; } else { s = x; t = y; }
+        u[j * 2] = s; u[j * 2 + 1] = t; }
+    }
+    return u;
+  }
+
   function mount(fig) {
     const o = REG[fig.dataset.v3], st = fig.querySelector('.v3-st'), info = fig.querySelector('.v3-in'), tag = fig.querySelector('.v3-tag'), ms = fig.querySelector('.v3-ms'), hint = fig.querySelector('.v3-h');
     // solo = the part shown on its own, wh = “where it sits” (the other parts as ghosts), mode = what the arrows do, det = text open
-    const S = { cut: true, ex: false, run: false, sel: null, step: -1, play: 0, fs: false, solo: null, wh: false, mode: 'mv', det: innerWidth >= 900 };
+    const S = { cut: true, ex: false, run: false, sel: null, step: -1, play: 0, fs: false, solo: null, wh: false, mode: 'mv', det: innerWidth >= 900, hid: new Set() };
     const part = k => o.parts.find(p => p[0] === k), idx = k => o.parts.findIndex(p => p[0] === k);
     let V = null, dead = false, was = null, skip = false; const lay = [];
     const IDLE = `<span class="v3-id">${o.idle}</span>`, ti = fig.querySelector('.v3-ti'), fsB = fig.querySelector('.v3-fs');
@@ -76,12 +142,13 @@
       fig.classList.toggle('solo', !!p); fig.classList.toggle('nocut', !!(p && V && !V.cuts(S.solo))); fig.classList.toggle('nodet', !!(p && !S.det));
       ti.innerHTML = p ? `${esc(p[1])} <span class="v3-no">${idx(S.solo) + 1} of ${o.parts.length}</span>` : esc(o.title);
       const on = (b, x) => { b.classList.toggle('on', !!x); b.setAttribute('aria-pressed', !!x); };
-      fig.querySelectorAll('.v3-bar .v3-b').forEach(b => { const a = b.dataset.a; if (a === 'reset') return; on(b, S[a]); if (a === 'run') b.innerHTML = S.run ? '<span aria-hidden="true">⏸</span> Stop' : '<span aria-hidden="true">▶</span> Run'; });
+      fig.querySelectorAll('.v3-bar .v3-b').forEach(b => { const a = b.dataset.a; if (a === 'reset') return; if (a === 'hide') { b.innerHTML = S.hid.has(S.solo) ? '<span aria-hidden="true">👁</span> Show part' : '<span aria-hidden="true">🚫</span> Hide part'; return; } on(b, S[a]); if (a === 'run') b.innerHTML = S.run ? '<span aria-hidden="true">⏸</span> Stop' : '<span aria-hidden="true">▶</span> Run'; });
       on(fig.querySelector('[data-a=dt]'), S.det); on(fig.querySelector('[data-a=wh]'), S.wh); on(fig.querySelector('[data-a=mv]'), S.mode === 'mv'); on(fig.querySelector('[data-a=tn]'), S.mode === 'tn');
-      fig.querySelectorAll('.v3-c').forEach(b => b.classList.toggle('on', b.dataset.k === S.sel));
+      fig.querySelectorAll('.v3-c').forEach(b => { b.classList.toggle('on', b.dataset.k === S.sel); b.classList.toggle('hid', S.hid.has(b.dataset.k)); });
+      const hd = fig.querySelector('.v3-hd'); hd.hidden = !!p || !S.hid.size; hd.textContent = `Show all (${S.hid.size} hidden)`;
       fig.querySelectorAll('.v3-dt i').forEach((d, i) => d.classList.toggle('on', i === S.step));
       fig.querySelector('.v3-pl').textContent = S.play ? '⏸ Pause' : '▶ Play';
-      hint.textContent = S.fs ? 'Drag to turn, two fingers to zoom. Tap a part to open it.' : 'Drag sideways to turn. Hold an arrow to move. Tap a part to open it on the full screen.';
+      hint.textContent = S.fs ? 'Drag to turn. Tap a part to open it, tap twice to zoom in.' : 'Drag sideways to turn. Tap a part to open it, tap twice to zoom in.';
       if (S.step >= 0) { const s = o.path[S.step]; info.innerHTML = `<b>Step ${S.step + 1} of ${o.path.length} – ${s.t}</b>${s.d}`; }
       else if (S.solo || S.sel) info.innerHTML = text(S.solo || S.sel);
       else info.innerHTML = S.run && o.runText ? `<b>Running</b>${o.runText}` : IDLE;
@@ -91,6 +158,8 @@
       if (a === 'in' || a === 'out') { if (V) V.zoom(a === 'in' ? 0.8 : 1.25); return; }
       if (a === 'mv' || a === 'tn') { S.mode = a; paint(); return; }
       if (a === 'back') { endSolo(); return; }
+      if (a === 'show') { S.hid.clear(); paint(); if (V) V.apply(); return; }
+      if (a === 'hide') { if (S.hid.delete(S.solo)) paint(); else { S.hid.add(S.solo); endSolo(); } return; } // hide one part after the other to look inside
       if (S.solo) { // buttons of the single-part view
         if (a === 'pp' || a === 'pn') { const n = o.parts.length; solo(o.parts[(idx(S.solo) + (a === 'pn' ? 1 : n - 1)) % n][0]); return; }
         if (a === 'cut') S.cut = !S.cut; else if (a === 'dt') S.det = !S.det; else if (a === 'wh') { S.wh = !S.wh; S.cut = S.wh || soloCut(S.solo); } else if (a === 'reset') { S.wh = false; S.cut = soloCut(S.solo); }
@@ -100,7 +169,7 @@
       if (a === 'cut') { S.cut = !S.cut; if (!S.cut) stop(); }
       else if (a === 'ex') { S.ex = !S.ex; if (S.ex) { S.run = false; stop(); } if (V) V.home(); }
       else if (a === 'run') { S.run = !S.run; if (S.run && S.ex) { S.ex = false; if (V) V.home(); } if (!S.run) stop(); }
-      else if (a === 'reset') { stop(); Object.assign(S, { cut: true, ex: false, run: false, sel: null }); if (V) V.home(); }
+      else if (a === 'reset') { stop(); Object.assign(S, { cut: true, ex: false, run: false, sel: null }); S.hid.clear(); if (V) V.home(); }
       else if (a === 'fs') { full(!S.fs); return; }
       else if (a === 'nx' || a === 'pv') { pause(); step(S.step + (a === 'nx' ? 1 : -1)); return; }
       else if (a === 'play') { if (S.play) { pause(); paint(); } else { step(S.step + 1 >= o.path.length ? 0 : S.step + 1); S.play = setInterval(() => { if (dead) return pause(); if (S.step + 1 >= o.path.length) { pause(); paint(); } else step(S.step + 1); }, 6000); paint(); } return; }
@@ -109,7 +178,7 @@
     function pause() { if (S.play) clearInterval(S.play); S.play = 0; }
     function stop() { pause(); S.step = -1; }
     function step(i) {
-      const n = o.path.length, from = S.step; S.step = (i + n) % n; S.sel = null; S.cut = true; S.run = !reduced();
+      const n = o.path.length, from = S.step; S.step = (i + n) % n; S.sel = null; S.cut = true; S.hid.clear(); S.run = !reduced();
       const wasEx = S.ex; S.ex = false; paint(); if (V) { V.apply(); if (from < 0 || wasEx) V.home(); }
     }
 
@@ -139,6 +208,7 @@
       if (b) act(b.dataset.a); else if (c) solo(c.dataset.k); else if (d) { pause(); step(+d.dataset.i); }
       else if (m && e.detail === 0 && V) nudge(m.dataset.m); // keyboard: one short push
     });
+    const vw = fig.querySelector('.v3-vw'); vw.addEventListener('change', () => { const q = o.views.quick[+vw.value]; if (vw.value !== '' && q && V) V.look(q[1]); vw.value = ''; });
     // arrows: one touch = one step, hold = keep going
     const nudge = m => { const [x, y] = m.split(',').map(Number); V.push(x, y); setTimeout(() => { if (V) V.push(0, 0); }, 160); };
     fig.querySelectorAll('.v3-a').forEach(b => {
@@ -166,18 +236,29 @@
       const R = new T.WebGLRenderer({ antialias: true, alpha: true });
       R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.outputColorSpace = T.SRGBColorSpace;
       const cv = R.domElement; cv.setAttribute('aria-hidden', 'true'); st.insertBefore(cv, tag);
-      const sc = new T.Scene(), pm = new T.PMREMGenerator(R), room = new T.RoomEnvironment(); sc.environment = pm.fromScene(room, 0.04).texture; sc.environmentIntensity = 0.75; pm.dispose();
-      sc.add(new T.HemisphereLight(0xffffff, 0x8090a0, 0.7)); const sun = new T.DirectionalLight(0xffffff, 1.7); sun.position.set(4, 7, 6); sc.add(sun);
+      const sc = new T.Scene(), pm = new T.PMREMGenerator(R), room = new T.RoomEnvironment(); sc.environment = pm.fromScene(room, 0.04).texture; sc.environmentIntensity = 0.42; pm.dispose();
+      // studio light: warm main light with shadows, soft light from the front, cool light from behind
+      const lamp = (c, i, x, y, z) => { const l = new T.DirectionalLight(c, i); l.position.set(x, y, z); sc.add(l); return l; };
+      sc.add(new T.HemisphereLight(0xffffff, 0x4b5563, 0.22)); const sun = lamp(0xfff3e2, 3.0, 2.2, 8.5, 5); const soft = [lamp(0xffffff, 0.5, -3, 1, 7), lamp(0xc4ddff, 1.1, -5, 3, -4)];
+      R.shadowMap.enabled = true; R.shadowMap.type = 1; R.shadowMap.autoUpdate = false; sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.normalBias = 0.02; sun.shadow.bias = -0.0006; sun.shadow.radius = 5;
+      const LK = looks(T, R);
       const cam = new T.PerspectiveCamera(32, 1, 0.05, 200), C = new T.OrbitControls(cam, cv);
       C.enableDamping = true; C.dampingFactor = 0.12; C.minDistance = 1.2; C.maxDistance = 60; C.rotateSpeed = 0.9;
       const meshes = [];
       K.groups.forEach(G => {
         G.o = new T.Group(); G.o.userData.G = G; sc.add(G.o);
         Object.values(G.b).forEach(b => {
-          const gs = b.gs.map(g => { const n = g.index ? g.toNonIndexed() : g; Object.keys(n.attributes).forEach(a => { if (a !== 'position' && a !== 'normal') n.deleteAttribute(a); }); return n; });
-          const m = new T.Mesh(T.mergeGeometries(gs), b.M); m.userData = { k: G.k, mode: b.mode }; G.o.add(m); meshes.push(m); gs.forEach(g => g.dispose());
+          const gs = b.gs.map(g => { const w = g.userData.uv, n = g.index ? g.toNonIndexed() : g, uv = texAt(n, b.M.userData.l.look, w); Object.keys(n.attributes).forEach(a => { if (a !== 'position' && a !== 'normal') n.deleteAttribute(a); }); if (!w) smooth(n); n.setAttribute('uv', new n.attributes.position.constructor(uv, 2)); return n; });
+          const m = new T.Mesh(T.mergeGeometries(gs), b.M); m.userData = { k: G.k, mode: b.mode }; m.castShadow = m.receiveShadow = true; G.o.add(m); meshes.push(m); gs.forEach(g => g.dispose());
         }); delete G.b;
       });
+      Object.values(K.mats).forEach(LK.on);
+      // floor: soft dark patch and the machine's own shadow; the shadow light covers the whole machine
+      const all = new T.Box3(); sc.updateMatrixWorld(true); meshes.forEach(m => all.expandByObject(m)); const mid = all.getCenter(new T.Vector3()), dim = all.getSize(new T.Vector3()), rad = dim.length() / 2;
+      Object.assign(sun.shadow.camera, { left: -rad, right: rad, top: rad, bottom: -rad, near: 0.5, far: 24 }); sun.position.add(mid); sun.target.position.copy(mid); sc.add(sun.target);
+      const floor = new T.Group(), flat = (w, h, M, y) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), M); m.rotation.x = -Math.PI / 2; m.position.set(mid.x, all.min.y + y, mid.z); floor.add(m); return m; }; sc.add(floor);
+      flat(dim.x * 1.5, dim.z * 2, new T.MeshStandardMaterial({ color: 0x000000, roughness: 1, metalness: 0, transparent: true, depthWrite: false, envMapIntensity: 0, map: LK.tex(128, 128, (g, w, h) => { const q = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); q.addColorStop(0, 'rgba(0,0,0,.42)'); q.addColorStop(0.55, 'rgba(0,0,0,.2)'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, w, h); }, false) }), -0.008);
+      flat(rad * 6, rad * 6, new T.ShadowMaterial({ opacity: 0.2, depthWrite: false }), -0.004).receiveShadow = true;
       // leads (current paths) and air arrows: tube + arrow head + moving beads
       const L = [];
       Object.entries(K.leads).forEach(([id, arr]) => arr.forEach(l => {
@@ -200,10 +281,14 @@
         for (let i = 0; i < 8; i++) { tmp.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).sub(c); const f = tmp.dot(d); D = Math.max(D, (Math.abs(tmp.dot(rt)) / th + f) * mw, (Math.abs(tmp.dot(up)) / tv + f) * mg); }
         return { t: c, p: c.clone().addScaledVector(d, D), r: b.getSize(new T.Vector3()).length() / 2 }; };
       // the arrows and two-finger moves cannot push the model out of the picture
-      const hold = q => { C.cursor.copy(q.t); C.maxTargetRadius = q.r; };
+      let base = null, dirty = true;
+      const hold = q => { C.cursor.copy(q.c || q.t); C.maxTargetRadius = q.r; };
       const go = (q, quick) => { C.minDistance = Math.min(1.2, q.r * 0.6); C.maxTargetRadius = Infinity; if (quick || reduced()) { cam.position.copy(q.p); C.target.copy(q.t); hold(q); C.update(); fly = null; } else fly = { t: 0, q, p0: cam.position.clone(), t0: C.target.clone() }; kick(); };
       const land = () => { if (fly) { hold(fly.q); fly = null; } };
-      v.home = quick => { const pv = alone() && o.views.parts && o.views.parts[S.solo], d = alone() ? pv || o.views.part : o.views[S.ex && !S.solo ? 'ex' : 'home']; vis(); place(); go(fit(visBox(null, S.ex ? 1 : 0), new T.Vector3(d[0], d[1], d[2]), alone() ? 1.04 : S.ex && !S.solo ? 0.93 : 0.86, alone() ? 1.04 : 1), quick); };
+      v.home = quick => { const pv = alone() && o.views.parts && o.views.parts[S.solo], d = alone() ? pv || o.views.part : o.views[S.ex && !S.solo ? 'ex' : 'home']; v.look(d, quick, alone() ? 1.04 : 0.93, alone() ? 1.04 : 1); };
+      v.look = (d, quick, mg = 1.06, mw = 1.06) => { vis(); place(); dirty = true; base = fit(visBox(null, S.ex ? 1 : 0), new T.Vector3(d[0], d[1], d[2]), mg, mw); go(base, quick); };
+      // tap twice: closer to that point; tap twice again: back
+      v.near = pt => { land(); if (!base) return; tmp.copy(cam.position).sub(C.target); const full = base.p.distanceTo(base.t); if (tmp.length() < full * 0.6) return v.home(); go({ t: pt.clone(), p: pt.clone().addScaledVector(tmp, 0.45), r: base.r, c: base.t }); };
       v.cam = c => { if (c) { fly = null; C.minDistance = c.m; cam.position.copy(c.p); C.target.copy(c.t); C.cursor.copy(c.c); C.maxTargetRadius = c.r; C.update(); kick(); return c; } const q = fly && fly.q; return { p: (q ? q.p : cam.position).clone(), t: (q ? q.t : C.target).clone(), c: (q ? q.t : C.cursor).clone(), r: q ? q.r : C.maxTargetRadius, m: C.minDistance }; };
       v.cuts = k => meshes.some(m => m.userData.k === k && m.userData.mode === 'c');
       v.zoom = f => { land(); tmp.copy(cam.position).sub(C.target); const l = Math.min(Math.max(tmp.length() * f, C.minDistance), C.maxDistance); cam.position.copy(C.target).add(tmp.setLength(l)); kick(); };
@@ -213,7 +298,7 @@
       v.push = (x, y) => { land(); vel.tx = x; vel.ty = y; if (x || y) { vel.x = x * 0.6; vel.y = y * 0.6; if (!raf) last = performance.now(); } kick(); }; // speed follows real time, so a slow phone moves as far as a fast one
       v.touch = () => { cv.style.touchAction = S.fs ? 'none' : 'pan-y'; C.enablePan = S.fs; };
       v.size = () => { const w = st.clientWidth, h = st.clientHeight; if (!w || !h) return; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); kick(); };
-      const vis = () => meshes.forEach(m => { m.visible = m.userData.mode === 'a' || (m.userData.mode === 'c') === S.cut; }) || K.groups.forEach(G => { G.o.visible = !alone() || G.k === S.solo; });
+      const vis = () => meshes.forEach(m => { m.visible = m.userData.mode === 'a' || (m.userData.mode === 'c') === S.cut; }) || K.groups.forEach(G => { G.o.visible = S.solo === G.k || (!alone() && !S.hid.has(G.k)); });
       const skin = () => {
         const s = S.step >= 0 ? o.path[S.step] : null, on = s ? s.on : S.wh ? [S.solo] : [], gh = s || S.wh;
         Object.values(K.mats).forEach(M => {
@@ -221,6 +306,7 @@
           M.emissive.set(hit ? (s ? 0x16a34a : 0xf59e0b) : 0x000000); M.emissiveIntensity = hit ? (s ? 0.16 : 0.1) : 0;
           if (M.transparent !== !!g) { M.transparent = !!g; M.depthWrite = !g; M.needsUpdate = true; } M.opacity = g ? (s ? 0.13 : 0.1) : 1;
         });
+        meshes.forEach(m => { m.castShadow = !(S.ex && !S.solo) && !(gh && !on.includes(m.userData.k)); }); floor.visible = !S.solo && !S.ex; floor.children[1].visible = !gh; dirty = true;
         L.forEach(l => { l.g.visible = s ? !!(s.leads && s.leads.includes(l.id)) : l.id === 'air' && S.run && !S.ex && !S.solo; });
       };
       v.apply = () => { vis(); skin(); kick(); };
@@ -229,17 +315,22 @@
         const b = visBox([k], exE), w = st.clientWidth, h = st.clientHeight; b.getCenter(tmp); tmp.y = b.max.y; tmp.project(cam);
         tag.hidden = false; tag.textContent = part(k)[1]; const tw = tag.offsetWidth / 2 + 6, x = Math.min(Math.max((tmp.x + 1) / 2 * w, tw), w - tw), y = Math.min(Math.max((1 - tmp.y) / 2 * h - 8, 34), h - 8); tag.style.transform = `translate(${x}px,${y}px) translate(-50%,-100%)`;
       };
+      // slow device: first fewer pixels and a still shadow, then a plain light without shadow and surface relief
+      let level = 0, n = 0, sum = 0;
+      const ease = l => { level = l; R.setPixelRatio(l > 1 ? 1 : Math.min(window.devicePixelRatio || 1, 1.25)); if (l > 1) { sun.castShadow = false; soft.forEach(q => sc.remove(q)); sc.environmentIntensity = 0.6; Object.values(K.mats).forEach(m => { m.bumpMap = null; m.needsUpdate = true; }); LK.all.forEach(t => { if (t.anisotropy > 1) { t.anisotropy = 1; t.needsUpdate = true; } }); } v.size(); };
+      const pace = t => { if (!t || level > 1 || window.ETO_3DQ === 'high') { n = sum = 0; return; } n++; sum += t; if (n < 12) return; const a = sum / n; n = sum = 0; if (a > 0.045) ease(a > 0.09 ? 2 : level + 1); };
       const frame = now => {
         raf = 0; if (dead) return; if (!st.isConnected) { api.dispose(); if (cur === api) cur = null; return; }
         const real = Math.min(Math.max((now - last) / 1000, 0), 0.3), dt = Math.min(real, 0.05) || 0.016; last = now; let more = false;
-        const want = S.ex ? 1 : 0; if (exT !== want && !S.solo) { exT = reduced() ? want : want > exT ? Math.min(1, exT + dt * 1.1) : Math.max(0, exT - dt * 1.4); more = true; }
+        const want = S.ex ? 1 : 0; if (exT !== want && !S.solo) { exT = reduced() ? want : want > exT ? Math.min(1, exT + dt * 1.1) : Math.max(0, exT - dt * 1.4); more = dirty = true; }
         if (S.run) { ang += dt * 1.5; ph = (ph + dt * 0.45) % 1; more = true; }
         exE = exT * exT * (3 - 2 * exT); place();
         L.forEach(l => { if (l.g.visible) l.beads.forEach((b, i) => b.position.copy(l.cu.getPointAt((ph + i / 3) % 1))); });
         if (fly) { fly.t = Math.min(1, fly.t + dt * 1.5); const q = fly.t * fly.t * (3 - 2 * fly.t); cam.position.lerpVectors(fly.p0, fly.q.p, q); C.target.lerpVectors(fly.t0, fly.q.t, q); if (fly.t >= 1) land(); more = true; }
         if (vel.tx || vel.ty || vel.x || vel.y) { const f = 1 - Math.exp(-real * 12); vel.x += (vel.tx - vel.x) * f; vel.y += (vel.ty - vel.y) * f; if (!vel.tx && !vel.ty && Math.hypot(vel.x, vel.y) < 0.02) vel.x = vel.y = 0; else if (S.mode === 'mv') pan(vel.x * real * 0.5, vel.y * real * 0.5); else orbit(vel.x * real * 1.3, vel.y * real * 1.1); more = true; }
         if (C.update()) more = true;
-        R.render(sc, cam); label();
+        if (dirty || (S.run && level < 1)) { R.shadowMap.needsUpdate = true; dirty = false; }
+        R.render(sc, cam); label(); pace(more ? real : 0);
         if (more && seen && st.clientWidth) kick();
       };
       const kick = () => { if (!raf && !dead) raf = requestAnimationFrame(frame); };
@@ -247,25 +338,26 @@
       // the page keeps scrolling with the mouse wheel; the wheel zooms only in full screen or with Ctrl
       const wheel = e => { if (!S.fs && !e.ctrlKey) e.stopPropagation(); }; st.addEventListener('wheel', wheel, { capture: true, passive: true });
       // tap = pick a part
-      let dn = null; const ray = new T.Raycaster();
+      let dn = null, one = 0; const ray = new T.Raycaster();
       cv.addEventListener('pointerdown', e => { dn = { x: e.clientX, y: e.clientY, t: e.timeStamp }; });
       cv.addEventListener('pointerup', e => {
         if (!dn || Math.hypot(e.clientX - dn.x, e.clientY - dn.y) > 8 || e.timeStamp - dn.t > 700) return; dn = null;
         const r = cv.getBoundingClientRect(); ray.setFromCamera(new T.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), cam);
-        if (alone()) return;
-        const h = ray.intersectObjects(meshes.filter(m => m.visible && m.material.opacity > 0.5), false)[0] || ray.intersectObjects(meshes.filter(m => m.visible), false)[0];
-        if (h) solo(h.object.userData.k);
+        const seenM = meshes.filter(m => m.visible && m.parent.visible), h = ray.intersectObjects(seenM.filter(m => m.material.opacity > 0.5), false)[0] || ray.intersectObjects(seenM, false)[0];
+        if (one) { clearTimeout(one); one = 0; if (h) v.near(h.point); return; }
+        one = setTimeout(() => { one = 0; if (h && !dead && !alone()) solo(h.object.userData.k); }, 260);
       });
       cv.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!dead) { const f = fail; api.dispose(); f('The 3D view was stopped by the device. Reopen this section to start it again.'); } });
       const ro = new ResizeObserver(() => v.size()); ro.observe(st);
       const io = new IntersectionObserver(x => { seen = x[x.length - 1].isIntersecting; if (seen) { last = performance.now(); kick(); } }); io.observe(st);
-      v.dispose = () => { ro.disconnect(); io.disconnect(); if (raf) cancelAnimationFrame(raf); C.dispose(); meshes.forEach(m => m.geometry.dispose()); Object.values(K.mats).forEach(m => m.dispose()); L.forEach(l => l.g.children.forEach(m => m.geometry.dispose())); sc.environment && sc.environment.dispose(); R.dispose(); cv.remove(); if (R.forceContextLoss) R.forceContextLoss(); };
+      v.dispose = () => { ro.disconnect(); io.disconnect(); if (raf) cancelAnimationFrame(raf); C.dispose(); meshes.forEach(m => m.geometry.dispose()); Object.values(K.mats).forEach(m => m.dispose()); LK.all.forEach(t => t.dispose()); floor.children.forEach(m => { m.geometry.dispose(); m.material.dispose(); }); if (sun.shadow.map) sun.shadow.map.dispose(); L.forEach(l => l.g.children.forEach(m => m.geometry.dispose())); sc.environment && sc.environment.dispose(); R.dispose(); cv.remove(); if (R.forceContextLoss) R.forceContextLoss(); };
       v.seen = () => { const b = visBox(null, exE), q = { keys: [...new Set(K.groups.filter(G => G.o.visible).map(G => G.k))], x: 0, y: 0, w: 0, h: 0, a: Math.atan2(cam.position.x - C.target.x, cam.position.z - C.target.z) }; let x0 = 9, x1 = -9, y0 = 9, y1 = -9; cam.updateMatrixWorld();
         for (let i = 0; i < 8; i++) { tmp.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).project(cam); x0 = Math.min(x0, tmp.x); x1 = Math.max(x1, tmp.x); y0 = Math.min(y0, tmp.y); y1 = Math.max(y1, tmp.y); }
         q.x = (x0 + x1) / 2; q.y = (y0 + y1) / 2; q.w = (x1 - x0) / 2; q.h = (y1 - y0) / 2; return q; };
-      v.stats = () => ({ tris: R.info.render.triangles, calls: R.info.render.calls });
-      v.snap = (w, h, type, q) => { R.setPixelRatio(1); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); exE = exT = S.ex ? 1 : 0; place(); v.home(true); v.zoom(1.12); C.update(); R.render(sc, cam); const u = cv.toDataURL(type, q); R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); v.size(); return u; };
-      v.touch(); v.size(); vis(); skin(); place(); v.home(true); R.render(sc, cam);
+      v.std = () => ({ looks: [...new Set(Object.values(K.mats).map(m => m.userData.l.look).filter(Boolean))], plain: Object.values(K.mats).filter(m => !m.userData.l.look).length, shadow: R.shadowMap.enabled && meshes.every(m => m.receiveShadow) }); // for tools/qa3d.js
+      v.stats = () => ({ tris: R.info.render.triangles, calls: R.info.render.calls, level });
+      v.snap = (w, h, type, q) => { R.setPixelRatio(1); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); exE = exT = S.ex ? 1 : 0; place(); v.home(true); v.zoom(1.12); C.update(); R.shadowMap.needsUpdate = true; R.render(sc, cam); const u = cv.toDataURL(type, q); R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); v.size(); return u; };
+      v.touch(); v.size(); vis(); skin(); place(); v.home(true); R.shadowMap.needsUpdate = true; R.render(sc, cam);
       return v;
     }
     return api;
