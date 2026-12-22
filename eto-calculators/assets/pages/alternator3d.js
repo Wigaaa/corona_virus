@@ -135,11 +135,11 @@
       [[1.16, -1], [1.54, 1]].forEach(([x, s]) => er.add(tube([pol(x, 0.432, i * 15 + 11.5), pol(x + s * 0.035, 0.42, i * 15 + 34), pol(x, 0.405, i * 15 + 56.5)], 0.026, 12, 6), COIL)); }
 
     // 10 rotating rectifier: two half-round plates, 3 + 3 diodes with leads, varistor
-    const rc = K.group('rect', [1.4, 0, 0], true), RX = 1.6, WIRE = look('plastic', 0xe8e4da);
+    const rc = K.group('rect', [1.4, 0, 0], true), RX = 1.6, WIRE = look('plastic', 0xe8e4da), POST = look('plastic', 0x3a2015);
     rc.add(ext(sector(0.27, 0.5), RX - 0.03, 0.03, 48), look('plastic', 0x7a4a2a));
     [[4, 176, 0xd9dee3], [184, 356, 0xb9c4cf]].forEach(([a, b, c]) => rc.add(ext(sector(0.29, 0.49, a, b), RX, 0.04, 40, 0.005), look('zinc', c)));
     [35, 90, 145, 215, 270, 325].forEach(a => { const q = pol(0, 0.4, a), e = pol(0, 0.315, a); rc.add(cyl(0.05, RX + 0.04, 0.03, q[1], q[2], 6), BRASS); rc.add(cyl(0.037, RX + 0.07, 0.045, q[1], q[2], 24, 0.032), look('plastic', a < 180 ? 0xc0392b : 0x2563eb)); rc.add(cyl(0.012, RX + 0.115, 0.03, q[1], q[2], 12), ZINC);
-      rc.add(tube([[RX + 0.135, q[1], q[2]], [RX + 0.145, (q[1] * 1.2 + e[1]) / 2.2, (q[2] * 1.2 + e[2]) / 2.2], [RX + 0.1, e[1], e[2]], [RX + 0.045, e[1], e[2]]], 0.011, 14, 8), WIRE); rc.add(cyl(0.018, RX + 0.04, 0.018, e[1], e[2], 6), ZINC); });
+      rc.add(tube([[RX + 0.135, q[1], q[2]], [RX + 0.145, (q[1] * 1.2 + e[1]) / 2.2, (q[2] * 1.2 + e[2]) / 2.2], [RX + 0.125, e[1], e[2]], [RX + 0.1, e[1], e[2]]], 0.011, 14, 8), WIRE); rc.add(cyl(0.029, RX + 0.04, 0.012, e[1], e[2], 20), POST); rc.add(cyl(0.021, RX + 0.05, 0.035, e[1], e[2], 20), POST); rc.add(cyl(0.018, RX + 0.085, 0.016, e[1], e[2], 6), ZINC); }); // the lead ends on an insulated post, not on the plate
     { const q = pol(0, 0.39, 180), u = pol(0, 0.39, 162), v = pol(0, 0.39, 198); rc.add(cyl(0.062, RX + 0.07, 0.035, q[1], q[2], 32), look('plastic', 0x6d3fc4)); [u, v].forEach(e => { rc.add(tube([[RX + 0.085, (q[1] + e[1]) / 2, (q[2] + e[2]) / 2], [RX + 0.085, (q[1] + e[1] * 3) / 4, (q[2] + e[2] * 3) / 4], [RX + 0.05, e[1], e[2]]], 0.009, 8, 6), ZINC); rc.add(cyl(0.018, RX + 0.04, 0.02, e[1], e[2], 6), ZINC); }); }
     [0, 90, 180, 270].forEach(a => { const q = pol(0, 0.462, a + 12); bolt(rc, 'x', RX + 0.04, q[1], q[2], 0.014); });
 
