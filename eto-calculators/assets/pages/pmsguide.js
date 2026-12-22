@@ -242,7 +242,7 @@
         '<b>Closed-bus DP</b> requires advanced generator protection (detecting faulty governor / AVR, over / under excitation, load-sharing faults) and proven ride-through, normally verified by tests in DP trials.',
         'Minimum generators online and bus configuration are defined in the CAM / TAM tables and ASOG – the ETO must not change PMS modes during DP without DPO agreement.',
         'Blackout recovery on DP must restore thrusters quickly and in an orderly way; the time is tested in DP trials.']) +
-      `<p>See ${A('dpsystem.html', 'Dynamic Positioning – DP')} for redundancy groups, FMEA and ASOG.</p>` + NOTE
+      `<p>See ${A('dppower.html', 'DP Power, Thrusters &amp; Redundancy')} for redundancy groups and open or closed bus-ties, and ${A('dpsystem.html', 'Dynamic Positioning – DP')} for FMEA and ASOG.</p>` + NOTE
     ],
     ['protection', '🛡️', 'Protection supervision & alarms', () =>
       TB(['Function', 'Purpose', 'Typical setting / note'], [

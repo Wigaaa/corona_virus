@@ -46,54 +46,7 @@ return ETO.fig({ id: 'dar', title: 'DP architecture – everything split into re
     ups: ['UPS per group', 'Powers the group’s controller, I/O, sensors and references (≥ 30 min). A shared UPS or shared 24 V DC would be a hidden common point.'],
     swa: ['Switchboard section A', 'Generators and thrusters of group A. Cables of different groups run on separate routes; on DP3 in different fire / flood zones.'],
     swb: ['Switchboard section B', 'Generators and thrusters of group B.'],
-    bt: ['Bus-tie breaker', 'Open bus: groups fully independent. Closed bus: needs proven protection against fault propagation – see Power plant & redundancy groups.'] } }); };
-  const NF5 = () => { const D = ETO.D; const hull = `<path d="M280 125H550Q600 140 612 160Q600 180 550 195H280Z" fill="color-mix(in srgb,var(--accent) 12%,var(--card))" stroke="var(--ink-2)" stroke-width="2"/>`;
-const T = (x, y, n) => `<circle class="sym" cx="${x}" cy="${y}" r="13"/>` + D.t(x, y + 4, n, 'bs');
-const RA = pts => `<polyline class="ar" style="color:#dc2626;stroke:#dc2626;stroke-width:3.4" points="${pts}" marker-end="url(#ah)"/>`;
-const X = (x, y) => `<path d="M${x - 9} ${y - 9}l18 18M${x + 9} ${y - 9}l-18 18" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>`;
-return ETO.fig({ id: 'dtf', title: 'Thruster failure modes on DP – top view (typical)', w: 860, h: 300, minw: 680,
-  svg: D.pa('90,70 230,70', 'c3') + D.pa('90,250 230,250', 'c3') + D.t(90, 56, 'wind · waves · current', 'bs', 'start') +
-    D.hs('v', hull) + `<path d="M430 148v24M418 160h24" stroke="var(--mut)" stroke-width="2"/>` + D.t(430, 214, 'set-point', 'bs') +
-    D.hs('t', T(570, 160, 'T1') + T(310, 140, 'T2') + T(310, 180, 'T3')) +
-    `<g data-v="n">` + D.pa('556,160 500,160', 'c1') + D.pa('296,140 250,140', 'c1') + D.pa('296,180 250,180', 'c1') + `</g>` +
-    `<g data-v="z">` + X(570, 160) + D.pa('296,140 236,140', 'c1') + D.pa('296,180 236,180', 'c1') + D.t(640, 100, 'T1 fail to zero – others take its load', 'lb') + `</g>` +
-    `<g data-v="s">` + D.pa('556,160 500,160', 'c2') + D.pa('296,140 250,140', 'c1') + D.pa('296,180 250,180', 'c1') + D.t(640, 100, 'T1 frozen at its last command', 'lb') + `</g>` +
-    `<g data-v="f">` + RA('584,160 740,160') + D.pa('296,140 232,140', 'c1') + D.pa('296,180 232,180', 'c1') + D.t(640, 100, 'T1 full thrust, wrong direction', 'warn') + D.t(640, 236, 'drive-off → thruster emergency stop', 'warn') + `</g>`,
-  steps: [
-    { t: 'Normal', d: 'Thrust allocation shares the force among the thrusters to hold the set-point against wind, waves and current.', show: ['n'] },
-    { t: 'Fail to zero thrust', d: 'Loss of thrust – covered by redundancy; the other thrusters take the load (drift-off risk if too much is lost).', show: ['z'] },
-    { t: 'Fail as set (frozen)', d: 'The thruster keeps its last command – the DP compensates with the others.', show: ['s'] },
-    { t: 'Fail to full thrust / wrong direction', d: 'Drive-off risk – the most dangerous failure. It needs a fast thruster emergency stop; E-stops must be tested regularly and their circuits monitored (wire-break alarm).', show: ['f'] }],
-  keys: {
-    v: ['Vessel', 'Top view, bow to the right.'],
-    t: ['Thrusters', 'Tunnel, azimuth or main propellers. Azimuth steering failure gives force in the wrong direction; loss of feedback may make the DP deselect the thruster.'] } }); };
-  const NF6 = () => { const D = ETO.D; const G = [[130, 'g1', 'a'], [290, 'g2', 'a'], [570, 'g3', 'b'], [730, 'g4', 'b']];
-return ETO.fig({ id: 'dpw', title: 'Open bus vs closed bus – what one fault does (typical 2-split)', w: 860, h: 340, minw: 680,
-  svg: G.map((g, i) => D.gen(g[0], 50, '', 'gen', g[1]) + D.t(g[0] - 28, 55, 'G' + (i + 1), 'lb', 'end') + D.brk(g[0], 69, 150, 'gcb', 'G' + (i + 1), g[1]) + D.dot(g[0], 150)).join('') +
-    D.bush(50, 380, 150, 'swa', 'a') + D.bush(480, 810, 150, 'swb', 'b') + D.hbrk(380, 480, 150, 'bt', 'BT', 'tie') + D.t(430, 128, 'bus-tie', 'bs') +
-    D.t(56, 176, 'section A', 'lb', 'start') + D.t(804, 176, 'section B', 'lb', 'end') +
-    G.map((g, i) => D.dot(g[0], 150) + D.brk(g[0], 150, 236, 'tcb', '', g[2]) + D.mot(g[0], 252, 'Thruster ' + (i + 1), 'thr', g[2])).join('') +
-    `<g data-v="fa"><path d="M220 112l-12 22h14l-12 24" stroke="#dc2626" stroke-width="3.2" fill="none" stroke-linejoin="round"/>` + D.t(220, 104, 'fault', 'warn') + `</g>` +
-    `<g data-v="cp">` + D.box(360, 6, 140, 40, 'Cooling pump', 'shared – common point', 'cp', '', 'red') + `<polyline class="w dsh" points="360,20 130,20 130,31"/><polyline class="w dsh" points="290,20 290,31"/><polyline class="w dsh" points="500,20 730,20 730,31"/><polyline class="w dsh" points="570,20 570,31"/>` + D.dot(290, 20) + D.dot(570, 20) + `</g>` +
-    `<g data-v="t1">` + D.t(430, 318, 'open bus: groups independent – B keeps position', 'lb') + `</g>` +
-    `<g data-v="t2">` + D.t(430, 318, 'closed bus: fewer generators, shared load', 'lb') + `</g>` +
-    `<g data-v="t3">` + D.t(430, 318, 'fast bus-tie opening – B survives (protection must be proven)', 'lb') + `</g>` +
-    `<g data-v="t4">` + D.t(430, 318, 'shared auxiliary lost → both groups lost', 'warn') + `</g>`,
-  steps: [
-    { t: 'Open bus', d: 'Bus-ties open: each switchboard section with its generators and thrusters is an independent redundancy group. More generators online, more fuel.', live: ['a', 'b', 'g1', 'g2', 'g3', 'g4'], open: ['BT'] },
-    { t: 'Open bus – fault in section A', d: 'A fault in one group cannot spread: section A is lost, section B keeps the vessel in position. The worst-case failure (here loss of one section) defines how much thrust remains.', live: ['b', 'g3', 'g4'], open: ['BT', 'G1', 'G2'], show: ['fa', 't1'] },
-    { t: 'Closed bus', d: 'Bus-tie closed: fewer generators online, better load sharing and efficiency.', live: ['a', 'b', 'tie', 'g1', 'g3'], open: ['G2', 'G4'], show: ['t2'] },
-    { t: 'Closed bus – fault', d: 'Requires proven protection against fault propagation: fast bus-tie opening, voltage-dip ride-through and advanced generator protection – tested (e.g. live short-circuit / ride-through tests) per class.', live: ['b', 'g3'], open: ['BT', 'G1', 'G2', 'G4'], show: ['fa', 't3'] },
-    { t: 'Hidden common point', d: 'Auxiliaries (cooling water, fuel, air, ventilation, 24 V DC, UPS) must follow the same split. One shared cooling pump would stop the generators of BOTH groups – a common-mode failure the FMEA must find.', open: ['G1', 'G2', 'G3', 'G4'], show: ['cp', 't4'] }],
-  keys: {
-    gen: ['Generator', 'Each generator belongs to one switchboard section / redundancy group.'],
-    gcb: ['Generator breaker', 'Advanced generator protection trips the right generator on a faulty governor / AVR.'],
-    swa: ['Switchboard section A', 'With its generators and thrusters: redundancy group A.'],
-    swb: ['Switchboard section B', 'With its generators and thrusters: redundancy group B.'],
-    bt: ['Bus-tie breaker', 'Open = independent groups; closed = shared load, protection must prevent fault propagation.'],
-    tcb: ['Thruster breaker', 'Thruster feeder from its own section.'],
-    thr: ['Thruster', 'PMS limits thruster load when power is low or frequency drops (blackout prevention).'],
-    cp: ['Shared auxiliary', 'Example of a common point – avoid shared cooling, fuel, air, 24 V DC or UPS between groups.'] } }); };
+    bt: ['Bus-tie breaker', 'Open bus: groups fully independent. Closed bus: needs proven protection against fault propagation – see the DP Power, Thrusters & Redundancy guide.'] } }); };
   const NF7 = () => { const D = ETO.D; const hull = (dx, c) => `<g transform="translate(${dx} 0)"><path d="M280 125H550Q600 140 612 160Q600 180 550 195H280Z" fill="${c}" stroke="var(--ink-2)" stroke-width="2"/></g>`;
 const RA = pts => `<polyline class="ar" style="color:#dc2626;stroke:#dc2626;stroke-width:3.4" points="${pts}" marker-end="url(#ah)"/>`;
 return ETO.fig({ id: 'ddo', title: 'Drift-off, drive-off and force-off – top view (typical)', w: 860, h: 300, minw: 680,
@@ -149,39 +102,13 @@ return ETO.fig({ id: 'ddo', title: 'Drift-off, drive-off and force-off – top v
         'Beside a moving asset, mixing absolute and relative references wrongly can drive the vessel off station.']) +
       `<p>The full guide, with drawings, checks, fault finding and real events: ${A('dpsensors.html', 'DP Sensors &amp; Position Reference Systems')}.</p>` + NOTE
     ],
-    ['thrusters', '🌀', 'Thrusters & propulsion for DP', () =>
-      TB(['Type', 'Characteristics'], [
-        ['Tunnel thruster', 'Transverse force only; less efficient at speed; FP (VFD) or CP (constant speed)'],
-        ['Azimuth thruster', 'Rotates 360°; can give force in any direction; steering motors / hydraulics'],
-        ['Retractable azimuth', 'Lowered for DP; check hoist / lock-down interlocks'],
-        ['Main propellers & rudders', 'Longitudinal force; rudder gives transverse force with propeller wash']]) +
-      H('Thruster readiness chain') + L(['Power available (switchboard, breaker closed, drive / motor ready).', 'Auxiliaries running: cooling, lube oil, hydraulics, steering pumps.', 'No active trip / emergency stop.', 'Control: local / remote / DP selected; DP command and feedback healthy.', 'PMS permission (power available) for start.']) +
-      H('DP-related functions') + L([
-        '<b>Thrust allocation</b> – distributes force and moment; uses forbidden zones so azimuth wash does not hit other thrusters, ROVs or divers.',
-        '<b>Bias</b> – thrusters push against each other to keep load on generators and allow faster response.',
-        '<b>Power limitation</b> – thrusters reduce load automatically when available power is low or frequency drops (blackout prevention).']) +
-      H('Thruster failure modes (critical to know)') + TB(['Failure', 'Effect'], [
-        ['Fail to zero thrust', 'Loss of thrust – covered by redundancy (drift-off risk)'],
-        ['Fail as set (frozen)', 'Thruster keeps last command – DP compensates'],
-        ['Fail to full thrust / wrong direction', 'Drive-off risk – the most dangerous; needs fast thruster emergency stop'],
-        ['Azimuth steering failure', 'Force in the wrong direction'],
-        ['Loss of feedback', 'DP may deselect the thruster']]) +
-      L(['Thruster emergency stops must be tested regularly and their circuits monitored (wire break alarm).']) + NF5() + NOTE
-    ],
-    ['power', '⚡', 'Power plant & redundancy groups', () =>
-      L([
-        'The main switchboard is split into sections (2, 3 or 4) by <b>bus-tie breakers</b>; each section with its generators and thrusters forms a redundancy group.',
-        '<b>Open bus</b> – bus-ties open: groups fully independent; a fault in one group cannot spread. More generators online, more fuel.',
-        '<b>Closed bus</b> – bus-ties closed: fewer generators, better load sharing and efficiency. Requires proven protection against fault propagation: fast bus-tie opening, voltage-dip ride-through, advanced generator protection (detects a faulty governor / AVR and trips the right generator), and testing (e.g. live short-circuit / ride-through tests) per class.',
-        'Auxiliary systems (cooling water, fuel, compressed air, ventilation, 24 V DC, UPS) must follow the same redundancy split – a shared auxiliary is a common-mode failure.']) +
-      H('PMS functions for DP') + TB(['Function', 'Purpose'], [
-        ['Blackout prevention', 'Load-dependent start of standby generators, preferential trips'],
-        ['Fast load reduction / phase-back', 'Instantly reduces thruster and heavy-consumer load when a generator trips'],
-        ['Heavy-consumer start control', 'Allows starting large loads only when power is available'],
-        ['Blackout recovery', 'Automatic start, dead-bus closing, sequential restart of thrusters'],
-        ['Frequency / power-based thruster limitation', 'Thrusters reduce load before generators overload'],
-        ['Generator protection', 'Reverse power, over / under frequency, over / under voltage, excitation faults']]) +
-      L(['The <b>worst-case failure</b> (e.g. loss of one switchboard section) defines how much thrust remains – operations must be within that capability.']) + NF6() + NOTE
+    ['power', '⚡', 'Power, thrusters & redundancy', () =>
+      `<p>The power plant and thrusters are split into <b>redundancy groups</b>. Losing one group must leave enough thrust to hold position until the work is stopped safely.</p>` + L([
+        '<b>Open bus</b>: each group stands alone. <b>Closed bus</b>: groups share power, and protection must stop every fault that could cross the bus-tie.',
+        'The <b>worst-case failure</b> decides how much thrust remains, and so the weather the vessel may work in.',
+        'A thruster fault must not increase the thrust or change its direction. A thruster at full thrust causes a drive-off.',
+        'Hidden failures and common points are the usual reason why redundancy does not work on the day.']) +
+      `<p>The full guide, with drawings, checks, fault finding and real events: ${A('dppower.html', 'DP Power, Thrusters &amp; Redundancy')}.</p>` + NOTE
     ],
     ['fmea', '📑', 'FMEA, worst-case failure & trials', () =>
       H('DP FMEA') + L([
@@ -236,12 +163,10 @@ return ETO.fig({ id: 'ddo', title: 'Drift-off, drive-off and force-off – top v
     ['trouble', '🧰', 'Troubleshooting', () =>
       TB(['Symptom', 'Likely causes', 'Checks / actions'], [
         ['Gyro, wind sensor or position reference fault', 'Many causes', 'See fault finding in ' + A('dpsensors.html', 'DP Sensors &amp; Position Reference Systems')],
-        ['Thruster “not ready”', 'Drive fault, auxiliary pump off, E-stop active, breaker open, PMS permission', 'Follow the readiness chain from power to control'],
-        ['Thruster not following command', 'Feedback fault, pitch / azimuth hydraulics, drive limitation', 'Compare command and feedback signals; drive limitation status'],
+        ['Thruster, generator or power limitation fault', 'Many causes', 'See fault finding in ' + A('dppower.html', 'DP Power, Thrusters &amp; Redundancy')],
         ['DP network alarm', 'Failed switch, cable, network card, power supply', 'Check which network (A / B) and node; switch status LEDs; supply'],
         ['UPS on battery', 'Input supply lost, charger / rectifier fault', 'Input breaker, charger alarms, battery autonomy; inform DPO'],
         ['Consequence analysis alarm', 'Weather increased or equipment lost', 'Inform DPO; check available thrust and generators'],
-        ['Frequent power limitation of thrusters', 'Too few generators online, PMS settings', 'Check online power vs demand, PMS start settings'],
         ['Earth fault on DP-related supply', 'Insulation failure', 'Locate with care, isolate only with DPO agreement and ASOG check']]) +
       H('Drift-off / drive-off') + L([
         '<b>Drift-off</b> – loss of thrust; the vessel drifts with wind and current (e.g. blackout, thrusters lost).',
