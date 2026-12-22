@@ -4,7 +4,7 @@
 
 Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any browser on a phone, tablet or laptop, no install. `ETO-Handbook.html` is the single-file build that is uploaded to the site; `index.html` is the multi-page development version.
 
-**181 pages · 29 calculator pages (267 calculators) + 151 guides + 1 3D model · 519 interactive drawings · 148 quizzes / 1191 questions · 180+ standards cited · 326-term glossary** – v2027.02.62
+**182 pages · 29 calculator pages (267 calculators) + 151 guides + 2 3D models · 519 interactive drawings · 148 quizzes / 1191 questions · 180+ standards cited · 326-term glossary** – v2027.02.63
 
 ### 🧮 Calculators
 | Group | Pages |
@@ -40,7 +40,7 @@ Guides in groups 1–7 end with a **📝 Quick quiz** tab (8 questions each, ins
 | Future Smart Marine Technologies | Autonomous ships – MASS (IMO MASS Code, remote control centre & link, sensors, fallback), wind-assisted propulsion (rotor, suction & wing sails), hybrid power, batteries & shore power, solar PV on ships & offshore (IMO MEPC.1/Circ.896 output method, DC safety & fire lessons, navaid solar), fully electric ships & charging (Ampere, Ellen, Tycho Brahe, China Zorrilla, Yara Birkeland specs, energy per trip, automatic charging), lithium-ion battery systems, fuel cells & DC grids (PEM cell, types, DC protection, IMO MSC.1/Circ.1647 fuel cell space), SEEMP & energy efficiency (EEXI, CII, DCS, EU ETS / FuelEU, drive saving estimate) |
 | Rules & Regulations | SOLAS electrical rules (II-1 Part D: main & emergency source, durations, emergency generator starting, shock & fire precautions) · Port State Control (regimes, inspection steps, detainable electrical deficiencies, pre-arrival checklist) · ISM Code & SMS for the ETO (DOC / SMC, DPA, section 10 critical equipment, reports, document control, audits) · STCW ETO competences (III/6 certificate, A-III/6 competences, revalidation) · surveys, audits & class |
 | 9 – Practical Skills & Career | Workshop tools, test instruments & how to use them, multimeter & clamp-meter tricks, handover & documentation, offshore interview preparation |
-| 3D Models | Own home section. Brushless alternator with a realistic look: turn, move with arrows, quick views, zoom, cut open, take apart, run, open one part on the full screen, hide parts, follow the power; parts and checks. Viewer: `assets/v3d.js` (uses `assets/three.min.js`, three.js, MIT licence); `node tools/poster3d.js` redraws the still pictures in `assets/p3d.js` |
+| 3D Models | Own home section. Brushless alternator and induction motor with a realistic look: turn, move with arrows, quick views, zoom, cut open, take apart, run, open one part on the full screen, hide parts, follow the power; parts and checks. Viewer: `assets/v3d.js` (uses `assets/three.min.js`, three.js, MIT licence); `node tools/poster3d.js` redraws the still pictures in `assets/p3d.js` |
 
 - Shared engine `assets/common.js`, styles `assets/style.css`, one file per page in `assets/pages/`.
 - `python3 build_single_file.py` rebuilds `ETO-Handbook.html` after edits. For the release file set `TERSER=/path/to/terser` (or have `terser` on PATH) – the code is then scrambled (minified + mangled). `node tests/bundle.js` checks the built file.
@@ -58,4 +58,4 @@ Every 3D model in the handbook has the same realistic look as the brushless alte
 2. **Real small parts.** Bolts with washers, cables with lugs and glands, terminals with letters, rating plate, warning sign, earth connection, bevelled edges (`rbox`, or the bevel value of `ext`).
 3. **Nothing invented.** Take the arrangement from a maker’s manual named under Sources. Leave the fields of a rating plate empty. Say on the page that the model is typical and not to scale.
 4. **No photo files.** Surfaces are drawn by code, so a model stays small. Slow devices get fewer pixels and no shadows by themselves.
-5. **Checks.** `node tools/qa3d.js` fails if a model uses plain colours, has no labels or no shadows. Then redraw the home page picture with `node tools/poster3d.js`.
+5. **Checks.** `node tools/qa3d.js` fails if a model uses plain colours, has no labels or no shadows. One model alone: `node tools/qa3d.js - 0 motor3d`. Then redraw the home page picture with `node tools/poster3d.js`.

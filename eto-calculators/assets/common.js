@@ -66,6 +66,7 @@
     { f: 'meemis.html', n: 'Emission Control – Electrical Side (Guide)', i: '🌫️', c: '#92400e', lvl: 3, d: 'MARPOL Annex VI NOx Tiers and sulphur limits, SCR layout and dosing control, scrubber (EGCS) monitoring and data recording, failures and calibration checks.' },
     { f: 'metrouble.html', n: 'Engine Troubleshooting (Guide)', i: '🩺', c: '#92400e', lvl: 3, d: 'Fault-finding method, sensor vs real fault (4–20 mA NE 43 bands, cylinder comparison, signal path trace), common and classic engine faults (scavenge fire, crankcase explosion, surging), smoke colours, performance readings and the records to keep.' },
     { f: 'alternator3d.html', n: 'Brushless Alternator 3D Model', i: '🧊', c: '#0e7490', lvl: 3, d: 'Turn it, cut it open, take it apart and run it: frame, stator, rotor, exciter, rotating diodes, PMG, AVR, bearings. What each part does, what fails, what to check; follow the power step by step' },
+    { f: 'motor3d.html', n: 'Induction Motor 3D Model', i: '🧊', c: '#0369a1', lvl: 3, d: 'Turn it, cut it open, take it apart and run it: frame, stator, cage rotor, bearings, seals, fan, terminal box and links, thermistors, heater, drain plugs. What each part does, what fails, what to check; follow the power step by step' },
     { f: 'dieselgen.html', n: 'Diesel Generators (Guide)', i: '🛢️', c: '#ea580c', lvl: 3, d: 'Engine control & governor, alternator & AVR, synchronising & load sharing, protection, emergency generator, maintenance & troubleshooting' },
     { f: 'dieselelectric.html', n: 'Diesel-Electric Propulsion (Guide)', i: '⚡', c: '#be123c', lvl: 3, d: 'Electric ship propulsion: single-line diagram, losses & cooling, drives & harmonics, propulsion motors, power limits, blackout prevention, rules, alarms & troubleshooting' },
     { f: 'shaftgen.html', n: 'Shaft Generators (Guide)', i: '⚙️', c: '#be123c', lvl: 3, d: 'Main-engine-driven generators: fixed-ratio vs converter systems, PTO / PTI / PTH, operation, protection and faults' },
@@ -233,13 +234,13 @@
     ['guide', 'X', 'Future Smart Marine Technologies', 'Autonomous ships (MASS), wind-assisted propulsion, hybrid power & shore power, solar PV, fully electric ships & charging, Li-ion batteries, fuel cells & DC grids, SEEMP & energy efficiency', '#059669', 'mass waps hybrid solarpv eship liion fuelcell energyeff'],
     ['guide', 'R', 'Rules & Regulations', 'SOLAS, Port State Control, ISM Code, STCW, surveys & class', '#475569', 'solasel psc ismcode stcw survey'],
     ['guide', '9', 'Practical Skills & Career', 'Workshop tools, test instruments, multimeter & clamp-meter tricks, handover, interview', '#7c3aed', 'workshop instruments metertricks handover interview'],
-    ['model', 'V', '3D Models', 'Machines you can turn, cut open, take apart and run on the screen', '#0e7490', 'alternator3d']
+    ['model', 'V', '3D Models', 'Machines you can turn, cut open, take apart and run on the screen', '#0e7490', 'alternator3d motor3d']
   ].map(g => ({ sec: g[0], key: g[1], name: g[2], sub: g[3], c: g[4], files: g[5].split(' ').map(f => f + '.html') }));
   const ORDERED = LAYOUT === 'A' ? GROUPS.flatMap(g => g.files).map(f => PAGES.find(p => p.f === f)).filter(Boolean) : PAGES;
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.02.62';
+  const VERSION = '2027.02.63';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -254,17 +255,19 @@
   // Each guide page used to carry its own identical copy of these.
   // Text passed to heading / table cells / link titles is escaped; list items
   // and page-link titles are trusted HTML written by the page itself.
+  // Table cells may carry simple formatting written by the page: <b> <i> <em> <strong> <sub> <sup> <br> and links to handbook pages. Everything else stays escaped.
+  const inline = s => esc(s).replace(/&lt;(\/?(?:b|i|em|strong|sub|sup|br))&gt;/g, '<$1>').replace(/&lt;a href=&quot;(#?[\w-]+\.html(?:#[\w-]+)?)&quot;&gt;(.*?)&lt;\/a&gt;/g, '<a href="$1">$2</a>').replace(/&amp;(amp|nbsp|lt|gt);/g, '&$1;');
   const htmlTable = (head, rows, cell) =>
-    `<table class="rt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>` +
-    `<tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${esc(c)}</b>` : cell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const externalLink = (url, title) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(title)}&nbsp;↗</a>`;
+    `<table class="rt"><thead><tr>${head.map(h => `<th>${inline(h)}</th>`).join('')}</tr></thead>` +
+    `<tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${inline(c)}</b>` : cell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const externalLink = (url, title) => `<a href="${esc(url)}" target="_blank" rel="noopener">${inline(title)}&nbsp;↗</a>`;
   const ui = {
     heading: text => `<h3>${esc(text)}</h3>`,
     stepList: items => `<ul class="steps">${items.map(x => `<li>${x}</li>`).join('')}</ul>`,
     // First column bold; other cells wrapped in .kb (keeps long values together).
-    table: (head, rows) => htmlTable(head, rows, c => `<span class="kb">${esc(c)}</span>`),
+    table: (head, rows) => htmlTable(head, rows, c => `<span class="kb">${inline(c)}</span>`),
     // Same table without the .kb wrapper (used by a few pages).
-    plainTable: (head, rows) => htmlTable(head, rows, esc),
+    plainTable: (head, rows) => htmlTable(head, rows, inline),
     // Link to another handbook page; in the single-file bundle it becomes a hash route.
     // ETO_BUNDLE is read at call time, as before.
     pageLink: (file, titleHtml) => `<a href="${window.ETO_BUNDLE ? '#' : ''}${file}">${titleHtml}</a>`,

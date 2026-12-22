@@ -1131,6 +1131,9 @@ html.v3-on,html.v3-on body{overflow:hidden}
 .v3-parts p{margin:0;font-size:14.5px;line-height:1.5}.v3-parts em{display:block;font-style:normal;font-weight:700;font-size:12.5px;color:var(--mut)}
 .v3-parts div{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin-top:7px}
 @media (max-width:600px){.v3-parts div{grid-template-columns:1fr}}
+/* small value tables on the 3D model pages: always fit, also at 360 px */
+.v3-tb .rt{display:table}.v3-tb .rt th,.v3-tb .rt td{white-space:normal}.v3-tb .rt th{position:static}.v3-tb .kb{min-width:0}
+@media (max-width:480px){.v3-tb .rt th,.v3-tb .rt td{padding-left:9px;padding-right:9px}}
 
 /* home page and topic page: 3D model cards with a picture */
 .cards.mcards,.mcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:16px}

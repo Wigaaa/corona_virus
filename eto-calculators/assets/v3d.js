@@ -66,9 +66,11 @@
       ring: (x, R, r, seg = 48) => { const g = new T.TorusGeometry(R, r, 10, seg); g.rotateY(Math.PI / 2); g.translate(x, 0, 0); return own(g, 1, 1); },
       // wound coil: the shape is the loop, d its height; wires run along the loop on the sides, the faces stay smooth (varnish)
       coil: (shape, d, seg = 6, b = 0.008) => { const g = new T.ExtrudeGeometry(shape, { depth: d - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: 1, curveSegments: seg }), u = g.attributes.uv, q = g.attributes.normal, p = g.attributes.position; g.translate(0, 0, b); for (let i = 0; i < u.count; i++) u.setXY(i, 0, Math.abs(q.getZ(i)) > 0.5 ? 0.0625 : p.getZ(i) * 5); return own(g); },
-      // label or name plate: draw(ctx, w, h) paints it; face = 'x' or 'z' (the side it looks to)
+      // label or name plate: draw(ctx, w, h) paints it; face = 'x', 'y' or 'z' (the side it looks to)
       label: (id, w, h, draw) => ({ look: 'label', c: 0xffffff, id, w, h, draw }),
-      plate: (l, x, y, z, face = 'z') => { const g = new T.PlaneGeometry(l.w, l.h); if (face === 'x') g.rotateY(Math.PI / 2); g.translate(x, y, z); return own(g); },
+      plate: (l, x, y, z, face = 'z') => { const g = new T.PlaneGeometry(l.w, l.h); if (face === 'x') g.rotateY(Math.PI / 2); if (face === 'y') g.rotateX(-Math.PI / 2); g.translate(x, y, z); return own(g); },
+      // twist around the shaft, degrees per unit of length (skewed rotor bars)
+      twist: (g, d, x0 = 0) => { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const a = (p.getX(i) - x0) * d * Math.PI / 180, y = p.getY(i), z = p.getZ(i); p.setXYZ(i, p.getX(i), y * Math.cos(a) - z * Math.sin(a), y * Math.sin(a) + z * Math.cos(a)); } g.computeVertexNormals(); return g; },
       at: (g, deg) => g.rotateX(deg * Math.PI / 180),
       // position on a circle around the shaft (same angle convention as sector)
       pol: (x, r, deg) => { const a = deg * Math.PI / 180; return [x, r * Math.sin(a), -r * Math.cos(a)]; },
@@ -179,7 +181,7 @@
     function stop() { pause(); S.step = -1; }
     function step(i) {
       const n = o.path.length, from = S.step; S.step = (i + n) % n; S.sel = null; S.cut = true; S.hid.clear(); S.run = !reduced();
-      const wasEx = S.ex; S.ex = false; paint(); if (V) { V.apply(); if (from < 0 || wasEx) V.home(); }
+      const wasEx = S.ex; S.ex = false; paint(); if (V) { V.apply(); const to = o.path[S.step].view, had = from >= 0 && o.path[from].view; if (to) V.look(to, false, 0.93, 1); else if (from < 0 || wasEx || had) V.home(); } // a step may bring its own viewing side
     }
 
     // ---- full screen and single-part view. Each one adds a step to the history, so the phone's back button closes it
@@ -262,6 +264,8 @@
       // leads (current paths) and air arrows: tube + arrow head + moving beads
       const L = [];
       Object.entries(K.leads).forEach(([id, arr]) => arr.forEach(l => {
+        // geo = own shape instead of a line (a magnetic pole); rate = turning speed, 1 = as fast as the shaft
+        if (l.geo) { const g = new T.Group(), M = new T.MeshStandardMaterial({ color: l.c, emissive: l.c, emissiveIntensity: 0.25, roughness: 0.5, metalness: 0, transparent: !!l.op, opacity: l.op || 1, depthWrite: !l.op }); l.geo.forEach(q => g.add(new T.Mesh(q, M))); g.visible = false; sc.add(g); L.push({ id, g, rate: l.rate || 0, beads: [] }); return; }
         const cu = new T.CatmullRomCurve3(l.pts.map(p => new T.Vector3(p[0], p[1], p[2])), false, 'centripetal'), g = new T.Group(), r = l.r || 0.028;
         const M = new T.MeshStandardMaterial({ color: l.c, emissive: l.c, emissiveIntensity: 0.3, roughness: 0.6, metalness: 0 });
         if (l.dash) { const n = l.dash; for (let i = 0; i < n; i++) { const a = i / n, b = (i + 0.55) / n; const sub = new T.CatmullRomCurve3([0, 0.5, 1].map(q => cu.getPointAt(a + (b - a) * q))); g.add(new T.Mesh(new T.TubeGeometry(sub, 4, r, 6, false), M)); } } else g.add(new T.Mesh(new T.TubeGeometry(cu, 40, r, 8, false), M));
@@ -290,7 +294,7 @@
       // tap twice: closer to that point; tap twice again: back
       v.near = pt => { land(); if (!base) return; tmp.copy(cam.position).sub(C.target); const full = base.p.distanceTo(base.t); if (tmp.length() < full * 0.6) return v.home(); go({ t: pt.clone(), p: pt.clone().addScaledVector(tmp, 0.45), r: base.r, c: base.t }); };
       v.cam = c => { if (c) { fly = null; C.minDistance = c.m; cam.position.copy(c.p); C.target.copy(c.t); C.cursor.copy(c.c); C.maxTargetRadius = c.r; C.update(); kick(); return c; } const q = fly && fly.q; return { p: (q ? q.p : cam.position).clone(), t: (q ? q.t : C.target).clone(), c: (q ? q.t : C.cursor).clone(), r: q ? q.r : C.maxTargetRadius, m: C.minDistance }; };
-      v.cuts = k => meshes.some(m => m.userData.k === k && m.userData.mode === 'c');
+      v.cuts = k => meshes.some(m => m.userData.k === k && /[cy]/.test(m.userData.mode));
       v.zoom = f => { land(); tmp.copy(cam.position).sub(C.target); const l = Math.min(Math.max(tmp.length() * f, C.minDistance), C.maxDistance); cam.position.copy(C.target).add(tmp.setLength(l)); kick(); };
       const orbit = (a, p) => { tmp.copy(cam.position).sub(C.target); tmp.applyAxisAngle(UP, -a); const rt = UP.clone().cross(tmp).normalize(), pol = tmp.angleTo(UP); if (pol + p > 0.1 && pol + p < 3.04) tmp.applyAxisAngle(rt, p); cam.position.copy(C.target).add(tmp); };
       const pan = (x, y) => { tmp.copy(cam.position).sub(C.target); const h = 2 * tmp.length() * Math.tan(cam.fov * Math.PI / 360), rt = UP.clone().cross(tmp).normalize(), up = tmp.normalize().cross(rt), d = rt.multiplyScalar(-x * h).addScaledVector(up, -y * h); cam.position.add(d); C.target.add(d); };
@@ -298,7 +302,7 @@
       v.push = (x, y) => { land(); vel.tx = x; vel.ty = y; if (x || y) { vel.x = x * 0.6; vel.y = y * 0.6; if (!raf) last = performance.now(); } kick(); }; // speed follows real time, so a slow phone moves as far as a fast one
       v.touch = () => { cv.style.touchAction = S.fs ? 'none' : 'pan-y'; C.enablePan = S.fs; };
       v.size = () => { const w = st.clientWidth, h = st.clientHeight; if (!w || !h) return; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); kick(); };
-      const vis = () => meshes.forEach(m => { m.visible = m.userData.mode === 'a' || (m.userData.mode === 'c') === S.cut; }) || K.groups.forEach(G => { G.o.visible = S.solo === G.k || (!alone() && !S.hid.has(G.k)); });
+      const vis = () => meshes.forEach(m => { const q = m.userData.mode, own = alone() && S.cut; m.visible = q === 'a' || (q === 'x' ? !own : q === 'y' ? own : (q === 'c') === S.cut); }) || K.groups.forEach(G => { G.o.visible = S.solo === G.k || (!alone() && !S.hid.has(G.k)); });
       const skin = () => {
         const s = S.step >= 0 ? o.path[S.step] : null, on = s ? s.on : S.wh ? [S.solo] : [], gh = s || S.wh;
         Object.values(K.mats).forEach(M => {
@@ -325,7 +329,7 @@
         const want = S.ex ? 1 : 0; if (exT !== want && !S.solo) { exT = reduced() ? want : want > exT ? Math.min(1, exT + dt * 1.1) : Math.max(0, exT - dt * 1.4); more = dirty = true; }
         if (S.run) { ang += dt * 1.5; ph = (ph + dt * 0.45) % 1; more = true; }
         exE = exT * exT * (3 - 2 * exT); place();
-        L.forEach(l => { if (l.g.visible) l.beads.forEach((b, i) => b.position.copy(l.cu.getPointAt((ph + i / 3) % 1))); });
+        L.forEach(l => { if (l.rate) l.g.rotation.x = ang * l.rate; if (l.g.visible) l.beads.forEach((b, i) => b.position.copy(l.cu.getPointAt((ph + i / 3) % 1))); });
         if (fly) { fly.t = Math.min(1, fly.t + dt * 1.5); const q = fly.t * fly.t * (3 - 2 * fly.t); cam.position.lerpVectors(fly.p0, fly.q.p, q); C.target.lerpVectors(fly.t0, fly.q.t, q); if (fly.t >= 1) land(); more = true; }
         if (vel.tx || vel.ty || vel.x || vel.y) { const f = 1 - Math.exp(-real * 12); vel.x += (vel.tx - vel.x) * f; vel.y += (vel.ty - vel.y) * f; if (!vel.tx && !vel.ty && Math.hypot(vel.x, vel.y) < 0.02) vel.x = vel.y = 0; else if (S.mode === 'mv') pan(vel.x * real * 0.5, vel.y * real * 0.5); else orbit(vel.x * real * 1.3, vel.y * real * 1.1); more = true; }
         if (C.update()) more = true;

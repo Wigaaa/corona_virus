@@ -1,5 +1,6 @@
 (function () {
-  const { heading: H, stepList: L, table: TB, pageLink: A, sourceList } = ETO.ui;
+  const { heading: H, stepList: L, table: tbl, pageLink: A, sourceList } = ETO.ui;
+  const nb = a => a.map(x => x.replace(/ (MΩ|Nm|°C|kV)/g, '\u00a0$1')), TB = (h, r) => `<div class="v3-tb">${tbl(nb(h), r.map(nb))}</div>`; // value and unit stay on one line
   const ST = '<b>Stamford</b>';
   const NOTE = '<p>The model shows a <b>typical</b> two-bearing brushless alternator with a permanent magnet generator. It is not a maker’s drawing and not to scale, and some gaps are made larger so you can see them. Points marked <b>Stamford</b> come from the owner’s manual of the Stamford HC4, HC5 and HC6 range and are examples from that range. Everything else is common practice. The manual for your own alternator always governs.</p>';
   const SRC = [
