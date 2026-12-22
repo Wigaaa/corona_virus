@@ -153,7 +153,7 @@
         ['5-whys (common practice)', 'Ask “why?” again for each answer until you reach a cause you can change – often about five times', 'Single chain of causes, small events'],
         ['Fishbone (Ishikawa)', 'Causes sorted into categories (equipment, maintenance, methods, people, environment, materials) around the effect', 'Several possible causes – the team checks each and writes down what was ruled out'],
         ['Fault tree (IEC 61025)', 'The top event broken down through AND / OR gates into basic events', 'Redundant systems: what had to fail together for a blackout'],
-        ['FMEA (IEC 60812)', 'Each failure mode and its effect, before it happens', 'Proactive – DP FMEA and trials, see ' + A('dpsystem.html', 'Dynamic Positioning – DP')]]) +
+        ['FMEA (IEC 60812)', 'Each failure mode and its effect, before it happens', 'Proactive – DP FMEA and trials, see ' + A('dpfmea.html', 'DP FMEA, Trials &amp; ASOG')]]) +
       H('Good practice with any tool (common practice)') + L([
         'Every cause on the chart needs evidence; mark “confirmed”, “ruled out” or “not yet checked”.',
         'There is often more than one cause – keep all that pass the “without which” test.',

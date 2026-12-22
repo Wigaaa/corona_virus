@@ -132,7 +132,7 @@ return ETO.fig({ id: 'ans', title: 'Wind sensors on the mast – siting and supp
         ['VDR', 'Wind speed and direction recorded where a suitable sensor is fitted (MSC.333(90))'],
         ['Weather routing / reports', 'Observed wind for voyage reports and weather observations']]) +
       L([
-        'DP sensor redundancy and wind feed-forward are covered in the ' + A('dpsystem.html', 'Dynamic Positioning – DP') + ' guide; a wind sensor giving false readings can cause a DP position excursion – DP systems normally compare and reject faulty sensors.',
+        'DP sensor redundancy and wind feed-forward are covered in the ' + A('dpsensors.html', 'DP Sensors &amp; Position Reference Systems') + ' guide; a wind sensor giving false readings can cause a DP position excursion – DP systems normally compare and reject faulty sensors.',
         'Crane wind limits are given in the crane maker’s manual and the company lifting procedure.',
         'VDR recording: see ' + A('vdr.html', 'VDR / S-VDR') + '.']) +
       H('Power supply') + L([

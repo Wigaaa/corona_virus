@@ -207,7 +207,7 @@ return ETO.fig({ id: 'cin', title: 'Cyber incident on board – safe, isolate, r
         '<b>Backup first</b> – full image / configuration of the system to be updated, verified readable.',
         'Prefer testing on a maker test bench or on one redundant unit first; update redundant controllers one at a time, confirming the updated unit is healthy before touching the other.',
         'Plan the timing: DP and PMS updates in port or in a safe, low-risk condition agreed with the Master / DPO / Chief Engineer, not during critical operations.',
-        'For DP: assess the effect on the <b>DP FMEA</b> and redundancy concept; after software changes the relevant <b>DP trials / proving tests</b> are carried out as required by the FMEA, company procedures and class – see the ' + A('dpsystem.html', 'Dynamic Positioning – DP') + ' guide.',
+        'For DP: assess the effect on the <b>DP FMEA</b> and redundancy concept; after software changes the relevant <b>DP trials / proving tests</b> are carried out as required by the FMEA, company procedures and class – see the ' + A('dpfmea.html', 'DP FMEA, Trials &amp; ASOG') + ' guide.',
         'For PMS: after updates verify blackout prevention, load sharing, standby start and breaker logic as appropriate – see the ' + A('pmsguide.html', 'Power Management System') + ' guide.',
         'Update the asset inventory with new software / firmware versions.']) +
       H('Backups & recovery') + TB(['What to back up', 'Notes (common practice – confirm with maker / company procedure)'], [
