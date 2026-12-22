@@ -4,7 +4,7 @@
    read only when a model is opened, so other pages are not slowed down.
 
    STANDARD FOR EVERY 3D MODEL (see README, “3D model standard”): realistic look. Use the materials of LOOKS below
-   (paint, cast, lam, lamf, wind, bare, turned, zinc, plastic, rubber, pcb, label) and not plain colours for metal parts,
+   (paint, cast, lam, lamf, wind, bare, turned, zinc, galv, plastic, rubber, pcb, label) and not plain colours for metal parts,
    real small parts (bolts, cables with lugs and glands, labels), bevelled edges, the shared studio light and shadows. */
 (function () {
   const REG = {}; let cur = null, libP = null;
@@ -40,6 +40,10 @@
 <div class="v3-ls"><b>Parts – tap one to open it on its own</b><div>${o.parts.map(([k, n], i) => `<button type="button" class="v3-c" data-k="${k}"><i>${i + 1}</i>${esc(n)}</button>`).join('')}</div></div></figure>`;
   }
 
+  /* Machines that do not turn (breakers, valves): give the model `flat: true` (no shaft line) and `motion: { start, speed, run }`.
+     start = resting state, e.g. { closed: 0, spring: 0 }; speed = how fast each value moves (per second; [up, down] when they differ); run(t) = wanted state while “Run” is on.
+     A step of the path has its own wanted state in `st` (an object, or a function of the time in seconds).
+     group.mv = (object, state) => {…} puts a group in its place for that state; a lead with `when: state => true/false` shows only then. */
   // ---- geometry kit: everything is built along the X axis (shaft line), Y is up, +Z is towards the viewer ----
   function kit(T) {
     const groups = [], leads = {};
@@ -55,8 +59,8 @@
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p.subarray(0, v * 3), 3)); g.setAttribute('normal', new T.Float32BufferAttribute(q.subarray(0, v * 3), 3)); g.setAttribute('uv', new T.Float32BufferAttribute(new Float32Array(v * 2), 2)); g.userData.edge = e.slice(0, v); return g; };
     // a painted or cast part cut open: the faces of the cut (they stand upright on the shaft line) are taken out and become red
     // K.cuts = [angle, angle]: only faces at these angles count (when a part also has openings with upright edges)
-    // userData.cutZ: the cut is a flat face looking to the viewer at this depth (boxes and lids)
-    const cutSplit = g => { const cz = g.userData.cutZ, n = g.index ? g.toNonIndexed() : g, p = n.attributes.position, q = n.attributes.normal, A = [], B = []; for (let i = 0; i < p.count; i += 3) { let c = true; for (let j = i; j < i + 3 && c; j++) { if (cz !== undefined) { c = q.getZ(j) > 0.9 && Math.abs(p.getZ(j) - cz) < 0.002; continue; } const y = p.getY(j), z = p.getZ(j), l = Math.hypot(y, z) || 1; c = Math.abs(q.getX(j)) < 0.02 && Math.abs((q.getY(j) * y + q.getZ(j) * z) / l) < 0.012 && (!K.cuts || K.cuts.some(a => Math.abs(y * Math.cos(a * Math.PI / 180) + z * Math.sin(a * Math.PI / 180)) < 0.004)); } if (cz !== undefined && g.userData.edge && Math.max(p.getZ(i), p.getZ(i + 1), p.getZ(i + 2)) > cz - 0.002) g.userData.edge.fill(0, i, i + 3); (c ? B : A).push(i, i + 1, i + 2); }
+    // userData.cutZ: the cut is a flat face looking to the viewer at this depth (boxes and lids); userData.cutX: the same, looking to the right (+X)
+    const cutSplit = g => { const cx = g.userData.cutX, cz = cx !== undefined ? cx : g.userData.cutZ, N = cx !== undefined ? 'getX' : 'getZ', n = g.index ? g.toNonIndexed() : g, p = n.attributes.position, q = n.attributes.normal, A = [], B = []; for (let i = 0; i < p.count; i += 3) { let c = true; for (let j = i; j < i + 3 && c; j++) { if (cz !== undefined) { c = q[N](j) > 0.9 && Math.abs(p[N](j) - cz) < 0.002; continue; } const y = p.getY(j), z = p.getZ(j), l = Math.hypot(y, z) || 1; c = Math.abs(q.getX(j)) < 0.02 && Math.abs((q.getY(j) * y + q.getZ(j) * z) / l) < 0.012 && (!K.cuts || K.cuts.some(a => Math.abs(y * Math.cos(a * Math.PI / 180) + z * Math.sin(a * Math.PI / 180)) < 0.004)); } if (cz !== undefined && g.userData.edge && Math.max(p[N](i), p[N](i + 1), p[N](i + 2)) > cz - 0.002) g.userData.edge.fill(0, i, i + 3); (c ? B : A).push(i, i + 1, i + 2); }
       if (!B.length) return [g]; const pick = I => { const o = new T.BufferGeometry(); [['position', 3], ['normal', 3], ['uv', 2]].forEach(([k, m]) => { const a = n.attributes[k].array, r = new Float32Array(I.length * m); I.forEach((v, i) => { for (let j = 0; j < m; j++) r[i * m + j] = a[v * m + j]; }); o.setAttribute(k, new T.Float32BufferAttribute(r, m)); }); const e = g.userData.edge; if (e) o.userData.edge = Float32Array.from(I, v => e[v]); return o; }; return [A.length && pick(A), pick(B)]; };
     const CUT = { look: 'cutface', c: 0x8f241e };
     const own = (g, su = 1, sv = 1) => { g.userData.uv = [su, sv]; return g; }; // keep the texture direction of the shape itself (tubes, coils)
@@ -105,7 +109,7 @@
       // position on a circle around the shaft (same angle convention as sector)
       pol: (x, r, deg) => { const a = deg * Math.PI / 180; return [x, r * Math.sin(a), -r * Math.cos(a)]; },
       // ex = where the group goes when taken apart, so = where it goes when only this part is shown (parts made of several pieces)
-      group: (k, ex, spin, so) => { const G = { k, ex, spin, so: so || [0, 0, 0], b: {}, add(g, c, m, r, mode) { if (typeof m === 'string') { mode = m; m = undefined; } if (mode === 'c' && /^(paint|castp|cast)$/.test(c.look)) { const [A, B] = cutSplit(g); if (B) { G.add(B, CUT, 'c'); if (!A) return G; g = A; } } if (g.userData.ends && /plastic|rubber/.test(c.look)) g.userData.ends.forEach(([p, q]) => { if (q < 0.009) return; const e = new T.SphereGeometry(q * 0.995, 14, 10); e.translate(p[0], p[1], p[2]); G.add(e, c, mode); }); const M = mat(k, c, m, r), id = M.uuid + (mode || 'a'); (G.b[id] || (G.b[id] = { M, mode: mode || 'a', gs: [] })).gs.push(g); return G; } }; groups.push(G); return G; },
+      group: (k, ex, spin, so) => { const G = { k, ex, spin, so: so || [0, 0, 0], b: {}, add(g, c, m, r, mode) { if (typeof m === 'string') { mode = m; m = undefined; } if (mode === 'c' && (g.userData.cutX !== undefined || /^(paint|castp|cast)$/.test(c.look))) { const [A, B] = cutSplit(g); if (B) { G.add(B, CUT, 'c'); if (!A) return G; g = A; } } if (g.userData.ends && /plastic|rubber/.test(c.look)) g.userData.ends.forEach(([p, q]) => { if (q < 0.009) return; const e = new T.SphereGeometry(q * 0.995, 14, 10); e.translate(p[0], p[1], p[2]); G.add(e, c, mode); }); const M = mat(k, c, m, r), id = M.uuid + (mode || 'a'); (G.b[id] || (G.b[id] = { M, mode: mode || 'a', gs: [] })).gs.push(g); return G; } }; groups.push(G); return G; },
       lead: (id, pts, c, o = {}) => { (leads[id] || (leads[id] = [])).push(Object.assign({ pts, c }, o)); }
     };
     return K;
@@ -137,13 +141,14 @@
       bare: M => set(M, { metalness: 0.95, roughness: 0.3 }),                                                            // bare copper, brass
       turned: M => set(M, { metalness: 1, roughness: 0.27, map: sized(turned(), 1.5, 1) }),                              // machined steel
       zinc: M => set(M, { metalness: 0.9, roughness: 0.36, bumpMap: sized(rough(), 5, 5), bumpScale: 0.0006 }),          // plated bolts, eyes
+      galv: M => set(M, { metalness: 0.62, roughness: 0.4, bumpMap: sized(rough(), 3, 3), bumpScale: 0.0005 }),         // zinc-plated steel sheet (large flat faces)
       plastic: M => set(M, { metalness: 0, roughness: 0.52 }), rubber: M => set(M, { metalness: 0, roughness: 0.78 }),
       pcb: M => set(M, { metalness: 0.05, roughness: 0.45, map: sized(tracks(), 2.4, 2.4) }),
       label: (M, l) => set(M, { metalness: 0, roughness: 0.5, map: Object.assign(tex(Math.round(l.w * 900), Math.round(l.h * 900), l.draw, false), { colorSpace: T.SRGBColorSpace }) })
     };
     // Age and depth, worked out on the graphics card: dark corners (from a small 3D map of the part itself), dirt that collects there, stains, and paint worn off at the edges.
     // [dirt, wear] for each look; labels, grease and red cut faces stay clean
-    const AGE = { paint: [0.5, 0.7], castp: [0.62, 1], cast: [0.55, 0], lam: [0.3, 0], lamf: [0.3, 0], wind: [0.35, 0], bare: [0.22, 0], turned: [0.16, 0], zinc: [0.3, 0], plastic: [0.22, 0], rubber: [0.3, 0], pcb: [0.1, 0] };
+    const AGE = { paint: [0.5, 0.7], castp: [0.62, 1], cast: [0.55, 0], lam: [0.3, 0], lamf: [0.3, 0], wind: [0.35, 0], bare: [0.22, 0], turned: [0.16, 0], zinc: [0.3, 0], galv: [0.34, 0], plastic: [0.22, 0], rubber: [0.3, 0], pcb: [0.1, 0] };
     const cloud = lazy(() => { const n = 32, d = new Uint8Array(n * n * n); for (let i = 0; i < d.length; i++) d[i] = rnd() * 255; const t = new T.Data3DTexture(d, n, n, n); t.format = T.RedFormat; t.minFilter = t.magFilter = T.LinearFilter; t.wrapS = t.wrapT = t.wrapR = T.RepeatWrapping; t.unpackAlignment = 1; t.needsUpdate = true; all.push(t); return t; });
     const blank = lazy(() => { const t = new T.Data3DTexture(new Uint8Array(1), 1, 1, 1); t.format = T.RedFormat; t.unpackAlignment = 1; t.needsUpdate = true; all.push(t); return t; });
     // the 3D map of a part starts empty and is filled in after the first picture, so that the model appears sooner
@@ -186,8 +191,8 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
     for (let i = 0; i < p.count; i += 3) { const v = []; for (let j = i; j < i + 3; j++) { const y = p.getY(j), z = p.getZ(j), l = Math.hypot(y, z) || 1, d = (q.getY(j) * y + q.getZ(j) * z) / l; if (Math.abs(d) < 0.9955) break; v.push(Math.sign(d) * y / l, Math.sign(d) * z / l); } if (v.length === 6) for (let k = 0; k < 3; k++) q.setXYZ(i + k, 0, v[k * 2], v[k * 2 + 1]); }
   }
   // texture position of every corner: along and around the shaft for sheets, windings and turned steel; flat from the nearest side for the rest
-  function texAt(n, look, own) {
-    const p = n.attributes.position, q = n.attributes.normal, o = n.attributes.uv, u = new Float32Array(p.count * 2), shaft = /^(lamf?|wind|turned)$/.test(look);
+  function texAt(n, look, own, flat) {
+    const p = n.attributes.position, q = n.attributes.normal, o = n.attributes.uv, u = new Float32Array(p.count * 2), shaft = !flat && /^(lamf?|wind|turned)$/.test(look);
     for (let i = 0; i < p.count; i += 3) {
       const nx = Math.abs(q.getX(i) + q.getX(i + 1) + q.getX(i + 2)), ny = Math.abs(q.getY(i) + q.getY(i + 1) + q.getY(i + 2)), nz = Math.abs(q.getZ(i) + q.getZ(i + 1) + q.getZ(i + 2)); let a0 = 0;
       for (let j = i; j < i + 3; j++) { const x = p.getX(j), y = p.getY(j), z = p.getZ(j); let s, t;
@@ -320,7 +325,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
       K.groups.forEach(G => {
         G.o = new T.Group(); G.o.userData.G = G; sc.add(G.o);
         Object.values(G.b).forEach(b => {
-          const gs = b.gs.map(g => { const w = g.userData.uv, n = g.index ? g.toNonIndexed() : g, uv = texAt(n, b.M.userData.l.look, w); Object.keys(n.attributes).forEach(a => { if (a !== 'position' && a !== 'normal') n.deleteAttribute(a); }); if (!w) smooth(n); n.setAttribute('uv', new n.attributes.position.constructor(uv, 2)); n.setAttribute('edge', new T.Float32BufferAttribute(g.userData.edge || new Float32Array(n.attributes.position.count), 1)); return n; });
+          const gs = b.gs.map(g => { const w = g.userData.uv, n = g.index ? g.toNonIndexed() : g, uv = texAt(n, b.M.userData.l.look, w, o.flat); Object.keys(n.attributes).forEach(a => { if (a !== 'position' && a !== 'normal') n.deleteAttribute(a); }); if (!w && !o.flat) smooth(n); n.setAttribute('uv', new n.attributes.position.constructor(uv, 2)); n.setAttribute('edge', new T.Float32BufferAttribute(g.userData.edge || new Float32Array(n.attributes.position.count), 1)); return n; });
           const m = new T.Mesh(T.mergeGeometries(gs), b.M); m.userData = { k: G.k, mode: b.mode }; m.castShadow = m.receiveShadow = true; G.o.add(m); meshes.push(m); gs.forEach(g => g.dispose());
         }); delete G.b;
       });
@@ -337,19 +342,23 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
       const L = [];
       Object.entries(K.leads).forEach(([id, arr]) => arr.forEach(l => {
         // geo = own shape instead of a line (a magnetic pole); rate = turning speed, 1 = as fast as the shaft
-        if (l.geo) { const g = new T.Group(), M = new T.MeshStandardMaterial({ color: l.c, emissive: l.c, emissiveIntensity: 0.25, roughness: 0.5, metalness: 0, transparent: !!l.op, opacity: l.op || 1, depthWrite: !l.op }); l.geo.forEach(q => g.add(new T.Mesh(q, M))); g.visible = false; sc.add(g); L.push({ id, g, rate: l.rate || 0, beads: [] }); return; }
+        if (l.geo) { const g = new T.Group(), M = new T.MeshStandardMaterial({ color: l.c, emissive: l.c, emissiveIntensity: 0.25, roughness: 0.5, metalness: 0, transparent: !!l.op, opacity: l.op || 1, depthWrite: !l.op }); l.geo.forEach(q => g.add(new T.Mesh(q, M))); g.visible = false; sc.add(g); L.push({ id, g, rate: l.rate || 0, beads: [], when: l.when, run: l.run }); if (l.glow) M.emissiveIntensity = l.glow; return; }
         const cu = new T.CatmullRomCurve3(l.pts.map(p => new T.Vector3(p[0], p[1], p[2])), false, 'centripetal'), g = new T.Group(), r = l.r || 0.028;
         const M = new T.MeshStandardMaterial({ color: l.c, emissive: l.c, emissiveIntensity: 0.3, roughness: 0.6, metalness: 0 });
         if (l.dash) { const n = l.dash; for (let i = 0; i < n; i++) { const a = i / n, b = (i + 0.55) / n; const sub = new T.CatmullRomCurve3([0, 0.5, 1].map(q => cu.getPointAt(a + (b - a) * q))); g.add(new T.Mesh(new T.TubeGeometry(sub, 4, r, 6, false), M)); } } else g.add(new T.Mesh(new T.TubeGeometry(cu, 40, r, 8, false), M));
         const hd = new T.Mesh(new T.CylinderGeometry(0, r * 3.4, r * 8, 14), M), tn = cu.getTangentAt(1); hd.position.copy(cu.getPointAt(1)).addScaledVector(tn, r * 1.5); hd.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), tn); g.add(hd);
         const beads = [0, 1, 2].map(() => { const b = new T.Mesh(new T.SphereGeometry(r * 2, 12, 8), M); g.add(b); return b; });
-        g.visible = false; (l.spin ? K.groups.find(G => G.spin).o : sc).add(g); L.push({ id, g, cu, beads });
+        g.visible = false; (l.spin ? K.groups.find(G => G.spin).o : sc).add(g); L.push({ id, g, cu, beads, when: l.when, run: l.run });
       }));
 
       const v = {}, box = new T.Box3(), tmp = new T.Vector3(), UP = new T.Vector3(0, 1, 0);
       let raf = 0, last = 0, exT = S.ex ? 1 : 0, exE = exT, ang = 0, fly = null, seen = true, ph = 0;
       const alone = () => S.solo && !S.wh; // only one part on the screen
-      const set = (G, e, a) => { const q = alone() ? G.so : G.ex, f = alone() ? 1 : S.solo ? 0 : e; G.o.position.set(q[0] * f, q[1] * f, q[2] * f); if (G.spin) G.o.rotation.x = S.solo ? 0 : a; };
+      // moving parts: every value of the state walks to its wanted value
+      const MO = o.motion, ST = MO ? Object.assign({}, MO.start) : {}; let mt = 0, mk = '';
+      const move = t => { if (!MO) return false; const k = S.step + (S.run ? 'r' : ''); if (k !== mk) { mk = k; mt = 0; } mt += t; const f = S.ex || alone() ? null : S.step >= 0 ? o.path[S.step].st : S.run ? MO.run : null, jump = reduced(), w = typeof f === 'function' ? f(jump && S.step >= 0 ? 99 : mt) : f; let on = false;
+        Object.keys(MO.start).forEach(q => { const to = w && w[q] !== undefined ? w[q] : MO.start[q], d = to - ST[q], sp = MO.speed[q] || 2, m = (sp.length ? sp[d > 0 ? 0 : 1] : sp) * t; if (!d) return; ST[q] = jump || Math.abs(d) <= m ? to : ST[q] + Math.sign(d) * m; on = true; }); return on; };
+      const set = (G, e, a) => { const q = alone() ? G.so : G.ex, f = alone() ? 1 : S.solo ? 0 : e; G.o.position.set(q[0] * f, q[1] * f, q[2] * f); if (G.spin) G.o.rotation.x = S.solo ? 0 : a; if (G.mv) { G.o.rotation.set(0, 0, 0); G.o.scale.set(1, 1, 1); G.mv(G.o, alone() ? MO.start : ST); } };
       const place = () => K.groups.forEach(G => set(G, exE, ang));
       const visBox = (keys, t) => { box.makeEmpty(); K.groups.forEach(G => { if (keys ? !keys.includes(G.k) : !G.o.visible) return; set(G, t, 0); G.o.updateMatrixWorld(true); G.o.children.forEach(m => { if (m.isMesh && m.visible) box.expandByObject(m); }); set(G, exE, ang); }); return box.clone(); };
       // camera distance so that the whole box is inside the picture
@@ -379,11 +388,11 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
         const s = S.step >= 0 ? o.path[S.step] : null, on = s ? s.on : S.wh ? [S.solo] : [], gh = s || S.wh;
         Object.values(K.mats).forEach(M => {
           const k = M.userData.k, hit = on.includes(k), g = gh && !hit;
-          M.emissive.set(hit ? (s ? 0x16a34a : 0xf59e0b) : 0x000000); M.emissiveIntensity = hit ? (s ? 0.16 : 0.1) : 0;
+          M.emissive.set(hit ? (s ? 0x16a34a : 0xf59e0b) : 0x000000); M.emissiveIntensity = hit ? (s ? 0.16 : 0.1) * (!o.flat ? 1 : M.userData.l.look === 'label' ? 0.2 : Math.min(1, 0.22 + M.color.r + M.color.g)) : 0; // dark plastic would turn all green
           if (M.transparent !== !!g) { M.transparent = !!g; M.depthWrite = !g; M.needsUpdate = true; } M.opacity = g ? (s ? 0.13 : 0.1) : 1;
         });
         meshes.forEach(m => { m.castShadow = !(S.ex && !S.solo) && !(gh && !on.includes(m.userData.k)); }); floor.visible = !S.solo && !S.ex; floor.children[1].visible = !gh; dirty = true;
-        L.forEach(l => { l.g.visible = s ? !!(s.leads && s.leads.includes(l.id)) : l.id === 'air' && S.run && !S.ex && !S.solo; });
+        L.forEach(l => { l.on = s ? !!(s.leads && s.leads.includes(l.id)) : (l.id === 'air' || !!l.run) && S.run && !S.ex && !S.solo; l.g.visible = l.on && (!l.when || l.when(ST)); });
       };
       v.apply = () => { vis(); skin(); kick(); };
       const label = () => {
@@ -400,8 +409,9 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
         const real = Math.min(Math.max((now - last) / 1000, 0), 0.3), dt = Math.min(real, 0.05) || 0.016; last = now; let more = false;
         const want = S.ex ? 1 : 0; if (exT !== want && !S.solo) { exT = reduced() ? want : want > exT ? Math.min(1, exT + dt * 1.1) : Math.max(0, exT - dt * 1.4); more = dirty = true; }
         if (S.run) { ang += dt * 1.5; ph = (ph + dt * 0.45) % 1; more = true; }
+        if (move(real)) { more = true; if (level < 1) dirty = true; }
         exE = exT * exT * (3 - 2 * exT); place();
-        L.forEach(l => { if (l.rate) l.g.rotation.x = ang * l.rate; if (l.g.visible) l.beads.forEach((b, i) => b.position.copy(l.cu.getPointAt((ph + i / 3) % 1))); });
+        L.forEach(l => { if (l.when) l.g.visible = l.on && l.when(ST); if (l.rate) l.g.rotation.x = ang * l.rate; if (l.g.visible) l.beads.forEach((b, i) => b.position.copy(l.cu.getPointAt((ph + i / 3) % 1))); });
         if (fly) { fly.t = Math.min(1, fly.t + dt * 1.5); const q = fly.t * fly.t * (3 - 2 * fly.t); cam.position.lerpVectors(fly.p0, fly.q.p, q); C.target.lerpVectors(fly.t0, fly.q.t, q); if (fly.t >= 1) land(); more = true; }
         if (vel.tx || vel.ty || vel.x || vel.y) { const f = 1 - Math.exp(-real * 12); vel.x += (vel.tx - vel.x) * f; vel.y += (vel.ty - vel.y) * f; if (!vel.tx && !vel.ty && Math.hypot(vel.x, vel.y) < 0.02) vel.x = vel.y = 0; else if (S.mode === 'mv') pan(vel.x * real * 0.5, vel.y * real * 0.5); else orbit(vel.x * real * 1.3, vel.y * real * 1.1); more = true; }
         if (C.update()) more = true;

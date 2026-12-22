@@ -121,7 +121,7 @@
         'Main and emergency switchboards are in <b>separate spaces</b> so a fire or flood in one does not affect the other.']) + NOTE
     ],
     ['breakers', '🔀', 'Breakers, racking & interlocks', () =>
-      TB(['Type', 'Typical use', 'Key features'], [
+      `<p>🧊 See one in 3D, cut open, closing and tripping: ${A('acb3d.html', 'Air Circuit Breaker 3D Model')}.</p>` + TB(['Type', 'Typical use', 'Key features'], [
         ['ACB (air circuit breaker)', 'LV generator, bus-tie and large feeder breakers (e.g. 800–6300 A)', 'Spring-charged mechanism, closing coil, shunt trip, undervoltage release, electronic trip unit (L-S-I-G), withdrawable'],
         ['MCCB (moulded case CB)', 'LV feeders and distribution (e.g. 16–1600 A)', 'Thermal-magnetic or electronic trip, fixed or plug-in, motor operator optional'],
         ['MCB', 'Final circuits on 230 V / control supplies', 'Fixed characteristic (B, C, D curves)'],

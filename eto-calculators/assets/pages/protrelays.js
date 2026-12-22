@@ -182,7 +182,7 @@
       `<p>Generator ratings, load sharing and related calculations: ${A('generator.html', 'Generators')}.</p>` + NOTE
     ],
     ['acb', '🔋', 'ACB trip units (LSIG) & preferential trip', () =>
-      FIG4() + `<p>Air circuit breakers (ACBs) and many MCCBs to IEC 60947-2 have <b>electronic trip units</b>. The functions are commonly labelled LSIG (maker terminology):</p>` +
+      FIG4() + `<p>Air circuit breakers (ACBs) and many MCCBs to IEC 60947-2 have <b>electronic trip units</b>. The functions are commonly labelled LSIG (maker terminology):</p><p>🧊 See the breaker and its trip unit in 3D: ${A('acb3d.html', 'Air Circuit Breaker 3D Model')}.</p>` +
       TB(['Letter', 'Function', 'Settings (names vary by maker)'], [
         ['L – Long time', 'Overload, inverse-time', 'Ir (current) and tr (time band)'],
         ['S – Short time', 'Short-circuit with intentional delay for discrimination', 'Isd (current), tsd (delay), optional I²t on / off'],

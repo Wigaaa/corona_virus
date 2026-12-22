@@ -67,6 +67,7 @@
     { f: 'metrouble.html', n: 'Engine Troubleshooting (Guide)', i: '🩺', c: '#92400e', lvl: 3, d: 'Fault-finding method, sensor vs real fault (4–20 mA NE 43 bands, cylinder comparison, signal path trace), common and classic engine faults (scavenge fire, crankcase explosion, surging), smoke colours, performance readings and the records to keep.' },
     { f: 'alternator3d.html', n: 'Brushless Alternator 3D Model', i: '🧊', c: '#0e7490', lvl: 3, d: 'Turn it, cut it open, take it apart and run it: frame, stator, rotor, exciter, rotating diodes, PMG, AVR, bearings. What each part does, what fails, what to check; follow the power step by step' },
     { f: 'motor3d.html', n: 'Induction Motor 3D Model', i: '🧊', c: '#0369a1', lvl: 3, d: 'Turn it, cut it open, take it apart and run it: frame, stator, cage rotor, bearings, seals, fan, terminal box and links, thermistors, heater, drain plugs. What each part does, what fails, what to check; follow the power step by step' },
+    { f: 'acb3d.html', n: 'Air Circuit Breaker 3D Model', i: '🧊', c: '#b45309', lvl: 3, d: 'After a real Siemens 3WL1, 1600 A, withdrawable. Turn it, cut it open, take it apart and run it: contacts, arc chutes, spring, coils, trip unit, shutter, racking. Watch it charge, close, trip and rack out; what fails and what to check' },
     { f: 'dieselgen.html', n: 'Diesel Generators (Guide)', i: '🛢️', c: '#ea580c', lvl: 3, d: 'Engine control & governor, alternator & AVR, synchronising & load sharing, protection, emergency generator, maintenance & troubleshooting' },
     { f: 'dieselelectric.html', n: 'Diesel-Electric Propulsion (Guide)', i: '⚡', c: '#be123c', lvl: 3, d: 'Electric ship propulsion: single-line diagram, losses & cooling, drives & harmonics, propulsion motors, power limits, blackout prevention, rules, alarms & troubleshooting' },
     { f: 'shaftgen.html', n: 'Shaft Generators (Guide)', i: '⚙️', c: '#be123c', lvl: 3, d: 'Main-engine-driven generators: fixed-ratio vs converter systems, PTO / PTI / PTH, operation, protection and faults' },
@@ -234,13 +235,13 @@
     ['guide', 'X', 'Future Smart Marine Technologies', 'Autonomous ships (MASS), wind-assisted propulsion, hybrid power & shore power, solar PV, fully electric ships & charging, Li-ion batteries, fuel cells & DC grids, SEEMP & energy efficiency', '#059669', 'mass waps hybrid solarpv eship liion fuelcell energyeff'],
     ['guide', 'R', 'Rules & Regulations', 'SOLAS, Port State Control, ISM Code, STCW, surveys & class', '#475569', 'solasel psc ismcode stcw survey'],
     ['guide', '9', 'Practical Skills & Career', 'Workshop tools, test instruments, multimeter & clamp-meter tricks, handover, interview', '#7c3aed', 'workshop instruments metertricks handover interview'],
-    ['model', 'V', '3D Models', 'Machines you can turn, cut open, take apart and run on the screen', '#0e7490', 'alternator3d motor3d']
+    ['model', 'V', '3D Models', 'Machines you can turn, cut open, take apart and run on the screen', '#0e7490', 'alternator3d motor3d acb3d']
   ].map(g => ({ sec: g[0], key: g[1], name: g[2], sub: g[3], c: g[4], files: g[5].split(' ').map(f => f + '.html') }));
   const ORDERED = LAYOUT === 'A' ? GROUPS.flatMap(g => g.files).map(f => PAGES.find(p => p.f === f)).filter(Boolean) : PAGES;
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.02.65';
+  const VERSION = '2027.02.66';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
