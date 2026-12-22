@@ -47,38 +47,6 @@ return ETO.fig({ id: 'dar', title: 'DP architecture – everything split into re
     swa: ['Switchboard section A', 'Generators and thrusters of group A. Cables of different groups run on separate routes; on DP3 in different fire / flood zones.'],
     swb: ['Switchboard section B', 'Generators and thrusters of group B.'],
     bt: ['Bus-tie breaker', 'Open bus: groups fully independent. Closed bus: needs proven protection against fault propagation – see Power plant & redundancy groups.'] } }); };
-  const NF3 = () => { const D = ETO.D; const vb = (y, n, v, k) => D.box(40, y, 160, 50, n, v, k);
-return ETO.fig({ id: 'dsv', title: 'Why three sensors – median voting (example headings)', w: 860, h: 290, minw: 680,
-  svg: vb(30, 'Gyro 1', '120.2°', 'g') + vb(110, 'Gyro 2', '124.9°', 'g') +
-    D.w('200,55 260,55 260,120 320,120') + D.w('200,135 320,135') + D.box(320, 95, 170, 90, 'DP comparison', '', 'cmp') +
-    D.pa('490,140 598,140') + D.box(600, 110, 220, 60, 'Heading to DP', '', 'out') +
-    `<g data-v="a">` + D.t(405, 172, 'differ by 4.7°', 'bs') + D.t(710, 196, 'alarm – but which one is wrong?', 'warn') + `</g>` +
-    `<g data-v="b">` + vb(190, 'Gyro 3', '120.4°', 'g') + D.w('200,215 260,215 260,160 320,160') + D.t(405, 172, 'median', 'bs') +
-      D.t(710, 196, '120.4° – gyro 2 rejected', 'lb') + `<path d="M172 128l14 14M186 128l-14 14" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>` + `<rect x="40" y="110" width="160" height="50" rx="9" fill="none" stroke="#dc2626" stroke-width="2.6"/>` + D.t(120, 104, 'rejected', 'warn') + `</g>`,
-  steps: [
-    { t: 'Two sensors', d: 'With two sensors the DP can only see that they disagree – it cannot know which one is wrong.', show: ['a'] },
-    { t: 'Three sensors – median voting', d: 'With three, the DP compares them and rejects the one that differs. This is why DP2 / DP3 normally have three gyros and three MRUs when the system depends on them – one per redundancy group, with separate power supplies.', show: ['b'] }],
-  keys: {
-    g: ['Gyro compass', 'Heading. After a power loss allow settling time before selecting it into DP; inform the DPO before deselecting or working on a sensor.'],
-    cmp: ['DP comparison', 'Compares the sensors and rejects the one that differs (median voting).'],
-    out: ['Heading used by DP', 'Essential for heading control and for converting reference positions.'] } }); };
-  const NF4 = () => { const D = ETO.D; const sat = (x, y) => `<rect x="${x - 7}" y="${y - 7}" width="14" height="14" rx="2" fill="var(--ink-2)"/><rect x="${x - 27}" y="${y - 4}" width="18" height="8" fill="#2563eb"/><rect x="${x + 9}" y="${y - 4}" width="18" height="8" fill="#2563eb"/>`;
-return ETO.fig({ id: 'dpr', title: 'Position references – absolute and relative (typical)', w: 860, h: 330, minw: 680,
-  svg: `<line x1="20" y1="150" x2="840" y2="150" stroke="#2563eb" stroke-width="2"/>` + D.t(26, 144, 'sea', 'bs', 'start') +
-    `<line x1="20" y1="300" x2="840" y2="300" stroke="#a16207" stroke-width="3"/>` + D.t(26, 318, 'seabed', 'bs', 'start') +
-    D.hs('vs', `<path d="M140 128H520L498 166H162Z" fill="color-mix(in srgb,var(--accent) 14%,var(--card))" stroke="var(--ink-2)" stroke-width="2"/><rect x="180" y="96" width="100" height="32" rx="3" fill="color-mix(in srgb,var(--accent) 14%,var(--card))" stroke="var(--ink-2)" stroke-width="2"/>`) + D.t(330, 152, 'DP vessel', 'lb') +
-    D.hs('dg', sat(110, 24) + sat(330, 20) + `<path d="M110 32L218 70M330 28L222 70" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/><path d="M220 96V72" stroke="var(--ink-2)" stroke-width="2"/>` + D.dot(220, 70)) + D.t(380, 26, 'DGNSS – absolute', 'lb', 'start') +
-    D.hs('hp', `<path d="M400 166v8" stroke="var(--ink-2)" stroke-width="3"/><rect x="420" y="286" width="18" height="14" rx="2" fill="var(--ink-2)"/><path d="M402 178L428 284" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/>`) + D.t(412, 270, 'hydro-acoustic – absolute', 'lb', 'end') +
-    D.hs('tw', `<path d="M500 140L540 118V288" stroke="var(--ink-2)" stroke-width="2" fill="none"/><rect x="530" y="288" width="20" height="12" fill="var(--ink-2)"/>`) + D.t(548, 200, 'taut wire – absolute', 'lb', 'start') +
-    D.hs('st', `<rect x="690" y="70" width="140" height="20" fill="color-mix(in srgb,var(--mut) 22%,var(--card))" stroke="var(--ink-2)" stroke-width="2"/><path d="M716 90V300M804 90V300" stroke="var(--ink-2)" stroke-width="4"/>`) + D.t(760, 62, 'platform / FPSO', 'lb') +
-    D.hs('ls', `<path d="M282 104H700" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5 4"/><rect x="700" y="96" width="10" height="16" fill="#f59e0b" stroke="#d97706"/>`) + D.t(600, 98, 'laser / radar – relative', 'lb'),
-  keys: {
-    vs: ['DP vessel', 'Lever-arm offsets (antenna / transducer position relative to the vessel reference point) must be correct – wrong offsets cause position jumps when the heading changes.'],
-    dg: ['DGNSS (absolute)', 'Satellite position with differential corrections. Limits: shadowing near platforms, multipath, scintillation, correction loss, jamming. Use two receivers with different correction sources.'],
-    hp: ['Hydro-acoustic (absolute)', 'Range and bearing to seabed transponders via a hull transducer. Limits: thruster noise and aeration, water-column effects, transponder battery life.'],
-    tw: ['Taut wire (absolute)', 'Weight lowered to the seabed; the wire angle gives the position. Limits: water depth, wire angle, weight dragging.'],
-    st: ['Structure', 'Relative references measure to this structure – which may move (e.g. an FPSO).'],
-    ls: ['Laser / radar (relative)', 'Range and bearing to reflectors or transponders on the structure. Laser: fog, rain, dirty reflectors; radar: line of sight, interference.'] } }); };
   const NF5 = () => { const D = ETO.D; const hull = `<path d="M280 125H550Q600 140 612 160Q600 180 550 195H280Z" fill="color-mix(in srgb,var(--accent) 12%,var(--card))" stroke="var(--ink-2)" stroke-width="2"/>`;
 const T = (x, y, n) => `<circle class="sym" cx="${x}" cy="${y}" r="13"/>` + D.t(x, y + 4, n, 'bs');
 const RA = pts => `<polyline class="ar" style="color:#dc2626;stroke:#dc2626;stroke-width:3.4" points="${pts}" marker-end="url(#ah)"/>`;
@@ -173,32 +141,13 @@ return ETO.fig({ id: 'ddo', title: 'Drift-off, drive-off and force-off – top v
         'A single failure in one group must not disable the other group(s) – watch for hidden “common points” (shared UPS, shared 24 V DC, shared network switch, shared cooling water).',
         'Changes to software, I/O or wiring are made only under <b>Management of Change</b> and may require class approval and re-testing.']) + NF2() + NOTE
     ],
-    ['sensors', '🧭', 'Sensors (gyro, MRU, wind)', () =>
-      TB(['Sensor', 'Purpose in DP', 'Typical faults'], [
-        ['Gyro compass', 'Heading – essential for heading control and converting positions', 'Slow drift, settling after power loss, NMEA / serial loss, latitude / speed input wrong'],
-        ['MRU / VRU', 'Roll, pitch, heave – corrects references for antenna / transducer lever arms', 'Wrong mounting or lever-arm settings, power / data loss'],
-        ['Wind sensor', 'Wind speed and direction for wind feed-forward', 'Shadowing by structures, icing, bearing failure, false gusts (helicopter, crane)'],
-        ['Draught input', 'Updates vessel model (area, mass)', 'Not updated after loading changes']]) +
-      H('Voting – why three sensors') + L([
-        'With <b>two</b> sensors the DP can only see that they disagree – it cannot know which one is wrong.',
-        'With <b>three</b>, the DP compares them and rejects the one that differs (median voting). This is why DP2 / DP3 normally have three gyros and three MRUs when the system depends on them.',
-        'Typical gyro distribution: one per redundancy group with separate power supplies.',
-        'On DP3 at least one of each sensor type is also connected to the back-up DP system.']) +
-      H('ETO points') + L(['After a gyro power loss, allow settling time before selecting it into DP.', 'Check gyro speed and latitude inputs if used.', 'Wind sensors: check bearings and calibration of direction against the vessel heading.', 'Inform the DPO before deselecting or working on any sensor.']) + NF3() + NOTE
-    ],
-    ['prs', '📡', 'Position reference systems', () =>
-      TB(['System', 'Principle', 'Limitations', 'ETO checks'], [
-        ['DGNSS (DGPS + GLONASS / Galileo / BeiDou)', 'Satellite position with differential corrections (beacon / satellite services)', 'Shadowing near platforms, multipath, ionospheric scintillation, correction loss, jamming', 'Antennas, cables, receivers, correction subscription, two receivers with different correction sources'],
-        ['Hydro-acoustic (HPR / HiPAP / USBL / LBL)', 'Range and bearing to seabed transponders via a hull transducer', 'Thruster noise and aeration, water-column effects, transponder battery life, transducer pole', 'Transducer hoist / gate valve, transponder batteries, cable and interface'],
-        ['Taut wire', 'Weight lowered to the seabed; wire angle gives position', 'Water depth limit, wire angle limits, weight dragging, current', 'Wire condition, winch constant-tension, angle sensors, weight'],
-        ['Laser (Fanbeam / CyScan)', 'Laser range and bearing to reflectors on a structure', 'Fog, rain, sunlight, dirty or wrong reflectors, relative to the structure only', 'Lens cleaning, reflector placement, mounting'],
-        ['Radar-based (RadaScan / RADius)', 'Microwave range and bearing to transponders on a structure', 'Line of sight, interference, relative to the structure only', 'Transponder power, antenna, configuration'],
-        ['Inertial aided (INS)', 'Inertial measurement used to bridge short reference drop-outs', 'Drift over time without updates', 'Alignment, aiding inputs']]) +
-      H('Key rules') + L([
-        'DP2 / DP3: at least <b>three position references</b> simultaneously available, not all based on the same principle.',
-        'Absolute references (DGNSS, acoustics, taut wire) fix the position on earth; relative references (laser, radar) measure relative to a structure – which may move (e.g. FPSO).',
-        'DP weights and compares references and rejects drifting or jumping ones (median / variance tests).',
-        'Lever-arm offsets (antenna / transducer position relative to the vessel reference point) must be correct – wrong offsets cause position jumps when the heading changes.']) + NF4() + NOTE
+    ['sensors', '📡', 'Sensors & position references', () =>
+      `<p>The DP needs position references, gyros, motion sensors and wind sensors. These points decide how the vessel is set up:</p>` + L([
+        'DP 2 and DP 3 need at least <b>three position references</b> available at the same time, not all based on the same principle.',
+        'When the DP depends fully on a sensor signal, it must come from <b>three</b> units, so the system can reject the one that differs.',
+        'Sensors and references are spread over the UPSs in the same way as the control systems they serve.',
+        'Beside a moving asset, mixing absolute and relative references wrongly can drive the vessel off station.']) +
+      `<p>The full guide, with drawings, checks, fault finding and real events: ${A('dpsensors.html', 'DP Sensors &amp; Position Reference Systems')}.</p>` + NOTE
     ],
     ['thrusters', '🌀', 'Thrusters & propulsion for DP', () =>
       TB(['Type', 'Characteristics'], [
@@ -280,15 +229,13 @@ return ETO.fig({ id: 'ddo', title: 'Drift-off, drive-off and force-off – top v
         ['Before DP operations', 'DP checklist with the DPO: references, sensors, thrusters, power configuration, consequence analysis, joystick and emergency stop'],
         ['Weekly', 'UPS alarms / battery visual; DGNSS correction status; wind sensor check; back-up station status (DP3)'],
         ['Monthly', 'Thruster emergency stop tests (as planned), UPS battery check (voltage / internal resistance), network redundancy check'],
-        ['3–6 monthly', 'Laser / radar reference cleaning and checks, taut-wire wire inspection, HPR transponder battery check'],
         ['Yearly', 'Annual DP trials, UPS autonomy (discharge) test, protection relay checks, insulation tests of DP-critical cables and motors, gyro service per maker'],
         ['After any modification', 'Update FMEA / drawings, back up configurations, test the affected functions']]) +
       L(['Keep records of all DP-related maintenance – they are checked at trials, audits and client inspections.', 'Plan maintenance outside critical activities and agree it with the DPO.']) + NOTE
     ],
     ['trouble', '🧰', 'Troubleshooting', () =>
       TB(['Symptom', 'Likely causes', 'Checks / actions'], [
-        ['Gyro rejected / heading difference alarm', 'Gyro drift, power loss, interface fault', 'Compare gyros, check supply and serial data, gyro alarms; inform DPO'],
-        ['Position reference drop-out / jumps', 'DGNSS shadowing or correction loss; acoustic noise; laser reflector blocked; wrong lever arm', 'Check reference status pages, antenna / transducer, correction link, offsets'],
+        ['Gyro, wind sensor or position reference fault', 'Many causes', 'See fault finding in ' + A('dpsensors.html', 'DP Sensors &amp; Position Reference Systems')],
         ['Thruster “not ready”', 'Drive fault, auxiliary pump off, E-stop active, breaker open, PMS permission', 'Follow the readiness chain from power to control'],
         ['Thruster not following command', 'Feedback fault, pitch / azimuth hydraulics, drive limitation', 'Compare command and feedback signals; drive limitation status'],
         ['DP network alarm', 'Failed switch, cable, network card, power supply', 'Check which network (A / B) and node; switch status LEDs; supply'],
