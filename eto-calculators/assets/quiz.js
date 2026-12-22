@@ -1806,3 +1806,15 @@ Object.assign(window.ETO_QUIZ, {
     ["What should be recorded and compared before proving trials?", ["The weather of last year", "The crew’s sea time", "The colour of the cables", "Protection settings and software versions"], 3, "JDP01 asks for this check against the approved record before the trials start."]
   ]
 });
+Object.assign(window.ETO_QUIZ, {
+  dpcontrol: [
+    ["One operator station freezes, but the vessel holds position. What does this tell you?", ["The thrusters have failed", "The DP computer may still be working", "Both networks are lost", "The UPS is flat"], 1, "The station is the window and the keyboard. The DP computer does the control."],
+    ["What is a network storm?", ["Lightning on the antenna", "A broken fibre", "So much traffic that useful data cannot pass", "A slow printer"], 2, "Nothing needs to be broken. A loop or a faulty card can fill the network."],
+    ["Why is one patch cable between network A and network B dangerous?", ["A storm on one can then flood both", "It uses a spare port", "It makes the cables warm", "It changes the time"], 0, "The two networks are only redundant as long as they are separate."],
+    ["A DP UPS is running on bypass. What is the risk?", ["The battery is charging too fast", "The fan is too loud", "The load is lost at half speed", "The next voltage dip drops the load"], 3, "On bypass there is no battery behind the load. DNV asks for an alarm in the DP system."],
+    ["A thruster follows the lever but not the DP. Where do you look?", ["At the propeller", "At the command path: selection, network and I/O output", "At the motor bearings", "At the main breaker"], 1, "The lever proves that thruster control, drive and power are good."],
+    ["How should an update be done on two redundant DP computers?", ["Both at once to save time", "During cargo work", "One first, tested and run, then the other", "Only on the standby, and never on the other"], 2, "The same new fault in both is a common point. IMCA’s printer case shows it."],
+    ["The main DP and all its UPSs are lost. Why should the independent joystick still work?", ["Its supply does not come from the DP UPSs", "It has no electronics", "It uses the same computer", "It needs no thrusters"], 0, "Both Türk Loydu and DNV ask for an independent supply."],
+    ["What must be ready before you connect a replacement managed switch?", ["A new label only", "A longer cable", "The next port call", "Its correct settings, already loaded"], 3, "A switch with factory settings can create a loop or stop the traffic."]
+  ]
+});

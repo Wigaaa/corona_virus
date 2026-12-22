@@ -8,7 +8,7 @@
     ['IMCA DPE 04/18 – Position reference systems, a timely reminder (which IMO guideline applies to which vessel)', 'https://www.imca-int.com/resources/dp/dp-incidents/position-reference-systems-a-timely-reminder/'],
     ['IMCA DPE 03/23 – Important PRS considerations when operating close to an asset that is not rigidly fixed to the seabed (follow-target mode)', 'https://www.imca-int.com/resources/dp/dp-incidents/important-prs-considerations-when-operating-close-to-an-asset-that-is-not-rigidly-fixed-to-the-seabed/'],
     ['IMCA – DP event bulletins (free to read)', 'https://www.imca-int.com/resources/dp/dp-incidents/']];
-  const MORE = `<p>The DP guides: ${A('dpsensors.html', 'DP Sensors &amp; Position Reference Systems')}, ${A('dppower.html', 'DP Power, Thrusters &amp; Redundancy')}, ${A('dpfmea.html', 'DP FMEA, Trials &amp; ASOG')}.</p>`;
+  const MORE = `<p>The DP guides: ${A('dpcontrol.html', 'DP Control System, Networks &amp; UPS')}, ${A('dpsensors.html', 'DP Sensors &amp; Position Reference Systems')}, ${A('dppower.html', 'DP Power, Thrusters &amp; Redundancy')}, ${A('dpfmea.html', 'DP FMEA, Trials &amp; ASOG')}.</p>`;
 
   const NF1 = () => { const D = ETO.D; return ETO.fig({ id: 'dov', title: 'DP control loop – measure, calculate, act (typical)', w: 860, h: 350, minw: 680,
   svg: D.box(250, 10, 160, 40, 'Set-point', 'DPO console', 'sp') + D.pa('330,50 330,74') +
@@ -100,7 +100,7 @@ return ETO.fig({ id: 'ddo', title: 'Drift-off, drive-off and force-off – top v
         'Every component is allocated to a <b>redundancy group</b> (e.g. port / starboard or A / B / C) – power supply, cables, I/O and thrusters follow the same split.',
         'Cables of different redundancy groups run on <b>separate routes</b>; on DP3 they are in different fire / flood zones.',
         'A single failure in one group must not disable the other group(s) – watch for hidden “common points” (shared UPS, shared 24 V DC, shared network switch, shared cooling water).',
-        'Changes to software, I/O or wiring are made only under <b>Management of Change</b> and may require class approval and re-testing.']) + NF2() + NOTE
+        'Changes to software, I/O or wiring are made only under <b>Management of Change</b> and may require class approval and re-testing.']) + `<p>Computers, networks and UPS in detail: ${A('dpcontrol.html', 'DP Control System, Networks &amp; UPS')}.</p>` + NF2() + NOTE
     ],
     ['sensors', '📡', 'Sensors & position references', () =>
       `<p>The DP needs position references, gyros, motion sensors and wind sensors. These points decide how the vessel is set up:</p>` + L([
@@ -171,7 +171,7 @@ return ETO.fig({ id: 'ddo', title: 'Drift-off, drive-off and force-off – top v
       TB(['Symptom', 'Likely causes', 'Checks / actions'], [
         ['Gyro, wind sensor or position reference fault', 'Many causes', 'See fault finding in ' + A('dpsensors.html', 'DP Sensors &amp; Position Reference Systems')],
         ['Thruster, generator or power limitation fault', 'Many causes', 'See fault finding in ' + A('dppower.html', 'DP Power, Thrusters &amp; Redundancy')],
-        ['DP network alarm', 'Failed switch, cable, network card, power supply', 'Check which network (A / B) and node; switch status LEDs; supply'],
+        ['DP computer, operator station, network or I/O fault', 'Many causes', 'See fault finding in ' + A('dpcontrol.html', 'DP Control System, Networks &amp; UPS')],
         ['UPS on battery', 'Input supply lost, charger / rectifier fault', 'Input breaker, charger alarms, battery autonomy; inform DPO'],
         ['Consequence analysis alarm', 'Weather increased or equipment lost', 'Inform DPO; check available thrust and generators'],
         ['Earth fault on DP-related supply', 'Insulation failure', 'Locate with care, isolate only with DPO agreement and ASOG check']]) +
@@ -195,7 +195,7 @@ return ETO.fig({ id: 'ddo', title: 'Drift-off, drive-off and force-off – top v
         'Avoid creating common points: temporary cables, shared supplies, jumpers across redundancy groups.',
         'After maintenance, test before returning to DP service.',
         'Keep configuration backups and update the FMEA after changes.',
-        'Report near-misses. IMCA publishes DP event bulletins that are free to read; several are explained in the three DP guides below.',
+        'Report near-misses. IMCA publishes DP event bulletins that are free to read; several are explained in the DP guides below.',
         'Stay calm in an incident: secure power first, communicate, then investigate.']) +
       H('Go deeper') + MORE + ETO.promoDP('NEXT STEP') + NOTE
     ],
@@ -203,7 +203,7 @@ return ETO.fig({ id: 'ddo', title: 'Drift-off, drive-off and force-off – top v
   ];
   ETO.page({
     title: 'Dynamic Positioning – DP (Guide)', icon: '🛰️', accent: '#0369a1',
-    subtitle: 'The starting point for DP: how it works, classes, system architecture, operating modes, what the ETO should know, maintenance, troubleshooting, drift-off and drive-off, and lessons. Three more guides cover sensors, power and FMEA.',
+    subtitle: 'The starting point for DP: how it works, classes, system architecture, operating modes, what the ETO should know, maintenance, troubleshooting, drift-off and drive-off, and lessons. Four more guides cover the control system, sensors, power and FMEA.',
     refs: ['IMO MSC/Circ.645', 'MSC.1/Circ.1580', 'Türk Loydu Ch. 22 (DP)', 'OCIMF / IMCA / MTS JDP01', 'IMCA DP event bulletins'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });
