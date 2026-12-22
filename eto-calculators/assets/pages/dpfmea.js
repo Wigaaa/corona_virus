@@ -13,7 +13,8 @@
     ['IMCA DPE 02/24 – Know your vessel capabilities and when to stop', I + 'dp/dp-incidents/know-your-vessel-capabilities-and-when-to-stop/'],
     ['IMCA DPE 03/26 – DP drill scenario, consequence analysis class DP2 and DP3', I + 'dp/dp-incidents/dpe-0326-dp-drill-scenario-consequence-analysis-class-dp2-dp3/'],
     ['MTS – DP Operations Guidance, Part 2 Appendix 1 (MODU), Rev 3: ASOG colours. Search only, the site could not be opened from here', 'https://dynamic-positioning.com/wp-content/uploads/2025/05/DP-OPERATIONS-GUIDANCE-PART-2-APP-1-Rev3-Apr21-MODU.pdf'],
-    ['IMCA M 190 – Code of practice for developing and conducting DP annual trials programmes: A, B and C findings. Search only; the current text is a members’ document', I + 'technical-library/document/a216b95b-c55b-ee11-8def-6045bdd2cf5f/']];
+    ['IMCA Information Note 1683 (July 2024) – Non-compliance with M 190, categorisation and recording of findings (A, B and C)', 'https://imcaweb.blob.core.windows.net/wp-uploads/2024/07/IMCA-InformationNote-1683-66826066105fe.pdf'],
+    ['IMCA M 190 – Code of practice for developing and conducting DP annual trials programmes. Named here as further reading; members’ document, not read for this page', I + 'technical-library/document/a216b95b-c55b-ee11-8def-6045bdd2cf5f/']];
 
   // ---------- life of the FMEA ----------
   const F1 = () => { const D = ETO.D;
@@ -103,10 +104,11 @@
         ['Planned maintenance or survey records', 'May replace a test only under strict conditions, with a test sheet that names the evidence']]) +
       L(['Doing 20 % of the whole programme each year is <b>not</b> compliant with IMO and IMCA guidance (IMCA).',
         'The witness must be qualified and not part of the vessel’s daily operation (IMCA).']) +
-      H('Findings (' + SO + ')') + TB(['Grade', 'Meaning'], [
-        ['A – immediate attention', 'The DP system does not meet its class. Correct it before DP work'],
-        ['B – when reasonably convenient', 'Single-fault tolerance is still there, but something needs correcting'],
-        ['C – future attention or consideration', 'An improvement, or an observation']]) + NOTE
+      H('Findings (IMCA)') + TB(['Grade', 'Meaning'], [
+        ['A – critical', 'A serious problem. Correct it before the vessel works on DP'],
+        ['B – non-critical', 'Must be corrected, but no immediate threat to the vessel’s safety'],
+        ['C – observation', 'May not affect safety directly, but still needs attention']]) +
+      L(['Each finding must rest on evidence, and must say which code, class rule or IMO text is not met (IMCA).', 'IMCA warns against pressure on the witness to downgrade findings. A finding is a chance to improve, not a criticism.']) + NOTE
     ],
     ['eto', '👷', 'The ETO’s part in trials', () =>
       `<p>Common practice, except where marked. The trials programme and the witness decide the real method for each test.</p>` +
