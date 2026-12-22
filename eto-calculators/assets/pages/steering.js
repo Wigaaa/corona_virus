@@ -1,5 +1,5 @@
 (function () {
-  const { heading: H, stepList: L, table: TB, pageLink: A } = ETO.ui;
+  const { heading: H, stepList: L, table: TB, pageLink: A, sourceList } = ETO.ui;
   const NOTE = '<p>General guidance only. SOLAS, the flag Administration, class rules, the approved drawings, the maker’s manuals and the company SMS always govern. Items labelled “common practice” must be confirmed with the maker / company procedure.</p>';
 
 
@@ -25,7 +25,7 @@ return ETO.fig({ id: 'sgr', title: 'Electro-hydraulic ram gear – two independe
     `<g data-v="o">` + flow(2, 245, 295, 220, true) + rot(true) + `</g>` +
     D.hs('iv', iv(460, 95) + iv(460, 45) + iv(460, 245) + iv(460, 295)) + D.t(460, 74, 'isolation valves', 'bs') + D.t(460, 274, 'isolation valves', 'bs') +
     `<g data-v="iso">` + iv(460, 95, '#dc2626') + iv(460, 45, '#dc2626') + D.t(540, 140, 'system 1 isolated', 'warn') + `</g>` +
-    D.t(496, 88, 'A', 'lb') + D.t(496, 38, 'B', 'lb') + D.t(496, 238, 'B', 'lb') + D.t(496, 288, 'A', 'lb') +
+    D.t(511, 88, 'A', 'lb') + D.t(511, 38, 'B', 'lb') + D.t(511, 238, 'B', 'lb') + D.t(511, 288, 'A', 'lb') +
     D.hs('ram', ram(520, 95, [590, 637]) + ram(690, 95, [643, 690]) + ram(520, 245, [590, 637]) + ram(690, 245, [643, 690])) +
     D.hs('til', `<line x1="640" y1="84" x2="640" y2="256" stroke="var(--ink-2)" stroke-width="7" stroke-linecap="round"/><circle cx="640" cy="170" r="18" fill="var(--card)" stroke="var(--ink-2)" stroke-width="3"/>`) + D.t(612, 178, 'rudder stock', 'bs', 'end') +
     `<rect x="640" y="322" width="22" height="6" fill="${PR}"/>` + D.t(668, 329, 'pressure', 'bs', 'start') + `<rect x="740" y="322" width="22" height="6" fill="${RT}"/>` + D.t(768, 329, 'return', 'bs', 'start') +
@@ -70,7 +70,7 @@ return ETO.fig({ id: 'srv', title: 'Rotary vane steering gear – cross-section 
 const ln = (cx, cy, a, d) => `<line x1="${cx}" y1="${cy}" x2="${P(cx, cy, 150, a).split(',')[0]}" y2="${P(cx, cy, 150, a).split(',')[1]}" stroke="var(--ink-2)" stroke-width="2.4" ${d ? 'stroke-dasharray="6 4"' : ''}/>`;
 const lb = (cx, cy, a, t) => { const p = P(cx, cy, 170, a).split(','); return D.t(+p[0], +p[1] + 4, t, 'lb'); };
 const arc = (cx, cy, a1, a2) => `<path d="M${P(cx, cy, 118, a1)}A118 118 0 0 0 ${P(cx, cy, 118, a2)}" fill="none" class="ar c1" style="stroke-width:2.6" marker-end="url(#ah)"/>`;
-const pan = (cx, ls, k) => D.hs(k, `<circle cx="${cx}" cy="40" r="9" fill="var(--ink-2)"/><line x1="${cx}" y1="40" x2="${cx}" y2="196" stroke="var(--mut)" stroke-width="1.4" stroke-dasharray="3 4"/>` + ls);
+const pan = (cx, ls, k) => D.hs(k, `<circle cx="${cx}" cy="40" r="9" fill="var(--ink-2)"/><line x1="${cx}" y1="40" x2="${cx}" y2="178" stroke="var(--mut)" stroke-width="1.4" stroke-dasharray="3 4"/>` + ls);
 return ETO.fig({ id: 'sra', title: 'SOLAS II-1/29 rudder movement – main and auxiliary steering gear', w: 860, h: 300, minw: 680,
   svg: pan(220, ln(220, 40, -35) + ln(220, 40, 35) + ln(220, 40, 30, true) + arc(220, 40, -35, 30), 'mn') +
     lb(220, 40, -35, '35° P') + lb(220, 40, 35, '35° S') + D.t(318, 156, '30°', 'lb', 'start') + D.t(220, 196, '≤ 28 s', 'warn') +
@@ -121,6 +121,99 @@ return ETO.fig({ id: 'sfu', title: 'Steering control modes – follow-up, non-fo
     st: ['Steering starter', 'Short-circuit protection and an overload ALARM – not a normal overload trip, the steering function takes priority. Excess-current protection, if fitted, for not less than twice full-load current. Phase-failure alarm on three-phase supplies.'],
     pu: ['Power unit motor', 'Restarts automatically when power is restored; can be started from the bridge; running indication on the bridge and at the machinery control position.'],
     al: ['Alarms and indications', 'Power failure of a power unit and of a bridge control system, low hydraulic level (bridge); overload and phase failure (machinery space / control room); motors running (bridge and machinery control position).'] } }); };
+  // ---------- all steering types: map (tap) ----------
+  const SRC = [
+    ['IMO – MSC.1/Circ.1416 (13 June 2012), Unified interpretation of SOLAS II-1/28 and II-1/29 for ships with propulsion and steering systems other than traditional arrangements (azimuthing propulsors, water jets). Read for this page; it has been superseded by Rev.1', 'https://www.traficom.fi/files/media/regulation/22635-MSC_1-Circ_1416_-_Tulkinta_SOLAS_II-1_28_seka_II-1_29.pdf'],
+    ['IMO – MSC.1/Circ.1416/Rev.1 (26 June 2019) – supersedes the 2012 circular, for use from 1 January 2020 (checked by search only – use this version for the current wording and figures)', 'https://www.deutsche-flagge.de/de/redaktion/dokumente/interpretationen/solas/ii-1/msc-1-circ-1416-rev-1-unified-interpretations-of-solas-regulations-ii-1-28-ii-1-29-and-ii-1-30.pdf'],
+    ['IMO – SDC 12 (19–23 January 2026) meeting summary – goal-based revision of SOLAS II-1 Part C and V for all steering and propulsion systems; roadmap: adoption 2029, in force 1 January 2032', 'https://www.imo.org/en/mediacentre/meetingsummaries/pages/sdc-12.aspx'],
+    ['Wärtsilä Encyclopedia of Marine and Energy Technology – Steering gear (ram, Rapson slide, rotary vane)', 'https://www.wartsila.com/encyclopedia/term/steering-gear'],
+    ['Wärtsilä Encyclopedia – Rudder (balanced, spade, semi-spade, flap, Schilling, twisted leading edge)', 'https://www.wartsila.com/encyclopedia/term/rudder'],
+    ['Wärtsilä Encyclopedia – Waterjet (steering and reversing bucket)', 'https://www.wartsila.com/encyclopedia/term/waterjet'],
+    ['Wärtsilä – Gate Rudder (two rudder foils, one each side of the propeller)', 'https://www.wartsila.com/marine/products/propulsors-and-gears/energy-saving-technology/gate-rudder-tm'],
+    ['IEEE – Mechanical arrangements onboard ship of innovative permanent magnet linear actuators for steering gear (research on electric rudder drive without hydraulics; checked by search only)', 'https://ieeexplore.ieee.org/document/8171675/']];
+  const NF6 = () => { const D = ETO.D;
+    let s = D.box(330, 14, 200, 46, 'Steering order', 'helm · autopilot · joystick', 'or', '', 'alt');
+    s += D.w('430,60 430,84') + D.dot(430, 84) + D.w('215,100 215,84 645,84 645,100');
+    s += D.box(105, 100, 220, 46, 'A – Steer with a rudder', 'a gear turns the rudder', 'fa', '', 'alt') + D.box(535, 100, 220, 46, 'B – Steer with the thrust', 'the propulsor itself steers', 'fb', '', 'alt');
+    const col = (cx, rows) => { let q = D.w(`${cx},146 ${cx},${206 + 62 * (rows.length - 1)}`);
+      rows.forEach(([l, r], i) => { const y = 180 + 62 * i, m = y + 26;
+        q += D.w(`${cx - 15},${m} ${cx + 15},${m}`) + D.dot(cx, m) + D.box(cx - 200, y, 185, 52, l[0], l[1], l[2]) + D.box(cx + 15, y, 185, 52, r[0], r[1], r[2]); });
+      return q; };
+    s += D.t(122, 172, 'THE GEAR', 'zn') + D.t(308, 172, 'THE RUDDER', 'zn');
+    s += col(215, [[['Ram', 'pistons push a tiller', 'rm'], ['Conventional', 'spade · semi-spade', 'rc']], [['Rotary vane', 'oil turns a rotor', 'rv'], ['High-lift', 'flap · fishtail', 'rh']], [['Electric / hand', 'motor, or hand pump', 'el'], ['Twin / gate', 'two rudders', 'rg']]]);
+    s += col(645, [[['Azimuth thruster', 'unit turns 360°', 'az'], ['Podded drive', 'motor in the pod', 'pd']], [['Voith-Schneider', 'blade pitch steers', 'vs'], ['Waterjet', 'nozzle and bucket', 'wj']], [['Outboard / sterndrive', 'small craft', 'ob'], ['Tunnel thruster', 'low-speed aid only', 'tt']]]);
+    return ETO.fig({ id: 'stt', title: 'All ship steering types on one page (tap a box)', w: 860, h: 372, minw: 680, svg: s, keys: {
+      or: ['Steering order', 'From the helm (follow-up), NFU tiller, autopilot, track control, or a joystick / DP system. See Steering control & alarms.'],
+      fa: ['A – Rudder steering', 'A steering gear turns a rudder in the water flow. This is the “traditional arrangement” that SOLAS II-1/29 was written for.'],
+      fb: ['B – Thrust steering', 'No rudder: the direction of thrust is changed. For these ships SOLAS II-1/28 and 29 are applied through MSC.1/Circ.1416 (now Rev.1).'],
+      rm: ['Ram steering gear', 'Two or four hydraulic rams move the tiller through a link or a Rapson slide.'],
+      rv: ['Rotary vane steering gear', 'Oil pressure between a fixed stator and a vaned rotor turns the rudder stock directly.'],
+      el: ['Electric and hand gear', 'Electric: a motor drives the rudder without hydraulics. Hand gear: a hand pump or wheel – small craft, or the emergency gear on some ships (typical).'],
+      rc: ['Conventional rudders', 'Balanced, spade and semi-spade. See Rudder types.'],
+      rh: ['High-lift rudders', 'A flap or a fishtail trailing edge gives more side force for the same rudder size.'],
+      rg: ['Twin and gate rudders', 'Two rudders, each with its own actuator. A gate rudder has one foil on each side of the propeller.'],
+      az: ['Azimuth thruster', 'The whole unit rotates to point the thrust. See Azimuth & Retractable Thrusters.'],
+      pd: ['Podded drive', 'Like an azimuth thruster, with the electric motor inside the pod. See Pods & Rim-Driven Thrusters.'],
+      vs: ['Voith-Schneider propeller', 'Vertical blades on a rotating disc; changing their pitch steers and drives. See Voith-Schneider Propellers.'],
+      wj: ['Waterjet', 'The jet is turned sideways to steer and deflected forward by a bucket to go astern.'],
+      ob: ['Outboard and sterndrive', 'The whole lower unit is turned by a cable, hydraulic cylinder or electric actuator (typical, small craft).'],
+      tt: ['Tunnel thruster', 'Side force for low-speed manoeuvring. It helps the steering; it does not replace the steering gear. See Tunnel Thrusters.'] } }); };
+
+  // ---------- rudder types (tap) ----------
+  const NF7 = () => { const D = ETO.D;
+    const FL = 'fill="color-mix(in srgb,var(--accent) 22%,var(--card))" stroke="var(--ink-2)" stroke-width="2.2" stroke-linejoin="round"';
+    const HL = 'fill="color-mix(in srgb,#94a3b8 45%,var(--card))" stroke="var(--ink-2)" stroke-width="2.2" stroke-linejoin="round"';
+    const st = (x, y1, y2) => `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/>`;
+    const hull = x => `<path d="M${x - 85} 62H${x + 95}" stroke="var(--ink-2)" stroke-width="5"/>`;
+    const side = (x, k, body, a, b) => D.hs(k, `<rect class="hit" x="${x - 110}" y="36" width="220" height="196"/>` + hull(x) + `<rect x="${x - 5}" y="40" width="10" height="28" ${HL}/>` + body + st(x, 34, 190)) + D.t(x, 212, a, 'bl') + D.t(x, 230, b, 'bs');
+    const prop = (x, y, r = 34) => `<ellipse cx="${x}" cy="${y}" rx="6" ry="${r}" fill="var(--ink-2)"/><line x1="${x}" y1="${y}" x2="${x + 24}" y2="${y}" stroke="var(--ink-2)" stroke-width="6"/>`;
+    const foil = 'M34 0C34 -9 22 -12 6 -11L-54 -2V2L6 11C22 12 34 9 34 0Z';
+    let s = D.t(430, 20, 'SEEN FROM THE SIDE – bow to the right · dashed red = turning axis · grey = fixed to the hull', 'zn');
+    s += side(145, 'nb', `<path d="M145 68H190V186H145Z" ${HL}/><path d="M145 70H72V186H145Z" ${FL}/>`, 'Unbalanced', 'all blade behind the axis');
+    s += side(430, 'ss', `<path d="M430 66H474L466 124H430Z" ${HL}/><path d="M430 70H362V186H462V126H430Z" ${FL}/>`, 'Semi-spade (horn)', 'fixed horn carries the pintle');
+    s += side(715, 'sp', `<path d="M650 70H745L738 186H660Z" ${FL}/>`, 'Full spade', 'hangs from the stock only');
+    s += D.t(430, 262, 'SEEN FROM ABOVE – propeller to the right', 'zn');
+    const top = (x, k, body, a, b) => D.hs(k, `<rect class="hit" x="${x - 125}" y="272" width="250" height="150"/>` + body) + D.t(x, 402, a, 'bl') + D.t(x, 420, b, 'bs');
+    s += top(145, 'fl', prop(212, 330) + `<g transform="translate(145 330) rotate(-24)"><path d="M34 0C34 -9 22 -12 6 -11L-34 -5V5L6 11C22 12 34 9 34 0Z" ${FL}/><g transform="translate(-37 0) rotate(-26)"><path d="M0 -5L-30 0L0 5Z" fill="#f59e0b" stroke="var(--ink-2)" stroke-width="2"/></g><circle r="4" fill="#dc2626"/></g>`, 'Flap (Becker type)', 'flap turns further than the blade');
+    s += top(430, 'fi', prop(497, 330) + `<g transform="translate(430 330) rotate(-24)"><path d="M34 0C34 -11 22 -14 8 -13L-38 -4L-56 -12V12L-38 4L8 13C22 14 34 11 34 0Z" ${FL}/><circle r="4" fill="#dc2626"/></g>`, 'Fishtail (Schilling type)', 'no flap – flared trailing edge');
+    s += top(715, 'ga', prop(705, 324, 25) + `<g transform="translate(710 282)"><path d="${foil}" ${FL}/><circle r="4" fill="#dc2626"/></g><g transform="translate(710 366)"><path d="${foil}" ${FL}/><circle r="4" fill="#dc2626"/></g>`, 'Gate rudder', 'one foil each side of the propeller');
+    return ETO.fig({ id: 'srd', title: 'Rudder types (simplified shapes, tap one)', w: 860, h: 432, minw: 680, svg: s, keys: {
+      nb: ['Unbalanced rudder', 'The whole blade is behind the turning axis, so the gear must work against the full water force. More torque than a balanced rudder of the same size.'],
+      ss: ['Semi-spade rudder', 'A fixed horn on the hull supports the blade at a pintle. The movable area is smaller than a comparable spade rudder, so maximum lift is lower (Wärtsilä).'],
+      sp: ['Full spade rudder', 'Hangs from the stock with no lower support. Part of the blade is ahead of the axis (balanced). Usually chosen for high force at large angles, but needs a large stock and a thick profile (Wärtsilä).'],
+      fl: ['Flap rudder', 'A linkage or hydraulics turns the trailing flap further than the blade. Wärtsilä gives 60–70 % higher maximum lift than a conventional rudder of the same shape, size and area.'],
+      fi: ['Fishtail rudder', 'A flared trailing edge recovers lift without a flap. Works at angles up to 70° (Wärtsilä), so the gear must be able to turn that far.'],
+      ga: ['Gate rudder', 'Two high-lift foils, one on each side of the propeller. They add thrust on passage and direct thrust when manoeuvring (Wärtsilä).'] } }); };
+
+  // ---------- steering without a rudder (stepper) ----------
+  const NF8 = () => { const D = ETO.D; const X = [115, 325, 535, 745], Y = 176;
+    const ST = [['a', 0], ['t', -35], ['r', 180]];
+    const hull = (x, y) => `<path d="M${x - 62} 34V${y}H${x + 62}V34" fill="color-mix(in srgb,#94a3b8 12%,var(--card))" stroke="var(--ink-2)" stroke-width="3"/>`;
+    const blade = '<rect x="-24" y="-20" width="48" height="8" rx="4" fill="var(--ink-2)"/>';
+    const FCE = (x, v, d) => `<g data-v="${v}"><polyline class="ar c1" style="stroke-width:2.6" points="${d}" marker-end="url(#ah)"/></g>`;
+    let s = '';
+    X.forEach((x, i) => { const K = ['az', 'pd', 'vs', 'wj'][i]; let g = hull(x, i < 3 ? 236 : 104) + `<rect class="hit" x="${x - 95}" y="30" width="190" height="240"/>`;
+      if (i < 2) ST.forEach(([v, a]) => { g += `<g data-v="${v}"><g transform="translate(${x} ${Y}) rotate(${a})">${blade}<rect x="-10" y="-14" width="20" height="44" rx="10" fill="color-mix(in srgb,var(--accent) 22%,var(--card))" stroke="var(--ink-2)" stroke-width="2.2"/></g>${i ? D.t(x + (v === 't' ? 5 : 0), Y + (v === 'r' ? -3 : v === 't' ? 12 : 13), 'M', 'bs') : ''}</g>`; });
+      if (i === 2) { g += `<circle cx="${x}" cy="${Y}" r="32" fill="color-mix(in srgb,var(--accent) 14%,var(--card))" stroke="var(--ink-2)" stroke-width="2.2"/>`;
+        ST.forEach(([v, a]) => { g += `<g data-v="${v}">`; for (let b = 0; b < 5; b++) { const d = b * 72, t = d * Math.PI / 180, bx = (x + 25 * Math.sin(t)).toFixed(1), by = (Y - 25 * Math.cos(t)).toFixed(1); g += `<ellipse cx="${bx}" cy="${by}" rx="9" ry="3" transform="rotate(${(d - 28 * Math.cos((d - a) * Math.PI / 180)).toFixed(1)} ${bx} ${by})" fill="var(--ink-2)"/>`; } g += '</g>'; }); }
+      if (i === 3) { g += `<rect x="${x - 15}" y="66" width="30" height="58" fill="color-mix(in srgb,var(--accent) 14%,var(--card))" stroke="var(--ink-2)" stroke-width="2.2"/>`;
+        [['a r', 0], ['t', -28]].forEach(([v, a]) => { g += `<g data-v="${v}"><g transform="translate(${x} 124) rotate(${a})"><path d="M-15 0H15L10 34H-10Z" fill="color-mix(in srgb,var(--accent) 30%,var(--card))" stroke="var(--ink-2)" stroke-width="2.2"/></g></g>`; });
+        g += `<g data-v="a"><polyline class="ar dash" points="${x},162 ${x},212" marker-end="url(#ah)"/></g><g data-v="t"><polyline class="ar dash" points="${x + 18},158 ${x + 41},202" marker-end="url(#ah)"/></g>`;
+        g += `<g data-v="r"><path d="M${x - 30} 164Q${x} 192 ${x + 30} 164" fill="none" stroke="#d97706" stroke-width="6"/><polyline class="ar dash" points="${x - 32},160 ${x - 40},116" marker-end="url(#ah)"/><polyline class="ar dash" points="${x + 32},160 ${x + 40},116" marker-end="url(#ah)"/></g>`; }
+      s += D.hs(K, g) + D.t(x, 290, ['Azimuth thruster', 'Podded drive', 'Voith-Schneider', 'Waterjet'][i], 'bl') + D.t(x, 308, ['gear turns the unit', 'motor in the pod', 'pitch of the blades', 'nozzle and bucket'][i], 'bs');
+      const fx = x - 78; s += FCE(x, 'a', `${fx},190 ${fx},120`) + FCE(x, 't', `${fx + 8},190 ${fx - 24},144`) + FCE(x, 'r', `${fx},120 ${fx},190`); });
+    s += D.t(430, 20, 'Stern seen from above, bow at the top · green arrow = force on the ship · dashed = water jet', 'bs');
+    s += ['a', 't', 'r'].map((v, i) => `<g data-v="${v}">${D.t(430, 340, ['Ahead', 'Turn to starboard – the stern is pushed to port', 'Astern'][i], 'lb')}</g>`).join('');
+    return ETO.fig({ id: 'snr', title: 'Steering without a rudder – ahead, turn, astern', w: 860, h: 352, minw: 680, svg: s,
+      steps: [
+        { t: 'Ahead', d: 'All four push the ship straight ahead. The thrust itself will do the steering – there is no rudder behind it.', show: ['a'] },
+        { t: 'Turn to starboard', d: 'The thrust is swung so the stern is pushed to port and the bow turns to starboard. Azimuth and pod: the unit rotates. Voith-Schneider: the blade pitch changes while the disc keeps turning. Waterjet: the nozzle points the jet to starboard.', show: ['t'] },
+        { t: 'Astern', d: 'Azimuth: the unit turns to point the thrust aft (or the pitch is reversed, where fitted). Pod: the unit turns, or the motor reverses (as drawn: turned). Voith-Schneider: pitch changes again. Waterjet: the bucket drops into the jet and deflects it forward – the pump never reverses.', show: ['r'] }],
+      keys: {
+        az: ['Azimuth thruster', 'Steering motors (hydraulic or electric with VFD) turn the unit. ETO scope: steering drives, angle feedback, thrust-direction indication (typical).'],
+        pd: ['Podded drive', 'The propulsion motor hangs in the pod; power and signals pass through slip rings (typical). A fault can take away steering and propulsion together.'],
+        vs: ['Voith-Schneider', 'The disc always turns the same way (clockwise as drawn). Each blade changes pitch as it goes round, which gives thrust in any direction. ETO scope: control electronics, actuator valves and position feedback (typical).'],
+        wj: ['Waterjet', 'Hydraulic rams move the steering nozzle and the reversing bucket. A waterjet with the main steering function is regarded as the ship’s steering gear (Wärtsilä).'] } }); };
   const S = [
     ['overview', '🧭', 'Overview', () =>
       `<p>The <b>steering gear</b> turns the rudder on command from the bridge. It is an essential service: SOLAS Chapter II-1 Regulations 29 and 30 set its design, power supply, control and alarm requirements, and SOLAS Chapter V Regulation 26 requires checks, tests and drills in service.</p>` +
@@ -131,20 +224,76 @@ return ETO.fig({ id: 'sfu', title: 'Steering control modes – follow-up, non-fo
       H('Key ideas') + L([
         'The steering gear must keep working after a <b>single failure</b> – hence duplicated power units, duplicated supply circuits and independent control systems (SOLAS II-1/29 and /30).',
         'Steering alarms must reach the <b>bridge</b> and the <b>machinery control position</b> – never disable or bypass them.']) +
-      `<p>Related pages: ${A('deckmach.html', 'Deck Machinery & Hydraulics guide')} (HPUs, valves, ISO 4406 oil cleanliness), ${A('thrusterguide.html', 'Thrusters guide')}, ${A('dpsystem.html', 'DP System guide')} and ${A('motor.html', 'Motors')}.</p>` + NOTE
+      `<p>Related pages: ${A('deckmach.html', 'Deck Machinery & Hydraulics')} (HPUs, valves, ISO 4406 oil cleanliness), ${A('thrusterguide.html', 'Thruster Systems – Overview')}, ${A('dpsystem.html', 'Dynamic Positioning – DP')}, ${A('cpp.html', 'Controllable Pitch Propeller – CPP')} and ${A('motor.html', 'Motors')}.</p>` + NOTE
+    ],
+    ['alltypes', '🗺️', 'All steering types at a glance', () =>
+      `<p>Every ship steers in one of two ways: a <b>steering gear turns a rudder</b>, or the <b>thrust itself is turned</b>. The drawing shows both families.</p>` + NF6() +
+      TB(['Steering type', 'Typical ships (common practice)', 'Details'], [
+        ['Ram steering gear', 'Large merchant ships', 'Steering gear types & power units (next section)'],
+        ['Rotary vane steering gear', 'Merchant ships, ferries, ships needing large rudder angles', 'Next section'],
+        ['Electric steering gear', 'Small craft; development for larger ships', 'Next section'],
+        ['Hand / hand-hydraulic', 'Boats, small workboats; emergency gear on some ships', 'Next section'],
+        ['High-lift, twin and gate rudders', 'Ferries, coasters, offshore vessels, ships that manoeuvre often', 'Rudder types section'],
+        ['Azimuth thruster', 'Tugs, offshore and DP vessels', A('thrusterazimuth.html', 'Azimuth & Retractable Thrusters')],
+        ['Podded drive', 'Cruise ships, ferries, icebreakers', A('thrusterpod.html', 'Pods & Rim-Driven Thrusters')],
+        ['Voith-Schneider propeller', 'Tugs, double-ended ferries', A('thrustervsp.html', 'Voith-Schneider Propellers')],
+        ['Waterjet', 'Fast ferries, patrol craft', 'Steering without a rudder section'],
+        ['Outboard / sterndrive', 'Small craft, rescue boats', 'Cable, hydraulic or electric actuator turns the lower unit'],
+        ['Tunnel thruster', 'Most ships that berth often', 'Manoeuvring aid only – ' + A('thrustertunnel.html', 'Tunnel Thrusters')]]) + NOTE
     ],
     ['types', '🔧', 'Steering gear types & power units', () =>
       TB(['Type', 'How it works', 'Points for the ETO'], [
         ['Electro-hydraulic ram (2 or 4 rams)', 'Hydraulic cylinders (rams) push on the tiller via a crosshead / Rapson slide; pump flow direction or a directional valve sets the rudder movement', 'Pump motors and starters, directional / bypass solenoid valves, isolation valves for single-failure isolation, rudder feedback unit'],
-        ['Rotary vane', 'Vanes on a rotor fixed to the rudder stock rotate inside a stator housing; oil pressure between vanes and stator turns the stock directly', 'Compact; same electrical scope – pump motors, valve solenoids, feedback; leakage across vanes affects performance'],
-        ['Electric (all-electric)', 'Electric motor drives the rudder mechanically', 'Mostly small craft; motor drive and limit switches'],
+        ['Rotary vane', 'Two or three vanes on a rotor fixed to the rudder stock rotate inside a stator housing; oil pressure between vanes and stator turns the stock directly', 'Compact; same electrical scope – pump motors, valve solenoids, feedback; leakage across vanes affects performance. Allows larger angles than ram gear, which is limited by the ram stroke; a fault inside the unit can lose all steering (Wärtsilä)'],
+        ['Electric (all-electric)', 'Electric motor turns the rudder through a gear, screw or linear actuator – no hydraulic oil', 'Mostly small craft (typical); research covers permanent-magnet drives for larger ships. Look after the motor drive, position feedback, brake and limit switches'],
+        ['Hand and hand-hydraulic', 'Wheel moves the rudder by cable, rod or a hand pump and cylinder', 'Boats, and emergency gear on some ships (typical). No electrical drive, but check the rudder angle indicator'],
         ['Power unit types', 'Constant-delivery pump with directional solenoid valves, or variable-delivery pump (e.g. tilting swash plate) controlled by a servo / torque motor or floating lever', 'Know which design is fitted – it decides what “follow-up” acts on: valve solenoids or the pump stroke control']]) +
       NF2() + H('Power units and redundancy') + L([
         'A <b>power unit</b> is the electric motor plus its pump (SOLAS II-1/29 uses the terms power unit and power actuating system).',
         'SOLAS II-1/29 allows the auxiliary steering gear to be omitted where the main steering gear has <b>two or more identical power units</b> arranged so that a single failure in piping or in one power unit can be isolated and steering maintained or speedily regained.',
         'Tankers, chemical tankers and gas carriers of 10,000 GT and upwards and every other ship of 70,000 GT and upwards must have a main steering gear with two or more identical power units (SOLAS II-1/29).',
         'Many gears have an automatic <b>isolation / hydraulic-lock</b> system that separates the two hydraulic circuits on low oil level – its level switches and solenoid valves are part of the ETO’s scope.',
-        'Motor and starter calculations: see ' + A('motor.html', 'Motors') + '. Pump principles: see ' + A('pumps.html', 'Pumps guide') + '.']) + NF1() + NOTE
+        'Motor and starter calculations: see ' + A('motor.html', 'Motors') + '. Pump principles: see ' + A('pumps.html', 'Pumps') + '.']) + NF1() + NOTE
+    ],
+    ['rudders', '🪽', 'Rudder types', () =>
+      NF7() +
+      TB(['Rudder', 'How it differs', 'What it means for the steering gear'], [
+        ['Unbalanced', 'All blade area behind the turning axis', 'Highest torque for its size'],
+        ['Balanced / semi-balanced', 'Part of the blade is ahead of the axis, so water pressure on it offsets the pressure behind', 'Less torque needed'],
+        ['Semi-spade', 'Supported by a fixed horn and pintle', 'Smaller movable area than a comparable spade rudder, lower maximum lift'],
+        ['Full spade', 'Hangs from the stock', 'High force at large angles; large stock'],
+        ['Flap (Becker type)', 'Trailing flap turned further by a linkage or hydraulics', 'Up to 45° or 65° rudder angle can be specified; 60–70 % higher maximum lift than the same rudder without a flap'],
+        ['Fishtail (Schilling type)', 'Flared trailing edge, no moving flap', 'Operating angles up to 70°'],
+        ['Twisted leading edge', 'Leading edge offset to port and starboard to suit the propeller flow', 'Efficiency and cavitation – steering gear unchanged'],
+        ['Twin rudders', 'One rudder behind each propeller, or two behind one', 'Two actuators that must be synchronised or independently controlled – check both feedbacks (typical)'],
+        ['Gate rudder', 'One foil on each side of the propeller', 'Two foils that move differently on passage and when manoeuvring']]) +
+      `<p>Descriptions and figures are from the Wärtsilä encyclopedia and product page, except where marked typical.</p>` +
+      H('Checks for the ETO (common practice)') + L([
+        'Know the maximum rudder angle on your ship. Limit switches, feedback range and rudder angle indicators must suit it – a high-lift rudder may go well past 35°.',
+        'Some high-lift systems limit the angle at sea speed and allow the full angle only at low speed. Find out how that limit is made and tested.',
+        'With two rudders, compare both indicators at midships and at each end of travel.']) + NOTE
+    ],
+    ['norudder', '🌀', 'Steering without a rudder', () =>
+      NF8() +
+      TB(['System', 'What is moved to steer', 'If the steering fails (typical – check your system)'], [
+        ['Azimuth thruster', 'The whole unit, by hydraulic or electric steering motors', 'Unit stops at its last angle: reduce its thrust, use the other unit, move to neutral by local control'],
+        ['Podded drive', 'The whole pod', 'As above; propulsion from that unit may also be lost'],
+        ['Voith-Schneider', 'Blade pitch, by hydraulic servomotors', 'Use the other unit; local control of the servo'],
+        ['Waterjet', 'Steering nozzle; the bucket gives astern thrust', 'Use the other jet; bucket and nozzle have local or back-up control'],
+        ['Outboard / sterndrive', 'The lower unit', 'Emergency tiller, second engine']]) +
+      H('How SOLAS is applied – MSC.1/Circ.1416') +
+      `<p>SOLAS II-1/28 and 29 were written for a traditional propulsion system and one rudder. IMO interprets them for other systems as below. The figures are from the 2012 text, which was read for this page. <b>It is superseded by Rev.1 (2019)</b> – check that version for the wording that applies to your ship.</p>` +
+      TB(['Point', 'Ship with a rudder (SOLAS II-1/29)', 'Azimuth, waterjet and similar (Circ.1416, 2012 text)'], [
+        ['Angle', '35° to 35°', '“Declared steering angle limits” set by the maker for each ship'],
+        ['Main steering speed', '35° to 30° in not more than 28 s', 'Average not less than 2.3°/s at maximum ahead service speed'],
+        ['Auxiliary steering speed', '15° to 15° in not more than 60 s', 'Average not less than 0.5°/s at half maximum ahead service speed or 7 knots, whichever is greater'],
+        ['Several steering systems', '—', 'Each system has its own dedicated steering gear'],
+        ['No auxiliary gear needed if…', 'Two or more identical power units and single-failure isolation', 'Passenger ship: two or more identical power units per system. Cargo ship: one or more per system. In both, steering is kept or speedily regained after a single failure, for example by setting the failed unit to neutral'],
+        ['Alternative power within 45 s', 'Rudder stock over 230 mm', 'Propulsion power over 2,500 kW per thruster unit; 30 min for ships of 10,000 GT and over, 10 min for others'],
+        ['Electric steering motors', '—', 'Considered part of the power unit and actuator']]) +
+      H('What is changing') + L([
+        'IMO is rewriting the steering and propulsion rules so that one goal-based set covers rudders and combined systems. The sub-committee agreed the draft in principle in January 2026.',
+        'The IMO roadmap is adoption in 2029 and entry into force on 1 January 2032. These dates are planned, not yet law.']) + NOTE
     ],
     ['solas', '📜', 'SOLAS steering requirements', () =>
       `<p>Summary of key requirements as stated in SOLAS Chapter II-1 (Regulations 29 and 30). Always read the consolidated SOLAS text and class rules for the full wording, exemptions and ship-type details.</p>` +
@@ -244,20 +393,20 @@ return ETO.fig({ id: 'sfu', title: 'Steering control modes – follow-up, non-fo
         ['Rudder indicator disagrees with actual rudder', 'Transmitter zero / span, wiring, indicator fault', 'Compare with mechanical scale; calibrate per maker; check independent indicator circuit']]) +
       L([
         'Never bypass steering alarms or interlocks to “keep it running”; report to the chief engineer and bridge.',
-        'For hydraulic work, isolate electrically <b>and</b> release stored hydraulic energy first – see the ' + A('deckmach.html', 'Deck Machinery & Hydraulics guide') + '.']) + NOTE
+        'For hydraulic work, isolate electrically <b>and</b> release stored hydraulic energy first – see the ' + A('deckmach.html', 'Deck Machinery & Hydraulics') + '.']) + NOTE
     ],
     ['refs', '📚', 'References', () =>
       TB(['Document', 'What this guide uses it for'], [
         ['SOLAS Chapter II-1, Regulation 29 – Steering gear', 'Main and auxiliary steering gear capabilities (35°–35°, 35°–30° in 28 s; 15°–15° in 60 s), power units, controls, alarms, rudder indication, hydraulic requirements, alternative power supply (45 s, 30 / 10 min)'],
         ['SOLAS Chapter II-1, Regulation 30 – Additional requirements for electric and electrohydraulic steering gear', 'Running indication, two exclusive supply circuits, short-circuit protection, overload alarm, twice full-load current, phase-failure alarm'],
         ['SOLAS Chapter V, Regulations 24, 25 and 26 – Use of heading control, operation of steering gear, steering gear testing and drills', 'Manual changeover, more than one power unit in caution areas, 12 h pre-departure tests, test list, 3-monthly emergency steering drills, records']]) +
-      `<p>Class rules (of the vessel’s classification society) and the maker’s manuals give the detailed design, setting and test requirements for each vessel.</p>` + NOTE
+      `<p>Class rules (of the vessel’s classification society) and the maker’s manuals give the detailed design, setting and test requirements for each vessel.</p>` + H('Sources for the steering types') + '<p>Read for this page unless marked “search only”. Links open in a new tab; pages can move or change.</p>' + sourceList(SRC) + NOTE
     ]
   ];
   ETO.page({
     title: 'Steering Gear (Guide)', icon: '🧭', accent: '#0369a1',
-    subtitle: 'What the ETO should know about steering gear – types and power units, SOLAS II-1/29–30 requirements, steering control and alarms, SOLAS V/26 tests and drills, maintenance and troubleshooting.',
-    refs: ['SOLAS II-1/29', 'SOLAS II-1/30', 'SOLAS V/24–26'],
+    subtitle: 'What the ETO should know about steering – all steering types, steering gear and power units, rudder types, steering without a rudder, SOLAS II-1/29–30 requirements, steering control and alarms, SOLAS V/26 tests and drills, maintenance and troubleshooting.',
+    refs: ['SOLAS II-1/29', 'SOLAS II-1/30', 'SOLAS V/24–26', 'MSC.1/Circ.1416'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });
 })();

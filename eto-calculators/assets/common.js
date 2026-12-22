@@ -114,7 +114,7 @@
     { f: 'ums.html', n: 'Unmanned Machinery Space – UMS (Guide)', i: '🌙', c: '#0f766e', lvl: 3, d: 'Periodically unattended machinery spaces: SOLAS II-1 Part E (regs 46–53), class notations (E0, ACCU), alarm system & duty engineer call-out, bridge alarm, engineers’ alarm, personnel (dead-man) alarm, going-UMS checks, periodic testing & surveys' },
     { f: 'hybrid.html', n: 'Hybrid Power, Batteries & Shore Power (Guide)', i: '🔋', c: '#0d9488', lvl: 3, d: 'Hybrid architectures & modes, battery ESS & BMS, Li-ion safety, class notations, shore power rules (FuelEU, IMO), HV / LV shore connection & step-by-step procedure' },
     { f: 'solarpv.html', n: 'Solar PV on Ships & Offshore (Guide)', i: '☀️', c: '#ca8a04', lvl: 3, d: 'PV on ships & offshore: uses (aux power, hybrid, navaids, lifeboat chargers), system parts, IMO MEPC.1/Circ.896 output method, marine conditions, DC safety & fire lessons, navaid solar, maintenance & faults' },
-    { f: 'steering.html', n: 'Steering Gear (Guide)', i: '🧭', c: '#0369a1', lvl: 3, d: 'Steering gear types & power units, SOLAS II-1/29–30 requirements, control & alarms, SOLAS V/26 tests & drills, troubleshooting' },
+    { f: 'steering.html', n: 'Steering Gear (Guide)', i: '🧭', c: '#0369a1', lvl: 3, d: 'All steering types: ram, rotary vane, electric, rudder types, azimuth, pod, Voith-Schneider & waterjet steering; power units, SOLAS II-1/29–30 requirements, control & alarms, SOLAS V/26 tests & drills, troubleshooting' },
     { f: 'cpp.html', n: 'Controllable Pitch Propeller – CPP (Guide)', i: '🌀', c: '#0e7490', lvl: 3, d: 'Hydraulic system & OD box, pitch control & feedback, combinator & load control, control stations, back-up & emergency control, shaft generator mode, alarms, calibration & troubleshooting' },
     { f: 'deckmach.html', n: 'Deck Machinery & Hydraulics (Guide)', i: '⚓', c: '#0f766e', lvl: 3, d: 'Windlass, mooring winches & capstans, drives, brakes, auto-tension, OCIMF MEG4 principles, hydraulic power units, valves & ISO 4406' },
     { f: 'cyber.html', n: 'Cyber & OT Security (Guide)', i: '🔐', c: '#7c3aed', lvl: 3, d: 'IACS UR E26 / E27, IEC 62443 concepts, network segmentation, USB & remote access control, patching PMS / DP safely, backups, cyber incident response' },
@@ -210,7 +210,7 @@
     ['guide', '1', 'Power & Electrical', 'PMS, generators, shaft generators, MSB & ESB, transformers, harmonics & power quality, motors, HV systems, protection relays, motor starters, batteries & UPS, lighting, marine cables & installation', '#be123c', 'pmsguide dieselgen shaftgen switchboards trafoguide harmguide motorguide hvsystems protrelays starters upsguide lightingguide cableguide'],
     ['guide', 'P', 'Automation & Control', 'IAS, PLCs & alarms, unmanned machinery space (UMS), PID & closed-loop control, control valves & positioners, control components & relays, position & proximity sensors, level & flow measurement, tank gauging, industrial communications', '#0f766e', 'iasplc ums pidcontrol ctrlvalves ctrlcomp proxsensors levelflow tankgauge indcomms'],
     ['guide', 'M', 'Diesel Engines', 'Engine basics (cycles, parts, turbocharger, supporting systems), main engine remote control, safety & alarm system, sensors & instrumentation, oil mist detection & crankcase safety, electronically controlled engines, starting & auxiliaries, dual-fuel & gas engines, emission control, engine troubleshooting (generator engines: see Diesel Generators in Power)', '#92400e', 'dieselbasics meremote mesafety mesensors meomd meelec mestart medf meemis metrouble'],
-    ['guide', '2', 'DP & Steering', 'Dynamic positioning, steering gear, controllable pitch propellers', '#0284c7', 'dpsystem steering cpp'],
+    ['guide', '2', 'DP & Steering', 'Dynamic positioning, all steering types & steering gear, controllable pitch propellers', '#0284c7', 'dpsystem steering cpp'],
     ['guide', 'T', 'Thrusters & Propulsion', 'Thruster overview, tunnel thrusters, azimuth & retractable units, pods & rim drives, Voith-Schneider', '#1e40af', 'thrusterguide thrustertunnel thrusterazimuth thrusterpod thrustervsp'],
     ['guide', '3', 'Navigation Equipment', 'Gyro, magnetic compass & THD, GNSS, speed log, wind, echo sounder, radar, ECDIS, AIS, autopilot, BNWAS, BAM, VDR, master clock, navigation lights, bridge windows, whistle, lightning protection, NAVTEX, VHF & MF/HF, EPIRB, SART & portable VHF', '#1d4ed8', 'gyro magcompass gnss speedlog anemometer echosounder radar ecdis ais autopilot bnwas bam vdr masterclock navlights bridgewin whistle lightning navtex vhfmfhf epirbsart'],
     ['guide', '4', 'ICT & Communications', 'Cyber & OT security, GMDSS & radio, ship security alert (SSAS), onboard networks & satcom', '#9333ea', 'cyber gmdss ssas shipnet'],
@@ -229,7 +229,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.02.48';
+  const VERSION = '2027.02.49';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
