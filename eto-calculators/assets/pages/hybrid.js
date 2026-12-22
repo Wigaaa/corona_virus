@@ -156,7 +156,7 @@
         'Generator start / stop thresholds, battery SOC limits for each mode and load-shedding settings are vessel-specific – they are in the PMS / EMS settings list and the maker’s functional description.',
         'Know what happens on <b>loss of battery</b> (BMS trip, converter trip, string isolation): the PMS should start / connect generators or shed load according to the approved design.',
         'Know what happens on <b>loss of communication</b> between BMS, converter and PMS – the failure mode is defined by the maker and verified in the FMEA / tests.']) +
-      `<p>PMS functions in general (load-dependent start / stop, blackout recovery, load shedding): ${A('pmsguide.html', 'Power Management System')}.</p>` +
+      `<p>PMS functions in general (load-dependent start / stop, blackout recovery, load shedding): ${A('pmsguide.html', 'Power Management System')}. Propulsion drives, motors and power limits: ${A('dieselelectric.html', 'Diesel-Electric Propulsion')}.</p>` +
       H('DP considerations (qualitative)') + L([
         'On DP vessels, using a battery as spinning reserve or as a redundant source must be part of the approved <b>DP redundancy concept and FMEA</b> for the vessel’s DP class notation; requirements differ between class societies and DP notations.',
         'The DP worst-case failure and the battery’s available energy and power must be considered together – e.g. how long the battery can support the load after a failure.',

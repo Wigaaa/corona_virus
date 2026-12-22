@@ -1758,3 +1758,15 @@ Object.assign(window.ETO_QUIZ, {
       "ISO 8861:1998 – paid standard, checked by search only."]
   ]
 });
+Object.assign(window.ETO_QUIZ, {
+  dieselelectric: [
+    ["What turns the propeller in a diesel-electric ship?", ["The diesel engine through a gearbox", "An electric motor fed from the main switchboard", "A steam turbine", "The shaft generator"], 1, "The engines drive generators; electric motors drive the propellers."],
+    ["What total electrical chain efficiency does MAN use for a first estimate?", ["About 50 %", "About 75 %", "About 91 %", "About 99.9 %"], 2, "MAN project guide, chapter B 52 00 0: efficiency of the diesel-electric plant typically 91 %."],
+    ["One of three generators trips at high propulsion load. What should happen first?", ["The drives cut propulsion power at once", "The emergency generator feeds the propulsion", "All ship loads are tripped", "Nothing until the standby set is on line"], 0, "The remaining sets would be overloaded long before a standby set can take load."],
+    ["Why does a 12-pulse drive use a transformer with two secondaries 30 degrees apart?", ["To raise motor speed", "To charge the DC link", "To earth the motor", "To cancel the 5th and 7th harmonic currents"], 3, "MAN: the 30 degree phase shift cancels the dominant 5th and 7th harmonic currents."],
+    ["What does SOLAS II-1/41.5 require where the main source of power is needed for propulsion?", ["One undivided busbar", "A main busbar split into at least two parts", "A DC busbar only", "Two emergency generators"], 1, "II-1/41.5.1.3, added by MSC.57(67), for ships constructed on or after 1 July 1998."],
+    ["Why must the shaft be stopped from turning before work on a permanent-magnet propulsion motor?", ["To save fuel", "To protect the gearbox oil", "The turning motor makes voltage even with the drive off", "To reset the PMS"], 2, "Water flow can turn the propeller, and the magnets then generate voltage at the terminals."],
+    ["A drive has a diode rectifier. Where does the power go in a crash stop?", ["Into a braking resistor", "Back to the main bus", "Into the emergency switchboard", "Into the harmonic filter"], 0, "A diode rectifier cannot return power to the bus, so a braking resistor absorbs it."],
+    ["What must you do before testing a propulsion motor cable with an insulation tester?", ["Raise the bus voltage", "Start the cooling pumps", "Close the bus-tie", "Disconnect the drive"], 3, "The test voltage can destroy the drive’s power semiconductors (common practice)."]
+  ]
+});

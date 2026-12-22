@@ -112,7 +112,7 @@
         ['Generator panel / switchboard', 'Breakers, protection relays, synchroniser, load-sharing unit, metering', 'Connects the set to the bus and protects it'],
         ['PMS', 'PMS controllers / PLCs or integrated genset controllers', 'Plant-level decisions: start / stop, standby, sync, sharing, shedding, blackout recovery'],
         ['IAS / HMI', 'Alarm and monitoring system, operator stations', 'Operator interface, alarms, trends, event log']]) +
-      `<p>Related pages: ${A('plant.html', 'Power Plant &amp; Load Balance')}, ${A('pmssim.html', 'PMS / DP / Blackout Simulator')}, ${A('dieselgen.html', 'Diesel Generators')} (governor, AVR, engine side), ${A('switchboards.html', 'Main &amp; Emergency Switchboards')}, ${A('dpsystem.html', 'Dynamic Positioning – DP')}.</p>` + NOTE
+      `<p>Related pages: ${A('plant.html', 'Power Plant &amp; Load Balance')}, ${A('pmssim.html', 'PMS / DP / Blackout Simulator')}, ${A('dieselgen.html', 'Diesel Generators')} (governor, AVR, engine side), ${A('switchboards.html', 'Main &amp; Emergency Switchboards')}, ${A('dpsystem.html', 'Dynamic Positioning – DP')}, ${A('dieselelectric.html', 'Diesel-Electric Propulsion')}.</p>` + NOTE
     ],
     ['arch', '🏗️', 'Architecture', () =>
       FIG2() + TB(['Component', 'Function', 'Redundancy / notes (typical)'], [
