@@ -115,8 +115,8 @@ return ETO.fig({ id: 'gjam', title: 'Normal, jammed and spoofed GNSS', w: 860, h
         'One wrong position can corrupt ECDIS route monitoring, AIS reports, GMDSS distress positions and VDR records at the same time.',
         'Most faults are not in the receiver but in <b>antennas, coax cables, connectors, splitters, power and serial interfaces</b> – the ETO’s home ground.',
         'GNSS signals are very weak and can be <b>jammed or spoofed</b>; recognising this quickly is a safety skill.',
-        'Serial data uses NMEA 0183 / IEC 61162-1 (and Ethernet IEC 61162-450 on newer bridges) – see ' + A('indcomms.html', 'Industrial Communications') + ' and the ' + A('network.html', 'Network &amp; Serial Calculators') + '.']) +
-      `<p>Related guides: ${A('gyro.html', 'Gyrocompass &amp; Heading Systems')}, ${A('speedlog.html', 'Speed Log')}, ${A('ecdis.html', 'ECDIS')}, ${A('ais.html', 'AIS')}, ${A('radar.html', 'Radar &amp; ARPA')}, ${A('vdr.html', 'VDR / S-VDR')}, ${A('gmdss.html', 'GMDSS &amp; Radio Equipment')}, ${A('dpsystem.html', 'DP System')} and ${A('cyber.html', 'Cyber &amp; OT Security')}.</p>` + NOTE
+        'Serial data uses NMEA 0183 / IEC 61162-1 (and Ethernet IEC 61162-450 on newer bridges) – see ' + A('indcomms.html', 'Industrial Communications') + ' and the ' + A('network.html', 'Networks &amp; Serial Links') + '.']) +
+      `<p>Related guides: ${A('gyro.html', 'Gyrocompass &amp; Heading Systems')}, ${A('speedlog.html', 'Speed Log')}, ${A('ecdis.html', 'ECDIS')}, ${A('ais.html', 'AIS')}, ${A('radar.html', 'Radar &amp; ARPA')}, ${A('vdr.html', 'VDR / S-VDR')}, ${A('gmdss.html', 'GMDSS &amp; Radio Equipment')}, ${A('dpsystem.html', 'Dynamic Positioning – DP')} and ${A('cyber.html', 'Cyber &amp; OT Security')}.</p>` + NOTE
     ],
     ['solas', '📜', 'SOLAS V carriage', () =>
       `<p>SOLAS Chapter V, <b>Regulation 19</b> sets the carriage requirements for shipborne navigational systems and equipment; <b>Regulation 18</b> requires the equipment to be type-approved to performance standards not inferior to those adopted by IMO, and to be maintained.</p>` +
@@ -140,7 +140,7 @@ return ETO.fig({ id: 'gjam', title: 'Normal, jammed and spoofed GNSS', w: 860, h
         ['Fix quality / mode', 'No fix, 2D/3D, autonomous, differential, estimated (dead reckoning) – carried in the NMEA sentences and must be passed on to ECDIS and AIS'],
         ['RAIM / integrity', 'Receiver autonomous integrity monitoring checks the satellite measurements against each other and flags or excludes inconsistent ones'],
         ['Datum', 'Position output should be WGS 84 to match ECDIS / ENC; a wrong local datum setting shifts the position'],
-        ['Time', 'GNSS time (UTC in ZDA / RMC) is often used to synchronise bridge clocks, VDR and GMDSS equipment']]) +
+        ['Time', 'GNSS time (UTC in ZDA / RMC) is often used to synchronise bridge clocks, VDR and GMDSS equipment – see ' + A('masterclock.html', 'Ship’s Master Clock System')]]) +
       H('DGNSS and SBAS in practice') + L([
         'Differential and SBAS modes improve accuracy and add integrity information – but the receiver must be set to use them, and the status (differential / autonomous) shown to the officers.',
         'When corrections are lost the receiver normally falls back to autonomous mode with an indication – not an error in itself, but it must be visible.',
@@ -192,7 +192,7 @@ return ETO.fig({ id: 'gjam', title: 'Normal, jammed and spoofed GNSS', w: 860, h
       `<p>See also ${A('cyber.html', 'Cyber &amp; OT Security')} for network-side threats.</p>` + NOTE
     ],
     ['outputs', '🔌', 'Outputs & sentences', () =>
-      `<p>GNSS receivers send IEC 61162-1 / NMEA 0183 sentences (and IEC 61162-450 Ethernet on newer bridges). Protocol and wiring detail are in ${A('indcomms.html', 'Industrial Communications')}; decode a sentence with the ${A('network.html', 'Network &amp; Serial Calculators')}.</p>` +
+      `<p>GNSS receivers send IEC 61162-1 / NMEA 0183 sentences (and IEC 61162-450 Ethernet on newer bridges). Protocol and wiring detail are in ${A('indcomms.html', 'Industrial Communications')}; decode a sentence with the ${A('network.html', 'Networks &amp; Serial Links')}.</p>` +
       H('Common talker IDs and sentences') + TB(['Item', 'Meaning'], [
         ['GP / GL / GA / GB or BD / GN', 'GPS / GLONASS / Galileo / BeiDou / combined multi-constellation GNSS'],
         ['GGA, GNS, RMC, GLL', 'Position, fix quality, time; GNS for multi-constellation'],
@@ -220,12 +220,12 @@ return ETO.fig({ id: 'gjam', title: 'Normal, jammed and spoofed GNSS', w: 860, h
       L([
         'Know, for each consumer, <b>which</b> receiver it is using now and how it is switched to the second receiver.',
         'Speed: GNSS gives SOG / COG only – not speed through the water; see ' + A('speedlog.html', 'Speed Log') + ' for STW sources.',
-        'Consumer set-up is covered in ' + A('ecdis.html', 'ECDIS') + ', ' + A('ais.html', 'AIS') + ', ' + A('radar.html', 'Radar &amp; ARPA') + ', ' + A('autopilot.html', 'Autopilot') + ', ' + A('vdr.html', 'VDR / S-VDR') + ' and ' + A('gyro.html', 'Gyrocompass &amp; Heading Systems') + '; DP references in the ' + A('dpsystem.html', 'DP System guide') + '.']) +
+        'Consumer set-up is covered in ' + A('ecdis.html', 'ECDIS') + ', ' + A('ais.html', 'AIS') + ', ' + A('radar.html', 'Radar &amp; ARPA') + ', ' + A('autopilot.html', 'Autopilot – Heading &amp; Track Control') + ', ' + A('vdr.html', 'VDR / S-VDR') + ' and ' + A('gyro.html', 'Gyrocompass &amp; Heading Systems') + '; DP references in the ' + A('dpsystem.html', 'Dynamic Positioning – DP') + '.']) +
       H('Power supply and reserve') + L([
         'GNSS receivers are normally fed from the main and emergency switchboard (bridge navigation distribution panel), often with a <b>UPS or 24 V DC battery</b> back-up.',
         'The emergency source must supply the navigational aids required by SOLAS V/19 – for 18 hours on cargo ships (SOLAS II-1 Reg. 43) and 36 hours on passenger ships (SOLAS II-1 Reg. 42).',
         'After a power interruption a receiver needs some time to regain a fix (per maker) – consumers will show “no position” meanwhile.',
-        'Check UPS / battery autonomy and alarms periodically – see ' + A('upsguide.html', 'Battery &amp; UPS guide') + '.',
+        'Check UPS / battery autonomy and alarms periodically – see ' + A('upsguide.html', 'Battery &amp; UPS Systems') + '.',
         'Know which breakers feed each receiver and splitter – label them, and never isolate a position sensor at sea without the OOW’s agreement.']) + NOTE
     ],
     ['eto', '🎓', 'What the ETO should know', () =>
@@ -236,7 +236,7 @@ return ETO.fig({ id: 'gjam', title: 'Normal, jammed and spoofed GNSS', w: 860, h
         'How to read the satellite / SNR page and interpret HDOP, fix mode and differential status.',
         'How to recognise jamming and spoofing, which systems are affected, and how to report it.',
         'Antenna cable routes, connector locations and how to check the antenna supply.',
-        'How to read and check GNSS sentences with a serial listener / laptop (read-only, isolated) and the ' + A('network.html', 'NMEA decoder') + '.',
+        'How to read and check GNSS sentences with a serial listener / laptop (read-only, isolated) and the ' + A('network.html', 'Networks &amp; Serial Links') + ' NMEA decoder' + '.',
         'Power supplies, UPS / battery back-up and emergency supply for each receiver.',
         'That the officers are the users: agree every change, test or isolation with the OOW / Master and record it.']) + NOTE
     ],

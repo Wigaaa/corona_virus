@@ -1670,3 +1670,31 @@ Object.assign(window.ETO_QUIZ, {
       "Correction fixes this occurrence; corrective action fixes it here; preventive action fixes it everywhere."]
   ]
 });
+Object.assign(window.ETO_QUIZ, {
+  masterclock: [
+    ["Where does a ship’s master clock normally take its correct time from?",
+      ["The ship’s gyrocompass", "UTC from the GNSS receiver (e.g. the ZDA or RMC sentence)", "The main engine governor", "The crew’s mobile phones"], 1,
+      "The master clock locks to UTC from GNSS and adds the ship’s zone."],
+    ["The master orders clocks advanced 1 hour. What should be changed on the master clock?",
+      ["The ship’s time zone only", "The UTC time", "Both UTC and the zone", "The GNSS receiver settings"], 0,
+      "UTC never changes – only the zone. UTC users (VDR, ECDIS, GMDSS) must not move."],
+    ["Under MSC.333(90) 5.5.1, what must the VDR use if its external time source is lost?",
+      ["Nothing – it stops recording", "Ship’s time from the master clock", "Its internal clock, with the recording showing which source is in use", "The time of the last alarm"], 2,
+      "MSC.333(90) 5.5.1."],
+    ["All slave clocks in the accommodation on one line have stopped. What is the likely cause?",
+      ["A flat GNSS antenna", "A wrong ship’s time zone", "Every slave clock failed at once", "The line’s fuse or protection tripped – a short or earth fault on that line"], 3,
+      "Slave clocks are in parallel on a line, so one line fault stops every clock on it (typical)."],
+    ["Why do impulse slave clock lines usually change pulse polarity each time (typical)?",
+      ["To save power", "So a stray pulse cannot step the clock twice and clocks stay in step", "To charge the clock battery", "To send the date"], 1,
+      "Alternating polarity keeps the stepping movement in step with the master (typical – check the maker’s manual)."],
+    ["Which equipment normally keeps working in UTC when ship’s time changes?",
+      ["Cabin slave clocks", "Mess room clocks", "VDR, ECDIS and GMDSS radio equipment", "Galley timers"], 2,
+      "These work in UTC (typical), so a ship’s time change does not affect them."],
+    ["After a ship’s time change, what should the ETO or OOW do?",
+      ["Check every area for clocks that did not follow, set them by hand and record the change", "Nothing – the system is automatic", "Restart the VDR", "Change the GNSS antenna"], 0,
+      "Common practice: check every area, set any stuck clock and record the change as the company requires."],
+    ["The master clock loses its time after every power cut. What is the likely cause?",
+      ["The GNSS receiver is set to UTC", "A slave clock line is open", "Too many slave clocks", "The internal back-up / memory battery is flat"], 3,
+      "Replace it as the maker recommends (typical)."]
+  ]
+});
