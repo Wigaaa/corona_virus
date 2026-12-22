@@ -69,23 +69,9 @@
     const an = (u, v) => Math.atan2(u[1] - v[1], u[0] - v[0]); return { b, a: p, shaft: an(p, SH) - an(PA, SH), link: an(p, b) - an(PA, PB) }; };
 
   function build(K) {
-    const { T, poly, box, rbox, rod, tube, label, plate, round, slab, blob, ext, sector } = K;
-    const rr = (cx, cy, w, h, r = 0) => round([[cx - w / 2, cy - h / 2, r], [cx + w / 2, cy - h / 2, r], [cx + w / 2, cy + h / 2, r], [cx - w / 2, cy + h / 2, r]]);
-    const ell = (cx, cy, rx, ry, n = 24) => Array.from({ length: n }, (_, i) => [cx + rx * Math.cos(i / n * 2 * Math.PI), cy + ry * Math.sin(i / n * 2 * Math.PI)]);
-    const shp = (pts, holes = []) => { const s = poly(pts); holes.forEach(q => { const o = new T.Path(); q.forEach(([x, y], i) => i ? o.lineTo(x, y) : o.moveTo(x, y)); o.closePath(); s.holes.push(o); }); return s; };
-    const edge = g => { const q = g.attributes.normal, e = new Float32Array(q.count); for (let i = 0; i < q.count; i++) { const z = Math.abs(q.getZ(i)); e[i] = z > 0.15 && z < 0.97 ? 1 : 0; } g.userData.edge = e; return g; };
-    // round outlines: faces that meet at a small angle are shaded as one curved face
-    const soft = g => { const p = g.attributes.position, q = g.attributes.normal, m = new Map(), key = i => Math.round(p.getX(i) * 4000) + '_' + Math.round(p.getY(i) * 4000) + '_' + Math.round(p.getZ(i) * 4000), o = new Float32Array(q.count * 3), K1 = []; for (let i = 0; i < q.count; i++) { const k = key(i); K1.push(k); (m.get(k) || m.set(k, []).get(k)).push(i); }
-      for (let i = 0; i < q.count; i++) { const x = q.getX(i), y = q.getY(i), z = q.getZ(i); let a = 0, b = 0, c = 0; for (const j of m.get(K1[i])) { const u = q.getX(j), v = q.getY(j), w = q.getZ(j); if (x * u + y * v + z * w > 0.82) { a += u; b += v; c += w; } } const l = Math.hypot(a, b, c) || 1; o[i * 3] = a / l; o[i * 3 + 1] = b / l; o[i * 3 + 2] = c / l; } q.array.set(o); return g; };
-    // sheets and blocks: outline in the front view (x, y) with thickness along z, or in the side view (z, y) with thickness along x
-    const sz = (pts, holes, z, t, b = 0) => { const g = new T.ExtrudeGeometry(shp(pts, holes), { depth: t - 2 * b, bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: 1, curveSegments: 12 }); if (b) edge(g); g.translate(0, 0, z + b); return pts.length > 8 ? soft(g) : g; };
-    const fl = q => q.map(([z, y]) => [-z, y]);
-    const sx = (pts, holes, x, t, b = 0) => { const g = new T.ExtrudeGeometry(shp(fl(pts), (holes || []).map(fl)), { depth: t - 2 * b, bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: 1, curveSegments: 12 }); if (b) edge(g); g.rotateY(Math.PI / 2); g.translate(x + b, 0, 0); return pts.length > 8 ? soft(g) : g; };
-    const hull = (cs, n = 48) => { const o = []; for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI, c = Math.cos(a), s = Math.sin(a); let best = -1e9, p; cs.forEach(([x, y, r]) => { const v = x * c + y * s + r; if (v > best) { best = v; p = [x + r * c, y + r * s]; } }); o.push(p); } return o; };
+    const { T, poly, box, rbox, rod, tube, label, plate, round, slab, blob, ext, sector, rr, ell, soft, sz, sx, hull, screw, nut } = K;
     // mk(x1) makes a piece that reaches to x1: whole, and cut open at CX
     const cutB = (g, mk, x1, c) => { g.add(mk(x1), c, 'f'); const q = mk(CX); q.userData.cutX = CX; g.add(q, c, 'c'); };
-    const screw = (g, ax, x, y, z, r, d = 1, mode, c = ZINC) => { const h = r * 0.9, u = (q, l) => d > 0 ? q : q - l; const P = { x: () => [rod('x', r * 1.5, u(x, r * 0.3), y, z, r * 0.3, 18), rod('x', r, u(x, h), y, z, h, 18), rod('x', r * 0.55, d > 0 ? x + h - 0.001 : x - h - 0.003, y, z, 0.004, 6)], y: () => [rod('y', r * 1.5, x, u(y, r * 0.3), z, r * 0.3, 18), rod('y', r, x, u(y, h), z, h, 18), rod('y', r * 0.55, x, d > 0 ? y + h - 0.001 : y - h - 0.003, z, 0.004, 6)], z: () => [rod('z', r * 1.5, x, y, u(z, r * 0.3), r * 0.3, 18), rod('z', r, x, y, u(z, h), h, 18), rod('z', r * 0.55, x, y, d > 0 ? z + h - 0.001 : z - h - 0.003, 0.004, 6)] }[ax](); g.add(P[0], c, mode); g.add(P[1], c, mode); g.add(P[2], BLACK, mode); };
-    const nut = (g, ax, x, y, z, r, mode) => { const t = r * 0.25, h = r * 0.9; g.add(rod(ax, r * 1.45, x, y, z, t, 20), ZINC, mode); g.add(rod(ax, r, ax === 'x' ? x + t : x, ax === 'y' ? y + t : y, ax === 'z' ? z + t : z, h, 6), ZINC, mode); };
     const rk = (o, s) => { o.position.z += s.rack; }; // everything that is racked out with the breaker
     const G = (k, ex, mv, so) => { const g = K.group(k, ex, false, so); g.mv = mv ? (o, s) => { rk(o, s); mv(o, s); } : rk; return g; };
 
