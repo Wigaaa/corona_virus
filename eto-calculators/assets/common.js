@@ -208,11 +208,11 @@
     ['calc', 'F', 'Testing & Commissioning', 'Field test evaluation', '#0369a1', 'testing'],
     ['calc', 'G', 'Maths & Conversions', 'Unit converters, maths, geometry & tanks, circuit theory, mechanical / thermal', '#db2777', 'unitsmech unitselec mathbasic geometry circuits mechthermal'],
     ['guide', '0', 'Electrical Fundamentals', 'Start here: DC circuits, AC fundamentals, three-phase, power & PF, magnetism & machines, electronics, earthing, protection, glossary, electrical drawings & symbols – the basics before marine systems', '#2563eb', 'dcbasics acbasics threephase pfbasics magbasics elecbasics earthbasics protbasics glossary drawings'],
-    ['guide', '1', 'Power & Electrical', 'PMS, generators, shaft generators, diesel-electric propulsion, MSB & ESB, transformers, harmonics & power quality, motors, HV systems, protection relays, motor starters, batteries & UPS, lighting, marine cables & installation', '#be123c', 'pmsguide dieselgen shaftgen dieselelectric switchboards trafoguide harmguide motorguide hvsystems protrelays starters upsguide lightingguide cableguide'],
+    ['guide', '1', 'Power & Electrical', 'PMS, generators, shaft generators, MSB & ESB, transformers, harmonics & power quality, motors, HV systems, protection relays, motor starters, batteries & UPS, lighting, marine cables & installation', '#be123c', 'pmsguide dieselgen shaftgen switchboards trafoguide harmguide motorguide hvsystems protrelays starters upsguide lightingguide cableguide'],
     ['guide', 'P', 'Automation & Control', 'IAS, PLCs & alarms, unmanned machinery space (UMS), PID & closed-loop control, control valves & positioners, control components & relays, position & proximity sensors, level & flow measurement, tank gauging, industrial communications', '#0f766e', 'iasplc ums pidcontrol ctrlvalves ctrlcomp proxsensors levelflow tankgauge indcomms'],
     ['guide', 'M', 'Diesel Engines', 'Engine basics (cycles, parts, turbocharger, supporting systems), main engine remote control, safety & alarm system, sensors & instrumentation, oil mist detection & crankcase safety, electronically controlled engines, starting & auxiliaries, dual-fuel & gas engines, emission control, engine troubleshooting (generator engines: see Diesel Generators in Power)', '#92400e', 'dieselbasics meremote mesafety mesensors meomd meelec mestart medf meemis metrouble'],
-    ['guide', '2', 'DP & Steering', 'Dynamic positioning, all steering types & steering gear, controllable pitch propellers', '#0284c7', 'dpsystem steering cpp'],
-    ['guide', 'T', 'Thrusters & Propulsion', 'Thruster overview, tunnel thrusters, azimuth & retractable units, pods & rim drives, Voith-Schneider', '#1e40af', 'thrusterguide thrustertunnel thrusterazimuth thrusterpod thrustervsp'],
+    ['guide', 'T', 'Propulsion & Steering', 'Diesel-electric propulsion, controllable pitch propellers, all steering types & steering gear, thruster overview, tunnel, azimuth & retractable thrusters, pods & rim drives, Voith-Schneider (see also: Main Engine Remote Control in Diesel Engines, Shaft Generators in Power, Autopilot in Navigation)', '#1e40af', 'dieselelectric cpp steering thrusterguide thrustertunnel thrusterazimuth thrusterpod thrustervsp'],
+    ['guide', '2', 'Dynamic Positioning', 'DP classes, sensors & position references, thrusters, power & redundancy, FMEA, trials & ASOG', '#0284c7', 'dpsystem'],
     ['guide', '3', 'Navigation Equipment', 'Gyro, magnetic compass & THD, GNSS, speed log, wind, echo sounder, radar, ECDIS, AIS, autopilot, BNWAS, BAM, VDR, master clock, navigation lights, bridge windows, whistle, lightning protection, NAVTEX, VHF & MF/HF, EPIRB, SART & portable VHF', '#1d4ed8', 'gyro magcompass gnss speedlog anemometer echosounder radar ecdis ais autopilot bnwas bam vdr masterclock navlights bridgewin whistle lightning navtex vhfmfhf epirbsart'],
     ['guide', '4', 'ICT & Communications', 'Cyber & OT security, GMDSS & radio, ship security alert (SSAS), onboard networks & satcom', '#9333ea', 'cyber gmdss ssas shipnet'],
     ['guide', '5', 'Jack-up & Offshore Systems', 'Jacking, raw water pumps, jetting, drilling rig electrical, helideck, obstruction & marking lights', '#0e7490', 'jackingguide rawwater jetting drilling helideck offmark'],
@@ -230,7 +230,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.02.51';
+  const VERSION = '2027.02.52';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
