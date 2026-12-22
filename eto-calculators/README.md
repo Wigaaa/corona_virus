@@ -4,7 +4,7 @@
 
 Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any browser on a phone, tablet or laptop, no install. `ETO-Handbook.html` is the single-file build that is uploaded to the site; `index.html` is the multi-page development version.
 
-**182 pages · 29 calculator pages (267 calculators) + 151 guides + 2 3D models · 519 interactive drawings · 148 quizzes / 1191 questions · 180+ standards cited · 326-term glossary** – v2027.02.63
+**182 pages · 29 calculator pages (267 calculators) + 151 guides + 2 3D models · 519 interactive drawings · 148 quizzes / 1191 questions · 180+ standards cited · 326-term glossary** – v2027.02.64
 
 ### 🧮 Calculators
 | Group | Pages |
@@ -52,10 +52,12 @@ Guides in groups 1–7 end with a **📝 Quick quiz** tab (8 questions each, ins
 
 ## 3D model standard
 
-Every 3D model in the handbook has the same realistic look as the brushless alternator. The shared viewer `assets/v3d.js` gives each model the studio light, shadows, floor, arrows, views, single-part view and hide-part function. A new model page has to do the rest:
+Every 3D model in the handbook has the same realistic look; the induction motor (`assets/pages/motor3d.js`) is the reference. The shared viewer `assets/v3d.js` gives each model the studio light, shadows, floor, arrows, views, single-part view and hide-part function. A new model page has to do the rest:
 
-1. **Real materials, no plain colours.** Use the looks of the viewer: `paint`, `cast`, `lam` / `lamf` (steel sheets), `wind` (windings), `bare` (copper, brass), `turned` (machined steel), `zinc` (bolts), `plastic`, `rubber`, `pcb`, `label`.
+1. **Real materials, no plain colours.** Use the looks of the viewer: `paint` (sheet), `castp` (painted casting), `cast`, `grease`, `lam` / `lamf` (steel sheets), `wind` (windings), `bare` (copper, brass), `turned` (machined steel), `zinc` (bolts), `plastic`, `rubber`, `pcb`, `label`.
 2. **Real small parts.** Bolts with washers, cables with lugs and glands, terminals with letters, rating plate, warning sign, earth connection, bevelled edges (`rbox`, or the bevel value of `ext`).
-3. **Nothing invented.** Take the arrangement from a maker’s manual named under Sources. Leave the fields of a rating plate empty. Say on the page that the model is typical and not to scale.
-4. **No photo files.** Surfaces are drawn by code, so a model stays small. Slow devices get fewer pixels and no shadows by themselves.
-5. **Checks.** `node tools/qa3d.js` fails if a model uses plain colours, has no labels or no shadows. One model alone: `node tools/qa3d.js - 0 motor3d`. Then redraw the home page picture with `node tools/poster3d.js`.
+3. **Real shapes.** Castings and pressed sheets have round corners and thickness: use `turn` (outline turned around the shaft), `slab` (box, lid or seat with round corners), `fin` (rib, fin or fan blade, thicker at the root), `round` (outline with round corners) and `blob` (grease, weld).
+4. **Age and cut faces.** Dark corners, dirt and paint worn at the edges come from the viewer by themselves. Faces where a painted or cast part is cut open become red by themselves (mode `'c'`; for a flat cut set `userData.cutZ`). Say on the page that the red is only a sign.
+5. **Nothing invented.** Take the arrangement from a maker’s manual named under Sources. Leave the fields of a rating plate empty. Say on the page that the model is typical and not to scale.
+6. **No photo files.** Surfaces are drawn by code, so a model stays small. Slow devices get fewer pixels, no shadows and no surface age by themselves.
+7. **Checks.** `node tools/qa3d.js` fails if a model uses plain colours, has no labels or no shadows. One model alone: `node tools/qa3d.js - 0 motor3d`. Then redraw the home page picture with `node tools/poster3d.js`.

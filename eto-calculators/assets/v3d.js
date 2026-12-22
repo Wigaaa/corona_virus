@@ -46,10 +46,22 @@
     const mats = {};
     // c = colour number, or a look: { look: 'paint', c: 0x1d4f6e }, or a label made by K.label
     const mat = (k, c, m = 0.05, r = 0.55) => { const l = c.look ? c : { c }, id = [k, l.look || '', l.c, l.id || ''].join(); return mats[id] || (mats[id] = Object.assign(new T.MeshStandardMaterial({ color: l.c, metalness: m, roughness: r }), { userData: { k, l } })); };
+    // marks the small bevel faces of an extruded shape (before it is turned): paint wears off there first
+    const bev = g => { const q = g.attributes.normal, e = new Float32Array(q.count); for (let i = 0; i < q.count; i++) { const z = Math.abs(q.getZ(i)); e[i] = z > 0.15 && z < 0.97 ? 1 : 0; } g.userData.edge = e; return g; }; // (no wear along a cut, see cutSplit)
+    // own geometry from triangles: list of [three points, three normals, edge]
+    const tris = L => { const N = L.length, p = new Float32Array(N * 9), q = new Float32Array(N * 9), e = new Float32Array(N * 3); let v = 0;
+      for (const [[A, B, C], [a, b, c], w] of L) { const ux = B[0] - A[0], uy = B[1] - A[1], uz = B[2] - A[2], vx = C[0] - A[0], vy = C[1] - A[1], vz = C[2] - A[2], x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx; if (x * x + y * y + z * z < 1e-18) continue;
+        const f = x * (a[0] + b[0] + c[0]) + y * (a[1] + b[1] + c[1]) + z * (a[2] + b[2] + c[2]) < 0, P = f ? [A, C, B] : [A, B, C], Q = f ? [a, c, b] : [a, b, c]; for (let i = 0; i < 3; i++, v++) { p.set(P[i], v * 3); q.set(Q[i], v * 3); e[v] = w || 0; } }
+      const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p.subarray(0, v * 3), 3)); g.setAttribute('normal', new T.Float32BufferAttribute(q.subarray(0, v * 3), 3)); g.setAttribute('uv', new T.Float32BufferAttribute(new Float32Array(v * 2), 2)); g.userData.edge = e.slice(0, v); return g; };
+    // a painted or cast part cut open: the faces of the cut (they stand upright on the shaft line) are taken out and become red
+    // userData.cutZ: the cut is a flat face looking to the viewer at this depth (boxes and lids)
+    const cutSplit = g => { const cz = g.userData.cutZ, n = g.index ? g.toNonIndexed() : g, p = n.attributes.position, q = n.attributes.normal, A = [], B = []; for (let i = 0; i < p.count; i += 3) { let c = true; for (let j = i; j < i + 3 && c; j++) { if (cz !== undefined) { c = q.getZ(j) > 0.9 && Math.abs(p.getZ(j) - cz) < 0.002; continue; } const y = p.getY(j), z = p.getZ(j), l = Math.hypot(y, z) || 1; c = Math.abs(q.getX(j)) < 0.02 && Math.abs((q.getY(j) * y + q.getZ(j) * z) / l) < 0.012; } if (cz !== undefined && g.userData.edge && Math.max(p.getZ(i), p.getZ(i + 1), p.getZ(i + 2)) > cz - 0.002) g.userData.edge.fill(0, i, i + 3); (c ? B : A).push(i, i + 1, i + 2); }
+      if (!B.length) return [g]; const pick = I => { const o = new T.BufferGeometry(); [['position', 3], ['normal', 3], ['uv', 2]].forEach(([k, m]) => { const a = n.attributes[k].array, r = new Float32Array(I.length * m); I.forEach((v, i) => { for (let j = 0; j < m; j++) r[i * m + j] = a[v * m + j]; }); o.setAttribute(k, new T.Float32BufferAttribute(r, m)); }); const e = g.userData.edge; if (e) o.userData.edge = Float32Array.from(I, v => e[v]); return o; }; return [A.length && pick(A), pick(B)]; };
+    const CUT = { look: 'cutface', c: 0x8f241e };
     const own = (g, su = 1, sv = 1) => { g.userData.uv = [su, sv]; return g; }; // keep the texture direction of the shape itself (tubes, coils)
     const K = {
       T, groups, leads, mats,
-      ext: (shape, x0, len, seg = 24, b = 0) => { const g = new T.ExtrudeGeometry(shape, { depth: len - 2 * b, bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: 1, curveSegments: seg }); g.rotateY(Math.PI / 2); g.translate(x0 + b, 0, 0); return g; },
+      ext: (shape, x0, len, seg = 24, b = 0) => { const g = new T.ExtrudeGeometry(shape, { depth: len - 2 * b, bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: 1, curveSegments: seg }); if (b) bev(g); g.rotateY(Math.PI / 2); g.translate(x0 + b, 0, 0); return g; },
       // ring sector; angles in degrees, 90 = top, 180 = towards the viewer
       sector: (ri, ro, a0 = 0, a1 = 360) => { const R = Math.PI / 180, s = new T.Shape();
         if (a1 - a0 >= 360) { s.absarc(0, 0, ro, 0, 2 * Math.PI, false); if (ri > 0) { const h = new T.Path(); h.absarc(0, 0, ri, 0, 2 * Math.PI, true); s.holes.push(h); } return s; }
@@ -59,7 +71,24 @@
       lathe: (pts, seg = 40) => { const g = new T.LatheGeometry(pts.map(([x, r]) => new T.Vector2(r, x)), seg); g.rotateZ(-Math.PI / 2); return g; },
       box: (x0, y0, z0, x1, y1, z1) => { const g = new T.BoxGeometry(x1 - x0, y1 - y0, z1 - z0); g.translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); return g; },
       // box with bevelled edges (b) – for housings, covers and electronic parts
-      rbox: (x0, y0, z0, x1, y1, z1, b = 0.012) => { const w = x1 - x0, h = y1 - y0, s = new T.Shape(); s.moveTo(0, 0); s.lineTo(w, 0); s.lineTo(w, h); s.lineTo(0, h); s.closePath(); const g = new T.ExtrudeGeometry(s, { depth: z1 - z0 - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: 1 }); g.translate(x0, y0, z0 + b); return g; },
+      rbox: (x0, y0, z0, x1, y1, z1, b = 0.012) => { const w = x1 - x0, h = y1 - y0, s = new T.Shape(); s.moveTo(0, 0); s.lineTo(w, 0); s.lineTo(w, h); s.lineTo(0, h); s.closePath(); const g = new T.ExtrudeGeometry(s, { depth: z1 - z0 - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: 1 }); bev(g); g.translate(x0, y0, z0 + b); return g; },
+      // outline with rounded corners: a point [x, y, radius] becomes an arc
+      round: (pts, n = 5) => { const o = [], N = pts.length; pts.forEach((p, i) => { const r = p[2]; if (!r) { o.push([p[0], p[1]]); return; } const a = pts[(i + N - 1) % N], b = pts[(i + 1) % N], la = Math.hypot(a[0] - p[0], a[1] - p[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1]), ra = Math.min(r, la * 0.5) / la, rb = Math.min(r, lb * 0.5) / lb, A = [p[0] + (a[0] - p[0]) * ra, p[1] + (a[1] - p[1]) * ra], B = [p[0] + (b[0] - p[0]) * rb, p[1] + (b[1] - p[1]) * rb];
+        for (let j = 0; j <= n; j++) { const t = j / n, u = 1 - t; o.push([u * u * A[0] + 2 * u * t * p[0] + t * t * B[0], u * u * A[1] + 2 * u * t * p[1] + t * t * B[1], r < 0.05 ? i + 1 : 0]); } }); return o; }, // third value: number of a tight corner
+      // casting or pressed sheet: a closed outline [x, r] turned around the shaft from a0 to a1; joints below 45° are shaded round, tight outer corners count as edges
+      turn: (pts, a0 = 0, a1 = 360, seg = 72) => { const R = Math.PI / 180, N = pts.length; let ar = 0; pts.forEach((p, i) => { const q = pts[(i + 1) % N]; ar += p[0] * q[1] - q[0] * p[1]; }); if (ar < 0) pts = pts.slice().reverse(); // counter-clockwise: outside is on the right
+        const nm = pts.map((p, i) => { const q = pts[(i + 1) % N], l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return [(q[1] - p[1]) / l, -(q[0] - p[0]) / l]; }), mix = (a, b) => { if (a[0] * b[0] + a[1] * b[1] < 0.7) return null; const x = a[0] + b[0], y = a[1] + b[1], l = Math.hypot(x, y); return [x / l, y / l]; };
+        const full = a1 - a0 >= 360, k = Math.max(3, Math.round(seg * (a1 - a0) / 360)), L = [], P = (p, a) => [p[0], p[1] * Math.sin(a), -p[1] * Math.cos(a)], D = (n, a) => [n[0], n[1] * Math.sin(a), -n[1] * Math.cos(a)];
+        pts.forEach((p, i) => { const q = pts[(i + 1) % N]; if (Math.hypot(q[0] - p[0], q[1] - p[1]) < 1e-6 || (p[1] < 1e-6 && q[1] < 1e-6)) return; const h = nm[(i + N - 1) % N], f = nm[(i + 1) % N], n0 = mix(nm[i], h) || nm[i], n1 = mix(nm[i], f) || nm[i], w = p[2] && q[2] === p[2] && h[0] * nm[i][1] - h[1] * nm[i][0] >= -1e-6 ? 1 : 0;
+          let A = P(p, a0 * R), B = P(q, a0 * R), Na = D(n0, a0 * R), Nb = D(n1, a0 * R); for (let j = 1; j <= k; j++) { const b = (a0 + (a1 - a0) * j / k) * R, E = P(p, b), C = P(q, b), Ne = D(n0, b), Nc = D(n1, b); L.push([[A, B, C], [Na, Nb, Nc], w], [[A, C, E], [Na, Nc, Ne], w]); A = E; B = C; Na = Ne; Nb = Nc; } });
+        if (!full) { const V2 = pts.map(p => new T.Vector2(p[0], p[1])); T.ShapeUtils.triangulateShape(V2, []).forEach(t => [[a0, -1], [a1, 1]].forEach(([d, s]) => { const a = d * R, n = [0, s * Math.cos(a), s * Math.sin(a)]; L.push([t.map(i => P(pts[i], a)), [n, n, n]]); })); }
+        const g = tris(L); g.userData.round = true; return g; },
+      // slab standing on the XZ plane: outline [x, z], from y0 upwards, with holes – for boxes, lids and seats with round corners
+      slab: (pts, y0, h, b = 0.01, holes = []) => { const s = K.poly(pts.map(([x, z]) => [x, -z])); holes.forEach(q => { const o = new T.Path(); q.forEach(([x, z], i) => i ? o.lineTo(x, -z) : o.moveTo(x, -z)); o.closePath(); s.holes.push(o); }); const g = new T.ExtrudeGeometry(s, { depth: h - 2 * b, bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: 1 }); if (b) bev(g); g.rotateX(-Math.PI / 2); g.translate(0, y0 + b, 0); return g; },
+      // rib, fin or blade: outline [x, r] in the plane of the shaft, t thick; tap(r) makes it thinner towards the tip. Turn it into place with at()
+      fin: (pts, t, b = 0.008, tap) => { const g = bev(new T.ExtrudeGeometry(K.poly(pts), { depth: t - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: 1 })); g.translate(0, 0, b - t / 2); if (tap) { const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) * tap(p.getY(i))); } return g; },
+      // rounded lump: weld, grease, boss
+      blob: (x, y, z, a, b, c, seg = 14) => { const g = new T.SphereGeometry(1, seg, Math.round(seg * 0.7)); g.scale(a, b, c); g.translate(x, y, z); return g; },
       // rod or disc along x, y or z, starting at (x, y, z)
       rod: (ax, r, x, y, z, len, seg = 16, r2) => { const g = new T.CylinderGeometry(r2 === undefined ? r : r2, r, len, seg); g.translate(0, len / 2, 0); if (ax === 'x') g.rotateZ(-Math.PI / 2); if (ax === 'z') g.rotateX(Math.PI / 2); g.translate(x, y, z); return g; },
       tube: (pts, r, n = 14, rs = 6) => { const g = own(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p => new T.Vector3(p[0], p[1], p[2]))), n, r, rs, false), 1, 1); g.userData.ends = [pts[0], pts[pts.length - 1]].map(p => [p, r]); return g; }, // plastic and rubber cables get closed ends by themselves
@@ -75,7 +104,7 @@
       // position on a circle around the shaft (same angle convention as sector)
       pol: (x, r, deg) => { const a = deg * Math.PI / 180; return [x, r * Math.sin(a), -r * Math.cos(a)]; },
       // ex = where the group goes when taken apart, so = where it goes when only this part is shown (parts made of several pieces)
-      group: (k, ex, spin, so) => { const G = { k, ex, spin, so: so || [0, 0, 0], b: {}, add(g, c, m, r, mode) { if (typeof m === 'string') { mode = m; m = undefined; } if (g.userData.ends && /plastic|rubber/.test(c.look)) g.userData.ends.forEach(([p, q]) => { if (q < 0.009) return; const e = new T.SphereGeometry(q * 0.995, 14, 10); e.translate(p[0], p[1], p[2]); G.add(e, c, mode); }); const M = mat(k, c, m, r), id = M.uuid + (mode || 'a'); (G.b[id] || (G.b[id] = { M, mode: mode || 'a', gs: [] })).gs.push(g); return G; } }; groups.push(G); return G; },
+      group: (k, ex, spin, so) => { const G = { k, ex, spin, so: so || [0, 0, 0], b: {}, add(g, c, m, r, mode) { if (typeof m === 'string') { mode = m; m = undefined; } if (mode === 'c' && /^(paint|castp|cast)$/.test(c.look)) { const [A, B] = cutSplit(g); if (B) { G.add(B, CUT, 'c'); if (!A) return G; g = A; } } if (g.userData.ends && /plastic|rubber/.test(c.look)) g.userData.ends.forEach(([p, q]) => { if (q < 0.009) return; const e = new T.SphereGeometry(q * 0.995, 14, 10); e.translate(p[0], p[1], p[2]); G.add(e, c, mode); }); const M = mat(k, c, m, r), id = M.uuid + (mode || 'a'); (G.b[id] || (G.b[id] = { M, mode: mode || 'a', gs: [] })).gs.push(g); return G; } }; groups.push(G); return G; },
       lead: (id, pts, c, o = {}) => { (leads[id] || (leads[id] = [])).push(Object.assign({ pts, c }, o)); }
     };
     return K;
@@ -97,6 +126,9 @@
     const set = (M, o) => { Object.assign(M, o); };
     const LOOKS = {
       paint: M => set(M, { metalness: 0, roughness: 0.4, bumpMap: sized(skin(), 3, 3), bumpScale: 0.0011 }),          // machinery paint
+      castp: M => set(M, { metalness: 0, roughness: 0.5, bumpMap: sized(skin(), 1.7, 1.7), bumpScale: 0.0042 }),       // painted casting: rough skin under the paint
+      cutface: M => set(M, { metalness: 0, roughness: 0.62, bumpMap: sized(turned(), 2, 1), bumpScale: 0.0012 }),       // where a casting is cut open: red, as in makers' section drawings
+      grease: M => set(M, { metalness: 0, roughness: 0.14 }),
       cast: M => set(M, { metalness: 0.65, roughness: 0.52, bumpMap: sized(rough(), 4, 4), bumpScale: 0.0018 }),       // cast aluminium, cast iron
       lam: M => { const t = sized(sheets(), 0.55, 1); set(M, { metalness: 0.6, roughness: 0.47, map: t, bumpMap: t, bumpScale: 0.004 }); }, // laminated core
       lamf: M => { const t = sized(sheets(), 1.15, 1); set(M, { metalness: 0.6, roughness: 0.47, map: t, bumpMap: t, bumpScale: 0.003 }); }, // the same with finer sheets, for small cores
@@ -104,11 +136,48 @@
       bare: M => set(M, { metalness: 0.95, roughness: 0.3 }),                                                            // bare copper, brass
       turned: M => set(M, { metalness: 1, roughness: 0.27, map: sized(turned(), 1.5, 1) }),                              // machined steel
       zinc: M => set(M, { metalness: 0.9, roughness: 0.36, bumpMap: sized(rough(), 5, 5), bumpScale: 0.0006 }),          // plated bolts, eyes
-      plastic: M => set(M, { metalness: 0, roughness: 0.48 }), rubber: M => set(M, { metalness: 0, roughness: 0.78 }),
+      plastic: M => set(M, { metalness: 0, roughness: 0.52 }), rubber: M => set(M, { metalness: 0, roughness: 0.78 }),
       pcb: M => set(M, { metalness: 0.05, roughness: 0.45, map: sized(tracks(), 2.4, 2.4) }),
       label: (M, l) => set(M, { metalness: 0, roughness: 0.5, map: Object.assign(tex(Math.round(l.w * 900), Math.round(l.h * 900), l.draw, false), { colorSpace: T.SRGBColorSpace }) })
     };
-    return { on: M => { const l = M.userData.l; if (l.look) { if (!LOOKS[l.look]) throw new Error('unknown look ' + l.look); LOOKS[l.look](M, l); } }, tex, all };
+    // Age and depth, worked out on the graphics card: dark corners (from a small 3D map of the part itself), dirt that collects there, stains, and paint worn off at the edges.
+    // [dirt, wear] for each look; labels, grease and red cut faces stay clean
+    const AGE = { paint: [0.5, 0.7], castp: [0.62, 1], cast: [0.55, 0], lam: [0.3, 0], lamf: [0.3, 0], wind: [0.35, 0], bare: [0.22, 0], turned: [0.16, 0], zinc: [0.3, 0], plastic: [0.22, 0], rubber: [0.3, 0], pcb: [0.1, 0] };
+    const cloud = lazy(() => { const n = 32, d = new Uint8Array(n * n * n); for (let i = 0; i < d.length; i++) d[i] = rnd() * 255; const t = new T.Data3DTexture(d, n, n, n); t.format = T.RedFormat; t.minFilter = t.magFilter = T.LinearFilter; t.wrapS = t.wrapT = t.wrapR = T.RepeatWrapping; t.unpackAlignment = 1; t.needsUpdate = true; all.push(t); return t; });
+    const blank = lazy(() => { const t = new T.Data3DTexture(new Uint8Array(1), 1, 1, 1); t.format = T.RedFormat; t.unpackAlignment = 1; t.needsUpdate = true; all.push(t); return t; });
+    // the 3D map of a part starts empty and is filled in after the first picture, so that the model appears sooner
+    const depth = () => ({ eV: { value: blank() }, eO: { value: new T.Vector3() }, eS: { value: new T.Vector3(1, 1, 1) }, eC: { value: 0 } });
+    const age = (M, vol) => { const a = AGE[M.userData.l.look] || [0, -1]; // -1 = no dark corners either
+      M.defines = Object.assign(M.defines || {}, { ETO_AGE: 1 });
+      M.customProgramCacheKey = () => 'eto-age'; M.onBeforeCompile = h => { Object.assign(h.uniforms, { eN: { value: cloud() }, eA: { value: a } }, vol);
+        h.vertexShader = '#ifdef ETO_AGE\nattribute float edge; varying vec3 eP, eM; varying float eE;\n#endif\n' + h.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef ETO_AGE\neP = position; eM = normal; eE = edge;\n#endif');
+        h.fragmentShader = `#ifdef ETO_AGE
+uniform highp sampler3D eN; uniform vec2 eA; varying vec3 eP, eM; varying float eE; float eDirt = 0.0, eWear = 0.0, eRg = 0.0;
+uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
+#endif
+` + h.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+#ifdef ETO_AGE
+{ float deep = 0.0, n1 = texture(eN, eP * 0.13).r, n2 = texture(eN, eP * 0.55 + 0.37).r, n3 = texture(eN, eP * 2.3).r;
+  vec3 q = normalize(eM); float d1 = texture(eV, (eP + q * eC * 1.6 - eO) * eS).r, d2 = texture(eV, (eP + q * eC * 3.4 - eO) * eS).r; deep = clamp(smoothstep(0.24, 0.72, d1) * 0.6 + smoothstep(0.10, 0.50, d2) * 0.55, 0.0, 1.0) * step(-0.5, eA.y);
+  eDirt = eA.x * smoothstep(0.50, 0.95, n1 * 0.55 + n2 * 0.30 + deep * 0.55);
+  float grit = n2 * 0.45 + n3 * 0.55, spot = smoothstep(0.50, 0.66, n1); eWear = max(eA.y, 0.0) * max(smoothstep(0.52, 0.66, n1 * 0.62 + grit * 0.38) * smoothstep(0.3, 0.9, eE) * 0.62, smoothstep(0.84, 0.88, grit) * spot * 0.7); // worn in patches, not in dots
+  diffuseColor.rgb *= 1.0 - 0.62 * deep;
+  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.50, 0.43, 0.34) + vec3(0.010, 0.007, 0.004), eDirt);
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.34, 0.33, 0.32) * (1.0 - 0.5 * deep), eWear); eRg = eDirt * 0.22 + (n2 - 0.5) * 0.14 * step(0.01, eA.y); }
+#endif`).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n#ifdef ETO_AGE\nroughnessFactor = clamp(roughnessFactor + eRg - eWear * 0.1, 0.06, 1.0);\n#endif').replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n#ifdef ETO_AGE\nmetalnessFactor = mix(metalnessFactor, 0.75, eWear);\n#endif'); }; };
+    // small 3D map of one part: which cells hold material, softened. Parts that are too small for the grid go without it.
+    const volume = L => { const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; L.forEach(p => { for (let i = 0; i < p.count; i++) for (let k = 0; k < 3; k++) { const v = p.array[i * 3 + k]; if (v < lo[k]) lo[k] = v; if (v > hi[k]) hi[k] = v; } });
+      const dm = lo.map((v, k) => hi[k] - v), c = Math.max(...dm) / 58, mid = dm.slice().sort((x, y) => x - y)[1]; if (mid < c * 9) return null;
+      const o = lo.map(v => v - 4 * c), n = dm.map(v => Math.ceil(v / c) + 8), N = n[0] * n[1] * n[2]; let A = new Uint8Array(N), B = new Uint8Array(N);
+      const q = 1 / c, n0 = n[0], n01 = n[0] * n[1], [ox, oy, oz] = o, put = (x, y, z) => { A[((x - ox) * q | 0) + n0 * ((y - oy) * q | 0) + n01 * ((z - oz) * q | 0)] = 255; };
+      L.forEach(({ array: r, count }) => { for (let i = 0; i < count * 3; i += 9) { let a = i, b = i + 3, d = i + 6; const len = (u, v) => Math.sqrt((r[u] - r[v]) ** 2 + (r[u + 1] - r[v + 1]) ** 2 + (r[u + 2] - r[v + 2]) ** 2); let ab = len(a, b), bd = len(b, d), da = len(d, a);
+        if (bd > ab && bd >= da) { [a, b, d] = [b, d, a]; [ab, bd, da] = [bd, da, ab]; } else if (da > ab) { [a, b, d] = [d, a, b]; [ab, bd, da] = [da, ab, bd]; } // ab is the longest side: walk along it and across it
+        if (ab < c) { put(r[a], r[a + 1], r[a + 2]); put(r[b], r[b + 1], r[b + 2]); put(r[d], r[d + 1], r[d + 2]); continue; }
+        const h = Math.ceil(Math.min(bd, da) * q); for (let j = 0; j <= h; j++) { const t = h ? j / h : 0, w = 1 - t, u = Math.ceil(ab * w * q) || 1; for (let k = 0; k <= u; k++) { const f = k / u * w, g = w - f; put(r[a] * g + r[b] * f + r[d] * t, r[a + 1] * g + r[b + 1] * f + r[d + 1] * t, r[a + 2] * g + r[b + 2] * f + r[d + 2] * t); } } } });
+      const st = [1, n[0], n[0] * n[1]]; for (let w = 0; w < 2; w++) st.forEach(m => { for (let i = m; i < N - m; i++) B[i] = (A[i - m] + 2 * A[i] + A[i + m]) >> 2; [A, B] = [B, A]; });
+      const t = new T.Data3DTexture(A, ...n); t.format = T.RedFormat; t.minFilter = t.magFilter = T.LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true; all.push(t);
+      return { t, o: new T.Vector3(...o), s: new T.Vector3(...n.map(v => 1 / (v * c))), c }; };
+    return { age, depth, volume, on: M => { const l = M.userData.l; if (l.look) { if (!LOOKS[l.look]) throw new Error('unknown look ' + l.look); LOOKS[l.look](M, l); } }, tex, all };
   }
   // round surfaces around the shaft: true round normals instead of flat strips
   function smooth(n) {
@@ -250,11 +319,13 @@
       K.groups.forEach(G => {
         G.o = new T.Group(); G.o.userData.G = G; sc.add(G.o);
         Object.values(G.b).forEach(b => {
-          const gs = b.gs.map(g => { const w = g.userData.uv, n = g.index ? g.toNonIndexed() : g, uv = texAt(n, b.M.userData.l.look, w); Object.keys(n.attributes).forEach(a => { if (a !== 'position' && a !== 'normal') n.deleteAttribute(a); }); if (!w) smooth(n); n.setAttribute('uv', new n.attributes.position.constructor(uv, 2)); return n; });
+          const gs = b.gs.map(g => { const w = g.userData.uv, n = g.index ? g.toNonIndexed() : g, uv = texAt(n, b.M.userData.l.look, w); Object.keys(n.attributes).forEach(a => { if (a !== 'position' && a !== 'normal') n.deleteAttribute(a); }); if (!w) smooth(n); n.setAttribute('uv', new n.attributes.position.constructor(uv, 2)); n.setAttribute('edge', new T.Float32BufferAttribute(g.userData.edge || new Float32Array(n.attributes.position.count), 1)); return n; });
           const m = new T.Mesh(T.mergeGeometries(gs), b.M); m.userData = { k: G.k, mode: b.mode }; m.castShadow = m.receiveShadow = true; G.o.add(m); meshes.push(m); gs.forEach(g => g.dispose());
         }); delete G.b;
       });
       Object.values(K.mats).forEach(LK.on);
+      const by = {}, deep = {}; meshes.forEach(m => m.userData.mode === 'f' && o.soloCut && o.soloCut.includes(m.userData.k) || (by[m.userData.k] || (by[m.userData.k] = [])).push(m.geometry.attributes.position)); Object.values(K.mats).forEach(M => LK.age(M, deep[M.userData.k] || (deep[M.userData.k] = LK.depth())));
+      const todo = Object.keys(by), dig = () => { const k = todo.pop(), w = k && LK.volume(by[k]), u = deep[k]; if (w && u) { u.eV.value = w.t; u.eO.value = w.o; u.eS.value = w.s; u.eC.value = w.c; } return todo.length; };
       // floor: soft dark patch and the machine's own shadow; the shadow light covers the whole machine
       const all = new T.Box3(); sc.updateMatrixWorld(true); meshes.forEach(m => all.expandByObject(m)); const mid = all.getCenter(new T.Vector3()), dim = all.getSize(new T.Vector3()), rad = dim.length() / 2;
       Object.assign(sun.shadow.camera, { left: -rad, right: rad, top: rad, bottom: -rad, near: 0.5, far: 24 }); sun.position.add(mid); sun.target.position.copy(mid); sc.add(sun.target);
@@ -321,8 +392,8 @@
       };
       // slow device: first fewer pixels and a still shadow, then a plain light without shadow and surface relief
       let level = 0, n = 0, sum = 0;
-      const ease = l => { level = l; R.setPixelRatio(l > 1 ? 1 : Math.min(window.devicePixelRatio || 1, 1.25)); if (l > 1) { sun.castShadow = false; soft.forEach(q => sc.remove(q)); sc.environmentIntensity = 0.6; Object.values(K.mats).forEach(m => { m.bumpMap = null; m.needsUpdate = true; }); LK.all.forEach(t => { if (t.anisotropy > 1) { t.anisotropy = 1; t.needsUpdate = true; } }); } v.size(); };
-      const pace = t => { if (!t || level > 1 || window.ETO_3DQ === 'high') { n = sum = 0; return; } n++; sum += t; if (n < 12) return; const a = sum / n; n = sum = 0; if (a > 0.045) ease(a > 0.09 ? 2 : level + 1); };
+      const ease = l => { level = l; R.setPixelRatio(l > 1 ? 1 : Math.min(window.devicePixelRatio || 1, 1.25)); if (l > 1) { sun.castShadow = false; soft.forEach(q => sc.remove(q)); sc.environmentIntensity = 0.6; Object.values(K.mats).forEach(m => { m.bumpMap = null; if (m.defines) { delete m.defines.ETO_AGE; } m.needsUpdate = true; }); LK.all.forEach(t => { if (t.anisotropy > 1) { t.anisotropy = 1; t.needsUpdate = true; } }); } v.size(); };
+      const pace = t => { if (!t || level > 1 || window.ETO_3DQ === 'high') { n = sum = 0; return; } n++; sum += t; if (n < 12 && (n < 4 || sum < 1)) return; /* very slow: do not wait for 12 pictures */ const a = sum / n; n = sum = 0; if (a > 0.045) ease(a > 0.09 ? 2 : level + 1); };
       const frame = now => {
         raf = 0; if (dead) return; if (!st.isConnected) { api.dispose(); if (cur === api) cur = null; return; }
         const real = Math.min(Math.max((now - last) / 1000, 0), 0.3), dt = Math.min(real, 0.05) || 0.016; last = now; let more = false;
@@ -359,9 +430,10 @@
         for (let i = 0; i < 8; i++) { tmp.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).project(cam); x0 = Math.min(x0, tmp.x); x1 = Math.max(x1, tmp.x); y0 = Math.min(y0, tmp.y); y1 = Math.max(y1, tmp.y); }
         q.x = (x0 + x1) / 2; q.y = (y0 + y1) / 2; q.w = (x1 - x0) / 2; q.h = (y1 - y0) / 2; return q; };
       v.std = () => ({ looks: [...new Set(Object.values(K.mats).map(m => m.userData.l.look).filter(Boolean))], plain: Object.values(K.mats).filter(m => !m.userData.l.look).length, shadow: R.shadowMap.enabled && meshes.every(m => m.receiveShadow) }); // for tools/qa3d.js
-      v.stats = () => ({ tris: R.info.render.triangles, calls: R.info.render.calls, level });
-      v.snap = (w, h, type, q) => { R.setPixelRatio(1); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); exE = exT = S.ex ? 1 : 0; place(); v.home(true); v.zoom(1.12); C.update(); R.shadowMap.needsUpdate = true; R.render(sc, cam); const u = cv.toDataURL(type, q); R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); v.size(); return u; };
+      v.stats = () => ({ tris: R.info.render.triangles, calls: R.info.render.calls, level, programs: R.info.programs.length });
+      v.snap = (w, h, type, q, eye) => { R.setPixelRatio(1); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); exE = exT = S.ex ? 1 : 0; place(); while (todo.length) dig(); v.home(true); v.zoom(1.12); if (eye) { C.target.set(...eye.to); cam.position.set(...eye.from); } C.update(); R.shadowMap.needsUpdate = true; R.render(sc, cam); const u = cv.toDataURL(type, q); R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); v.size(); return u; };
       v.touch(); v.size(); vis(); skin(); place(); v.home(true); R.shadowMap.needsUpdate = true; R.render(sc, cam);
+      const later = () => { if (dead || level > 1) return; if (dig()) setTimeout(later, 0); else kick(); }; setTimeout(later, 60);
       return v;
     }
     return api;

@@ -2,7 +2,7 @@
   const { heading: H, stepList: L, table: tbl, pageLink: A, sourceList } = ETO.ui;
   const nb = a => a.map(x => x.replace(/ (MΩ|Nm|°C|kV)/g, '\u00a0$1')), TB = (h, r) => `<div class="v3-tb">${tbl(nb(h), r.map(nb))}</div>`; // value and unit stay on one line
   const WG = '<b>WEG</b>';
-  const NOTE = '<p>The model shows a <b>typical</b> closed, fan-cooled squirrel-cage motor with feet and two ball bearings. It is not a maker’s drawing and not to scale, and some gaps are made larger so you can see them. Points marked <b>WEG</b> come from the general motor manual of WEG and are examples from that maker. Everything else is common practice. The manual and the rating plate of your own motor always govern.</p>';
+  const NOTE = '<p>The model shows a <b>typical</b> closed, fan-cooled squirrel-cage motor with feet and two ball bearings. It is not a maker’s drawing and not to scale, and some gaps are made larger so you can see them. The red faces are not painted on a real motor: they show where the metal parts are cut open. Points marked <b>WEG</b> come from the general motor manual of WEG and are examples from that maker. Everything else is common practice. The manual and the rating plate of your own motor always govern.</p>';
   const SRC = [
     ['WEG – Installation, Operation and Maintenance Manual of Electric Motors, document 50033244 (Revision 43, April 2026): exploded view, insulation resistance, terminals, thermal protection, space heaters, lubrication, drains, tightening torques', 'https://static.weg.net/medias/downloadcenter/ha6/h39/WEG-WMO-safe-area-50033244-manual-pt-en-es.pdf'],
     ['three.js – the free 3D library used to draw the model (MIT licence, © three.js authors)', 'https://threejs.org']];
@@ -47,13 +47,15 @@
   // ---------- the model: X = shaft line, drive end at the left (–X), fan at the right ----------
   // materials (see the standard at the top of v3d.js)
   const look = (l, c) => ({ look: l, c });
-  const PAINT = look('paint', 0x7d8b94), PAINT2 = look('paint', 0x6a7780), FE = look('lam', 0x747d87), FE2 = look('lam', 0x666f79), WIND = look('wind', 0xa3552a), AL = look('cast', 0xc4c9ce), BAR = look('bare', 0xc07a45), BRASS = look('bare', 0xc9a24d),
-    ZINC = look('zinc', 0xc9ced4), SHAFT = look('turned', 0xcdd2d8), BLACK = look('plastic', 0x1b2026), RUBBER = look('rubber', 0x17191c), SHEET = look('paint', 0x5b6770), CORD = look('rubber', 0xd8d0ba);
+  const PAINT = look('castp', 0x75858f), PAINT2 = look('castp', 0x687882), GREASE = look('grease', 0x3f2b0d), FE = look('lam', 0x747d87), FE2 = look('lam', 0x666f79), WIND = look('wind', 0xa3552a), AL = look('cast', 0xc4c9ce), BAR = look('bare', 0xc07a45), BRASS = look('bare', 0xc9a24d),
+    ZINC = look('zinc', 0xc9ced4), SHAFT = look('turned', 0xcdd2d8), BLACK = look('plastic', 0x1b2026), RUBBER = look('rubber', 0x17191c), SHEET = look('paint', 0x5f6e78), WIRE = look('paint', 0x535f68), CORD = look('rubber', 0xd8d0ba);
   const C0 = 210, C1 = 480; // part of the machine that stays in the cut-open view (degrees)
   const sans = (g, px, t, x, y, c = '#111827', al = 'center') => { g.font = `700 ${px}px Arial, Helvetica, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillStyle = c; g.fillText(t, x, y); };
   function build(K) {
-    const { T, sector, ext, poly, cyl, lathe, box, rbox, rod, tube, twist, label, plate, at, pol } = K, R = Math.PI / 180;
+    const { T, sector, ext, poly, lathe, box, rbox, rod, tube, twist, label, plate, at, pol, round, turn, slab, fin, blob } = K, R = Math.PI / 180;
     const both = (g, ri, ro, x, len, c, b = 0) => { g.add(ext(sector(ri, ro), x, len, 60, b), c, 'f'); g.add(ext(sector(ri, ro, C0, C1), x, len, 60, b), c, 'c'); };
+    const cast = (g, pts, c) => { g.add(turn(pts, 0, 360), c, 'f'); g.add(turn(pts, C0, C1), c, 'c'); }; // turned casting, whole and cut open
+    const rr = (x0, z0, x1, z1, r) => round([[x0, z0, r], [x1, z0, r], [x1, z1, r], [x0, z1, r]]); // rectangle with round corners
     const kept = a => { a = ((a - C0) % 360 + 360) % 360; return a < C1 - C0; }, md = a => kept(a) ? 'a' : 'f';
     // hexagon bolt with washer, standing on a surface, along x or y (d = 1 or -1)
     const bolt = (g, ax, x, y, z, r, d = 1, mode) => { const t = r * 0.3, h = r * 1.15; g.add(ax === 'x' ? rod('x', r * 1.45, d > 0 ? x : x - t, y, z, t, 20) : rod('y', r * 1.45, x, d > 0 ? y : y - t, z, t, 20), ZINC, mode); g.add(ax === 'x' ? rod('x', r, d > 0 ? x + t : x - t - h, y, z, h, 6) : rod('y', r, x, d > 0 ? y + t : y - t - h, z, h, 6), ZINC, mode); };
@@ -61,17 +63,18 @@
 
     // 1 frame: cast barrel with cooling fins, feet, seat for the terminal box, lifting eyes, earth cable, rating plate
     const fr = K.group('frame', [-1.75, 3.1, 0]);
-    both(fr, 0.93, 1.0, FL, FR - FL, PAINT);
-    for (let i = 0; i < 40; i++) { const a = -175.5 + i * 9, b = Math.abs(a), m = md(90 + a), seg = b < 25 ? [[FL + 0.02, -0.84], [0.24, FR - 0.02]] : b > 114 && b < 158 ? [[-0.6, 0.55]] : [[FL + 0.02, FR - 0.02]];
-      seg.forEach(([p, q]) => fr.add(at(rbox(p, 0.985, -0.014, q, b < 25 ? 1.1 : 1.15, 0.014, 0.006), a), PAINT, m)); }
-    [-1, 1].forEach(z => [-0.86, 0.8].forEach(x => { const s = poly([[0.42, -0.9], [0.8, -0.62], [0.88, -0.74], [0.92, -1.2], [1.16, -1.22], [1.16, -1.31], [0.5, -1.31], [0.5, -1.2]].map(([p, q]) => [-z * p, q])); fr.add(ext(s, x - 0.2, 0.4, 4, 0.012), PAINT2); bolt(fr, 'y', x, -1.22, z * 1.05, 0.05); }));
-    fr.add(rbox(-0.74, 0.96, -0.36, 0.14, 1.16, 0.36, 0.02), PAINT2);
-    [-1.08, 0.72].forEach(x => { fr.add(rod('y', 0.085, x, 0.97, 0, 0.14, 24), PAINT2); fr.add(rod('y', 0.075, x, 1.11, 0, 0.025, 24), ZINC); const e = new T.TorusGeometry(0.085, 0.026, 14, 36); e.translate(x, 1.22, 0); fr.add(e, ZINC); });
+    cast(fr, round([[FL, 0.934], [FL, 1.045, 0.014], [FL + 0.085, 1.045, 0.03], [FL + 0.1, 1.0, 0.03], [FR - 0.1, 1.0, 0.03], [FR - 0.085, 1.045, 0.03], [FR, 1.045, 0.014], [FR, 0.934]]), PAINT); both(fr, 0.93, 0.934, FL, FR - FL, SHAFT); // machined bore for the core and the shields
+    for (let i = 0; i < 40; i++) { const a = -175.5 + i * 9, b = Math.abs(a), m = md(90 + a), seg = b < 25 ? [[FL + 0.08, -0.84], [0.24, FR - 0.08]] : b > 114 && b < 158 ? [[-0.6, 0.55]] : [[FL + 0.08, FR - 0.08]];
+      seg.forEach(([p, q]) => fr.add(at(fin(round([[p, 0.985], [q, 0.985], [q, b < 25 ? 1.1 : 1.15, 0.06], [p, b < 25 ? 1.1 : 1.15, 0.06]], 3), 0.034, 0.007, r => 1.35 - (r - 0.985) * 4.4), a), PAINT, m)); }
+    [-1, 1].forEach(z => [-0.86, 0.8].forEach(x => { const s = poly(round([[0.42, -0.9], [0.8, -0.62], [0.885, -0.74, 0.05], [0.93, -1.2, 0.05], [1.16, -1.215, 0.03], [1.16, -1.31], [0.5, -1.31], [0.5, -1.2]], 4).map(([p, q]) => [-z * p, q])); fr.add(ext(s, x - 0.2, 0.4, 4, 0.016), PAINT);
+      [-0.17, 0.17].forEach(o => fr.add(ext(poly(round([[0.86, -0.85], [0.9, -1.22], [1.12, -1.22], [1.12, -1.19, 0.02], [0.99, -1.12, 0.06], [0.93, -0.86, 0.02]], 3).map(([p, q]) => [-z * p, q])), x + o - 0.022, 0.044, 3, 0.008), PAINT)); bolt(fr, 'y', x, -1.217, z * 1.05, 0.05); }));
+    fr.add(slab(rr(-0.76, -0.38, 0.16, 0.38, 0.09), 0.94, 0.22, 0.014), PAINT);
+    [-1.08, 0.72].forEach(x => { fr.add(rod('y', 0.105, x, 0.97, 0, 0.14, 28, 0.085), PAINT); fr.add(rod('y', 0.075, x, 1.11, 0, 0.025, 24), ZINC); const e = new T.TorusGeometry(0.085, 0.026, 14, 36); e.translate(x, 1.22, 0); fr.add(e, ZINC); });
     // earth cable from the foot to the ship's structure
     { const x = 0.93, y = -1.22, z = 1.1; bolt(fr, 'y', x, y + 0.012, z, 0.026); fr.add(box(x - 0.028, y, z - 0.03, x + 0.028, y + 0.012, z + 0.12), BAR); fr.add(tube([[x, y + 0.012, z + 0.1], [x + 0.02, y + 0.005, z + 0.17], [x + 0.1, -1.285, z + 0.24], [x + 0.3, -1.285, z + 0.28]], 0.022, 24, 10), look('plastic', 0x2f9e44)); fr.add(tube([[x, y + 0.032, z + 0.1], [x + 0.02, y + 0.025, z + 0.17], [x + 0.097, -1.265, z + 0.245], [x + 0.3, -1.265, z + 0.285]], 0.0095, 24, 6), look('plastic', 0xf2c811)); }
     // rating plate with empty fields: the real values are on your own motor
     const rate = label('rating', 0.7, 0.42, (g, w, h) => { g.fillStyle = '#dfe3e7'; g.fillRect(0, 0, w, h); g.strokeStyle = '#2b333c'; g.lineWidth = 5; g.strokeRect(9, 9, w - 18, h - 18); sans(g, 40, '3~ MOTOR', w / 2, 44); [['V', 'Hz', 'kW'], ['A', 'rpm', 'cos φ'], ['IE', 'IP', 'Ins. cl.'], ['DE brg.', 'NDE brg.', 'Grease']].forEach((r, i) => r.forEach((t, j) => { const x = 26 + j * (w - 40) / 3, y = 106 + i * 68; sans(g, 25, t, x, y, '#1f2937', 'left'); g.lineWidth = 2; g.strokeStyle = '#4b5563'; const o = i === 3 ? 108 : 84; g.strokeRect(x + o, y - 21, (w - 40) / 3 - o - 12, 42); })); });
-    fr.add(rbox(-0.44, -0.24, 0.96, 0.34, 0.26, 1.165, 0.012), PAINT2, 'f'); fr.add(plate(rate, -0.05, 0.01, 1.167), rate, 'f'); [[-0.41, -0.2], [0.31, -0.2], [-0.41, 0.22], [0.31, 0.22]].forEach(([x, y]) => fr.add(rod('z', 0.012, x, y, 1.165, 0.008, 12), ZINC, 'f'));
+    fr.add(rbox(-0.44, -0.24, 0.96, 0.34, 0.26, 1.165, 0.014), PAINT, 'f'); fr.add(plate(rate, -0.05, 0.01, 1.167), rate, 'f'); [[-0.41, -0.2], [0.31, -0.2], [-0.41, 0.22], [0.31, 0.22]].forEach(([x, y]) => fr.add(rod('z', 0.012, x, y, 1.165, 0.008, 12), ZINC, 'f'));
 
     // 2 stator: laminated core with 48 slots, slot bars and wedges, end windings with lacing, six leads
     const sg = K.group('stator', [1.3, 3.0, 0]), N = 48, P = 360 / N, RI = 0.565, RS = 0.735;
@@ -104,16 +107,22 @@
     sh.add(rbox(-2.42, 0.11, -0.045, -1.88, 0.205, 0.045, 0.008), look('turned', 0x8d959e)); sh.add(rod('x', 0.045, -2.502, 0, 0, 0.01, 20), look('plastic', 0x3b424b));
 
     // 5 end shields: rim, disc, ribs, bearing housing with bearing covers, grease nipples
-    const shield = (x, d, ex, hub, so) => { // x = inner face, d = outward direction
-      const g = K.group('shields', ex, false, so), X = (p, l) => d > 0 ? x + p : x - p - l; // p = distance outwards from the inner face
-      both(g, 0.86, 1.03, X(0, 0.12), 0.12, PAINT2, 0.012); both(g, hub, 0.88, X(0.05, 0.05), 0.05, PAINT2); both(g, hub, hub + 0.12, X(-0.06, 0.3), 0.3, PAINT2, 0.01);
-      for (let i = 0; i < 8; i++) { const a = 22.5 + i * 45, q = X(0.095, 0.07), b = rbox(q, hub + 0.1, -0.022, q + 0.07, 0.9, 0.022, 0.008); g.add(at(b, a), PAINT2, md(90 + a)); }
-      for (let i = 0; i < 8; i++) { const a = i * 45 + 10, q = pol(0, 0.955, a); bolt(g, 'x', d > 0 ? x + 0.12 : x - 0.12, q[1], q[2], 0.03, d, md(a)); }
-      // bearing covers inside and outside, held by the same bolts
-      both(g, hub - 0.1, hub + 0.11, X(-0.1, 0.035), 0.035, PAINT2, 0.006); both(g, hub - 0.1, hub + 0.11, X(0.245, 0.035), 0.035, PAINT2, 0.006);
-      for (let i = 0; i < 4; i++) { const a = i * 90 + 40, q = pol(0, hub + 0.06, a); bolt(g, 'x', d > 0 ? x + 0.28 : x - 0.28, q[1], q[2], 0.017, d, md(a)); }
-      // grease pipe up to a nipple that can be reached from outside
-      const e = d > 0 ? x + 0.19 : x - 0.19, z = -0.09; g.add(tube([[e, hub + 0.08, z], [e, 0.7, z], [e, 1.04, z]], 0.017, 12, 10), ZINC); g.add(rod('y', 0.03, e, 1.04, z, 0.03, 6), BRASS); g.add(rod('y', 0.018, e, 1.07, z, 0.05, 14, 0.012), BRASS); g.add(rbox(e - 0.03, 0.94, z - 0.03, e + 0.03, 0.98, z + 0.03, 0.005), ZINC);
+    const shield = (x, d, ex, hub, so) => { // x = inner face, d = outward direction; outlines are [distance outwards, radius]
+      const g = K.group('shields', ex, false, so), w = pts => pts.map(([p, ...q]) => [x + d * p, ...q]), X = (p, l) => d > 0 ? x + p : x - p - l;
+      // domed casting with spigot, rim and bearing housing
+      cast(g, round(w([[-0.05, 0.926, 0.008], [0, 0.926], [0, 1.045, 0.012], [0.1, 1.045, 0.028], [0.105, 0.925, 0.03], [0.075, 0.885, 0.03], [0.135, 0.72, 0.16], [0.205, hub + 0.2, 0.12], [0.215, hub + 0.13, 0.03], [0.245, hub + 0.115, 0.01], [0.245, hub], [-0.06, hub], [-0.06, hub + 0.1, 0.02], [0.125, hub + 0.13, 0.06], [0.075, 0.69, 0.16], [0.02, 0.86, 0.05], [-0.05, 0.87, 0.01]])), PAINT);
+      for (let i = 0; i < 8; i++) { const a = 22.5 + i * 45; g.add(at(fin(round(w([[0.06, 0.92], [0.1, 0.93, 0.02], [0.175, 0.72, 0.1], [0.238, hub + 0.17, 0.05], [0.238, hub + 0.09], [0.19, hub + 0.09], [0.165, hub + 0.2], [0.105, 0.74]]), 3), 0.05, 0.012, r => 1.15 - (r - hub) * 0.5), a), PAINT, md(90 + a)); }
+      for (let i = 0; i < 8; i++) { const a = i * 45 + 10, q = pol(0, 0.985, a); g.add(rod('x', 0.056, X(0.06, 0.05), q[1], q[2], 0.05, 24), PAINT, md(a)); bolt(g, 'x', x + d * 0.11, q[1], q[2], 0.029, d, md(a)); }
+      both(g, hub - 0.002, hub, X(-0.055, 0.295), 0.295, SHAFT); both(g, 0.9255, 0.929, X(-0.042, 0.042), 0.042, SHAFT); // machined seats of bearing and frame
+      // bearing caps inside and outside, held by the same bolts
+      cast(g, round(w([[-0.06, hub + 0.095], [-0.06, hub - 0.1], [-0.1, hub - 0.1, 0.008], [-0.1, hub + 0.06, 0.02], [-0.085, hub + 0.095, 0.01]])), PAINT2); cast(g, round(w([[0.245, hub - 0.1], [0.245, hub + 0.105, 0.006], [0.272, hub + 0.105, 0.014], [0.288, hub + 0.03, 0.02], [0.292, hub - 0.055, 0.02], [0.285, hub - 0.1, 0.008]])), PAINT2);
+      for (let i = 0; i < 4; i++) { const a = i * 90 + 40, q = pol(0, hub + 0.06, a); bolt(g, 'x', x + d * 0.28, q[1], q[2], 0.017, d, md(a)); }
+      // grease pipe up to a nipple that can be reached from outside, with the old grease around it; outlet plug at the bottom of the cap
+      // (at the fan end it comes out through the fan cover)
+      const e = x + d * 0.222, z = -0.09, top = d > 0 ? 1.235 : 1.05, b = hub + 0.25; g.add(tube([[x + d * 0.13, b, z], [e - d * 0.03, b + 0.004, z], [e - d * 0.004, b + 0.03, z], [e, b + 0.09, z], [e, top, z]], 0.017, 26, 12), ZINC); g.add(rod('x', 0.036, X(0.12, 0.06), b, z, 0.06, 20), PAINT); g.add(rod('x', 0.027, X(0.18, 0.018), b + 0.002, z, 0.018, 6), ZINC);
+      g.add(rbox(X(0.09, 0.155), 0.94, z - 0.03, X(0.09, 0.155) + 0.155, 0.985, z + 0.03, 0.006), PAINT); g.add(rod('y', 0.03, e, top, z, 0.03, 6), BRASS); g.add(rod('y', 0.018, e, top + 0.03, z, 0.035, 16, 0.013), BRASS); g.add(blob(e, top + 0.072, z, 0.0135, 0.013, 0.0135, 12), BRASS);
+      g.add(blob(e, top + 0.029, z, 0.034, 0.006, 0.033, 16), GREASE); g.add(blob(e + d * 0.002, top - 0.008, z + 0.004, 0.0195, 0.024, 0.0185, 14), GREASE); g.add(blob(e + d * 0.004, top + 0.078, z + 0.004, 0.0145, 0.0095, 0.0145, 12), GREASE);
+      { const y = -(hub + 0.1), q = x + d * 0.258; g.add(rod('y', 0.026, q, y - 0.03, 0, 0.05, 18), PAINT2); g.add(rod('y', 0.022, q, y - 0.055, 0, 0.03, 6), ZINC); g.add(blob(q + d * 0.006, y - 0.027, 0, 0.03, 0.007, 0.032, 14), GREASE); }
       return g; };
     shield(FL, -1, [-1.62, 0, 0], 0.34, [0.75, 0, 0]); shield(FR, 1, [1.3, 0, 0], 0.3, [-0.65, 0, 0]);
 
@@ -129,24 +138,37 @@
     seal(-1.565 - 0.115, 1, 0.198, [-2.35, 0, 0], [1.4, 0, 0]); seal(1.46 + 0.115, -1, 0.13, [1.95, 0, 0], [-1.45, 0, 0]);
 
     // 8 fan on the shaft end
-    const fg = K.group('fan', [2.35, 0, 0], true), FAN = look('plastic', 0xd07a2a);
-    fg.add(ext(sector(0.13, 0.22), 1.58, 0.16, 40, 0.01), FAN); fg.add(ext(sector(0.13, 0.62), 1.58, 0.025, 60, 0.004), FAN); fg.add(ext(sector(0.128, 0.165), 1.74, 0.02, 40), ZINC);
-    for (let i = 0; i < 10; i++) { const g = rbox(1.585, 0.2, -0.012, 1.78, 0.9, 0.012, 0.005); fg.add(at(g, i * 36), FAN); }
+    const fg = K.group('fan', [2.35, 0, 0], true), FAN = look('plastic', 0xc26f26);
+    // one moulded piece: hub with metal ring, dished plate, blades thick at the root and rounded at the tip, small ribs behind
+    fg.add(turn(round([[1.565, 0.13], [1.565, 0.215, 0.02], [1.6, 0.25, 0.04], [1.7, 0.235, 0.05], [1.795, 0.195, 0.04], [1.795, 0.13]])), FAN); fg.add(turn(round([[1.582, 0.2], [1.562, 0.61, 0.008], [1.572, 0.63, 0.008], [1.592, 0.615, 0.01], [1.606, 0.45, 0.1], [1.615, 0.2]])), FAN);
+    fg.add(turn(round([[1.785, 0.128], [1.785, 0.168], [1.805, 0.168, 0.006], [1.805, 0.128]])), ZINC);
+    for (let i = 0; i < 10; i++) { fg.add(at(fin(round([[1.58, 0.2], [1.572, 0.62, 0.02], [1.6, 0.9, 0.05], [1.81, 0.925, 0.07], [1.815, 0.5, 0.2], [1.77, 0.2]], 5), 0.046, 0.008, r => Math.max(0.42, 1.2 - (r - 0.2) * 1.15)), i * 36), FAN);
+      fg.add(at(fin(round([[1.6, 0.23], [1.585, 0.56], [1.566, 0.55, 0.01], [1.545, 0.3, 0.03], [1.55, 0.21]], 3), 0.022, 0.005), i * 36 + 18), FAN); const q = pol(0, 0.42, i * 36 + 18); fg.add(rod('x', 0.02, 1.6, q[1], q[2], 0.0105, 18), FAN); }
 
-    // 9 fan cover with inlet grille
+    // 9 fan cover: pressed sheet with a round edge, a stiffening bead and a slightly domed wire grille
     const cv = K.group('cover', [3.35, 0, 0]);
-    both(cv, 1.185, 1.2, 1.2, 0.72, SHEET); both(cv, 0.98, 1.2, 1.9, 0.02, SHEET, 0.004); for (let r = 0.2; r < 0.96; r += 0.095) both(cv, r, r + 0.026, 1.905, 0.014, SHEET); both(cv, 0, 0.12, 1.9, 0.02, SHEET);
-    for (let i = 0; i < 12; i++) { const a = i * 30 + 15; cv.add(at(box(1.898, 0.1, -0.009, 1.91, 1.0, 0.009), a), SHEET, md(90 + a)); }
+    cast(cv, round([[1.2, 1.186], [1.2, 1.202, 0.006], [1.31, 1.202], [1.33, 1.216, 0.012], [1.37, 1.216, 0.012], [1.39, 1.202], [1.93, 1.202, 0.19], [1.93, 0.965, 0.03], [1.905, 0.95, 0.008], [1.9, 0.962], [1.914, 0.98, 0.02], [1.914, 1.186, 0.175]], 7), SHEET);
+    const gx = r => 1.918 + 0.05 * (1 - (r / 0.98) ** 2), wire = (r, w) => [0, 1, 2, 3, 4, 5].map(i => [gx(r) + w * Math.cos(i * Math.PI / 3), r + w * Math.sin(i * Math.PI / 3)]);
+    for (let r = 0.2; r < 0.96; r += 0.084) cast(cv, wire(r, 0.0105), WIRE); cast(cv, round([[1.955, 0], [1.955, 0.12, 0.01], [1.968, 0.125, 0.01], [1.982, 0.09, 0.03], [1.984, 0]]), WIRE);
+    for (let i = 0; i < 12; i++) { const a = i * 30 + 15; cv.add(tube([0.1, 0.32, 0.54, 0.76, 0.972].map(r => pol(gx(r) - 0.012, r, a)), 0.0105, 10, 7), WIRE, md(a)); }
+    cv.add(rod('y', 0.04, FR + 0.222, 1.185, -0.09, 0.032, 24, 0.034), RUBBER); // grommet for the grease pipe
     for (let i = 0; i < 4; i++) { const a = 45 + i * 90, b = a - 90, m = md(a); cv.add(at(rbox(1.24, 1.0, -0.04, 1.3, 1.19, 0.04, 0.006), b), SHEET, m); const g = rod('y', 0.03, 1.27, 1.2, 0, 0.03, 6), w = rod('y', 0.044, 1.27, 1.195, 0, 0.01, 20); cv.add(at(g, b), ZINC, m); cv.add(at(w, b), ZINC, m); }
 
     // 10 terminal box with cables and glands; the front and part of the lid are left out in the cut-open view
     const tb = K.group('tbox', [-1.75, 4.1, 0]), BX = [-0.82, 0.22], Y = [1.16, 1.7], F = Y[0] + 0.03, ZW = 0.44;
-    tb.add(rbox(BX[0], Y[0], -ZW, BX[1], F, ZW, 0.006), PAINT); tb.add(rbox(BX[0], Y[0], -ZW, BX[1], Y[1], -ZW + 0.03, 0.006), PAINT); tb.add(rbox(BX[0], Y[0], -ZW, BX[0] + 0.03, Y[1], ZW, 0.006), PAINT); tb.add(rbox(BX[1] - 0.03, Y[0], -ZW, BX[1], Y[1], ZW, 0.006), PAINT); tb.add(rbox(BX[0] + 0.004, Y[0] + 0.004, ZW - 0.03, BX[1] - 0.004, Y[1] - 0.004, ZW + 0.004, 0.006), PAINT, 'f');
-    // gasket and lid
-    [['f', ZW + 0.03], ['c', -0.2]].forEach(([m, z1]) => { tb.add(rbox(BX[0] - 0.01, Y[1], -ZW - 0.01, BX[1] + 0.01, Y[1] + 0.016, Math.min(z1, ZW + 0.01), 0.004), RUBBER, m); tb.add(rbox(BX[0] - 0.03, Y[1] + 0.016, -ZW - 0.03, BX[1] + 0.03, Y[1] + 0.075, z1, 0.016), PAINT2, m); });
-    [BX[0] + 0.07, BX[1] - 0.07].forEach(x => [-ZW + 0.06, ZW - 0.06].forEach(z => bolt(tb, 'y', x, Y[1] + 0.075, z, 0.022, 1, z > 0 ? 'f' : 'a')));
+    // casting with round corners: floor, wall with flange, screw posts; cut open = everything in front of ZC is left out
+    const ZC = 0.385, clip = (pts, z) => { const o = []; pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length], a = p[1] <= z, b = q[1] <= z; if (a) o.push(p); if (a !== b) { const t = (z - p[1]) / (q[1] - p[1]); o.push([p[0] + (q[0] - p[0]) * t, z]); } }); return o; }, zc = (g, z) => { g.userData.cutZ = z; return g; };
+    const ring = (o, i, y, h, c, z, b) => { const q = (k, r) => rr(BX[0] - k, -ZW - k, BX[1] + k, ZW + k, r); tb.add(slab(q(o, 0.09 + o), y, h, b, [q(-i, 0.09 - i)]), c, 'f'); // closed ring; cut open it becomes a U
+      const start = pts => { const c1 = clip(pts, z), k = c1.findIndex((p, j) => p[1] === z && c1[(j + 1) % c1.length][1] === z); return c1.slice(k + 1).concat(c1.slice(0, k + 1)); }, u = start(q(o, 0.09 + o)), v = start(q(-i, 0.09 - i)); tb.add(zc(slab(u.concat(v.slice().reverse()), y, h, b), z), c, 'c'); };
+    const plateY = (k, r, y, h, c, z, b) => { const q = rr(BX[0] - k, -ZW - k, BX[1] + k, ZW + k, r); tb.add(slab(q, y, h, b), c, 'f'); tb.add(zc(slab(clip(q, z), y, h, b), z), c, 'c'); };
+    plateY(0, 0.09, Y[0], 0.03, PAINT, ZC, 0.006); ring(0, 0.034, Y[0] + 0.01, Y[1] - Y[0] - 0.02, PAINT, ZC, 0.006); ring(0.026, 0.034, Y[1] - 0.06, 0.06, PAINT, ZC, 0.012);
+    const post = [BX[0] + 0.065, BX[1] - 0.065].flatMap(x => [-ZW + 0.065, ZW - 0.065].map(z => [x, z]));
+    post.forEach(([x, z]) => tb.add(rod('y', 0.042, x, Y[0] + 0.02, z, Y[1] - Y[0] - 0.03, 20, 0.036), PAINT, z > 0 ? 'f' : 'a'));
+    // gasket and lid with raised middle
+    ring(0.02, 0.03, Y[1], 0.016, RUBBER, -0.2, 0.004); plateY(0.034, 0.12, Y[1] + 0.016, 0.05, PAINT, -0.2, 0.016); plateY(-0.1, 0.07, Y[1] + 0.06, 0.03, PAINT, -0.2, 0.014);
+    post.forEach(([x, z]) => { tb.add(rod('y', 0.046, x, Y[1] + 0.05, z, 0.03, 24, 0.042), PAINT, z > 0 ? 'f' : 'a'); bolt(tb, 'y', x, Y[1] + 0.08, z, 0.02, 1, z > 0 ? 'f' : 'a'); });
     const danger = label('danger', 0.34, 0.3, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.lineJoin = 'round'; g.beginPath(); g.moveTo(w / 2, 28); g.lineTo(w - 24, h - 24); g.lineTo(24, h - 24); g.closePath(); g.fillStyle = '#ffcc00'; g.strokeStyle = '#111'; g.lineWidth = 24; g.stroke(); g.fill(); g.beginPath(); [[0.53, 0.3], [0.4, 0.62], [0.5, 0.62], [0.45, 0.86], [0.61, 0.53], [0.51, 0.53], [0.59, 0.3]].forEach(([x, y], i) => i ? g.lineTo(x * w, y * h) : g.moveTo(x * w, y * h)); g.closePath(); g.fillStyle = '#111'; g.fill(); });
-    tb.add(plate(danger, -0.3, 1.43, ZW + 0.006), danger, 'f');
+    tb.add(plate(danger, -0.3, 1.42, ZW + 0.003), danger, 'f');
     // glands and cables on the non-drive-end side: supply (large), thermistors and heater (small)
     const gland = (y, z, r) => { tb.add(rod('x', r * 1.75, BX[1], y, z, 0.035, 6), BRASS); tb.add(rod('x', r * 1.5, BX[1] + 0.035, y, z, 0.045, 28), BRASS); tb.add(rod('x', r * 1.65, BX[1] + 0.08, y, z, 0.03, 6), BRASS); tb.add(rod('x', r * 1.7, BX[1] - 0.055, y, z, 0.025, 6), BRASS); };
     const GY = 1.42, GZ = 0.24, AZ = -0.24; gland(GY, GZ, 0.062); gland(GY, AZ, 0.032);
@@ -177,7 +199,7 @@
     both(ht, 0.752, 0.768, hx, 0.085, TAPE, 0.003); [0.018, 0.058].forEach(o => both(ht, 0.767, 0.771, hx + o, 0.008, look('rubber', 0xe08a55))); [84, 96].forEach((a, i) => ht.add(tube([pol(hx + 0.04, 0.765, a), pol(hx + 0.06, 0.82, a + (i ? 3 : -3)), pol(hx + 0.03, 0.92, a + (i ? 3 : -3))], 0.012, 14, 8), look('plastic', 0xe5e7eb))); ht.add(rbox(hx - 0.005, 0.75, -0.13, hx + 0.09, 0.79, 0.13, 0.008), TAPE);
 
     // 14 drain plugs at the lowest point of both ends
-    const plug = (x, ex, so) => { const g = K.group('drain', ex, false, so); g.add(rod('y', 0.034, x, -1.0, 0, 0.09, 20), look('plastic', 0x8a1c1c)); g.add(rod('y', 0.055, x, -1.03, 0, 0.03, 24), look('plastic', 0x8a1c1c)); g.add(rod('y', 0.04, x, -1.075, 0, 0.045, 6), look('plastic', 0xa32424)); for (let i = 0; i < 3; i++) { const t = new T.TorusGeometry(0.034, 0.005, 6, 24); t.rotateX(Math.PI / 2); t.translate(x, -0.985 + i * 0.022, 0); g.add(t, look('plastic', 0x8a1c1c)); } };
+    const plug = (x, ex, so) => { const g = K.group('drain', ex, false, so); g.add(rod('y', 0.034, x, -1.024, 0, 0.09, 20), look('plastic', 0x8a1c1c)); g.add(rod('y', 0.055, x, -1.054, 0, 0.03, 24), look('plastic', 0x8a1c1c)); g.add(rod('y', 0.04, x, -1.099, 0, 0.045, 6), look('plastic', 0xa32424)); for (let i = 0; i < 3; i++) { const t = new T.TorusGeometry(0.034, 0.005, 6, 24); t.rotateX(Math.PI / 2); t.translate(x, -1.009 + i * 0.022, 0); g.add(t, look('plastic', 0x8a1c1c)); } };
     plug(FL - 0.06, [-1.62, -0.35, 0], [1.2, 0, 0]); plug(FR + 0.06, [1.3, -0.35, 0], [-1.1, 0, 0]);
 
     // ---- moving signs: supply (green), magnetic field (red / blue poles), cage current, protection, air ----
