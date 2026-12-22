@@ -1830,3 +1830,15 @@ Object.assign(window.ETO_QUIZ, {
     ["Three UPSs were all fed from the emergency switchboard. What did the real event show?", ["Three UPSs are always redundant", "The batteries were too large", "The UPSs were not needed", "One bad supply upset all three and all thrusters dropped out"], 3, "Trace the input of each UPS. Three with one supply are one."]
   ]
 });
+Object.assign(window.ETO_QUIZ, {
+  dprefs: [
+    ["What must be proved before work on a transducer hull unit?", ["That the sonar is loud enough", "That the gate valve is closed and tight", "That the vessel is at full speed", "That the transponder is new"], 1, "It sits behind a hole in the ship's bottom. Flooding comes first."],
+    ["Why does a taut wire that touches the hull fool the DP?", ["It makes noise", "It shows a large jump", "It looks perfectly steady, so it may be trusted most", "It empties the battery"], 2, "The gimbal no longer moves. MTS calls this a perfect reference."],
+    ["Which targets does MTS recommend for laser systems?", ["Prisms", "White paint", "Lamps", "Reflective jackets"], 0, "Prisms are brighter, so weak false reflections can be filtered out."],
+    ["What is the normal limit for the taut wire angle in the MTS guidance?", ["45 degrees", "60 degrees", "30 degrees", "10 degrees"], 3, "Keep it as near to vertical as possible. A larger angle makes the weight drag."],
+    ["Acoustic signals drop out whenever the thrusters work hard. What is most likely?", ["A broken gyro", "Air bubbles and noise under the hull", "A wrong chart", "Low sun"], 1, "Compare with thruster direction and load before opening equipment."],
+    ["A transponder comes up from the seabed and its housing is getting warm. What do you do?", ["Open it quickly", "Put it in the battery locker", "Keep people away, call the bridge and follow the maker's lithium procedure", "Charge it"], 2, "Water in a lithium battery can cause gas, pressure and an explosion."],
+    ["Why does a microwave reference know which target it sees?", ["Each transponder answers with its own code", "It uses a camera", "It measures the water depth", "The DPO points it by hand"], 0, "The code also separates the transponder from sea and steel echoes."],
+    ["The vessel turns 90 degrees and one reference draws a circle while the others stay. What is wrong?", ["The weather", "The UPS", "The transponder battery", "The offset of that reference"], 3, "A wrong offset shows when the heading changes."]
+  ]
+});

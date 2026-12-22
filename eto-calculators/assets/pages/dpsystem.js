@@ -8,7 +8,7 @@
     ['IMCA DPE 04/18 – Position reference systems, a timely reminder (which IMO guideline applies to which vessel)', 'https://www.imca-int.com/resources/dp/dp-incidents/position-reference-systems-a-timely-reminder/'],
     ['IMCA DPE 03/23 – Important PRS considerations when operating close to an asset that is not rigidly fixed to the seabed (follow-target mode)', 'https://www.imca-int.com/resources/dp/dp-incidents/important-prs-considerations-when-operating-close-to-an-asset-that-is-not-rigidly-fixed-to-the-seabed/'],
     ['IMCA – DP event bulletins (free to read)', 'https://www.imca-int.com/resources/dp/dp-incidents/']];
-  const MORE = `<p>The DP guides: ${A('dpcontrol.html', 'DP Control System, Networks &amp; UPS')}, ${A('dpsensors.html', 'DP Sensors &amp; Position Reference Systems')}, ${A('dppower.html', 'DP Power, Thrusters &amp; Redundancy')}, ${A('dpfmea.html', 'DP FMEA, Trials &amp; ASOG')}, ${A('dpdrills.html', 'DP Emergencies &amp; Drills')}.</p>`;
+  const MORE = `<p>The DP guides: ${A('dpcontrol.html', 'DP Control System, Networks &amp; UPS')}, ${A('dpsensors.html', 'DP Sensors &amp; Position Reference Systems')}, ${A('dprefs.html', 'DP Reference Equipment')}, ${A('dppower.html', 'DP Power, Thrusters &amp; Redundancy')}, ${A('dpfmea.html', 'DP FMEA, Trials &amp; ASOG')}, ${A('dpdrills.html', 'DP Emergencies &amp; Drills')}.</p>`;
 
   const NF1 = () => { const D = ETO.D; return ETO.fig({ id: 'dov', title: 'DP control loop – measure, calculate, act (typical)', w: 860, h: 350, minw: 680,
   svg: D.box(250, 10, 160, 40, 'Set-point', 'DPO console', 'sp') + D.pa('330,50 330,74') +
@@ -191,7 +191,7 @@ return ETO.fig({ id: 'dar', title: 'DP architecture – everything split into re
   ];
   ETO.page({
     title: 'Dynamic Positioning – DP (Guide)', icon: '🛰️', accent: '#0369a1',
-    subtitle: 'The starting point for DP: how it works, classes, system architecture, operating modes, what the ETO should know, maintenance, troubleshooting, drift-off and drive-off, and lessons. Five more guides cover the control system, sensors, power, FMEA and emergencies.',
+    subtitle: 'The starting point for DP: how it works, classes, system architecture, operating modes, what the ETO should know, maintenance, troubleshooting, drift-off and drive-off, and lessons. Six more guides cover the control system, sensors, reference equipment, power, FMEA and emergencies.',
     refs: ['IMO MSC/Circ.645', 'MSC.1/Circ.1580', 'Türk Loydu Ch. 22 (DP)', 'OCIMF / IMCA / MTS JDP01', 'IMCA DP event bulletins'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

@@ -145,7 +145,7 @@ return ETO.fig({ id: 'dpr', title: 'Position references – absolute and relativ
         ['Taut wire', 'A weight on the seabed. Wire length and angle give the position', 'Water depth, angle limits, weight dragging, strong current', 'Wire condition, constant-tension winch, angle sensors, limit switches'],
         ['Laser', 'Range and bearing to reflectors on a structure', 'Fog, rain, low sun, dirty or wrong reflectors', 'Clean lens, firm mounting, scanner bearings, reflector condition'],
         ['Microwave (radar type)', 'Range and bearing to transponders on a structure', 'Line of sight, interference, transponder battery', 'Transponder supply and charge, antenna face clean, right transponder ID'],
-        ['Inertial aiding (INS)', 'Bridges short drop-outs of another reference', 'Drifts without updates. It does not replace a reference', 'Alignment, aiding inputs, supply']]) + NF4() +
+        ['Inertial aiding (INS)', 'Bridges short drop-outs of another reference', 'Drifts without updates. It does not replace a reference', 'Alignment, aiding inputs, supply']]) + `<p>The equipment itself, with hoist, gate valve, transponder batteries, taut wire winch and targets: ${A('dprefs.html', 'DP Reference Equipment')}.</p>` + NF4() +
       H('How the DP uses them') + L([
         'It calculates a <b>variance</b> (how noisy each signal is) and gives the steadiest reference the most weight (IMCA).',
         'It tests each reference and warns or rejects when one jumps, drifts, freezes or disagrees with the median.',
