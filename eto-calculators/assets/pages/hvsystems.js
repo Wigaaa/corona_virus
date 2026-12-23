@@ -66,7 +66,7 @@
       `<p>🧊 See an HV / LV transformer in 3D, cut open: ${A('trafo3d.html', 'Transformer 3D Model')}.</p><p>General isolation, LOTO, PPE and HV safety basics are on the ${A('safety.html', 'Electrical Safety &amp; Isolation')} page; insulation measurement and earthing principles on ${A('insulation.html', 'Earthing &amp; Insulation')}. This page focuses on HV equipment, HV switching and HV testing.</p>` + NOTE
     ],
     ['switchgear', '🗄️', 'HV switchgear & interlocks', () =>
-      `<p>Shipboard HV switchboards are normally <b>metal-enclosed switchgear</b> to IEC 62271-200 (AC metal-enclosed switchgear and controlgear for rated voltages above 1 kV up to and including 52 kV), with circuit-breakers to IEC 62271-100 and earthing switches to IEC 62271-102.</p>` +
+      `<p>Shipboard HV switchboards are normally <b>metal-enclosed switchgear</b> to IEC 62271-200 (AC metal-enclosed switchgear and controlgear for rated voltages above 1 kV up to and including 52 kV), with circuit-breakers to IEC 62271-100 and earthing switches to IEC 62271-102.</p><p>🧊 See a vacuum breaker in 3D, pole cut open, closing, tripping and racked in: ${A('vcb3d.html', 'HV Vacuum Breaker 3D Model')}.</p>` +
       H('Main components') + TB(['Component', 'Function / what to know'], [
         ['Vacuum circuit-breaker (VCB)', 'Makes, carries and breaks normal and short-circuit currents; contacts in sealed vacuum interrupters; spring-charged stored-energy mechanism; closed and tripped by coils or manually'],
         ['Vacuum contactor', 'For frequent switching of motors and transformers; not designed to break full short-circuit current – usually backed up by HV fuses; held closed electrically or mechanically latched (maker)'],
