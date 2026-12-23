@@ -56,7 +56,7 @@
       ['Winding temperature rises', 'High load, less cooling through the casing', 'Load and sea water temperature. ABB rates the thruster for sea water up to 32 °C.'],
       ['Bearing temperature or vibration rises', 'Worn bearing, damaged propeller', 'Trend, speed and load at that moment. Inform the maker early.'],
       ['Leakage alarm or air pressure low', 'Worn shaft seal, air leak, no air from the ship', 'Air supply and filters first. Then follow the maker’s steps for a leak.']]) +
-    `<p>More on brushes, bearings, seals and intervals: ${POD3}. More on steering faults and feedback: ${AZI}.</p>` + SHORT]);
+    `<p>More on brushes, bearings, seals and intervals: ${POD3}. More on steering faults and feedback: ${AZI}. A thruster with gears and a clutch: ${A('zdrive3d.html', 'Z-Drive Thruster 3D Model')}.</p>` + SHORT]);
   S.push(['sources', '🔗', 'Sources', () => sourceList(SRC) + SHORT]);
 
   // ---------- the model: 1 unit = 1 m. X = shaft line, propeller ahead at +X; Y = up, 0 = shaft line; +Z = starboard; the steering axis stands at X = 0, Z = 0 ----------

@@ -13,6 +13,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Air Circuit Breaker | Siemens 3WL1 | `acb3d.html` |
 | Contactor | Siemens SIRIUS 3RT1054, size S6 | `contactor3d.html` |
 | Azimuth Thruster with slip ring unit | ABB Azipod CO1250 | `azimuth3d.html` |
+| Z-drive (geared) azimuth thruster | Wärtsilä WST-14 | `zdrive3d.html` |
 | Fuel Oil Purifier | Alfa Laval MAB 103B-24 | `purifier3d.html` |
 | Starting Air Compressor | Sauer WP33L | `compressor3d.html` |
 | Centrifugal Pump | DESMI NSL125-265 Compact Spacer | `pump3d.html` |

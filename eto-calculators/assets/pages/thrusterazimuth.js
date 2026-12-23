@@ -121,7 +121,7 @@ return ETO.fig({ id: 'trt', title: 'Retractable azimuth – trunk, hoist cylinde
         ['Azimuth hunting', 'Feedback noise (slip ring, encoder), drive tuning, mechanical backlash', 'Trend command vs feedback; inspect slip ring and encoder coupling'],
         ['Slow or no steering', 'Steering motor or VFD fault, hydraulic pressure low, brake applied, overload', 'Check each motor and drive, brake status, steering pressure'],
         ['Follow-up error alarm', 'One steering motor lost, high friction, feedback fault', 'Check motor currents, bearing lubrication, feedback signal'],
-        ['Steering motor overload trips', 'Slewing bearing friction, damaged pinion, obstruction', 'Compare motor currents, inspect lubrication and gear ring']]) + `<p>🧊 See steering motors, pinions, gear ring and slip rings turn in 3D (podded electric type): ${A('azimuth3d.html', 'Azimuth Thruster 3D Model')}.</p>` + NOTE
+        ['Steering motor overload trips', 'Slewing bearing friction, damaged pinion, obstruction', 'Compare motor currents, inspect lubrication and gear ring']]) + `<p>🧊 See steering motors, pinions, gear ring and slip rings turn in 3D (podded electric type): ${A('azimuth3d.html', 'Azimuth Thruster 3D Model')}. Clutch, bevel gears and seals of a geared one: ${A('zdrive3d.html', 'Z-Drive Thruster 3D Model')}.</p>` + NOTE
     ],
     ['pitch', '⚙️', 'CP pitch system', () =>
       L([
