@@ -130,6 +130,140 @@
         sr: ['Scavenge air receiver', 'Feeds the scavenge ports of all cylinders.'],
         ab: ['Auxiliary blower', 'Electrically driven; starts before the engine starts and whenever scavenge air pressure is too low, e.g. at low load when the turbocharger cannot supply enough air (MAN). Its starter panel and auto-start are ETO work.'] } }); };
 
+  // ---------- Figure 5: how cylinders are numbered (seen from above) ----------
+  const F5 = () => { const D = ETO.D, CW = 44;
+    const SOFT = 'color-mix(in srgb,var(--accent) 14%,var(--card))';
+    const cyl = (x, y, n) => `<circle cx="${x}" cy="${y}" r="18" fill="${SOFT}" stroke="var(--ink-2)" stroke-width="2"/>` + D.t(x, y + 5, n, 'lb');
+    const eng = (y, h, fly) => `<rect x="150" y="${y}" width="290" height="${h}" rx="8" fill="var(--card)" stroke="var(--ink-2)" stroke-width="2.2"/>` + D.hs('fw', `<rect class="hit" x="436" y="${y + h / 2 - 34}" width="70" height="68"/><line x1="440" y1="${y + h / 2}" x2="504" y2="${y + h / 2}" stroke="var(--ink-2)" stroke-width="7"/><rect x="452" y="${y + h / 2 - 30}" width="14" height="60" rx="2" fill="var(--card)" stroke="var(--ink-2)" stroke-width="2.2"/>`);
+    const row = (y, f) => [0, 1, 2, 3, 4, 5].map(i => cyl(175 + i * 48, y, f(i))).join('');
+    const eye = (y) => D.hs('ey', `<rect class="hit" x="520" y="${y - 20}" width="60" height="40"/><path d="M528 ${y}q18 -18 36 0q-18 18 -36 0z" fill="var(--card)" stroke="var(--ink-2)" stroke-width="2"/><circle cx="546" cy="${y}" r="5" fill="var(--ink-2)"/>`);
+    const s = D.t(20, 24, 'A · In-line, counted from the FRONT end', 'zn', 'start') + D.t(20, 42, 'example: L23/30H generator engine', 'bs', 'start') +
+      D.hs('a', eng(56, 60) + row(86, i => i + 1)) + D.t(140, 82, 'front end', 'bs', 'end') + D.t(140, 98, '(turbocharger)', 'bs', 'end') + D.t(459, 134, 'flywheel', 'bs') +
+      D.t(20, 176, 'B · In-line, counted from the COUPLING side', 'zn', 'start') + D.t(20, 194, 'example: L48/60CR', 'bs', 'start') +
+      D.hs('b', eng(208, 60) + row(238, i => 6 - i)) + D.t(140, 242, 'free end', 'bs', 'end') + D.t(459, 286, 'coupling side', 'bs') +
+      D.t(20, 328, 'C · V engine, counted from the COUPLING side', 'zn', 'start') + D.t(20, 346, 'example: 12V48/60CR', 'bs', 'start') +
+      D.hs('c', eng(360, 118) + row(389, i => 'B' + (6 - i)) + row(449, i => 'A' + (6 - i))) + `<line x1="156" y1="419" x2="434" y2="419" stroke="var(--ink-2)" stroke-width="1.5" stroke-dasharray="6 5"/>` +
+      D.t(140, 394, 'right bank = B', 'bs', 'end') + D.t(140, 454, 'left bank = A', 'bs', 'end') + eye(419) + D.t(546, 454, 'you look', 'bs') + D.t(546, 469, 'this way ←', 'bs') +
+      D.t(300, 510, 'All three engines are seen from above, flywheel on the right.', 'bs');
+    return ETO.fig({ id: 'dbn', title: 'How cylinders are numbered – the same maker counts from different ends', w: 600, h: 524, minw: 460, svg: s,
+      keys: {
+        a: ['In-line, from the front end', 'On the L23/30H and the other small generator engines of this maker, cylinder 1 is at the front end and the last cylinder is next to the flywheel (Everllence, “Designation of cylinders”).'],
+        b: ['In-line, from the coupling side', 'On the 48/60CR the cylinders are numbered in sequence from the coupling side: 1, 2, 3 and so on (Everllence).'],
+        c: ['V engine', 'Two banks on one crankshaft. On the V48/60CR, when you look at the coupling side, the left bank is A and the right bank is B. The cylinders are A1, A2, A3 … and B1, B2, B3 …, counted from the coupling side (Everllence).'],
+        fw: ['Flywheel / coupling side', 'The output side of the engine. The alternator, gearbox or propeller shaft is connected here.'],
+        ey: ['Where you stand', 'Left and right bank are only correct when you stand at the coupling side and look at the engine. From the other end they change places.'] } }); };
+
+  // ---------- Figure 6: trunk piston next to crosshead ----------
+  const F6 = () => { const D = ETO.D, SOFT = 'color-mix(in srgb,var(--accent) 20%,var(--card))', LN = 'stroke="var(--ink-2)"';
+    // one crank mechanism: centre cx, crank centre cy, radius r, rod length Lr, crank angle th from the top; returns pin and crank pin
+    const geo = (cx, cy, r, Lr, th) => { const a = th * Math.PI / 180, px = cx + r * Math.sin(a), py = cy - r * Math.cos(a); return [px, py, py - Math.sqrt(Lr * Lr - (px - cx) ** 2)].map(v => +v.toFixed(1)); };
+    const crank = (cx, cy, r, px, py) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" ${LN} stroke-width="1.6" stroke-dasharray="5 4"/><line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" ${LN} stroke-width="12" stroke-linecap="round"/>` + D.dot(cx, cy);
+    const rod = (cx, pin, px, py) => `<line x1="${cx}" y1="${pin}" x2="${px}" y2="${py}" ${LN} stroke-width="7" stroke-linecap="round"/><circle cx="${px}" cy="${py}" r="8" fill="var(--card)" ${LN} stroke-width="2.4"/>`;
+    const push = (x, y) => `<path d="M${x} ${y}H${x - 34}" stroke="#dc2626" stroke-width="4"/><path d="M${x - 46} ${y}l14 -8v16z" fill="#dc2626"/>`;
+    const A = 150, [ax, ay, ap] = geo(A, 470, 46, 190, 70), B = 430, [bx, by, bp] = geo(B, 470, 52, 130, 70);
+    const s = D.t(A, 20, 'TRUNK PISTON', 'zn') + D.t(A, 38, 'four-stroke', 'bs') + D.t(B, 20, 'CROSSHEAD', 'zn') + D.t(B, 38, 'two-stroke, low speed', 'bs') +
+      // left
+      D.hs('l1', `<path d="M102 60V356M198 60V356M102 60H198" ${LN} stroke-width="3.5" fill="none"/>`) + D.hs('cr', crank(A, 470, 46, ax, ay)) + D.hs('r1', rod(A, ap, ax, ay)) +
+      D.hs('p1', `<path d="M106 ${ap - 62}H194V${ap + 26}H176V${ap - 26}H124V${ap + 26}H106Z" fill="${SOFT}" ${LN} stroke-width="2.2"/>`) + D.hs('g1', `<circle cx="${A}" cy="${ap}" r="9" fill="var(--card)" ${LN} stroke-width="2.6"/>`) +
+      `<path d="M150 ${ap - 26}V${ap - 9}" ${LN} stroke-width="8"/>` +
+      D.hs('s1', `<rect class="hit" x="40" y="${ap - 16}" width="66" height="32"/>${push(98, ap)}`) + D.t(94, ap - 14, 'side force', 'bs', 'end') + D.t(94, ap + 24, 'on the liner', 'bs', 'end') +
+      D.t(206, ap + 5, 'gudgeon pin', 'bs', 'start') + `<line x1="${A + 9}" y1="${ap}" x2="202" y2="${ap}" stroke="var(--ink-2)" stroke-width="1.2"/>` + D.dot(A + 9, ap) + D.t(206, 356, 'liner', 'bs', 'start') + D.t(A, 540, 'open to the crankcase', 'bs') +
+      // right
+      D.hs('l2', `<path d="M386 60V214M474 60V214M386 60H474" ${LN} stroke-width="3.5" fill="none"/>`) + D.hs('p2', `<rect x="390" y="${bp - 212}" width="80" height="34" rx="3" fill="${SOFT}" ${LN} stroke-width="2.2"/><line x1="${B}" y1="${bp - 178}" x2="${B}" y2="${bp - 14}" ${LN} stroke-width="8"/>`) +
+      D.hs('sb', `<path d="M366 250H416M444 250H494" ${LN} stroke-width="4"/><rect x="414" y="238" width="9" height="24" fill="${FUEL}"/><rect x="437" y="238" width="9" height="24" fill="${FUEL}"/>`) + D.t(500, 254, 'stuffing box', 'bs', 'start') +
+      D.hs('gd', `<path d="M394 278V396M466 278V396" ${LN} stroke-width="5"/>`) + D.t(474, 392, 'guides', 'bs', 'start') +
+      D.hs('cr', crank(B, 470, 52, bx, by)) + D.hs('r2', rod(B, bp, bx, by)) + D.hs('ch', `<rect x="398" y="${bp - 15}" width="64" height="30" rx="4" fill="${SOFT}" ${LN} stroke-width="2.4"/><circle cx="${B}" cy="${bp}" r="7" fill="var(--card)" ${LN} stroke-width="2.2"/>`) + D.t(500, bp + 5, 'crosshead', 'bs', 'start') + `<line x1="462" y1="${bp}" x2="496" y2="${bp}" stroke="var(--ink-2)" stroke-width="1.2"/>` + D.dot(462, bp) +
+      D.hs('s2', `<rect class="hit" x="320" y="${bp - 16}" width="70" height="32"/>${push(389, bp)}`) + D.t(385, bp - 14, 'side force', 'bs', 'end') + D.t(385, bp + 24, 'on the guide', 'bs', 'end') +
+      D.t(482, 130, 'liner', 'bs', 'start') + D.t(482, 214, 'piston rod', 'bs', 'start') + `<line x1="${B + 4}" y1="210" x2="478" y2="210" stroke="var(--ink-2)" stroke-width="1.2"/>` + D.dot(B + 4, 210) + D.t(B, 540, 'separated from the crankcase', 'bs') +
+      D.t(290, 566, 'Both on the way down (power stroke) · not to scale', 'bs');
+    return ETO.fig({ id: 'dbp', title: 'Trunk piston and crosshead side by side – where the side force goes', w: 600, h: 580, minw: 460, svg: s,
+      keys: {
+        l1: ['Cylinder liner', 'The trunk piston moves in the liner, and its long skirt also guides it. The liner takes the side force.'],
+        p1: ['Trunk piston', 'A long piston with a skirt. The gudgeon pin sits inside it.'],
+        g1: ['Gudgeon pin', 'Joins the connecting rod straight to the piston.'],
+        r1: ['Connecting rod', 'It stands at an angle, so part of the force pushes the piston sideways.'],
+        s1: ['Side force on the liner', 'The piston skirt presses on the liner. In the power stroke it is on the opposite side to the crank pin.'],
+        cr: ['Crank', 'The dashed circle is the path of the crank pin. Its diameter is the stroke.'],
+        l2: ['Cylinder liner', 'It only guides the piston and holds the gas pressure. The side force does not come here.'],
+        p2: ['Piston and piston rod', 'The rod is fixed to the piston and moves only straight up and down.'],
+        sb: ['Stuffing box', 'The piston rod passes through it. Its sealing rings hold back the scavenge air, and its scraper rings keep the crankcase oil out of the scavenge air space (Everllence).'],
+        gd: ['Crosshead guides', 'Fixed in the frame box. They take the side force.'],
+        ch: ['Crosshead', 'Joins the piston rod and the connecting rod. It has its own bearing.'],
+        r2: ['Connecting rod', 'Between the crosshead and the crank pin.'],
+        s2: ['Side force on the guide', 'The crosshead shoe presses on the guide, not the piston on the liner.'] } }); };
+
+  // ---------- Figure 7: four ways to inject the fuel ----------
+  const F7 = () => { const D = ETO.D, HP = `stroke="${FUEL}" stroke-width="5" fill="none"`, LP = `stroke="${FUEL}" stroke-width="2" fill="none"`, HY = 'stroke="#0ea5e9" stroke-width="4" fill="none"', SG = 'stroke="var(--ink-2)" stroke-width="2" stroke-dasharray="6 5" fill="none"';
+    const fr = (x, y, n, t, u) => `<rect x="${x}" y="${y}" width="304" height="276" rx="12" fill="none" stroke="var(--line)" stroke-width="1.5"/>` + D.t(x + 14, y + 24, `${n} · ${t}`, 'zn', 'start') + D.t(x + 14, y + 42, u, 'bs', 'start');
+    const cyl = (x, y) => `<path d="M${x - 34} ${y + 38}V${y}H${x + 34}V${y + 38}" fill="none" stroke="var(--ink-2)" stroke-width="3"/><path d="M${x} ${y + 3}l-16 18M${x} ${y + 3}v22M${x} ${y + 3}l16 18" stroke="${FUEL}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+    const inj = (x, y, k, h = 34) => D.hs(k, `<path d="M${x - 9} ${y - h}h18v${h - 10}l-6 10h-6l-6 -10z" fill="var(--card)" stroke="var(--ink-2)" stroke-width="2.2"/>`);
+    const cam = (x, y, k) => D.hs(k, `<path d="M${x - 17} ${y}a17 17 0 1 0 34 0q-2 -10 -10 -22q-7 -9 -14 0q-8 12 -10 22z" fill="var(--card)" stroke="var(--ink-2)" stroke-width="2.2"/><circle cx="${x}" cy="${y}" r="4" fill="var(--ink-2)"/>`);
+    const X = 324, Y = 288;
+    const s =
+      // 1 pump per cylinder
+      fr(4, 4, 1, 'Pump per cylinder', 'one pump, one pipe, one injector') +
+      `<path ${LP} d="M12 128H54"/>` + D.t(11, 118, 'fuel in', 'bs', 'start') + `<line x1="84" y1="186" x2="84" y2="156" stroke="var(--ink-2)" stroke-width="6"/>` + cam(84, 209, 'cam') + D.t(110, 214, 'fuel cam', 'bs', 'start') +
+      D.box(54, 100, 60, 56, 'Pump', '', 'pu') + D.hs('hp', `<path ${HP} d="M84 100V74H228V126"/>`) + D.t(156, 92, 'high-pressure pipe', 'bs') + inj(228, 160, 'in') + D.t(244, 146, 'injector', 'bs', 'start') + cyl(228, 164) + D.t(228, 222, 'cylinder', 'bs') +
+      D.t(156, 262, 'governor turns the pump plungers', 'bs') +
+      // 2 unit injector
+      `<g transform="translate(${X} 0)">` + fr(4, 4, 2, 'Unit injector', 'pump and injector in one body') +
+      cam(76, 209, 'cam') + D.t(102, 214, 'cam', 'bs', 'start') + `<line x1="76" y1="186" x2="76" y2="82" stroke="var(--ink-2)" stroke-width="5"/>` + D.hs('ro', `<path d="M72 80L212 80" stroke="var(--ink-2)" stroke-width="9" stroke-linecap="round"/><path d="M144 84l-9 16h18z" fill="var(--card)" stroke="var(--ink-2)" stroke-width="2"/>`) + D.t(144, 68, 'rocker arm', 'bs') +
+      D.hs('ui', `<path d="M196 98h32v44l-9 18h-14l-9 -18z" fill="color-mix(in srgb,${FUEL} 18%,var(--card))" stroke="var(--ink-2)" stroke-width="2.2"/><rect x="207" y="84" width="10" height="14" fill="var(--ink-2)"/>`) + `<path ${LP} d="M138 126H196"/>` + D.t(134, 130, 'fuel in', 'bs', 'end') + cyl(212, 164) + D.t(212, 222, 'cylinder', 'bs') +
+      D.hs('so', `<rect x="228" y="108" width="16" height="22" fill="var(--card)" stroke="var(--ink-2)" stroke-width="2"/><path d="M228 130L244 108" stroke="var(--ink-2)" stroke-width="1.6"/>`) + `<path ${SG} d="M244 119H278V160"/>` + D.box(256, 160, 44, 32, 'ECU', '', 'ec') + D.t(156, 262, 'no high-pressure pipe', 'bs') + `</g>` +
+      // 3 common rail
+      `<g transform="translate(0 ${Y})">` + fr(4, 4, 3, 'Common rail', 'one pressure store for all injectors') +
+      `<path ${LP} d="M12 106H56"/>` + D.t(11, 96, 'fuel in', 'bs', 'start') + D.box(56, 82, 58, 48, 'HP', 'pumps', 'hp3') + `<path ${HP} d="M114 106H134"/>` + D.hs('ra', `<rect x="134" y="94" width="154" height="24" rx="12" fill="color-mix(in srgb,${FUEL} 28%,var(--card))" stroke="${FUEL}" stroke-width="2.4"/>`) + D.t(206, 111, 'RAIL', 'lb') +
+      [160, 206, 252].map(x => `<path ${HP} d="M${x} 118V146"/>` + inj(x, 180, 'in3') + `<path d="M${x} 183l-10 14M${x} 183v17M${x} 183l10 14" stroke="${FUEL}" stroke-width="2.2" fill="none"/>`).join('') +
+      `<path ${SG} d="M114 218H274V158H261M182 218V158H169M228 218V158H215"/>` + D.dot(182, 218) + D.dot(228, 218) + D.box(56, 206, 58, 40, 'ECU', '', 'ec') + `<path ${SG} d="M85 206V130"/><path ${SG} d="M288 106H299V236H114"/>` + D.dot(288, 106) + D.t(302, 84, 'pressure sensor', 'bs', 'end') +
+      D.t(156, 264, 'the ECU starts and ends each injection', 'bs') + `</g>` +
+      // 4 electronic hydraulic
+      `<g transform="translate(${X} ${Y})">` + fr(4, 4, 4, 'Hydraulic booster', 'two-stroke ME engines') +
+      D.box(18, 76, 84, 46, 'Hydraulic', 'oil store', 'ac4') + D.hs('hy', `<path ${HY} d="M102 99H128M176 99H204"/>`) + D.box(128, 78, 48, 42, 'Valve', '', 'va') + D.box(204, 72, 84, 54, 'Booster', 'per cylinder', 'bo') +
+      `<path ${LP} d="M294 60H270V72"/>` + D.t(262, 64, 'fuel in', 'bs', 'end') + D.hs('hp4', `<path ${HP} d="M246 126V152"/>`) + inj(246, 186, 'fv') + D.t(232, 166, 'fuel valve', 'bs', 'end') + cyl(246, 190) +
+      D.box(120, 176, 64, 36, 'CCU', '', 'cc') + `<path ${SG} d="M152 176V120"/>` + D.t(156, 262, 'oil pressure pushes the fuel', 'bs') + `</g>` +
+      D.t(316, 588, 'Orange = fuel (thick = high pressure) · blue = hydraulic oil · dashed = signal', 'bs');
+    return ETO.fig({ id: 'dbi', title: 'Four ways to inject the fuel – and what the electronics control', w: 636, h: 602, minw: 460, svg: s,
+      keys: {
+        cam: ['Cam', 'On the camshaft, driven by the engine. It pushes the pump plunger, so the timing follows the shape and position of the cam.'],
+        pu: ['Fuel injection pump', 'One for each cylinder. On the L23/30H the fuel cam drives it, and turning the plunger changes the fuel quantity (Everllence).'],
+        hp: ['High-pressure pipe', 'From the pump to the injector. On the L23/30H a shielding tube surrounds it and leads leaking fuel to a drain (Everllence).'],
+        in: ['Injector', 'The fuel pressure opens it and a spring closes it. There is no cable to this injector.'],
+        ro: ['Rocker arm', 'Takes the movement from the cam to the top of the unit injector.'],
+        ui: ['Unit injector', 'Pump and injector in one assembly, driven from the camshaft. There is no high-pressure pipe between them (DieselNet).'],
+        so: ['Solenoid (spill) valve', 'On electronic unit injectors an electromagnetic spill valve controls the fuel (DieselNet). On older mechanical types the plunger is turned instead.'],
+        ec: ['ECU – engine control unit', 'Decides when each injector works, from the speed and crank-angle sensors. No supply or no speed signal = no injection.'],
+        hp3: ['High-pressure pumps', 'They only fill the rail. The 48/60CR has redundant pumps, so it can continue in a limited way if one fails (Everllence).'],
+        ra: ['Common rail', 'A high-pressure store that feeds all injectors. The pressure, and the start and end of each injection, are controlled electronically (DieselNet).'],
+        in3: ['Electrically controlled injection', 'The control signal starts and ends the injection. The pressure is always ready in the rail, so it can still be there after the engine stops.'],
+        ac4: ['Accumulators', 'On the hydraulic cylinder unit, one unit per cylinder. They give the peak flow of oil during the injection (Everllence).'],
+        hy: ['Hydraulic oil', 'The power for the injection comes from this oil, not from a cam.'],
+        va: ['Multi-way valve (ELFI or FIVA)', 'Electronically controlled. It starts the injection by letting hydraulic oil into the booster (Everllence).'],
+        bo: ['Fuel oil pressure booster', 'One for each cylinder. The hydraulic oil pushes a plunger that raises the fuel pressure.'],
+        hp4: ['High-pressure pipes', 'Double-wall type. A leakage system for each cylinder finds a leak and immediately stops the injection on that cylinder (Everllence).'],
+        fv: ['Fuel valve', 'Opened by the fuel pressure and closed by a spring. Two or three for each cylinder (Everllence).'],
+        cc: ['CCU – cylinder control unit', 'Part of the engine control system. It controls the valve of its cylinder.'] } }); };
+
+  // ---------- Figure 8: reading the engine type name ----------
+  const F8 = () => { const D = ETO.D;
+    // n = [text, x, key, line 1, line 2]; labels stand under each other, a lead goes from each part down to its label
+    const name = (y, parts, ex) => { const n = parts.length, H0 = 34; return parts.map(([t, x, w, k, a, b], i) => { const yl = y + 40 + (n - 1 - i) * H0; return D.hs(k, `<rect class="hit" x="${x - w / 2}" y="${y - 30}" width="${w}" height="40"/>` + `<text x="${x}" y="${y}" text-anchor="middle" class="lb" style="font-size:27px;font-weight:700">${t}</text>`) + `<path d="M${x - w / 2 + 3} ${y + 9}H${x + w / 2 - 3}M${x} ${y + 9}V${yl}H${x + 14}" stroke="var(--ink-2)" stroke-width="1.6" fill="none"/>` + D.dot(x, y + 9) + D.t(x + 19, yl + 1, a, 'lb', 'start') + (b ? D.t(x + 19, yl + 15, b, 'bs', 'start') : ''); }).join(''); };
+    const s = D.t(20, 24, 'FOUR-STROKE', 'zn', 'start') +
+      name(66, [['12', 44, 38, 'n', '12 cylinders'], ['V', 82, 24, 'v', 'V engine', 'L = in-line'], ['48', 118, 36, 'bo', 'bore 48 cm'], ['/60', 164, 44, 'st', 'stroke 60 cm'], ['CR', 214, 44, 'cr', 'common rail', 'H = marine generator engine · DF = dual fuel']]) +
+      `<line x1="16" y1="276" x2="584" y2="276" stroke="var(--line)" stroke-width="1.5"/>` + D.t(20, 304, 'TWO-STROKE', 'zn', 'start') +
+      name(346, [['5', 36, 20, 'n', '5 cylinders'], ['G', 62, 24, 'g', 'ultra long stroke', 'S = super long stroke'], ['70', 100, 36, 'bo2', 'bore 70 cm'], ['ME-C', 164, 80, 'me', 'electronically controlled'], ['10.5', 246, 66, 'mk', 'mark 10, version .5'], ['-GI', 314, 48, 'gi', 'gas injection', 'nothing here = fuel oil only']]);
+    return ETO.fig({ id: 'dbk', title: 'Read the engine type name – 12V48/60CR and 5G70ME-C10.5-GI', w: 600, h: 580, minw: 460, svg: s,
+      keys: {
+        n: ['Number of cylinders', 'The first number.'],
+        v: ['In-line or V', 'L = in-line, V = V engine.'],
+        bo: ['Bore', 'Diameter of the cylinder in cm, sometimes rounded: 23/30 is really 225 mm × 300 mm (Everllence).'],
+        st: ['Stroke', 'Length of the piston movement in cm.'],
+        cr: ['Design letters', 'Everllence examples: H = GenSet marine, S = GenSet power (on land), CR = common rail, DF = dual fuel, Mk = design version. Other makers use other letters.'],
+        g: ['Stroke / bore ratio', 'G = “Green” ultra long stroke, S = super long stroke (Everllence).'],
+        bo2: ['Bore', 'Diameter of the cylinder in cm. The stroke is not in the two-stroke name.'],
+        me: ['Engine concept', 'ME-C = electronically controlled.'],
+        mk: ['Mark and dot number', 'The version of the design. Spare parts and manuals can be different between versions.'],
+        gi: ['Fuel injection concept', 'GI = gas, LGIM = methanol, LGIA = ammonia, LGIP = LPG, GIE = ethane. After it there can be a Tier III part, e.g. HPSCR or EGRBP (Everllence).'] } }); };
+
   const S = [
     ['types', '🛢️', 'Types & cycles', () =>
       `<p>🧊 See a real generator engine in 3D, cut open and running: ${A('engine3d.html', 'Four-Stroke Diesel Engine 3D Model')}.</p>` +
@@ -146,6 +280,11 @@
         'Generator engines run at a fixed synchronous speed set by the alternator’s poles: n = 60 × f ÷ pole pairs. Derived examples: 720 or 900 r/min at 60 Hz, 750 or 1000 r/min at 50 Hz.',
         'There is no single official rpm boundary between “slow”, “medium” and “high” speed – use the maker’s data for your engine.']) +
       F1() + F2() +
+      H('Trunk piston or crosshead') + F6() +
+      H('In-line or V, and which cylinder is number 1') + L([
+        '<b>In-line (L):</b> all cylinders in one row. <b>V:</b> two rows (banks) on one crankshaft, so more cylinders fit in a short engine. The angle between the banks is 50° on the V48/60CR (Everllence).',
+        'Makers do not all count from the same end. Even one maker has both ways: cylinder 1 is at the <b>front end</b> on the L23/30H, but at the <b>coupling side</b> on the 48/60CR.',
+        '<b>Why it matters to you:</b> if you count from the wrong end, you change the wrong exhaust thermocouple or unplug the wrong injector. Check the manual, then the number on the engine, before you open a connector.']) + F5() +
       H('Mechanical or electronic') + L([
         'Up to about the year 2000 marine engines were mechanically controlled: a camshaft set the fuel injection and exhaust valve timing (MAN).',
         'Today most new engines are electronically controlled. On a camshaft-less engine the control system sets injection timing, pressure and the exhaust valve – the engine depends on its electronics, sensors and power supplies.']) + NOTE
@@ -160,7 +299,40 @@
         ['Crosshead (two-stroke)', 'Takes the sideways force so the piston does not press on the liner', 'Crosshead bearing temperatures on some engines'],
         ['Turbocharger', 'Exhaust-driven turbine drives a compressor that forces extra air in', 'Turbocharger speed, temperatures, auxiliary blowers'],
         ['Fuel injection', 'Injects fuel into the hot compressed air', 'Electronic engines: injection controlled by the engine control system']]) +
-      F4() + NOTE
+      H('Fuel injection types') +
+      TB(['Type', 'Who gives the pressure', 'Who controls it'], [
+        ['Pump per cylinder', 'A cam-driven pump for each cylinder', 'The governor turns the pump plungers'],
+        ['Unit injector', 'A cam pushes the injector itself', 'Electronic types: a solenoid valve in the injector'],
+        ['Common rail', 'High-pressure pumps fill one rail', 'The ECU, one signal for each cylinder'],
+        ['Hydraulic booster (ME)', 'Hydraulic oil pushes the fuel plunger', 'The CCU, with a valve for each cylinder']]) + F7() +
+      L([
+        '<b>Danger:</b> injection pressure can go through skin. DieselNet gives about 1,600 to 2,500 bar for unit injectors and common rail. Never loosen a pipe or an injector to “test” it. The engineers must release the pressure first.',
+        '<b>ETO work on the first type</b> is mainly the governor and its actuator, see ' + A('dieselgen.html', 'Diesel Generators') + '.',
+        '<b>ETO work on the other types</b> also includes the injector cables, the crank-angle sensors and the supply of the control units, see ' + A('meelec.html', 'Electronically Controlled Engines') + '. Gas injection: see ' + A('medf.html', 'Dual-Fuel &amp; Gas Engines') + '.']) +
+      H('Turbocharger') + F4() + NOTE
+    ],
+    ['identify', '🔎', 'Identify your engine', () =>
+      '<p>Before you order a sensor, open a manual or call the maker, you must know exactly which engine you have. The type name tells you a lot, and the rating plate gives the rest.</p>' +
+      H('Read the type name') + F8() +
+      L([
+        '<b>Try it:</b> 6L23/30H = 6 cylinders, in-line, bore 225 mm, stroke 300 mm, marine generator engine. See it in 3D: ' + A('engine3d.html', 'Four-Stroke Diesel Engine 3D Model') + '.',
+        'These are the rules of Everllence (MAN). Other makers have their own code, so look for the page “engine designation” in the project guide or manual.']) +
+      H('Read the rating plate') +
+      '<p>The plate is not the same on every engine. These are the points to look for:</p>' +
+      TB(['On the plate', 'Why you need it'], [
+        ['Type', 'The full name with all letters and the mark number. One letter can mean a different control system.'],
+        ['Engine (serial) number', 'The maker finds your exact engine with it. Give it with every order and every question.'],
+        ['Output in kW', 'The continuous output for the ship. On Everllence engines the plate shows the output for this use and these ambient conditions, so it can be lower than in the brochure.'],
+        ['Speed in r/min', 'For a generator engine it must match the alternator: n = 60 × f ÷ pole pairs.']]) +
+      L([
+        'The output on the <b>engine</b> plate is mechanical power. The alternator has its own plate in kVA and kW. The lower limit is the limit of the set.',
+        'For NOx, the rated power and rated speed are the values on the nameplate and in the Technical File of the engine (NOx Technical Code). See ' + A('meemis.html', 'Emission Control – Electrical Side') + '.']) +
+      H('Write these down for your handover') + L([
+        'Full type name, engine number and place (e.g. No. 2 generator engine).',
+        'Which end cylinder 1 is, and the direction of rotation. Makers normally look at the flywheel to say clockwise or counter-clockwise – check it in the manual.',
+        'Turbocharger, governor and alternator types and numbers. They have their own plates and often another maker.',
+        'Type and software version of the engine control and safety system.',
+        'A clear photo of every plate, saved with the engine name. Plates become dirty, painted or impossible to read.']) + GP + NOTE
     ],
     ['systems', '🔁', 'Engine systems', () =>
       F3() +
@@ -207,7 +379,15 @@
         ['https://www.wartsila.com/encyclopedia/term/turbocharger', 'Wärtsilä Encyclopedia – Turbocharger'],
         ['https://www.manualslib.com/manual/1228139/Wartsila-31.html?page=83', 'Wärtsilä 31 Product Guide – starting air, nominal 30 bar (copy on ManualsLib)'],
         ['https://www.academia.edu/35674638/MAN_B_and_W_S90ME_C8_TII_Project_Guide_Electronically_Controlled_Two_stroke_Engines', 'MAN B&W S90ME-C8 Project Guide – auxiliary blowers (copy on Academia)'],
-        ['https://man-es.com/applications/projectguides/2stroke/content/199012084.pdf', 'Everllence – ME-B Mark 9 Engine description (project guide 1.06): camshaft for the exhaust valves, starting air distributor, reversing']]
+        ['https://man-es.com/applications/projectguides/2stroke/content/199012084.pdf', 'Everllence – ME-B Mark 9 Engine description (project guide 1.06): camshaft for the exhaust valves, starting air distributor, reversing'],
+        ['https://man-es.com/applications/projectguides/4stroke/Propulsion/PG_P-II_4860CR.pdf', 'Everllence – 48/60CR Project Guide: engine designation, cylinder numbering in-line and V, V angle, common rail, output on the type plate'],
+        ['https://man-es.com/applications/projectguides/4stroke/GenSet/PG_G-IMO_L2330H.pdf', 'Everllence – L23/30H GenSet Project Guide: key for engine designation, designation of cylinders, fuel injection pump, pipe and valve'],
+        ['https://www.everllence.com/docs/default-source/marine-documents/everllence-marine-engine-programme-2026.pdf?sfvrsn=88c90321_24', 'Everllence – Marine engine programme 2026: engine type designation, two-stroke and four-stroke'],
+        ['https://man-es.com/applications/projectguides/2stroke/content/199078584.pdf', 'Everllence – ME engine description (G95-50ME-C10.7/.5): stuffing box, hydraulic cylinder unit, fuel booster, fuel valves'],
+        ['https://dieselnet.com/tech/diesel_fi_pln.php', 'DieselNet – Pump-line-nozzle injection system'],
+        ['https://dieselnet.com/tech/diesel_fi_ui.php', 'DieselNet – Unit injector and unit pump systems'],
+        ['https://dieselnet.com/tech/diesel_fi_common-rail.php', 'DieselNet – Common rail fuel injection'],
+        ['https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.177(58).pdf', 'IMO – NOx Technical Code 2008 (MEPC.177(58)): rated power and rated speed as on the nameplate and in the Technical File']]
         .map(([u, t]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a></li>`).join('') + '</ol>'
     ]
   ];

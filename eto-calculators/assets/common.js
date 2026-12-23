@@ -55,7 +55,7 @@
     { f: 'waps.html', n: 'Wind-Assisted Propulsion (Guide)', i: '⛵', c: '#0e7490', lvl: 3, d: 'Rotor, suction & wing sails: Magnus effect, motors & drives, control & blackout safe state, DNV WAPS notation, checks & faults' },
     { f: 'thrusterazimuth.html', n: 'Azimuth & Retractable Thrusters (Guide)', i: '🧭', c: '#1e40af', lvl: 3, d: 'L- & Z-drive azimuths, steering & feedback, CP pitch system, retractable & combined azimuth / tunnel units, contra-rotating (CRP), maintenance & faults' },
     { f: 'jackingguide.html', n: 'Jacking Systems (Guide)', i: '🏗️', c: '#0284c7', lvl: 3, d: 'Electric rack-and-pinion and hydraulic jacking, drives & brakes, RPD & load monitoring, preload, maintenance & troubleshooting' },
-    { f: 'dieselbasics.html', n: 'Diesel Engine Basics (Guide)', i: '🛢️', c: '#92400e', lvl: 3, d: 'Two-stroke & four-stroke cycles, main parts, turbocharger & charge air, the supporting systems and their electrical consumers, where the ETO fits' },
+    { f: 'dieselbasics.html', n: 'Diesel Engine Basics (Guide)', i: '🛢️', c: '#92400e', lvl: 3, d: 'Two-stroke & four-stroke cycles, in-line & V engines, cylinder numbering, fuel injection types, engine type name & rating plate, main parts, turbocharger & charge air, the supporting systems and their electrical consumers, where the ETO fits' },
     { f: 'meremote.html', n: 'Main Engine Remote Control (Guide)', i: '🎛️', c: '#92400e', lvl: 3, d: 'Bridge, ECR & local control, command transfer, telegraph & lever, start & reverse sequence, speed control & barred speed range, faults & tests' },
     { f: 'mesafety.html', n: 'Engine Safety & Alarm System (Guide)', i: '🚨', c: '#92400e', lvl: 3, d: 'Alarm vs safety system, shutdowns & slowdowns (IACS UR M35), overspeed, fail-safe wiring & line monitoring, bridge override, testing & faults' },
     { f: 'mesensors.html', n: 'Engine Sensors & Instrumentation (Guide)', i: '🌡️', c: '#92400e', lvl: 3, d: 'Sensor location map, Pt100 2/3/4-wire, exhaust thermocouples & compensating cable, pressure & level, speed pickups & crank position, checks & calibration' },
@@ -248,7 +248,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.02.74';
+  const VERSION = '2027.02.75';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
