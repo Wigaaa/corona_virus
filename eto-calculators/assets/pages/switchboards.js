@@ -114,7 +114,7 @@
         ['Group starter panels / MCC', 'Starters for pumps, fans, compressors grouped by system', 'Often fed from both bus sections for duplicated services'],
         ['Shore connection panel', 'Shore supply breaker, phase sequence and voltage indication', 'Interlocked with generator breakers'],
         ['PMS interface', 'Auto start / stop, load sharing, blackout recovery, heavy-consumer start requests', 'Signals hard-wired and / or via network']]) +
-      H('Construction points') + L([
+      `<p>🧊 See a motor starter drawer in 3D, pulled out and open: ${A('mccdrawer3d.html', 'MCC Drawer 3D Model')}.</p>` + H('Construction points') + L([
         'Switchboards are normally <b>dead-front</b>, with segregated compartments for breakers, busbars and cable terminations (form of separation per design).',
         'Drip-proof enclosure (e.g. IP22 or better in machinery spaces), insulating mats in front and behind, handrails on the front.',
         'HV and large LV boards are often <b>arc-resistant / internal-arc tested</b> with pressure relief flaps or ducts.',
