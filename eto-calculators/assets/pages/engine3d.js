@@ -32,7 +32,7 @@
   S.push(['parts', '🧩', 'Parts & checks', () =>
     '<div class="v3-parts">' + PARTS.map(([, n, a, b, c], i) => `<section><h4><i>${i + 1}</i>${n}</h4><p>${a}</p><div><p><em>What fails</em>${b}</p><p><em>What to check</em>${c}</p></div></section>`).join('') + '</div>' +
     H('Data of the maker') + TB(['Data', 'Value'], [['Type name 6L23/30H', '6 cylinders, L = in line, bore about 23 cm, stroke 30 cm'], ['Bore and stroke', '225 mm and 300 mm'], ['Speed', '720 rpm for 60 Hz, 750 rpm for 50 Hz'], ['Power', '130 kW for each cylinder at 720 rpm, 135 kW at 750 rpm'], ['Compression ratio', '13.5 to 1'], ['Highest pressure in the cylinder', '130 bar'], ['Firing order', '1 – 4 – 2 – 6 – 3 – 5'], ['Direction of rotation', 'Clockwise when you look at the flywheel'], ['Cylinder 1', 'At the front end, near the turbocharger'], ['Sides', 'Seen from the flywheel: fuel pumps left, exhaust right'], ['Weights', 'Piston 21 kg, connecting rod 41 kg, liner 75 kg, cylinder head 130 kg']]) +
-    `<p>How a diesel engine works, and its systems: ${A('dieselbasics.html', 'Diesel Engine Basics')}. The machine it drives: ${A('alternator3d.html', 'Brushless Alternator 3D Model')}.</p>` + NOTE]);
+    `<p>How a diesel engine works, and its systems: ${A('dieselbasics.html', 'Diesel Engine Basics')}. The slow engine that drives the propeller: ${A('mainengine3d.html', 'Two-Stroke Main Engine 3D Model')}. The machine it drives: ${A('alternator3d.html', 'Brushless Alternator 3D Model')}.</p>` + NOTE]);
   S.push(['start', '▶️', 'Start & speed control', () =>
     H('What happens at a start') + OL([
       '<b>Oil first.</b> The electric prelubricating pump gives oil to the bearings for 2 min before the start. A standby engine gets oil for 2 min every 10 min, or all the time.',

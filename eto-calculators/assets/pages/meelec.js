@@ -196,6 +196,7 @@
         'Attend the type-specific training for the engine you sail with.']) +
       GP.replace('this list', 'the last six points of this list') +
       H('Related guides') + L([
+        '🧊 ' + A('mainengine3d.html', 'Two-Stroke Main Engine 3D Model') + ' – cylinder units, hydraulic supply and control cabinets on a real engine.',
         A('mesensors.html', 'Engine Sensors & Instrumentation') + ' – tacho, pickups, pressure sensors.',
         A('meremote.html', 'Main Engine Remote Control') + ' – bridge and ECR control, start and reverse.',
         A('mesafety.html', 'Engine Safety & Alarm System') + ' – slowdowns and shutdowns.']) + NOTE

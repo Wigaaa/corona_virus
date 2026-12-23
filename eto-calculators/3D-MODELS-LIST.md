@@ -18,6 +18,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Centrifugal Pump | DESMI NSL125-265 Compact Spacer | `pump3d.html` |
 | Variable Frequency Drive | Danfoss VLT FC 302, size D3h | `vfd3d.html` |
 | Four-stroke diesel engine | MAN 6L23/30H | `engine3d.html` |
+| Two-stroke main engine | MAN B&W 5S50ME-C9.7 | `mainengine3d.html` |
 
 ## In work
 

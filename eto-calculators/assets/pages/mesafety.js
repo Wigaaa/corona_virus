@@ -180,6 +180,7 @@
         'After replacing a sensor, check its range, contact type (NC / NO) and line resistors before putting it back in service.',
         'Test the bridge override and its indication, and the alarm transfer to cabins and the bridge.']) + GP +
       H('Related guides') + L([
+        '🧊 ' + A('mainengine3d.html', 'Two-Stroke Main Engine 3D Model') + ' – see what stops it and what slows it down.',
         A('meremote.html', 'Main Engine Remote Control') + ' – stations, emergency stop, start and reverse.',
         A('iasplc.html', 'IAS, PLC &amp; Alarms') + ' – alarm systems in general.',
         A('troubleshoot.html', 'Troubleshooting Assistant') + ' – fault-finding walk-throughs.']) + NOTE

@@ -193,6 +193,7 @@
         'After any repair, prove the start from every control position as the procedures require.']) +
       GP +
       H('Related guides') + L([
+        '🧊 ' + A('mainengine3d.html', 'Two-Stroke Main Engine 3D Model') + ' – starting valves, blowers and turning gear in 3D.',
         A('meremote.html', 'Main Engine Remote Control') + ' – start, reverse and control transfer.',
         A('mesafety.html', 'Engine Safety & Alarm System') + ' – shutdowns that block a restart.',
         A('mesensors.html', 'Engine Sensors & Instrumentation') + ' – pressure switches and transmitters.']) + NOTE
