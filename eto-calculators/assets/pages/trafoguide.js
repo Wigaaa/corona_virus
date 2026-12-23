@@ -141,7 +141,7 @@
       H('Redundancy') + L([
         'Where the ship’s service supply passes through transformers, rules usually require more than one: e.g. US 46 CFR 111.10-9 requires at least two independent transformers, with the remaining ones able to supply the ship-service loads when the largest is out of service.',
         'UK MCA guidance: where transformers supply services essential for safety, an alternative supply (another transformer, a rectifier or a generator) should be available. Check the vessel’s class rules for the exact requirement.']) +
-      H('Nameplate – what to read') + L([
+      `<p>🧊 See one in 3D, cut open and taken apart: ${A('trafo3d.html', 'Transformer 3D Model')}.</p>` + H('Nameplate – what to read') + L([
         'Rated power (kVA), rated voltages and currents, frequency, number of phases.',
         'Vector group, short-circuit impedance (%), tap range and positions.',
         'Cooling code, insulation / temperature class, ambient rating, mass, serial number and year.']) + NOTE

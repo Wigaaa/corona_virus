@@ -63,7 +63,7 @@
         'HV consumers: thrusters / propulsion drives (via transformers), large pumps and compressors (via vacuum contactors or breakers).',
         'Step-down transformers (HV/LV) feeding the LV main switchboard – see the ' + A('switchboards.html', 'Main &amp; Emergency Switchboards') + ' guide.',
         'Protection relays on every incomer, bus-tie, transformer and motor feeder – see the ' + A('protrelays.html', 'Protection Relays &amp; Coordination') + ' guide.']) +
-      `<p>General isolation, LOTO, PPE and HV safety basics are on the ${A('safety.html', 'Electrical Safety &amp; Isolation')} page; insulation measurement and earthing principles on ${A('insulation.html', 'Earthing &amp; Insulation')}. This page focuses on HV equipment, HV switching and HV testing.</p>` + NOTE
+      `<p>🧊 See an HV / LV transformer in 3D, cut open: ${A('trafo3d.html', 'Transformer 3D Model')}.</p><p>General isolation, LOTO, PPE and HV safety basics are on the ${A('safety.html', 'Electrical Safety &amp; Isolation')} page; insulation measurement and earthing principles on ${A('insulation.html', 'Earthing &amp; Insulation')}. This page focuses on HV equipment, HV switching and HV testing.</p>` + NOTE
     ],
     ['switchgear', '🗄️', 'HV switchgear & interlocks', () =>
       `<p>Shipboard HV switchboards are normally <b>metal-enclosed switchgear</b> to IEC 62271-200 (AC metal-enclosed switchgear and controlgear for rated voltages above 1 kV up to and including 52 kV), with circuit-breakers to IEC 62271-100 and earthing switches to IEC 62271-102.</p>` +
