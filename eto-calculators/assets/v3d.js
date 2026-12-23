@@ -27,9 +27,9 @@
     const ar = (m, n, d) => `<button type="button" class="v3-a ${n}" data-m="${m}" aria-label="Arrow ${n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></button>`;
     const md = (a, t, d, on) => `<button type="button" data-a="${a}" class="${on ? 'on' : ''}" aria-pressed="${!!on}" title="Arrows ${t.toLowerCase()} the model"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg><span>${t}</span></button>`;
     return `<figure class="v3" data-v3="${o.id}"><figcaption><button type="button" class="v3-bk" data-a="back" aria-label="Back to the whole machine">◀ Back</button><b class="v3-ti">${esc(o.title)}</b><button type="button" class="v3-fs" data-a="fs" aria-label="Full screen" title="Full screen">⤢</button><small>${esc(o.sub || '')}</small></figcaption>
-<div class="v3-w"><div class="v3-st" tabindex="0" role="img" aria-label="${esc(o.alt)}"><img class="v3-p" src="${o.poster || ''}" alt=""><div class="v3-tag" hidden></div><div class="v3-ms">Loading the 3D model…</div></div>
+<div class="v3-w"><div class="v3-st" tabindex="0" role="img" aria-label="${esc(o.alt)}"><img class="v3-p" src="${o.poster || ''}" alt=""><div class="v3-lbs" aria-hidden="true" hidden><svg><path class="a"/><path class="b"/><path class="c"/><path class="d"/></svg></div><div class="v3-tag" hidden></div><div class="v3-ms">Loading the 3D model…</div></div>
 <div class="v3-ov"><div class="v3-ar" role="group" aria-label="Arrows: hold to keep moving">${ar('0,1', 'up', 'M5 15l7-7 7 7')}${ar('-1,0', 'left', 'M15 5l-7 7 7 7')}${ar('0,-1', 'down', 'M5 9l7 7 7-7')}${ar('1,0', 'right', 'M9 5l7 7-7 7')}</div>
-<select class="v3-vw" aria-label="Choose a view"><option value="">View</option>${(o.views.quick || []).map((q, i) => `<option value="${i}">${esc(q[0])}</option>`).join('')}</select><button type="button" class="v3-hd" data-a="show" hidden></button>
+<select class="v3-vw" aria-label="Choose a view"><option value="">View</option>${(o.views.quick || []).map((q, i) => `<option value="${i}">${esc(q[0])}</option>`).join('')}</select><button type="button" class="v3-lt" data-a="lab" aria-pressed="false" title="Names on the model: on or off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5v-7h7l10 10-7 7zM8 8.9v.2"/></svg>Labels</button><button type="button" class="v3-hd" data-a="show" hidden></button>
 <div class="v3-md" role="group" aria-label="What the arrows do">${md('mv', 'Move', 'M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3', 1)}${md('tn', 'Turn', 'M19.5 12a7.5 7.5 0 1 1-2.4-5.5M17.5 2.5v4.3h-4.3')}</div>
 <div class="v3-z"><button type="button" data-a="out" aria-label="Zoom out">−</button><button type="button" data-a="in" aria-label="Zoom in">＋</button></div></div></div>
 <p class="v3-h"></p>
@@ -233,7 +233,9 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
   function mount(fig) {
     const o = REG[fig.dataset.v3], st = fig.querySelector('.v3-st'), info = fig.querySelector('.v3-in'), tag = fig.querySelector('.v3-tag'), ms = fig.querySelector('.v3-ms'), hint = fig.querySelector('.v3-h');
     // solo = the part shown on its own, wh = “where it sits” (the other parts as ghosts), mode = what the arrows do, det = text open
-    const S = { cut: true, ex: false, run: false, sel: null, step: -1, play: 0, fs: false, solo: null, wh: false, mode: 'mv', det: innerWidth >= 900, hid: new Set() };
+    const S = { cut: true, ex: false, run: false, sel: null, step: -1, play: 0, fs: false, solo: null, wh: false, mode: 'mv', det: innerWidth >= 900, hid: new Set(), lab: null };
+    try { const q = localStorage.getItem('eto:v3lab'); if (q) S.lab = q === '1'; } catch (e) { /* ignore */ }
+    const labOn = () => !S.solo && (S.lab === null ? S.step >= 0 : S.lab); // labels: until the button is used they come only with the steps
     const part = k => o.parts.find(p => p[0] === k), idx = k => o.parts.findIndex(p => p[0] === k);
     let V = null, dead = false, was = null, skip = false; const lay = [];
     const IDLE = `<span class="v3-id">${o.idle}</span>`, ti = fig.querySelector('.v3-ti'), fsB = fig.querySelector('.v3-fs');
@@ -245,7 +247,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
       ti.innerHTML = p ? `${esc(p[1])} <span class="v3-no">${idx(S.solo) + 1} of ${o.parts.length}</span>` : esc(o.title);
       const on = (b, x) => { b.classList.toggle('on', !!x); b.setAttribute('aria-pressed', !!x); };
       fig.querySelectorAll('.v3-bar .v3-b').forEach(b => { const a = b.dataset.a; if (a === 'reset') return; if (a === 'hide') { b.innerHTML = S.hid.has(S.solo) ? '<span aria-hidden="true">👁</span> Show part' : '<span aria-hidden="true">🚫</span> Hide part'; return; } on(b, S[a]); if (a === 'run') b.innerHTML = S.run ? '<span aria-hidden="true">⏸</span> Stop' : '<span aria-hidden="true">▶</span> Run'; });
-      on(fig.querySelector('[data-a=dt]'), S.det); on(fig.querySelector('[data-a=wh]'), S.wh); on(fig.querySelector('[data-a=mv]'), S.mode === 'mv'); on(fig.querySelector('[data-a=tn]'), S.mode === 'tn');
+      on(fig.querySelector('[data-a=dt]'), S.det); on(fig.querySelector('[data-a=wh]'), S.wh); on(fig.querySelector('[data-a=lab]'), labOn()); on(fig.querySelector('[data-a=mv]'), S.mode === 'mv'); on(fig.querySelector('[data-a=tn]'), S.mode === 'tn');
       fig.querySelectorAll('.v3-c').forEach(b => { b.classList.toggle('on', b.dataset.k === S.sel); b.classList.toggle('hid', S.hid.has(b.dataset.k)); });
       const hd = fig.querySelector('.v3-hd'); hd.hidden = !!p || !S.hid.size; hd.textContent = `Show all (${S.hid.size} hidden)`;
       fig.querySelectorAll('.v3-dt i').forEach((d, i) => d.classList.toggle('on', i === S.step));
@@ -259,6 +261,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
     function act(a) {
       if (a === 'in' || a === 'out') { if (V) V.zoom(a === 'in' ? 0.8 : 1.25); return; }
       if (a === 'mv' || a === 'tn') { S.mode = a; paint(); return; }
+      if (a === 'lab') { S.lab = !labOn(); try { localStorage.setItem('eto:v3lab', S.lab ? '1' : '0'); } catch (e) { /* ignore */ } paint(); if (V) { V.apply(); V.refit(); } return; }
       if (a === 'back') { endSolo(); return; }
       if (a === 'show') { S.hid.clear(); paint(); if (V) V.apply(); return; }
       if (a === 'hide') { if (S.hid.delete(S.solo)) paint(); else { S.hid.add(S.solo); endSolo(); } return; } // hide one part after the other to look inside
@@ -337,8 +340,8 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
       const K = kit(T); o.build(K);
       const R = new T.WebGLRenderer({ antialias: true, alpha: true });
       R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.outputColorSpace = T.SRGBColorSpace;
-      const cv = R.domElement; cv.setAttribute('aria-hidden', 'true'); st.insertBefore(cv, tag);
-      const sc = new T.Scene(), pm = new T.PMREMGenerator(R), room = new T.RoomEnvironment(); sc.environment = pm.fromScene(room, 0.04).texture; sc.environmentIntensity = 0.42; pm.dispose();
+      const cv = R.domElement; cv.setAttribute('aria-hidden', 'true'); st.insertBefore(cv, st.querySelector('.v3-lbs'));
+      const sc = new T.Scene(), pm = new T.PMREMGenerator(R), room = new T.RoomEnvironment(); const env = pm.fromScene(room, 0.04); sc.environment = env.texture; sc.environmentIntensity = 0.42; pm.dispose();
       // studio light: warm main light with shadows, soft light from the front, cool light from behind
       const lamp = (c, i, x, y, z) => { const l = new T.DirectionalLight(c, i); l.position.set(x, y, z); sc.add(l); return l; };
       sc.add(new T.HemisphereLight(0xffffff, 0x4b5563, 0.22)); const sun = lamp(0xfff3e2, 3.0, 2.2, 8.5, 5); const soft = [lamp(0xffffff, 0.5, -3, 1, 7), lamp(0xc4ddff, 1.1, -5, 3, -4)];
@@ -396,7 +399,8 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
       const go = (q, quick) => { C.minDistance = Math.min(1.2, q.r * 0.6); C.maxTargetRadius = Infinity; if (quick || reduced()) { cam.position.copy(q.p); C.target.copy(q.t); hold(q); C.update(); fly = null; } else fly = { t: 0, q, p0: cam.position.clone(), t0: C.target.clone() }; kick(); };
       const land = () => { if (fly) { hold(fly.q); fly = null; } };
       v.home = quick => { const pv = alone() && o.views.parts && o.views.parts[S.solo], d = alone() ? pv || o.views.part : o.views[S.ex && !S.solo ? 'ex' : 'home']; v.look(d, quick, alone() ? 1.04 : 0.93, alone() ? 1.04 : 1); };
-      v.look = (d, quick, mg = 1.06, mw = 1.06, keys = null) => { vis(); place(); dirty = true; base = fit(visBox(keys, S.ex ? 1 : 0), new T.Vector3(d[0], d[1], d[2]), mg, mw); go(base, quick); };
+      v.look = (d, quick, mg = 1.06, mw = 1.06, keys = null) => { vis(); place(); dirty = true; asked = [mg, mw, keys]; const w = st.clientWidth; base = fit(visBox(keys, S.ex ? 1 : 0), new T.Vector3(d[0], d[1], d[2]), mg, mw * (labOn() && w >= WIDE ? w / (w - 2 * Math.min(170, w * 0.23)) : 1)); go(base, quick); }; // names stand left and right: leave room for them
+      let asked = null; v.refit = () => { if (!asked || !base || st.clientWidth < WIDE) return; land(); tmp.copy(cam.position).sub(C.target); if (tmp.length() < base.p.distanceTo(base.t) * 0.85) return; v.look([tmp.x, tmp.y, tmp.z], false, ...asked); };
       // tap twice: closer to that point; tap twice again: back
       v.near = pt => { land(); if (!base) return; tmp.copy(cam.position).sub(C.target); const full = base.p.distanceTo(base.t); if (tmp.length() < full * 0.6) return v.home(); go({ t: pt.clone(), p: pt.clone().addScaledVector(tmp, 0.45), r: base.r, c: base.t }); };
       v.cam = c => { if (c) { fly = null; base = c.b; C.minDistance = c.m; cam.position.copy(c.p); C.target.copy(c.t); C.cursor.copy(c.c); C.maxTargetRadius = c.r; C.update(); kick(); return c; } const q = fly && fly.q; return { p: (q ? q.p : cam.position).clone(), t: (q ? q.t : C.target).clone(), c: (q ? q.t : C.cursor).clone(), r: q ? q.r : C.maxTargetRadius, m: C.minDistance, b: base }; };
@@ -407,7 +411,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
       const vel = { x: 0, y: 0, tx: 0, ty: 0 }; // arrow speed now and wanted
       v.push = (x, y) => { land(); vel.tx = x; vel.ty = y; if (x || y) { vel.x = x * 0.6; vel.y = y * 0.6; if (!raf) last = performance.now(); } kick(); }; // speed follows real time, so a slow phone moves as far as a fast one
       v.touch = () => { cv.style.touchAction = S.fs ? 'none' : 'pan-y'; C.enablePan = S.fs; };
-      v.size = () => { const w = st.clientWidth, h = st.clientHeight; if (!w || !h) return; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); kick(); };
+      v.size = () => { const w = st.clientWidth, h = st.clientHeight; if (!w || !h) return; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); old = 2; kick(); };
       const vis = () => meshes.forEach(m => { const q = m.userData.mode, own = alone() && S.cut; m.visible = q === 'a' || (q === 'x' ? !own : q === 'y' ? own : (q === 'c') === S.cut); }) || K.groups.forEach(G => { G.o.visible = S.solo === G.k || (!alone() && !S.hid.has(G.k)); });
       const skin = () => {
         const s = S.step >= 0 ? o.path[S.step] : null, on = s ? s.on : S.wh ? [S.solo] : [], gh = s || S.wh;
@@ -419,12 +423,82 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
         meshes.forEach(m => { m.castShadow = !(S.ex && !S.solo) && !(gh && !on.includes(m.userData.k)); }); floor.visible = !S.solo && !S.ex; floor.children[1].visible = !gh; dirty = true;
         L.forEach(l => { l.on = s ? !!(s.leads && s.leads.includes(l.id)) : (l.id === 'air' || !!l.run) && S.run && !S.ex && !S.solo; l.g.visible = l.on && (!l.when || l.when(ST)); });
       };
-      v.apply = () => { vis(); skin(); kick(); };
+      v.apply = () => { vis(); skin(); old = 2; kick(); };
       const label = () => {
         const k = S.wh && S.solo; if (!k) { tag.hidden = true; return; }
         const b = visBox([k], exE), w = st.clientWidth, h = st.clientHeight; b.getCenter(tmp); tmp.y = b.max.y; tmp.project(cam);
         tag.hidden = false; tag.textContent = part(k)[1]; const tw = tag.offsetWidth / 2 + 6, x = Math.min(Math.max((tmp.x + 1) / 2 * w, tw), w - tw), y = Math.min(Math.max((1 - tmp.y) / 2 * h - 8, 34), h - 8); tag.style.transform = `translate(${x}px,${y}px) translate(-50%,-100%)`;
       };
+      /* Labels. The parts are drawn once more, very small and each in its own flat colour. This tells which parts can be seen and where there is most of them:
+         there the label is fixed, so it never points at a part that is behind another one. On a wide picture the names stand in two columns with a line to the part;
+         on a narrow one there are numbers (names in the steps, where only a few parts are shown). A name without room becomes a number. */
+      const WIDE = 520, lbs = st.querySelector('.v3-lbs'), LP = [...lbs.querySelectorAll('path')], idM = {}, rayL = new T.Raycaster();
+      const LT = o.parts.map(([k, n], i) => { const el = document.createElement('div'); el.className = 'v3-lb'; el.innerHTML = `<i>${i + 1}</i><span>${esc(n)}</span>`; el.hidden = true; lbs.appendChild(el); return { k, el, on: false, G: null, p: new T.Vector3() }; });
+      let idT = null, idB = null, old = 2, labT = 0, was0 = ''; // old: 1 = something moves, 2 = the state has changed
+      const see = q => { tmp.copy(q.p).add(q.G.o.position).project(cam); q.ax = (tmp.x + 1) / 2 * st.clientWidth; q.ay = (1 - tmp.y) / 2 * st.clientHeight; };
+      const scan = moving => {
+        const w = st.clientWidth, h = st.clientHeight, tw = 264, th = tw, want = S.step >= 0 ? o.path[S.step].on : null;
+        if (!idT) { idT = new env.constructor(tw, th); idB = new Uint8Array(tw * th * 4); } // square; the camera stretches the picture into it
+        const ms = meshes.map(m => m.material), gv = K.groups.map(G => G.o.visible), lv = L.map(l => l.g.visible), fv = floor.visible;
+        meshes.forEach(m => { const i = idx(m.userData.k), sd = m.material.side, q = i + '/' + sd; if (!idM[q]) { const M = idM[q] = new T.MeshStandardMaterial({ side: sd }); M.emissive.setRGB((i + 1) / 255, ((i + 1) * 37 % 256) / 255, 1); M.onBeforeCompile = c => { c.fragmentShader = c.fragmentShader.replace('#include <dithering_fragment>', 'gl_FragColor = vec4(emissive, 1.0);'); }; } m.material = idM[q]; });
+        K.groups.forEach(G => { if (want && !want.includes(G.k)) G.o.visible = false; }); L.forEach(l => { l.g.visible = false; }); floor.visible = false;
+        R.setRenderTarget(idT); R.render(sc, cam); R.readRenderTargetPixels(idT, 0, 0, tw, th, idB); R.setRenderTarget(null);
+        meshes.forEach((m, i) => { m.material = ms[i]; }); K.groups.forEach((G, i) => { G.o.visible = gv[i]; }); L.forEach((l, i) => { l.g.visible = lv[i]; }); floor.visible = fv;
+        // how far is every point from the edge of its part
+        const id = new Uint8Array(tw * th), ds = new Uint16Array(tw * th), n = LT.length, mx = new Uint16Array(n + 1), ar = new Uint32Array(n + 1), pt = new Int32Array(n + 1);
+        for (let i = 0; i < id.length; i++) { const a = idB[i * 4]; id[i] = a && a <= n && idB[i * 4 + 1] === a * 37 % 256 ? a : 0; }
+        for (let y = 1; y < th - 1; y++) for (let x = 1; x < tw - 1; x++) { const i = y * tw + x, a = id[i]; if (a) { ar[a]++; ds[i] = 1 + Math.min(id[i - 1] === a ? ds[i - 1] : 0, id[i - tw] === a ? ds[i - tw] : 0, id[i - tw - 1] === a ? ds[i - tw - 1] : 0, id[i - tw + 1] === a ? ds[i - tw + 1] : 0); } }
+        for (let y = th - 2; y > 0; y--) for (let x = tw - 2; x > 0; x--) { const i = y * tw + x, a = id[i]; if (a) { ds[i] = Math.min(ds[i], 1 + Math.min(id[i + 1] === a ? ds[i + 1] : 0, id[i + tw] === a ? ds[i + tw] : 0, id[i + tw + 1] === a ? ds[i + tw + 1] : 0, id[i + tw - 1] === a ? ds[i + tw - 1] : 0)); if (ds[i] > mx[a]) { mx[a] = ds[i]; pt[a] = i; } } }
+        const aim = (q, a) => { q.G = null; if (mx[a] < 2 || ar[a] < 12) return; rayL.setFromCamera(new T.Vector2((pt[a] % tw + 0.5) / tw * 2 - 1, (Math.floor(pt[a] / tw) + 0.5) / th * 2 - 1), cam);
+          const hit = rayL.intersectObjects(meshes.filter(m => m.userData.k === q.k && m.visible && m.parent.visible), false)[0]; if (hit) { q.G = hit.object.parent.userData.G; q.p.copy(hit.point).sub(q.G.o.position); see(q); } };
+        const at = q => { see(q); const x = Math.floor(q.ax / w * tw), y = Math.floor((1 - q.ay / h) * th); return x > 0 && y > 0 && x < tw - 1 && y < th - 1 ? y * tw + x : 0; };
+        // machine running, camera still: the labels stay where they are; only the end of a line moves when its part has moved away
+        const now0 = [...cam.position.toArray(), ...C.target.toArray(), exE].map(x => x.toFixed(3)).join(), hold = moving && old !== 2 && now0 === was0; was0 = now0;
+        if (hold) { LT.forEach((q, j) => { if (!q.on) return; q.miss = id[at(q)] === j + 1 ? 0 : (q.miss || 0) + 1; if (q.miss > 2) { q.miss = 0; const x = q.ax, y = q.ay; aim(q, j + 1); if (!q.G) { q.on = false; q.el.hidden = true; } else if (!q.ab) { q.ox = q.cx += x - q.ax; q.oy = q.cy += y - q.ay; } } }); return; }
+        LT.forEach((q, j) => { const a = j + 1; q.ar = ar[a]; q.miss = 0; if (q.G && mx[a] > 1) { const i = at(q); if (i && id[i] === a && ds[i] >= Math.max(2, mx[a] * 0.45)) return; } aim(q, a); }); // stay where it was, if that is still a good place
+        LT.forEach(q => { q.hit = 0; if (q.G) { const a = id[at(q)]; q.hit = a ? LT[a - 1].k : 0; } });
+        arrange(w, h);
+      };
+      const arrange = (w, h) => {
+        const r0 = st.getBoundingClientRect(), cross = (a, b, p) => a.x0 < b.x1 + p && b.x0 < a.x1 + p && a.y0 < b.y1 + p && b.y0 < a.y1 + p;
+        const no = [...fig.querySelectorAll('.v3-ov button, .v3-ov select')].filter(b => b.offsetWidth).map(b => { const r = b.getBoundingClientRect(); return { x0: r.left - r0.left, x1: r.right - r0.left, y0: r.top - r0.top, y1: r.bottom - r0.top }; });
+        const live = LT.filter(q => q.G), wide = w >= WIDE, names = wide || S.step >= 0, put = [];
+        const size = (q, num) => { q.num = num; q.el.hidden = false; q.el.classList.toggle('num', num); q.w = q.el.offsetWidth; q.h = q.el.offsetHeight; };
+        lbs.classList.toggle('narrow', !wide); live.forEach(q => size(q, !names)); let rest = live;
+        if (wide) {
+          const mid = live.reduce((a, q) => [Math.min(a[0], q.ax), Math.max(a[1], q.ax)], [w, 0]), cx = Math.min(Math.max((mid[0] + mid[1]) / 2, w * 0.35), w * 0.65), sd = [[], []], ST5 = 5, N = Math.floor(h / ST5); rest = [];
+          live.forEach(q => sd[q.ax < cx ? 0 : 1].push(q)); sd.forEach(a => a.sort((p, q) => p.ay - q.ay));
+          // best heights for one column in the given order: short lines, no overlap, not on a button
+          const col = (a, side) => { if (!a.length) return []; const mw = Math.max(...a.map(q => q.w)), x0 = side ? w - 10 - mw : 10, bad = no.filter(b => b.x0 < x0 + mw + 4 && b.x1 > x0 - 4); let F = null; const from = [];
+            a.forEach((q, i) => { const E = new Float64Array(N).fill(Infinity), B = new Int16Array(N).fill(-1); let best = Infinity, bi = -1, u = 0; const gap = i ? (a[i - 1].h + q.h) / 2 + 5 : 0;
+              for (let y = 0; y < N; y++) { const c = y * ST5; if (i) for (; u < N && u * ST5 <= c - gap; u++) if (F[u] < best) { best = F[u]; bi = u; } if (c - q.h / 2 < 6 || c + q.h / 2 > h - 6 || bad.some(b => c + q.h / 2 + 5 > b.y0 && c - q.h / 2 - 5 < b.y1)) continue; const g = i ? best : 0; if (g < Infinity) { E[y] = g + Math.abs(c - q.ay); B[y] = bi; } } F = E; from.push(B); });
+            let y = F.indexOf(Math.min(...F)); if (F[y] === Infinity) return null; const Y = []; for (let i = a.length - 1; i >= 0; i--) { Y[i] = y * ST5; y = from[i][y]; } return Y; };
+          const end = (q, side) => side ? w - 10 - q.w : 10 + q.w, turn = (a, b, c, d, e, f) => Math.sign((c - a) * (f - b) - (d - b) * (e - a));
+          for (let t = 0; t < 60; t++) { const Y = [col(sd[0], 0), col(sd[1], 1)], f = Y.indexOf(null);
+            if (f < 0) { let sw = false; [0, 1].forEach(s => { const a = sd[s]; for (let i = 0; i < a.length && !sw && t < 30; i++) for (let j = i + 1; j < a.length && !sw; j++) { const p = a[i], q = a[j], x1 = end(p, s), x2 = end(q, s); if (turn(x1, Y[s][i], p.ax, p.ay, x2, Y[s][j]) !== turn(x1, Y[s][i], p.ax, p.ay, q.ax, q.ay) && turn(x2, Y[s][j], q.ax, q.ay, x1, Y[s][i]) !== turn(x2, Y[s][j], q.ax, q.ay, p.ax, p.ay)) { a[i] = q; a[j] = p; sw = true; } } }); if (sw) continue; // two lines cross: change places
+              [0, 1].forEach(s => sd[s].forEach((q, i) => { q.ab = true; q.tx = s ? w - 10 - q.w / 2 : 10 + q.w / 2; q.ty = Y[s][i]; put.push(q); })); break; }
+            const a = sd[f], b = sd[1 - f]; // no room: the part nearest to the middle goes to the other side, or the smallest part gets only its number
+            if (b.length + 1 < a.length) { const q = a.reduce((p, c) => Math.abs(c.ax - cx) < Math.abs(p.ax - cx) ? c : p); a.splice(a.indexOf(q), 1); b.push(q); b.sort((p, c) => p.ay - c.ay); } else { const q = a.reduce((p, c) => c.ar < p.ar ? c : p); a.splice(a.indexOf(q), 1); rest.push(q); } }
+          rest.forEach(q => size(q, true));
+        }
+        // labels close to their part: the first free place around it, small parts first
+        const bx = q => ({ x0: q.tx - q.w / 2, x1: q.tx + q.w / 2, y0: q.ty - q.h / 2, y1: q.ty + q.h / 2 }), used = put.map(bx);
+        const near = (q, hard) => { for (const d of q.num ? [0, 14, 24, 36, 50, 66, 86, 110] : [12, 22, 34, 48, 64, 84, 110, 140]) for (let i = 0; i < (d ? 16 : 1); i++) { const a = i * Math.PI / 8 - Math.PI / 2; q.tx = q.ax + (d ? Math.cos(a) * (q.w / 2 + d) : 0); q.ty = q.ay + (d ? Math.sin(a) * (q.h / 2 + d) : 0); const b = bx(q);
+          if (b.x0 < 4 || b.y0 < 4 || b.x1 > w - 4 || b.y1 > h - 4 || no.some(n => cross(n, b, 3)) || used.some(n => cross(n, b, 3)) || (hard && live.some(n => n !== q && n.ax > b.x0 - 5 && n.ax < b.x1 + 5 && n.ay > b.y0 - 5 && n.ay < b.y1 + 5))) continue; return true; } return false; };
+        rest.sort((p, q) => p.ar - q.ar).forEach(q => { q.ab = false; let ok = near(q, true) || near(q, false); if (!ok && !q.num) { size(q, true); ok = near(q, true) || near(q, false); } if (ok) { put.push(q); used.push(bx(q)); q.ox = q.tx - q.ax; q.oy = q.ty - q.ay; } });
+        LT.forEach(q => { const on = put.includes(q); if (!on || !q.on || q.was !== q.ab) q.nw = true; q.on = on; q.was = q.ab; q.el.hidden = !on; });
+      };
+      const labels = (t, moving) => {
+        const on = labOn(); lbs.hidden = !on; if (!on) { labT = 0; old = 2; return false; } if (moving && !old) old = 1;
+        if (!st.clientWidth) return false; labT -= t; if (old && (!moving || labT <= 0)) { scan(moving); labT = fly || vel.x || vel.y || !S.run ? 0.25 : 0.5; old = moving ? 1 : 0; }
+        const f = reduced() ? 1 : 1 - Math.exp(-Math.min(t, 0.1) * 11), w = st.clientWidth, h = st.clientHeight, d = ['', '']; let go = false;
+        LT.forEach(q => { if (!q.on) return; see(q); const out = q.ax < 0 || q.ay < 0 || q.ax > w || q.ay > h; q.el.hidden = out; if (out) return;
+          const gx = q.ab ? q.tx : q.ox, gy = q.ab ? q.ty : q.oy; if (q.nw) { q.cx = gx; q.cy = gy; q.nw = false; } q.cx += (gx - q.cx) * f; q.cy += (gy - q.cy) * f; if (Math.abs(gx - q.cx) + Math.abs(gy - q.cy) > 0.4) go = true; else { q.cx = gx; q.cy = gy; }
+          q.x = q.ab ? q.cx : q.ax + q.cx; q.y = q.ab ? q.cy : q.ay + q.cy; q.el.style.transform = `translate(${(q.x - q.w / 2).toFixed(1)}px,${(q.y - q.h / 2).toFixed(1)}px)`;
+          const ex = Math.min(Math.max(q.ax, q.x - q.w / 2), q.x + q.w / 2), ey = q.ab ? q.y : Math.min(Math.max(q.ay, q.y - q.h / 2), q.y + q.h / 2); if (Math.hypot(ex - q.ax, ey - q.ay) > 3) { const e = `M${q.ax.toFixed(1)} ${q.ay.toFixed(1)}`; d[0] += `${e}L${ex.toFixed(1)} ${ey.toFixed(1)}`; d[1] += e + 'h.01'; } });
+        LP.forEach((p, i) => p.setAttribute('d', d[i >> 1])); return go;
+      };
+      const labAt = (x, y) => { let k = null, b = 1e9; if (!lbs.hidden) LT.forEach(q => { const p = q.num ? 7 : 3, e = Math.hypot(x - q.x, y - q.y); if (q.on && !q.el.hidden && Math.abs(x - q.x) < q.w / 2 + p && Math.abs(y - q.y) < q.h / 2 + p && e < b) { b = e; k = q.k; } }); return k; };
       // slow device: first fewer pixels and a still shadow, then a plain light without shadow and surface relief
       let level = 0, n = 0, sum = 0;
       const ease = l => { level = l; R.setPixelRatio(l > 1 ? 1 : Math.min(window.devicePixelRatio || 1, 1.25)); if (l > 1) { sun.castShadow = false; soft.forEach(q => sc.remove(q)); sc.environmentIntensity = 0.6; Object.values(K.mats).forEach(m => { m.bumpMap = null; if (m.defines) { delete m.defines.ETO_AGE; } m.needsUpdate = true; }); LK.all.forEach(t => { if (t.anisotropy > 1) { t.anisotropy = 1; t.needsUpdate = true; } }); } v.size(); };
@@ -441,7 +515,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
         if (vel.tx || vel.ty || vel.x || vel.y) { const f = 1 - Math.exp(-real * 12); vel.x += (vel.tx - vel.x) * f; vel.y += (vel.ty - vel.y) * f; if (!vel.tx && !vel.ty && Math.hypot(vel.x, vel.y) < 0.02) vel.x = vel.y = 0; else if (S.mode === 'mv') pan(vel.x * real * 0.5, vel.y * real * 0.5); else orbit(vel.x * real * 1.3, vel.y * real * 1.1); more = true; }
         if (C.update()) more = true;
         if (dirty || (S.run && level < 1)) { R.shadowMap.needsUpdate = true; dirty = false; }
-        R.render(sc, cam); label(); pace(more ? real : 0);
+        R.render(sc, cam); label(); pace(more ? real : 0); if (labels(real, more)) more = true;
         if (more && seen && st.clientWidth) kick();
       };
       const kick = () => { if (!raf && !dead) raf = requestAnimationFrame(frame); };
@@ -453,19 +527,22 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
       cv.addEventListener('pointerdown', e => { dn = { x: e.clientX, y: e.clientY, t: e.timeStamp }; });
       cv.addEventListener('pointerup', e => {
         if (!dn || Math.hypot(e.clientX - dn.x, e.clientY - dn.y) > 8 || e.timeStamp - dn.t > 700) return; dn = null;
-        const r = cv.getBoundingClientRect(); ray.setFromCamera(new T.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), cam);
+        const r = cv.getBoundingClientRect(), lk = labAt(e.clientX - r.left, e.clientY - r.top); if (lk) { if (one) { clearTimeout(one); one = 0; } solo(lk); return; }
+        ray.setFromCamera(new T.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), cam);
         const seenM = meshes.filter(m => m.visible && m.parent.visible), h = ray.intersectObjects(seenM.filter(m => m.material.opacity > 0.5), false)[0] || ray.intersectObjects(seenM, false)[0];
         if (one) { clearTimeout(one); one = 0; if (h) v.near(h.point); return; }
         one = setTimeout(() => { one = 0; if (h && !dead && !alone()) solo(h.object.userData.k); }, 260);
       });
+      cv.addEventListener('pointermove', e => { if (!e.buttons && e.pointerType === 'mouse') { const r = cv.getBoundingClientRect(); cv.style.cursor = labAt(e.clientX - r.left, e.clientY - r.top) ? 'pointer' : ''; } });
       cv.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!dead) { const f = fail; api.dispose(); f('The 3D view was stopped by the device. Reopen this section to start it again.'); } });
       const ro = new ResizeObserver(() => v.size()); ro.observe(st);
       const io = new IntersectionObserver(x => { seen = x[x.length - 1].isIntersecting; if (seen) { last = performance.now(); kick(); } }); io.observe(st);
-      v.dispose = () => { ro.disconnect(); io.disconnect(); if (raf) cancelAnimationFrame(raf); C.dispose(); meshes.forEach(m => m.geometry.dispose()); Object.values(K.mats).forEach(m => m.dispose()); LK.all.forEach(t => t.dispose()); floor.children.forEach(m => { m.geometry.dispose(); m.material.dispose(); }); if (sun.shadow.map) sun.shadow.map.dispose(); L.forEach(l => l.g.children.forEach(m => m.geometry.dispose())); sc.environment && sc.environment.dispose(); R.dispose(); cv.remove(); if (R.forceContextLoss) R.forceContextLoss(); };
+      v.dispose = () => { ro.disconnect(); io.disconnect(); if (raf) cancelAnimationFrame(raf); C.dispose(); meshes.forEach(m => m.geometry.dispose()); Object.values(K.mats).forEach(m => m.dispose()); LK.all.forEach(t => t.dispose()); floor.children.forEach(m => { m.geometry.dispose(); m.material.dispose(); }); if (sun.shadow.map) sun.shadow.map.dispose(); L.forEach(l => l.g.children.forEach(m => m.geometry.dispose())); env.dispose(); if (idT) idT.dispose(); Object.values(idM).forEach(m => m.dispose()); LT.forEach(q => q.el.remove()); lbs.hidden = true; R.dispose(); cv.remove(); if (R.forceContextLoss) R.forceContextLoss(); };
       v.seen = () => { const b = visBox(null, exE), q = { keys: [...new Set(K.groups.filter(G => G.o.visible).map(G => G.k))], x: 0, y: 0, w: 0, h: 0, a: Math.atan2(cam.position.x - C.target.x, cam.position.z - C.target.z) }; let x0 = 9, x1 = -9, y0 = 9, y1 = -9; cam.updateMatrixWorld();
         for (let i = 0; i < 8; i++) { tmp.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).project(cam); x0 = Math.min(x0, tmp.x); x1 = Math.max(x1, tmp.x); y0 = Math.min(y0, tmp.y); y1 = Math.max(y1, tmp.y); }
         q.x = (x0 + x1) / 2; q.y = (y0 + y1) / 2; q.w = (x1 - x0) / 2; q.h = (y1 - y0) / 2; return q; };
       v.std = () => ({ looks: [...new Set(Object.values(K.mats).map(m => m.userData.l.look).filter(Boolean))], plain: Object.values(K.mats).filter(m => !m.userData.l.look).length, shadow: R.shadowMap.enabled && meshes.every(m => m.receiveShadow) }); // for tools/qa3d.js
+      v.labels = () => lbs.hidden ? [] : LT.filter(q => q.on).map(q => ({ k: q.k, num: q.num, x: q.x, y: q.y, w: q.w, h: q.h, ax: q.ax, ay: q.ay, at: q.hit })); // for tools/qa3d.js
       v.stats = () => ({ tris: R.info.render.triangles, calls: R.info.render.calls, level, programs: R.info.programs.length });
       v.snap = (w, h, type, q, eye) => { R.setPixelRatio(1); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); exE = exT = S.ex ? 1 : 0; place(); while (todo.length) dig(); v.home(true); v.zoom(1.12); if (eye) { C.target.set(...eye.to); cam.position.set(...eye.from); } C.update(); R.shadowMap.needsUpdate = true; R.render(sc, cam); const u = cv.toDataURL(type, q); R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); v.size(); return u; };
       v.touch(); v.size(); vis(); skin(); place(); v.home(true); R.shadowMap.needsUpdate = true; R.render(sc, cam);
