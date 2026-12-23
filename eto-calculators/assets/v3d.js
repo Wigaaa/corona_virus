@@ -4,7 +4,7 @@
    read only when a model is opened, so other pages are not slowed down.
 
    STANDARD FOR EVERY 3D MODEL (see README, “3D model standard”): realistic look. Use the materials of LOOKS below
-   (paint, cast, lam, lamf, wind, bare, turned, zinc, galv, plastic, rubber, pcb, label) and not plain colours for metal parts,
+   (paint, cast, lam, lamf, wind, bare, turned, zinc, galv, plastic, rubber, glass, pcb, label) and not plain colours for metal parts,
    real small parts (bolts, cables with lugs and glands, labels), bevelled edges, the shared studio light and shadows. */
 (function () {
   const REG = {}; let cur = null, libP = null;
@@ -169,7 +169,7 @@ ${o.mm ? `<div class="v3-sc" title="${esc(o.scale || 'Real size')}, true at the 
       turned: M => set(M, { metalness: 1, roughness: 0.27, map: sized(turned(), 1.5, 1) }),                              // machined steel
       zinc: M => set(M, { metalness: 0.9, roughness: 0.36, bumpMap: sized(rough(), 5, 5), bumpScale: 0.0006 }),          // plated bolts, eyes
       galv: M => set(M, { metalness: 0.62, roughness: 0.4, bumpMap: sized(rough(), 3, 3), bumpScale: 0.0005 }),         // zinc-plated steel sheet (large flat faces)
-      plastic: M => set(M, { metalness: 0, roughness: 0.52 }), rubber: M => set(M, { metalness: 0, roughness: 0.78 }),
+      plastic: M => set(M, { metalness: 0, roughness: 0.52 }), rubber: M => set(M, { metalness: 0, roughness: 0.78 }), glass: M => set(M, { metalness: 0, roughness: 0.06 }), // glass: seen through, no shadow
       pcb: M => set(M, { metalness: 0.05, roughness: 0.45, map: sized(tracks(), 2.4, 2.4) }),
       label: (M, l) => set(M, { metalness: 0, roughness: 0.5, map: Object.assign(tex(Math.round(l.w * 900), Math.round(l.h * 900), l.draw, false), { colorSpace: T.SRGBColorSpace }) })
     };
@@ -397,7 +397,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
       const MO = o.motion, ST = MO ? Object.assign({}, MO.start) : {}; let mt = 0, mk = '';
       const move = t => { if (!MO) return false; const k = S.step + (S.run ? 'r' : ''); if (k !== mk) { mk = k; mt = 0; } mt += t; const f = S.ex || alone() ? null : S.step >= 0 ? o.path[S.step].st : S.run ? MO.run : null, jump = reduced(), w = typeof f === 'function' ? f(jump && S.step >= 0 ? 99 : mt) : f; let on = false;
         Object.keys(MO.start).forEach(q => { const to = w && w[q] !== undefined ? w[q] : MO.start[q], d = to - ST[q], sp = MO.speed[q] || 2, m = (sp.length ? sp[d > 0 ? 0 : 1] : sp) * t; if (!d) return; ST[q] = jump || Math.abs(d) <= m ? to : ST[q] + Math.sign(d) * m; on = true; }); return on; };
-      const set = (G, e, a) => { const q = alone() ? G.so : G.ex, f = alone() ? 1 : S.solo ? 0 : e; G.o.position.set(q[0] * f, q[1] * f, q[2] * f); (G.ft || (G.ft = new T.Vector3())).copy(G.o.position); if (G.spin) G.o.rotation.x = S.solo ? 0 : a; if (G.mv) { G.o.rotation.set(0, 0, 0); G.o.scale.set(1, 1, 1); const at = G.o.position.clone(); G.o.position.set(0, 0, 0); G.mv(G.o, alone() ? MO.start : ST, S.solo ? 0 : a); G.o.position.add(at); if (Math.abs(G.o.quaternion.w) < 0.99999) G.rot = true; if (!G.rot) G.ft.copy(G.o.position); } }; // ft = what a label follows: the way of a sliding part, but not the turning of a wheel
+      const set = (G, e, a) => { const q = alone() ? G.so : G.ex, f = alone() ? 1 : S.solo ? 0 : e; G.o.position.set(q[0] * f, q[1] * f, q[2] * f); (G.ft || (G.ft = new T.Vector3())).copy(G.o.position); if (G.spin) G.o.rotation.x = S.solo ? 0 : a; if (G.mv) { G.o.rotation.set(0, 0, 0); G.o.scale.set(1, 1, 1); const at = G.o.position.clone(); G.o.position.set(0, 0, 0); G.mv(G.o, alone() ? MO.start : ST, S.solo ? 0 : a); G.o.position.add(at); if (Math.abs(G.o.quaternion.w) < 0.99999) G.rot = true; if (!G.rot && !G.o.userData.hold) G.ft.copy(G.o.position); } }; // userData.hold: a part that only bends (scale) keeps its label // ft = what a label follows: the way of a sliding part, but not the turning of a wheel
       const place = () => K.groups.forEach(G => set(G, exE, ang));
       const visBox = (keys, t) => { box.makeEmpty(); K.groups.forEach(G => { if (keys ? !keys.includes(G.k) : !G.o.visible) return; set(G, t, 0); G.o.updateMatrixWorld(true); G.o.children.forEach(m => { if (m.isMesh && m.visible) box.expandByObject(m); }); set(G, exE, ang); }); return box.clone(); };
       // camera distance so that the whole box is inside the picture
@@ -429,9 +429,9 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
         Object.values(K.mats).forEach(M => {
           const k = M.userData.k, hit = on.includes(k), g = gh && !hit;
           M.emissive.set(hit ? (s ? 0x16a34a : 0xf59e0b) : 0x000000); M.emissiveIntensity = hit ? (s ? 0.045 : 0.1) * (!o.flat ? 1 : M.userData.l.look === 'label' ? 0.2 : Math.min(1, 0.22 + M.color.r + M.color.g)) : 0; // dark plastic would turn all green
-          if (M.transparent !== !!g) { M.transparent = !!g; M.depthWrite = !g; M.needsUpdate = true; } M.opacity = g ? (s ? 0.13 : 0.1) : 1;
+          const b = M.userData.l.look === 'glass' ? 0.2 : 1, q = g || b < 1; if (M.transparent !== !!q) { M.transparent = !!q; M.depthWrite = !q; M.needsUpdate = true; } M.opacity = g ? (s ? 0.13 : 0.1) * b : b;
         });
-        meshes.forEach(m => { m.castShadow = !(S.ex && !S.solo) && !(gh && !on.includes(m.userData.k)); }); floor.visible = !S.solo && !S.ex; floor.children[1].visible = !gh; dirty = true;
+        meshes.forEach(m => { m.castShadow = !(S.ex && !S.solo) && !(gh && !on.includes(m.userData.k)) && m.material.opacity > 0.5; }); floor.visible = !S.solo && !S.ex; floor.children[1].visible = !gh; dirty = true;
         L.forEach(l => { l.on = s ? !!(s.leads && s.leads.includes(l.id)) : (l.id === 'air' || !!l.run) && S.run && !S.ex && !S.solo; l.g.visible = l.on && (!l.when || l.when(ST)); });
       };
       v.apply = () => { vis(); skin(); old = 2; kick(); };

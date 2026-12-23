@@ -120,7 +120,7 @@
         ['Pressure transmitter', '4–20 mA (often 2-wire)', 'Scaled to its range, e.g. 4 mA = 0 bar, 20 mA = 10 bar; used for indication, alarm and slowdown'],
         ['Pressure switch', 'Contact (NO / NC)', 'Trips at a set point – often the separate shutdown sensor; wired fail-safe'],
         ['Differential pressure', '4–20 mA or contact', 'Filter clogging (lube oil, fuel)'],
-        ['Level switch / transmitter', 'Contact or 4–20 mA', 'Expansion tanks, sump, fuel service tank']]) +
+        ['Level switch / transmitter', 'Contact or 4–20 mA', 'Expansion tanks, sump, fuel service tank']]) + `<p>🧊 See one in 3D, cut open, from the diaphragm to the 4–20 mA loop: ${A('transmitter3d.html', 'Pressure Transmitter 3D Model')}.</p>` +
       L([
         'NAMUR NE 43: a 4–20 mA signal below 3.6 mA or above 21 mA is a failure (wire break, short or transmitter fault), not a value – see ' + A('iasplc.html', 'IAS, PLC &amp; Alarms') + '.',
         'Check the range on the transmitter label against the alarm system scaling – a 0–10 bar transmitter scaled as 0–16 bar gives wrong values and wrong alarms.',

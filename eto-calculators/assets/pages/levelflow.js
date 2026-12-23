@@ -108,7 +108,7 @@
         'Test switches by really moving the level (or the float) where possible.']) + NOTE
     ],
     ['hydro', '📏', 'Hydrostatic level', () =>
-      '<p>The pressure at the bottom of a liquid column depends on its height and density: <b>p = ρ × g × h</b>. A pressure transmitter at or near the bottom of a tank therefore measures level – as long as the density is known.</p>' +
+      '<p>The pressure at the bottom of a liquid column depends on its height and density: <b>p = ρ × g × h</b>. A pressure transmitter at or near the bottom of a tank therefore measures level – as long as the density is known.</p>' + `<p>🧊 See how it works inside: ${A('transmitter3d.html', 'Pressure Transmitter 3D Model')}.</p>` +
       L([
         '<b>Density matters</b>: a transmitter set up for one liquid reads wrongly on another, and temperature changes the density as well. In mass terms, for a tank of constant cross-section the reading follows the mass of liquid, not its height.',
         'Derived example: 3 m of fresh water (1000 kg/m³) gives about 0.29 bar; the same pressure under sea water (about 1025 kg/m³) means about 2.93 m.',
