@@ -72,6 +72,7 @@
     { f: 'azimuth3d.html', n: 'Azimuth Thruster 3D Model', i: '🧊', c: '#0f766e', lvl: 3, d: 'After a real ABB Azipod CO1250, a podded electric thruster. Turn it, cut it open, take it apart and run it: steering motors, slewing bearing, slip rings, strut, permanent-magnet motor, seals, propeller. What fails and what to check' },
     { f: 'purifier3d.html', n: 'Fuel Oil Purifier 3D Model', i: '🧊', c: '#15803d', lvl: 3, d: 'After a real Alfa Laval MAB 103B-24, a small purifier with a solid bowl. Turn it, cut it open, take it apart and run it: motor, friction coupling, worm gear, bowl, disc stack, gravity disc, pump, brake. Watch it start, make the water seal, separate and stop; what fails and what to check' },
     { f: 'compressor3d.html', n: 'Starting Air Compressor 3D Model', i: '🧊', c: '#be123c', lvl: 3, d: 'After a real Sauer WP 33 L, two stages, air-cooled, 30 bar class. Turn it, cut it open, take it apart and run it: motor, coupling, crankshaft, pistons, valves, fan, coolers, safety valves, separator, drain valve. Follow the air step by step; what fails and what to check' },
+    { f: 'pump3d.html', n: 'Centrifugal Pump 3D Model', i: '🧊', c: '#0891b2', lvl: 3, d: 'After a real DESMI NSL125-265, a vertical in-line cooling water pump. Turn it, cut it open, take it apart and run it: impeller, wear ring, shaft seal, bearing, coupling, motor, with faults and checks' },
     { f: 'dieselgen.html', n: 'Diesel Generators (Guide)', i: '🛢️', c: '#ea580c', lvl: 3, d: 'Engine control & governor, alternator & AVR, synchronising & load sharing, protection, emergency generator, maintenance & troubleshooting' },
     { f: 'dieselelectric.html', n: 'Diesel-Electric Propulsion (Guide)', i: '⚡', c: '#be123c', lvl: 3, d: 'Electric ship propulsion: single-line diagram, losses & cooling, drives & harmonics, propulsion motors, power limits, blackout prevention, rules, alarms & troubleshooting' },
     { f: 'shaftgen.html', n: 'Shaft Generators (Guide)', i: '⚙️', c: '#be123c', lvl: 3, d: 'Main-engine-driven generators: fixed-ratio vs converter systems, PTO / PTI / PTH, operation, protection and faults' },
@@ -239,13 +240,13 @@
     ['guide', 'X', 'Future Smart Marine Technologies', 'Autonomous ships (MASS), wind-assisted propulsion, hybrid power & shore power, solar PV, fully electric ships & charging, Li-ion batteries, fuel cells & DC grids, SEEMP & energy efficiency', '#059669', 'mass waps hybrid solarpv eship liion fuelcell energyeff'],
     ['guide', 'R', 'Rules & Regulations', 'SOLAS, Port State Control, ISM Code, STCW, surveys & class', '#475569', 'solasel psc ismcode stcw survey'],
     ['guide', '9', 'Practical Skills & Career', 'Workshop tools, test instruments, multimeter & clamp-meter tricks, handover, interview', '#7c3aed', 'workshop instruments metertricks handover interview'],
-    ['model', 'V', '3D Models', 'Machines you can turn, cut open, take apart and run on the screen', '#0e7490', 'alternator3d motor3d acb3d contactor3d azimuth3d purifier3d compressor3d']
+    ['model', 'V', '3D Models', 'Machines you can turn, cut open, take apart and run on the screen', '#0e7490', 'alternator3d motor3d acb3d contactor3d azimuth3d purifier3d compressor3d pump3d']
   ].map(g => ({ sec: g[0], key: g[1], name: g[2], sub: g[3], c: g[4], files: g[5].split(' ').map(f => f + '.html') }));
   const ORDERED = LAYOUT === 'A' ? GROUPS.flatMap(g => g.files).map(f => PAGES.find(p => p.f === f)).filter(Boolean) : PAGES;
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.02.70';
+  const VERSION = '2027.02.71';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 

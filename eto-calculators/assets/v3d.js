@@ -281,7 +281,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
     function stop() { pause(); S.step = -1; }
     function step(i) {
       const n = o.path.length, from = S.step; S.step = (i + n) % n; S.sel = null; S.cut = true; S.hid.clear(); S.run = !reduced();
-      const wasEx = S.ex; S.ex = false; paint(); if (V) { V.apply(); const to = o.path[S.step].view, had = from >= 0 && o.path[from].view; if (to) V.look(to, false, 0.93, 1); else if (from < 0 || wasEx || had) V.home(); } // a step may bring its own viewing side
+      const wasEx = S.ex; S.ex = false; paint(); if (V) { V.apply(); const to = o.path[S.step].view, had = from >= 0 && o.path[from].view; const zm = o.path[S.step].zoom; if (to) V.look(to, false, zm ? 1.14 : 0.93, zm ? 1.22 : 1, zm); else if (from < 0 || wasEx || had) V.home(); } // a step may bring its own viewing side, and the parts to frame (zoom)
     }
 
     // ---- full screen and single-part view. Each one adds a step to the history, so the phone's back button closes it
@@ -396,7 +396,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
       const go = (q, quick) => { C.minDistance = Math.min(1.2, q.r * 0.6); C.maxTargetRadius = Infinity; if (quick || reduced()) { cam.position.copy(q.p); C.target.copy(q.t); hold(q); C.update(); fly = null; } else fly = { t: 0, q, p0: cam.position.clone(), t0: C.target.clone() }; kick(); };
       const land = () => { if (fly) { hold(fly.q); fly = null; } };
       v.home = quick => { const pv = alone() && o.views.parts && o.views.parts[S.solo], d = alone() ? pv || o.views.part : o.views[S.ex && !S.solo ? 'ex' : 'home']; v.look(d, quick, alone() ? 1.04 : 0.93, alone() ? 1.04 : 1); };
-      v.look = (d, quick, mg = 1.06, mw = 1.06) => { vis(); place(); dirty = true; base = fit(visBox(null, S.ex ? 1 : 0), new T.Vector3(d[0], d[1], d[2]), mg, mw); go(base, quick); };
+      v.look = (d, quick, mg = 1.06, mw = 1.06, keys = null) => { vis(); place(); dirty = true; base = fit(visBox(keys, S.ex ? 1 : 0), new T.Vector3(d[0], d[1], d[2]), mg, mw); go(base, quick); };
       // tap twice: closer to that point; tap twice again: back
       v.near = pt => { land(); if (!base) return; tmp.copy(cam.position).sub(C.target); const full = base.p.distanceTo(base.t); if (tmp.length() < full * 0.6) return v.home(); go({ t: pt.clone(), p: pt.clone().addScaledVector(tmp, 0.45), r: base.r, c: base.t }); };
       v.cam = c => { if (c) { fly = null; base = c.b; C.minDistance = c.m; cam.position.copy(c.p); C.target.copy(c.t); C.cursor.copy(c.c); C.maxTargetRadius = c.r; C.update(); kick(); return c; } const q = fly && fly.q; return { p: (q ? q.p : cam.position).clone(), t: (q ? q.t : C.target).clone(), c: (q ? q.t : C.cursor).clone(), r: q ? q.r : C.maxTargetRadius, m: C.minDistance, b: base }; };

@@ -51,6 +51,7 @@ return ETO.fig({ id: 'prs', title: 'Restart after blackout – sequential groups
   const S = [
     ['overview', '💧', 'Pumps overview', () =>
       `<p>Pumps are among the most numerous electrical consumers on any ship or offshore unit – from small sewage and hydrophore pumps to large ballast, cargo, fire and mud pumps. For the ETO a pump is a <b>motor + starter / drive + control + protection</b> system: most pump problems reported to the ETO are a mix of electrical, control and hydraulic causes.</p>` +
+      `<p>🧊 See one in 3D, cut open and running: ${A('pump3d.html', 'Centrifugal Pump 3D Model')}.</p>` +
       H('Two basic families') + L([
         '<b>Rotodynamic (centrifugal)</b> – an impeller adds velocity / pressure; flow varies strongly with system pressure. Most sea water, fresh water, ballast, fire and cooling pumps.',
         '<b>Positive displacement (PD)</b> – a fixed volume is moved each revolution (gear, screw, piston, vane, diaphragm); flow is almost independent of pressure. Fuel, lube oil, hydraulic, sludge, bilge separator feed, mud pumps.',
