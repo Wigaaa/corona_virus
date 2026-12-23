@@ -284,7 +284,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
     function stop() { pause(); S.step = -1; }
     function step(i) {
       const n = o.path.length, from = S.step; S.step = (i + n) % n; S.sel = null; S.cut = true; S.hid.clear(); S.run = !reduced();
-      const wasEx = S.ex; S.ex = false; paint(); if (V) { V.apply(); const to = o.path[S.step].view, had = from >= 0 && o.path[from].view; const zm = o.path[S.step].zoom; if (to) V.look(to, false, zm ? 1.14 : 0.93, zm ? 1.22 : 1, zm); else if (from < 0 || wasEx || had) V.home(); } // a step may bring its own viewing side, and the parts to frame (zoom)
+      const wasEx = S.ex; S.ex = false; paint(); if (V) { V.apply(); const to = o.path[S.step].view, had = from >= 0 && o.path[from].view; const zm = o.path[S.step].zoom; if (to) V.look(to, false, zm ? 1.14 : 0.93, zm ? 1.22 : 1, zm); else if (from < 0 || wasEx || had) V.home(); } // a step may bring its own viewing side, and the parts, or the box [[x, y, z], [x, y, z]], to frame (zoom)
     }
 
     // ---- full screen and single-part view. Each one adds a step to the history, so the phone's back button closes it
@@ -386,7 +386,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
       const MO = o.motion, ST = MO ? Object.assign({}, MO.start) : {}; let mt = 0, mk = '';
       const move = t => { if (!MO) return false; const k = S.step + (S.run ? 'r' : ''); if (k !== mk) { mk = k; mt = 0; } mt += t; const f = S.ex || alone() ? null : S.step >= 0 ? o.path[S.step].st : S.run ? MO.run : null, jump = reduced(), w = typeof f === 'function' ? f(jump && S.step >= 0 ? 99 : mt) : f; let on = false;
         Object.keys(MO.start).forEach(q => { const to = w && w[q] !== undefined ? w[q] : MO.start[q], d = to - ST[q], sp = MO.speed[q] || 2, m = (sp.length ? sp[d > 0 ? 0 : 1] : sp) * t; if (!d) return; ST[q] = jump || Math.abs(d) <= m ? to : ST[q] + Math.sign(d) * m; on = true; }); return on; };
-      const set = (G, e, a) => { const q = alone() ? G.so : G.ex, f = alone() ? 1 : S.solo ? 0 : e; G.o.position.set(q[0] * f, q[1] * f, q[2] * f); if (G.spin) G.o.rotation.x = S.solo ? 0 : a; if (G.mv) { G.o.rotation.set(0, 0, 0); G.o.scale.set(1, 1, 1); G.mv(G.o, alone() ? MO.start : ST, S.solo ? 0 : a); } };
+      const set = (G, e, a) => { const q = alone() ? G.so : G.ex, f = alone() ? 1 : S.solo ? 0 : e; G.o.position.set(q[0] * f, q[1] * f, q[2] * f); (G.ft || (G.ft = new T.Vector3())).copy(G.o.position); if (G.spin) G.o.rotation.x = S.solo ? 0 : a; if (G.mv) { G.o.rotation.set(0, 0, 0); G.o.scale.set(1, 1, 1); G.mv(G.o, alone() ? MO.start : ST, S.solo ? 0 : a); if (Math.abs(G.o.quaternion.w) < 0.99999) G.rot = true; if (!G.rot) G.ft.copy(G.o.position); } }; // ft = what a label follows: the way of a sliding part, but not the turning of a wheel
       const place = () => K.groups.forEach(G => set(G, exE, ang));
       const visBox = (keys, t) => { box.makeEmpty(); K.groups.forEach(G => { if (keys ? !keys.includes(G.k) : !G.o.visible) return; set(G, t, 0); G.o.updateMatrixWorld(true); G.o.children.forEach(m => { if (m.isMesh && m.visible) box.expandByObject(m); }); set(G, exE, ang); }); return box.clone(); };
       // camera distance so that the whole box is inside the picture
@@ -399,7 +399,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
       const go = (q, quick) => { C.minDistance = Math.min(1.2, q.r * 0.6); C.maxTargetRadius = Infinity; if (quick || reduced()) { cam.position.copy(q.p); C.target.copy(q.t); hold(q); C.update(); fly = null; } else fly = { t: 0, q, p0: cam.position.clone(), t0: C.target.clone() }; kick(); };
       const land = () => { if (fly) { hold(fly.q); fly = null; } };
       v.home = quick => { const pv = alone() && o.views.parts && o.views.parts[S.solo], d = alone() ? pv || o.views.part : o.views[S.ex && !S.solo ? 'ex' : 'home']; v.look(d, quick, alone() ? 1.04 : 0.93, alone() ? 1.04 : 1); };
-      v.look = (d, quick, mg = 1.06, mw = 1.06, keys = null) => { vis(); place(); dirty = true; asked = [mg, mw, keys]; const w = st.clientWidth; base = fit(visBox(keys, S.ex ? 1 : 0), new T.Vector3(d[0], d[1], d[2]), mg, mw * (labOn() && w >= WIDE ? w / (w - 2 * Math.min(170, w * 0.23)) : 1)); go(base, quick); }; // names stand left and right: leave room for them
+      v.look = (d, quick, mg = 1.06, mw = 1.06, keys = null) => { vis(); place(); dirty = true; asked = [mg, mw, keys]; const w = st.clientWidth; base = fit(keys && typeof keys[0] !== 'string' ? new T.Box3(new T.Vector3(...keys[0]), new T.Vector3(...keys[1])) : visBox(keys, S.ex ? 1 : 0), new T.Vector3(d[0], d[1], d[2]), mg, mw * (labOn() && w >= WIDE ? w / (w - 2 * Math.min(170, w * 0.23)) : 1)); go(base, quick); }; // names stand left and right: leave room for them
       let asked = null; v.refit = () => { if (!asked || !base || st.clientWidth < WIDE) return; land(); tmp.copy(cam.position).sub(C.target); if (tmp.length() < base.p.distanceTo(base.t) * 0.85) return; v.look([tmp.x, tmp.y, tmp.z], false, ...asked); };
       // tap twice: closer to that point; tap twice again: back
       v.near = pt => { land(); if (!base) return; tmp.copy(cam.position).sub(C.target); const full = base.p.distanceTo(base.t); if (tmp.length() < full * 0.6) return v.home(); go({ t: pt.clone(), p: pt.clone().addScaledVector(tmp, 0.45), r: base.r, c: base.t }); };
@@ -435,7 +435,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
       const WIDE = 520, lbs = st.querySelector('.v3-lbs'), LP = [...lbs.querySelectorAll('path')], idM = {}, rayL = new T.Raycaster();
       const LT = o.parts.map(([k, n], i) => { const el = document.createElement('div'); el.className = 'v3-lb'; el.innerHTML = `<i>${i + 1}</i><span>${esc(n)}</span>`; el.hidden = true; lbs.appendChild(el); return { k, el, on: false, G: null, p: new T.Vector3() }; });
       let idT = null, idB = null, old = 2, labT = 0, was0 = ''; // old: 1 = something moves, 2 = the state has changed
-      const see = q => { tmp.copy(q.p).add(q.G.o.position).project(cam); q.ax = (tmp.x + 1) / 2 * st.clientWidth; q.ay = (1 - tmp.y) / 2 * st.clientHeight; };
+      const see = q => { tmp.copy(q.p).add(q.G.ft).project(cam); q.ax = (tmp.x + 1) / 2 * st.clientWidth; q.ay = (1 - tmp.y) / 2 * st.clientHeight; };
       const scan = moving => {
         const w = st.clientWidth, h = st.clientHeight, tw = 264, th = tw, want = S.step >= 0 ? o.path[S.step].on : null;
         if (!idT) { idT = new env.constructor(tw, th); idB = new Uint8Array(tw * th * 4); } // square; the camera stretches the picture into it
@@ -450,7 +450,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
         for (let y = 1; y < th - 1; y++) for (let x = 1; x < tw - 1; x++) { const i = y * tw + x, a = id[i]; if (a) { ar[a]++; ds[i] = 1 + Math.min(id[i - 1] === a ? ds[i - 1] : 0, id[i - tw] === a ? ds[i - tw] : 0, id[i - tw - 1] === a ? ds[i - tw - 1] : 0, id[i - tw + 1] === a ? ds[i - tw + 1] : 0); } }
         for (let y = th - 2; y > 0; y--) for (let x = tw - 2; x > 0; x--) { const i = y * tw + x, a = id[i]; if (a) { ds[i] = Math.min(ds[i], 1 + Math.min(id[i + 1] === a ? ds[i + 1] : 0, id[i + tw] === a ? ds[i + tw] : 0, id[i + tw + 1] === a ? ds[i + tw + 1] : 0, id[i + tw - 1] === a ? ds[i + tw - 1] : 0)); if (ds[i] > mx[a]) { mx[a] = ds[i]; pt[a] = i; } } }
         const aim = (q, a) => { q.G = null; if (mx[a] < 2 || ar[a] < 12) return; rayL.setFromCamera(new T.Vector2((pt[a] % tw + 0.5) / tw * 2 - 1, (Math.floor(pt[a] / tw) + 0.5) / th * 2 - 1), cam);
-          const hit = rayL.intersectObjects(meshes.filter(m => m.userData.k === q.k && m.visible && m.parent.visible), false)[0]; if (hit) { q.G = hit.object.parent.userData.G; q.p.copy(hit.point).sub(q.G.o.position); see(q); } };
+          const hit = rayL.intersectObjects(meshes.filter(m => m.userData.k === q.k && m.visible && m.parent.visible), false)[0]; if (hit) { q.G = hit.object.parent.userData.G; q.p.copy(hit.point).sub(q.G.ft); see(q); } };
         const at = q => { see(q); const x = Math.floor(q.ax / w * tw), y = Math.floor((1 - q.ay / h) * th); return x > 0 && y > 0 && x < tw - 1 && y < th - 1 ? y * tw + x : 0; };
         // machine running, camera still: the labels stay where they are; only the end of a line moves when its part has moved away
         const now0 = [...cam.position.toArray(), ...C.target.toArray(), exE].map(x => x.toFixed(3)).join(), hold = moving && old !== 2 && now0 === was0; was0 = now0;

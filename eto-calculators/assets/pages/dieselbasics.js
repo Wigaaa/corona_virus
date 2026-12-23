@@ -132,6 +132,7 @@
 
   const S = [
     ['types', '🛢️', 'Types & cycles', () =>
+      `<p>🧊 See a real generator engine in 3D, cut open and running: ${A('engine3d.html', 'Four-Stroke Diesel Engine 3D Model')}.</p>` +
       `<p>A ship’s diesel engines – the main engine, the generator engines and the emergency generator engine – are the heart of the engine room. You do not need to be a marine engineer to work on their electrics, but you do need to know how they work. This guide is the starting point of the <b>Diesel Engines</b> group; the genset side (governor, alternator, synchronising) is in ${A('dieselgen.html', 'Diesel Generators')}.</p>` +
       TB(['Item', 'Two-stroke', 'Four-stroke'], [
         ['Power strokes', 'One every crankshaft revolution', 'One every two revolutions'],

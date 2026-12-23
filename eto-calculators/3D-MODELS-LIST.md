@@ -17,6 +17,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Starting Air Compressor | Sauer WP33L | `compressor3d.html` |
 | Centrifugal Pump | DESMI NSL125-265 Compact Spacer | `pump3d.html` |
 | Variable Frequency Drive | Danfoss VLT FC 302, size D3h | `vfd3d.html` |
+| Four-stroke diesel engine | MAN 6L23/30H | `engine3d.html` |
 
 ## In work
 
@@ -43,7 +44,6 @@ Nothing at the moment.
 |---|---|---|---|
 | 10 | Refrigeration compressor | Chiller, Provision Refrigeration, Reefers | Bitzer ECOLINE: instructions found, no inside view yet |
 | 11 | Motor-operated valve actuator | Remote Control Valves | AUMA SA 07.2: manuals found, inside not confirmed |
-| 12 | Four-stroke diesel engine | Diesel Generators, Engine Basics | MAN L23/30H: project guide found; the biggest job |
 | 13 | Submersible raw water pump | Raw Water Pumps | KSB UPA: manual with assembly drawing listed |
 | 14 | Rotary vane steering gear | Steering Gear | Kongsberg's site refuses downloads; another maker may be needed |
 | 15 | Jacking unit with rack and pinion | Jacking Systems | Brochures and patents only |

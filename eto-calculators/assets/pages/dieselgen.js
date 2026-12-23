@@ -109,6 +109,7 @@
         'Power cables leave the alternator terminal box to the MSB generator section; CTs for differential protection may be at both the star point and the line side.']) + NOTE
     ],
     ['engine', '⚙️', 'Engine control, governor & safeties', () =>
+      `<p>🧊 See a real generator engine in 3D, cut open and running: ${A('engine3d.html', 'Four-Stroke Diesel Engine 3D Model')}.</p>` +
       H('Starting systems') + L([
         '<b>Starting air</b> (medium-speed engines): air at typically 25–30 bar from receivers; start air valve (solenoid-piloted) admits air to the air-start motor or directly to the cylinders. Check solenoid, pilot valve, receiver pressure and the turning-gear interlock.',
         '<b>Electric start</b> (high-speed engines, emergency DG): 24 V DC starter motor(s) from dedicated batteries; check battery voltage, starter relay / solenoid and cable connections.',
