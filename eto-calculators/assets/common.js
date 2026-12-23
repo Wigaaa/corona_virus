@@ -75,6 +75,7 @@
     { f: 'refcomp3d.html', n: 'Refrigeration Compressor 3D Model', i: '🧊', c: '#0e7490', lvl: 3, d: 'After a real Carlyle / Carrier 06E semi-hermetic compressor with six cylinders. Turn it, cut it open, take it apart and run it: motor cooled by the suction gas, crankshaft, pistons, valve plates, capacity control, oil pump, crankcase heater and terminal box. With data, protection settings, checks, faults and motor burn-out' },
     { f: 'subpump3d.html', n: 'Submersible Pump 3D Model', i: '🧊', c: '#0369a1', lvl: 3, d: 'After a real KSB UPA S 250 submersible pump with UMA 150 motor, the same kind as raw water pumps on jack-ups. Turn it, cut it open, take it apart and run it: water-filled motor, thrust bearing with tilting pads, diaphragm, coupling, two stages with impellers, wear rings, check valve, cable and Pt100. With data, connection, insulation test, checks and faults' },
     { f: 'cpp3d.html', n: 'CPP 3D Model', i: '🧊', c: '#0f766e', lvl: 3, d: 'Controllable pitch propeller after the MAN Alpha VBS Mk 5. Turn it, cut it open, take it apart: piston, crosshead, crank rings, oil distribution unit, safety valves and pitch feedback, with ten working steps.' },
+    { f: 'vsp3d.html', n: 'Voith-Schneider Propeller 3D Model', i: '🧊', c: '#1d4ed8', lvl: 3, d: 'Cycloidal propeller after the Voith VSP 32. See the five blades swing, the steering centre, cranks, control rod and the two servomotors, and how it pushes in every direction. With data, electric control, pitch sensor check, faults and care' },
     { f: 'solenoid3d.html', n: 'Solenoid Valve 3D Model', i: '🧊', c: '#0e7490', lvl: 3, d: 'After the Danfoss EV220B 6 with coil BB. Turn it, cut it open, take it apart and switch it on: diaphragm with pilot orifice, armature, spring, tube, shading ring, winding, cable plug. With coil test, coil change, checks and faults' },
     { f: 'mccdrawer3d.html', n: 'MCC Drawer 3D Model', i: '🧊', c: '#475569', lvl: 3, d: 'Motor starter drawer after the ABB MNS module 8E. Turn the handle to OFF, TEST and MOVE, pull it out to the isolated position, open it and take it apart: breaker, contactor, overload relay, spring contacts, control plug, live bars. With positions, contact checks, faults' },
     { f: 'vcb3d.html', n: 'HV Vacuum Breaker 3D Model', i: '🧊', c: '#9f1239', lvl: 3, d: 'High-voltage vacuum circuit breaker after the ABB VD4 for 12 kV. Open a pole and see the contacts in the vacuum bottle, wind the spring, close and open it, rack it in and watch the shutters. With data, operation, tests, maintenance and faults' },
@@ -256,13 +257,13 @@
     ['guide', 'X', 'Future Smart Marine Technologies', 'Autonomous ships (MASS), wind-assisted propulsion, hybrid power & shore power, solar PV, fully electric ships & charging, Li-ion batteries, fuel cells & DC grids, SEEMP & energy efficiency', '#059669', 'mass waps hybrid solarpv eship liion fuelcell energyeff'],
     ['guide', 'R', 'Rules & Regulations', 'SOLAS, Port State Control, ISM Code, STCW, surveys & class', '#475569', 'solasel psc ismcode stcw survey'],
     ['guide', '9', 'Practical Skills & Career', 'Workshop tools, test instruments, multimeter & clamp-meter tricks, handover, interview', '#7c3aed', 'workshop instruments metertricks handover interview'],
-    ['model', 'V', '3D Models', 'Machines you can turn, cut open, take apart and run on the screen', '#0e7490', 'alternator3d motor3d brake3d trafo3d hydpump3d refcomp3d subpump3d acb3d contactor3d mccdrawer3d vcb3d azimuth3d zdrive3d cpp3d jacking3d valveactuator3d solenoid3d purifier3d engine3d mainengine3d governor3d compressor3d pump3d vfd3d']
+    ['model', 'V', '3D Models', 'Machines you can turn, cut open, take apart and run on the screen', '#0e7490', 'alternator3d motor3d brake3d trafo3d hydpump3d refcomp3d subpump3d acb3d contactor3d mccdrawer3d vcb3d azimuth3d zdrive3d cpp3d vsp3d jacking3d valveactuator3d solenoid3d purifier3d engine3d mainengine3d governor3d compressor3d pump3d vfd3d']
   ].map(g => ({ sec: g[0], key: g[1], name: g[2], sub: g[3], c: g[4], files: g[5].split(' ').map(f => f + '.html') }));
   const ORDERED = LAYOUT === 'A' ? GROUPS.flatMap(g => g.files).map(f => PAGES.find(p => p.f === f)).filter(Boolean) : PAGES;
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.02.90';
+  const VERSION = '2027.02.91';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 

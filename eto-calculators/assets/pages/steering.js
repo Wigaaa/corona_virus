@@ -236,7 +236,7 @@ return ETO.fig({ id: 'sfu', title: 'Steering control modes – follow-up, non-fo
         ['High-lift, twin and gate rudders', 'Ferries, coasters, offshore vessels, ships that manoeuvre often', 'Rudder types section'],
         ['Azimuth thruster', 'Tugs, offshore and DP vessels', A('thrusterazimuth.html', 'Azimuth & Retractable Thrusters')],
         ['Podded drive', 'Cruise ships, ferries, icebreakers', A('thrusterpod.html', 'Pods & Rim-Driven Thrusters')],
-        ['Voith-Schneider propeller', 'Tugs, double-ended ferries', A('thrustervsp.html', 'Voith-Schneider Propellers')],
+        ['Voith-Schneider propeller', 'Tugs, double-ended ferries', A('thrustervsp.html', 'Voith-Schneider Propellers') + ' · 🧊 ' + A('vsp3d.html', 'Voith-Schneider Propeller 3D Model')],
         ['Waterjet', 'Fast ferries, patrol craft', 'Steering without a rudder section'],
         ['Outboard / sterndrive', 'Small craft, rescue boats', 'Cable, hydraulic or electric actuator turns the lower unit'],
         ['Tunnel thruster', 'Most ships that berth often', 'Manoeuvring aid only – ' + A('thrustertunnel.html', 'Tunnel Thrusters')]]) + NOTE
