@@ -68,6 +68,7 @@
 
   const S = [
     ['overview', '🌀', 'Overview – fixed pitch vs CPP', () =>
+      `<p>🧊 See one in 3D, cut open and running: ${A('cpp3d.html', 'CPP 3D Model')}.</p>` +
       '<p>A controllable pitch propeller turns its blades in the hub to change thrust and direction while the shaft keeps turning the same way. The engine never reverses: going astern is done by pitch.</p>' +
       TB(['', 'Fixed-pitch propeller (FPP)', 'Controllable pitch propeller (CPP)'], [
         ['Thrust set by', 'Engine speed', 'Pitch (and speed, by the control mode)'],

@@ -21,6 +21,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Hydraulic piston pump | Rexroth A10VG, size 45, with electric proportional control EP4 | `hydpump3d.html` |
 | Refrigeration compressor | Carlyle 06E, six cylinders, 75 cfm | `refcomp3d.html` |
 | Submersible pump | KSB UPA S 250, two stages, with UMA 150 motor | `subpump3d.html` |
+| CPP: hub and oil distribution unit | MAN Alpha VBS Mk 5, hub 860 mm | `cpp3d.html` |
 | Fuel Oil Purifier | Alfa Laval MAB 103B-24 | `purifier3d.html` |
 | Starting Air Compressor | Sauer WP33L | `compressor3d.html` |
 | Centrifugal Pump | DESMI NSL125-265 Compact Spacer | `pump3d.html` |
@@ -39,7 +40,6 @@ Nothing at the moment.
 | No. | 3D model | For which guides | Real machine | Documents |
 |---|---|---|---|---|
 | 2 | HV vacuum circuit breaker | High-Voltage Systems, Switchboards | ABB VD4 | [Catalogue](https://library.e.abb.com/public/0d671a20edb86433c125766c0038498d/TK%20520_E.pdf) with cut-open pole and mechanism (opened); [manual](https://library.e.abb.com/public/42467762274a4d58c1257b1300574791/MA_VD4-36kV-50KA(EN)V_647654011-1201.pdf) (downloaded, drawings not checked) |
-| 5 | CPP hub with turning blades | CPP | MAN Alpha VBS | [Brochure copy](https://dieselduck.ca/machine/02%20propulsion/MAN%20B&W%20CP%20sytem%20new%20version.pdf) with hub drawing (search only) |
 | 6 | Voith-Schneider propeller | Voith-Schneider Propellers | Voith | [Brochure](https://d15nmabv5huvcn.cloudfront.net/asset/180128162393/document_vq6qltuei17eh40enrmupgp45t/vt2070-english.pdf) with labelled section; [size table](https://d15nmabv5huvcn.cloudfront.net/asset/180128162393/document_o8bm67d33p1hf6dg1j0ge8jd0d/vt2357-english.pdf) (search only) |
 | 8 | Control valve with positioner | Control Valves | Samson 3241 with positioner 3730 | [Manual](https://mexico.samsongroup.com/document/e80150en.pdf) (search only; website must be allowed first) |
 | 9 | Ex d cable gland (small, quick) | Hazardous Areas, Marine Cables | Hawke ICG 653 | [Instructions](https://hubbellcdn.com/installationmanuals/AI2001_ICG_653_UNIV.pdf) with parts diagram (search only) |
