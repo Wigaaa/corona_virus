@@ -34,7 +34,7 @@
   ];
   const S = [];
   S.push(['model', '🧊', '3D model', () => ETO.v3d.model(MODEL) +
-    `<p>The circuits around a contactor, step by step: ${A('starters.html', 'Motor Starters')}. The motor behind it: ${A('motor3d.html', 'Induction Motor 3D Model')}.</p>` + NOTE]);
+    `<p>The circuits around a contactor, step by step: ${A('starters.html', 'Motor Starters')}. The relay that hangs under it: ${A('overload3d.html', 'Overload Relay 3D Model')}. The motor behind it: ${A('motor3d.html', 'Induction Motor 3D Model')}.</p>` + NOTE]);
   S.push(['parts', '🧩', 'Parts & checks', () =>
     '<p>The same parts as in the 3D model, in one list. <b>Before any check inside:</b> stop the motor, switch off and lock the main supply <b>and</b> the control supply, put up the tag, and prove dead at the main terminals, at A1 and A2 and at the auxiliary contacts. The control voltage often comes from another place and can stay live when the main switch is off.</p>' +
     '<div class="v3-parts">' + PARTS.map(([, n, a, b, c], i) => `<section><h4><i>${i + 1}</i>${n}</h4><p>${a}</p><div><p><em>What fails</em>${b}</p><p><em>What to check</em>${c}</p></div></section>`).join('') + '</div>' + NOTE]);

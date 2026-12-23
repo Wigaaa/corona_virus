@@ -185,7 +185,7 @@
         'Check the <b>number of starts per hour</b> allowed by the motor and starter maker.']) + NOTE
     ],
     ['dolsd', '🔁', 'DOL & star-delta circuits', () =>
-      FIG() + `<p>🧊 See a contactor in 3D, cut open, closing and holding itself: ${A('contactor3d.html', 'Contactor 3D Model')}. And a whole starter drawer: ${A('mccdrawer3d.html', 'MCC Drawer 3D Model')}.</p>` + H('DOL starter') + L([
+      FIG() + `<p>🧊 See a contactor in 3D, cut open, closing and holding itself: ${A('contactor3d.html', 'Contactor 3D Model')}. The relay under it, with bimetal strips that bend: ${A('overload3d.html', 'Overload Relay 3D Model')}. And a whole starter drawer: ${A('mccdrawer3d.html', 'MCC Drawer 3D Model')}.</p>` + H('DOL starter') + L([
         'Main circuit: isolator / circuit-breaker or fuses (short-circuit protection) → contactor (switching) → overload relay (overload / phase loss) → motor.',
         'Control circuit: stop button (NC) in series, start button (NO) in parallel with a contactor auxiliary NO contact (latch / seal-in), overload relay NC contact in series with the contactor coil.',
         'Reversing DOL: two contactors with phase swap; they must be <b>mechanically and electrically interlocked</b> so both can never close together.']) +

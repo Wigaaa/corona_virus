@@ -70,6 +70,7 @@
     { f: 'acb3d.html', n: 'Air Circuit Breaker 3D Model', i: '🧊', c: '#b45309', lvl: 3, d: 'After a real Siemens 3WL1, 1600 A, withdrawable. Turn it, cut it open, take it apart and run it: contacts, arc chutes, spring, coils, trip unit, shutter, racking. Watch it charge, close, trip and rack out; what fails and what to check' },
     { f: 'mccb3d.html', n: 'MCCB 3D Model', i: '🧊', c: '#0f766e', lvl: 2, d: 'Moulded-case circuit breaker after the Siemens VL250, 3 poles, 250 A. Look inside: contact arm, arc plates, toggle springs, latch, bimetal, magnet, trip bar. With settings Ir and Ii, reset after a trip, tests, torque and faults' },
     { f: 'contactor3d.html', n: 'Contactor 3D Model', i: '🧊', c: '#7c3aed', lvl: 3, d: 'After a real Siemens SIRIUS 3RT1054, 55 kW, 115 A. Turn it, cut it open, take it apart and run it: main contacts, arc chute, magnet, coil, springs, auxiliary contacts. Watch it pull in, hold itself and open; what fails (wear, chatter, welding) and what to check' },
+    { f: 'overload3d.html', n: 'Overload Relay 3D Model', i: '🧊', c: '#0f766e', lvl: 2, d: 'Thermal overload relay after the Siemens 3RU2126, up to 40 A. Look inside: bimetals with heater windings, trip slides, phase-loss lever, latch, contacts 95–96 and 97–98. With setting the current, manual or automatic reset, TEST and STOP, tests and faults' },
     { f: 'azimuth3d.html', n: 'Azimuth Thruster 3D Model', i: '🧊', c: '#0f766e', lvl: 3, d: 'After a real ABB Azipod CO1250, a podded electric thruster. Turn it, cut it open, take it apart and run it: steering motors, slewing bearing, slip rings, strut, permanent-magnet motor, seals, propeller. What fails and what to check' },
     { f: 'valveactuator3d.html', n: 'Valve Actuator 3D Model', i: '🧊', c: '#0369a1', lvl: 2, d: 'After a real AUMA SA 14.2 with AM 02.1 controls, an electric motor-operated valve actuator. Turn it, cut it open, take it apart and run it: motor, worm gear, stem nut, handwheel, limit and torque switches, reversing contactors, circuit boards, local controls. Watch it open and close, trip on torque and move by hand; what fails and what to check' },
     { f: 'trafo3d.html', n: 'Transformer 3D Model', i: '🧊', c: '#b45309', lvl: 3, d: 'After a real Siemens GEAFOL cast-resin transformer, 1,250 kVA, 10 / 0.4 kV. Turn it, cut it open and take it apart: core, LV and HV foil windings, insulating cylinder, delta rods, tapping links, neutral bar, fans, Pt100 sensors, temperature controller. Follow the field, the currents and the cooling air and move the tapping, with data, tests, faults and torques' },
@@ -258,13 +259,13 @@
     ['guide', 'X', 'Future Smart Marine Technologies', 'Autonomous ships (MASS), wind-assisted propulsion, hybrid power & shore power, solar PV, fully electric ships & charging, Li-ion batteries, fuel cells & DC grids, SEEMP & energy efficiency', '#059669', 'mass waps hybrid solarpv eship liion fuelcell energyeff'],
     ['guide', 'R', 'Rules & Regulations', 'SOLAS, Port State Control, ISM Code, STCW, surveys & class', '#475569', 'solasel psc ismcode stcw survey'],
     ['guide', '9', 'Practical Skills & Career', 'Workshop tools, test instruments, multimeter & clamp-meter tricks, handover, interview', '#7c3aed', 'workshop instruments metertricks handover interview'],
-    ['model', 'V', '3D Models', 'Machines you can turn, cut open, take apart and run on the screen', '#0e7490', 'alternator3d motor3d brake3d trafo3d hydpump3d refcomp3d subpump3d acb3d mccb3d contactor3d mccdrawer3d vcb3d azimuth3d zdrive3d cpp3d vsp3d jacking3d valveactuator3d solenoid3d purifier3d engine3d mainengine3d governor3d compressor3d pump3d vfd3d']
+    ['model', 'V', '3D Models', 'Machines you can turn, cut open, take apart and run on the screen', '#0e7490', 'alternator3d motor3d brake3d trafo3d hydpump3d refcomp3d subpump3d acb3d mccb3d contactor3d overload3d mccdrawer3d vcb3d azimuth3d zdrive3d cpp3d vsp3d jacking3d valveactuator3d solenoid3d purifier3d engine3d mainengine3d governor3d compressor3d pump3d vfd3d']
   ].map(g => ({ sec: g[0], key: g[1], name: g[2], sub: g[3], c: g[4], files: g[5].split(' ').map(f => f + '.html') }));
   const ORDERED = LAYOUT === 'A' ? GROUPS.flatMap(g => g.files).map(f => PAGES.find(p => p.f === f)).filter(Boolean) : PAGES;
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.02.92';
+  const VERSION = '2027.02.93';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
