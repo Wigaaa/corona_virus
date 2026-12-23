@@ -38,6 +38,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Slip rings and carbon brushes, with brush lifting | WEG M line wound-rotor motor | `slipring3d.html` |
 | Pressure transmitter, gauge pressure | Siemens SITRANS P DS III (HART) | `transmitter3d.html` |
 | Ex d cable gland for braid and armour | CMP T3CDS, size 32 | `gland3d.html` |
+| Soft starter with bypass contactor | ABB PSTX470 to 570 | `softstarter3d.html` |
 
 ## In work
 
