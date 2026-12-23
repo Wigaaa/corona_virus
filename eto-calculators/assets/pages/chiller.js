@@ -11,7 +11,7 @@
         ['Receiver / filter drier / sight glass', 'Stores liquid, removes moisture and dirt, shows liquid flow (bubbles = possible shortage)', 'High-pressure liquid'],
         ['Expansion device (TXV / EEV / capillary / orifice)', 'Drops pressure and meters liquid into the evaporator', 'Liquid to low-pressure liquid + flash gas'],
         ['Evaporator', 'Absorbs heat from water (chiller) or air (cold room); refrigerant boils', 'Low-pressure liquid to low-pressure vapour']]) +
-      H('Superheat & subcooling (basics)') + L([
+      `<p>🧊 See one in 3D, cut open and running: ${A('refcomp3d.html', 'Refrigeration Compressor 3D Model')}.</p>` + H('Superheat & subcooling (basics)') + L([
         '<b>Superheat</b> = suction line temperature minus evaporating (saturation) temperature at suction pressure. It proves only vapour returns to the compressor. Too low: risk of liquid floodback; too high: starved evaporator, poor capacity, hot compressor.',
         '<b>Subcooling</b> = condensing (saturation) temperature minus liquid line temperature. It shows the condenser and charge condition and ensures solid liquid at the expansion valve.',
         'Saturation temperatures are read from the refrigerant’s pressure–temperature table or gauge scale – they are <b>refrigerant-specific</b>.',
@@ -66,7 +66,7 @@
         ['Soft starter', 'Screw and reciprocating compressors', 'Ramp voltage; often bypass contactor after start'],
         ['VFD', 'Screw / scroll / centrifugal compressors, pumps, AHU fans', 'Capacity control plus soft start; harmonics, EMC and cooling of the drive'],
         ['Starter in chiller package', 'Centrifugal / large screw', 'Maker-specific (VFD, solid-state, autotransformer)']]) +
-      H('Other electrical items') + L([
+      `<p>🧊 See a semi-hermetic compressor in 3D, cut open: ${A('refcomp3d.html', 'Refrigeration Compressor 3D Model')}.</p>` + H('Other electrical items') + L([
         '<b>Crankcase / oil sump heater</b>: keeps oil warm when the compressor is stopped so refrigerant does not dissolve in the oil (causing foaming and oil loss at start). Typically energised whenever the compressor is off; must be on for hours before starting after a long shutdown – follow the maker.',
         '<b>Capacity control</b>: cylinder unloaders (reciprocating), slide valve (screw), inlet guide vanes or speed (centrifugal), speed (VFD), hot-gas bypass.',
         '<b>Motor protection</b>: thermal overload / motor protection relay, internal winding thermistors (PTC) with protection module, phase-failure / phase-sequence relay.',
