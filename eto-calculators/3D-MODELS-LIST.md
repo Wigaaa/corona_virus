@@ -30,13 +30,13 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Two-stroke main engine | MAN B&W 5S50ME-C9.7 | `mainengine3d.html` |
 | Solenoid valve with pilot | Danfoss EV220B 6, coil BB | `solenoid3d.html` |
 | MCC drawer (withdrawable motor starter) | ABB MNS, drawer size 8E | `mccdrawer3d.html` |
+| Engine governor | Woodward UG-8 Dial with speed-setting motor | `governor3d.html` |
 | HV vacuum circuit breaker | ABB VD4/P, 12 kV, on its truck | `vcb3d.html` |
 
 ## In work
 
 | No. | 3D model | Real machine |
 |---|---|---|
-| 25 | Engine governor | Woodward UG-8 Dial |
 | 6 | Voith-Schneider propeller | Voith VSP |
 
 ## A. Best choice: very useful, and maker documents found

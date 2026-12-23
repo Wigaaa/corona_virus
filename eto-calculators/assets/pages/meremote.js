@@ -140,7 +140,7 @@
     ],
     ['start', '▶️', 'Start, reverse & speed', () =>
       F3() +
-      H('Speed control') + L([
+      H('Speed control') + `<p>🧊 See a mechanical-hydraulic governor in 3D, cut open and working: ${A('governor3d.html', 'Engine Governor 3D Model')}.</p>` + L([
         'The lever gives a speed set point; the governor / engine control system adjusts fuel to hold it.',
         'Load limits protect the engine – for example limits on fuel versus scavenge air pressure, and a load programme that raises speed slowly at sea.',
         'With a fixed-pitch propeller, speed and direction set the thrust; with a CPP the engine often runs at constant speed and the pitch is controlled (MAN) – see ' + A('cpp.html', 'Controllable Pitch Propeller – CPP') + '.']) +
