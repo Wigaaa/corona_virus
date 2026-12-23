@@ -85,7 +85,7 @@ return ETO.fig({ id: 'alt', title: 'Lead / lag control of the starting air compr
         'Oil-free does not automatically mean clean air – dirt and water from the intake still need filtering and drying.']) + NOTE
     ],
     ['comp', '🔩', 'Components', () =>
-      TB(['Component', 'Function', 'Typical failure / check'], [
+      `<p>🧊 See one in 3D, cut open and running: ${A('compressor3d.html', 'Starting Air Compressor 3D Model')}.</p>` + TB(['Component', 'Function', 'Typical failure / check'], [
         ['Air intake filter / silencer', 'Removes dust before compression', 'Clogging reduces capacity and raises temperature'],
         ['Intercooler', 'Cools air between stages, condenses water', 'Fouled or leaking tubes; water in the air or air in the cooling water'],
         ['Aftercooler', 'Cools the final discharge air before the receiver', 'High air temperature to receiver, more moisture carried over'],

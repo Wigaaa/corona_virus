@@ -14,12 +14,11 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Contactor | Siemens SIRIUS 3RT1054, size S6 | `contactor3d.html` |
 | Azimuth Thruster with slip ring unit | ABB Azipod CO1250 | `azimuth3d.html` |
 | Fuel Oil Purifier | Alfa Laval MAB 103B-24 | `purifier3d.html` |
+| Starting Air Compressor | Sauer WP33L | `compressor3d.html` |
 
 ## In work
 
-| 3D model | Real machine | Page (planned) |
-|---|---|---|
-| Starting Air Compressor | Sauer WP33L | `compressor3d.html` |
+Nothing at the moment.
 
 ## A. Best choice: very useful, and maker documents found
 
