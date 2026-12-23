@@ -130,6 +130,7 @@
         'Water in LO alarm or rising sludge quantity can indicate a cooler leak or engine problem – report to the engineers.']) + NOTE
     ],
     ['structure', '⚙️', 'Purifier structure & auxiliaries', () =>
+      `<p>🧊 See a small one in 3D, cut open, starting, separating and taken apart: ${A('purifier3d.html', 'Fuel Oil Purifier 3D Model')}.</p>` +
       TB(['Part', 'Function'], [
         ['Bowl and disc stack', 'Rotating bowl with conical discs that split the flow into thin layers for efficient separation'],
         ['Sliding bowl bottom', 'Hydraulically operated by operating water; drops briefly to discharge sludge, then closes'],

@@ -378,7 +378,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
 
       const v = {}, box = new T.Box3(), tmp = new T.Vector3(), UP = new T.Vector3(0, 1, 0);
       let raf = 0, last = 0, exT = S.ex ? 1 : 0, exE = exT, ang = 0, fly = null, seen = true, ph = 0;
-      const alone = () => S.solo && !S.wh; // only one part on the screen
+      const alone = () => !!S.solo && !S.wh; // only one part on the screen
       // moving parts: every value of the state walks to its wanted value
       const MO = o.motion, ST = MO ? Object.assign({}, MO.start) : {}; let mt = 0, mk = '';
       const move = t => { if (!MO) return false; const k = S.step + (S.run ? 'r' : ''); if (k !== mk) { mk = k; mt = 0; } mt += t; const f = S.ex || alone() ? null : S.step >= 0 ? o.path[S.step].st : S.run ? MO.run : null, jump = reduced(), w = typeof f === 'function' ? f(jump && S.step >= 0 ? 99 : mt) : f; let on = false;
