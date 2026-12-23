@@ -26,11 +26,12 @@
     const tb = (a, i, t, on) => `<button type="button" class="v3-b${on ? ' on' : ''}" data-a="${a}" aria-pressed="${!!on}"><span aria-hidden="true">${i}</span> ${t}</button>`;
     const ar = (m, n, d) => `<button type="button" class="v3-a ${n}" data-m="${m}" aria-label="Arrow ${n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></button>`;
     const md = (a, t, d, on) => `<button type="button" data-a="${a}" class="${on ? 'on' : ''}" aria-pressed="${!!on}" title="Arrows ${t.toLowerCase()} the model"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg><span>${t}</span></button>`;
-    return `<figure class="v3" data-v3="${o.id}"><figcaption><button type="button" class="v3-bk" data-a="back" aria-label="Back to the whole machine">◀ Back</button><b class="v3-ti">${esc(o.title)}</b><button type="button" class="v3-fs" data-a="fs" aria-label="Full screen" title="Full screen">⤢</button><small>${esc(o.sub || '')}</small></figcaption>
+    return `<figure class="v3" data-v3="${o.id}"><figcaption><button type="button" class="v3-bk" data-a="back" aria-label="Back to the whole machine">◀ Back</button><b class="v3-ti">${esc(o.title)}</b><button type="button" class="v3-fs" data-a="fs" aria-label="Close full screen" title="Close full screen">✕</button><small>${esc(o.sub || '')}</small></figcaption>
 <div class="v3-w"><div class="v3-st" tabindex="0" role="img" aria-label="${esc(o.alt)}"><img class="v3-p" src="${o.poster || ''}" alt=""><div class="v3-lbs" aria-hidden="true" hidden><svg><path class="a"/><path class="b"/><path class="c"/><path class="d"/></svg></div><div class="v3-tag" hidden></div><div class="v3-ms">Loading the 3D model…</div></div>
 <div class="v3-ov"><div class="v3-ar" role="group" aria-label="Arrows: hold to keep moving">${ar('0,1', 'up', 'M5 15l7-7 7 7')}${ar('-1,0', 'left', 'M15 5l-7 7 7 7')}${ar('0,-1', 'down', 'M5 9l7 7 7-7')}${ar('1,0', 'right', 'M9 5l7 7-7 7')}</div>
-<select class="v3-vw" aria-label="Choose a view"><option value="">View</option>${(o.views.quick || []).map((q, i) => `<option value="${i}">${esc(q[0])}</option>`).join('')}</select><button type="button" class="v3-lt" data-a="lab" aria-pressed="false" title="Names on the model: on or off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5v-7h7l10 10-7 7zM8 8.9v.2"/></svg>Labels</button><button type="button" class="v3-hd" data-a="show" hidden></button>
+<select class="v3-vw" aria-label="Choose a view"><option value="">View</option>${(o.views.quick || []).map((q, i) => `<option value="${i}">${esc(q[0])}</option>`).join('')}</select><button type="button" class="v3-lt" data-a="lab" aria-pressed="false" title="Names on the model: on or off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5v-7h7l10 10-7 7zM8 8.9v.2"/></svg>Labels</button><button type="button" class="v3-fv" data-a="fv" title="Only the 3D view, on the whole screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span>Full screen</span></button><button type="button" class="v3-fx" data-a="fx" title="Back to the page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Close</span></button><button type="button" class="v3-fc" data-a="fc" title="Show the buttons, the steps and the text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>Buttons &amp; steps</span></button><button type="button" class="v3-hd" data-a="show" hidden></button>
 <div class="v3-md" role="group" aria-label="What the arrows do">${md('mv', 'Move', 'M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3', 1)}${md('tn', 'Turn', 'M19.5 12a7.5 7.5 0 1 1-2.4-5.5M17.5 2.5v4.3h-4.3')}</div>
+${o.mm ? `<div class="v3-sc" title="${esc(o.scale || 'Real size')}, true at the middle of the view" aria-hidden="true"><b></b><i></i></div>` : ''}
 <div class="v3-z"><button type="button" data-a="out" aria-label="Zoom out">−</button><button type="button" data-a="in" aria-label="Zoom in">＋</button></div></div></div>
 <p class="v3-h"></p>
 <div class="v3-bar" role="group" aria-label="Model controls">${tb('cut', '✂️', 'Cut open', 1)}${tb('ex', '🧩', 'Take apart')}${tb('run', '▶', 'Run')}<button type="button" class="v3-b" data-a="hide"></button>${tb('reset', '↺', 'Reset')}</div>
@@ -40,6 +41,7 @@
 <div class="v3-ls"><b>Parts – tap one to open it on its own</b><div>${o.parts.map(([k, n], i) => `<button type="button" class="v3-c" data-k="${k}"><i>${i + 1}</i>${esc(n)}</button>`).join('')}</div></div></figure>`;
   }
 
+  /* Every model gives `mm` = how many real millimetres one unit is: the scale bar in the picture is made from it. `about: true` puts “≈” in front (typical machine, sizes near the one named in `scale`). */
   /* Machines that do not turn (breakers, valves): give the model `flat: true` (no shaft line) and `motion: { start, speed, run }`.
      start = resting state, e.g. { closed: 0, spring: 0 }; speed = how fast each value moves (per second; [up, down] when they differ); run(t) = wanted state while “Run” is on.
      A step of the path has its own wanted state in `st` (an object, or a function of the time in seconds).
@@ -233,21 +235,21 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
   function mount(fig) {
     const o = REG[fig.dataset.v3], st = fig.querySelector('.v3-st'), info = fig.querySelector('.v3-in'), tag = fig.querySelector('.v3-tag'), ms = fig.querySelector('.v3-ms'), hint = fig.querySelector('.v3-h');
     // solo = the part shown on its own, wh = “where it sits” (the other parts as ghosts), mode = what the arrows do, det = text open
-    const S = { cut: true, ex: false, run: false, sel: null, step: -1, play: 0, fs: false, solo: null, wh: false, mode: 'mv', det: innerWidth >= 900, hid: new Set(), lab: null };
+    const S = { cut: true, ex: false, run: false, sel: null, step: -1, play: 0, fs: false, fv: false, solo: null, wh: false, mode: 'mv', det: innerWidth >= 900, hid: new Set(), lab: null };
     try { const q = localStorage.getItem('eto:v3lab'); if (q) S.lab = q === '1'; } catch (e) { /* ignore */ }
     const labOn = () => !S.solo && (S.lab === null ? S.step >= 0 : S.lab); // labels: until the button is used they come only with the steps
     const part = k => o.parts.find(p => p[0] === k), idx = k => o.parts.findIndex(p => p[0] === k);
     let V = null, dead = false, was = null, skip = false; const lay = [];
-    const IDLE = `<span class="v3-id">${o.idle}</span>`, ti = fig.querySelector('.v3-ti'), fsB = fig.querySelector('.v3-fs');
+    const IDLE = `<span class="v3-id">${o.idle}</span>`, ti = fig.querySelector('.v3-ti');
     const text = k => { const [, n, does, fails, check] = part(k); return `<b>${esc(n)}</b><p>${does}</p><p><em>What fails</em>${fails}</p><p><em>What to check</em>${check}</p>`; };
 
     function paint() { // buttons, chips, info box
       const p = S.solo && part(S.solo);
-      fig.classList.toggle('solo', !!p); fig.classList.toggle('nocut', !!(p && V && !V.cuts(S.solo))); fig.classList.toggle('nodet', !!(p && !S.det));
+      fig.classList.toggle('solo', !!p); fig.classList.toggle('nocut', !!(p && V && !V.cuts(S.solo))); fig.classList.toggle('nodet', !!(p && !S.det)); fig.classList.toggle('fv', S.fs && S.fv);
       ti.innerHTML = p ? `${esc(p[1])} <span class="v3-no">${idx(S.solo) + 1} of ${o.parts.length}</span>` : esc(o.title);
       const on = (b, x) => { b.classList.toggle('on', !!x); b.setAttribute('aria-pressed', !!x); };
       fig.querySelectorAll('.v3-bar .v3-b').forEach(b => { const a = b.dataset.a; if (a === 'reset') return; if (a === 'hide') { b.innerHTML = S.hid.has(S.solo) ? '<span aria-hidden="true">👁</span> Show part' : '<span aria-hidden="true">🚫</span> Hide part'; return; } on(b, S[a]); if (a === 'run') b.innerHTML = S.run ? '<span aria-hidden="true">⏸</span> Stop' : '<span aria-hidden="true">▶</span> Run'; });
-      on(fig.querySelector('[data-a=dt]'), S.det); on(fig.querySelector('[data-a=wh]'), S.wh); on(fig.querySelector('[data-a=lab]'), labOn()); on(fig.querySelector('[data-a=mv]'), S.mode === 'mv'); on(fig.querySelector('[data-a=tn]'), S.mode === 'tn');
+      fig.querySelector('.v3-fx span').textContent = p ? 'Back' : 'Close'; on(fig.querySelector('[data-a=dt]'), S.det); on(fig.querySelector('[data-a=wh]'), S.wh); on(fig.querySelector('[data-a=lab]'), labOn()); on(fig.querySelector('[data-a=mv]'), S.mode === 'mv'); on(fig.querySelector('[data-a=tn]'), S.mode === 'tn');
       fig.querySelectorAll('.v3-c').forEach(b => { b.classList.toggle('on', b.dataset.k === S.sel); b.classList.toggle('hid', S.hid.has(b.dataset.k)); });
       const hd = fig.querySelector('.v3-hd'); hd.hidden = !!p || !S.hid.size; hd.textContent = `Show all (${S.hid.size} hidden)`;
       fig.querySelectorAll('.v3-dt i').forEach((d, i) => d.classList.toggle('on', i === S.step));
@@ -262,6 +264,9 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
       if (a === 'in' || a === 'out') { if (V) V.zoom(a === 'in' ? 0.8 : 1.25); return; }
       if (a === 'mv' || a === 'tn') { S.mode = a; paint(); return; }
       if (a === 'lab') { S.lab = !labOn(); try { localStorage.setItem('eto:v3lab', S.lab ? '1' : '0'); } catch (e) { /* ignore */ } paint(); if (V) { V.apply(); V.refit(); } return; }
+      if (a === 'fv') { S.fv = true; if (S.fs) { paint(); fitNow(); } else full(true); native(true); return; } // only the 3D view on the whole screen
+      if (a === 'fc') { S.fv = false; paint(); fitNow(); return; }
+      if (a === 'fx') { if (!S.solo) full(false); else if (was.fv) endSolo(); else { S.fv = false; native(false); paint(); fitNow(); } return; }
       if (a === 'back') { endSolo(); return; }
       if (a === 'show') { S.hid.clear(); paint(); if (V) V.apply(); return; }
       if (a === 'hide') { if (S.hid.delete(S.solo)) paint(); else { S.hid.add(S.solo); endSolo(); } return; } // hide one part after the other to look inside
@@ -290,18 +295,24 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
     // ---- full screen and single-part view. Each one adds a step to the history, so the phone's back button closes it
     const push = () => { let h = false; try { history.pushState({ v3: 1 }, '', location.href); h = true; } catch (e) { /* ignore */ } lay.push(h); };
     const pop = via => { if (lay.pop() && !via) { skip = true; setTimeout(() => { skip = false; }, 500); try { history.back(); } catch (e) { /* ignore */ } } };
-    function screen(on) { S.fs = on; fig.classList.toggle('fs', on); document.documentElement.classList.toggle('v3-on', on); fsB.textContent = on ? '✕' : '⤢'; fsB.setAttribute('aria-label', on ? 'Close full screen' : 'Full screen'); }
+    function screen(on) { S.fs = on; fig.classList.toggle('fs', on); document.documentElement.classList.toggle('v3-on', on); if (!on) { S.fv = false; native(false); } }
+    const fitNow = () => { if (V) { V.size(); V.home(true); } };
+    // where the browser allows it, its own bars go away too (not on iPhone)
+    const own = () => document.fullscreenElement === fig || document.webkitFullscreenElement === fig;
+    function native(on) { try { const f = on ? fig.requestFullscreen || fig.webkitRequestFullscreen : own() && (document.exitFullscreen || document.webkitExitFullscreen); if (f) { mine = !on; const q = f.call(on ? fig : document); if (q && q.catch) q.catch(() => { /* not allowed here: the view still fills the page */ }); } } catch (e) { /* ignore */ } }
+    let isOwn = false, mine = false; const onOwn = () => { const n = own(), me = mine; mine = false; if (n === isOwn) return; isOwn = n; if (n) setTimeout(() => { if (V && !dead && !S.solo) V.home(true); }, 120); else if (!dead && !me && S.fs) { if (S.solo) endSolo(); if (S.fs) full(false); } }; // closed with Esc or the back button
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(n => document.addEventListener(n, onOwn));
     function full(on, via) { if (on === S.fs) return; on ? push() : pop(via); screen(on); paint(); if (V) { V.touch(); V.size(); V.home(true); } }
     const soloCut = k => !!(o.soloCut && o.soloCut.includes(k)); // parts that show nothing when closed (terminal box)
     function solo(k) {
       if (!V) { S.sel = S.sel === k ? null : k; stop(); paint(); return; } // no 3D: text only
-      if (!S.solo) { pause(); was = { cut: S.cut, ex: S.ex, run: S.run, step: S.step, fs: S.fs, cam: V.cam(), el: document.activeElement }; push(); if (!S.fs) screen(true); }
+      if (!S.solo) { pause(); was = { cut: S.cut, ex: S.ex, run: S.run, step: S.step, fs: S.fs, fv: S.fv, cam: V.cam(), el: document.activeElement }; push(); if (!S.fs) screen(true); }
       Object.assign(S, { solo: k, sel: null, cut: soloCut(k), run: false, step: -1, wh: false });
       paint(); V.touch(); V.size(); V.apply(); V.home(true); fig.querySelector('.v3-bk').focus({ preventScroll: true });
     }
     function endSolo(via) {
       if (!S.solo) return; const w = was; was = null; pop(via);
-      Object.assign(S, { solo: null, wh: false, cut: w.cut, ex: w.ex, run: w.run, step: w.step }); if (!w.fs) screen(false);
+      Object.assign(S, { solo: null, wh: false, cut: w.cut, ex: w.ex, run: w.run, step: w.step, fv: w.fv }); if (!w.fs) screen(false);
       paint(); if (V) { V.touch(); V.size(); V.apply(); V.cam(w.cam); } if (w.el && w.el.focus) w.el.focus({ preventScroll: true });
     }
     const onPop = () => { if (skip) { skip = false; return; } if (S.solo) endSolo(true); else if (S.fs) full(false, true); };
@@ -324,7 +335,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
     st.addEventListener('keydown', e => { if (!V) return; const m = { ArrowLeft: '-1,0', ArrowRight: '1,0', ArrowUp: '0,1', ArrowDown: '0,-1' }[e.key]; if (m) { e.preventDefault(); nudge(m); } else if (e.key === '+' || e.key === '=') V.zoom(0.8); else if (e.key === '-') V.zoom(1.25); });
     paint();
 
-    const api = { fig, S, act, solo, endSolo, step, get V() { return V; }, dispose() { dead = true; pause(); window.removeEventListener('popstate', onPop); document.removeEventListener('keydown', onKey); document.documentElement.classList.remove('v3-on'); if (V) V.dispose(); V = null; } };
+    const api = { fig, S, act, solo, endSolo, step, get V() { return V; }, dispose() { dead = true; pause(); window.removeEventListener('popstate', onPop); document.removeEventListener('keydown', onKey); ['fullscreenchange', 'webkitfullscreenchange'].forEach(n => document.removeEventListener(n, onOwn)); native(false); document.documentElement.classList.remove('v3-on'); if (V) V.dispose(); V = null; } };
 
     const fail = m => { ms.hidden = false; ms.className = 'v3-ms v3-er'; ms.textContent = m; fig.classList.add('no3d'); st.classList.remove('on'); };
     // let the page paint first, then read the library
@@ -461,7 +472,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
       };
       const arrange = (w, h) => {
         const r0 = st.getBoundingClientRect(), cross = (a, b, p) => a.x0 < b.x1 + p && b.x0 < a.x1 + p && a.y0 < b.y1 + p && b.y0 < a.y1 + p;
-        const no = [...fig.querySelectorAll('.v3-ov button, .v3-ov select')].filter(b => b.offsetWidth).map(b => { const r = b.getBoundingClientRect(); return { x0: r.left - r0.left, x1: r.right - r0.left, y0: r.top - r0.top, y1: r.bottom - r0.top }; });
+        const no = [...fig.querySelectorAll('.v3-ov button, .v3-ov select, .v3-ov .v3-sc')].filter(b => b.offsetWidth).map(b => { const r = b.getBoundingClientRect(); return { x0: r.left - r0.left, x1: r.right - r0.left, y0: r.top - r0.top, y1: r.bottom - r0.top }; });
         const live = LT.filter(q => q.G), wide = w >= WIDE, names = wide || S.step >= 0, put = [];
         const size = (q, num) => { q.num = num; q.el.hidden = false; q.el.classList.toggle('num', num); q.w = q.el.offsetWidth; q.h = q.el.offsetHeight; };
         lbs.classList.toggle('narrow', !wide); live.forEach(q => size(q, !names)); let rest = live;
@@ -485,7 +496,9 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
         const bx = q => ({ x0: q.tx - q.w / 2, x1: q.tx + q.w / 2, y0: q.ty - q.h / 2, y1: q.ty + q.h / 2 }), used = put.map(bx);
         const near = (q, hard) => { for (const d of q.num ? [0, 14, 24, 36, 50, 66, 86, 110] : [12, 22, 34, 48, 64, 84, 110, 140]) for (let i = 0; i < (d ? 16 : 1); i++) { const a = i * Math.PI / 8 - Math.PI / 2; q.tx = q.ax + (d ? Math.cos(a) * (q.w / 2 + d) : 0); q.ty = q.ay + (d ? Math.sin(a) * (q.h / 2 + d) : 0); const b = bx(q);
           if (b.x0 < 4 || b.y0 < 4 || b.x1 > w - 4 || b.y1 > h - 4 || no.some(n => cross(n, b, 3)) || used.some(n => cross(n, b, 3)) || (hard && live.some(n => n !== q && n.ax > b.x0 - 5 && n.ax < b.x1 + 5 && n.ay > b.y0 - 5 && n.ay < b.y1 + 5))) continue; return true; } return false; };
-        rest.sort((p, q) => p.ar - q.ar).forEach(q => { q.ab = false; let ok = near(q, true) || near(q, false); if (!ok && !q.num) { size(q, true); ok = near(q, true) || near(q, false); } if (ok) { put.push(q); used.push(bx(q)); q.ox = q.tx - q.ax; q.oy = q.ty - q.ay; } });
+        rest.sort((p, q) => p.ar - q.ar); // a name without room is placed first in a second try; only then it becomes a number
+        for (let t = 0, n0 = used.length, ok; t < 4; t++) { used.length = n0; ok = true; for (const q of rest) { if (q.num) continue; if (near(q, true) || near(q, false)) used.push(bx(q)); else { ok = false; if (t < 3) { rest.splice(rest.indexOf(q), 1); rest.unshift(q); } break; } } used.length = n0; if (ok) break; }
+        rest.forEach(q => { q.ab = false; let ok = near(q, true) || near(q, false); if (!ok && !q.num) { size(q, true); ok = near(q, true) || near(q, false); } if (ok) { put.push(q); used.push(bx(q)); q.ox = q.tx - q.ax; q.oy = q.ty - q.ay; } });
         LT.forEach(q => { const on = put.includes(q); if (!on || !q.on || q.was !== q.ab) q.nw = true; q.on = on; q.was = q.ab; q.el.hidden = !on; });
       };
       const labels = (t, moving) => {
@@ -515,9 +528,13 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
         if (vel.tx || vel.ty || vel.x || vel.y) { const f = 1 - Math.exp(-real * 12); vel.x += (vel.tx - vel.x) * f; vel.y += (vel.ty - vel.y) * f; if (!vel.tx && !vel.ty && Math.hypot(vel.x, vel.y) < 0.02) vel.x = vel.y = 0; else if (S.mode === 'mv') pan(vel.x * real * 0.5, vel.y * real * 0.5); else orbit(vel.x * real * 1.3, vel.y * real * 1.1); more = true; }
         if (C.update()) more = true;
         if (dirty || (S.run && level < 1)) { R.shadowMap.needsUpdate = true; dirty = false; }
-        R.render(sc, cam); label(); pace(more ? real : 0); if (labels(real, more)) more = true;
+        R.render(sc, cam); label(); ruler(); pace(more ? real : 0); if (labels(real, more)) more = true;
         if (more && seen && st.clientWidth) kick();
       };
+      // scale bar: a round length (1, 2, 5, 10 …) in real size at the middle of the view; it changes with every zoom
+      const rl = fig.querySelector('.v3-sc'), scT = rl && rl.firstChild, scB = rl && rl.lastChild; let sc0 = '';
+      v.scale = () => 2 * cam.position.distanceTo(C.target) * Math.tan(cam.fov * Math.PI / 360) / (st.clientHeight || 1) * (o.mm || 0); // millimetres on one pixel
+      const ruler = () => { if (!rl || !st.clientHeight) return; const k = v.scale(), top = k * (st.clientWidth < 500 ? 88 : 128), e = Math.pow(10, Math.floor(Math.log10(top))), L = [5, 2, 1].find(q => q * e <= top) * e, w = (L / k).toFixed(1), id = w + L; if (id === sc0) return; sc0 = id; scB.style.width = w + 'px'; scT.textContent = (o.about ? '≈ ' : '') + (L >= 1000 ? L / 1000 + ' m' : +L.toPrecision(2) + ' mm'); };
       const kick = () => { if (!raf && !dead) raf = requestAnimationFrame(frame); };
       C.addEventListener('change', kick); C.addEventListener('start', () => { land(); kick(); });
       // the page keeps scrolling with the mouse wheel; the wheel zooms only in full screen or with Ctrl

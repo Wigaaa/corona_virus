@@ -306,7 +306,7 @@
   const Z = (x0, x1, r = 60, y0) => [[x0 / 330, ((y0 === undefined ? -r : y0) + 30) / 330, -r / 330], [x1 / 330, (r + 30) / 330, r / 330]];
   const MODEL = {
     id: 'subpump', title: 'Submersible pump', sub: 'After a real KSB UPA S 250 with UMA 150 motor. Your own manual governs.', alt: '3D model of a submersible raw water pump lying on wooden blocks, cut open: water-filled motor with winding, rotor and thrust bearing on the left, coupling and strainer in the middle, two impellers with guide vanes and a spring-loaded check valve on the right, motor cable on top',
-    poster: (window.ETO_P3D || {}).subpump, parts: PARTS, soloCut: ['chk', 'bowl', 'mb', 'vb', 'dia'], build, flat: true,
+    mm: 330, poster: (window.ETO_P3D || {}).subpump, parts: PARTS, soloCut: ['chk', 'bowl', 'mb', 'vb', 'dia'], build, flat: true,
     motion: { start: { n: 0, i: 0, v: 0, w: 0, tr: 0, a: 0 }, speed: { a: 1e4, n: 1.2, i: 1e4, v: 2.4, w: 0.5, tr: 1e4 }, turn: s => 0.7 * (s.n || 0), run: cyc },
     views: { quick: [['Overview', [0.5, 0.4, 1]], ['Pump side', [1, 0.35, 0.8]], ['Motor side', [-1, 0.35, 0.9]], ['From above', [0.05, 1, 0.35]], ['Rear', [0.4, 0.35, -1]]], fit: 0.95, home: [0.5, 0.36, 1], ex: [0.15, 0.2, 1], part: [0.5, 0.4, 1], parts: { imp: [-0.8, 0.35, 0.8], bowl: [-0.8, 0.35, 0.8], suc: [0.7, 0.35, 1], cpl: [-0.6, 0.35, 1], thr: [-0.7, 0.3, 0.9], mb: [0.5, 0.35, 1], sel: [0.6, 0.35, 1], pt: [0.1, 0.3, 1], sh: [-0.4, 0.4, 1], dia: [-0.8, 0.35, 0.9], str: [-0.6, 0.35, 1] } },
     idle: 'Motor on the left, pump on the right. In service it hangs upright with the motor <b>down</b>. Use <b>Run</b>, or tap a part to open it.',

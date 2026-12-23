@@ -360,7 +360,7 @@
   const FR = [0.62, 0.22, 1], RT = [1, 0.16, 0.42];
   const MODEL = {
     id: 'vfd', title: 'Variable frequency drive', sub: 'After the Danfoss VLT FC 302, size D3h, 90 to 132 kW. Your drive’s manual governs.', alt: '3D model of a variable frequency drive, open at the front and at the right side: control panel, control card, power card, rectifier, DC inductor, capacitors, IGBT modules, heat sink, fans and terminals',
-    poster: (window.ETO_P3D || {}).vfd, parts: PARTS, soloCut: [], build, flat: true, motion: { start: { on: 1, warn: 0, al: 0, fan: 0 }, speed: { on: 3, warn: 3, al: 4, fan: 0.7 }, turn: s => s.fan, run: () => ({ on: 1, fan: 1 }) },
+    mm: 250, poster: (window.ETO_P3D || {}).vfd, parts: PARTS, soloCut: [], build, flat: true, motion: { start: { on: 1, warn: 0, al: 0, fan: 0 }, speed: { on: 3, warn: 3, al: 4, fan: 0.7 }, turn: s => s.fan, run: () => ({ on: 1, fan: 1 }) },
     views: { home: FR, ex: [0.12, 0.14, 1], part: [0.5, 0.35, 1], parts: { hfan: [0.45, 0.9, 1], tfan: [0.4, 0.8, 1], cap: [0.8, 0.35, -0.8], sink: [0.75, 0.3, -1], dcl: [0.5, 0.25, 1], case: [0.7, 0.3, 1], lcp: [0.3, 0.15, 1] },
       quick: [['Front', [0, 0.02, 1]], ['Inside, right side', [1, 0.04, 0.06]], ['Front left', [-0.7, 0.25, 1]], ['Top', [0.05, 1, 0.12]], ['Back', [0.35, 0.15, -1]], ['Below', [0.35, -0.8, 0.75]]] },
     idle: 'Covers and the right side wall are off. Turn it to the right side to see how the parts sit behind each other. Use <b>Run</b> to see the cooling air. Tap a part to open it.',

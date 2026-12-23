@@ -2,9 +2,10 @@
   const { heading: H, stepList: L, table: tbl, pageLink: A, sourceList } = ETO.ui;
   const nb = a => a.map(x => x.replace(/ (MΩ|Nm|°C|kV)/g, '\u00a0$1')), TB = (h, r) => `<div class="v3-tb">${tbl(nb(h), r.map(nb))}</div>`; // value and unit stay on one line
   const WG = '<b>WEG</b>';
-  const NOTE = '<p>The model shows a <b>typical</b> closed, fan-cooled squirrel-cage motor with feet and two ball bearings. It is not a maker’s drawing and not to scale, and some gaps are made larger so you can see them. The red faces are not painted on a real motor: they show where the metal parts are cut open. Points marked <b>WEG</b> come from the general motor manual of WEG and are examples from that maker. Everything else is common practice. The manual and the rating plate of your own motor always govern.</p>';
+  const NOTE = '<p>The model shows a <b>typical</b> closed, fan-cooled squirrel-cage motor with feet and two ball bearings. It is not a maker’s drawing, and some gaps are made larger so you can see them. <b>The scale bar is near, not exact:</b> it is set for a shaft height of 160 mm. Then the shaft and the foot holes come within 7 mm of frame size 160M in the WEG catalogue. The red faces are not painted on a real motor: they show where the metal parts are cut open. Points marked <b>WEG</b> come from the general motor manual of WEG and are examples from that maker. Everything else is common practice. The manual and the rating plate of your own motor always govern.</p>';
   const SRC = [
     ['WEG – Installation, Operation and Maintenance Manual of Electric Motors, document 50033244 (Revision 43, April 2026): exploded view, insulation resistance, terminals, thermal protection, space heaters, lubrication, drains, tightening torques', 'https://static.weg.net/medias/downloadcenter/ha6/h39/WEG-WMO-safe-area-50033244-manual-pt-en-es.pdf'],
+    ['WEG – W22 Technical Catalogue, Australia (R1, 05/2023): foot mount dimensions, frame 160M (page 28)', 'https://static.weg.net/medias/downloadcenter/h00/h9e/MKT-WMO-W22-Technical-Catalogue-Aus-R1-0523-web.pdf'],
     ['three.js – the free 3D library used to draw the model (MIT licence, © three.js authors)', 'https://threejs.org']];
   // part key, name, what it does, what fails, what to check
   const PARTS = [
@@ -216,8 +217,8 @@
   }
 
   const MODEL = {
-    id: 'motor', title: 'Induction motor', sub: 'Typical arrangement – not to scale. Your motor’s manual governs.', alt: '3D model of an induction motor, cut open: cage rotor inside the wound stator, finned frame, fan with cover, terminal box on top',
-    poster: (window.ETO_P3D || {}).motor, parts: PARTS, soloCut: ['tbox', 'rotor'], build,
+    id: 'motor', title: 'Induction motor', sub: 'Typical motor, sizes near frame 160M. Your motor’s manual governs.', alt: '3D model of an induction motor, cut open: cage rotor inside the wound stator, finned frame, fan with cover, terminal box on top',
+    mm: 122, about: true, scale: 'Real size with a shaft height of 160 mm, as IEC frame size 160M', poster: (window.ETO_P3D || {}).motor, parts: PARTS, soloCut: ['tbox', 'rotor'], build,
     views: { quick: [['3D', [0.55, 0.36, 1]], ['Front', [0, 0.1, 1]], ['Back', [0, 0.1, -1]], ['Drive end', [-1, 0.1, 0.02]], ['Fan end', [1, 0.1, 0.02]], ['Top', [0, 1, 0.02]]], home: [0.55, 0.36, 1], ex: [0.18, 0.3, 1], part: [0.75, 0.34, 1], parts: { terms: [0.12, 1, 0.85], tbox: [-0.35, 0.7, 1], fan: [0.9, 0.3, 1], cover: [1, 0.3, 0.7], shaft: [0.35, 0.3, 1], bearings: [0.95, 0.3, 1], seals: [-0.8, 0.3, 1], drain: [0.3, -0.1, 1] } },
     idle: 'Drive end on the left, fan on the right. Tap a part to open it on the full screen, with what it does, what fails and what to check.',
     runText: 'Slowed down so you can follow it. The motor turns clockwise seen from the drive end. Shaft, rotor, fan and shaft seals turn together, and the stator stands still. Blue arrows: the fan draws air in through the grille and blows it along the fins. To turn the other way, two of the three supply phases are changed over. First make sure that the driven machine and the fan may turn that way.',

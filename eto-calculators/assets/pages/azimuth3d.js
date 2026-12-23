@@ -439,7 +439,7 @@
     run: t => ({ rpm: 1, azimuth: t < 4 ? 0 : (t - 4) * 0.2 }) };
   const MODEL = {
     id: 'azimuth', title: 'Azimuth thruster', sub: 'After the ABB Azipod CO1250. Your thruster’s manual governs.', alt: '3D model of a podded azimuth thruster: steering module with two steering motors, terminal box and slip ring unit above the ship’s bottom, cast strut, motor pod and four-bladed pulling propeller below',
-    poster: (window.ETO_P3D || {}).azimuth, parts: PARTS, soloCut: ['tbox', 'slip', 'stator', 'thrust', 'pbear', 'seals', 'slew'], build, flat: true, motion: MOTION,
+    mm: 1000, poster: (window.ETO_P3D || {}).azimuth, parts: PARTS, soloCut: ['tbox', 'slip', 'stator', 'thrust', 'pbear', 'seals', 'slew'], build, flat: true, motion: MOTION,
     idle: 'Tap a part to open it. The propeller is in front of the pod and pulls the ship. Press <b>Run</b>: the propeller turns, then the whole pod steers.',
     runText: 'The propeller turns, then the pod turns around the upright steering axis. The slip rings turn with it. The motors, the boxes and the brushes stand still.',
     views: { home: [0.75, 0.3, 1], ex: [0.7, 0.25, 1], part: [0.8, 0.4, 1], parts: { hull: [0.5, 0.45, 1], panel: [-0.9, 0.35, 0.7] },

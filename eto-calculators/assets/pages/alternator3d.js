@@ -2,9 +2,10 @@
   const { heading: H, stepList: L, table: tbl, pageLink: A, sourceList } = ETO.ui;
   const nb = a => a.map(x => x.replace(/ (MΩ|Nm|°C|kV)/g, '\u00a0$1')), TB = (h, r) => `<div class="v3-tb">${tbl(nb(h), r.map(nb))}</div>`; // value and unit stay on one line
   const ST = '<b>Stamford</b>';
-  const NOTE = '<p>The model shows a <b>typical</b> two-bearing brushless alternator with a permanent magnet generator. It is not a maker’s drawing and not to scale, and some gaps are made larger so you can see them. The red faces are not painted on a real alternator: they show where the metal parts are cut open. The red and blue blocks in the PMG are the poles of its magnets. Points marked <b>Stamford</b> come from the owner’s manual of the Stamford HC4, HC5 and HC6 range and are examples from that range. Everything else is common practice. The manual for your own alternator always governs.</p>';
+  const NOTE = '<p>The model shows a <b>typical</b> two-bearing brushless alternator with a permanent magnet generator. It is not a maker’s drawing, and some gaps are made larger so you can see them. <b>The scale bar is near, not exact:</b> it is set for a shaft height of 315 mm, as the Stamford HC4. The real HC4 is a little longer and wider than this model. The red faces are not painted on a real alternator: they show where the metal parts are cut open. The red and blue blocks in the PMG are the poles of its magnets. Points marked <b>Stamford</b> come from the owner’s manual of the Stamford HC4, HC5 and HC6 range and are examples from that range. Everything else is common practice. The manual for your own alternator always governs.</p>';
   const SRC = [
     ['Cummins Generator Technologies – Stamford HC4, HC5, HC6 alternators, owner’s manual A040J849 (Issue 9, September 2020): parts drawings, rectifier tests, winding and heater tests, bearings, PMG', 'https://www.stamford-avk.com/sites/stamfordavk/files/2020-09/HC-Owners-Manual-English.pdf'],
+    ['Cummins Generator Technologies – General assembly drawing 41-4495 (Rev. G): Stamford HC4, two bearings, outside sizes', 'https://www.stamford-avk.com/sites/stamfordavk/files/41-4495_Rev_G.pdf'],
     ['three.js – the free 3D library used to draw the model (MIT licence, © three.js authors)', 'https://threejs.org']];
   const S = [];
   S.push(['model', '🧊', '3D model', () => ETO.v3d.model(MODEL) +
@@ -243,8 +244,8 @@
   }
 
   const MODEL = {
-    id: 'alternator', title: 'Brushless alternator', sub: 'Typical arrangement – not to scale. Your alternator’s manual governs.', alt: '3D model of a brushless alternator, cut open: shaft with fan, main rotor, exciter rotor and rotating diodes inside the stator, terminal box on top',
-    poster: (window.ETO_P3D || {}).alternator, parts: PARTS, soloCut: ['tbox'], build,
+    id: 'alternator', title: 'Brushless alternator', sub: 'Typical alternator, sizes near a Stamford HC4. Your alternator’s manual governs.', alt: '3D model of a brushless alternator, cut open: shaft with fan, main rotor, exciter rotor and rotating diodes inside the stator, terminal box on top',
+    mm: 192, about: true, scale: 'Real size with a shaft height of 315 mm, as a Stamford HC4', poster: (window.ETO_P3D || {}).alternator, parts: PARTS, soloCut: ['tbox'], build,
     views: { quick: [['3D', [0.55, 0.36, 1]], ['Front', [0, 0.1, 1]], ['Back', [0, 0.1, -1]], ['Drive end', [-1, 0.1, 0.02]], ['Non-drive end', [1, 0.1, 0.02]], ['Top', [0, 1, 0.02]]], home: [0.55, 0.36, 1], ex: [0.18, 0.3, 1], part: [0.75, 0.34, 1], parts: { rect: [1, 0.25, 0.75], pmg: [0.9, 0.34, 1], fan: [-0.8, 0.3, 1], avr: [0.35, 0.25, 1], heater: [0.9, 0.5, 0.8], shaft: [0.35, 0.3, 1], bearings: [0.95, 0.3, 1], tbox: [0.35, 0.4, 1] } },
     idle: 'Drive end on the left, non-drive end on the right. Tap a part to open it on the full screen, with what it does, what fails and what to check.',
     runText: 'Slowed down so you can follow it. It turns clockwise seen from the drive end, as standard in the Stamford range. The shaft turns the main rotor, fan, exciter rotor, diodes and PMG magnets together. Everything else stands still. Blue arrows: cooling air goes in at the sides of the non-drive end and out at the sides of the drive end.',

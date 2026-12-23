@@ -316,7 +316,7 @@
   }
   const MODEL = {
     id: 'pump', title: 'Centrifugal pump', sub: 'After a real DESMI NSL125-265 Compact Spacer, measured from the maker’s drawings. Your own manual governs.', alt: '3D model of a vertical in-line centrifugal pump, cut open: electric motor on top, bracket with coupling and spacer, ball bearing and shaft seal, bronze impeller in the spiral casing, suction flange at the left, delivery flange at the right',
-    poster: (window.ETO_P3D || {}).pump, parts: PARTS, soloCut: ['case', 'imp', 'ring', 'seal', 'cover', 'bear', 'bcov', 'brk', 'motor'], build, flat: true, motion: { start: { go: 0, p: 0 }, speed: { go: [0.5, 0.35], p: [0.45, 0.4] }, turn: s => s.go, run: () => ({ go: 1, p: 1 }) },
+    mm: 250, poster: (window.ETO_P3D || {}).pump, parts: PARTS, soloCut: ['case', 'imp', 'ring', 'seal', 'cover', 'bear', 'bcov', 'brk', 'motor'], build, flat: true, motion: { start: { go: 0, p: 0 }, speed: { go: [0.5, 0.35], p: [0.45, 0.4] }, turn: s => s.go, run: () => ({ go: 1, p: 1 }) },
     views: { quick: [['Front', [0, 0.03, 1]], ['Back', [0, 0.12, -1]], ['Suction side', [-1, 0.08, 0.05]], ['Delivery side', [1, 0.08, 0.05]], ['Top', [0, 1, 0.02]], ['Below', [-0.35, -0.8, 0.8]]], home: [-0.5, 0.3, 1], ex: [-0.25, 0.12, 1], part: [-0.55, 0.4, 1], parts: { imp: [-0.4, 0.55, 1], motor: [-0.4, 0.2, 1], brk: [-0.4, 0.25, 1], cpl: [-0.4, 0.25, 1], shaft: [-0.4, 0.2, 1], base: [-0.5, 0.6, 1], gauge: [-0.2, 0.1, 1] } },
     idle: 'Suction at the left, delivery at the right, motor on top. Use <b>Run</b> to see how the water goes through the pump. Tap a part to open it.',
     runText: 'Slowed down so you can follow it. <b>Blue:</b> water from the suction side. <b>Blue-green:</b> water with pressure. Compare the two gauges.',

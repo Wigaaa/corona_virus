@@ -264,7 +264,7 @@
   const Z = (x0, x1, r, y0, y1) => [[x0 / 760, (y0 === undefined ? -r : y0) / 760, -r / 760], [x1 / 760, (y1 === undefined ? r : y1) / 760, r / 760]];
   const MODEL = {
     id: 'cpp', title: 'CPP: hub and oil distribution unit', sub: 'After the MAN Alpha VBS Mk 5. Your own manual governs.', alt: '3D model of a controllable pitch propeller on stands, cut open: hub cap with piston, crosshead with sliding blocks, crank rings under the bronze blades, hollow shaft with double oil pipe, and the oil distribution unit with safety valves and pitch sensor',
-    poster: (window.ETO_P3D || {}).cpp, parts: PARTS, soloCut: ['hub', 'cap', 'cov', 'fr', 'hs', 'rt', 'sv', 'tu'], build, flat: true,
+    mm: 760, poster: (window.ETO_P3D || {}).cpp, parts: PARTS, soloCut: ['hub', 'cap', 'cov', 'fr', 'hs', 'rt', 'sv', 'tu'], build, flat: true,
     motion: { start: Object.assign({ n: 0 }, FD), speed: { th: 9, q: 1e4, p: 3, f: 1e4, n: 1.5 }, turn: s => 0.6 * (s.n || 0), run: go(30, -18) },
     views: { quick: [['Overview', [-0.75, 0.35, 1]], ['From aft', [-1, 0.12, 0.25]], ['Engine side', [1, 0.35, 0.8]], ['Side', [0, 0.1, 1]], ['From above', [-0.15, 1, 0.5]]], fit: 0.95, home: [-0.62, 0.32, 1], ex: [-0.35, 0.3, 1], part: [-0.6, 0.4, 1], parts: { hs: [0.7, 0.35, 1], rt: [0.5, 0.3, 1], sv: [0.2, 0.2, 1], se: [0.5, 0.3, 1], oc: [0.4, 0.3, 1], tu: [0.5, 0.35, 1], sh: [0.5, 0.35, 1], st: [-0.8, 0.3, 1], cov: [0.7, 0.3, 1], pi: [-0.6, 0.35, 1], fr: [0.7, 0.35, 1] } },
     idle: 'The blades can turn in the hub. In the open view the front blade is taken off and the shaft stands still. Close it to see the whole propeller turn. Use <b>Run</b>, or tap a part to open it.',

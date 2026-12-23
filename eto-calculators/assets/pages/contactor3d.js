@@ -405,7 +405,7 @@
   const R1 = [1, 0.3, 0.42], LF = [-1, 0.3, 0.72];
   const MODEL = {
     id: 'contactor', title: 'Contactor', sub: 'After the Siemens SIRIUS 3RT1054, 55 kW, 115 A. Your contactor’s manual governs.', alt: '3D model of a three-pole contactor, cut open at the side: arc chute with steel plates, fixed and moving contacts with silver tips, contact carrier, springs, armature, magnet core and coil',
-    poster: (window.ETO_P3D || {}).contactor, parts: PARTS, soloCut: ['aux', 'coil', 'core', 'carrier', 'chute', 'block'], build, flat: true, motion: MOTION,
+    mm: 40, poster: (window.ETO_P3D || {}).contactor, parts: PARTS, soloCut: ['aux', 'coil', 'core', 'carrier', 'chute', 'block'], build, flat: true, motion: MOTION,
     idle: 'Tap a part to open it. The right side is cut away: you look into pole L3, with the magnet and the coil behind it. Use <b>Run</b> to see the contactor close and open.',
     runText: 'Coil on: the magnet pulls the carrier back and all three contacts close. Coil off: the springs push it out again. A real one needs only 20 to 95 ms to close: here it is much slower.',
     views: { home: R1, ex: [1, 0.3, 0.36], part: [0.8, 0.42, 1], parts: { aux: [-1, 0.2, 0.45], coil: [0.9, 0.35, 0.8], core: [0.9, 0.4, 0.9], arm: [0.8, 0.35, -0.9], carrier: [1, 0.4, 0.75], chute: [1, 0.3, 0.6], block: [0.7, 0.35, 1], base: [0.7, 0.45, 1], front: [0.35, 0.15, 1], fixed: [0.75, 0.3, 1], moving: [0.9, 0.3, -0.7], term: [0.7, 0.3, 1], box: [0.7, 0.55, 1] },

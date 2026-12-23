@@ -378,7 +378,7 @@
   const ALL = [[-1.9, -0.8, -0.7], [2.1, 1.1, 2.0]];
   const MODEL = {
     id: 'jacking', title: 'Jacking unit with rack and pinion', sub: 'After a real Wikov JP-H300 gearbox with a 30 kW brake motor. Your own manual governs.', alt: '3D model of an electric jack-up jacking unit, cut open: brake motor with fan and encoder, gear arm with four helical gear pairs, two planetary stages, output carrier, pinion with seven teeth on two roller bearings, leg with rack, yellow jack frame',
-    poster: (window.ETO_P3D || {}).jacking, parts: PARTS, soloCut: ['motor', 'brake', 'arm', 'cover', 'house', 'bush', 'tbox', 'brg', 'pl1', 'pl2'], build, flat: true,
+    mm: 480, poster: (window.ETO_P3D || {}).jacking, parts: PARTS, soloCut: ['motor', 'brake', 'arm', 'cover', 'house', 'bush', 'tbox', 'brg', 'pl1', 'pl2'], build, flat: true,
     motion: { start: { pos: 0, d: 0, br: 0, bv: 0, pw: 0, rg: 0, g: 0, hr: 0 }, speed: { pos: 0.2, d: 2.5, br: 6, bv: 1e4, pw: 1e4, rg: 1e4, g: 1e4, hr: 3 }, turn: s => 5 * s.d, run: cyc },
     views: { quick: [['Overview', [0.55, 0.75, 1]], ['From above', [0.02, 1, 0.12]], ['Pinion and leg', [1, 0.45, 0.25]], ['Motor side', [-0.25, 0.6, 1]], ['Back of the arm', [-1, 0.5, 0.4]], ['From below', [0.5, -0.6, 1]]], fit: 0.84, home: [0.55, 0.75, 1], ex: [0.6, 0.5, 1], part: [0.7, 0.5, 1], parts: { tbox: [0.1, 0.35, 1], brake: [0.6, 0.75, 1], rack: [0.6, 0.35, 1], hel: [0.45, 0.5, 1], cover: [1, 0.5, 0.6], frame: [0.7, 0.6, 1], pinion: [1, 0.4, 0.7], motor: [0.35, 0.8, 1] } },
     idle: 'Motor in front, gear arm at the left, pinion and leg at the right. The housings are cut open at half height. Use <b>Run</b> to jack up and down. Tap a part to open it.',

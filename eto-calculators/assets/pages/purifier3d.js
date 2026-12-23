@@ -511,7 +511,7 @@
 
   const MODEL = {
     id: 'purifier', title: 'Fuel oil purifier', sub: 'After the Alfa Laval MAB 103B-24. Your machine’s manual governs.', alt: '3D model of a small fuel oil purifier with electric motor, frame, bowl housing, hood, gear pump and piping',
-    poster: (window.ETO_P3D || {}).purifier, parts: PARTS, soloCut: ['topbrg', 'pump'], build, flat: true,
+    mm: 150, poster: (window.ETO_P3D || {}).purifier, parts: PARTS, soloCut: ['topbrg', 'pump'], build, flat: true,
     idle: 'Cut open: the bowl with its discs on top, the worm gear and the friction coupling below, the gear pump on the right. Tap a part to open it.', runText: `The motor is at full speed at once, the friction blocks slip, and the bowl follows slowly. The bowl turns 4.8 times as fast as the motor. All speeds are slowed down here. In the real machine the bowl turns up to 8600 times per minute ${M('125')}.`,
     motion: { start: { m: 0, w: 0, brk: 0, lock: 0, open: 0, lift: 0, still: 0, seal: 0, oil: 0, sl: 0 }, speed: { m: 0.8, w: [0.25, 0.12], brk: 1, lock: 1, open: [0.35, 1], lift: [0.16, 1], still: 2, seal: [0.35, 9], oil: [0.3, 9], sl: [0.3, 9] }, run: { m: 1, w: 1 }, turn: s => s.m > 0 || s.w > 0 ? 1 : 0 },
     views: { home: [0.42, 0.34, 1], ex: [0.2, 0.16, 1], part: [0.5, 0.4, 1], parts: {}, quick: [['Front', [0.0, 0.05, 1]], ['Pump side', [1, 0.08, 0.05]], ['Motor side', [-1, 0.2, 0.45]], ['Back', [0.35, 0.3, -1]], ['Top', [0.05, 1, 0.12]]] },

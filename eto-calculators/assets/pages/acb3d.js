@@ -333,7 +333,7 @@
     run: t => { t %= 9; return t < 2 ? { spring: 1 } : t < 2.4 ? { spring: 1, on: 1 } : t < 3.2 ? { closed: 1, spring: 0 } : t < 7 ? { closed: 1, spring: 1 } : t < 7.3 ? { closed: 1, spring: 1, off: 1 } : { spring: 1 }; } };
   const MODEL = {
     id: 'acb', title: 'Air circuit breaker', sub: 'After the Siemens 3WL1, 1600 A, withdrawable. Your breaker’s manual governs.', alt: '3D model of a withdrawable air circuit breaker, cut open at the side: front panel with trip unit, mechanism, moving and fixed contacts, arc chute with steel plates, rear terminals in the guide frame',
-    poster: (window.ETO_P3D || {}).acb, parts: PARTS, soloCut: ['chutes', 'housing', 'conn'], build, flat: true, motion: MOTION,
+    mm: 100, poster: (window.ETO_P3D || {}).acb, parts: PARTS, soloCut: ['chutes', 'housing', 'conn'], build, flat: true, motion: MOTION,
     idle: 'Tap a part to open it. The right side is cut away: you look into one of the three poles. Use <b>Run</b> to see the breaker charge, close and open.',
     runText: 'The motor charges the spring, the breaker closes, the motor charges again, and the breaker opens. <b>Green:</b> the way of the current while the contacts are closed. A real breaker moves much faster.',
     views: { home: [0.92, 0.36, 0.78], ex: [1, 0.3, 0.55], part: [0.8, 0.4, 1], parts: { conn: [1, 0.3, 0.5], drive: [-0.75, 0.4, -1], shutter: [0.6, 0.25, 1], ct: [0.7, 0.35, -1], fixed: [0.8, 0.55, 0.9], moving: [0.9, 0.4, -0.75], chutes: [0.9, 0.45, 0.9], frame: [0.75, 0.35, 1], etu: [0.35, 0.12, 1], panel: [0.35, 0.12, 1], rack: [0.7, 0.35, 1], housing: [0.9, 0.35, 0.75] },
