@@ -154,7 +154,7 @@
       '<p class="muted">Land-lift principle: the UK Lifts Regulations are land rules – quoted here for the safety principles that marine lift standards build on; your flag state and ISO 8383 / maker documents set what applies on board.</p>' + NOTE
     ],
     ['drive', '⚡', 'Drives, power & rescue', () =>
-      F3() + F4() +
+      F3() + `<p>🧊 See such a brake in 3D, cut open, opening and closing: ${A('brake3d.html', 'Motor Brake 3D Model')}.</p>` + F4() +
       L([
         '<b>Emergency communication and light</b> – a two-way means of communication with a rescue service, and emergency lighting in the car, both working without normal power long enough for the rescue procedure (land-lift principle: Lifts Regs Sch.1 5(5), 5(8), 5(9)).',
         '<b>Overheating</b> – if the machine overheats the lift finishes the movement in progress but refuses new commands (5(6)).',

@@ -163,7 +163,7 @@ return ETO.fig({ id: 'cel', title: 'All-electric crane – common DC bus and low
         ['Braking energy', 'Brake chopper + resistor, or Active Front End (AFE) returning power to the grid'],
         ['Mechanical brakes', 'Spring-applied, electrically released; drive proves torque before releasing (brake test / torque proving)'],
         ['Harmonics', '6-pulse rectifiers produce harmonics; AFE, 12/18-pulse or filters reduce THD']]) +
-      NF2() + H('Regeneration') + L([
+      NF2() + `<p>🧊 See one in 3D, cut open, opening and closing: ${A('brake3d.html', 'Motor Brake 3D Model')}.</p>` + H('Regeneration') + L([
         'When <b>lowering a load</b> or braking a slew, the motor acts as a generator and energy flows back to the DC bus.',
         '<b>Brake resistors</b>: energy burnt as heat – check resistor temperature, cooling and chopper alarms.',
         '<b>AFE</b>: energy returned to the switchboard – the generators may see <b>reverse power</b> if ship load is low; PMS / generator reverse-power protection must be considered.',

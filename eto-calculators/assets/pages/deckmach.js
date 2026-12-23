@@ -100,7 +100,7 @@ return ETO.fig({ id: 'dhp', title: 'Hydraulic power unit – circuit and stored 
         'Local control stands with spring-return levers or joysticks (dead-man principle), speed / direction selection, brake and clutch indications.',
         '<b>Emergency stop</b> at each control position – test it regularly and confirm what it actually does (stops pump / motor, applies brake) per the maker’s description.',
         'Interlocks typically prevent starting in high speed, and may block operation with clutch not fully engaged – per maker.']) +
-      NF1() + H('OCIMF MEG4 – general principles') + L([
+      NF1() + `<p>🧊 See one in 3D, cut open, opening and closing: ${A('brake3d.html', 'Motor Brake 3D Model')}.</p>` + H('OCIMF MEG4 – general principles') + L([
         'OCIMF <b>Mooring Equipment Guidelines, 4th edition (MEG4)</b> covers the design, operation, inspection and maintenance of mooring equipment and lines.',
         'MEG4 bases the mooring system on the <b>Ship Design Minimum Breaking Load (SDMBL)</b> of the mooring lines; winch brakes, fittings and lines are matched to it.',
         'The winch <b>brake should render (slip) before the line breaks</b>, protecting the line, the ship’s structure and people – brake capacity is therefore tested and recorded.',
