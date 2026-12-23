@@ -11,13 +11,13 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Brushless Alternator | data from the Stamford HC4, HC5, HC6 owner's manual | `alternator3d.html` |
 | Induction Motor | data from the WEG general motor manual | `motor3d.html` |
 | Air Circuit Breaker | Siemens 3WL1 | `acb3d.html` |
+| Contactor | Siemens SIRIUS 3RT1054, size S6 | `contactor3d.html` |
 
 ## In work
 
 | 3D model | Real machine | Page (planned) |
 |---|---|---|
 | Fuel Oil Purifier | Alfa Laval MAB 103B-24 | `purifier3d.html` |
-| Contactor | Siemens 3RT1054, size S6 | `contactor3d.html` |
 | Azimuth Thruster with slip ring unit | ABB Azipod CO1250 | `azimuth3d.html` |
 | Starting Air Compressor | Sauer WP33L | `compressor3d.html` |
 
