@@ -69,7 +69,7 @@ return ETO.fig({ id: 'tpr', title: 'Pod and rim-driven thruster – where the mo
         ['Cooling', 'Through the shell to the sea; larger units add forced air through the strut', 'Seawater in and around the duct cools the stator'],
         ['Gearbox', 'None underwater', 'None'],
         ['Main ETO concerns', 'Slip rings, cooling, bearings and seals, insulation', 'Stator insulation and moisture, rim bearings and seals, debris in the gap'],
-        ['Common to both', 'VFD-fed, usually PM motors', 'Windmilling: a turning PM motor is live']]) + NF1() + NOTE
+        ['Common to both', 'VFD-fed, usually PM motors', 'Windmilling: a turning PM motor is live']]) + NF1() + `<p>🧊 See a pod in 3D, cut open, turning and steering: ${A('azimuth3d.html', 'Azimuth Thruster 3D Model')}.</p>` + NOTE
     ],
     ['pods', '🛳️', 'Pods', () =>
       L([
