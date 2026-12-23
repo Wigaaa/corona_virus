@@ -14,6 +14,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Contactor | Siemens SIRIUS 3RT1054, size S6 | `contactor3d.html` |
 | Azimuth Thruster with slip ring unit | ABB Azipod CO1250 | `azimuth3d.html` |
 | Z-drive (geared) azimuth thruster | Wärtsilä WST-14 | `zdrive3d.html` |
+| Motor-operated valve actuator | AUMA SA 14.2 with controls AM 02.1 | `valveactuator3d.html` |
 | Fuel Oil Purifier | Alfa Laval MAB 103B-24 | `purifier3d.html` |
 | Starting Air Compressor | Sauer WP33L | `compressor3d.html` |
 | Centrifugal Pump | DESMI NSL125-265 Compact Spacer | `pump3d.html` |
@@ -45,7 +46,6 @@ Nothing at the moment.
 | No. | 3D model | For which guides | Situation |
 |---|---|---|---|
 | 10 | Refrigeration compressor | Chiller, Provision Refrigeration, Reefers | Bitzer ECOLINE: instructions found, no inside view yet |
-| 11 | Motor-operated valve actuator | Remote Control Valves | AUMA SA 07.2: manuals found, inside not confirmed |
 | 13 | Submersible raw water pump | Raw Water Pumps | KSB UPA: manual with assembly drawing listed |
 | 14 | Rotary vane steering gear | Steering Gear | Kongsberg's site refuses downloads; another maker may be needed |
 | 15 | Jacking unit with rack and pinion | Jacking Systems | Brochures and patents only |

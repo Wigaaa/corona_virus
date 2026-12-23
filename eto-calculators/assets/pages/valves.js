@@ -93,6 +93,7 @@ return ETO.fig({ id: 'vfs', title: 'Spring-return pneumatic actuator – why it 
     ],
     ['electric', '⚙️', 'Electric actuators', () =>
       `<p>A <b>motor-operated valve (MOV) actuator</b> has an electric motor (typically 3-phase AC or 24 V DC for small units) driving the valve through a worm gear or gear train. It holds its position when de-energised because the worm gear is self-locking.</p>` +
+      `<p>🧊 See a real one in 3D, cut open, opening and closing: ${A('valveactuator3d.html', 'Valve Actuator 3D Model')}.</p>` +
       H('Main parts') + TB(['Part', 'Function'], [
         ['Motor', 'Usually 3-phase 400 / 440 V AC or single-phase / 24 V DC on small actuators; thermal protection (thermostat / PTC in the winding)'],
         ['Gearbox', 'Worm gear – self-locking, holds position without power'],
