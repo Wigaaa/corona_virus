@@ -220,7 +220,7 @@
         'Motor / load faults: overload, stall or excessive start time, current unbalance, earth fault (where measured).',
         'Power section faults: shorted or open thyristor, overtemperature of heatsink, bypass contactor not closing or welded.',
         'Control faults: communication, parameter, internal fault. Use the maker’s fault-code list – codes are not standard between makers.']) +
-      H('Soft starter vs VFD') + TB(['Aspect', 'Soft starter', 'VFD'], [
+      H('Soft starter vs VFD') + `<p>🧊 See a VFD in 3D, open and taken apart: ${A('vfd3d.html', 'Variable Frequency Drive 3D Model')}.</p>` + TB(['Aspect', 'Soft starter', 'VFD'], [
         ['Speed control', 'No – full speed once started', 'Yes – full speed range'],
         ['Starting current', 'Reduced but above rated current', 'Can be kept near rated current'],
         ['Torque at start', 'Reduced with voltage', 'High torque at low speed'],

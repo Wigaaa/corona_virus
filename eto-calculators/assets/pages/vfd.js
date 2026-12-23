@@ -75,7 +75,7 @@
     ch: ['Brake chopper', 'Transistor that connects the resistor when the DC voltage reaches its ON level.'],
     inv: ['Inverter', 'IGBT bridge producing the variable voltage and frequency.'],
     mot: ['Motor', 'Motoring when it drives the load; generating when the load drives it.'] } }); },
-        id: 'dc', icon: '🔋', title: 'DC-link voltage levels', desc: 'Typical DC-bus and chopper levels for a 6-pulse diode front-end.',
+        id: 'dc', icon: '🔋', title: 'DC-link voltage levels', desc: 'Typical DC-bus and chopper levels for a 6-pulse diode front-end. 🧊 See the rectifier, DC capacitors and IGBT modules in 3D: ' + ETO.ui.pageLink('vfd3d.html', 'Variable Frequency Drive 3D Model') + '.',
         formula: 'Vdc = 1.35 × V_LL (average)    peak = 1.414 × V_LL    chopper ≈ 1.3×Vdc    OV trip ≈ 1.38×Vdc',
         inputs: [{ k: 'v', l: 'Line voltage', u: 'V', v: 440, min: 1 }, { k: 'c', l: 'DC-link capacitance', u: 'mF', v: 15, min: 0 }, { k: 'dv', l: 'Measured DC voltage', u: 'V', v: 590, min: 0 }],
         run: v => {
