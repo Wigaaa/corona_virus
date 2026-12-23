@@ -35,6 +35,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | HV vacuum circuit breaker | ABB VD4/P, 12 kV, on its truck | `vcb3d.html` |
 | MCCB (moulded-case circuit breaker) | Siemens 3VL3 (VL250), 3 poles | `mccb3d.html` |
 | Thermal overload relay | Siemens SIRIUS 3RU2126 (size S0) | `overload3d.html` |
+| Slip rings and carbon brushes, with brush lifting | WEG M line wound-rotor motor | `slipring3d.html` |
 
 ## In work
 

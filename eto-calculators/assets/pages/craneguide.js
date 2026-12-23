@@ -179,7 +179,7 @@ return ETO.fig({ id: 'cel', title: 'All-electric crane – common DC bus and low
         '<b>Radio remote control</b>: belly-box with E-stop – common on provision and knuckle-boom cranes; check batteries and that the radio stop is tested.',
         'Local control stations, maintenance / bypass key switches (to be under strict control).',
         'Fieldbus (CANbus, Profibus / Profinet) between cab, PLC and drives.']) +
-      H('Slip rings & slewing power transfer') + L([
+      H('Slip rings & slewing power transfer') + `<p>🧊 Rings, carbon brushes and holders in 3D, with how to fit new brushes: ${A('slipring3d.html', 'Slip Rings & Brushes 3D Model')}.</p>` + L([
         'Power, control and signals pass from the fixed pedestal to the rotating crane through an <b>electrical slip ring</b> (power rings, signal rings, sometimes fibre-optic rotary joint) and a <b>hydraulic swivel</b>.',
         'Typical faults: worn brushes, carbon dust causing earth faults, moisture ingress, loose connections, noise on signal rings.',
         'Check: brush wear, cleanliness, insulation resistance, heater, seals; some cranes have limited slew with cable loop instead of slip ring.']) +
