@@ -28,10 +28,16 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Variable Frequency Drive | Danfoss VLT FC 302, size D3h | `vfd3d.html` |
 | Four-stroke diesel engine | MAN 6L23/30H | `engine3d.html` |
 | Two-stroke main engine | MAN B&W 5S50ME-C9.7 | `mainengine3d.html` |
+| Solenoid valve with pilot | Danfoss EV220B 6, coil BB | `solenoid3d.html` |
 
 ## In work
 
-Nothing at the moment.
+| No. | 3D model | Real machine |
+|---|---|---|
+| 24 | MCC drawer | ABB MNS, drawer size 8E |
+| 2 | HV vacuum circuit breaker | ABB VD4/P, 12 kV |
+| 25 | Engine governor | Woodward UG-8 Dial |
+| 6 | Voith-Schneider propeller | Voith VSP |
 
 ## A. Best choice: very useful, and maker documents found
 
@@ -39,10 +45,10 @@ Nothing at the moment.
 
 | No. | 3D model | For which guides | Real machine | Documents |
 |---|---|---|---|---|
-| 2 | HV vacuum circuit breaker | High-Voltage Systems, Switchboards | ABB VD4 | [Catalogue](https://library.e.abb.com/public/0d671a20edb86433c125766c0038498d/TK%20520_E.pdf) with cut-open pole and mechanism (opened); [manual](https://library.e.abb.com/public/42467762274a4d58c1257b1300574791/MA_VD4-36kV-50KA(EN)V_647654011-1201.pdf) (downloaded, drawings not checked) |
-| 6 | Voith-Schneider propeller | Voith-Schneider Propellers | Voith | [Brochure](https://d15nmabv5huvcn.cloudfront.net/asset/180128162393/document_vq6qltuei17eh40enrmupgp45t/vt2070-english.pdf) with labelled section; [size table](https://d15nmabv5huvcn.cloudfront.net/asset/180128162393/document_o8bm67d33p1hf6dg1j0ge8jd0d/vt2357-english.pdf) (search only) |
 | 8 | Control valve with positioner | Control Valves | Samson 3241 with positioner 3730 | [Manual](https://mexico.samsongroup.com/document/e80150en.pdf) (search only; website must be allowed first) |
 | 9 | Ex d cable gland (small, quick) | Hazardous Areas, Marine Cables | Hawke ICG 653 | [Instructions](https://hubbellcdn.com/installationmanuals/AI2001_ICG_653_UNIV.pdf) with parts diagram (search only) |
+| 26 | Boiler burner | Boilers | Weishaupt | [Manual](https://www.weishaupt.de/uploads/tx_weishaupt_documents/documents/83216302.pdf) (search only) |
+| 27 | HV cable termination | High-Voltage Systems, Marine Cables | Kit for 11 / 12 kV XLPE | [Instructions](https://www.powerandcables.com/wp-content/uploads/2017/08/INSTRUCTION-11kV-12kV-Cable-Termination-Kits-XLPE-Single-Core.pdf) (search only) |
 
 ## B. Very useful, but inside drawings still to be found
 
@@ -51,7 +57,9 @@ Nothing at the moment.
 | 14 | Rotary vane steering gear | Steering Gear | Kongsberg's site refuses downloads; another maker may be needed |
 | 16 | Radar scanner unit | Radar | Furuno FAR-2117: installation manual only |
 | 17 | Gyrocompass | Gyrocompass | Anschütz Standard 22: operator manual only |
-| 18 | Mooring winch | Deck Machinery | No drawings found |
+| 18 | Mooring winch | Deck Machinery | Kawasaki [deck machinery manual](https://global.kawasaki.com/en/industrial_equipment/hydraulic/support/pdf/Deck-Machinery-Maintenance-Manual_1st-e.pdf) (search only) |
+| 28 | Moulded case circuit breaker | Switchboards | ABB: outside drawings only |
+| 29 | Turbocharger | Diesel engines | MAN: outside drawings only |
 
 ## C. Good ideas, documents not searched yet
 

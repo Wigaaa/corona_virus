@@ -123,7 +123,7 @@ return ETO.fig({ id: 'vfs', title: 'Spring-return pneumatic actuator – why it 
         'Piping (open / close lines) runs from the cabinet to each <b>double-acting hydraulic actuator</b> (rotary vane, rack and pinion or scotch-yoke) on the valve.',
         'Working pressure typically in the order of 100–160 bar – check the system drawing.',
         'Common on <b>tankers and bulk carriers</b> for ballast and cargo valves because the actuators in tanks are simple, robust and contain no electrics (good for hazardous and submerged locations).']) +
-      H('Solenoid valve arrangements') + TB(['Arrangement', 'Behaviour'], [
+      `<p>🧊 See a solenoid valve in 3D, cut open and switching: ${A('solenoid3d.html', 'Solenoid Valve 3D Model')}.</p>` + H('Solenoid valve arrangements') + TB(['Arrangement', 'Behaviour'], [
         ['Single solenoid, spring return', 'Coil energised = one direction; de-energised = spring returns spool, valve goes to the other position'],
         ['Double solenoid, detent / closed centre', 'Pulse to open or close; spool and valve stay in last position on power loss (fail-as-is)'],
         ['Pilot-operated', 'Small solenoid controls a larger hydraulic spool – needs minimum pilot pressure']]) +

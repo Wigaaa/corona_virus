@@ -127,7 +127,7 @@
     ],
     ['plant', '❄️', 'Plant & pump-down control', () =>
       FIG2() +
-      `<p>🧊 See a semi-hermetic compressor in 3D, cut open: ${A('refcomp3d.html', 'Refrigeration Compressor 3D Model')}.</p>` + H('Plant arrangement') + L([
+      `<p>🧊 See a semi-hermetic compressor in 3D, cut open: ${A('refcomp3d.html', 'Refrigeration Compressor 3D Model')}.</p><p>🧊 The same idea as in the liquid line solenoid valves, shown with a water valve: ${A('solenoid3d.html', 'Solenoid Valve 3D Model')}.</p>` + H('Plant arrangement') + L([
         'Usually <b>two compressors</b> (duty / standby, sometimes both running at high load) with a common condenser or one each, cooled by sea water or the central cooling system.',
         'Each room has an evaporator (air cooler) with <b>fans</b>, a <b>liquid line solenoid valve</b> controlled by the room thermostat, and an expansion valve.',
         'The compressor runs on <b>pump-down</b>: when all room solenoids close, suction pressure falls and the LP switch stops the compressor; it restarts when pressure rises.',

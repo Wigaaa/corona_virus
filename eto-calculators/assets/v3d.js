@@ -412,8 +412,8 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
       v.home = quick => { const pv = alone() && o.views.parts && o.views.parts[S.solo], d = alone() ? pv || o.views.part : o.views[S.ex && !S.solo ? 'ex' : 'home']; const f = cam.aspect > 1.1 && o.views.fit || 1; v.look(d, quick, alone() ? 1.04 : 0.93 * f, alone() ? 1.04 : f); }; // fit below 1 = nearer on a wide picture, for a slim machine that leaves the corners of its box empty
       v.look = (d, quick, mg = 1.06, mw = 1.06, keys = null) => { vis(); place(); dirty = true; asked = [mg, mw, keys]; const w = st.clientWidth; base = fit(keys && typeof keys[0] !== 'string' ? new T.Box3(new T.Vector3(...keys[0]), new T.Vector3(...keys[1])) : visBox(keys, S.ex ? 1 : 0), new T.Vector3(d[0], d[1], d[2]), mg, mw * (labOn() && w >= WIDE ? w / (w - 2 * Math.min(170, w * 0.23)) : 1)); go(base, quick); }; // names stand left and right: leave room for them
       let asked = null; v.refit = () => { if (!asked || !base || st.clientWidth < WIDE) return; land(); tmp.copy(cam.position).sub(C.target); if (tmp.length() < base.p.distanceTo(base.t) * 0.85) return; v.look([tmp.x, tmp.y, tmp.z], false, ...asked); };
-      // tap twice: closer to that point; tap twice again: back
-      v.near = pt => { land(); if (!base) return; tmp.copy(cam.position).sub(C.target); const full = base.p.distanceTo(base.t); if (tmp.length() < full * 0.6) return v.home(); go({ t: pt.clone(), p: pt.clone().addScaledVector(tmp, 0.45), r: base.r, c: base.t }); };
+      // tap twice: closer to that point; tap twice again (also beside the model): back
+      v.near = pt => { land(); if (!base) return; tmp.copy(cam.position).sub(C.target); const full = base.p.distanceTo(base.t); if (tmp.length() < full * 0.6) return v.home(); if (pt) go({ t: pt.clone(), p: pt.clone().addScaledVector(tmp, 0.45), r: base.r, c: base.t }); };
       v.cam = c => { if (c) { fly = null; base = c.b; C.minDistance = c.m; cam.position.copy(c.p); C.target.copy(c.t); C.cursor.copy(c.c); C.maxTargetRadius = c.r; C.update(); kick(); return c; } const q = fly && fly.q; return { p: (q ? q.p : cam.position).clone(), t: (q ? q.t : C.target).clone(), c: (q ? q.t : C.cursor).clone(), r: q ? q.r : C.maxTargetRadius, m: C.minDistance, b: base }; };
       v.cuts = k => meshes.some(m => m.userData.k === k && /[cy]/.test(m.userData.mode));
       v.zoom = f => { land(); tmp.copy(cam.position).sub(C.target); const l = Math.min(Math.max(tmp.length() * f, C.minDistance), C.maxDistance); cam.position.copy(C.target).add(tmp.setLength(l)); kick(); };
@@ -428,7 +428,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
         const s = S.step >= 0 ? o.path[S.step] : null, on = s ? s.on : S.wh ? [S.solo] : [], gh = s || S.wh;
         Object.values(K.mats).forEach(M => {
           const k = M.userData.k, hit = on.includes(k), g = gh && !hit;
-          M.emissive.set(hit ? (s ? 0x16a34a : 0xf59e0b) : 0x000000); M.emissiveIntensity = hit ? (s ? 0.16 : 0.1) * (!o.flat ? 1 : M.userData.l.look === 'label' ? 0.2 : Math.min(1, 0.22 + M.color.r + M.color.g)) : 0; // dark plastic would turn all green
+          M.emissive.set(hit ? (s ? 0x16a34a : 0xf59e0b) : 0x000000); M.emissiveIntensity = hit ? (s ? 0.045 : 0.1) * (!o.flat ? 1 : M.userData.l.look === 'label' ? 0.2 : Math.min(1, 0.22 + M.color.r + M.color.g)) : 0; // dark plastic would turn all green
           if (M.transparent !== !!g) { M.transparent = !!g; M.depthWrite = !g; M.needsUpdate = true; } M.opacity = g ? (s ? 0.13 : 0.1) : 1;
         });
         meshes.forEach(m => { m.castShadow = !(S.ex && !S.solo) && !(gh && !on.includes(m.userData.k)); }); floor.visible = !S.solo && !S.ex; floor.children[1].visible = !gh; dirty = true;
@@ -547,7 +547,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
         const r = cv.getBoundingClientRect(), lk = labAt(e.clientX - r.left, e.clientY - r.top); if (lk) { if (one) { clearTimeout(one); one = 0; } solo(lk); return; }
         ray.setFromCamera(new T.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), cam);
         const seenM = meshes.filter(m => m.visible && m.parent.visible), h = ray.intersectObjects(seenM.filter(m => m.material.opacity > 0.5), false)[0] || ray.intersectObjects(seenM, false)[0];
-        if (one) { clearTimeout(one); one = 0; if (h) v.near(h.point); return; }
+        if (one) { clearTimeout(one); one = 0; v.near(h && h.point); return; }
         one = setTimeout(() => { one = 0; if (h && !dead && !alone()) solo(h.object.userData.k); }, 260);
       });
       cv.addEventListener('pointermove', e => { if (!e.buttons && e.pointerType === 'mouse') { const r = cv.getBoundingClientRect(); cv.style.cursor = labAt(e.clientX - r.left, e.clientY - r.top) ? 'pointer' : ''; } });
