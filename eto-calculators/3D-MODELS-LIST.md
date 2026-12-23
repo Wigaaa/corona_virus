@@ -20,6 +20,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Cast-resin transformer | Siemens GEAFOL, 1,250 kVA, 10 / 0.4 kV | `trafo3d.html` |
 | Hydraulic piston pump | Rexroth A10VG, size 45, with electric proportional control EP4 | `hydpump3d.html` |
 | Refrigeration compressor | Carlyle 06E, six cylinders, 75 cfm | `refcomp3d.html` |
+| Submersible pump | KSB UPA S 250, two stages, with UMA 150 motor | `subpump3d.html` |
 | Fuel Oil Purifier | Alfa Laval MAB 103B-24 | `purifier3d.html` |
 | Starting Air Compressor | Sauer WP33L | `compressor3d.html` |
 | Centrifugal Pump | DESMI NSL125-265 Compact Spacer | `pump3d.html` |
@@ -47,7 +48,6 @@ Nothing at the moment.
 
 | No. | 3D model | For which guides | Situation |
 |---|---|---|---|
-| 13 | Submersible raw water pump | Raw Water Pumps | KSB UPA: manual with assembly drawing listed |
 | 14 | Rotary vane steering gear | Steering Gear | Kongsberg's site refuses downloads; another maker may be needed |
 | 16 | Radar scanner unit | Radar | Furuno FAR-2117: installation manual only |
 | 17 | Gyrocompass | Gyrocompass | Anschütz Standard 22: operator manual only |

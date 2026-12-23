@@ -114,6 +114,7 @@ return ETO.fig({ id: 'rwf', title: 'Fire water on an elevated jack-up – redund
       `<p>Related pages: ${A('pumps.html', 'Pumps')} (general pump theory, starters, protection), ${A('jackingguide.html', 'Jacking Systems')}, ${A('jetting.html', 'Jetting System – Jack-ups')}, ${A('insulation.html', 'Earthing &amp; Insulation')}.</p>` + NOTE
     ],
     ['install', '🏗️', 'Pump types & installation', () =>
+      `<p>🧊 See one in 3D, cut open and running: ${A('subpump3d.html', 'Submersible Pump 3D Model')}.</p>` +
       TB(['Type', 'Arrangement', 'Pros / cons (typical)'], [
         ['Electric submersible pump (ESP)', 'Motor and pump hung together on a riser pipe or guide inside a caisson; power via submersible cable from deck', 'Compact, no long shaft; motor sealed and exposed to sea water – insulation and seals are the weak points; must be pulled for any repair'],
         ['Vertical turbine / lineshaft (deepwell) pump', 'Motor on deck; long column pipe with lineshaft and bearings down to bowl assembly below water', 'Motor accessible and dry; long shaft needs alignment and bearing lubrication; pulling the column is heavy work'],
