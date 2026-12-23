@@ -33,6 +33,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Engine governor | Woodward UG-8 Dial with speed-setting motor | `governor3d.html` |
 | Voith-Schneider propeller | Voith VSP 32, five blades | `vsp3d.html` |
 | HV vacuum circuit breaker | ABB VD4/P, 12 kV, on its truck | `vcb3d.html` |
+| MCCB (moulded-case circuit breaker) | Siemens 3VL3 (VL250), 3 poles | `mccb3d.html` |
 
 ## In work
 
@@ -57,7 +58,6 @@ Nothing at the moment.
 | 16 | Radar scanner unit | Radar | Furuno FAR-2117: installation manual only |
 | 17 | Gyrocompass | Gyrocompass | Anschütz Standard 22: operator manual only |
 | 18 | Mooring winch | Deck Machinery | Kawasaki [deck machinery manual](https://global.kawasaki.com/en/industrial_equipment/hydraulic/support/pdf/Deck-Machinery-Maintenance-Manual_1st-e.pdf) (search only) |
-| 28 | Moulded case circuit breaker | Switchboards | ABB: outside drawings only |
 | 29 | Turbocharger | Diesel engines | MAN: outside drawings only |
 
 ## C. Good ideas, documents not searched yet

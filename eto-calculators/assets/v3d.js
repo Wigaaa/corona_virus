@@ -288,7 +288,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
     function pause() { if (S.play) clearInterval(S.play); S.play = 0; }
     function stop() { pause(); S.step = -1; }
     function step(i) {
-      const n = o.path.length, from = S.step; S.step = (i + n) % n; S.sel = null; S.cut = true; S.hid.clear(); S.run = !reduced();
+      const n = o.path.length, from = S.step; S.step = (i + n) % n; S.sel = null; S.cut = !o.path[S.step].whole; S.hid.clear(); S.run = !reduced();
       const wasEx = S.ex; S.ex = false; paint(); if (V) { V.apply(); const to = o.path[S.step].view, had = from >= 0 && o.path[from].view; const zm = o.path[S.step].zoom; if (to) V.look(to, false, zm ? 1.14 : 0.93, zm ? 1.22 : 1, zm); else if (from < 0 || wasEx || had) V.home(); } // a step may bring its own viewing side, and the parts, or the box [[x, y, z], [x, y, z]], to frame (zoom)
     }
 
