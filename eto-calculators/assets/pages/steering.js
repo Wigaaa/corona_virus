@@ -248,7 +248,7 @@ return ETO.fig({ id: 'sfu', title: 'Steering control modes – follow-up, non-fo
         ['Electric (all-electric)', 'Electric motor turns the rudder through a gear, screw or linear actuator – no hydraulic oil', 'Mostly small craft (typical); research covers permanent-magnet drives for larger ships. Look after the motor drive, position feedback, brake and limit switches'],
         ['Hand and hand-hydraulic', 'Wheel moves the rudder by cable, rod or a hand pump and cylinder', 'Boats, and emergency gear on some ships (typical). No electrical drive, but check the rudder angle indicator'],
         ['Power unit types', 'Constant-delivery pump with directional solenoid valves, or variable-delivery pump (e.g. tilting swash plate) controlled by a servo / torque motor or floating lever', 'Know which design is fitted – it decides what “follow-up” acts on: valve solenoids or the pump stroke control']]) +
-      NF2() + H('Power units and redundancy') + L([
+      NF2() + `<p>🧊 See a pump with a tilting swash plate in 3D, cut open: ${A('hydpump3d.html', 'Hydraulic Piston Pump 3D Model')}.</p>` + H('Power units and redundancy') + L([
         'A <b>power unit</b> is the electric motor plus its pump (SOLAS II-1/29 uses the terms power unit and power actuating system).',
         'SOLAS II-1/29 allows the auxiliary steering gear to be omitted where the main steering gear has <b>two or more identical power units</b> arranged so that a single failure in piping or in one power unit can be isolated and steering maintained or speedily regained.',
         'Tankers, chemical tankers and gas carriers of 10,000 GT and upwards and every other ship of 70,000 GT and upwards must have a main steering gear with two or more identical power units (SOLAS II-1/29).',

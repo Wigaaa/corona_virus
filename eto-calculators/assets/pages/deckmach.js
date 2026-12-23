@@ -131,7 +131,7 @@ return ETO.fig({ id: 'dhp', title: 'Hydraulic power unit – circuit and stored 
         ['Coolers', 'Oil-to-water or oil-to-air coolers keep oil temperature in range', 'Fan motors, temperature control, cooling-water flow'],
         ['Accumulators', 'Store pressurised oil (gas pre-charged) for peak flow, emergency operation or pulsation damping', 'STORED ENERGY: system stays pressurised after the pump stops – discharge per maker before opening']]) +
       `<p><b>⚠️ Stored energy.</b> Accumulators, suspended loads and trapped pressure in cylinders keep the system live after the motors are isolated. Electrical isolation alone is <b>not</b> sufficient: release or block the hydraulic energy and confirm zero pressure on the gauge per the maker’s procedure before breaking any connection. Pressurised oil jets can penetrate skin.</p>` +
-      NF3() + H('Valves') + TB(['Valve', 'Function', 'Electrical interface'], [
+      NF3() + `<p>🧊 See a pump of this kind in 3D, cut open, with cradle, pistons and solenoid control: ${A('hydpump3d.html', 'Hydraulic Piston Pump 3D Model')}.</p>` + H('Valves') + TB(['Valve', 'Function', 'Electrical interface'], [
         ['Directional control valve', 'Routes flow: on / off and direction (e.g. port / starboard, heave / lower)', 'On / off solenoids (DC or AC), often with manual override pins'],
         ['Proportional valve', 'Flow or pressure proportional to an electrical signal', 'Proportional solenoid driven by a proportional amplifier (current-controlled, often with dither)'],
         ['Servo valve', 'High-accuracy flow control in closed loop', 'Torque motor with low current input; needs very clean oil'],

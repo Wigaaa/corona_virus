@@ -140,7 +140,7 @@ return ETO.fig({ id: 'cel', title: 'All-electric crane – common DC bus and low
         '<b>Counterbalance / load-holding valves</b> on cylinders and hoist motors prevent the load from dropping on hose failure.',
         '<b>Brakes</b>: spring-applied, hydraulically released – fail-safe (brake applies on loss of pressure).',
         'Oil tank, filters (pressure / return, clog indicators), oil cooler (air or sea-water), heater, level and temperature switches.']) +
-      NF1() + H('Electro-hydraulic – electrical points') + L([
+      NF1() + `<p>🧊 See a pump of this kind in 3D, cut open, with cradle, pistons and solenoid control: ${A('hydpump3d.html', 'Hydraulic Piston Pump 3D Model')}.</p>` + H('Electro-hydraulic – electrical points') + L([
         'HPU motor starter: <b>star-delta or soft starter</b> typical to limit inrush; pumps unloaded (destroked) during start.',
         'Motor protection: overload, thermistors / PTC, earth fault; space heater when stopped.',
         'Auxiliaries: oil cooler fan / circulation pump, tank heater, filter clog switches, level and temperature switches – all interlocked to the control system.',
