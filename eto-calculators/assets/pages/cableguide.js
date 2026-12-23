@@ -160,7 +160,7 @@
         'Watertight penetrations must withstand the pressure they may see (Sec.10 [3.3.2]); weathertight ones must keep water out during intermittent immersion – a compound-filled goose-neck pipe is acceptable (Sec.10 [3.3.3]).',
         'Where “A” or “B” class divisions are penetrated, the fire resistance must not be impaired; in “A”, “B” or “F” class transits, cables should take up no more than 40 % of the inside cross-section (Sec.10 [3.4.5]).',
         'Cable pipes: the sum of the cables’ cross-sections must not exceed 40 % of the pipe bore (a single cable excepted); pipes smooth inside, ends bushed, drain holes fitted (Sec.10 [3.7]).',
-        'Cable entries into equipment must have at least the IP rating of the equipment (Sec.10 [3.9.3]). Glands in hazardous areas: ' + A('hazardous.html', 'Hazardous Areas &amp; Ex Equipment') + '.']) +
+        'Cable entries into equipment must have at least the IP rating of the equipment (Sec.10 [3.9.3]). Glands in hazardous areas: ' + A('hazardous.html', 'Hazardous Areas &amp; Ex Equipment') + '. 🧊 Fit one step by step: ' + A('gland3d.html', 'Ex d Cable Gland 3D Model') + '.']) +
       H('Good practice for the ETO') + L([
         'After pulling a new cable, rebuild the transit with the right module size and compress it per the maker – never leave a packed-out gap or foam filler (common practice).',
         'Keep a stock of the transit maker’s spare modules, lubricant and compression parts on board (common practice).',

@@ -37,6 +37,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Thermal overload relay | Siemens SIRIUS 3RU2126 (size S0) | `overload3d.html` |
 | Slip rings and carbon brushes, with brush lifting | WEG M line wound-rotor motor | `slipring3d.html` |
 | Pressure transmitter, gauge pressure | Siemens SITRANS P DS III (HART) | `transmitter3d.html` |
+| Ex d cable gland for braid and armour | CMP T3CDS, size 32 | `gland3d.html` |
 
 ## In work
 
@@ -49,7 +50,6 @@ Nothing at the moment.
 | No. | 3D model | For which guides | Real machine | Documents |
 |---|---|---|---|---|
 | 8 | Control valve with positioner | Control Valves | Samson 3241 with positioner 3730 | [Manual](https://mexico.samsongroup.com/document/e80150en.pdf) (search only; website must be allowed first) |
-| 9 | Ex d cable gland (small, quick) | Hazardous Areas, Marine Cables | Hawke ICG 653 | [Instructions](https://hubbellcdn.com/installationmanuals/AI2001_ICG_653_UNIV.pdf) with parts diagram (search only) |
 | 26 | Boiler burner | Boilers | Weishaupt | [Manual](https://www.weishaupt.de/uploads/tx_weishaupt_documents/documents/83216302.pdf) (search only) |
 | 27 | HV cable termination | High-Voltage Systems, Marine Cables | Kit for 11 / 12 kV XLPE | [Instructions](https://www.powerandcables.com/wp-content/uploads/2017/08/INSTRUCTION-11kV-12kV-Cable-Termination-Kits-XLPE-Single-Core.pdf) (search only) |
 
