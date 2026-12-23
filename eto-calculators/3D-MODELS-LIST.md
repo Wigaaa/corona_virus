@@ -15,6 +15,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Azimuth Thruster with slip ring unit | ABB Azipod CO1250 | `azimuth3d.html` |
 | Z-drive (geared) azimuth thruster | Wärtsilä WST-14 | `zdrive3d.html` |
 | Motor-operated valve actuator | AUMA SA 14.2 with controls AM 02.1 | `valveactuator3d.html` |
+| Jacking unit with rack and pinion | Wikov JP-H300 with a WEG W22 brake motor, 30 kW | `jacking3d.html` |
 | Fuel Oil Purifier | Alfa Laval MAB 103B-24 | `purifier3d.html` |
 | Starting Air Compressor | Sauer WP33L | `compressor3d.html` |
 | Centrifugal Pump | DESMI NSL125-265 Compact Spacer | `pump3d.html` |
@@ -48,7 +49,6 @@ Nothing at the moment.
 | 10 | Refrigeration compressor | Chiller, Provision Refrigeration, Reefers | Bitzer ECOLINE: instructions found, no inside view yet |
 | 13 | Submersible raw water pump | Raw Water Pumps | KSB UPA: manual with assembly drawing listed |
 | 14 | Rotary vane steering gear | Steering Gear | Kongsberg's site refuses downloads; another maker may be needed |
-| 15 | Jacking unit with rack and pinion | Jacking Systems | Brochures and patents only |
 | 16 | Radar scanner unit | Radar | Furuno FAR-2117: installation manual only |
 | 17 | Gyrocompass | Gyrocompass | Anschütz Standard 22: operator manual only |
 | 18 | Mooring winch | Deck Machinery | No drawings found |

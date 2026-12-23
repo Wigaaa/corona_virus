@@ -71,6 +71,7 @@
     { f: 'contactor3d.html', n: 'Contactor 3D Model', i: '🧊', c: '#7c3aed', lvl: 3, d: 'After a real Siemens SIRIUS 3RT1054, 55 kW, 115 A. Turn it, cut it open, take it apart and run it: main contacts, arc chute, magnet, coil, springs, auxiliary contacts. Watch it pull in, hold itself and open; what fails (wear, chatter, welding) and what to check' },
     { f: 'azimuth3d.html', n: 'Azimuth Thruster 3D Model', i: '🧊', c: '#0f766e', lvl: 3, d: 'After a real ABB Azipod CO1250, a podded electric thruster. Turn it, cut it open, take it apart and run it: steering motors, slewing bearing, slip rings, strut, permanent-magnet motor, seals, propeller. What fails and what to check' },
     { f: 'valveactuator3d.html', n: 'Valve Actuator 3D Model', i: '🧊', c: '#0369a1', lvl: 2, d: 'After a real AUMA SA 14.2 with AM 02.1 controls, an electric motor-operated valve actuator. Turn it, cut it open, take it apart and run it: motor, worm gear, stem nut, handwheel, limit and torque switches, reversing contactors, circuit boards, local controls. Watch it open and close, trip on torque and move by hand; what fails and what to check' },
+    { f: 'jacking3d.html', n: 'Jacking Unit 3D Model', i: '🧊', c: '#0369a1', lvl: 3, d: 'After a real Wikov JP-H300 jack-up gearbox with a 30 kW brake motor. Turn it, cut it open, take it apart and run it: spring brake, helical gear arm, two planetary stages, climbing pinion, leg rack, jack frame. Watch the brake hold, jacking up and down, energy going back, a blackout and a slipping brake, with parts, data, faults and checks' },
     { f: 'zdrive3d.html', n: 'Z-Drive Thruster 3D Model', i: '🧊', c: '#0f766e', lvl: 3, d: 'After a real Wärtsilä WST-14, a geared azimuth thruster driven by a diesel engine. Turn it, cut it open, take it apart and run it: clutch, bevel gears, steering units, slewing bearing, seals, nozzle and propeller, oil pumps, cooler, sensors. Watch it clutch in, slip and steer from ahead to astern; what fails and what to check' },
     { f: 'purifier3d.html', n: 'Fuel Oil Purifier 3D Model', i: '🧊', c: '#15803d', lvl: 3, d: 'After a real Alfa Laval MAB 103B-24, a small purifier with a solid bowl. Turn it, cut it open, take it apart and run it: motor, friction coupling, worm gear, bowl, disc stack, gravity disc, pump, brake. Watch it start, make the water seal, separate and stop; what fails and what to check' },
     { f: 'mainengine3d.html', n: 'Two-Stroke Main Engine 3D Model', i: '🧊', c: '#0f766e', lvl: 3, d: 'After a real MAN B&W 5S50ME-C9.7 ship engine, five cylinders, electronic control. Turn it, cut it open, take it apart and run it: crosshead, piston rod, liner with ports, exhaust valve, hydraulic cylinder units with ELFI and ELVA valves, hydraulic power supply, blowers, turbocharger, turning gear, control cabinets, sensors. See what fails and what to check.' },
@@ -245,13 +246,13 @@
     ['guide', 'X', 'Future Smart Marine Technologies', 'Autonomous ships (MASS), wind-assisted propulsion, hybrid power & shore power, solar PV, fully electric ships & charging, Li-ion batteries, fuel cells & DC grids, SEEMP & energy efficiency', '#059669', 'mass waps hybrid solarpv eship liion fuelcell energyeff'],
     ['guide', 'R', 'Rules & Regulations', 'SOLAS, Port State Control, ISM Code, STCW, surveys & class', '#475569', 'solasel psc ismcode stcw survey'],
     ['guide', '9', 'Practical Skills & Career', 'Workshop tools, test instruments, multimeter & clamp-meter tricks, handover, interview', '#7c3aed', 'workshop instruments metertricks handover interview'],
-    ['model', 'V', '3D Models', 'Machines you can turn, cut open, take apart and run on the screen', '#0e7490', 'alternator3d motor3d acb3d contactor3d azimuth3d zdrive3d valveactuator3d purifier3d engine3d mainengine3d compressor3d pump3d vfd3d']
+    ['model', 'V', '3D Models', 'Machines you can turn, cut open, take apart and run on the screen', '#0e7490', 'alternator3d motor3d acb3d contactor3d azimuth3d zdrive3d jacking3d valveactuator3d purifier3d engine3d mainengine3d compressor3d pump3d vfd3d']
   ].map(g => ({ sec: g[0], key: g[1], name: g[2], sub: g[3], c: g[4], files: g[5].split(' ').map(f => f + '.html') }));
   const ORDERED = LAYOUT === 'A' ? GROUPS.flatMap(g => g.files).map(f => PAGES.find(p => p.f === f)).filter(Boolean) : PAGES;
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.02.78';
+  const VERSION = '2027.02.79';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 

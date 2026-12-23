@@ -176,6 +176,7 @@ return ETO.fig({ id: 'jops', title: 'Jack-up operation sequence (side view, not 
         ['Rack-and-pinion (electric)', 'Many electric motors with gearboxes drive pinions engaging racks on the leg chords; continuous motion', 'Most drilling rigs and modern wind-installation vessels; truss legs (3 or 4 chords) or some cylindrical legs'],
         ['Rack-and-pinion (hydraulic motors)', 'As above but pinions driven by hydraulic motors fed from an HPU', 'Some liftboats and smaller units'],
         ['Pin-and-yoke / hydraulic cylinder', 'Hydraulic cylinders move a yoke; pins engage holes in the leg; stepwise (climbing) motion', 'Liftboats, older and smaller units, many cylindrical-leg designs']]) +
+      `<p>🧊 See one in 3D, cut open, jacking up and down: ${A('jacking3d.html', 'Jacking Unit 3D Model')}.</p>` +
       H('Main sub-systems') + L([
         '<b>Jacking units</b> per leg (motors / gearboxes / brakes / pinions, or cylinders / yokes / pins).',
         '<b>Drives / power</b>: VFDs and DC bus for electric systems; HPU, pumps, valves and accumulators for hydraulic systems.',
