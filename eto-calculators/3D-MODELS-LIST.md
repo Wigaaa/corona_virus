@@ -40,6 +40,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Ex d cable gland for braid and armour | CMP T3CDS, size 32 | `gland3d.html` |
 | Soft starter with bypass contactor | ABB PSTX470 to 570 | `softstarter3d.html` |
 | UPS with battery module | Eaton 9PX 8000 with 240 V battery module | `ups3d.html` |
+| Encoder with hollow shaft | Baumer EIL580P-T | `encoder3d.html` |
 
 ## In work
 

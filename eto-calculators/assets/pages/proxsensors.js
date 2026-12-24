@@ -241,7 +241,7 @@
         ['Incremental encoder', 'A disc with lines gives pulses on two channels, A and B, 90° apart; Z gives one pulse per revolution', 'Gives distance and direction, not absolute position: after a power loss the position is lost and the machine must be homed'],
         ['Absolute encoder', 'Gives a unique code for every shaft position', 'Keeps its position through a power cut, so the machine can carry on without homing. Multi-turn types count revolutions as well – some use a battery for this'],
         ['Resolver', 'A rotating transformer: a rotor coil and two stator windings 90° apart give sine and cosine signals', 'No electronics in the sensor, so it stands heat, dust and vibration well; needs a converter. Swapped sine wires reverse the direction it reports']]) +
-      FIG5() +
+      FIG5() + `<p>🧊 See a real encoder in 3D, cut open, with light, disc and sensor: ${A('encoder3d.html', 'Encoder 3D Model')}.</p>` +
       L([
         'A magnet on a moving part – a piston, a float, a door – with a reed switch or Hall sensor outside is a common way to detect position through a non-magnetic wall.',
         'An encoder that counts the wrong way has A and B swapped (or the direction set wrongly in the counter) – it follows from how the direction is decoded.',
