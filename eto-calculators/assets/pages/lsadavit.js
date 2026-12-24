@@ -117,6 +117,7 @@
 
   const S = [
     ['overview', '🧭', 'Overview', () =>
+      `<p>🧊 Look inside one: ${A('davit3d.html', 'Lifeboat Davit 3D Model')}.</p>` +
       '<p>Lifeboats and rescue boats are lowered by davits and winches that must work even in a blackout. The deck officers run the drills; the ETO looks after the winch motor and its controls, limit switches, emergency stop, lighting at the boats and the lifeboat battery charging.</p>' +
       L(['Davit types and how a launch works – gravity, brakes, lowering speed.', 'Winch electrics and safety – hoisting circuit, limit switches, emergency stop.', 'The boat’s batteries and how they are charged.', 'Servicing, tests and fault-finding under MSC.402(96).']) +
       `<p>Related: ${A('craneguide.html', 'Cranes')} · ${A('gapa.html', 'General Alarm & Public Address')} · ${A('lightingguide.html', 'Lighting Systems')} · ${A('safety.html', 'Electrical Safety & Isolation')}.</p>` + NOTE

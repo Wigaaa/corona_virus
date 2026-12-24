@@ -53,6 +53,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Lithium battery pack | Corvus Orca 124 kWh | `lithium3d.html` |
 | Bow (tunnel) thruster | Wärtsilä WTT-24 | `bowthruster3d.html` |
 | Hydraulic watertight door | Winel 443 Albatros | `wtdoor3d.html` |
+| Lifeboat davit and winch | Ningbo New Marine NMD85KN (brake inside after patent US 2427877) | `davit3d.html` |
 
 ## In work
 
@@ -60,11 +61,7 @@ Nothing at the moment.
 
 ## Chosen, to be done
 
-Chosen by the owner on 24 December 2026.
-
-| No. | 3D model | For which guides |
-|---|---|---|
-| T1 | Lifeboat davit and winch, Survitec gravity davit ([data sheet](https://survitecgroup.com/pdf/displaypdf/s_davit_winches_datasheet.pdf), opened) and lifeboat winch [patent US 2427877](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/2427877) (opened: brake and gears) | Lifeboat & Rescue Boat Launching |
+Nothing open. All models chosen on 24 December 2026 are done, see the table above.
 
 ## A. Best choice: very useful, and maker documents found
 
