@@ -113,7 +113,7 @@
       `<p>Charger and autonomy calculations: ${A('battery.html', 'Battery &amp; UPS')}.</p>` + NOTE
     ],
     ['ups', '🔄', 'UPS topologies & bypass', () =>
-      FIG() + TB(['Topology', 'How it works', 'Transfer on mains loss', 'Typical use'], [
+      FIG() + `<p>🧊 See an online UPS in 3D, opened, with the way of the current at a blackout: ${A('ups3d.html', 'UPS 3D Model')}.</p>` + TB(['Topology', 'How it works', 'Transfer on mains loss', 'Typical use'], [
         ['Online double conversion (VFI)', 'Rectifier → DC bus (battery) → inverter supplies the load continuously', 'No break – inverter already supplying', 'IAS, PMS, DP, F&G / ESD, navigation – the normal choice for critical loads'],
         ['Line-interactive (VI)', 'Load on mains through an AVR transformer; inverter assists and takes over on failure', 'Short transfer (few ms)', 'Office / IT loads, less critical consumers'],
         ['Offline / standby (VFD)', 'Load on mains; inverter starts on failure', 'Transfer break (typically several ms)', 'Small PCs, non-critical equipment']]) +
