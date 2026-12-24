@@ -82,6 +82,7 @@ return ETO.fig({ id: 'svc', title: 'Vacuum toilet system – control and the cla
         'Grey water is not regulated by MARPOL Annex IV, but some ports / areas regulate it – know where your grey water goes.']) + NOTE
     ],
     ['process', '🏗️', 'Plant structure & process', () =>
+      `<p>🧊 A real sewage treatment plant cut open, with air, sludge, chlorine, floats and pumps: ${A('stp3d.html', 'Sewage Treatment Plant 3D Model')}.</p>` +
       H('Typical extended-aeration plant (flow order)') + L([
         '<b>Inlet / screen or macerator</b> – breaks up solids and rags; protects pumps.',
         '<b>Aeration chamber</b> – air from <b>blowers</b> (usually side-channel or rotary-lobe / roots type) through <b>diffusers</b> at the tank bottom keeps bacteria alive and the contents mixed.',
