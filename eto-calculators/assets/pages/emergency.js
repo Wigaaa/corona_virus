@@ -94,7 +94,7 @@
       `<p>See also: ${A('troubleshoot.html', 'Troubleshooting Assistant')} (generator and breaker flowcharts), ${A('pmsguide.html', 'Power Management System')}, ${A('earthfault.html', 'Earth Fault Hunting')}.</p>` + NOTE
     ],
     ['blackout', '🌑', 'Blackout', () =>
-      OL([
+      `<p>🧊 A blackout on a 3D emergency switchboard, step by step: ${A('esb3d.html', 'Emergency Switchboard 3D Model')}.</p>` + OL([
         '<b>Tell the bridge</b> what has happened and call the chief engineer and extra hands.',
         '<b>Check emergency power:</b> emergency generator running and on the emergency switchboard, emergency lighting, steering gear and emergency fire pump available.',
         '<b>Standby generator:</b> if it has not started and taken load, start it by hand and close its breaker (ICS checklist).',

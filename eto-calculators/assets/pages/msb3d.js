@@ -394,7 +394,7 @@
     ${H('Size of the example')}
     ${L(['Generator <b>800 kW</b>, 440 V, cos φ 0.8: 800 000 ÷ (1.732 × 440 × 0.8) = <b>1312 A</b> (calculated).', 'Breaker of 1600 A, same frame as in ' + A('acb3d.html', 'Air Circuit Breaker 3D Model') + '.', 'Generator current transformers 2000/5 A.'])}`]);
   S.push(['how', '⚙️', 'How it works', () => `
-    <p>The basics are in ${A('switchboards.html', 'Main & Emergency Switchboards')}. Here is the short way through the model.</p>
+    <p>The basics are in ${A('switchboards.html', 'Main & Emergency Switchboards')}. Here is the short way through the model. The board for the blackout: ${A('esb3d.html', 'Emergency Switchboard 3D Model')}.</p>
     ${H('Way of the power')}
     ${OL(['Cables from the generator come up from below.', 'Lugs on three copper bars, one for each phase.', '<b>Current transformers</b> around the bars.', '<b>Generator breaker.</b>', 'Upright bars behind the meters.', '<b>Main bus bars</b> at the top.', 'Upright bars down to the feeders and starters.', 'Breaker, contactor, overload relay, then the cable to the motor.'])}
     ${H('Synchronise by hand')}

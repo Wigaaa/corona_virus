@@ -96,7 +96,7 @@
         ['Access', 'No direct access from the machinery space; otherwise an airlock or a remotely operated watertight door, with a second means of access'],
         ['Ventilation', 'Arranged so that smoke from a machinery space fire is not drawn into the space'],
         ['Container ships, 5+ tiers', 'Emergency fire pump capacity need not exceed 72 m³/h (MSC.1/Circ.1550)']]) +
-      L(['The emergency fire pump may be electric, fed from the emergency switchboard, or diesel driven – check the ship’s drawings.']) + NOTE
+      L(['The emergency fire pump may be electric, fed from the emergency switchboard, or diesel driven – check the ship’s drawings.']) + `<p>🧊 The board that feeds it, in 3D: ${A('esb3d.html', 'Emergency Switchboard 3D Model')}.</p>` + NOTE
     ],
     ['firemain', '🔧', 'Fire main & valves', () =>
       L([

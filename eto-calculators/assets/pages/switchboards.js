@@ -143,6 +143,7 @@
         'Never bypass an interlock to “get the ship going” – document and repair the cause.']) + NOTE
     ],
     ['esb', '🚨', 'ESB, emergency generator & changeover', () =>
+      `<p>🧊 Make a blackout, see why the emergency generator does not start, and test it in 3D: ${A('esb3d.html', 'Emergency Switchboard 3D Model')}.</p>` +
       H('Normal and emergency supply') + L([
         'In normal service the ESB is fed from the MSB through the <b>interconnector (tie) breaker</b>.',
         'On loss of MSB voltage (blackout), the emergency generator <b>starts automatically</b>, and the ESB is supplied by it. SOLAS requires the emergency generator to start automatically and be connected to the ESB <b>within 45 s</b> (passenger and cargo ships).',

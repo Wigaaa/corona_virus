@@ -77,6 +77,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Reefer container with refrigeration unit | Carrier PrimeLINE 69NT40-561/-565 (manual T-362), 40 ft high cube box after a Wageningen report and patent US 11,745,938 | `reefer3d.html` |
 | DP 2 system with all connected devices | DP 2 block diagram of Marine Technologies (Bridge Mate) and DNV Pt.6 Ch.7 Table C1; gyro after Sperry Navigat X Mk 1, motion sensor after Seatex MRU 5; ship shortened, cable ways are an example | `dp2sys3d.html` |
 | Main switchboard, 440 V (complete) | Cubicles, bus bars and breakers after the Siemens SIVACON S8 planning manual and assembly instructions; synchroscope DEIF CSQ-3, insulation monitor DEIF AAL-2; arrangement, loads and values are an example | `msb3d.html` |
+| Emergency switchboard, 440 V / 220 V / 24 V (complete) | Function after the emergency switchboard of the container ship Dali (NTSB MIR-25-40); cubicles, bus bars and breakers after the Siemens SIVACON S8 planning manual; controller DEIF AGC 150, insulation monitor DEIF AAL-2, charger Victron Skylla-TG GMDSS; arrangement, loads and values are an example | `esb3d.html` |
 
 ## In work
 
