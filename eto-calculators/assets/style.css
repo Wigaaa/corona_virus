@@ -1090,7 +1090,7 @@ html.v3-on,html.v3-on body{overflow:hidden}
 .v3-c.hid{opacity:.55;text-decoration:line-through}.v3-c:hover,.v3-fs:hover{border-color:var(--accent)}
 .v3-ls>b{display:block;margin:12px 2px 7px;font-size:14px}
 /* the controls stand in the picture. Every group is one piece of glass; while the model is turned with the finger they step back */
-.v3-ov{--gl:color-mix(in srgb,var(--card) 84%,transparent);position:absolute;inset:0;pointer-events:none;visibility:hidden;transition:opacity .2s}.v3-st.on+.v3-ov{visibility:visible}.v3-ov.dim{opacity:.28;transition-delay:.14s}
+.v3-ov{--gl:color-mix(in srgb,var(--card) 75%,transparent);position:absolute;inset:0;pointer-events:none;visibility:hidden;transition:opacity .2s}.v3-st.on+.v3-ov{visibility:visible}.v3-ov.dim{opacity:.28;transition-delay:.14s}
 .v3-ov button,.v3-ov select,.v3-ov input{pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .v3-ov button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;height:44px;padding:0;border:0;border-radius:11px;background:none;color:var(--ink);font:700 14px/1 var(--font);cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:background .15s,color .15s}
 .v3-ov button:hover,.v3-vc:hover{background:color-mix(in srgb,var(--accent) 13%,transparent)}.v3-ov button.on,.v3-ov button.on:hover{background:var(--accent);color:#fff}.v3-ov button:active{transform:scale(.96)}
@@ -1119,8 +1119,8 @@ html.v3-on,html.v3-on body{overflow:hidden}
 .v3-nav{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;align-items:center;gap:8px}.v3-z{display:flex;gap:2px;padding:2px}.v3-z button{font-size:20px}.v3-ov .v3-pt{display:none}
 .v3-pad{position:relative;width:136px;height:136px;border-radius:50%;pointer-events:auto;touch-action:none;cursor:pointer}.v3-ov .v3-a{position:absolute;min-width:42px;width:42px;height:42px;border-radius:50%;touch-action:none}.v3-ov .v3-a.dn{background:var(--accent);color:#fff}.v3-a svg{stroke-width:2.6}
 .v3-a.up{left:46px;top:1px}.v3-a.down{left:46px;bottom:1px}.v3-a.left{left:1px;top:46px}.v3-a.right{right:1px;top:46px}
-.v3-ov .v3-md{position:absolute;left:44px;top:44px;min-width:46px;width:46px;height:46px;flex-direction:column;gap:2px;border-radius:50%;background:var(--card);border:1px solid var(--line-2);font-size:11px}.v3-md svg{width:17px;height:17px}
-.v3-sc{position:absolute;left:14px;bottom:14px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;color:var(--ink);font:700 13px/1 var(--font)}.v3-sc b{padding:2px 5px;margin-left:-3px;border-radius:6px;background:color-mix(in srgb,var(--card) 72%,transparent)}
+.v3-ov .v3-md{position:absolute;left:44px;top:44px;min-width:46px;width:46px;height:46px;flex-direction:column;gap:2px;border-radius:50%;background:var(--gl);border:1px solid var(--line-2);font-size:11px}.v3-md svg{width:17px;height:17px}
+.v3-sc{position:absolute;left:14px;bottom:14px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;color:var(--ink);font:700 13px/1 var(--font)}.v3-sc b{padding:2px 5px;margin-left:-3px;border-radius:6px;background:var(--gl)}
 .v3-sc i{display:block;box-sizing:border-box;height:8px;border:2px solid var(--ink);border-top:0;filter:drop-shadow(0 0 1px var(--card)) drop-shadow(0 0 1px var(--card))}
 .v3-ov .v3-sq{display:none}
 /* small picture: dock over the whole width, zoom above it, the pad opens with its own button */
@@ -1129,7 +1129,7 @@ html.v3-on,html.v3-on body{overflow:hidden}
   .v3-tl,.v3-tr{top:6px}.v3-tl{left:6px}.v3-tr{right:6px}.v3-rs span,.v3-fv span,.v3-fc span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.v3-ov .v3-rs,.v3-ov .v3-fv,.v3-ov .v3-fc{padding:0}.v3-ov .v3-lt,.v3-ov .v3-fx{padding:0 9px 0 7px;font-size:13px;gap:5px}.v3-vw{width:89px;font-size:13px;padding:0 18px 0 36px}.v3-cb{left:11px}
   .v3-nav{right:6px;bottom:calc(var(--low,56px) + 13px);align-items:flex-end}.v3-sc{left:10px;bottom:calc(var(--low,56px) + 16px);font-size:12px}
   .v3.steps .v3-dk{display:none}.v3-sp{flex-wrap:wrap;justify-content:space-between;padding:6px 6px 4px}.v3-sx{flex:0 0 100%;order:-1;padding:0 5px}.v3-dt{margin-top:0}.v3-ov .v3-sp button{flex:1 1 44px;max-width:92px;height:42px}.v3-ov .v3-sq{display:inline-flex}.v3-dt i{padding:6px 0 4px} /* the steps take the place of the dock, ✕ brings it back */
-  .v3-ov .v3-pt{display:inline-flex}.v3-pad{display:none;background:color-mix(in srgb,var(--card) 52%,transparent);-webkit-backdrop-filter:none;backdrop-filter:none}.v3.padon .v3-pad{display:block}.v3-sx{padding:3px 2px 0}
+  .v3-ov .v3-pt{display:inline-flex}.v3-pad{display:none;-webkit-backdrop-filter:none;backdrop-filter:none}.v3.padon .v3-pad{display:block}.v3-sx{padding:3px 2px 0}
 }
 @container v3 (max-height:399px) and (min-width:600px){.v3-nav{flex-direction:row;align-items:flex-end;bottom:6px}.v3-sc{bottom:12px}.v3-low{left:0;right:0;width:min(400px,100% - 300px);margin:auto}}
 @container v3 (max-width:420px){.v3-lt span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.v3-ov .v3-lt{padding:0}}
