@@ -318,7 +318,7 @@
     flat: true, mm: 900, poster: (window.ETO_P3D || {}).freshwater, parts: PARTS, soloCut: ['ej', 'fe', 'pn', 'pk'], build,
     motion: { start: st({}), speed: { v: 1, pj: 8, op: 0.7, by: 1.5, hot: 1e4, sw: 1e4, du: 1e4, ds: 1e4, pw: 1e4, leak: 1e4, scale: 1e4, np: 1e4 }, turn: () => 1, run: START },
     views: { quick: [['Overview', HOME], ['Front', [0, 0.08, 1]], ['Side', [1, 0.12, 0.12]], ['Other side', [-1, 0.25, 0.35]], ['From behind', [-0.55, 0.35, -1]]], fit: 0.95, home: HOME, ex: [0.7, 0.35, 1], part: [0.5, 0.35, 1], parts: { ds: [-0.6, 0.35, -1], pp: [-0.5, 0.3, -1], tb: [0.8, 0.3, -1], up: [0, 0.05, 1], pr: [0, 0.05, 1], dd: [0, 0.05, 1], pn: [0, 0.08, 1], cb: [0.8, 0.3, -0.8], mo: [-0.5, 0.35, 1], pk: [0.7, 0.4, 1] } },
-    idle: 'A plate fresh water maker. Hot cooling water of the engine boils sea water in vacuum. Use <b>Cut view</b> to look at the two kinds of plates, <b>Run</b> to start it, or tap a part to open it.',
+    idle: 'A plate fresh water maker. Hot cooling water of the engine boils sea water in vacuum. Use <b>Cut open</b> to look at the two kinds of plates, <b>Run</b> to start it, or tap a part to open it.',
     runText: 'Start: the ejector makes <b>vacuum</b>, then hot water comes. The first water is salty, the <b>dump valve</b> lets it go. Then fresh water runs to the tank.',
     pathTitle: 'From sea water to fresh water, step by step',
     path: [

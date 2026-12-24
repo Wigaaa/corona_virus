@@ -1064,7 +1064,7 @@ html.efz-on,html.efz-on body{overflow:hidden}
 .v3-st:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .v3-st canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;cursor:grab;touch-action:pan-y}
 .v3-st canvas:active{cursor:grabbing}
-.v3-p{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.v3-p[src=""]{display:none}.v3-st.on .v3-p{display:none}
+.v3-p{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.v3-p.sea{background:linear-gradient(#c3d0d8 50%,#3d7089 50%)}@media(min-width:641px){.v3-p.sea{object-fit:cover;object-position:50% 75%}}.v3-p[src=""]{display:none}.v3-st.on .v3-p{display:none}
 .v3-ms{position:absolute;left:10px;right:10px;bottom:10px;margin:auto;width:fit-content;max-width:calc(100% - 20px);padding:7px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line-2);font-size:13px;color:var(--ink-2)}.v3-ms[hidden]{display:none}
 .v3-tag{position:absolute;left:0;top:0;padding:4px 9px;border-radius:8px;background:#f59e0b;color:#111827;font-weight:700;font-size:13px;white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}.v3-tag[hidden]{display:none}
 /* names or numbers on the parts */
@@ -1119,6 +1119,8 @@ html.v3-on,html.v3-on body{overflow:hidden}
 .v3.solo .v3-bk{display:block}.v3.solo .v3-ti{grid-column:2/-1}.v3.solo .v3-fs,.v3.solo .v3-h,.v3.solo .v3-pw,.v3.solo .v3-ls,.v3.solo.nodet .v3-in,.v3.solo.nocut [data-a=cut],.v3.solo [data-a=ex],.v3.solo [data-a=run]{display:none}
 .v3.solo .v3-sb{display:grid}.v3.solo .v3-bar{grid-template-columns:repeat(3,1fr);margin-top:8px}.v3.solo.nocut .v3-bar{grid-template-columns:1fr 1fr}.v3.solo .v3-bar [data-a=hide]{display:block}
 .v3.solo .v3-in{max-height:32vh}.v3.solo .v3-in>b:first-child{display:none}
+/* ships have one button more: Sea */
+.v3:not(.solo) .v3-bar.sea{grid-template-columns:repeat(5,1fr)}.v3.solo [data-a=sea]{display:none}
 @media (max-width:759px){
   .v3-a.up{left:calc(50% - 22px);right:auto;top:6px;bottom:auto}.v3-a.down{left:calc(50% - 22px);right:auto;bottom:6px}.v3-a.left{left:6px;right:auto;top:calc(50% - 22px);bottom:auto}.v3-a.right{right:6px;top:calc(50% - 22px);bottom:auto}
   .v3-vw{left:6px;top:6px;max-width:82px;padding:0 22px 0 10px;font-size:13px}.v3-ov .v3-hd{left:6px;top:56px}.v3-ov .v3-lt{left:auto;right:6px;top:6px;padding:0 10px 0 7px;font-size:13px}
@@ -1129,10 +1131,11 @@ html.v3-on,html.v3-on body{overflow:hidden}
 }
 @media (max-width:640px){.v3{padding:10px}.v3-bar,.v3-sb{gap:6px}.v3-b{padding:6px 4px;font-size:13px}.v3-w{height:clamp(300px,50vh,440px)}}
 @media (max-width:420px){.v3-bar{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.v3:not(.solo) .v3-bar.sea{grid-template-columns:repeat(6,1fr)}.v3:not(.solo) .v3-bar.sea .v3-b{grid-column:span 2}.v3:not(.solo) .v3-bar.sea [data-a=sea],.v3:not(.solo) .v3-bar.sea [data-a=reset]{grid-column:span 3}}
 /* full screen on wide screens and phones held sideways: picture left, buttons and text right */
 @media (min-width:900px),(max-height:520px) and (orientation:landscape){
   .v3.fs{display:grid;grid-template-columns:minmax(0,1fr) 350px;grid-template-rows:repeat(7,auto) minmax(0,1fr);column-gap:14px}
-  .v3.fs>*{grid-column:2}.v3.fs .v3-w{grid-column:1;grid-row:1/-1}.v3.fs figcaption{grid-row:1}.v3.fs .v3-h{grid-row:2}.v3.fs .v3-bar{grid-row:3;grid-template-columns:1fr 1fr}.v3.fs.solo .v3-bar{grid-template-columns:repeat(3,1fr)}.v3.fs.solo.nocut .v3-bar{grid-template-columns:1fr 1fr}.v3.fs.solo .v3-b{padding:6px 4px;font-size:13px}.v3.fs .v3-sb{grid-row:4;grid-template-columns:1fr 1fr}.v3.fs .v3-pw{grid-row:5}.v3.fs .v3-in{grid-row:6;max-height:none}
+  .v3.fs>*{grid-column:2}.v3.fs .v3-w{grid-column:1;grid-row:1/-1}.v3.fs figcaption{grid-row:1}.v3.fs .v3-h{grid-row:2}.v3.fs .v3-bar{grid-row:3;grid-template-columns:1fr 1fr}.v3.fs:not(.solo) .v3-bar.sea{grid-template-columns:1fr 1fr}.v3.fs:not(.solo) .v3-bar.sea .v3-b{grid-column:auto}.v3.fs:not(.solo) .v3-bar.sea [data-a=reset]{grid-column:1/-1}.v3.fs.solo .v3-bar{grid-template-columns:repeat(3,1fr)}.v3.fs.solo.nocut .v3-bar{grid-template-columns:1fr 1fr}.v3.fs.solo .v3-b{padding:6px 4px;font-size:13px}.v3.fs .v3-sb{grid-row:4;grid-template-columns:1fr 1fr}.v3.fs .v3-pw{grid-row:5}.v3.fs .v3-in{grid-row:6;max-height:none}
   .v3.fs .v3-ls{grid-row:8;overflow:auto}.v3.fs .v3-ls>div{flex-wrap:wrap}.v3.fs.solo .v3-in{grid-row:6/-1;align-self:start;max-height:100%}
 }
 @media (max-height:520px) and (orientation:landscape){

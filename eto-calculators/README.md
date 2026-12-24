@@ -4,7 +4,7 @@
 
 Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any browser on a phone, tablet or laptop, no install. `ETO-Handbook.html` is the single-file build that is uploaded to the site; `index.html` is the multi-page development version.
 
-**242 pages · 29 calculator pages (267 calculators) + 151 guides + 62 3D models · 523 interactive drawings · 148 quizzes / 1194 questions · 180+ standards cited · 326-term glossary** – v2027.03.29
+**242 pages · 29 calculator pages (267 calculators) + 151 guides + 62 3D models · 523 interactive drawings · 148 quizzes / 1194 questions · 180+ standards cited · 326-term glossary** – v2027.03.30
 
 ### 🧮 Calculators
 | Group | Pages |
@@ -63,4 +63,5 @@ Every 3D model in the handbook has the same realistic look; the induction motor 
 6. **Moving parts.** A machine that does not turn on a shaft gets `flat: true` and `motion` (states such as closed, spring, racked); a group follows them with `mv`, a step gives its state in `st`. Pistons, gears and a second shaft follow the main shaft with the third value of `mv` (`K.about` turns a part around any line). Parts on an upright or crosswise axis are built along X and placed with `K.put`. See the head of the kit in `v3d.js` and `assets/pages/acb3d.js`.
 7. **Labels.** The viewer puts the names from `PARTS` on the model by itself: names with lines on a wide picture, numbers on a phone, and only the parts of the step while a step is shown. So keep the names short (up to about 35 letters) and list in `on` of a step only the parts it is about.
 8. **No photo files.** Surfaces are drawn by code, so a model stays small. Slow devices get fewer pixels, no shadows and no surface age by themselves.
+   **Ships and barges** give `ship: { wl, age }` to `ETO.v3d` (`wl` = waterline in metres above the baseline, `hull: 0` when the hull is not painted to a waterline, `age` 0–1.2 = how much rust and wear). The viewer then opens the model closed and afloat with sea, sky, plates with weld seams, rust, worn decks and contact shadows, and shows the button **Sea**. `K.sea = s => y` moves the sea level (jack-ups). Real small parts come from `const F = K.ship({ … })`: framed windows, weathertight doors, lamps, bollards with ropes, chocks, winch drums with rope, air pipes, vents, hydrants, hose boxes, lifebuoys, rafts, ladders, anchors, draught marks and load line. Say on the page that their places are by us.
 9. **Checks.** `node tools/qa3d.js` fails if a model uses plain colours, has no labels or no shadows. One model alone: `node tools/qa3d.js - 0 motor3d`. Then redraw the home page picture with `node tools/poster3d.js`.

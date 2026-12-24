@@ -305,7 +305,7 @@
     flat: true, mm: 600, poster: (window.ETO_P3D || {}).screwcomp, parts: PARTS, soloCut: ['mc', 'ca', 'se', 'dc', 'tb'], build,
     motion: { start: st({}), speed: { n: 1.2, l: 0.8, lo: 1e4, ul: 1e4, lq: 1e4, hot: 1e4, he: 1e4 }, turn: s => 0.8 * (s.n || 0), run: START },
     views: { quick: [['Overview', HOME], ['Front', [0, 0.08, 1]], ['From above', [0.05, 1, 0.12]], ['End', [1, 0.25, 0.3]], ['From behind', [-0.35, 0.4, -1]]], fit: 0.95, home: HOME, ex: [0.5, 0.45, 1], part: [0.5, 0.35, 1], parts: { se: [0.4, 0.4, 1], tl: [0.2, 0.6, 1], sv: [0.4, -0.35, 1], so: [1, 0.3, 0.6], su: [-0.5, 0.4, 1], sn: [-0.5, 0.4, 1], ma: [0.3, 0.3, 1], fe: [0.3, 0.3, 1] } },
-    idle: 'A screw compressor for refrigerant. Motor and screws are in one closed casing. Use <b>Cut view</b> to look at the screws, <b>Run</b> to start it, or tap a part to open it.',
+    idle: 'A screw compressor for refrigerant. Motor and screws are in one closed casing. Use <b>Cut open</b> to look at the screws, <b>Run</b> to start it, or tap a part to open it.',
     runText: 'Start: oil heater goes off, the motor starts <b>unloaded</b>. Then oil pushes the <b>slide valve</b> closed: more load. Before the stop the spring opens it again.',
     pathTitle: 'From cold gas to hot gas, step by step',
     path: [

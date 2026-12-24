@@ -27,14 +27,14 @@
     const ar = (m, n, d) => `<button type="button" class="v3-a ${n}" data-m="${m}" aria-label="Arrow ${n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></button>`;
     const md = (a, t, d, on) => `<button type="button" data-a="${a}" class="${on ? 'on' : ''}" aria-pressed="${!!on}" title="Arrows ${t.toLowerCase()} the model"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg><span>${t}</span></button>`;
     return `<figure class="v3" data-v3="${o.id}"><figcaption><button type="button" class="v3-bk" data-a="back" aria-label="Back to the whole machine">◀ Back</button><b class="v3-ti">${esc(o.title)}</b><button type="button" class="v3-fs" data-a="fs" aria-label="Close full screen" title="Close full screen">✕</button><small>${esc(o.sub || '')}</small></figcaption>
-<div class="v3-w"><div class="v3-st" tabindex="0" role="img" aria-label="${esc(o.alt)}"><img class="v3-p" src="${o.poster || ''}" alt=""><div class="v3-lbs" aria-hidden="true" hidden><svg><path class="a"/><path class="b"/><path class="c"/><path class="d"/></svg></div><div class="v3-tag" hidden></div><div class="v3-ms">Loading the 3D model…</div></div>
+<div class="v3-w"><div class="v3-st" tabindex="0" role="img" aria-label="${esc(o.alt)}"><img class="v3-p${o.ship && o.ship.sea !== false ? ' sea' : ''}" src="${o.poster || ''}" alt=""><div class="v3-lbs" aria-hidden="true" hidden><svg><path class="a"/><path class="b"/><path class="c"/><path class="d"/></svg></div><div class="v3-tag" hidden></div><div class="v3-ms">Loading the 3D model…</div></div>
 <div class="v3-ov"><div class="v3-ar" role="group" aria-label="Arrows: hold to keep moving">${ar('0,1', 'up', 'M5 15l7-7 7 7')}${ar('-1,0', 'left', 'M15 5l-7 7 7 7')}${ar('0,-1', 'down', 'M5 9l7 7 7-7')}${ar('1,0', 'right', 'M9 5l7 7-7 7')}</div>
 <select class="v3-vw" aria-label="Choose a view"><option value="">View</option>${(o.views.quick || []).map((q, i) => `<option value="${i}">${esc(q[0])}</option>`).join('')}</select><button type="button" class="v3-lt" data-a="lab" aria-pressed="false" title="Names on the model: on or off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5v-7h7l10 10-7 7zM8 8.9v.2"/></svg>Labels</button><button type="button" class="v3-fv" data-a="fv" title="Only the 3D view, on the whole screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span>Full screen</span></button><button type="button" class="v3-fx" data-a="fx" title="Back to the page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Close</span></button><button type="button" class="v3-fc" data-a="fc" title="Show the buttons, the steps and the text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>Buttons &amp; steps</span></button><button type="button" class="v3-hd" data-a="show" hidden></button>
 <div class="v3-md" role="group" aria-label="What the arrows do">${md('mv', 'Move', 'M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3', 1)}${md('tn', 'Turn', 'M19.5 12a7.5 7.5 0 1 1-2.4-5.5M17.5 2.5v4.3h-4.3')}</div>
 ${o.mm ? `<div class="v3-sc" title="${esc(o.scale || 'Real size')}, true at the middle of the view" aria-hidden="true"><b></b><i></i></div>` : ''}
 <div class="v3-z"><button type="button" data-a="out" aria-label="Zoom out">−</button><button type="button" data-a="in" aria-label="Zoom in">＋</button></div></div></div>
 <p class="v3-h"></p>
-<div class="v3-bar" role="group" aria-label="Model controls">${tb('cut', '✂️', 'Cut open', 1)}${tb('ex', '🧩', 'Take apart')}${tb('run', '▶', 'Run')}<button type="button" class="v3-b" data-a="hide"></button>${tb('reset', '↺', 'Reset')}</div>
+<div class="v3-bar${o.ship && o.ship.sea !== false ? ' sea' : ''}" role="group" aria-label="Model controls">${tb('cut', '✂️', 'Cut open', 1)}${tb('ex', '🧩', 'Take apart')}${tb('run', '▶', 'Run')}${o.ship && o.ship.sea !== false ? tb('sea', '🌊', 'Sea', 1) : ''}<button type="button" class="v3-b" data-a="hide"></button>${tb('reset', '↺', 'Reset')}</div>
 <div class="v3-sb" role="group" aria-label="Part controls"><button type="button" class="v3-b" data-a="pp" aria-label="Previous part">◀ Prev</button><button type="button" class="v3-b" data-a="dt">ℹ️ Details</button><button type="button" class="v3-b" data-a="wh" aria-label="Show where it sits in the machine">📍 Where</button><button type="button" class="v3-b" data-a="pn" aria-label="Next part">Next ▶</button></div>
 <div class="v3-pw"><b>${esc(o.pathTitle)}</b><div class="v3-sr"><button type="button" class="v3-b" data-a="pv" aria-label="Previous step">◀</button><button type="button" class="v3-b v3-pl" data-a="play">▶ Play</button><button type="button" class="v3-b" data-a="nx" aria-label="Next step">▶</button><span class="v3-dt" aria-hidden="true">${o.path.map((s, i) => `<i data-i="${i}"></i>`).join('')}</span></div></div>
 <div class="v3-in" aria-live="polite"></div>
@@ -71,7 +71,7 @@ ${o.mm ? `<div class="v3-sc" title="${esc(o.scale || 'Real size')}, true at the 
     const CUT = { look: 'cutface', c: 0x8f241e };
     const own = (g, su = 1, sv = 1) => { g.userData.uv = [su, sv]; return g; }; // keep the texture direction of the shape itself (tubes, coils)
     const K = {
-      T, groups, leads, mats,
+      T, groups, leads, mats, ship: H => shipParts(Object.assign({ T, K }, H)),
       ext: (shape, x0, len, seg = 24, b = 0) => { const g = new T.ExtrudeGeometry(shape, { depth: len - 2 * b, bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: 1, curveSegments: seg }); if (b) bev(g); g.rotateY(Math.PI / 2); g.translate(x0 + b, 0, 0); return g; },
       // ring sector; angles in degrees, 90 = top, 180 = towards the viewer
       sector: (ri, ro, a0 = 0, a1 = 360) => { const R = Math.PI / 180, s = new T.Shape();
@@ -143,7 +143,7 @@ ${o.mm ? `<div class="v3-sc" title="${esc(o.scale || 'Real size')}, true at the 
   }
 
   // ---- the look of real materials: small drawn textures (no photo files) ----
-  function looks(T, R) {
+  function looks(T, R, sea) {
     let a = 7; const rnd = () => { a = (a * 16807) % 2147483647; return a / 2147483647; }, an = Math.min(8, R.capabilities.getMaxAnisotropy()), all = [];
     const tex = (w, h, f, wrap = true) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); if (wrap) t.wrapS = t.wrapT = 1000; t.anisotropy = an; all.push(t); return t; };
     const sized = (t, x, y) => { const q = t.clone(); q.repeat.set(x, y); q.needsUpdate = true; all.push(q); return q; };
@@ -171,7 +171,7 @@ ${o.mm ? `<div class="v3-sc" title="${esc(o.scale || 'Real size')}, true at the 
       galv: M => set(M, { metalness: 0.62, roughness: 0.4, bumpMap: sized(rough(), 3, 3), bumpScale: 0.0005 }),         // zinc-plated steel sheet (large flat faces)
       plastic: M => set(M, { metalness: 0, roughness: 0.52 }), rubber: M => set(M, { metalness: 0, roughness: 0.78 }), glass: M => set(M, { metalness: 0, roughness: 0.06 }), // glass: seen through, no shadow
       pcb: M => set(M, { metalness: 0.05, roughness: 0.45, map: sized(tracks(), 2.4, 2.4) }),
-      label: (M, l) => set(M, { metalness: 0, roughness: 0.5, map: Object.assign(tex(Math.round(l.w * 900), Math.round(l.h * 900), l.draw, false), { colorSpace: T.SRGBColorSpace }) })
+      label: (M, l) => set(M, Object.assign({ metalness: 0, roughness: 0.5, map: Object.assign(tex(Math.round(l.w * (l.px || 900)), Math.round(l.h * (l.px || 900)), l.draw, false), { colorSpace: T.SRGBColorSpace }) }, l.clear ? { transparent: true, depthWrite: false, alphaTest: 0.03, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 } : {}))
     };
     // Age and depth, worked out on the graphics card: dark corners (from a small 3D map of the part itself), dirt that collects there, stains, and paint worn off at the edges.
     // [dirt, wear] for each look; labels, grease and red cut faces stay clean
@@ -182,7 +182,8 @@ ${o.mm ? `<div class="v3-sc" title="${esc(o.scale || 'Real size')}, true at the 
     const depth = () => ({ eV: { value: blank() }, eO: { value: new T.Vector3() }, eS: { value: new T.Vector3(1, 1, 1) }, eC: { value: 0 } });
     const age = (M, vol) => { const a = AGE[M.userData.l.look] || [0, -1]; // -1 = no dark corners either
       M.defines = Object.assign(M.defines || {}, { ETO_AGE: 1 });
-      M.customProgramCacheKey = () => 'eto-age'; M.onBeforeCompile = h => { Object.assign(h.uniforms, { eN: { value: cloud() }, eA: { value: a } }, vol);
+      const sk = sea && SHIPLOOK[M.userData.l.look]; if (sk) M.defines.ETO_SHIP = 1;
+      M.customProgramCacheKey = () => sk ? 'eto-ship' : 'eto-age'; M.onBeforeCompile = h => { Object.assign(h.uniforms, { eN: { value: cloud() }, eA: { value: a } }, vol); if (sk) sea.on(h, M, sk);
         h.vertexShader = '#ifdef ETO_AGE\nattribute float edge; varying vec3 eP, eM; varying float eE;\n#endif\n' + h.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef ETO_AGE\neP = position; eM = normal; eE = edge;\n#endif');
         h.fragmentShader = `#ifdef ETO_AGE
 uniform highp sampler3D eN; uniform vec2 eA; varying vec3 eP, eM; varying float eE; float eDirt = 0.0, eWear = 0.0, eRg = 0.0;
@@ -197,7 +198,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
   diffuseColor.rgb *= 1.0 - 0.62 * deep;
   diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.50, 0.43, 0.34) + vec3(0.010, 0.007, 0.004), eDirt);
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.34, 0.33, 0.32) * (1.0 - 0.5 * deep), eWear); eRg = eDirt * 0.22 + (n2 - 0.5) * 0.14 * smoothstep(0.5, 1.0, eA.y); }
-#endif`).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n#ifdef ETO_AGE\nroughnessFactor = clamp(roughnessFactor + eRg - eWear * 0.1, 0.06, 1.0);\n#endif').replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n#ifdef ETO_AGE\nmetalnessFactor = mix(metalnessFactor, 0.75, eWear);\n#endif'); }; };
+#endif`).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n#ifdef ETO_AGE\nroughnessFactor = clamp(roughnessFactor + eRg - eWear * 0.1, 0.06, 1.0);\n#endif').replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n#ifdef ETO_AGE\nmetalnessFactor = mix(metalnessFactor, 0.75, eWear);\n#endif'); if (sk) h.fragmentShader = sea.frag(h.fragmentShader); }; };
     // small 3D map of one part: which cells hold material, softened. Parts that are too small for the grid go without it.
     const volume = L => { const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; L.forEach(p => { for (let i = 0; i < p.count; i++) for (let k = 0; k < 3; k++) { const v = p.array[i * 3 + k]; if (v < lo[k]) lo[k] = v; if (v > hi[k]) hi[k] = v; } });
       const dm = lo.map((v, k) => hi[k] - v), c = Math.max(...dm) / 58, mid = dm.slice().sort((x, y) => x - y)[1]; if (mid < c * 9) return null;
@@ -210,7 +211,167 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
       const st = [1, n[0], n[0] * n[1]]; for (let w = 0; w < 2; w++) st.forEach(m => { for (let i = m; i < N - m; i++) B[i] = (A[i - m] + 2 * A[i] + A[i + m]) >> 2; [A, B] = [B, A]; });
       const t = new T.Data3DTexture(A, ...n); t.format = T.RedFormat; t.minFilter = t.magFilter = T.LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true; all.push(t);
       return { t, o: new T.Vector3(...o), s: new T.Vector3(...n.map(v => 1 / (v * c))), c }; };
-    return { age, depth, volume, on: M => { const l = M.userData.l; if (l.look) { if (!LOOKS[l.look]) throw new Error('unknown look ' + l.look); LOOKS[l.look](M, l); } }, tex, all };
+    return { age, depth, volume, on: M => { const l = M.userData.l; if (l.look) { if (!LOOKS[l.look]) throw new Error('unknown look ' + l.look); LOOKS[l.look](M, l); } }, tex, all, cloud };
+  }
+  // ---- ships: everything below works in real metres (o.mm), so plates, seams and rust have their true size on every vessel ----
+  // strength of [plates and seams, rust and streaks] for each look; a colour can bring its own values in `ship: [a, b]`
+  const SHIPLOOK = { paint: [1, 1], castp: [0.5, 1], cast: [0, 0.5], galv: [0.5, 0.45], plastic: [0, 0.25], rubber: [0, 0.2], zinc: [0, 0.3] };
+  // the sky as light and mirror picture: blue above, pale at the horizon, dark sea below, soft clouds
+  const SKY = `vec3 skyAt(vec3 d) { float h = d.y; vec3 c = mix(vec3(0.56, 0.72, 0.86), vec3(0.10, 0.27, 0.56), pow(clamp(h, 0.0, 1.0), 0.55)); float g = pow(max(dot(d, normalize(vec3(3.4, 7.0, 5.2))), 0.0), 24.0); c += vec3(1.0, 0.86, 0.66) * g * 1.6; vec2 q = d.xz / (0.25 + max(h, 0.0)); float k = sin(q.x * 1.7 + sin(q.y * 2.3) * 1.2) * sin(q.y * 1.9 + sin(q.x * 1.3) * 1.5); c = mix(c, vec3(0.93, 0.95, 0.97), smoothstep(0.1, 0.9, k) * 0.45 * smoothstep(0.02, 0.3, h)); return mix(vec3(0.045, 0.10, 0.13), c, smoothstep(-0.06, 0.03, h)); }`;
+  function sky(T, pm) {
+    const s = new T.Scene(), M = new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, vertexShader: 'varying vec3 d; void main() { d = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: `varying vec3 d; ${SKY} void main() { gl_FragColor = vec4(skyAt(normalize(d)) * 1.15, 1.0); }` }), m = new T.Mesh(new T.SphereGeometry(20, 48, 32), M); s.add(m); const e = pm.fromScene(s, 0, 0.1, 100); m.geometry.dispose(); M.dispose(); return e;
+  }
+  function shipView(T, R, o) {
+    const u = o.mm / 1000, wl = o.ship.wl === undefined ? -1e4 : o.ship.wl, U = { sT: { value: null }, sV: { value: new T.Vector2(1, 1) }, sQ: { value: 0 }, sD: { value: null }, sP: { value: new T.Vector4(0.05, 200, 1, 1) }, sW: { value: 0 }, sO: { value: 20 } }, X = {}; let sea = null, dome = null, D = null, A = null, B = null, q = null, seaOn = false, t = 0;
+    const PARS = `uniform vec4 sK; uniform float sHull; uniform sampler2D sT; uniform vec2 sV; uniform float sQ; uniform highp mat3 normalMatrix;
+vec3 sN = vec3(0.0);
+float sLine(float x, float p, float w) { float f = max(fwidth(x), 1e-4), d = abs(fract(x / p + 0.5) - 0.5) * p; return clamp((w - d) / f + 0.5, 0.0, 1.0) * min(1.0, 2.0 * w / f); }
+float sHash(float x) { return fract(sin(x * 12.9898) * 43758.547); }
+`;
+    // plates 2.4 m high and 9 m long with weld seams, slight dents between the frames, rust runs, growth at the waterline, worn deck paint
+    const BODY = `
+#ifdef ETO_SHIP
+{ vec3 m = eP * sK.x, q0 = normalize(eM), q = abs(q0); float up = smoothstep(0.72, 0.92, q0.y), sd = smoothstep(0.35, 0.7, 1.0 - q.y), far = length(fwidth(m)); vec2 p = q.y > 0.72 ? m.xz : q.z > q.x ? m.xy : m.zy;
+  float row = floor(p.y / 2.4), xs = p.x + sHash(row + 3.0) * 9.0, sa = sLine(p.y, 2.4, 0.022), sb = sLine(xs, 9.0, 0.022), seam = max(sa, sb) * sK.z, pl = sHash(row * 7.0 + floor(xs / 9.0) * 3.0 + 1.0);
+  float nL = texture(eN, m / 170.0 + 0.21).r, nM = texture(eN, m / 38.0 + 0.4).r, nS = texture(eN, m / 7.0).r, nF = texture(eN, m / 1.6).r, fine = clamp(1.0 - far / 0.5, 0.0, 1.0);
+  float luma = dot(diffuseColor.rgb, vec3(0.3, 0.6, 0.1)), pale = smoothstep(0.35, 0.7, luma);
+  diffuseColor.rgb *= 1.0 + sK.z * ((pl - 0.5) * 0.10 + (nL - 0.5) * 0.22 + (nM - 0.5) * 0.10); diffuseColor.rgb *= 1.0 - seam * mix(0.30, 0.20, pale);
+  float gr = sd * sK.w; // walls: dirt and rust run down
+  float r1 = texture(eN, vec3(p.x / 9.0, p.y / 260.0, 0.13 + row * 0.031)).r, r2 = texture(eN, vec3(p.x / 60.0, p.y / 110.0, 0.71)).r, r3 = texture(eN, vec3(p.x / 3.1, p.y / 190.0, 0.37)).r;
+  float run = smoothstep(0.60, 0.86, r1 * 0.72 + r2 * 0.42 - 0.04) * (0.55 + 0.45 * r3), top = 1.0 - fract(p.y / 2.4);
+  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.62, 0.58, 0.52), gr * mix(0.35, 0.55, pale) * smoothstep(0.35, 0.8, r3 * 0.5 + r2 * 0.55));
+  float rust = gr * run * mix(0.55, 0.42, pale) + gr * sb * smoothstep(0.55, 0.75, nM) * 0.5 + gr * smoothstep(0.80, 0.90, nS * 0.55 + nM * 0.5) * 0.55 * fine;
+  float dk = up * sK.w; // decks: worn ways, stains, rust along the seams
+  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.70, dk * smoothstep(0.52, 0.74, nM * 0.55 + nL * 0.5) * 0.75); diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 1.22 + 0.015, dk * smoothstep(0.55, 0.8, nL * 0.7 + nS * 0.3) * 0.5);
+  diffuseColor.rgb *= 1.0 + dk * fine * (nF - 0.5) * 0.35;
+  rust += dk * (max(sa, sb) * smoothstep(0.45, 0.65, nM) * 0.65 + smoothstep(0.635, 0.755, nS * 0.36 + nM * 0.34 + nL * 0.36) * 0.6);
+  rust = clamp(rust, 0.0, 0.85); vec3 rc = mix(vec3(0.15, 0.050, 0.018), vec3(0.32, 0.125, 0.040), nS); diffuseColor.rgb = mix(diffuseColor.rgb * (1.0 - 0.7 * smoothstep(0.0, 0.5, rust)), rc, rust);
+  if (sHull > 0.5) { float dw = m.y - sK.y, out1 = step(0.0, q0.z * eP.z + 0.02) * sd, wv = (nS - 0.5) * 0.7 + (nM - 0.5) * 0.9;
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.055, 0.062, 0.035), out1 * 0.62 * smoothstep(0.55, 0.0, dw + wv) * smoothstep(-2.6, -0.2, dw + wv * 2.0)); // green growth
+    diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.72 + vec3(0.02, 0.022, 0.02), out1 * 0.55 * smoothstep(0.0, -2.0, dw) * smoothstep(0.35, 0.7, nL * 0.5 + nM * 0.5));
+    diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.8 + vec3(0.16), out1 * 0.30 * smoothstep(1.8, 0.4, dw + wv) * smoothstep(0.0, 0.4, dw + wv)); } // salt above it
+  eRg += rust * 0.30 + dk * 0.22 + (nM - 0.5) * 0.12 * sK.z;
+  // dents: the plate is pulled in a little between the frames (0.8 m)
+  float fd = clamp(1.0 - fwidth(p.x) / 0.32, 0.0, 1.0) * sK.z * sd, e = 0.6; vec3 ax = q.z > q.x ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 0.0, 1.0);
+  float gx = texture(eN, (m + ax * e) / 38.0 + 0.4).r - texture(eN, (m - ax * e) / 38.0 + 0.4).r, gy = texture(eN, (m + vec3(0.0, e, 0.0)) / 38.0 + 0.4).r - texture(eN, (m - vec3(0.0, e, 0.0)) / 38.0 + 0.4).r;
+  sN = (ax * (cos(p.x * 7.854) * 0.012 * fd + gx * 0.16 * sK.z * sd) + vec3(0.0, gy * 0.16 * sK.z * sd, 0.0)); }
+#endif`;
+    X.frag = f => f.replace('uniform highp sampler3D eN;', PARS + 'uniform highp sampler3D eN;').replace('#include <color_fragment>', BODY + '\n#include <color_fragment>')
+        .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n#ifdef ETO_SHIP\nnormal = normalize(normal + (gl_FrontFacing ? 1.0 : -1.0) * (normalMatrix * sN));\n#endif')
+        .replace('#include <aomap_fragment>', '#include <aomap_fragment>\n#ifdef ETO_SHIP\n{ float a0 = mix(1.0, texture2D(sT, gl_FragCoord.xy / sV).r, sQ); reflectedLight.indirectDiffuse *= a0; reflectedLight.indirectSpecular *= a0; reflectedLight.directDiffuse *= mix(1.0, a0, 0.5); reflectedLight.directSpecular *= a0; }\n#endif');
+    X.on = (h, M, k) => { const l = M.userData.l, a = l.ship || k; Object.assign(h.uniforms, { sK: { value: new T.Vector4(u, wl, a[0], a[1] * (o.ship.age || 1)) }, sHull: { value: M.userData.k === (o.ship.hull || 'hu') ? 1 : 0 }, sT: U.sT, sV: U.sV, sQ: U.sQ }); };
+    // contact shadows: the depth of the picture is drawn first, then for every point it is checked how much of the sky its neighbours hide
+    const VS = 'varying vec2 w; void main() { w = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
+    const flatM = new T.ShaderMaterial({ side: T.DoubleSide, vertexShader: 'void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: 'void main() { gl_FragColor = vec4(1.0); }' });
+    const aoM = new T.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { d: { value: null }, P: U.sP, z: { value: new T.Vector2() }, r: { value: 0.05 } }, vertexShader: VS, fragmentShader: `varying vec2 w; uniform highp sampler2D d; uniform vec4 P; uniform vec2 z; uniform float r;
+float Z(vec2 q) { float a = texture2D(d, q).r; return a >= 1.0 ? -1e3 : P.x * P.y / ((P.y - P.x) * a - P.y); } vec3 V(vec2 q) { float a = Z(q); return vec3((q * 2.0 - 1.0) * P.zw * -a, a); }
+void main() { vec3 p = V(w); if (p.z < -900.0) { gl_FragColor = vec4(1.0); return; } vec2 e = 1.0 / z; vec3 a = V(w + vec2(e.x, 0.0)) - p, b = p - V(w - vec2(e.x, 0.0)), c = V(w + vec2(0.0, e.y)) - p, f = p - V(w - vec2(0.0, e.y)); vec3 n = normalize(cross(abs(a.z) < abs(b.z) ? a : b, abs(c.z) < abs(f.z) ? c : f));
+float px = r / (-p.z * P.w) * z.y * 0.5, s = 0.0; px = clamp(px, 4.0, 72.0); float R1 = px * 2.0 / z.y * -p.z * P.w; float g = fract(52.9829189 * fract(dot(floor(gl_FragCoord.xy), vec2(0.06711056, 0.00583715)))) * 6.2832;
+for (int i = 0; i < 16; i++) { float k = (float(i) + 0.5) / 16.0, h = g + float(i) * 2.39996; vec3 v = V(w + vec2(cos(h), sin(h)) * e * px * k * k) - p; float l = length(v); s += max(0.0, dot(n, v) / (l + 1e-5) - 0.08) * smoothstep(R1, R1 * 0.35, l); }
+gl_FragColor = vec4(vec3(pow(clamp(1.0 - s / 16.0 * 2.1, 0.0, 1.0), 1.25)), 1.0); }` });
+    const blM = new T.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { a: { value: null }, d: aoM.uniforms.d, z: aoM.uniforms.z, P: U.sP }, vertexShader: VS, fragmentShader: `varying vec2 w; uniform sampler2D a; uniform highp sampler2D d; uniform vec2 z; uniform vec4 P; float Z(vec2 q) { float a0 = texture2D(d, q).r; return P.x * P.y / ((P.y - P.x) * a0 - P.y); }
+void main() { float c = Z(w), s = 0.0, n = 0.0; for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) { vec2 q = w + vec2(float(i), float(j)) / z; float k = exp(-abs(Z(q) - c) / (abs(c) * 0.006)) + 1e-4; s += texture2D(a, q).r * k; n += k; } gl_FragColor = vec4(vec3(s / n), 1.0); }` });
+    X.start = c => {
+      q = c; const quad = new T.Mesh(new T.PlaneGeometry(2, 2), aoM); quad.frustumCulled = false; q.qs = new T.Scene(); q.qs.add(quad); q.quad = quad; q.sz = new T.Vector2();
+      if (o.ship.sea === false) return; // the sea: waves, the sky in it, foam at the hull, and the hull seen through the clear water near it
+      const M = new T.MeshStandardMaterial({ color: 0xffffff, metalness: 0, roughness: 0.15, transparent: true, envMapIntensity: 0 }); M.onBeforeCompile = h => { Object.assign(h.uniforms, { eN: { value: c.LK.cloud() }, sD: U.sD, sV: U.sV, sP: U.sP, sW: U.sW, sO: U.sO, sQ: U.sQ, sK: { value: new T.Vector4(u, c.mid.x, c.mid.z, c.rad) } });
+        h.vertexShader = 'varying vec3 eP;\n' + h.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\neP = (modelMatrix * vec4(position, 1.0)).xyz;');
+        h.fragmentShader = `varying vec3 eP; uniform highp sampler3D eN; uniform highp sampler2D sD; uniform vec2 sV; uniform vec4 sP, sK; uniform float sW, sQ; uniform int sO; ${SKY}
+// waves: many small trains from the wind side, each a little shorter and lower than the one before
+vec3 sH(vec2 p, float cut) { vec2 ph = vec2(texture(eN, vec3(p / 310.0, 0.35)).r, texture(eN, vec3(p.yx / 240.0, 0.8)).r) - 0.5; float a = 0.0, k = 0.11, am = 1.0, h = 0.0; vec2 g = vec2(0.0), q = p; for (int i = 0; i < 20; i++) { if (i >= sO) break; float fi = float(i), an = 0.9 + (fract(fi * 0.61803 + 0.37) * 2.0 - 1.0) * (0.55 + fi * 0.045); vec2 d = vec2(cos(an), sin(an)); float f = clamp(1.6 - cut * k * 0.9, 0.0, 1.0), x = dot(d, q) * k + sW * (0.9 + fi * 0.13) + fi * 5.3 + dot(ph, vec2(sin(fi * 2.1), cos(fi * 3.7))) * 6.0, w = exp(sin(x) - 1.0), dw = w * cos(x); g += d * dw * am * k * f * 0.55; h += w * am * f; q += d * dw * 0.38 / k * am; a += am; k *= 1.2; am *= 0.83; } return vec3(g, h / a); }
+` + h.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+vec2 sm = eP.xz * sK.x; float sd = 40.0; { float a0 = texture2D(sD, gl_FragCoord.xy / sV).r; if (a0 < 1.0 && sQ > 0.0) sd = max(0.0, (sP.x * sP.y / ((sP.y - sP.x) * a0 - sP.y) + vViewPosition.z) * -sK.x); }
+float gu = texture(eN, vec3(sm / 1500.0, 0.6)).r * 0.55 + texture(eN, vec3(sm.yx / 420.0, 0.1)).r * 0.45; vec3 wv = sH(sm + vec2(sin(sm.y * 0.021 + sin(sm.x * 0.013) * 1.7), sin(sm.x * 0.024 + sin(sm.y * 0.017) * 1.9)) * 5.0 + vec2(sin(sm.y * 0.0063), sin(sm.x * 0.0071)) * 14.0, length(fwidth(sm))); wv.xy *= 0.35 + gu * 0.9; float n1 = texture(eN, vec3(sm / 26.0, 0.2)).r, n2 = texture(eN, vec3(sm / 9.0, 0.5)).r, foam = smoothstep(1.3, 0.1, sd + (n1 - 0.5) * 2.4) * smoothstep(0.40, 0.60, n2);
+float big = texture(eN, vec3(sm / 2600.0, 0.4)).r, dst = length(eP - cameraPosition) / sK.w;
+diffuseColor.rgb = mix(vec3(0.022, 0.125, 0.140), vec3(0.008, 0.052, 0.078), smoothstep(1.0, 14.0, sd)) * (0.8 + 0.4 * big); diffuseColor.rgb += pow(wv.z, 2.0) * vec3(0.010, 0.060, 0.060); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.60, 0.66, 0.67), foam * 0.65);
+diffuseColor.a = max(mix(0.28, 1.0, 1.0 - exp(-sd / 4.0)), foam * 0.8);`).replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(1.5, 0.5, smoothstep(1.0, 9.0, dst)));`).replace('#include <opaque_fragment>', `{ vec3 dv = normalize(eP - cameraPosition), wn = normalize((vec4(normal, 0.0) * viewMatrix).xyz), rf = reflect(dv, wn); rf.y = abs(rf.y) + 0.02; float fr = 0.02 + 0.98 * pow(1.0 - max(dot(-dv, wn), 0.0), 5.0); outgoingLight = outgoingLight * (1.0 - fr) + skyAt(normalize(rf)) * fr * mix(1.0, 0.6, foam); dv.y = 0.012; outgoingLight = mix(outgoingLight, skyAt(normalize(dv)) * 0.95, smoothstep(4.0, 34.0, dst) * 0.96); }
+#include <opaque_fragment>`); };
+      sea = new T.Mesh(new T.PlaneGeometry(260, 260), M); sea.rotation.x = -Math.PI / 2; sea.position.set(c.mid.x, wl / u, c.mid.z); sea.receiveShadow = true; sea.visible = false; sea.renderOrder = 5; c.floor.add(sea);
+      const SM = new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, vertexShader: 'varying vec3 d; void main() { d = position; vec4 p = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.0); gl_Position = p.xyww; }', fragmentShader: `varying vec3 d; ${SKY} void main() { vec3 v = normalize(d); v.y = max(v.y, 0.012); gl_FragColor = vec4(skyAt(v) * 0.95, 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}` });
+      dome = new T.Mesh(new T.SphereGeometry(100, 48, 32), SM); dome.frustumCulled = false; dome.renderOrder = -5; dome.visible = false; c.floor.add(dome); };
+    X.show = on => { seaOn = !!(sea && on); };
+    // the shadow light follows the view: near the ship its shadows are sharp
+    const F = { r: 0, c: new T.Vector3(1e9, 0, 0) }, dir = new T.Vector3(3.4, 7, 5.2).normalize();
+    X.fit = moving => { const { cam, C, sun, rad, mid } = q, d = cam.position.distanceTo(C.target), r = Math.min(rad, Math.max(0.05, d * Math.tan(cam.fov * Math.PI / 360) * Math.max(1, cam.aspect) * 1.35)), c0 = r >= rad ? mid : C.target, off = F.c.distanceTo(c0); if (F.r && r / F.r > 0.72 && r / F.r < 1.25 && off < F.r * (moving ? 0.35 : 0.12)) return;
+      F.r = r; F.c.copy(c0); const s = sun.shadow.camera, tx = 2 * r / 2048; Object.assign(s, { left: -r, right: r, top: r, bottom: -r, near: 0.01, far: rad * 5 }); s.updateProjectionMatrix(); sun.target.position.copy(c0); sun.position.copy(c0).addScaledVector(dir, rad * 2.4); sun.target.updateMatrixWorld(); sun.shadow.normalBias = tx * 1.6; sun.shadow.bias = -tx * 0.9 / (rad * 5); sun.shadow.radius = 2.2; R.shadowMap.needsUpdate = true; };
+    X.draw = (level, dt) => { const { sc, cam, floor, meshes, L, rad } = q, on = level < 1; t += dt; U.sW.value = t; U.sO.value = on ? 20 : 11; if (sea) { if (q.K.sea) sea.position.y = q.K.sea(q.ST()); sea.visible = seaOn && cam.position.y > sea.position.y + 0.01; dome.visible = sea.visible; if (seaOn) floor.children[0].visible = floor.children[1].visible = !sea.visible; else floor.children[0].visible = true; }
+      if (on) { R.getDrawingBufferSize(q.sz); const k = Math.max(1, R.getPixelRatio()), w = Math.max(2, Math.round(q.sz.x / k)), h = Math.max(2, Math.round(q.sz.y / k)); U.sV.value.copy(q.sz);
+        if (!D) { const mk = o => new T.WebGLRenderTarget(w, h, o); D = mk({ minFilter: T.NearestFilter, magFilter: T.NearestFilter, depthTexture: new T.DepthTexture(w, h, T.UnsignedIntType) }); A = mk({ depthBuffer: false }); B = mk({ depthBuffer: false }); } else if (D.width !== w || D.height !== h) [D, A, B].forEach(x => x.setSize(w, h));
+        const hid = [], hide = m => { if (m.visible) { m.visible = false; hid.push(m); } }; meshes.forEach(m => { if (m.material.opacity < 0.9) hide(m); }); L().forEach(l => hide(l.g)); hide(floor); const su = R.shadowMap.needsUpdate; R.shadowMap.needsUpdate = false;
+        const th = Math.tan(cam.fov * Math.PI / 360); U.sP.value.set(cam.near, cam.far, th * cam.aspect, th); sc.overrideMaterial = flatM; R.setRenderTarget(D); R.clear(); R.render(sc, cam); sc.overrideMaterial = null; hid.forEach(m => { m.visible = true; });
+        const z = cam.position.distanceTo(q.C.target); aoM.uniforms.d.value = D.depthTexture; aoM.uniforms.z.value.set(w, h); aoM.uniforms.r.value = Math.min(7, Math.max(0.9, z * u * 0.028)) / u; q.quad.material = aoM; R.setRenderTarget(A); R.render(q.qs, cam); blM.uniforms.a.value = A.texture; q.quad.material = blM; R.setRenderTarget(B); R.render(q.qs, cam); R.setRenderTarget(null); R.shadowMap.needsUpdate = su; U.sT.value = B.texture; U.sD.value = D.depthTexture; }
+      U.sQ.value = on ? 1 : 0; R.render(sc, cam); };
+    X.dispose = () => { [D, A, B].forEach(x => { if (x) { if (x.depthTexture) x.depthTexture.dispose(); x.dispose(); } }); [flatM, aoM, blM].forEach(m => m.dispose()); if (q) q.quad.geometry.dispose(); };
+    return X;
+  }
+  // ---- small parts found on every ship, in metres: H brings the page's own tools; p = place, n = direction the face looks to, m = mode ('f' = taken away by the cut) ----
+  function shipParts(H) {
+    const { T, K, U, frame, on, look, bx, rod3, rod, cyl, pipe, rev, vert, ball, skin, flat, label, txt } = H, R = Math.PI / 180, hw = H.white || look('paint', 0xe6e9ea);
+    const FR = look('paint', 0x59636a), GLS = look('glass', 0x1c2b38), STE = look('galv', 0xa9b0b4), GAL = look('galv', 0xbcc3c7), BLK = look('plastic', 0x15181b), RED = look('paint', 0xb3241d), ORG = look('plastic', 0xe0561c), WHI = look('plastic', 0xf0f1ef), DRK = look('paint', 0x2b3238), LMP = look('plastic', 0xf6f3e2), ROP = look('rubber', 0xb9ab86), ROB = look('rubber', 0x3f6fa0), BRS = look('bare', 0xb98a45), GRN = look('paint', 0x2f7d4a), YEL = look('paint', 0xd9a91f), WIR = look('rubber', 0x24282c), STAIN = look('paint', 0x8a5a3c);
+    const box = (q, x0, x1, y0, y1, z0, z1, c, m, r = 0, b = 0) => q.add(bx(x0, x1, y0, y1, z0, z1, b, r), c, m), tube = (q, a, b, r, c, m, n = 5) => q.add(rod3(a, b, r, n), c, m), loc = (g, p, n, u = [0, 1, 0]) => on(g, frame(p, n, u));
+    // a ring standing on a face
+    const hoop = (q, x, y, z, R0, r, c, m, seg = 20, ts = 6) => { const t = new T.TorusGeometry(R0 * U, r * U, ts, seg); t.rotateY(Math.PI / 2); t.translate(x * U, y * U, z * U); q.add(t, c, m); };
+    const F = { FR, GLS, STE, GAL, BLK, RED, ORG, WHI, DRK, LMP, ROP, ROB, GRN, YEL, WIR, loc, box, tube, hoop };
+    // window: raised frame, dark glass set back, bolts are too small to see; rain bar above
+    F.win = (g, p, n, w = 0.6, h = 0.8, m, eye = true) => { const q = loc(g, p, n); const r = Math.min(w, h) * 0.22; q.add(bxz(w / 2 + 0.07, h / 2 + 0.07, 0, 0.05, r + 0.05), hw, m); q.add(bxz(w / 2 + 0.015, h / 2 + 0.015, 0.045, 0.02, r), BLK, m); q.add(bxz(w / 2 - 0.02, h / 2 - 0.02, 0.06, 0.012, r), GLS, m); if (eye) box(q, 0, 0.1, h / 2 + 0.13, h / 2 + 0.16, -w / 2 - 0.12, w / 2 + 0.12, hw, m); };
+    // plate parallel to the face with round corners: half width (z), half height (y), from x0, thickness t
+    const bxz = (a, b, x0, t, r) => H.side([[-a, -b, r], [a, -b, r], [a, b, r], [-a, b, r]], x0, t, 0, [], 3);
+    // weathertight steel door: coaming, leaf, six dogs, handle, hinges, small window, lamp above, number plate
+    F.door = (g, p, n, m, o = {}) => { const w = 0.42, h = 1, q = loc(g, [p[0], p[1] + 1.25, p[2]], n), c = o.c || hw; q.add(bxz(w + 0.13, h + 0.13, 0, 0.07, 0.2), c, m); q.add(bxz(w + 0.04, h + 0.04, 0.066, 0.012, 0.15), BLK, m); q.add(bxz(w, h, 0.07, 0.05, 0.13), o.leaf || c, m); if (o.glass !== false) { q.add(bxz(0.15, 0.15, 0.115, 0.02, 0.149), FR, m); q.add(bxz(0.11, 0.11, 0.13, 0.01, 0.109), GLS, m); }
+      [-0.75, 0, 0.75].forEach(y => { box(q, 0.06, 0.17, y - 0.03, y + 0.03, w - 0.05, w + 0.12, STE, m); box(q, 0.05, 0.15, y - 0.06, y + 0.06, -w - 0.1, -w + 0.02, STE, m); }); tube(q, [0.18, -0.1, w - 0.16], [0.18, 0.12, w - 0.02], 0.02, STE, m, 4); if (o.lamp !== false) F.lamp(g, [p[0], p[1] + 2.75, p[2]], n, m); if (o.step !== false) box(q, 0, 0.42, -1.27, -1.23, -0.5, 0.5, GAL, m); };
+    // bulkhead lamp with guard; floodlight on a bracket
+    F.lamp = (g, p, n, m) => { const q = loc(g, p, n); box(q, 0, 0.08, -0.09, 0.09, -0.12, 0.12, FR, m); q.add(ballAt(0.1, 0, 0, 0.1), LMP, m); hoop(q, 0.12, 0, 0, 0.11, 0.01, FR, m, 10, 3); };
+    const ballAt = (x, y, z, r, s = 10) => ball(x, y, z, r, s);
+    F.flood = (g, p, n, m, s = 1) => { const q = loc(g, p, n); tube(q, [0, 0, 0], [0.25 * s, 0, 0], 0.03 * s, FR, m, 4); const k = loc(g, [p[0] + n[0] * 0.38 * s, p[1] - 0.05 * s, p[2] + n[2] * 0.38 * s], [n[0], -0.8, n[2]], [n[0] * 0.8, 1, n[2] * 0.8]); box(k, -0.12 * s, 0.1 * s, -0.2 * s, 0.2 * s, -0.26 * s, 0.26 * s, DRK, m, 0.04); box(k, 0.1 * s, 0.115 * s, -0.17 * s, 0.17 * s, -0.23 * s, 0.23 * s, LMP, m); };
+    // life ring in its holder with a light; red box with hose and nozzle; hydrant valve
+    F.buoy = (g, p, n, m) => { const q = loc(g, p, n); box(q, 0, 0.04, -0.42, 0.42, -0.42, 0.42, hw, m); for (let i = 0; i < 8; i++) { const t = new T.TorusGeometry(0.3 * U, (i % 2 ? 0.07 : 0.064) * U, 5, i % 2 ? 1 : 3, (i % 2 ? 22 : 68) * R); t.rotateZ((Math.floor(i / 2) * 90 + (i % 2 ? 68 : 0)) * R); t.rotateY(Math.PI / 2); t.translate(0.1 * U, 0, 0); q.add(t, i % 2 ? WHI : ORG, m); } };
+    F.fire = (g, p, n, m) => { const q = loc(g, p, n); box(q, 0, 0.24, -0.38, 0.38, -0.34, 0.34, RED, m, 0, 0.02); box(q, 0.24, 0.25, -0.22, 0.2, -0.22, 0.22, WHI, m); };
+    F.hydrant = (g, p, m) => { const q = loc(g, p, [1, 0, 0]); q.add(cyl(0, 0, 0, 0.055, 0.8, undefined, 8), RED, m); q.add(ballAt(0, 0.82, 0, 0.1, 7), RED, m); q.add(rod('z', 0.05, 0, 0.82, 0, 0.24, 8), BRS, m); const w = new T.TorusGeometry(0.1 * U, 0.016 * U, 3, 10); w.rotateX(Math.PI / 2); w.translate(0, 1.0 * U, 0); q.add(w, RED, m); q.add(cyl(0, 0.85, 0, 0.018, 0.16, undefined, 6), STE, m); };
+    // inflatable liferaft in its white container on a cradle, with the release unit and painter
+    F.raft = (g, p, d, m) => { const q = loc(g, p, d); [-0.45, 0.45].forEach(x => { box(q, x - 0.05, x + 0.05, 0, 0.32, -0.42, 0.42, STE, m); [-1, 1].forEach(s => box(q, x - 0.05, x + 0.05, 0.3, 0.55, s * 0.38 - 0.03, s * 0.38 + 0.03, STE, m)); }); q.add(rev([[-0.78, 0], [-0.78, 0.26], [-0.7, 0.36], [0.7, 0.36], [0.78, 0.26], [0.78, 0]], 20).applyMatrix4(new T.Matrix4().makeTranslation(0, 0.62 * U, 0)), WHI, m); [-0.4, 0, 0.4].forEach(x => q.add(rev([[x - 0.03, 0.375], [x + 0.03, 0.375]], 20).applyMatrix4(new T.Matrix4().makeTranslation(0, 0.62 * U, 0)), BLK, m)); };
+    // tank air pipe with its closing head; goose neck; mushroom ventilator
+    F.air = (g, p, m, c = hw, s = 1) => { const q = loc(g, p, [1, 0, 0]); q.add(cyl(0, 0, 0, 0.1 * s, 0.66 * s, undefined, 9), c, m); q.add(rev([[0, 0.1], [0.06, 0.22], [0.3, 0.22], [0.38, 0.1], [0.38, 0]].map(e => e.map(v => v * s)), 14).applyMatrix4(vert(0, 0.64 * s, 0)), c, m); };
+    F.goose = (g, p, d, m, c = hw, r = 0.12, h = 0.9) => { const q = loc(g, p, d); q.add(pipe([[0, 0, 0, 0], [0, h, 0, r * 2.2], [r * 4, h, 0, r * 1.9], [r * 4, h - r * 3, 0, 0]], r, 9), c, m); q.add(cyl(r * 4, h - r * 3.2, 0, r * 1.25, r * 0.8, undefined, 10), c, m); };
+    F.mush = (g, p, m, r = 0.4, h = 1.1, c = hw) => { g.add(cyl(p[0], p[1], p[2], r * 0.62, h, undefined, 14), c, m); g.add(rev([[0, 0], [0, r * 0.95], [0.08, r, 0.02], [r * 0.4, r * 0.86, 0.06], [r * 0.62, r * 0.3, 0.1], [r * 0.62, 0]], 18).applyMatrix4(vert(p[0], p[1] + h, p[2])), c, m); };
+    // straight ladder with stand-off feet, rungs, and hoops of a safety cage when high
+    F.ladder = (g, p, n, h, m, cage = h > 3.5, c = hw) => { const q = loc(g, p, n); [-0.2, 0.2].forEach(z => tube(q, [0.15, 0, z], [0.15, h + 0.9, z], 0.028, c, m, 4)); for (let y = 0.3; y < h; y += 0.32) tube(q, [0.15, y, -0.2], [0.15, y, 0.2], 0.014, c, m, 3); for (let y = 0.4; y < h; y += 2) [-0.2, 0.2].forEach(z => box(q, 0, 0.15, y - 0.03, y + 0.03, z - 0.02, z + 0.02, c, m)); if (cage) { const A = [-100, -50, 0, 50, 100].map(a => [0.15 + 0.36 + 0.36 * Math.cos(a * R) - 0.0, 0.36 * Math.sin(a * R)]); for (let y = 2.3; y < h + 0.95; y += 0.95) q.add(pipe([[0.15, y, -0.2, 0.1], ...A.map(a => [a[0], y, a[1], 0.16]), [0.15, y, 0.2, 0]], 0.02, 4), c, m); A.forEach(a => tube(q, [a[0], 2.3, a[1]], [a[0], h + 0.9, a[1]], 0.014, c, m, 3)); } };
+    // double bollard on its foot, now and then with a mooring rope laid in eights
+    F.bitt = (g, p, d, m, rope, s = 1, c = DRK) => { const q = loc(g, p, d); box(q, -0.95 * s, 0.95 * s, 0, 0.1 * s, -0.36 * s, 0.36 * s, c, m); [-0.5, 0.5].forEach(x => { q.add(rev([[0, 0.24], [0.75, 0.24], [0.8, 0.3, 0.02], [0.88, 0.3, 0.02], [0.9, 0]].map(e => e.map(v => v * s)), 16).applyMatrix4(vert(x * s, 0.1 * s, 0)), c, m); }); if (rope) for (let i = 0; i < 3; i++) { const y = (0.24 + i * 0.15) * s, c1 = rope === 2 ? ROB : ROP, k = i % 2 ? 1 : -1; [-0.5, 0.5].forEach(x => { const t = new T.TorusGeometry(0.3 * s * U, 0.06 * U, 4, 12); t.rotateX(Math.PI / 2 + 0.06 * k); t.translate(x * s * U, y * U, 0); q.add(t, c1, m); }); tube(q, [-0.44 * s, y + 0.05, -0.3 * s * k], [0.44 * s, y + 0.05, 0.3 * s * k], 0.055, c1, m, 4); tube(q, [-0.44 * s, y, 0.3 * s * k], [0.44 * s, y, -0.3 * s * k], 0.055, c1, m, 4); } };
+    // closed chock at the ship's side; roller fairlead; coiled rope
+    F.chock = (g, p, n, m, s = 1, c = DRK) => { const q = loc(g, p, n), t = (a, b) => [[-a, -b, b * 0.98], [a, -b, b * 0.98], [a, b, b * 0.98], [-a, b, b * 0.98]]; q.add(H.side(t(0.52 * s, 0.36 * s), -0.22 * s, 0.44 * s, 0.05 * s, [H.rd(t(0.3 * s, 0.17 * s), 4)], 4).translate(0, 0.42 * s * U, 0), c, m); box(q, -0.2 * s, 0.2 * s, 0, 0.12 * s, -0.5 * s, 0.5 * s, c, m); };
+    F.roller = (g, p, n, m, s = 1) => { const q = loc(g, p, n); box(q, -0.3 * s, 0.3 * s, 0, 0.12 * s, -0.7 * s, 0.7 * s, DRK, m); [-0.36, 0.36].forEach(z => { q.add(cyl(0, 0.12 * s, z * s, 0.17 * s, 0.4 * s, undefined, 14), STE, m); q.add(cyl(0, 0.52 * s, z * s, 0.21 * s, 0.05 * s, undefined, 14), DRK, m); }); };
+    F.coil = (g, p, m, r = 0.4, c = ROP) => { for (let i = 0; i < 4; i++) { const t = new T.TorusGeometry((r - (i % 2) * 0.05) * U, 0.05 * U, 4, 14); t.rotateX(Math.PI / 2); t.translate(p[0] * U, (p[1] + 0.05 + i * 0.085) * U, p[2] * U); g.add(t, c, m); } };
+    // rope lying on a winch drum: turns side by side; the drum lies along z at (x, y), from z0 to z1
+    F.wound = (g, x, y, z0, z1, r, m, c = ROP, d = 0.09) => { const n = Math.max(3, Math.round((z1 - z0) / d / 1.02)), P = []; for (let i = 0; i <= n; i++) { const a = z0 + (z1 - z0) * i / n; P.push([a, r - d * 0.32], [Math.min(z1, a + (z1 - z0) / n / 2), r]); } g.add(rev([[z0, 0], ...P.slice(0, -1), [z1, 0]], 24).applyMatrix4(frame([x, y, 0], [0, 0, 1], [0, 1, 0])), c, m); };
+    // small deck hatch: coaming, lid with four wing nuts, hinge
+    F.hatch = (g, p, m, s = 0.75, h = 0.6, c = hw) => { const q = loc(g, p, [1, 0, 0]); box(q, -s / 2, s / 2, 0, h, -s / 2, s / 2, c, m, 0.1); box(q, -s / 2 - 0.06, s / 2 + 0.06, h, h + 0.07, -s / 2 - 0.06, s / 2 + 0.06, c, m, 0.12, 0.01); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, b]) => q.add(cyl(a * s * 0.36, h + 0.07, b * (s / 2 + 0.02), 0.03, 0.1, undefined, 6), BRS, m)); };
+    // louvre in a wall
+    F.louvre = (g, p, n, w, h, m, c = hw) => { const q = loc(g, p, n); q.add(H.side([[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]], 0, 0.1, 0, [H.rd([[-w / 2 + 0.07, -h / 2 + 0.07], [w / 2 - 0.07, -h / 2 + 0.07], [w / 2 - 0.07, h / 2 - 0.07], [-w / 2 + 0.07, h / 2 - 0.07]])]), c, m); box(q, 0, 0.01, -h / 2 + 0.05, h / 2 - 0.05, -w / 2 + 0.05, w / 2 - 0.05, BLK, m); const k = Math.round(h / 0.16); for (let i = 0; i < k; i++) { const y = -h / 2 + 0.1 + (h - 0.16) * i / Math.max(1, k - 1); q.add(H.prism([[0.01, y + 0.05], [0.03, y + 0.07], [0.1, y - 0.04], [0.08, y - 0.06]], -w / 2 + 0.06, w - 0.12, 0), c, m); } };
+    // light mast for the deck: post with two floodlights
+    F.post = (g, p, h, d, m, c = hw) => { g.add(cyl(p[0], p[1], p[2], 0.11, h, 0.07, 10), c, m); g.add(cyl(p[0], p[1], p[2], 0.24, 0.05, undefined, 10), c, m); tube(g, [p[0] - d[2] * 0.6, p[1] + h, p[2] + d[0] * 0.6], [p[0] + d[2] * 0.6, p[1] + h, p[2] - d[0] * 0.6], 0.045, c, m); [-0.45, 0.45].forEach(k => F.flood(g, [p[0] - d[2] * k, p[1] + h, p[2] + d[0] * k], d, m, 1.1)); for (let y = 0.5; y < h - 0.4; y += 0.4) tube(g, [p[0] - 0.22, p[1] + y, p[2]], [p[0] + 0.22, p[1] + y, p[2]], 0.014, c, m, 3); };
+    // stairs between two decks: from a (foot) to b (top), width w across, with treads and hand rails
+    F.stair = (g, a, b, w, m, c = hw) => { const dx = b[0] - a[0], dz = b[2] - a[2], L = Math.hypot(dx, dz), ex = dx / L, ez = dz / L, h = b[1] - a[1], n = Math.round(h / 0.22), S = (s, y0, r, k) => tube(g, [a[0] - ez * s * w / 2, a[1] + y0, a[2] + ex * s * w / 2], [b[0] - ez * s * w / 2, b[1] + y0, b[2] + ex * s * w / 2], r, k, m, 4); [-1, 1].forEach(s => { S(s, 0, 0.07, c); S(s, 1, 0.025, c); S(s, 0.55, 0.018, c); [0.08, 0.5, 0.92].forEach(t => tube(g, [a[0] + dx * t - ez * s * w / 2, a[1] + h * t, a[2] + dz * t + ex * s * w / 2], [a[0] + dx * t - ez * s * w / 2, a[1] + h * t + 1, a[2] + dz * t + ex * s * w / 2], 0.022, c, m, 4)); }); for (let i = 1; i < n; i++) { const t = i / n, q = on(g, frame([a[0] + dx * t, a[1] + h * t, a[2] + dz * t], [ex, 0, ez], [0, 1, 0])); box(q, -0.12, 0.12, -0.02, 0.02, -w / 2, w / 2, GAL, m); } };
+    // anchor lying in its pocket: shank, crown, two flukes, swivel; y down along the side
+    F.anchor = (g, p, n, m, s = 1, c = DRK) => { const q = loc(g, p, n); hoop(q, 0.02, 0.9 * s, 0, 0.62 * s, 0.14 * s, c, m, 22, 8); q.add(rev([[0, 0], [0, 0.5 * s], [0.015, 0.5 * s], [0.015, 0]], 20).applyMatrix4(new T.Matrix4().makeTranslation(0, 0.9 * s * U, 0)), BLK, m); q.add(H.side([[-0.17 * s, -1.25 * s], [0.17 * s, -1.25 * s], [0.12 * s, 0.9 * s, 0.1 * s], [-0.12 * s, 0.9 * s, 0.1 * s]], 0.08 * s, 0.28 * s, 0.04 * s, [], 3), c, m); q.add(H.side([[-0.95 * s, -1.45 * s, 0.1 * s], [0.95 * s, -1.45 * s, 0.1 * s], [0.85 * s, -1.0 * s, 0.15 * s], [-0.85 * s, -1.0 * s, 0.15 * s]], 0.0, 0.46 * s, 0.07 * s, [], 3), c, m); [-1, 1].forEach(k => q.add(H.side([[k * 0.42 * s, -1.1 * s], [k * 0.95 * s, -1.05 * s], [k * 0.88 * s, -0.2 * s, 0.1 * s], [k * 0.68 * s, 0.38 * s, 0.05 * s], [k * 0.46 * s, -0.2 * s, 0.1 * s]], 0.06 * s, 0.17 * s, 0.05 * s, [], 3), c, m)); };
+    // figures on the hull: draught marks (every 2 dm, figures 1 dm high are too small to read, so whole metres are shown), load line ring, thruster and bulb signs; painted plates that follow the side
+    F.paintOn = (g, id, x0, x1, y0, y1, side, HB, draw, m, off = 0.012) => { const w = x1 - x0, h = y1 - y0, l = Object.assign(K.label(id, w * U, h * U, (c, W, H0) => draw(c, W / w, W, H0)), { px: 60 / U, clear: 1 }), P = K.plate(l, 0, 0, 0), t = new T.PlaneGeometry(w * U, h * U, Math.max(2, Math.round(w / 1.5)), Math.max(2, Math.round(h / 1.2))), a = t.attributes.position; for (let i = 0; i < a.count; i++) { const x = x0 + w / 2 + a.getX(i) / U * side, y = y0 + h / 2 + a.getY(i) / U; a.setXYZ(i, x * U, y * U, side * (HB(x, y) + off) * U); } t.computeVertexNormals(); t.userData = P.userData; g.add(t, l, m); };
+    // painted words on a flat wall: middle p, looking to n
+    F.sign = (g, id, p, n, w, h, draw, m, back) => { const l = Object.assign(K.label(id, w * U, h * U, (c, W, H0) => draw(c, W / w, W, H0)), { px: 60 / U }, back ? {} : { clear: 1 }), P = K.plate(l, 0, 0, 0); P.rotateY(Math.PI / 2); P.applyMatrix4(frame(p, n, [0, 1, 0])); g.add(P, l, m); };
+    F.words = (s, col, z, b = 800) => (c, k, W, H0) => { c.textBaseline = 'middle'; txt(c, k, s, W / k / 2, H0 / k / 2 + z * 0.04, z, b, col, 'center'); c.textBaseline = 'alphabetic'; };
+    // working details on a helideck: tie-down points, edge lights (yellow or green), foam monitor
+    F.edge = (g, pts, m, c = GRN) => pts.forEach(p => { g.add(cyl(p[0], p[1], p[2], 0.1, 0.1, undefined, 10), DRK, m); g.add(ballAt(p[0], p[1] + 0.12, p[2], 0.08, 8), c, m); });
+    // draught marks (whole metres, with a line each 2 dm) at the given places on both sides
+    F.draught = (g, id, xs, y0, y1, HB, md, col = '#e9ecec') => xs.forEach((x, i) => [-1, 1].forEach(s => F.paintOn(g, id, x - 0.55, x + 0.55, y0, y1, s, HB, (c, k, W, H0) => { c.fillStyle = col; for (let y = Math.ceil(y0 / 0.2) * 0.2; y < y1; y += 0.2) { const whole = Math.abs(y - Math.round(y)) < 0.05; if (!whole) c.fillRect(0.62 * k, H0 - (y - y0) * k - 0.03 * k, 0.24 * k, 0.05 * k); } for (let y = Math.ceil(y0); y < y1 - 0.2; y++) txt(c, k, String(y), 0.5, (y1 - y0) - (y - y0), 0.34, 800, col, 'right'); }, md(s))));
+    // load line ring with its lines, midships (left without letters of a class society)
+    F.loadline = (g, id, x, y, HB, md) => [-1, 1].forEach(s => F.paintOn(g, id, x - 1.3, x + 1.3, y - 0.7, y + 0.7, s, HB, (c, k) => { c.strokeStyle = c.fillStyle = '#e9ecec'; c.lineWidth = 0.05 * k; c.beginPath(); c.arc(0.75 * k, 0.7 * k, 0.32 * k, 0, 7); c.stroke(); c.fillRect(0.28 * k, 0.675 * k, 0.94 * k, 0.05 * k); c.fillRect(1.72 * k, 0.2 * k, 0.05 * k, 0.95 * k); [[0.2, 'T'], [0.45, 'S'], [0.68, 'W']].forEach(([h, t]) => c.fillRect(1.72 * k, h * k, 0.36 * k, 0.05 * k)); }, md(s)));
+    // round signs on the hull: bulb and side thruster, and the arrow for the tugs
+    F.signs = (g, id, x, y, HB, md, kind) => [-1, 1].forEach(s => F.paintOn(g, id, x - 0.9, x + 0.9, y - 0.9, y + 0.9, s, HB, (c, k) => { c.strokeStyle = c.fillStyle = '#e9ecec'; c.lineWidth = 0.13 * k; const C = 0.9 * k; if (kind === 'thr') { c.beginPath(); c.arc(C, C, 0.72 * k, 0, 7); c.stroke(); c.beginPath(); c.moveTo(0.42 * k, 0.42 * k); c.lineTo(1.38 * k, 1.38 * k); c.moveTo(1.38 * k, 0.42 * k); c.lineTo(0.42 * k, 1.38 * k); c.stroke(); } else if (kind === 'tug') { c.fillRect(C - 0.09 * k, 0.2 * k, 0.18 * k, 0.9 * k); c.beginPath(); c.moveTo(C - 0.42 * k, 0.95 * k); c.lineTo(C + 0.42 * k, 0.95 * k); c.lineTo(C, 1.6 * k); c.fill(); } else { c.lineWidth = 0.16 * k; c.beginPath(); c.moveTo(0.45 * k, 0.3 * k); c.lineTo(0.45 * k, 1.1 * k); c.arc(0.85 * k, 1.1 * k, 0.4 * k, Math.PI, 0, true); c.lineTo(1.5 * k, 0.7 * k); c.stroke(); } }, md(s)));
+    // rust runs below an opening in the side (scupper, hawse): the pipe itself; the look adds the streak
+    F.scupper = (g, x, y, HB, md, c = DRK) => [-1, 1].forEach(s => { const q = loc(g, [x, y, s * HB(x, y)], [0, 0, s]); hoop(q, 0.02, 0, 0, 0.1, 0.03, c, md(s), 9, 3); q.add(rev([[0.012, 0.1], [0.012, 0]], 9), BLK, md(s)); });
+    // the outside of a house wall: for each wall [x0, z0, x1, z1, nx, nz] lamps, boxes and rings are placed by the page itself
+    F.box = box; F.bxz = bxz;
+    return F;
   }
   // round surfaces around the shaft: true round normals instead of flat strips
   function smooth(n) {
@@ -235,7 +396,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
   function mount(fig) {
     const o = REG[fig.dataset.v3], st = fig.querySelector('.v3-st'), info = fig.querySelector('.v3-in'), tag = fig.querySelector('.v3-tag'), ms = fig.querySelector('.v3-ms'), hint = fig.querySelector('.v3-h');
     // solo = the part shown on its own, wh = “where it sits” (the other parts as ghosts), mode = what the arrows do, det = text open
-    const S = { cut: true, ex: false, run: false, sel: null, step: -1, play: 0, fs: false, fv: false, solo: null, wh: false, mode: 'mv', det: innerWidth >= 900, hid: new Set(), lab: null };
+    const S = { sea: true, cut: !o.ship, ex: false, run: false, sel: null, step: -1, play: 0, fs: false, fv: false, solo: null, wh: false, mode: 'mv', det: innerWidth >= 900, hid: new Set(), lab: null };
     try { const q = localStorage.getItem('eto:v3lab'); if (q) S.lab = q === '1'; } catch (e) { /* ignore */ }
     const labOn = () => !S.solo && (S.lab === null ? S.step >= 0 : S.lab); // labels: until the button is used they come only with the steps
     const part = k => o.parts.find(p => p[0] === k), idx = k => o.parts.findIndex(p => p[0] === k);
@@ -248,7 +409,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
       fig.classList.toggle('solo', !!p); fig.classList.toggle('nocut', !!(p && V && !V.cuts(S.solo))); fig.classList.toggle('nodet', !!(p && !S.det)); fig.classList.toggle('fv', S.fs && S.fv);
       ti.innerHTML = p ? `${esc(p[1])} <span class="v3-no">${idx(S.solo) + 1} of ${o.parts.length}</span>` : esc(o.title);
       const on = (b, x) => { b.classList.toggle('on', !!x); b.setAttribute('aria-pressed', !!x); };
-      fig.querySelectorAll('.v3-bar .v3-b').forEach(b => { const a = b.dataset.a; if (a === 'reset') return; if (a === 'hide') { b.innerHTML = S.hid.has(S.solo) ? '<span aria-hidden="true">👁</span> Show part' : '<span aria-hidden="true">🚫</span> Hide part'; return; } on(b, S[a]); if (a === 'run') b.innerHTML = S.run ? '<span aria-hidden="true">⏸</span> Stop' : '<span aria-hidden="true">▶</span> Run'; });
+      fig.querySelectorAll('.v3-bar .v3-b').forEach(b => { const a = b.dataset.a; if (a === 'reset') return; if (a === 'hide') { b.innerHTML = S.hid.has(S.solo) ? '<span aria-hidden="true">👁</span> Show part' : '<span aria-hidden="true">🚫</span> Hide part'; return; } on(b, a === 'sea' ? S.sea && !S.cut && !S.ex : S[a]); if (a === 'run') b.innerHTML = S.run ? '<span aria-hidden="true">⏸</span> Stop' : '<span aria-hidden="true">▶</span> Run'; });
       fig.querySelector('.v3-fx span').textContent = p ? 'Back' : 'Close'; on(fig.querySelector('[data-a=dt]'), S.det); on(fig.querySelector('[data-a=wh]'), S.wh); on(fig.querySelector('[data-a=lab]'), labOn()); on(fig.querySelector('[data-a=mv]'), S.mode === 'mv'); on(fig.querySelector('[data-a=tn]'), S.mode === 'tn');
       fig.querySelectorAll('.v3-c').forEach(b => { b.classList.toggle('on', b.dataset.k === S.sel); b.classList.toggle('hid', S.hid.has(b.dataset.k)); });
       const hd = fig.querySelector('.v3-hd'); hd.hidden = !!p || !S.hid.size; hd.textContent = `Show all (${S.hid.size} hidden)`;
@@ -277,9 +438,10 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
         return;
       }
       if (a === 'cut') { S.cut = !S.cut; if (!S.cut) stop(); }
+      else if (a === 'sea') { const y = S.sea && !S.cut && !S.ex; S.sea = !y; if (!y && (S.cut || S.ex)) { S.cut = S.ex = false; stop(); if (V) V.home(); } } // the sea is seen with the ship closed
       else if (a === 'ex') { S.ex = !S.ex; if (S.ex) { S.run = false; stop(); } if (V) V.home(); }
       else if (a === 'run') { S.run = !S.run; if (S.run && S.ex) { S.ex = false; if (V) V.home(); } if (!S.run) stop(); }
-      else if (a === 'reset') { stop(); Object.assign(S, { cut: true, ex: false, run: false, sel: null }); S.hid.clear(); if (V) V.home(); }
+      else if (a === 'reset') { stop(); Object.assign(S, { cut: !o.ship, ex: false, run: false, sel: null }); S.hid.clear(); if (V) V.home(); }
       else if (a === 'fs') { full(!S.fs); return; }
       else if (a === 'nx' || a === 'pv') { pause(); step(S.step + (a === 'nx' ? 1 : -1)); return; }
       else if (a === 'play') { if (S.play) { pause(); paint(); } else { step(S.step + 1 >= o.path.length ? 0 : S.step + 1); S.play = setInterval(() => { if (dead) return pause(); if (S.step + 1 >= o.path.length) { pause(); paint(); } else step(S.step + 1); }, 6000); paint(); } return; }
@@ -352,12 +514,12 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
       const R = new T.WebGLRenderer({ antialias: true, alpha: true });
       R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.outputColorSpace = T.SRGBColorSpace;
       const cv = R.domElement; cv.setAttribute('aria-hidden', 'true'); st.insertBefore(cv, st.querySelector('.v3-lbs'));
-      const sc = new T.Scene(), pm = new T.PMREMGenerator(R), room = new T.RoomEnvironment(); const env = pm.fromScene(room, 0.04); sc.environment = env.texture; sc.environmentIntensity = 0.42; pm.dispose();
+      const sc = new T.Scene(), pm = new T.PMREMGenerator(R), room = new T.RoomEnvironment(); const env = o.ship ? sky(T, pm) : pm.fromScene(room, 0.04); sc.environment = env.texture; sc.environmentIntensity = o.ship ? 0.62 : 0.42; pm.dispose();
       // studio light: warm main light with shadows, soft light from the front, cool light from behind
       const lamp = (c, i, x, y, z) => { const l = new T.DirectionalLight(c, i); l.position.set(x, y, z); sc.add(l); return l; };
-      sc.add(new T.HemisphereLight(0xffffff, 0x4b5563, 0.22)); const sun = lamp(0xfff3e2, 3.0, 2.2, 8.5, 5); const soft = [lamp(0xffffff, 0.5, -3, 1, 7), lamp(0xc4ddff, 1.1, -5, 3, -4)];
+      sc.add(new T.HemisphereLight(0xffffff, 0x4b5563, 0.22)); const sun = lamp(0xfff3e2, 3.0, 2.2, 8.5, 5); const soft = o.ship ? [lamp(0xdcecff, 0.3, -3, 1.5, 7), lamp(0xc4ddff, 0.35, -5, 3, -4)] : [lamp(0xffffff, 0.5, -3, 1, 7), lamp(0xc4ddff, 1.1, -5, 3, -4)]; if (o.ship) sun.position.set(3.4, 7, 5.2);
       R.shadowMap.enabled = true; R.shadowMap.type = 1; R.shadowMap.autoUpdate = false; sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.normalBias = 0.02; sun.shadow.bias = -0.0006; sun.shadow.radius = 5;
-      const LK = looks(T, R);
+      const SEA = o.ship ? shipView(T, R, o) : null, LK = looks(T, R, SEA);
       const cam = new T.PerspectiveCamera(32, 1, 0.05, 200), C = new T.OrbitControls(cam, cv);
       C.enableDamping = true; C.dampingFactor = 0.12; C.minDistance = 1.2; C.maxDistance = 60; C.rotateSpeed = 0.9;
       const meshes = [];
@@ -377,6 +539,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
       const floor = new T.Group(), flat = (w, h, M, y) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), M); m.rotation.x = -Math.PI / 2; m.position.set(mid.x, all.min.y + y, mid.z); floor.add(m); return m; }; sc.add(floor);
       flat(dim.x * 1.5, dim.z * 2, new T.MeshStandardMaterial({ color: 0x000000, roughness: 1, metalness: 0, transparent: true, depthWrite: false, envMapIntensity: 0, map: LK.tex(128, 128, (g, w, h) => { const q = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); q.addColorStop(0, 'rgba(0,0,0,.42)'); q.addColorStop(0.55, 'rgba(0,0,0,.2)'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, w, h); }, false) }), -0.008);
       flat(rad * 6, rad * 6, new T.ShadowMaterial({ opacity: 0.2, depthWrite: false }), -0.004).receiveShadow = true;
+      if (SEA) SEA.start({ sc, cam, C, sun, all, mid, rad, floor, meshes, L: () => L, LK, K, ST: () => ST });
       // leads (current paths) and air arrows: tube + arrow head + moving beads
       const L = [];
       Object.entries(K.leads).forEach(([id, arr]) => arr.forEach(l => {
@@ -431,7 +594,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
           M.emissive.set(hit ? (s ? 0x16a34a : 0xf59e0b) : 0x000000); M.emissiveIntensity = hit ? (s ? 0.045 : 0.1) * (!o.flat ? 1 : M.userData.l.look === 'label' ? 0.2 : Math.min(1, 0.22 + M.color.r + M.color.g)) : 0; // dark plastic would turn all green
           const b = M.userData.l.look === 'glass' ? 0.2 : 1, q = g || b < 1; if (M.transparent !== !!q) { M.transparent = !!q; M.depthWrite = !q; M.needsUpdate = true; } M.opacity = g ? (s ? 0.13 : 0.1) * b : b;
         });
-        meshes.forEach(m => { m.castShadow = !(S.ex && !S.solo) && !(gh && !on.includes(m.userData.k)) && m.material.opacity > 0.5; }); floor.visible = !S.solo && !S.ex; floor.children[1].visible = !gh; dirty = true;
+        meshes.forEach(m => { m.castShadow = !(S.ex && !S.solo) && !(gh && !on.includes(m.userData.k)) && m.material.opacity > 0.5; }); floor.visible = !S.solo && !S.ex; floor.children[1].visible = !gh; if (SEA) SEA.show(S.sea && !S.cut && !S.ex && !S.solo); dirty = true;
         L.forEach(l => { l.on = s ? !!(s.leads && s.leads.includes(l.id)) : (l.id === 'air' || !!l.run) && S.run && !S.ex && !S.solo; l.g.visible = !!(l.on && (!l.when || l.when(ST))); });
       };
       v.apply = () => { vis(); skin(); old = 2; kick(); };
@@ -514,7 +677,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
       const labAt = (x, y) => { let k = null, b = 1e9; if (!lbs.hidden) LT.forEach(q => { const p = q.num ? 7 : 3, e = Math.hypot(x - q.x, y - q.y); if (q.on && !q.el.hidden && Math.abs(x - q.x) < q.w / 2 + p && Math.abs(y - q.y) < q.h / 2 + p && e < b) { b = e; k = q.k; } }); return k; };
       // slow device: first fewer pixels and a still shadow, then a plain light without shadow and surface relief
       let level = 0, n = 0, sum = 0;
-      const ease = l => { level = l; R.setPixelRatio(l > 1 ? 1 : Math.min(window.devicePixelRatio || 1, 1.25)); if (l > 1) { sun.castShadow = false; soft.forEach(q => sc.remove(q)); sc.environmentIntensity = 0.6; Object.values(K.mats).forEach(m => { m.bumpMap = null; if (m.defines) { delete m.defines.ETO_AGE; } m.needsUpdate = true; }); LK.all.forEach(t => { if (t.anisotropy > 1) { t.anisotropy = 1; t.needsUpdate = true; } }); } v.size(); };
+      const ease = l => { level = l; R.setPixelRatio(l > 1 ? 1 : Math.min(window.devicePixelRatio || 1, 1.25)); if (l > 1) { sun.castShadow = false; soft.forEach(q => sc.remove(q)); sc.environmentIntensity = 0.6; Object.values(K.mats).forEach(m => { m.bumpMap = null; if (m.defines) { delete m.defines.ETO_AGE; delete m.defines.ETO_SHIP; } m.needsUpdate = true; }); LK.all.forEach(t => { if (t.anisotropy > 1) { t.anisotropy = 1; t.needsUpdate = true; } }); } v.size(); };
       const pace = t => { if (!t || level > 1 || window.ETO_3DQ === 'high') { n = sum = 0; return; } n++; sum += t; if (n < 12 && (n < 4 || sum < 1)) return; /* very slow: do not wait for 12 pictures */ const a = sum / n; n = sum = 0; if (a > 0.045) ease(a > 0.09 ? 2 : level + 1); };
       const frame = now => {
         raf = 0; if (dead) return; if (!st.isConnected) { api.dispose(); if (cur === api) cur = null; return; }
@@ -528,7 +691,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
         if (vel.tx || vel.ty || vel.x || vel.y) { const f = 1 - Math.exp(-real * 12); vel.x += (vel.tx - vel.x) * f; vel.y += (vel.ty - vel.y) * f; if (!vel.tx && !vel.ty && Math.hypot(vel.x, vel.y) < 0.02) vel.x = vel.y = 0; else if (S.mode === 'mv') pan(vel.x * real * 0.5, vel.y * real * 0.5); else orbit(vel.x * real * 1.3, vel.y * real * 1.1); more = true; }
         if (C.update()) more = true;
         if (dirty || (S.run && level < 1)) { R.shadowMap.needsUpdate = true; dirty = false; }
-        R.render(sc, cam); label(); ruler(); pace(more ? real : 0); if (labels(real, more)) more = true;
+        if (SEA) { SEA.fit(more); SEA.draw(level, S.run ? dt : 0); } else R.render(sc, cam); label(); ruler(); pace(more ? real : 0); if (labels(real, more)) more = true;
         if (more && seen && st.clientWidth) kick();
       };
       // scale bar: a round length (1, 2, 5, 10 …) in real size at the middle of the view; it changes with every zoom
@@ -554,15 +717,15 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
       cv.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!dead) { const f = fail; api.dispose(); f('The 3D view was stopped by the device. Reopen this section to start it again.'); } });
       const ro = new ResizeObserver(() => v.size()); ro.observe(st);
       const io = new IntersectionObserver(x => { seen = x[x.length - 1].isIntersecting; if (seen) { last = performance.now(); kick(); } }); io.observe(st);
-      v.dispose = () => { ro.disconnect(); io.disconnect(); if (raf) cancelAnimationFrame(raf); C.dispose(); meshes.forEach(m => m.geometry.dispose()); Object.values(K.mats).forEach(m => m.dispose()); LK.all.forEach(t => t.dispose()); floor.children.forEach(m => { m.geometry.dispose(); m.material.dispose(); }); if (sun.shadow.map) sun.shadow.map.dispose(); L.forEach(l => l.g.children.forEach(m => m.geometry.dispose())); env.dispose(); if (idT) idT.dispose(); Object.values(idM).forEach(m => m.dispose()); LT.forEach(q => q.el.remove()); lbs.hidden = true; R.dispose(); cv.remove(); if (R.forceContextLoss) R.forceContextLoss(); };
+      v.dispose = () => { ro.disconnect(); io.disconnect(); if (raf) cancelAnimationFrame(raf); C.dispose(); meshes.forEach(m => m.geometry.dispose()); Object.values(K.mats).forEach(m => m.dispose()); LK.all.forEach(t => t.dispose()); floor.children.forEach(m => { m.geometry.dispose(); m.material.dispose(); }); if (sun.shadow.map) sun.shadow.map.dispose(); L.forEach(l => l.g.children.forEach(m => m.geometry.dispose())); env.dispose(); if (SEA) SEA.dispose(); if (idT) idT.dispose(); Object.values(idM).forEach(m => m.dispose()); LT.forEach(q => q.el.remove()); lbs.hidden = true; R.dispose(); cv.remove(); if (R.forceContextLoss) R.forceContextLoss(); };
       v.seen = () => { const b = visBox(null, exE), q = { keys: [...new Set(K.groups.filter(G => G.o.visible).map(G => G.k))], x: 0, y: 0, w: 0, h: 0, a: Math.atan2(cam.position.x - C.target.x, cam.position.z - C.target.z) }; let x0 = 9, x1 = -9, y0 = 9, y1 = -9; cam.updateMatrixWorld();
         for (let i = 0; i < 8; i++) { tmp.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).project(cam); x0 = Math.min(x0, tmp.x); x1 = Math.max(x1, tmp.x); y0 = Math.min(y0, tmp.y); y1 = Math.max(y1, tmp.y); }
         q.x = (x0 + x1) / 2; q.y = (y0 + y1) / 2; q.w = (x1 - x0) / 2; q.h = (y1 - y0) / 2; return q; };
       v.std = () => ({ looks: [...new Set(Object.values(K.mats).map(m => m.userData.l.look).filter(Boolean))], plain: Object.values(K.mats).filter(m => !m.userData.l.look).length, shadow: R.shadowMap.enabled && meshes.every(m => m.receiveShadow) }); // for tools/qa3d.js
       v.labels = () => lbs.hidden ? [] : LT.filter(q => q.on).map(q => ({ k: q.k, num: q.num, x: q.x, y: q.y, w: q.w, h: q.h, ax: q.ax, ay: q.ay, at: q.hit })); // for tools/qa3d.js
       v.stats = () => ({ tris: R.info.render.triangles, calls: R.info.render.calls, level, programs: R.info.programs.length });
-      v.snap = (w, h, type, q, eye) => { R.setPixelRatio(1); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); exE = exT = S.ex ? 1 : 0; place(); while (todo.length) dig(); v.home(true); v.zoom(1.12); if (eye) { C.target.set(...eye.to); cam.position.set(...eye.from); } C.update(); R.shadowMap.needsUpdate = true; R.render(sc, cam); const u = cv.toDataURL(type, q); R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); v.size(); return u; };
-      v.touch(); v.size(); vis(); skin(); place(); v.home(true); R.shadowMap.needsUpdate = true; R.render(sc, cam);
+      v.snap = (w, h, type, q, eye) => { R.setPixelRatio(1); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); exE = exT = S.ex ? 1 : 0; place(); while (todo.length) dig(); v.home(true); v.zoom(1.12); if (eye) { C.target.set(...eye.to); cam.position.set(...eye.from); } C.update(); R.shadowMap.needsUpdate = true; if (SEA) { SEA.fit(); SEA.draw(0, 0); } else R.render(sc, cam); const u = cv.toDataURL(type, q); R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); v.size(); return u; };
+      v.touch(); v.size(); vis(); skin(); place(); v.home(true); R.shadowMap.needsUpdate = true; if (SEA) { SEA.fit(); SEA.draw(level, 0); } else R.render(sc, cam);
       const later = () => { if (dead || level > 1) return; if (dig()) setTimeout(later, 0); else kick(); }; setTimeout(later, 60);
       return v;
     }
