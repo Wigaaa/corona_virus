@@ -47,6 +47,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Limit switch and proximity switch | Omron WLCA2-N, E2E-X5F1 | `limitprox3d.html` |
 | Relay and timer | Omron MY4IN-GS-R, Siemens 3RP2505 | `relay3d.html` |
 | Level switches (float, vibrating fork) | Mobrey M-Switch, Mini-Squing | `levelsw3d.html` |
+| Pressure switch | Danfoss KP 36 | `pressuresw3d.html` |
 
 ## In work
 
@@ -63,7 +64,6 @@ Chosen by the owner on 24 December 2026.
 | T3 | Bow (tunnel) thruster, Wärtsilä WTT, [outside drawing and sizes](https://www.wartsila.com/marine/products/propulsors-and-gears/thrusters/wartsila-transverse-thrusters) (opened) | Tunnel Thrusters |
 | T4 | Sealed lead-acid (VRLA) battery, Panasonic, [overview](https://hallaweb.jlab.org/tech/Detectors/public_html/manuals/data_sheets-manuals/O-R/P/panasonic/Panasonic_VRLA_Overview.pdf) (opened: cut-open drawing and valve) | Battery & UPS Systems |
 | T5 | Lithium battery rack, Corvus Orca, [data sheet](https://old.corvusenergy.com/wp-content/uploads/2019/04/datasheets_Corvus-Energy_Orca-ESS_2025.02.23.pdf) (opened: picture and sizes; inside must be estimated) | Lithium-ion Battery Systems |
-| T6 | Pressure switch, Danfoss KP / KPI, [data sheet](https://assets.danfoss.com/documents/201057/AI000086439001en-001001.pdf) (opened: inside sketches) | Pumps, Air Compressors, Control Components |
 | T7 | Hydraulic proportional valve, Rexroth 4WRA / 4WRAE, [data sheet RE 29128](https://www.ahlsell.fi/external-assets/Documents/48/40/AssetDocument81264840.pdf) (opened: section and sizes) | Deck Machinery, Cranes, CPP |
 
 ## A. Best choice: very useful, and maker documents found

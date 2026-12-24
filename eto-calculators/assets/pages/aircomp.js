@@ -134,6 +134,7 @@ return ETO.fig({ id: 'alt', title: 'Lead / lag control of the starting air compr
         'See ' + A('motor.html', 'Motors') + ' for current, starting and protection calculations.']) + NOTE
     ],
     ['control', '🎛️', 'Control & safeties', () =>
+      `<p>🧊 See the pressure switch cut open: ${A('pressuresw3d.html', 'Pressure Switch 3D Model')}.</p>` +
       H('Start / stop control') + L([
         '<b>Pressure switches</b> (or a pressure transmitter to a controller / PLC) start the compressor at a low set point and stop it at a high set point (typical starting air: start about 25 bar, stop about 30 bar; settings per vessel).',
         '<b>Lead / lag</b>: the lead compressor starts first; the lag (standby) compressor starts at a lower pressure if the lead cannot keep up. Lead and lag are swapped periodically (manually or automatically) to equalise running hours.',
