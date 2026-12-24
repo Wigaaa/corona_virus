@@ -110,7 +110,7 @@
     ['drives', '🎛️', 'Drive types – SCR and VFD', () =>
       FIG3() +
       L([
-        'Older drilling units use SCR systems: thyristor bridges turn AC from the generators into variable DC for DC motors on the drawworks, rotary table, top drive and mud pumps (from search results).',
+        'Older drilling units use SCR systems: thyristor bridges turn AC from the generators into variable DC for DC motors on the drawworks, rotary table, top drive and mud pumps (from search results). See such a motor open: ' + A('dcmotor3d.html', 'DC Motor 3D Model') + '.',
         'Newer units use AC variable-frequency drives with induction motors, each drilling machine with its own drives (from search results).',
         'Both kinds can brake electrically; the energy goes to braking resistors or, with a suitable front end, back to the supply.',
         'Thyristors and rectifiers: ' + A('elecbasics.html', 'Electronics Basics') + '. Harmonics from large drives: ' + A('harmonics.html', 'Harmonics &amp; THD') + '.']) + NOTE

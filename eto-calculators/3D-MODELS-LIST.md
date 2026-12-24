@@ -70,6 +70,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Bulk carrier (whole vessel) | Krania, 57,400 t, 5 holds, 4 cranes with grabs | `bulk3d.html` |
 | LNG carrier (whole vessel) | Al Hamra, Moss type, 4 round tanks | `lng3d.html` |
 | Oil tanker (whole vessel) | STX Aframax, 250 m, drawing of the Suvretta | `tanker3d.html` |
+| DC motor with commutator, brushes and fan | ABB DMI 225N; sizes from the drawing, some insides estimated | `dcmotor3d.html` |
 
 ## In work
 
@@ -129,6 +130,23 @@ After counting which equipment the guides talk about most, and searching for mak
 | 44 | ICCP anode, reference electrode, shaft earthing | Cathodic Protection | not chosen yet | Only copies on Scribd found; an official document is needed |
 
 Not searched yet: 45 fuses and fuse switch, 46 RCD, 47 Pt100 and thermocouple in a pocket, 48 AVR and rotating diodes, 49 push buttons and emergency stop, 50 Ex junction box and Ex light, 51 oil mist detector, 52 EPIRB with release unit.
+
+## New ideas, third search (24 December 2026)
+
+| No. | 3D model | Real machine or drawing |
+|---|---|---|
+| 65 | Ram type steering gear | Kawasaki, [maintenance manual](https://global.kawasaki.com/en/industrial_equipment/hydraulic/support/pdf/Steering-Gear-Maintenance-Manual_1st-e.pdf) (opened) – chosen |
+| 66 | Oily water separator (15 ppm) | [Patent US 4802978](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4802978) (opened) – chosen |
+| 67 | Eddy current brake | [Patent US 4398111](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4398111) (Baylor, opened) |
+| 68 | Thermostatic expansion valve | Danfoss TE (opened) |
+| 69 | HV vacuum contactor | ABB V-Contact (opened) |
+| 70 | Rotor sail | Patent US 8776705 (opened) |
+| 71 | Electronic fuel injector | Patent US 5947382 (opened) |
+| 72 | Wind sensor | Young 05106 (search only) |
+| 73 | Viscosity sensor | VAF ViscoSense (search only) |
+| 74 | VSAT antenna | Intellian v100 (search only) |
+| 75 | Automatic changeover switch | ASCO (search only) |
+| 76 | Bladder accumulator | HYDAC (search only) |
 
 ## Advice
 
