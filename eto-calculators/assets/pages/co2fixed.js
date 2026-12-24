@@ -76,6 +76,7 @@
 
   const S = [
     ['overview', '🧯', 'Overview', () =>
+      '<p>🧊 See the whole system in 3D, with a release step by step: ' + A('co23d.html', 'CO₂ Fire-Fighting System 3D Model') + '.</p>' +
       '<p>A fixed CO₂ system floods a closed space with carbon dioxide to put out a fire. It is very effective – and deadly: the concentration needed to put out a fire is higher than the concentration that kills people. The MAIB quotes a UK HSE report of <b>72 deaths and 145 injuries</b> from unintended CO₂ releases between 1975 and 2000, mainly in the marine industry.</p>' +
       TB(['Where', 'Typical protection'], [
         ['Machinery spaces of category A', 'Total flooding of the whole space'],

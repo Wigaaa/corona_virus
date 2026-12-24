@@ -73,6 +73,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | DC motor with commutator, brushes and fan | ABB DMI 225N; sizes from the drawing, some insides estimated | `dcmotor3d.html` |
 | Oily water separator (15 ppm) | Plate separator after US patent 4,802,978, alarm Deckma OMD-24; tank size and valves estimated | `ows3d.html` |
 | Ram type steering gear | Kawasaki RV21-063 (1 ram, 2 cylinders, 2 pump units) after the catalogue and maintenance manual | `steergear3d.html` |
+| CO₂ fire-fighting system | Autronica (Heien-Larssen) high pressure system, manual 70152-G4; cylinder valve after MAIB report 16/2018 | `co23d.html` |
 
 ## In work
 

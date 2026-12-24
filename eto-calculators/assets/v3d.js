@@ -609,13 +609,13 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
       v.kick = () => kick(); v.apart = () => exE;
       const vis = () => meshes.forEach(m => { const q = m.userData.mode, own = alone() && S.cut; m.visible = q === 'a' || (q === 'x' ? !own : q === 'y' ? own : (q === 'c') === S.cut); }) || K.groups.forEach(G => { G.o.visible = S.solo === G.k || (!alone() && !S.hid.has(G.k)); });
       const skin = () => {
-        const s = S.step >= 0 ? o.path[S.step] : null, on = s ? s.on : S.wh ? [S.solo] : [], gh = s || S.wh;
+        const s = S.step >= 0 ? o.path[S.step] : null, on = s ? s.on : S.wh ? [S.solo] : [], gh = s || S.wh, base = o.base || [];
         Object.values(K.mats).forEach(M => {
-          const k = M.userData.k, hit = on.includes(k), g = gh && !hit;
+          const k = M.userData.k, hit = on.includes(k), g = gh && !hit && !(s && base.includes(k)); // o.base: parts like deck and bulkhead that stay solid in the steps
           M.emissive.set(hit ? (s ? 0x16a34a : 0xf59e0b) : 0x000000); M.emissiveIntensity = hit ? (s ? 0.045 : 0.1) * (!o.flat ? 1 : M.userData.l.look === 'label' ? 0.2 : Math.min(1, 0.22 + M.color.r + M.color.g)) : 0; // dark plastic would turn all green
           const b = M.userData.l.look === 'glass' ? 0.2 : 1, q = g || b < 1; if (M.transparent !== !!q) { M.transparent = !!q; M.depthWrite = !q; M.needsUpdate = true; } M.opacity = g ? (s ? 0.13 : 0.1) * b : b;
         });
-        meshes.forEach(m => { m.castShadow = !(S.ex && !S.solo) && !(gh && !on.includes(m.userData.k)) && m.material.opacity > 0.5; }); floor.visible = !S.solo && !S.ex; floor.children[1].visible = !gh; if (SEA) SEA.show(S.sea && !S.cut && !S.ex && !S.solo); dirty = true;
+        meshes.forEach(m => { m.castShadow = !(S.ex && !S.solo) && !(gh && !on.includes(m.userData.k) && !(s && base.includes(m.userData.k))) && m.material.opacity > 0.5; }); floor.visible = !S.solo && !S.ex; floor.children[1].visible = !gh; if (SEA) SEA.show(S.sea && !S.cut && !S.ex && !S.solo); dirty = true;
         L.forEach(l => { l.on = s ? !!(s.leads && s.leads.includes(l.id)) : (l.id === 'air' || !!l.run) && S.run && !S.ex && !S.solo; l.g.visible = !!(l.on && (!l.when || l.when(ST))); });
       };
       v.apply = () => { vis(); skin(); old = 2; kick(); };
