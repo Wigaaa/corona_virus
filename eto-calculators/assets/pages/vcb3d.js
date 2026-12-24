@@ -300,7 +300,7 @@
 
   ETO.page({
     title: 'HV Vacuum Breaker 3D Model', icon: '🧊', accent: '#9f1239',
-    subtitle: 'High-voltage circuit breaker after one real type, the ABB VD4 for 12 kV. Turn it, open it and take it apart. See the contacts in the vacuum, the spring drive, racking and the shutters.',
+    subtitle: 'High-voltage circuit breaker after one real type, the ABB VD4 for 12 kV. Turn it, open it and disassemble it. See the contacts in the vacuum, the spring drive, racking and the shutters.',
     refs: ['ABB VD4 instructions 647654/011', 'ABB VD4 catalogue TK 520'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

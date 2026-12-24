@@ -413,7 +413,7 @@
 
   ETO.page({
     title: 'Refrigeration Compressor 3D Model', icon: '🧊', accent: '#0e7490',
-    subtitle: 'Built after one real machine, the Carlyle 06E semi-hermetic compressor with six cylinders. Turn it, cut it open and take it apart. Follow the cold gas, the hot gas, the oil and the current, and see what stops it.',
+    subtitle: 'Built after one real machine, the Carlyle 06E semi-hermetic compressor with six cylinders. Turn it, cut it open and disassemble it. Follow the cold gas, the hot gas, the oil and the current, and see what stops it.',
     refs: ['Carlyle service guide 020-611 (06D, 06E, 06CC)', 'Carrier 06E/07E installation, start-up and service, form 06/07E-2SI', 'Carlyle installation instructions 574-067'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

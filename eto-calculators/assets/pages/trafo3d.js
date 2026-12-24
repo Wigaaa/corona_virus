@@ -344,7 +344,7 @@
 
   ETO.page({
     title: 'Transformer 3D Model', icon: '🧊', accent: '#b45309',
-    subtitle: 'Built after one real cast-resin transformer, the Siemens GEAFOL with 1,250 kVA. Turn it, cut it open and take it apart. Follow the field, the currents and the cooling air, move the tapping, and see what the temperature controller does.',
+    subtitle: 'Built after one real cast-resin transformer, the Siemens GEAFOL with 1,250 kVA. Turn it, cut it open and disassemble it. Follow the field, the currents and the cooling air, move the tapping, and see what the temperature controller does.',
     refs: ['Siemens cast-resin transformer catalogue 2019-10', 'Siemens operating manual', 'GEAFOL Neo / CARECO brochure'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

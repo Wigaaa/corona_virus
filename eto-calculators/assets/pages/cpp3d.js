@@ -285,7 +285,7 @@
 
   ETO.page({
     title: 'CPP 3D Model', icon: '🧊', accent: '#0f766e',
-    subtitle: 'Controllable pitch propeller after one real machine, the MAN Alpha VBS Mk 5. Turn it, cut it open and take it apart. Follow the oil from the engine room to the blades, and the pitch signal back.',
+    subtitle: 'Controllable pitch propeller after one real machine, the MAN Alpha VBS Mk 5. Turn it, cut it open and disassemble it. Follow the oil from the engine room to the blades, and the pitch signal back.',
     refs: ['MAN Alpha CP Propellers VBS Mk 5', 'Everllence D305G1-01', 'TMK-2024W45'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

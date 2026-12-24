@@ -272,7 +272,7 @@
 
   ETO.page({
     title: 'Solenoid Valve 3D Model', icon: '🧊', accent: '#0e7490',
-    subtitle: 'Solenoid valve with pilot after one real valve, the Danfoss EV220B 6 with coil BB. Turn it, cut it open and take it apart. See how a small magnet and the pressure of the water open and close it.',
+    subtitle: 'Solenoid valve with pilot after one real valve, the Danfoss EV220B 6 with coil BB. Turn it, cut it open and disassemble it. See how a small magnet and the pressure of the water open and close it.',
     refs: ['Danfoss EV220B 6–22', 'Danfoss coils BB', 'EN 175301-803-A'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

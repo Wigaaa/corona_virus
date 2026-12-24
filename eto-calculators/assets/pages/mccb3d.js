@@ -306,7 +306,7 @@
 
   ETO.page({
     title: 'MCCB 3D Model', icon: '🧊', accent: '#0f766e',
-    subtitle: 'Moulded-case circuit breaker after one real type, the Siemens VL250. Turn it, open it and take it apart. See the contacts, the arc plates, the spring mechanism, the bimetal and the magnet.',
+    subtitle: 'Moulded-case circuit breaker after one real type, the Siemens VL250. Turn it, open it and disassemble it. See the contacts, the arc plates, the spring mechanism, the bimetal and the magnet.',
     refs: ['Siemens 3VL system manual', 'Siemens 3VA manual', 'US patents 6,087,914, 6,225,881 and 5,608,367'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

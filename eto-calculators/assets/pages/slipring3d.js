@@ -274,7 +274,7 @@
 
   ETO.page({
     title: 'Slip Rings & Brushes 3D Model', icon: '🧊', accent: '#0f766e',
-    subtitle: 'Slip ring unit of a large wound-rotor motor, after a real WEG type with brush lifting. Turn it, open it and take it apart. See rings, carbon brushes, holders, springs, the lifting ring and the short-circuit bush.',
+    subtitle: 'Slip ring unit of a large wound-rotor motor, after a real WEG type with brush lifting. Turn it, open it and disassemble it. See rings, carbon brushes, holders, springs, the lifting ring and the short-circuit bush.',
     refs: ['WEG manual 11171307', 'WEG manual 14583796', 'WEG brochure 50112061'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

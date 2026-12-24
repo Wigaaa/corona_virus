@@ -458,7 +458,7 @@
 
   ETO.page({
     title: 'Azimuth Thruster 3D Model', icon: '🧊', accent: '#0f766e',
-    subtitle: 'Built after one real machine, the podded electric thruster ABB Azipod CO1250. Turn it, cut it open, take it apart and run it.',
+    subtitle: 'Built after one real machine, the podded electric thruster ABB Azipod CO1250. Turn it, cut it open, disassemble it and run it.',
     refs: ['ABB Azipod CO product introduction', 'ABB slides Azipod C'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

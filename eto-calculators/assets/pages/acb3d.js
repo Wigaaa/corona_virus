@@ -351,7 +351,7 @@
 
   ETO.page({
     title: 'Air Circuit Breaker 3D Model', icon: '🧊', accent: '#b45309',
-    subtitle: 'Built after one real breaker, the Siemens 3WL1 for 1600 A. Turn it, cut it open, take it apart and run it. See how it charges, closes, trips and racks out, and tap any part to see what fails and what to check.',
+    subtitle: 'Built after one real breaker, the Siemens 3WL1 for 1600 A. Turn it, cut it open, disassemble it and run it. See how it charges, closes, trips and racks out, and tap any part to see what fails and what to check.',
     refs: ['Siemens 3WL instructions', 'Dimension drawing'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

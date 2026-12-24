@@ -528,7 +528,7 @@
 
   ETO.page({
     title: 'Fuel Oil Purifier 3D Model', icon: '🧊', accent: '#15803d',
-    subtitle: 'Built after one real machine, the Alfa Laval MAB 103B-24, a purifier with a solid bowl that is cleaned by hand. Turn it, cut it open, take it apart and run it. See how it starts, makes its water seal, separates and stops, and tap any part to see what fails and what to check.',
+    subtitle: 'Built after one real machine, the Alfa Laval MAB 103B-24, a purifier with a solid bowl that is cleaned by hand. Turn it, cut it open, disassemble it and run it. See how it starts, makes its water seal, separates and stops, and tap any part to see what fails and what to check.',
     refs: ['Alfa Laval MAB 103B-24 manual', 'Size drawing'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

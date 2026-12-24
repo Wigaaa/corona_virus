@@ -379,7 +379,7 @@
 
   ETO.page({
     title: 'Variable Frequency Drive 3D Model', icon: '🧊', accent: '#4f46e5',
-    subtitle: 'Built after one real drive, the Danfoss VLT FC 302 for 90 to 132 kW. Turn it, open it, take it apart and follow the current from the mains to the motor. Tap any part to see what fails and what to check.',
+    subtitle: 'Built after one real drive, the Danfoss VLT FC 302 for 90 to 132 kW. Turn it, open it, disassemble it and follow the current from the mains to the motor. Tap any part to see what fails and what to check.',
     refs: ['Danfoss FC 302 Operating Guide', 'Danfoss exploded view of size D3h'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

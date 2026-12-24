@@ -334,7 +334,7 @@
 
   ETO.page({
     title: 'Centrifugal Pump 3D Model', icon: '🧊', accent: '#0891b2',
-    subtitle: 'Built after one real pump, the vertical in-line DESMI NSL125-265 Compact Spacer. Turn it, cut it open, take it apart and run it. See how the water goes through it, and tap any part to see what fails and what to check.',
+    subtitle: 'Built after one real pump, the vertical in-line DESMI NSL125-265 Compact Spacer. Turn it, cut it open, disassemble it and run it. See how the water goes through it, and tap any part to see what fails and what to check.',
     refs: ['DESMI NSL manuals'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

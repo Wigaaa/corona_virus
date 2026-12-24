@@ -482,7 +482,7 @@
 
   ETO.page({
     title: 'Valve Actuator 3D Model', icon: '🧊', accent: '#0369a1',
-    subtitle: 'Built after one real motor-operated valve actuator, the AUMA SA 14.2 with AM 02.1 controls. Turn it, cut it open, take it apart and run it. See worm gear, stem nut, limit and torque switches, contactors and boards, and tap any part to see what fails and what to check.',
+    subtitle: 'Built after one real motor-operated valve actuator, the AUMA SA 14.2 with AM 02.1 controls. Turn it, cut it open, disassemble it and run it. See worm gear, stem nut, limit and torque switches, contactors and boards, and tap any part to see what fails and what to check.',
     refs: ['AUMA operation instructions SA with AM 01.1/02.1', 'AUMA dimensions and spare parts list'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

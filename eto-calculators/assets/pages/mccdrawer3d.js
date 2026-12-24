@@ -288,7 +288,7 @@
 
   ETO.page({
     title: 'MCC Drawer 3D Model', icon: '🧊', accent: '#475569',
-    subtitle: 'Motor starter drawer after one real system, the ABB MNS module 8E. Turn it, open it and take it apart. Turn the handle, pull it out to the isolated position and see why the bars behind it stay live.',
+    subtitle: 'Motor starter drawer after one real system, the ABB MNS module 8E. Turn it, open it and disassemble it. Turn the handle, pull it out to the isolated position and see why the bars behind it stay live.',
     refs: ['ABB MNS R service manual 1TTS900001M0903', 'ABB LV Switchgear MNS'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

@@ -365,7 +365,7 @@
 
   ETO.page({
     title: 'Hydraulic Piston Pump 3D Model', icon: '🧊', accent: '#b45309',
-    subtitle: 'Built after one real pump, the Rexroth A10VG 45 with electric proportional control. Turn it, cut it open and take it apart. Give current to the solenoids and follow the oil, and see how a few hundred milliamps set the flow and its direction.',
+    subtitle: 'Built after one real pump, the Rexroth A10VG 45 with electric proportional control. Turn it, cut it open and disassemble it. Give current to the solenoids and follow the oil, and see how a few hundred milliamps set the flow and its direction.',
     refs: ['Bosch Rexroth A10VG data sheet RD 92750 / 2020-03', 'Rexroth A10VG repair manual RDE 92750-21-R', 'Rexroth A10VG repair instructions RDE 92750-01-R'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

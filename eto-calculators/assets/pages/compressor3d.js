@@ -536,7 +536,7 @@
 
   ETO.page({
     title: 'Starting Air Compressor 3D Model', icon: '🧊', accent: '#be123c',
-    subtitle: 'Built after one real compressor, the Sauer WP 33 L with two stages and air cooling. Turn it, cut it open, take it apart and run it. See how the air goes through it, and tap any part to see what fails and what to check.',
+    subtitle: 'Built after one real compressor, the Sauer WP 33 L with two stages and air cooling. Turn it, cut it open, disassemble it and run it. See how the air goes through it, and tap any part to see what fails and what to check.',
     refs: ['Sauer WP 33 L manual', 'Sauer data sheet'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

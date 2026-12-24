@@ -278,7 +278,7 @@
 
   ETO.page({
     title: 'Pressure Transmitter 3D Model', icon: '🧊', accent: '#0369a1',
-    subtitle: 'Pressure transmitter after one real type, the Siemens SITRANS P DS III. Turn it, open it and take it apart. See the diaphragm, the oil, the silicon chip, the electronics and the two-wire loop.',
+    subtitle: 'Pressure transmitter after one real type, the Siemens SITRANS P DS III. Turn it, open it and disassemble it. See the diaphragm, the oil, the silicon chip, the electronics and the two-wire loop.',
     refs: ['Siemens operating instructions A5E00047092', 'Siemens service manual A5E34219855'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

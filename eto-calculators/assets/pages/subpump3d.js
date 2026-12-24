@@ -327,7 +327,7 @@
 
   ETO.page({
     title: 'Submersible Pump 3D Model', icon: '🧊', accent: '#0369a1',
-    subtitle: 'Built after one real machine, the KSB UPA S 250 with the water-filled UMA 150 motor. Raw water pumps on jack-ups are of the same kind. Turn it, cut it open and take it apart. Follow the water, the current, the heat and the push on the shaft.',
+    subtitle: 'Built after one real machine, the KSB UPA S 250 with the water-filled UMA 150 motor. Raw water pumps on jack-ups are of the same kind. Turn it, cut it open and disassemble it. Follow the water, the current, the heat and the push on the shaft.',
     refs: ['KSB UPA / UPA S operating manual 3400.86/17-EN'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

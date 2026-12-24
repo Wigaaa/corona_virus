@@ -21,22 +21,26 @@
     return libP;
   }
 
+  // ---- the controls stand in the picture: dock (bottom), view and reset (top left), names and full screen (top right), zoom and arrow pad (right) ----
+  const IC = { cut: 'M6 8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6 20.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM8.1 7.4L20 17M8.1 16.6L20 7', apart: 'M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h6v6h-6z', whole: 'M6 6h12v12H6zM12 6v12M6 12h12', run: 'M7 4.5v15l12-7.5z', halt: 'M6.5 6.5h11v11h-11z', wait: 'M8 5v14M16 5v14', st: 'M3 20h5v-5h5v-5h5V5h3', sea: 'M3 8c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 15.5c2-2 4-2 6 0s4 2 6 0 4-2 6 0',
+    wh: 'M12 21s6.5-6 6.5-11a6.5 6.5 0 0 0-13 0c0 5 6.5 11 6.5 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z', hide: 'M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6zM4 20L20 4', show: 'M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6zM12 13.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z', dt: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 7.8v.1', prev: 'M15 5l-7 7 7 7', next: 'M9 5l7 7-7 7', reset: 'M4.5 12a7.5 7.5 0 1 0 2.4-5.5M6.5 2.5v4.3h4.3',
+    mv: 'M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3', tn: 'M19.5 12a7.5 7.5 0 1 1-2.4-5.5M17.5 2.5v4.3h-4.3', lab: 'M3.5 11.5v-7h7l10 10-7 7zM8 8.9v.2', fv: 'M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5', fx: 'M6 6l12 12M18 6L6 18', fc: 'M5 7h14M5 12h14M5 17h14' };
+  const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[d] || d}"/></svg>`;
   function model(o) {
-    REG[o.id] = o;
-    const tb = (a, i, t, on) => `<button type="button" class="v3-b${on ? ' on' : ''}" data-a="${a}" aria-pressed="${!!on}"><span aria-hidden="true">${i}</span> ${t}</button>`;
-    const ar = (m, n, d) => `<button type="button" class="v3-a ${n}" data-m="${m}" aria-label="Arrow ${n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></button>`;
-    const md = (a, t, d, on) => `<button type="button" data-a="${a}" class="${on ? 'on' : ''}" aria-pressed="${!!on}" title="Arrows ${t.toLowerCase()} the model"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg><span>${t}</span></button>`;
+    REG[o.id] = o; const sea = o.ship && o.ship.sea !== false;
+    const db = (a, i, t, c = '', l = '') => `<button type="button" class="v3-d ${c}" data-a="${a}"${l ? ` aria-label="${l}" title="${l}"` : ''}>${svg(i)}<span>${t}</span></button>`; // one button of the dock
+    const ar = (m, n, d) => `<button type="button" class="v3-a ${n}" data-m="${m}" aria-label="Arrow ${n}">${svg(d)}</button>`;
     return `<figure class="v3" data-v3="${o.id}"><figcaption><button type="button" class="v3-bk" data-a="back" aria-label="Back to the whole machine">◀ Back</button><b class="v3-ti">${esc(o.title)}</b><button type="button" class="v3-fs" data-a="fs" aria-label="Close full screen" title="Close full screen">✕</button><small>${esc(o.sub || '')}</small></figcaption>
-<div class="v3-w"><div class="v3-st" tabindex="0" role="img" aria-label="${esc(o.alt)}"><img class="v3-p${o.ship && o.ship.sea !== false ? ' sea' : ''}" src="${o.poster || ''}" alt=""><div class="v3-lbs" aria-hidden="true" hidden><svg><path class="a"/><path class="b"/><path class="c"/><path class="d"/></svg></div><div class="v3-tag" hidden></div><div class="v3-ms">Loading the 3D model…</div></div>
-<div class="v3-ov"><div class="v3-ar" role="group" aria-label="Arrows: hold to keep moving">${ar('0,1', 'up', 'M5 15l7-7 7 7')}${ar('-1,0', 'left', 'M15 5l-7 7 7 7')}${ar('0,-1', 'down', 'M5 9l7 7 7-7')}${ar('1,0', 'right', 'M9 5l7 7-7 7')}</div>
-<select class="v3-vw" aria-label="Choose a view"><option value="">View</option>${(o.views.quick || []).map((q, i) => `<option value="${i}">${esc(q[0])}</option>`).join('')}</select><button type="button" class="v3-lt" data-a="lab" aria-pressed="false" title="Names on the model: on or off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5v-7h7l10 10-7 7zM8 8.9v.2"/></svg>Labels</button><button type="button" class="v3-fv" data-a="fv" title="Only the 3D view, on the whole screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span>Full screen</span></button><button type="button" class="v3-fx" data-a="fx" title="Back to the page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Close</span></button><button type="button" class="v3-fc" data-a="fc" title="Show the buttons, the steps and the text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>Buttons &amp; steps</span></button><button type="button" class="v3-hd" data-a="show" hidden></button>
-<div class="v3-md" role="group" aria-label="What the arrows do">${md('mv', 'Move', 'M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3', 1)}${md('tn', 'Turn', 'M19.5 12a7.5 7.5 0 1 1-2.4-5.5M17.5 2.5v4.3h-4.3')}</div>
+<div class="v3-w"><div class="v3-st" tabindex="0" role="img" aria-label="${esc(o.alt)}"><img class="v3-p${sea ? ' sea' : ''}" src="${o.poster || ''}" alt=""><div class="v3-lbs" aria-hidden="true" hidden><svg><path class="a"/><path class="b"/><path class="c"/><path class="d"/></svg></div><div class="v3-tag" hidden></div><div class="v3-ms">Loading the 3D model…</div></div>
+<div class="v3-ov"><div class="v3-tl"><div class="v3-vc"><i class="v3-cb" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i><select class="v3-vw" aria-label="Choose a view" title="Look from another side"><option value="">View</option>${(o.views.quick || []).map((q, i) => `<option value="${i}">${esc(q[0])}</option>`).join('')}</select></div><button type="button" class="v3-rs" data-a="reset" aria-label="Reset" title="Back to the start">${svg('reset')}<span>Reset</span></button><button type="button" class="v3-hd" data-a="show" hidden></button></div>
+<div class="v3-tr"><button type="button" class="v3-lt" data-a="lab" aria-pressed="false" title="Names on the model: on or off">${svg('lab')}<span>Labels</span></button><button type="button" class="v3-fv" data-a="fv" aria-label="Full screen" title="Only the 3D view, on the whole screen">${svg('fv')}<span>Full screen</span></button><button type="button" class="v3-fc" data-a="fc" aria-label="Parts and text" title="Show the parts list and the text">${svg('fc')}<span>Parts &amp; text</span></button><button type="button" class="v3-fx" data-a="fx" title="Back to the page">${svg('fx')}<span>Close</span></button></div>
 ${o.mm ? `<div class="v3-sc" title="${esc(o.scale || 'Real size')}, true at the middle of the view" aria-hidden="true"><b></b><i></i></div>` : ''}
-<div class="v3-z"><button type="button" data-a="out" aria-label="Zoom out">−</button><button type="button" data-a="in" aria-label="Zoom in">＋</button></div></div></div>
+<div class="v3-nav"><div class="v3-pad" role="group" aria-label="Arrows: hold to keep moving">${ar('0,1', 'up', 'M5 15l7-7 7 7')}${ar('-1,0', 'left', 'M15 5l-7 7 7 7')}<button type="button" class="v3-md" data-a="md"></button>${ar('1,0', 'right', 'M9 5l7 7-7 7')}${ar('0,-1', 'down', 'M5 9l7 7 7-7')}</div><div class="v3-z"><button type="button" class="v3-pt" data-a="pad" aria-expanded="false" aria-label="Arrows" title="Arrows to move or turn the model">${svg('mv')}</button><button type="button" data-a="out" aria-label="Zoom out">−</button><button type="button" data-a="in" aria-label="Zoom in">＋</button></div></div>
+<div class="v3-low"><div class="v3-tx" tabindex="0" role="region" aria-label="About this part" hidden></div>
+<label class="v3-sl"><span>Together</span><input type="range" min="0" max="100" value="100" aria-label="How far the parts stand apart"><span>Apart</span></label>
+<div class="v3-sp" role="group" aria-label="${esc(o.pathTitle)}"><button type="button" data-a="pv" aria-label="Previous step">${svg('prev')}</button><div class="v3-sx"><b></b><p tabindex="0"></p><span class="v3-dt" aria-hidden="true">${o.path.map((s, i) => `<i data-i="${i}"></i>`).join('')}</span></div><button type="button" class="v3-pl" data-a="play"></button><button type="button" data-a="nx" aria-label="Next step">${svg('next')}</button><button type="button" class="v3-sq" data-a="sq" aria-label="Close the steps">${svg('fx')}</button></div>
+<div class="v3-dk" role="group" aria-label="Model controls">${db('pp', 'prev', 'Prev', 'so', 'Previous part')}${db('cut', 'cut', 'Cut open')}${db('ex', 'apart', 'Disassemble', 'al')}${db('run', 'run', 'Run', 'al')}${db('st', 'st', 'Steps', 'al', '')}${sea ? db('sea', 'sea', 'Sea', 'al') : ''}${db('wh', 'wh', 'Where', 'so', 'Show where it sits in the machine')}${db('hide', 'hide', 'Hide', 'so')}${db('dt', 'dt', 'Details', 'so')}${db('pn', 'next', 'Next', 'so', 'Next part')}</div></div></div></div>
 <p class="v3-h"></p>
-<div class="v3-bar${o.ship && o.ship.sea !== false ? ' sea' : ''}" role="group" aria-label="Model controls">${tb('cut', '✂️', 'Cut open', 1)}${tb('ex', '🧩', 'Take apart')}${tb('run', '▶', 'Run')}${o.ship && o.ship.sea !== false ? tb('sea', '🌊', 'Sea', 1) : ''}<button type="button" class="v3-b" data-a="hide"></button>${tb('reset', '↺', 'Reset')}</div>
-<div class="v3-sb" role="group" aria-label="Part controls"><button type="button" class="v3-b" data-a="pp" aria-label="Previous part">◀ Prev</button><button type="button" class="v3-b" data-a="dt">ℹ️ Details</button><button type="button" class="v3-b" data-a="wh" aria-label="Show where it sits in the machine">📍 Where</button><button type="button" class="v3-b" data-a="pn" aria-label="Next part">Next ▶</button></div>
-<div class="v3-pw"><b>${esc(o.pathTitle)}</b><div class="v3-sr"><button type="button" class="v3-b" data-a="pv" aria-label="Previous step">◀</button><button type="button" class="v3-b v3-pl" data-a="play">▶ Play</button><button type="button" class="v3-b" data-a="nx" aria-label="Next step">▶</button><span class="v3-dt" aria-hidden="true">${o.path.map((s, i) => `<i data-i="${i}"></i>`).join('')}</span></div></div>
 <div class="v3-in" aria-live="polite"></div>
 <div class="v3-ls"><b>Parts – tap one to open it on its own</b><div>${o.parts.map(([k, n], i) => `<button type="button" class="v3-c" data-k="${k}"><i>${i + 1}</i>${esc(n)}</button>`).join('')}</div></div></figure>`;
   }
@@ -263,8 +267,8 @@ float sHash(float x) { return fract(sin(x * 12.9898) * 43758.547); }
     // contact shadows: the depth of the picture is drawn first, then for every point it is checked how much of the sky its neighbours hide
     const VS = 'varying vec2 w; void main() { w = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
     const flatM = new T.ShaderMaterial({ side: T.DoubleSide, vertexShader: 'void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: 'void main() { gl_FragColor = vec4(1.0); }' });
-    const aoM = new T.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { d: { value: null }, P: U.sP, z: { value: new T.Vector2() }, r: { value: 0.05 } }, vertexShader: VS, fragmentShader: `varying vec2 w; uniform highp sampler2D d; uniform vec4 P; uniform vec2 z; uniform float r;
-float Z(vec2 q) { float a = texture2D(d, q).r; return a >= 1.0 ? -1e3 : P.x * P.y / ((P.y - P.x) * a - P.y); } vec3 V(vec2 q) { float a = Z(q); return vec3((q * 2.0 - 1.0) * P.zw * -a, a); }
+    const aoM = new T.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { d: { value: null }, P: U.sP, y: { value: 0 }, z: { value: new T.Vector2() }, r: { value: 0.05 } }, vertexShader: VS, fragmentShader: `varying vec2 w; uniform highp sampler2D d; uniform vec4 P; uniform vec2 z; uniform float r, y;
+float Z(vec2 q) { float a = texture2D(d, q).r; return a >= 1.0 ? -1e3 : P.x * P.y / ((P.y - P.x) * a - P.y); } vec3 V(vec2 q) { float a = Z(q); return vec3((q * 2.0 - 1.0 + vec2(0.0, y)) * P.zw * -a, a); }
 void main() { vec3 p = V(w); if (p.z < -900.0) { gl_FragColor = vec4(1.0); return; } vec2 e = 1.0 / z; vec3 a = V(w + vec2(e.x, 0.0)) - p, b = p - V(w - vec2(e.x, 0.0)), c = V(w + vec2(0.0, e.y)) - p, f = p - V(w - vec2(0.0, e.y)); vec3 n = normalize(cross(abs(a.z) < abs(b.z) ? a : b, abs(c.z) < abs(f.z) ? c : f));
 float px = r / (-p.z * P.w) * z.y * 0.5, s = 0.0; px = clamp(px, 4.0, 72.0); float R1 = px * 2.0 / z.y * -p.z * P.w; float g = fract(52.9829189 * fract(dot(floor(gl_FragCoord.xy), vec2(0.06711056, 0.00583715)))) * 6.2832;
 for (int i = 0; i < 16; i++) { float k = (float(i) + 0.5) / 16.0, h = g + float(i) * 2.39996; vec3 v = V(w + vec2(cos(h), sin(h)) * e * px * k * k) - p; float l = length(v); s += max(0.0, dot(n, v) / (l + 1e-5) - 0.08) * smoothstep(R1, R1 * 0.35, l); }
@@ -300,7 +304,7 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
         if (!D) { const mk = o => new T.WebGLRenderTarget(w, h, o); D = mk({ minFilter: T.NearestFilter, magFilter: T.NearestFilter, depthTexture: new T.DepthTexture(w, h, T.UnsignedIntType) }); A = mk({ depthBuffer: false }); B = mk({ depthBuffer: false }); } else if (D.width !== w || D.height !== h) [D, A, B].forEach(x => x.setSize(w, h));
         const hid = [], hide = m => { if (m.visible) { m.visible = false; hid.push(m); } }; meshes.forEach(m => { if (m.material.opacity < 0.9) hide(m); }); L().forEach(l => hide(l.g)); hide(floor); const su = R.shadowMap.needsUpdate; R.shadowMap.needsUpdate = false;
         const th = Math.tan(cam.fov * Math.PI / 360); U.sP.value.set(cam.near, cam.far, th * cam.aspect, th); sc.overrideMaterial = flatM; R.setRenderTarget(D); R.clear(); R.render(sc, cam); sc.overrideMaterial = null; hid.forEach(m => { m.visible = true; });
-        const z = cam.position.distanceTo(q.C.target); aoM.uniforms.d.value = D.depthTexture; aoM.uniforms.z.value.set(w, h); aoM.uniforms.r.value = Math.min(7, Math.max(0.9, z * u * 0.028)) / u; q.quad.material = aoM; R.setRenderTarget(A); R.render(q.qs, cam); blM.uniforms.a.value = A.texture; q.quad.material = blM; R.setRenderTarget(B); R.render(q.qs, cam); R.setRenderTarget(null); R.shadowMap.needsUpdate = su; U.sT.value = B.texture; U.sD.value = D.depthTexture; }
+        const z = cam.position.distanceTo(q.C.target); aoM.uniforms.d.value = D.depthTexture; aoM.uniforms.z.value.set(w, h); aoM.uniforms.y.value = cam.projectionMatrix.elements[9]; /* the picture may be moved up, away from the dock */ aoM.uniforms.r.value = Math.min(7, Math.max(0.9, z * u * 0.028)) / u; q.quad.material = aoM; R.setRenderTarget(A); R.render(q.qs, cam); blM.uniforms.a.value = A.texture; q.quad.material = blM; R.setRenderTarget(B); R.render(q.qs, cam); R.setRenderTarget(null); R.shadowMap.needsUpdate = su; U.sT.value = B.texture; U.sD.value = D.depthTexture; }
       U.sQ.value = on ? 1 : 0; R.render(sc, cam); };
     X.dispose = () => { [D, A, B].forEach(x => { if (x) { if (x.depthTexture) x.depthTexture.dispose(); x.dispose(); } }); [flatM, aoM, blM].forEach(m => m.dispose()); if (q) q.quad.geometry.dispose(); };
     return X;
@@ -394,9 +398,9 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
   }
 
   function mount(fig) {
-    const o = REG[fig.dataset.v3], st = fig.querySelector('.v3-st'), info = fig.querySelector('.v3-in'), tag = fig.querySelector('.v3-tag'), ms = fig.querySelector('.v3-ms'), hint = fig.querySelector('.v3-h');
+    const o = REG[fig.dataset.v3], st = fig.querySelector('.v3-st'), info = fig.querySelector('.v3-in'), tag = fig.querySelector('.v3-tag'), ms = fig.querySelector('.v3-ms'), hint = fig.querySelector('.v3-h'), low = fig.querySelector('.v3-low'), slide = fig.querySelector('.v3-sl input'), pad = fig.querySelector('.v3-pad');
     // solo = the part shown on its own, wh = “where it sits” (the other parts as ghosts), mode = what the arrows do, det = text open
-    const S = { sea: true, cut: !o.ship, ex: false, run: false, sel: null, step: -1, play: 0, fs: false, fv: false, solo: null, wh: false, mode: 'mv', det: innerWidth >= 900, hid: new Set(), lab: null };
+    const S = { sea: true, cut: !o.ship, ex: false, amt: 1, run: false, sel: null, step: -1, play: 0, pad: false, fs: false, fv: false, solo: null, wh: false, mode: 'mv', det: innerWidth >= 900, hid: new Set(), lab: null };
     try { const q = localStorage.getItem('eto:v3lab'); if (q) S.lab = q === '1'; } catch (e) { /* ignore */ }
     const labOn = () => !S.solo && (S.lab === null ? S.step >= 0 : S.lab); // labels: until the button is used they come only with the steps
     const part = k => o.parts.find(p => p[0] === k), idx = k => o.parts.findIndex(p => p[0] === k);
@@ -408,22 +412,28 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
       const p = S.solo && part(S.solo);
       fig.classList.toggle('solo', !!p); fig.classList.toggle('nocut', !!(p && V && !V.cuts(S.solo))); fig.classList.toggle('nodet', !!(p && !S.det)); fig.classList.toggle('fv', S.fs && S.fv);
       ti.innerHTML = p ? `${esc(p[1])} <span class="v3-no">${idx(S.solo) + 1} of ${o.parts.length}</span>` : esc(o.title);
-      const on = (b, x) => { b.classList.toggle('on', !!x); b.setAttribute('aria-pressed', !!x); };
-      fig.querySelectorAll('.v3-bar .v3-b').forEach(b => { const a = b.dataset.a; if (a === 'reset') return; if (a === 'hide') { b.innerHTML = S.hid.has(S.solo) ? '<span aria-hidden="true">👁</span> Show part' : '<span aria-hidden="true">🚫</span> Hide part'; return; } on(b, a === 'sea' ? S.sea && !S.cut && !S.ex : S[a]); if (a === 'run') b.innerHTML = S.run ? '<span aria-hidden="true">⏸</span> Stop' : '<span aria-hidden="true">▶</span> Run'; });
-      fig.querySelector('.v3-fx span').textContent = p ? 'Back' : 'Close'; on(fig.querySelector('[data-a=dt]'), S.det); on(fig.querySelector('[data-a=wh]'), S.wh); on(fig.querySelector('[data-a=lab]'), labOn()); on(fig.querySelector('[data-a=mv]'), S.mode === 'mv'); on(fig.querySelector('[data-a=tn]'), S.mode === 'tn');
+      fig.classList.toggle('apart', S.ex && !p); fig.classList.toggle('steps', S.step >= 0 && !p); fig.classList.toggle('padon', S.pad);
+      const q = a => fig.querySelector(`[data-a=${a}]`), on = (a, x) => { const b = q(a); if (b) { b.classList.toggle('on', !!x); b.setAttribute('aria-pressed', !!x); } }, say = (a, i, t) => { const b = q(a); if (b.dataset.i !== i) { b.dataset.i = i; b.innerHTML = svg(i) + `<span>${t}</span>`; } };
+      on('cut', S.cut); on('st', S.step >= 0); on('sea', S.sea && !S.cut && !S.ex); on('dt', S.det); on('wh', S.wh); on('lab', labOn());
+      say('ex', S.ex ? 'whole' : 'apart', S.ex ? 'Assemble' : 'Disassemble'); q('ex').classList.toggle('on', S.ex); say('run', S.run ? 'halt' : 'run', S.run ? 'Stop' : 'Run'); q('run').classList.toggle('on', S.run); // the word says what the next tap does
+      const hd0 = S.hid.has(S.solo); say('hide', hd0 ? 'show' : 'hide', hd0 ? 'Show' : 'Hide'); say('md', S.mode, S.mode === 'mv' ? 'Move' : 'Turn'); q('md').setAttribute('aria-label', S.mode === 'mv' ? 'Arrows move the model. Change to turn' : 'Arrows turn the model. Change to move'); q('md').title = 'Change between move and turn'; q('pad').setAttribute('aria-expanded', S.pad); q('pad').classList.toggle('on', S.pad);
+      say('play', S.play ? 'wait' : 'run', S.play ? 'Pause' : 'Play'); fig.querySelector('.v3-fx span').textContent = p ? 'Back' : 'Close'; q('fx').setAttribute('aria-label', p ? 'Back to the whole machine' : 'Close full screen');
+      const tx = fig.querySelector('.v3-tx'); tx.hidden = !(p && S.det && S.fv); if (!tx.hidden) tx.innerHTML = text(S.solo);
+      if (S.step >= 0) { const s = o.path[S.step]; fig.querySelector('.v3-sx b').innerHTML = `<i>${S.step + 1}/${o.path.length}</i> ${s.t}`; fig.querySelector('.v3-sx p').innerHTML = s.d; }
       fig.querySelectorAll('.v3-c').forEach(b => { b.classList.toggle('on', b.dataset.k === S.sel); b.classList.toggle('hid', S.hid.has(b.dataset.k)); });
       const hd = fig.querySelector('.v3-hd'); hd.hidden = !!p || !S.hid.size; hd.textContent = `Show all (${S.hid.size} hidden)`;
       fig.querySelectorAll('.v3-dt i').forEach((d, i) => d.classList.toggle('on', i === S.step));
-      fig.querySelector('.v3-pl').textContent = S.play ? '⏸ Pause' : '▶ Play';
       hint.textContent = S.fs ? 'Drag to turn. Tap a part to open it, tap twice to zoom in.' : 'Drag sideways to turn. Tap a part to open it, tap twice to zoom in.';
       if (S.step >= 0) { const s = o.path[S.step]; info.innerHTML = `<b>Step ${S.step + 1} of ${o.path.length} – ${s.t}</b>${s.d}`; }
       else if (S.solo || S.sel) info.innerHTML = text(S.solo || S.sel);
       else info.innerHTML = S.run && o.runText ? `<b>Running</b>${o.runText}` : IDLE;
+      if (V) V.room();
     }
 
     function act(a) {
       if (a === 'in' || a === 'out') { if (V) V.zoom(a === 'in' ? 0.8 : 1.25); return; }
-      if (a === 'mv' || a === 'tn') { S.mode = a; paint(); return; }
+      if (a === 'md') { S.mode = S.mode === 'mv' ? 'tn' : 'mv'; paint(); return; }
+      if (a === 'pad') { S.pad = !S.pad; paint(); if (V && labOn()) V.apply(); return; }
       if (a === 'lab') { S.lab = !labOn(); try { localStorage.setItem('eto:v3lab', S.lab ? '1' : '0'); } catch (e) { /* ignore */ } paint(); if (V) { V.apply(); V.refit(); } return; }
       if (a === 'fv') { S.fv = true; if (S.fs) { paint(); fitNow(); } else full(true); native(true); return; } // only the 3D view on the whole screen
       if (a === 'fc') { S.fv = false; paint(); fitNow(); return; }
@@ -439,7 +449,8 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
       }
       if (a === 'cut') { S.cut = !S.cut; if (!S.cut) stop(); }
       else if (a === 'sea') { const y = S.sea && !S.cut && !S.ex; S.sea = !y; if (!y && (S.cut || S.ex)) { S.cut = S.ex = false; stop(); if (V) V.home(); } } // the sea is seen with the ship closed
-      else if (a === 'ex') { S.ex = !S.ex; if (S.ex) { S.run = false; stop(); } if (V) V.home(); }
+      else if (a === 'ex') { S.ex = !S.ex; S.amt = 1; S.glide = true; if (S.ex) { S.run = false; stop(); } paint(); if (V) V.home(); }
+      else if (a === 'st' || a === 'sq') { if (S.step < 0) { step(0); return; } stop(); S.run = false; S.cut = !o.ship; paint(); if (V) V.home(); }
       else if (a === 'run') { S.run = !S.run; if (S.run && S.ex) { S.ex = false; if (V) V.home(); } if (!S.run) stop(); }
       else if (a === 'reset') { stop(); Object.assign(S, { cut: !o.ship, ex: false, run: false, sel: null }); S.hid.clear(); if (V) V.home(); }
       else if (a === 'fs') { full(!S.fs); return; }
@@ -489,11 +500,16 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
     const vw = fig.querySelector('.v3-vw'); vw.addEventListener('change', () => { const q = o.views.quick[+vw.value]; if (vw.value !== '' && q && V) V.look(q[1]); vw.value = ''; });
     // arrows: one touch = one step, hold = keep going
     const nudge = m => { const [x, y] = m.split(',').map(Number); V.push(x, y); setTimeout(() => { if (V) V.push(0, 0); }, 160); };
-    fig.querySelectorAll('.v3-a').forEach(b => {
-      let t0 = 0; const end = () => { if (!t0) return; const w = Math.max(0, 160 - (performance.now() - t0)); t0 = 0; b.classList.remove('dn'); setTimeout(() => { if (V && !fig.querySelector('.v3-a.dn')) V.push(0, 0); }, w); };
-      b.addEventListener('pointerdown', e => { if (!V || e.button) return; t0 = performance.now(); b.classList.add('dn'); try { b.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ } const [x, y] = b.dataset.m.split(',').map(Number); V.push(x, y); });
-      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => b.addEventListener(n, end)); b.addEventListener('contextmenu', e => e.preventDefault());
-    });
+    { // the pad is one round key: the finger may slide around on it, also to a corner
+      let t0 = 0, id = 0; const arrows = [...pad.querySelectorAll('.v3-a')], way = e => { const r = pad.getBoundingClientRect(), k = Math.round(Math.atan2(r.top + r.height / 2 - e.clientY, e.clientX - r.left - r.width / 2) / (Math.PI / 4)) * Math.PI / 4, x = Math.round(Math.cos(k) * 100) / 100, y = Math.round(Math.sin(k) * 100) / 100; arrows.forEach(b => { const [bx, by] = b.dataset.m.split(','); b.classList.toggle('dn', bx * x + by * y > 0.5); }); V.push(x, y); };
+      const end = e => { if (!t0 || e.pointerId !== id) return; const w = Math.max(0, 160 - (performance.now() - t0)), me = t0; t0 = 0; arrows.forEach(b => b.classList.remove('dn')); setTimeout(() => { if (V && !t0) V.push(0, 0); }, me && w); };
+      pad.addEventListener('pointerdown', e => { if (!V || e.button || e.target.closest('.v3-md')) return; t0 = performance.now(); id = e.pointerId; try { pad.setPointerCapture(id); } catch (x) { /* ignore */ } way(e); });
+      pad.addEventListener('pointermove', e => { if (t0 && e.pointerId === id && V) way(e); });
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => pad.addEventListener(n, end)); pad.addEventListener('contextmenu', e => e.preventDefault());
+    }
+    // slider: how far the parts stand apart; all the way back = assembled
+    slide.addEventListener('input', () => { S.amt = slide.value / 100; S.drag = true; S.glide = false; if (V) V.kick(); });
+    slide.addEventListener('change', () => { S.drag = false; if (S.ex && S.amt < 0.03) act('ex'); });
     st.addEventListener('keydown', e => { if (!V) return; const m = { ArrowLeft: '-1,0', ArrowRight: '1,0', ArrowUp: '0,1', ArrowDown: '0,-1' }[e.key]; if (m) { e.preventDefault(); nudge(m); } else if (e.key === '+' || e.key === '=') V.zoom(0.8); else if (e.key === '-') V.zoom(1.25); });
     paint();
 
@@ -553,7 +569,7 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
         g.visible = false; (l.spin ? K.groups.find(G => G.spin).o : sc).add(g); L.push({ id, g, cu, beads, when: l.when, run: l.run, mv: l.mv });
       }));
 
-      const v = {}, box = new T.Box3(), tmp = new T.Vector3(), UP = new T.Vector3(0, 1, 0);
+      const v = {}, cube = fig.querySelector('.v3-cb'), ov = fig.querySelector('.v3-ov'), box = new T.Box3(), tmp = new T.Vector3(), UP = new T.Vector3(0, 1, 0);
       let raf = 0, last = 0, exT = S.ex ? 1 : 0, exE = exT, ang = 0, fly = null, seen = true, ph = 0;
       const alone = () => !!S.solo && !S.wh; // only one part on the screen
       // moving parts: every value of the state walks to its wanted value
@@ -564,7 +580,9 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
       const place = () => K.groups.forEach(G => set(G, exE, ang));
       const visBox = (keys, t) => { box.makeEmpty(); K.groups.forEach(G => { if (keys ? !keys.includes(G.k) : !G.o.visible) return; set(G, t, 0); G.o.updateMatrixWorld(true); G.o.children.forEach(m => { if (m.isMesh && m.visible) box.expandByObject(m); }); set(G, exE, ang); }); return box.clone(); };
       // camera distance so that the whole box is inside the picture
-      const fit = (b, dir, mg, mw) => { const c = b.getCenter(new T.Vector3()), d = dir.clone().normalize(), rt = new T.Vector3(0, 1, 0).cross(d).normalize(), up = d.clone().cross(rt), tv = Math.tan(cam.fov * Math.PI / 360), th = tv * cam.aspect; let D = 0;
+      let snapping = false, up = 0, upT = 0; const dock = () => snapping || !st.clientHeight ? 0 : Math.min(low.offsetHeight + 4, st.clientHeight * 0.5); // the dock covers this much of the picture
+      const top = () => snapping || st.clientWidth > 719 ? 0 : 28; // on a narrow picture also a little for the buttons at the top
+      const fit = (b, dir, mg, mw) => { const h0 = st.clientHeight; if (h0) mg *= h0 / (h0 - dock() - top()); const c = b.getCenter(new T.Vector3()), d = dir.clone().normalize(), rt = new T.Vector3(0, 1, 0).cross(d).normalize(), up = d.clone().cross(rt), tv = Math.tan(cam.fov * Math.PI / 360), th = tv * cam.aspect; let D = 0;
         for (let i = 0; i < 8; i++) { tmp.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).sub(c); const f = tmp.dot(d); D = Math.max(D, (Math.abs(tmp.dot(rt)) / th + f) * mw, (Math.abs(tmp.dot(up)) / tv + f) * mg); }
         return { t: c, p: c.clone().addScaledVector(d, D), r: b.getSize(new T.Vector3()).length() / 2 }; };
       // the arrows and two-finger moves cannot push the model out of the picture
@@ -585,7 +603,10 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
       const vel = { x: 0, y: 0, tx: 0, ty: 0 }; // arrow speed now and wanted
       v.push = (x, y) => { land(); vel.tx = x; vel.ty = y; if (x || y) { vel.x = x * 0.6; vel.y = y * 0.6; if (!raf) last = performance.now(); } kick(); }; // speed follows real time, so a slow phone moves as far as a fast one
       v.touch = () => { cv.style.touchAction = S.fs ? 'none' : 'pan-y'; C.enablePan = S.fs; };
-      v.size = () => { const w = st.clientWidth, h = st.clientHeight; if (!w || !h) return; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); old = 2; kick(); };
+      v.size = () => { const w = st.clientWidth, h = st.clientHeight; if (!w || !h) return; R.setSize(w, h, false); cam.aspect = w / h; up = upT = (dock() - top()) / 2; lift(); old = 2; kick(); };
+      const lift = () => { const w = st.clientWidth, h = st.clientHeight; cam.setViewOffset(w, h, 0, up, w, h); }; // the model stands in the middle of the free part above the dock
+      v.room = () => { const n = dock() - top(); fig.style.setProperty('--low', low.offsetHeight + 'px'); if (Math.abs(n / 2 - upT) < 1) return; upT = n / 2; if (reduced()) { up = upT; lift(); } old = 2; kick(); };
+      v.kick = () => kick(); v.apart = () => exE;
       const vis = () => meshes.forEach(m => { const q = m.userData.mode, own = alone() && S.cut; m.visible = q === 'a' || (q === 'x' ? !own : q === 'y' ? own : (q === 'c') === S.cut); }) || K.groups.forEach(G => { G.o.visible = S.solo === G.k || (!alone() && !S.hid.has(G.k)); });
       const skin = () => {
         const s = S.step >= 0 ? o.path[S.step] : null, on = s ? s.on : S.wh ? [S.solo] : [], gh = s || S.wh;
@@ -611,7 +632,7 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
       let idT = null, idB = null, old = 2, labT = 0, was0 = ''; // old: 1 = something moves, 2 = the state has changed
       const see = q => { tmp.copy(q.p).add(q.G.ft).project(cam); q.ax = (tmp.x + 1) / 2 * st.clientWidth; q.ay = (1 - tmp.y) / 2 * st.clientHeight; };
       const scan = moving => {
-        const w = st.clientWidth, h = st.clientHeight, tw = 264, th = tw, want = S.step >= 0 ? o.path[S.step].on : null;
+        const w = st.clientWidth, h = st.clientHeight, tw = 300, th = tw, want = S.step >= 0 ? o.path[S.step].on : null;
         if (!idT) { idT = new env.constructor(tw, th); idB = new Uint8Array(tw * th * 4); } // square; the camera stretches the picture into it
         const ms = meshes.map(m => m.material), gv = K.groups.map(G => G.o.visible), lv = L.map(l => l.g.visible), fv = floor.visible;
         meshes.forEach(m => { const i = idx(m.userData.k), sd = m.material.side, q = i + '/' + sd; if (!idM[q]) { const M = idM[q] = new T.MeshStandardMaterial({ side: sd }); M.emissive.setRGB((i + 1) / 255, ((i + 1) * 37 % 256) / 255, 1); M.onBeforeCompile = c => { c.fragmentShader = c.fragmentShader.replace('#include <dithering_fragment>', 'gl_FragColor = vec4(emissive, 1.0);'); }; } m.material = idM[q]; });
@@ -635,7 +656,7 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
       };
       const arrange = (w, h) => {
         const r0 = st.getBoundingClientRect(), cross = (a, b, p) => a.x0 < b.x1 + p && b.x0 < a.x1 + p && a.y0 < b.y1 + p && b.y0 < a.y1 + p;
-        const no = [...fig.querySelectorAll('.v3-ov button, .v3-ov select, .v3-ov .v3-sc')].filter(b => b.offsetWidth).map(b => { const r = b.getBoundingClientRect(); return { x0: r.left - r0.left, x1: r.right - r0.left, y0: r.top - r0.top, y1: r.bottom - r0.top }; });
+        const no = [...fig.querySelectorAll('.v3-ov button, .v3-ov select, .v3-sc, .v3-pad, .v3-low > *')].filter(b => b.offsetWidth).map(b => { const r = b.getBoundingClientRect(); return { x0: r.left - r0.left, x1: r.right - r0.left, y0: r.top - r0.top, y1: r.bottom - r0.top }; });
         const live = LT.filter(q => q.G), wide = w >= WIDE, names = wide || S.step >= 0, put = [];
         const size = (q, num) => { q.num = num; q.el.hidden = false; q.el.classList.toggle('num', num); q.w = q.el.offsetWidth; q.h = q.el.offsetHeight; };
         lbs.classList.toggle('narrow', !wide); live.forEach(q => size(q, !names)); let rest = live;
@@ -682,7 +703,8 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
       const frame = now => {
         raf = 0; if (dead) return; if (!st.isConnected) { api.dispose(); if (cur === api) cur = null; return; }
         const real = Math.min(Math.max((now - last) / 1000, 0), 0.3), dt = Math.min(real, 0.05) || 0.016; last = now; let more = false;
-        const want = S.ex ? 1 : 0; if (exT !== want && !S.solo) { exT = reduced() ? want : want > exT ? Math.min(1, exT + dt * 1.1) : Math.max(0, exT - dt * 1.4); more = dirty = true; }
+        const want = S.ex ? S.amt : 0, sp = S.drag ? 4 : 1; if (exT !== want && !S.solo) { exT = reduced() ? want : want > exT ? Math.min(want, exT + dt * 1.1 * sp) : Math.max(want, exT - dt * 1.4 * sp); if (S.glide && S.ex) slide.value = exT * 100; more = dirty = true; }
+        if (up !== upT) { up += (upT - up) * (1 - Math.exp(-dt * 9)); if (Math.abs(up - upT) < 0.5) up = upT; lift(); more = true; }
         if (S.run) { ang += dt * 1.5 * (MO && MO.turn ? MO.turn(ST) : 1); ph = (ph + dt * 0.45) % 1; more = true; }
         if (move(real)) { more = true; if (level < 1) dirty = true; }
         exE = exT * exT * (3 - 2 * exT); place();
@@ -691,15 +713,17 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
         if (vel.tx || vel.ty || vel.x || vel.y) { const f = 1 - Math.exp(-real * 12); vel.x += (vel.tx - vel.x) * f; vel.y += (vel.ty - vel.y) * f; if (!vel.tx && !vel.ty && Math.hypot(vel.x, vel.y) < 0.02) vel.x = vel.y = 0; else if (S.mode === 'mv') pan(vel.x * real * 0.5, vel.y * real * 0.5); else orbit(vel.x * real * 1.3, vel.y * real * 1.1); more = true; }
         if (C.update()) more = true;
         if (dirty || (S.run && level < 1)) { R.shadowMap.needsUpdate = true; dirty = false; }
-        if (SEA) { SEA.fit(more); SEA.draw(level, S.run ? dt : 0); } else R.render(sc, cam); label(); ruler(); pace(more ? real : 0); if (labels(real, more)) more = true;
+        if (SEA) { SEA.fit(more); SEA.draw(level, S.run ? dt : 0); } else R.render(sc, cam); label(); ruler(); turnCube(); pace(more ? real : 0); if (labels(real, more)) more = true;
         if (more && seen && st.clientWidth) kick();
       };
       // scale bar: a round length (1, 2, 5, 10 …) in real size at the middle of the view; it changes with every zoom
       const rl = fig.querySelector('.v3-sc'), scT = rl && rl.firstChild, scB = rl && rl.lastChild; let sc0 = '';
       v.scale = () => 2 * cam.position.distanceTo(C.target) * Math.tan(cam.fov * Math.PI / 360) / (st.clientHeight || 1) * (o.mm || 0); // millimetres on one pixel
       const ruler = () => { if (!rl || !st.clientHeight) return; const k = v.scale(), top = k * (st.clientWidth < 500 ? 88 : 128), e = Math.pow(10, Math.floor(Math.log10(top))), L = [5, 2, 1].find(q => q * e <= top) * e, w = (L / k).toFixed(1), id = w + L; if (id === sc0) return; sc0 = id; scB.style.width = w + 'px'; scT.textContent = (o.about ? '≈ ' : '') + (L >= 1000 ? L / 1000 + ' m' : +L.toPrecision(2) + ' mm'); };
+      // the little cube on the View button always stands like the model
+      let cb0 = ''; const turnCube = () => { tmp.copy(cam.position).sub(C.target); const t = `rotateX(${(-Math.asin(tmp.y / tmp.length()) * 57.3).toFixed(0)}deg) rotateY(${(-Math.atan2(tmp.x, tmp.z) * 57.3).toFixed(0)}deg)`; if (t !== cb0) cube.style.transform = cb0 = t; };
       const kick = () => { if (!raf && !dead) raf = requestAnimationFrame(frame); };
-      C.addEventListener('change', kick); C.addEventListener('start', () => { land(); kick(); });
+      C.addEventListener('change', kick); C.addEventListener('start', () => { land(); kick(); ov.classList.add('dim'); }); C.addEventListener('end', () => ov.classList.remove('dim')); // the controls step back while the model is turned
       // the page keeps scrolling with the mouse wheel; the wheel zooms only in full screen or with Ctrl
       const wheel = e => { if (!S.fs && !e.ctrlKey) e.stopPropagation(); }; st.addEventListener('wheel', wheel, { capture: true, passive: true });
       // tap = pick a part
@@ -715,7 +739,7 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
       });
       cv.addEventListener('pointermove', e => { if (!e.buttons && e.pointerType === 'mouse') { const r = cv.getBoundingClientRect(); cv.style.cursor = labAt(e.clientX - r.left, e.clientY - r.top) ? 'pointer' : ''; } });
       cv.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!dead) { const f = fail; api.dispose(); f('The 3D view was stopped by the device. Reopen this section to start it again.'); } });
-      const ro = new ResizeObserver(() => v.size()); ro.observe(st);
+      const ro = new ResizeObserver(x => { if (x.some(q => q.target === st)) v.size(); v.room(); }); ro.observe(st); ro.observe(low);
       const io = new IntersectionObserver(x => { seen = x[x.length - 1].isIntersecting; if (seen) { last = performance.now(); kick(); } }); io.observe(st);
       v.dispose = () => { ro.disconnect(); io.disconnect(); if (raf) cancelAnimationFrame(raf); C.dispose(); meshes.forEach(m => m.geometry.dispose()); Object.values(K.mats).forEach(m => m.dispose()); LK.all.forEach(t => t.dispose()); floor.children.forEach(m => { m.geometry.dispose(); m.material.dispose(); }); if (sun.shadow.map) sun.shadow.map.dispose(); L.forEach(l => l.g.children.forEach(m => m.geometry.dispose())); env.dispose(); if (SEA) SEA.dispose(); if (idT) idT.dispose(); Object.values(idM).forEach(m => m.dispose()); LT.forEach(q => q.el.remove()); lbs.hidden = true; R.dispose(); cv.remove(); if (R.forceContextLoss) R.forceContextLoss(); };
       v.seen = () => { const b = visBox(null, exE), q = { keys: [...new Set(K.groups.filter(G => G.o.visible).map(G => G.k))], x: 0, y: 0, w: 0, h: 0, a: Math.atan2(cam.position.x - C.target.x, cam.position.z - C.target.z) }; let x0 = 9, x1 = -9, y0 = 9, y1 = -9; cam.updateMatrixWorld();
@@ -724,7 +748,7 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
       v.std = () => ({ looks: [...new Set(Object.values(K.mats).map(m => m.userData.l.look).filter(Boolean))], plain: Object.values(K.mats).filter(m => !m.userData.l.look).length, shadow: R.shadowMap.enabled && meshes.every(m => m.receiveShadow) }); // for tools/qa3d.js
       v.labels = () => lbs.hidden ? [] : LT.filter(q => q.on).map(q => ({ k: q.k, num: q.num, x: q.x, y: q.y, w: q.w, h: q.h, ax: q.ax, ay: q.ay, at: q.hit })); // for tools/qa3d.js
       v.stats = () => ({ tris: R.info.render.triangles, calls: R.info.render.calls, level, programs: R.info.programs.length });
-      v.snap = (w, h, type, q, eye) => { R.setPixelRatio(1); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); exE = exT = S.ex ? 1 : 0; place(); while (todo.length) dig(); v.home(true); v.zoom(1.12); if (eye) { C.target.set(...eye.to); cam.position.set(...eye.from); } C.update(); R.shadowMap.needsUpdate = true; if (SEA) { SEA.fit(); SEA.draw(0, 0); } else R.render(sc, cam); const u = cv.toDataURL(type, q); R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); v.size(); return u; };
+      v.snap = (w, h, type, q, eye) => { snapping = true; cam.clearViewOffset(); R.setPixelRatio(1); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); exE = exT = S.ex ? 1 : 0; place(); while (todo.length) dig(); v.home(true); v.zoom(1.12); if (eye) { C.target.set(...eye.to); cam.position.set(...eye.from); } C.update(); R.shadowMap.needsUpdate = true; if (SEA) { SEA.fit(); SEA.draw(0, 0); } else R.render(sc, cam); const u = cv.toDataURL(type, q); snapping = false; R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); v.size(); return u; };
       v.touch(); v.size(); vis(); skin(); place(); v.home(true); R.shadowMap.needsUpdate = true; if (SEA) { SEA.fit(); SEA.draw(level, 0); } else R.render(sc, cam);
       const later = () => { if (dead || level > 1) return; if (dig()) setTimeout(later, 0); else kick(); }; setTimeout(later, 60);
       return v;

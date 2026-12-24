@@ -573,7 +573,7 @@
 
   ETO.page({
     title: 'Two-Stroke Main Engine 3D Model', icon: '🧊', accent: '#0f766e',
-    subtitle: 'Built after one real ship engine, the MAN B&W 5S50ME-C9.7 with five cylinders and electronic control. Turn it, cut it open, take it apart and run it. See the two strokes, the crosshead, the hydraulic fuel and valve system, and tap any part to see what fails and what to check.',
+    subtitle: 'Built after one real ship engine, the MAN B&W 5S50ME-C9.7 with five cylinders and electronic control. Turn it, cut it open, disassemble it and run it. See the two strokes, the crosshead, the hydraulic fuel and valve system, and tap any part to see what fails and what to check.',
     refs: ['Everllence B&W S50ME-C9.7-GI project guide', 'Everllence'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

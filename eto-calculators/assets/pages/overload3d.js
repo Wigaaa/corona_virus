@@ -274,7 +274,7 @@
 
   ETO.page({
     title: 'Overload Relay 3D Model', icon: '🧊', accent: '#0f766e',
-    subtitle: 'Thermal overload relay after one real type, the Siemens 3RU2126. Turn it, open it and take it apart. See the bimetals, the heater windings, the slides, the latch and both contacts.',
+    subtitle: 'Thermal overload relay after one real type, the Siemens 3RU2126. Turn it, open it and disassemble it. See the bimetals, the heater windings, the slides, the latch and both contacts.',
     refs: ['Siemens SIRIUS 3RU2 manual', 'US patents 4,814,737, 4,806,897, 9,111,709 and 5,767,762'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

@@ -341,7 +341,7 @@
 
   ETO.page({
     title: 'Motor Brake 3D Model', icon: '🧊', accent: '#b45309',
-    subtitle: 'Built after one real spring-applied brake, the INTORQ BFK458 with 32 Nm. Turn it, cut it open, take it apart and switch it. See the air gap, the springs, the coil and the hand release, and why a brake closes late when only the AC side is switched.',
+    subtitle: 'Built after one real spring-applied brake, the INTORQ BFK458 with 32 Nm. Turn it, cut it open, disassemble it and switch it. See the air gap, the springs, the coil and the hand release, and why a brake closes late when only the AC side is switched.',
     refs: ['Kendrion INTORQ BFK458 operating instructions', 'BFK458 brochure 2022.10', 'BEG-561 rectifier data sheet'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

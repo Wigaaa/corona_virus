@@ -262,7 +262,7 @@
 
   ETO.page({
     title: 'Brushless Alternator 3D Model', icon: '🧊', accent: '#0e7490',
-    subtitle: 'Turn it, cut it open, take it apart and run it. Tap any part to see what it does, what fails and what to check, and follow the power from the magnets to the terminals.',
+    subtitle: 'Turn it, cut it open, disassemble it and run it. Tap any part to see what it does, what fails and what to check, and follow the power from the magnets to the terminals.',
     refs: ['Stamford HC owner’s manual', 'Typical arrangement'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

@@ -449,7 +449,7 @@
 
   ETO.page({
     title: 'Z-Drive Thruster 3D Model', icon: '🧊', accent: '#0f766e',
-    subtitle: 'Built after one real geared thruster, the Wärtsilä WST-14, driven by a diesel engine. Turn it, cut it open, take it apart and run it. See the clutch, the bevel gears, the steering and the seals, and tap any part to see what fails and what to check.',
+    subtitle: 'Built after one real geared thruster, the Wärtsilä WST-14, driven by a diesel engine. Turn it, cut it open, disassemble it and run it. See the clutch, the bevel gears, the steering and the seals, and tap any part to see what fails and what to check.',
     refs: ['Wärtsilä Solutions for Marine and Oil & Gas Markets', 'Wärtsilä Technical Journal 02.2017'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

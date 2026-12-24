@@ -424,7 +424,7 @@
 
   ETO.page({
     title: 'Contactor 3D Model', icon: '🧊', accent: '#7c3aed',
-    subtitle: 'Built after one real contactor, the Siemens SIRIUS 3RT1054 for 55 kW. Turn it, cut it open, take it apart and run it. See how it closes, holds itself and opens, and tap any part to see what fails and what to check.',
+    subtitle: 'Built after one real contactor, the Siemens SIRIUS 3RT1054 for 55 kW. Turn it, cut it open, disassemble it and run it. See how it closes, holds itself and opens, and tap any part to see what fails and what to check.',
     refs: ['Siemens 3RT1 instructions', 'Data sheet 3RT1054'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

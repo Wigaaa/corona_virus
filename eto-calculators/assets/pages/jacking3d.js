@@ -399,7 +399,7 @@
 
   ETO.page({
     title: 'Jacking Unit 3D Model', icon: '🧊', accent: '#0369a1',
-    subtitle: 'Built after one real jack-up gearbox, the Wikov JP-H300, with a 30 kW brake motor. Turn it, cut it open, take it apart and jack up and down. See the spring brake, the gears, the pinion with seven teeth and the leg rack, and tap any part to see what fails and what to check.',
+    subtitle: 'Built after one real jack-up gearbox, the Wikov JP-H300, with a 30 kW brake motor. Turn it, cut it open, disassemble it and jack up and down. See the spring brake, the gears, the pinion with seven teeth and the leg rack, and tap any part to see what fails and what to check.',
     refs: ['Wikov jack-up gearbox leaflet EN2303', 'WEG W22 Brake Motor catalogue', 'US patent 9,982,408 B2'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

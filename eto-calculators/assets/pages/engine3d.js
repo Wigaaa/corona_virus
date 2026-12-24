@@ -478,7 +478,7 @@
 
   ETO.page({
     title: 'Four-Stroke Diesel Engine 3D Model', icon: '🧊', accent: '#15803d',
-    subtitle: 'Built after one real generator engine, the MAN 6L23/30H with six cylinders. Turn it, cut it open, take it apart and run it. See the four strokes, fuel, air, oil and water, and tap any part to see what fails and what to check.',
+    subtitle: 'Built after one real generator engine, the MAN 6L23/30H with six cylinders. Turn it, cut it open, disassemble it and run it. See the four strokes, fuel, air, oil and water, and tap any part to see what fails and what to check.',
     refs: ['MAN L23/30H project guide', 'Everllence'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });

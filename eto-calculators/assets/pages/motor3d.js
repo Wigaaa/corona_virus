@@ -235,7 +235,7 @@
 
   ETO.page({
     title: 'Induction Motor 3D Model', icon: '🧊', accent: '#0369a1', 
-    subtitle: 'Turn it, cut it open, take it apart and run it. Tap any part to see what it does, what fails and what to check, and follow the power from the terminals to the shaft.',
+    subtitle: 'Turn it, cut it open, disassemble it and run it. Tap any part to see what it does, what fails and what to check, and follow the power from the terminals to the shaft.',
     refs: ['WEG motor manual', 'Typical arrangement'],
     calcs: S.map(([id, icon, title, html]) => ({ id, icon, title, noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: html() }) }))
   });
