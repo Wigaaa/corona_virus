@@ -63,6 +63,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Plate type fresh water generator with ejector, salinity cell and dump valve | Alfa Laval AQUA Blue E1 C-type; number of plates and some insides estimated | `freshwater3d.html` |
 | Semi-hermetic twin-screw refrigeration compressor with slide valve and oil separator | Section drawings of patent US 10,670,015 (Johnson Controls-Hitachi); real size, number of teeth, small valves and pipes estimated | `screwcomp3d.html` |
 | Platform supply vessel (whole ship) | VARD 1 08 “Aurora Horizon”, 81.7 m, DP 2 | `psv3d.html` |
+| Jack-up barge (whole vessel) | Seafox 7 (MSC SEA-2000), four legs, hydraulic pins | `jackup3d.html` |
 
 ## In work
 

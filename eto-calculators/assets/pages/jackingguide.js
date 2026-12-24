@@ -206,6 +206,7 @@ return ETO.fig({ id: 'jops', title: 'Jack-up operation sequence (side view, not 
         'Leg <b>chord numbering</b>, motor numbering and the cabling from jack-house to drive room must be known – drawings are essential when fault finding.']) + NOTE
     ],
     ['hydraulic', '🛢️', 'Hydraulic jacking system', () =>
+      `<p>🧊 See a whole barge jack itself up with pins and yokes in 3D: ${A('jackup3d.html', 'Jack-up Barge 3D Model')}.</p>` +
       `<p><b>Pin-and-yoke</b> (also called pin-hole) systems move the hull by hydraulic cylinders acting on a yoke (or ring) that engages the leg via pins. The motion is a series of strokes: engage pins, stroke the cylinders, engage the fixed pins, retract the moving pins, return the yoke – and repeat.</p>` +
       TB(['Component', 'Function', 'Typical notes'], [
         ['HPU (hydraulic power unit)', 'Electric motor-driven pumps supplying oil pressure', 'Usually duty / standby pumps; variable-displacement pumps common; tank, filters, coolers'],
