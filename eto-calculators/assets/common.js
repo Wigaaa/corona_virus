@@ -84,6 +84,7 @@
     { f: 'gland3d.html', n: 'Ex d Cable Gland 3D Model', i: '🧊', c: '#b45309', lvl: 2, d: 'Flameproof cable gland after a real CMP type for braid and armour. Fit it step by step: strip, entry item, cone, sleeve, body, outer nut. With size table, turns of the nut, why the thread stops a flame, inspection and faults' },
     { f: 'softstarter3d.html', n: 'Soft Starter 3D Model', i: '🧊', c: '#0f766e', lvl: 2, d: 'Soft starter after a real ABB type for motors up to 315 kW, opened: thyristor stacks, bypass contactor, current transformers, control board and fans. Follow the current during start, run and stop. With parts, settings, thyristor test and faults' },
     { f: 'ups3d.html', n: 'UPS 3D Model', i: '🧊', c: '#4338ca', lvl: 2, d: 'Online UPS after a real Eaton type with battery module, opened: terminals, filter, rectifier, DC capacitors, inverter, static bypass, battery packs. Follow the current with mains, at a blackout and on bypass. With modes, lamps, battery change and faults' },
+    { f: 'vrla3d.html', n: 'Sealed Lead-Acid Battery 3D Model', i: '🧊', c: '#ca8a04', lvl: 3, d: 'Sealed 12 V battery cut open, in the size of a real Panasonic type: six cells, plates, glass mat, straps, valves, charging, test and change.' },
     { f: 'encoder3d.html', n: 'Encoder 3D Model', i: '🧊', c: '#0f766e', lvl: 3, d: 'Hollow shaft encoder after a real Baumer type, cut open: clamping ring, spring plate, bearings, light source, code disc, sensor, board and plug. How it finds speed and direction. With signals, pins and wire colours, cable length, faults and how to change it' },
     { f: 'ctvt3d.html', n: 'CT & VT 3D Model', i: '🧊', c: '#b45309', lvl: 3, d: 'Current transformer and voltage transformer after two real ABB types, cut open and connected to an ammeter and a voltmeter: core, windings, HV fuse, test terminals with short link, earthing. Why a CT must never be open and a VT never shorted. With calculations, meter change and faults' },
     { f: 'mcb3d.html', n: 'MCB 3D Model', i: '🧊', c: '#1d4ed8', lvl: 3, d: 'Miniature circuit breaker after the real ABB S200, two poles, cut open: handle, latch, bimetal, coil with plunger, contacts, arc runners and arc plates. Overload and short circuit step by step. With curves B, C and D, fault finding and how to change it' },
@@ -273,13 +274,13 @@
     ['guide', 'X', 'Future Smart Marine Technologies', 'Autonomous ships (MASS), wind-assisted propulsion, hybrid power & shore power, solar PV, fully electric ships & charging, Li-ion batteries, fuel cells & DC grids, SEEMP & energy efficiency', '#059669', 'mass waps hybrid solarpv eship liion fuelcell energyeff'],
     ['guide', 'R', 'Rules & Regulations', 'SOLAS, Port State Control, ISM Code, STCW, surveys & class', '#475569', 'solasel psc ismcode stcw survey'],
     ['guide', '9', 'Practical Skills & Career', 'Workshop tools, test instruments, multimeter & clamp-meter tricks, handover, interview', '#7c3aed', 'workshop instruments metertricks handover interview'],
-    ['model', 'V', '3D Models', 'Machines you can turn, cut open, take apart and run on the screen', '#0e7490', 'alternator3d motor3d brake3d slipring3d trafo3d hydpump3d refcomp3d subpump3d acb3d mccb3d contactor3d overload3d mccdrawer3d vcb3d azimuth3d zdrive3d cpp3d vsp3d jacking3d valveactuator3d solenoid3d propvalve3d transmitter3d gland3d softstarter3d ups3d encoder3d ctvt3d mcb3d detectors3d limitprox3d relay3d levelsw3d pressuresw3d purifier3d engine3d mainengine3d governor3d compressor3d pump3d vfd3d']
+    ['model', 'V', '3D Models', 'Machines you can turn, cut open, take apart and run on the screen', '#0e7490', 'alternator3d motor3d brake3d slipring3d trafo3d hydpump3d refcomp3d subpump3d acb3d mccb3d contactor3d overload3d mccdrawer3d vcb3d azimuth3d zdrive3d cpp3d vsp3d jacking3d valveactuator3d solenoid3d propvalve3d transmitter3d gland3d softstarter3d ups3d vrla3d encoder3d ctvt3d mcb3d detectors3d limitprox3d relay3d levelsw3d pressuresw3d purifier3d engine3d mainengine3d governor3d compressor3d pump3d vfd3d']
   ].map(g => ({ sec: g[0], key: g[1], name: g[2], sub: g[3], c: g[4], files: g[5].split(' ').map(f => f + '.html') }));
   const ORDERED = LAYOUT === 'A' ? GROUPS.flatMap(g => g.files).map(f => PAGES.find(p => p.f === f)).filter(Boolean) : PAGES;
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.03.07';
+  const VERSION = '2027.03.08';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 

@@ -80,6 +80,7 @@
       H('Related pages') + `<p>${A('battery.html', 'Battery &amp; UPS')} (capacity, autonomy, charger sizing), ${A('instruments.html', 'Test Instruments &amp; How to Use Them')}, ${A('switchboards.html', 'Main &amp; Emergency Switchboards')}.</p>` + NOTE
     ],
     ['types', '🧪', 'Battery types', () =>
+      `<p>🧊 See a sealed 12 V battery cut open, empty and fill: ${A('vrla3d.html', 'Sealed Lead-Acid Battery 3D Model')}.</p>` +
       TB(['Type', 'Nominal cell voltage', 'Characteristics', 'Ventilation / gas', 'Typical life (typical)'], [
         ['Vented (flooded) lead-acid', '2.0 V', 'Cheap, robust, electrolyte level visible, needs topping up with distilled water; specific gravity shows state of charge', 'Significant hydrogen during charge, especially boost / equalise – battery room ventilation essential', '10–20 years (stationary types)'],
         ['VRLA – AGM', '2.0 V', 'Sealed, recombination of gases, no topping up, sensitive to high temperature and overcharge; short life above 25 °C', 'Low gas emission in normal float but safety valve can vent – ventilation still required', '3–12 years design (often less in practice)'],

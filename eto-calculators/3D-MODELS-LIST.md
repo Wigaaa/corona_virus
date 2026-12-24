@@ -49,6 +49,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Level switches (float, vibrating fork) | Mobrey M-Switch, Mini-Squing | `levelsw3d.html` |
 | Pressure switch | Danfoss KP 36 | `pressuresw3d.html` |
 | Proportional valve | Rexroth 4WRAE 6 | `propvalve3d.html` |
+| Sealed lead-acid battery | Panasonic LC-R127R2 size | `vrla3d.html` |
 
 ## In work
 
@@ -63,7 +64,6 @@ Chosen by the owner on 24 December 2026.
 | T1 | Lifeboat davit and winch, Survitec gravity davit ([data sheet](https://survitecgroup.com/pdf/displaypdf/s_davit_winches_datasheet.pdf), opened) and lifeboat winch [patent US 2427877](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/2427877) (opened: brake and gears) | Lifeboat & Rescue Boat Launching |
 | T2 | Hydraulic watertight door, Winel Eagle, [manual](https://www.winel.nl/content/uploads/2022/05/01-IOM-WTSD-Eagle-final.pdf) (opened) | Watertight Doors |
 | T3 | Bow (tunnel) thruster, Wärtsilä WTT, [outside drawing and sizes](https://www.wartsila.com/marine/products/propulsors-and-gears/thrusters/wartsila-transverse-thrusters) (opened) | Tunnel Thrusters |
-| T4 | Sealed lead-acid (VRLA) battery, Panasonic, [overview](https://hallaweb.jlab.org/tech/Detectors/public_html/manuals/data_sheets-manuals/O-R/P/panasonic/Panasonic_VRLA_Overview.pdf) (opened: cut-open drawing and valve) | Battery & UPS Systems |
 | T5 | Lithium battery rack, Corvus Orca, [data sheet](https://old.corvusenergy.com/wp-content/uploads/2019/04/datasheets_Corvus-Energy_Orca-ESS_2025.02.23.pdf) (opened: picture and sizes; inside must be estimated) | Lithium-ion Battery Systems |
 
 ## A. Best choice: very useful, and maker documents found
