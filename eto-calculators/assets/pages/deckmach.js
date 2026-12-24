@@ -124,6 +124,7 @@ return ETO.fig({ id: 'dhp', title: 'Hydraulic power unit – circuit and stored 
         'Brake holding test and relief settings are recorded – keep the records with the mooring documentation.']) + NOTE
     ],
     ['hyd', '🛢️', 'Hydraulic systems', () =>
+      `<p>🧊 See a proportional valve in 3D, cut open, with spool, solenoids and electronics: ${A('propvalve3d.html', 'Proportional Valve 3D Model')}.</p>` +
       H('Hydraulic power unit (HPU)') + TB(['Component', 'Purpose', 'Points for the ETO'], [
         ['Pumps', 'Gear, vane or piston pumps (fixed or variable displacement) driven by electric motors', 'Motor starters, run / fault feedback, standby pump changeover'],
         ['Tank (reservoir)', 'Holds oil, lets air and dirt settle, dissipates heat', 'Level switches / transmitters, temperature sensor, heater'],
