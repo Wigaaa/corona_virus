@@ -153,6 +153,7 @@
     ],
     ['timers', '⏱️', 'Timer relays', () =>
       '<p>A timer relay switches its output contact a set time after its input changes. Electronic timer relays are covered by <b>IEC 61812-1</b> (edition 2023). Multifunction types have a selector for the function and the time range; Siemens’ 3RP25 range, for example, offers up to 27 functions with letter codes.</p>' +
+      '<p>🧊 See a timer and a plug-in relay cut open: ' + A('relay3d.html', 'Relay & Timer 3D Model') + '.</p>' +
       FIG2() +
       TB(['Function', 'Output', 'Typical use on board'], [
         ['On-delay', 'On a set time after the input comes on; off with the input', 'Star-delta change-over, delayed alarm, delayed start of a standby pump'],

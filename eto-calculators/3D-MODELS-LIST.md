@@ -45,6 +45,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Miniature circuit breaker (MCB) | ABB S200, two poles, C16 | `mcb3d.html` |
 | Smoke, heat and flame detector | Apollo Discovery (marine), FlameSpec FLS-IR3 | `detectors3d.html` |
 | Limit switch and proximity switch | Omron WLCA2-N, E2E-X5F1 | `limitprox3d.html` |
+| Relay and timer | Omron MY4IN-GS-R, Siemens 3RP2505 | `relay3d.html` |
 
 ## In work
 
