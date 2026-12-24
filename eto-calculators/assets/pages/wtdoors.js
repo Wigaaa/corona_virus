@@ -115,6 +115,7 @@
 
   const S = [
     ['overview', '🚪', 'Overview', () =>
+      `<p>🧊 Look inside one: ${A('wtdoor3d.html', 'Watertight Door 3D Model')}.</p>` +
       `<p>Watertight doors keep the ship’s subdivision intact. On passenger ships most doors in watertight bulkheads are power-operated sliding doors that can be closed from the bridge; the ETO looks after their controls, indication, alarms, power supplies and – with the engineers – the hydraulics. A door that does not close, or shows the wrong state, is a stability problem, and a door closing on a person can kill.</p>` +
       F1() +
       H('Related pages') + L([

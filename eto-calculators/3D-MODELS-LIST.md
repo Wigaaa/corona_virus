@@ -52,6 +52,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Sealed lead-acid battery | Panasonic LC-R127R2 size | `vrla3d.html` |
 | Lithium battery pack | Corvus Orca 124 kWh | `lithium3d.html` |
 | Bow (tunnel) thruster | Wärtsilä WTT-24 | `bowthruster3d.html` |
+| Hydraulic watertight door | Winel 443 Albatros | `wtdoor3d.html` |
 
 ## In work
 
@@ -64,7 +65,6 @@ Chosen by the owner on 24 December 2026.
 | No. | 3D model | For which guides |
 |---|---|---|
 | T1 | Lifeboat davit and winch, Survitec gravity davit ([data sheet](https://survitecgroup.com/pdf/displaypdf/s_davit_winches_datasheet.pdf), opened) and lifeboat winch [patent US 2427877](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/2427877) (opened: brake and gears) | Lifeboat & Rescue Boat Launching |
-| T2 | Hydraulic watertight door, Winel Eagle, [manual](https://www.winel.nl/content/uploads/2022/05/01-IOM-WTSD-Eagle-final.pdf) (opened) | Watertight Doors |
 
 ## A. Best choice: very useful, and maker documents found
 
