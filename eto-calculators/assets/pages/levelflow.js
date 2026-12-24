@@ -97,6 +97,7 @@
       `<p>Related: ${A('process.html', 'Process Measurement')} (DP flow and hydrostatic level ranging calculators), ${A('signals.html', 'Signals &amp; Loops')} (4–20 mA), ${A('proxsensors.html', 'Position &amp; Proximity Sensors')} (capacitive and ultrasonic level), ${A('mesensors.html', 'Engine Sensors &amp; Instrumentation')}, ${A('calibration.html', 'Calibration &amp; Loop Check')} and ${A('fuelpurifier.html', 'Fuel Oil System &amp; Purifiers')}.</p>` + NOTE
     ],
     ['switches', '🔘', 'Level switches', () =>
+      `<p>🧊 See a float switch and a fork switch cut open: ${A('levelsw3d.html', 'Level Switch 3D Model')}.</p>` +
       TB(['Type', 'How it works', 'What to know'], [
         ['Float switch', 'A float moves with the level and operates a switch – often a magnet and a reed switch', 'Simple point detection. Test by lifting the float or raising the level'],
         ['Conductive probes', 'The liquid completes a low-voltage AC circuit between electrodes, or between an electrode and the tank wall', 'Only for conductive liquids (water, sea water) – not oil. Several probes of different length give several switch points, e.g. pump on, pump off and alarm. AC drive avoids electrolysis'],
