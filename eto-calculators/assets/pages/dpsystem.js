@@ -58,6 +58,7 @@ return ETO.fig({ id: 'dar', title: 'DP architecture – everything split into re
   const S = [
     ['overview', '🛰️', 'DP overview', () =>
       ETO.promoDP('PRACTISE') + `<p><b>Dynamic Positioning (DP)</b> keeps a vessel at a fixed position and heading (or on a planned track) using only its own thrusters and propellers. A computer compares the measured position and heading with the set-point, calculates the forces needed against wind, waves and current, and commands the thrusters.</p>` +
+      `<p>🧊 See all of it together on a cut ship: ${A('dp2sys3d.html', 'DP 2 System 3D Model')}.</p>` +
       H('How it works') + L([
         '<b>Measure</b>: position reference systems (DGNSS, acoustics, laser, radar, taut wire), heading (gyros), motion (MRU) and wind sensors.',
         '<b>Calculate</b>: DP controller with a mathematical vessel model (Kalman filter) estimates position, velocity and the unknown “current” force; wind is fed forward.',

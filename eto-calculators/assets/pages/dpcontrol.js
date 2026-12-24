@@ -85,6 +85,7 @@
   const S = [
     ['overview', '🧠', 'What the control system is', () =>
       `<p>The DP control system is the thinking part of DP: computers, screens, signal units, two networks and the supplies that keep them alive. The thrusters can be perfect, and position is still lost if this part stops.</p>` +
+      `<p>🧊 See all of it together on a cut ship: ${A('dp2sys3d.html', 'DP 2 System 3D Model')}.</p>` +
       H('What each class has') + TB(['Item', 'DP 1', 'DP 2', 'DP 3'], [
         ['DP computer systems', '1', '2', '2 + 1 back-up in a separate compartment'],
         ['Joystick with automatic heading', 'Yes', 'Yes', 'Yes'],
