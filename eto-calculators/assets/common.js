@@ -99,6 +99,7 @@
     { f: 'jockeypump3d.html', n: 'Jockey Pump 3D Model', i: '🧊', c: '#b91c1c', lvl: 3, d: 'After a real DESMI MVA pump. Turn it, cut it open, take it apart and run it: motor, coupling, shaft seal, eight impellers and guide vanes, check valve, gauge, pressure switch and starter. Why it starts, stops and never may run dry' },
     { f: 'calorifier3d.html', n: 'Hot Water Calorifier 3D Model', i: '🧊', c: '#c2410c', lvl: 3, d: 'After a real Rycroft electric calorifier: tank, copper lining, heater, thermostats, low water probe and panel, cut open.' },
     { f: 'hydrophore3d.html', n: 'Hydrophore System 3D Model', i: '🧊', c: '#0f766e', lvl: 3, d: 'Hydrophore unit with pressure tank, two pumps, check valves, pressure switches, gauge glass, safety valve and control box, cut open' },
+    { f: 'freshwater3d.html', n: 'Fresh Water Maker 3D Model', i: '🧊', c: '#0369a1', lvl: 3, d: 'Plate type fresh water generator: vacuum, ejector, evaporating and cooling plates, salinity cell, dump valve' },
     { f: 'stp3d.html', n: 'Sewage Treatment Plant 3D Model', i: '🧊', c: '#4d7c0f', lvl: 3, d: 'Hamworthy Super Trident STC-13 cut open: air room, settling room, contact room, blower, air lift, floats, dosing pumps, control panel' },
     { f: 'pressuresw3d.html', n: 'Pressure Switch 3D Model', i: '🧊', c: '#0f766e', lvl: 3, d: 'Bellows pressure switch cut open, after Danfoss KP 36: bellows, springs, snap contacts, setting, wiring, tests and faults.' },
     { f: 'mccdrawer3d.html', n: 'MCC Drawer 3D Model', i: '🧊', c: '#475569', lvl: 3, d: 'Motor starter drawer after the ABB MNS module 8E. Turn the handle to OFF, TEST and MOVE, pull it out to the isolated position, open it and take it apart: breaker, contactor, overload relay, spring contacts, control plug, live bars. With positions, contact checks, faults' },
@@ -284,13 +285,13 @@
     ['guide', 'X', 'Future Smart Marine Technologies', 'Autonomous ships (MASS), wind-assisted propulsion, hybrid power & shore power, solar PV, fully electric ships & charging, Li-ion batteries, fuel cells & DC grids, SEEMP & energy efficiency', '#059669', 'mass waps hybrid solarpv eship liion fuelcell energyeff'],
     ['guide', 'R', 'Rules & Regulations', 'SOLAS, Port State Control, ISM Code, STCW, surveys & class', '#475569', 'solasel psc ismcode stcw survey'],
     ['guide', '9', 'Practical Skills & Career', 'Workshop tools, test instruments, multimeter & clamp-meter tricks, handover, interview', '#7c3aed', 'workshop instruments metertricks handover interview'],
-    ['model', 'V', '3D Models', 'Machines you can turn, cut open, take apart and run on the screen', '#0e7490', 'alternator3d avr3d motor3d brake3d slipring3d trafo3d hydpump3d hydcyl3d refcomp3d subpump3d acb3d mccb3d contactor3d overload3d mccdrawer3d vcb3d azimuth3d zdrive3d bowthruster3d cpp3d vsp3d jacking3d valveactuator3d solenoid3d propvalve3d transmitter3d gland3d softstarter3d ups3d vrla3d lithium3d encoder3d ctvt3d mcb3d detectors3d limitprox3d relay3d levelsw3d wtdoor3d davit3d jockeypump3d calorifier3d hydrophore3d stp3d pressuresw3d purifier3d engine3d mainengine3d governor3d compressor3d pump3d vfd3d']
+    ['model', 'V', '3D Models', 'Machines you can turn, cut open, take apart and run on the screen', '#0e7490', 'alternator3d avr3d motor3d brake3d slipring3d trafo3d hydpump3d hydcyl3d refcomp3d subpump3d acb3d mccb3d contactor3d overload3d mccdrawer3d vcb3d azimuth3d zdrive3d bowthruster3d cpp3d vsp3d jacking3d valveactuator3d solenoid3d propvalve3d transmitter3d gland3d softstarter3d ups3d vrla3d lithium3d encoder3d ctvt3d mcb3d detectors3d limitprox3d relay3d levelsw3d wtdoor3d davit3d jockeypump3d calorifier3d hydrophore3d freshwater3d stp3d pressuresw3d purifier3d engine3d mainengine3d governor3d compressor3d pump3d vfd3d']
   ].map(g => ({ sec: g[0], key: g[1], name: g[2], sub: g[3], c: g[4], files: g[5].split(' ').map(f => f + '.html') }));
   const ORDERED = LAYOUT === 'A' ? GROUPS.flatMap(g => g.files).map(f => PAGES.find(p => p.f === f)).filter(Boolean) : PAGES;
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.03.18';
+  const VERSION = '2027.03.19';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 

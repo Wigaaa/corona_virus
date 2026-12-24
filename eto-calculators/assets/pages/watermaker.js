@@ -95,6 +95,7 @@
         'Some plants have a <b>second pass</b> (permeate re-treated) when lower TDS is needed (e.g. boiler feed).']) + NOTE
     ],
     ['evap', '♨️', 'Evaporator / distillation plant', () =>
+      `<p>🧊 A real plate type fresh water generator cut open, with vacuum, ejector, both plates and dump valve: ${A('freshwater3d.html', 'Fresh Water Maker 3D Model')}.</p>` +
       `<p>The common marine type is a <b>single-stage vacuum evaporator</b> (plate or shell-and-tube) heated by main-engine <b>jacket cooling water</b>. Under vacuum, seawater boils at a low temperature, so engine waste heat at typically 70–85 °C is enough.</p>` +
       TB(['Component', 'Function', 'Notes (typical)'], [
         ['Evaporator section (heat exchanger)', 'Jacket water heats seawater feed until it boils', 'Boiling typically around 40–60 °C at the plant vacuum'],
