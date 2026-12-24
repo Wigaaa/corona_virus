@@ -116,7 +116,7 @@
       L(['Check the actual relay manual: the same number may be implemented with different curves, delays and logic by different makers.']) + NOTE
     ],
     ['ctvt', '🔌', 'CTs & VTs', () =>
-      FIG2() + H('Current transformers (IEC 61869-2)') + L([
+      FIG2() + `<p>🧊 See both cut open in 3D, with meters, fuse and short link: ${A('ctvt3d.html', 'CT & VT 3D Model')}.</p>` + H('Current transformers (IEC 61869-2)') + L([
         '<b>Ratio</b>: e.g. 1000/1 A or 1000/5 A – rated secondary current is 1 A or 5 A (IEC 61869-2). The relay must be configured with the same ratio and secondary rating.',
         '<b>Measuring classes</b> (e.g. 0.2, 0.5, 1) are accurate around rated current; <b>protective classes</b> 5P and 10P are specified by composite error (5 % or 10 %) up to the <b>accuracy limit factor (ALF)</b> – e.g. <b>5P10</b> = 5 % composite error at 10 × rated primary current with rated burden connected.',
         '<b>Class PX</b> (low-leakage, defined by knee-point voltage) is used for differential and other schemes where the maker specifies it.',
