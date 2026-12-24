@@ -74,6 +74,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Oily water separator (15 ppm) | Plate separator after US patent 4,802,978, alarm Deckma OMD-24; tank size and valves estimated | `ows3d.html` |
 | Ram type steering gear | Kawasaki RV21-063 (1 ram, 2 cylinders, 2 pump units) after the catalogue and maintenance manual | `steergear3d.html` |
 | CO₂ fire-fighting system | Autronica (Heien-Larssen) high pressure system, manual 70152-G4; cylinder valve after MAIB report 16/2018 | `co23d.html` |
+| Reefer container with refrigeration unit | Carrier PrimeLINE 69NT40-561/-565 (manual T-362), 40 ft high cube box after a Wageningen report and patent US 11,745,938 | `reefer3d.html` |
 
 ## In work
 
@@ -123,7 +124,6 @@ After counting which equipment the guides talk about most, and searching for mak
 | 33 | Fixed gas detector | Fire & Gas Systems, Gas Detectors | Teledyne OLCT IR or Crowcon IREX | [Teledyne manual](https://www.teledynegasandflamedetection.com/sites/teledynegasandflamedetection.com/files/file_attach/OLCTIR_rev%20G.0_English.pdf), [Crowcon manual](https://www.heatingandprocess.com/wp-content/uploads/2016/03/Crowcon-IREX-Fixed-Gas-Detector-User-Manual.pdf) (search only: exploded views) |
 | 34 | Turbine air starter | Engine Starting & Auxiliaries | Ingersoll Rand ST600 | [Parts list](https://azure-na-assets.contentstack.com/v3/assets/bltd89674ca5491ef9a/blta8c76f00de7e1c43/691f43077d45f8df299c6f76/ST600-PLM_ed1.pdf) (search only: section view and parts) |
 | 35 | Navigation light with main and spare LED | Navigation Lights | Den Haan DHR60LED | [Maintenance manual](https://toplicht.imgbolt.de/media/4a/74/16/1746672897/Wartungshandbuch%20DHR60LED_306791.pdf) (search only: exploded view) |
-| 37 | Reefer container (refrigeration unit) | Reefer Containers | Carrier PrimeLINE | [Service manual](https://www.transcentral.carrier.com/CPGTechPubs/ops_service/t372_primeline/t372_primeline/BookCover/BookCover.htm) (search only) |
 | 38 | Reefer socket with interlock | Reefer Containers | Bals or PCE, 32 A, 3 h | [Bals brochure](https://www.bals.com/website/Messestand2018/pdfs/999361_Reefer_Container_Plugs_and_Sockets_web.pdf) (search only: no inside drawing found) |
 | 39 | 15 ppm monitor | Oily Water Separator | Deckma OMD-24 | [Manual](https://insatechmarine.com/media/nneb5rxt/im_omd-24_series_deckma_e.pdf) (search only) |
 | 40 | Crane load pin | Cranes | WIKA FO 51.55 or NOV SP90 | [NOV sheet](https://nov.com/media/nov/files/products/rig/rig-equipment/sp90-load-measuring-shear-pin/series-sp90-load-measuring-shear-pin-spec-sheet.pdf) (search only) |
