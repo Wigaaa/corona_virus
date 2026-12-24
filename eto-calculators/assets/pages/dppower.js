@@ -100,6 +100,7 @@ return ETO.fig({ id: 'dpw', title: 'Open bus vs closed bus – what one fault do
 
   const S = [
     ['overview', '⚡', 'Redundancy groups', () =>
+      `<p>🧊 See a whole DP 2 ship with its split power plant: ${A('psv3d.html', 'Supply Vessel 3D Model')}.</p>` +
       ETO.promoDP('PRACTISE') + `<p>A DP vessel is built from <b>redundancy groups</b>. Each group has its own generators, switchboard section, thrusters, auxiliaries and control supplies. If one group is lost, the others must hold the vessel long enough to stop the work safely.</p>` +
       H('Words you must know') + TB(['Term', 'Meaning (' + TL + ')'], [
         ['Redundancy', 'A component or system can keep or restore its function after a single failure'],

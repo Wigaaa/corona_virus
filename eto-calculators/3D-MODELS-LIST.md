@@ -62,6 +62,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Sewage treatment plant with three rooms, 1740 litres per day | Hamworthy Super Trident STC-13; rooms and insides estimated | `stp3d.html` |
 | Plate type fresh water generator with ejector, salinity cell and dump valve | Alfa Laval AQUA Blue E1 C-type; number of plates and some insides estimated | `freshwater3d.html` |
 | Semi-hermetic twin-screw refrigeration compressor with slide valve and oil separator | Section drawings of patent US 10,670,015 (Johnson Controls-Hitachi); real size, number of teeth, small valves and pipes estimated | `screwcomp3d.html` |
+| Platform supply vessel (whole ship) | VARD 1 08 “Aurora Horizon”, 81.7 m, DP 2 | `psv3d.html` |
 
 ## In work
 
@@ -119,6 +120,7 @@ After counting which equipment the guides talk about most, and searching for mak
 | 42 | Crankcase relief valve | Oil Mist Detection & Crankcase Safety | after a patent drawing | [Patent US 6488048](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6488048) (search only) |
 | 43 | UV reactor | Ballast Water, Sewage | Alfa Laval PureBallast | [Data sheet](https://www.alfalaval.com/globalassets/documents/products/process-solutions/ballast-water-solutions/pureballast-datasheet.pdf) (search only: no section found) |
 | 44 | ICCP anode, reference electrode, shaft earthing | Cathodic Protection | not chosen yet | Only copies on Scribd found; an official document is needed |
+| 46 | Accommodation work barge (whole vessel) | Main & Emergency Switchboards | DY 301 | [Specification](https://daeyang.com.sg/offshore/pdf/dy301_spec.pdf) |
 
 Not searched yet: 45 fuses and fuse switch, 46 RCD, 47 Pt100 and thermocouple in a pocket, 48 AVR and rotating diodes, 49 push buttons and emergency stop, 50 Ex junction box and Ex light, 51 oil mist detector, 52 EPIRB with release unit.
 
