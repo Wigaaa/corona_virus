@@ -27,7 +27,7 @@
   ];
   const S = [];
   S.push(['model', '🧊', '3D model', () => ETO.v3d.model(MODEL) +
-    `<p>More on breakers, interlocks and the rest of the board: ${A('switchboards.html', 'Main & Emergency Switchboards')}. Settings and curves: ${A('protrelays.html', 'Protection Relays & Coordination')}.</p>` + NOTE]);
+    `<p>More on breakers, interlocks and the rest of the board: ${A('switchboards.html', 'Main & Emergency Switchboards')}. See it in a complete board: ${A('msb3d.html', 'Main Switchboard 3D Model')}. Settings and curves: ${A('protrelays.html', 'Protection Relays & Coordination')}.</p>` + NOTE]);
   S.push(['parts', '🧩', 'Parts & checks', () =>
     `<p>The same parts as in the 3D model, in one list. <b>Before any check inside:</b> open the breaker, rack it to disconnected, switch off the control and motor supply, discharge the spring, lock and tag. Racking out the breaker makes the breaker dead, <b>not the busbars and cables behind it</b>.</p>` +
     '<div class="v3-parts">' + PARTS.map(([, n, a, b, c], i) => `<section><h4><i>${i + 1}</i>${n}</h4><p>${a}</p><div><p><em>What fails</em>${b}</p><p><em>What to check</em>${c}</p></div></section>`).join('') + '</div>' +

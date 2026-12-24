@@ -121,7 +121,7 @@
         `<b>HV systems:</b> see the ${A('hvsystems.html', 'High-Voltage Systems')} guide for neutral earthing resistors and earth-fault protection.`]) + NOTE
     ],
     ['hunt', '🔎', 'Step-by-step hunt (AC IT system)', () =>
-      F2() +
+      `<p>🧊 Do the hunt on a 3D switchboard: ${A('msb3d.html', 'Main Switchboard 3D Model')}.</p>` + F2() +
       OL([
         '<b>Read and record</b> the insulation monitor value, time and what was happening (rain, wash-down, a machine just started). A fault that comes and goes with the weather is usually on deck.',
         '<b>Use the locator first</b> if an insulation fault location system is fitted – it shows the faulty feeder without switching anything off.',
