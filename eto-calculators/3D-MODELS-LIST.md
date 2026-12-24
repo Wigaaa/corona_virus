@@ -54,15 +54,17 @@ Nothing at the moment.
 
 ## Chosen, to be done
 
-Chosen by the owner on 24 December 2026. Not started. The makers' documents still have to be found, except where noted.
+Chosen by the owner on 24 December 2026.
 
 | No. | 3D model | For which guides |
 |---|---|---|
-| T1 | Lifeboat davit and winch | Lifeboat & Rescue Boat Launching |
-| T2 | Hydraulic watertight door | Watertight Doors |
-| T3 | Bow (tunnel) thruster | Tunnel Thrusters |
-| T4 | Battery cell, sealed lead-acid (VRLA) | Battery & UPS Systems |
-| T5 | Lithium battery rack | Lithium-ion Battery Systems |
+| T1 | Lifeboat davit and winch, Survitec gravity davit ([data sheet](https://survitecgroup.com/pdf/displaypdf/s_davit_winches_datasheet.pdf), opened) and lifeboat winch [patent US 2427877](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/2427877) (opened: brake and gears) | Lifeboat & Rescue Boat Launching |
+| T2 | Hydraulic watertight door, Winel Eagle, [manual](https://www.winel.nl/content/uploads/2022/05/01-IOM-WTSD-Eagle-final.pdf) (opened) | Watertight Doors |
+| T3 | Bow (tunnel) thruster, Wärtsilä WTT, [outside drawing and sizes](https://www.wartsila.com/marine/products/propulsors-and-gears/thrusters/wartsila-transverse-thrusters) (opened) | Tunnel Thrusters |
+| T4 | Sealed lead-acid (VRLA) battery, Panasonic, [overview](https://hallaweb.jlab.org/tech/Detectors/public_html/manuals/data_sheets-manuals/O-R/P/panasonic/Panasonic_VRLA_Overview.pdf) (opened: cut-open drawing and valve) | Battery & UPS Systems |
+| T5 | Lithium battery rack, Corvus Orca, [data sheet](https://old.corvusenergy.com/wp-content/uploads/2019/04/datasheets_Corvus-Energy_Orca-ESS_2025.02.23.pdf) (opened: picture and sizes; inside must be estimated) | Lithium-ion Battery Systems |
+| T6 | Pressure switch, Danfoss KP / KPI, [data sheet](https://assets.danfoss.com/documents/201057/AI000086439001en-001001.pdf) (opened: inside sketches) | Pumps, Air Compressors, Control Components |
+| T7 | Hydraulic proportional valve, Rexroth 4WRA / 4WRAE, [data sheet RE 29128](https://www.ahlsell.fi/external-assets/Documents/48/40/AssetDocument81264840.pdf) (opened: section and sizes) | Deck Machinery, Cranes, CPP |
 
 ## A. Best choice: very useful, and maker documents found
 
@@ -96,13 +98,11 @@ After counting which equipment the guides talk about most, and searching for mak
 
 | No. | 3D model | For which guides | Real machine | Documents |
 |---|---|---|---|---|
-| 30 | Pressure switch | Pumps, Air Compressors, Control Components | Danfoss KP / KPI | [Data sheet](https://assets.danfoss.com/documents/201057/AI000086439001en-001001.pdf) (opened: inside sketches with part names) |
 | 31 | High-pressure pump for fresh water maker | Fresh Water Maker | Danfoss APP | [Service guide](https://assets.danfoss.com/documents/latest/49910/AX146186502978en-000301.pdf) (opened: section, exploded views, photos) |
 | 32 | Magnetic flow meter | Level & Flow Measurement, Ballast Water | Siemens SITRANS FM MAG 3100 | [Manual](https://cache.industry.siemens.com/dl/files/669/109820669/att_1141111/v1/A5E03005599en_SITRANS_FM_MAG_3100_OI_en-US.pdf) (opened: outside pictures; no inside section seen yet) |
 | 33 | Fixed gas detector | Fire & Gas Systems, Gas Detectors | Teledyne OLCT IR or Crowcon IREX | [Teledyne manual](https://www.teledynegasandflamedetection.com/sites/teledynegasandflamedetection.com/files/file_attach/OLCTIR_rev%20G.0_English.pdf), [Crowcon manual](https://www.heatingandprocess.com/wp-content/uploads/2016/03/Crowcon-IREX-Fixed-Gas-Detector-User-Manual.pdf) (search only: exploded views) |
 | 34 | Turbine air starter | Engine Starting & Auxiliaries | Ingersoll Rand ST600 | [Parts list](https://azure-na-assets.contentstack.com/v3/assets/bltd89674ca5491ef9a/blta8c76f00de7e1c43/691f43077d45f8df299c6f76/ST600-PLM_ed1.pdf) (search only: section view and parts) |
 | 35 | Navigation light with main and spare LED | Navigation Lights | Den Haan DHR60LED | [Maintenance manual](https://toplicht.imgbolt.de/media/4a/74/16/1746672897/Wartungshandbuch%20DHR60LED_306791.pdf) (search only: exploded view) |
-| 36 | Hydraulic proportional valve | Deck Machinery, Cranes, CPP | Rexroth 4WRE | [Data sheet](https://paro.nl/library//storage/datasheets/BoschRexroth/oud/re29061_2012-11.pdf/datasheet.html) (search only: section; the download did not open) |
 | 37 | Reefer container (refrigeration unit) | Reefer Containers | Carrier PrimeLINE | [Service manual](https://www.transcentral.carrier.com/CPGTechPubs/ops_service/t372_primeline/t372_primeline/BookCover/BookCover.htm) (search only) |
 | 38 | Reefer socket with interlock | Reefer Containers | Bals or PCE, 32 A, 3 h | [Bals brochure](https://www.bals.com/website/Messestand2018/pdfs/999361_Reefer_Container_Plugs_and_Sockets_web.pdf) (search only: no inside drawing found) |
 | 39 | 15 ppm monitor | Oily Water Separator | Deckma OMD-24 | [Manual](https://insatechmarine.com/media/nneb5rxt/im_omd-24_series_deckma_e.pdf) (search only) |
@@ -116,4 +116,4 @@ Not searched yet: 45 fuses and fuse switch, 46 RCD, 47 Pt100 and thermocouple in
 
 ## Advice
 
-Build T1 to T5 when the owner says so. After that, 30 and 31 are the safest: their inside drawings were opened and are very good.
+Build T1 to T7 first. After that, 31 is the safest: its inside drawings were opened and are very good.
