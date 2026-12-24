@@ -87,7 +87,8 @@
         'A talk-back or intercom system gives hands-free loudspeaking communication between fixed stations – for example bridge to forward and aft mooring stations, or bridge to the engine room.',
         'It needs the ship’s supply and an amplifier, so it is not an independent means in a blackout unless it is fed from the emergency source as shown on the ship’s drawings.',
         'Outdoor stations need weatherproof (IP-rated) loudspeakers and microphones; check gaskets and cable glands.',
-        'Typical faults: no audio from one station (cable, connector, speaker), howling or feedback (volume, microphone position), dead system (amplifier supply or fuse).']) + NOTE
+        'Typical faults: no audio from one station (cable, connector, speaker), howling or feedback (volume, microphone position), dead system (amplifier supply or fuse).',
+        '🧊 See it in 3D, with the way of the voice and the faults: ' + A('talkback3d.html', 'Talk-Back System 3D Model') + '.']) + NOTE
     ],
     ['rules', '📜', 'What the rules ask for', () =>
       FIG1() +
