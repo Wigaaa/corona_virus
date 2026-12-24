@@ -58,6 +58,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Hydraulic cylinder with position sensor | Rexroth CDH2 MP5, 100/70 mm | `hydcyl3d.html` |
 | Hot water calorifier, electric, 1000 litres | Rycroft storage calorifier | `calorifier3d.html` |
 | Hydrophore unit, two pumps, 500 litres | ZYG-0.5 dual pump unit, sizes and photos; insides estimated | `hydrophore3d.html` |
+| AVR of an alternator, 140 × 125 mm | Leroy-Somer R438; face from the drawing, insides estimated | `avr3d.html` |
 
 ## In work
 
@@ -69,7 +70,6 @@ Chosen by the user on 24 December 2026. All documents were opened and the drawin
 
 | No. | 3D model | Real machine | Documents |
 |---|---|---|---|
-| 63 | AVR | Leroy-Somer R438, outside drawing only (electronics in resin) | [Manual 3971](https://www.leroy-somer.com/documentation_pdf/3971_en.pdf) |
 | 64 | Sewage treatment plant | Hamworthy Super Trident STC-13 | [Leaflet](https://www.rump-kg.de/wp-content/uploads/2020/11/Link-ST-C.pdf) |
 | 65 | Fresh water maker | Alfa Laval AQUA Blue E1 C80 | [Leaflet](https://assets.alfalaval.com/documents/p4fbf77fd/alfa-laval-product-leaflet-aqua-blue-e1-c-en.pdf) |
 | 66 | Screw compressor | Semi-hermetic twin screw, section from a patent without sizes | [Patent US 10670015](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10670015) |

@@ -432,7 +432,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
           const b = M.userData.l.look === 'glass' ? 0.2 : 1, q = g || b < 1; if (M.transparent !== !!q) { M.transparent = !!q; M.depthWrite = !q; M.needsUpdate = true; } M.opacity = g ? (s ? 0.13 : 0.1) * b : b;
         });
         meshes.forEach(m => { m.castShadow = !(S.ex && !S.solo) && !(gh && !on.includes(m.userData.k)) && m.material.opacity > 0.5; }); floor.visible = !S.solo && !S.ex; floor.children[1].visible = !gh; dirty = true;
-        L.forEach(l => { l.on = s ? !!(s.leads && s.leads.includes(l.id)) : (l.id === 'air' || !!l.run) && S.run && !S.ex && !S.solo; l.g.visible = l.on && (!l.when || l.when(ST)); });
+        L.forEach(l => { l.on = s ? !!(s.leads && s.leads.includes(l.id)) : (l.id === 'air' || !!l.run) && S.run && !S.ex && !S.solo; l.g.visible = !!(l.on && (!l.when || l.when(ST))); });
       };
       v.apply = () => { vis(); skin(); old = 2; kick(); };
       const label = () => {
@@ -523,7 +523,7 @@ uniform highp sampler3D eV; uniform vec3 eO, eS; uniform float eC;
         if (S.run) { ang += dt * 1.5 * (MO && MO.turn ? MO.turn(ST) : 1); ph = (ph + dt * 0.45) % 1; more = true; }
         if (move(real)) { more = true; if (level < 1) dirty = true; }
         exE = exT * exT * (3 - 2 * exT); place();
-        L.forEach(l => { if (l.when) l.g.visible = l.on && l.when(ST); if (l.rate) l.g.rotation.x = ang * l.rate; if (l.mv && l.g.visible) { l.g.position.set(0, 0, 0); l.g.rotation.set(0, 0, 0); l.mv(l.g, ST, ang); } if (l.g.visible) l.beads.forEach((b, i) => b.position.copy(l.cu.getPointAt((ph + i / 3) % 1))); });
+        L.forEach(l => { if (l.when) l.g.visible = !!(l.on && l.when(ST)); if (l.rate) l.g.rotation.x = ang * l.rate; if (l.mv && l.g.visible) { l.g.position.set(0, 0, 0); l.g.rotation.set(0, 0, 0); l.mv(l.g, ST, ang); } if (l.g.visible) l.beads.forEach((b, i) => b.position.copy(l.cu.getPointAt((ph + i / 3) % 1))); });
         if (fly) { fly.t = Math.min(1, fly.t + dt * 1.5); const q = fly.t * fly.t * (3 - 2 * fly.t); cam.position.lerpVectors(fly.p0, fly.q.p, q); C.target.lerpVectors(fly.t0, fly.q.t, q); if (fly.t >= 1) land(); more = true; }
         if (vel.tx || vel.ty || vel.x || vel.y) { const f = 1 - Math.exp(-real * 12); vel.x += (vel.tx - vel.x) * f; vel.y += (vel.ty - vel.y) * f; if (!vel.tx && !vel.ty && Math.hypot(vel.x, vel.y) < 0.02) vel.x = vel.y = 0; else if (S.mode === 'mv') pan(vel.x * real * 0.5, vel.y * real * 0.5); else orbit(vel.x * real * 1.3, vel.y * real * 1.1); more = true; }
         if (C.update()) more = true;

@@ -257,7 +257,7 @@
     l('so', RD, 9, s => s.r > 0.1, [[197, 1780, 6], [197, 1862, 6, 6], [226, 1880, 6, 10], [330, 1880, 6, 10], [375, 1870, 6, 14], [375, 1700, 6]]); l('ex', VI, 9, s => s.x, [[-60, 1400, 10], [-60, 1640, 10]]); l('ex', VI, 9, s => s.x, [[60, 1400, 10], [60, 1640, 10]]);
     l('ai', 0x06b6d4, 6, s => s.v > 0.1, [[-290, 2050, 6], [-236, 1990, 6, 20], [-200, 1950, 6, 8], [-200, 1932, 6], [-168, 1914, 6, 5], [-200, 1890, 6, 8], [-200, 1700, 6]]); l('do', CO, 10, s => s.d, [[-300, 111, 8], [-590, -14, 8, 30], [-640, -130, 8]]);
     K.lead('su', [], RD, { glow: 1, op: 0.5, when: s => s.s, run: 1, geo: [rev([[560, 420], [600, 441, 10], [1000, 441], [1040, 420, 10], [1000, 400, 60], [800, 372, 90], [600, 400, 60]], 72, 90, 270).applyMatrix4(VF)] });
-    l('wd', VI, 12, s => (s.w || 0) < 0.99, [[760, SY, 150], [1060, SY, 150]], { mv: pull });
+    l('wd', VI, 12, s => (s.w || 0) < 0.99, [[760, SY, 150], [1060, SY, 150]], { mv: pull, run: 0 });
 
   }
   const D1 = 'https://airtrend.rs/sites/default/files/images/pdf/rycroft/elektrokotlovi-protocni_i_sa_akumulacijom-electric_water_heaters.pdf', D2 = 'https://ormandygroup.com/media/621e4833f085d/Storage%20&%20Non%20storage%20Calorifiers%20Operating%20Manual.pdf', D3 = 'https://ormandygroup.com/media/65b8ad8a02717/AquaLec%20User%20Manual.pdf';
