@@ -189,6 +189,7 @@ return ETO.fig({ id: 'jops', title: 'Jack-up operation sequence (side view, not 
       `<p>Related pages: ${A('jacking.html', 'Jacking System')}, ${A('vfd.html', 'VFDs & Drives')}, ${A('plant.html', 'Power Plant &amp; Load Balance')}.</p>` + NOTE
     ],
     ['electric', '⚙️', 'Electric rack-and-pinion system', () =>
+      `<p>🧊 A whole vessel with four lattice legs, 48 motors, drives, braking resistors and ratchet chocks: ${A('liftboat3d.html', 'Lattice-Leg Jack-Up 3D Model')}.</p>` +
       `<p>Each leg chord carries a <b>rack</b> (one or two-sided). Each leg has a number of <b>jacking units</b> (pinions) arranged on the chords inside the jack-house / leg well. Large units may have many pinions per leg (often in the order of 12–24 per leg on a 3-chord truss leg – design dependent).</p>` +
       TB(['Component', 'Function', 'Typical notes'], [
         ['AC induction motor', 'Drives one pinion through a gearbox', 'Squirrel-cage, often IP56 or better, with space heaters and thermistors / PT100'],
