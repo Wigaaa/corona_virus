@@ -120,7 +120,7 @@
       CALC('protection.html', 'Short-circuit & Protection') + NOTE
     ],
     ['devices', '🧯', 'Fuses & breakers', () =>
-      F3() + `<p>🧊 See a moulded-case breaker in 3D, cut open, with bimetal, magnet and arc plates: ${A('mccb3d.html', 'MCCB 3D Model')}.</p>` +
+      F3() + `<p>🧊 See a moulded-case breaker in 3D, cut open, with bimetal, magnet and arc plates: ${A('mccb3d.html', 'MCCB 3D Model')}. For the small one on the rail: ${A('mcb3d.html', 'MCB 3D Model')}.</p>` +
       L([
         '<b>Fuse</b> – a wire that melts. Fast, high breaking capacity and current-limiting. Replace like-for-like: same type, rating and breaking capacity – never bigger.',
         '<b>MCB</b> (IEC 60898-1) – small fixed-rating breaker for final circuits. Curves: <b>B</b> 3–5 × In, <b>C</b> 5–10 × In, <b>D</b> 10–20 × In instantaneous. Thermal: no trip at 1.13 × In, trip at 1.45 × In within 1 hour.',
