@@ -180,6 +180,7 @@ return ETO.fig({ id: 'prs', title: 'Restart after blackout – sequential groups
         'Know the location and wiring of all <b>remote emergency stops</b>.']) + NOTE
     ],
     ['ex', '💥', 'Ex pumps & remote stops', () =>
+      `<p>🧊 Pump in gas, drive in safe air: see the gas-tight shaft gland and its sensors on a whole ship: ${A('tanker3d.html', 'Oil Tanker 3D Model')}.</p>` +
       H('Pumps in hazardous areas') + L([
         'Cargo pump rooms, cargo deck on tankers, drill floor and mud areas offshore are hazardous zones – motors, junction boxes, sensors and switches must be <b>Ex-certified</b> for the zone, gas group and temperature class.',
         'Typical protection types for motors: Ex d (flameproof), Ex e (increased safety), Ex p (pressurised), Ex nA (Zone 2).',
