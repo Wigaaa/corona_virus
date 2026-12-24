@@ -29,6 +29,7 @@ return ETO.fig({ id: 'ttn', title: 'Bow tunnel thruster – transverse section (
     drv: ['VFD or starter', 'VFD for FP units; DOL, star-delta, auto-transformer or soft starter for constant-speed CP units.'] } }); };
   const S = [
     ['overview', '↔️', 'Tunnel thruster overview', () =>
+      `<p>🧊 See a bow thruster cut open, from motor to propeller: ${A('bowthruster3d.html', 'Bow Thruster 3D Model')}.</p>` +
       `<p>A <b>tunnel thruster</b> is a propeller in a transverse tunnel through the hull, at the bow and / or the stern. It gives <b>side force only</b> – for berthing, manoeuvring and DP. The power train, readiness chain, emergency stop, protection and sea trials common to all thrusters are in the ${OV} guide.</p>` +
       H('Construction') + L([
         '<b>Tunnel</b> – a tube built into the hull; the propeller sits in the middle in a gear housing held by struts.',
