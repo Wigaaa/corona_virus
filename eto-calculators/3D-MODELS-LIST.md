@@ -43,6 +43,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Encoder with hollow shaft | Baumer EIL580P-T | `encoder3d.html` |
 | Current and voltage transformer | ABB KOKM 1 FC 8 and ABB TJC 4 | `ctvt3d.html` |
 | Miniature circuit breaker (MCB) | ABB S200, two poles, C16 | `mcb3d.html` |
+| Smoke, heat and flame detector | Apollo Discovery (marine), FlameSpec FLS-IR3 | `detectors3d.html` |
 
 ## In work
 

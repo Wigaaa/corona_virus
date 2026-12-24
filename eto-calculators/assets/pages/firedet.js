@@ -136,6 +136,7 @@
     ],
     ['detect', '🔍', 'Detectors & panel', () =>
       F4() +
+      `<p>🧊 See all three cut open, with the dark chamber, the heat sensor and the infrared eyes: ${A('detectors3d.html', 'Fire Detectors 3D Model')}.</p>` +
       TB(['Detector', 'Requirement / use'], [
         ['Smoke (stairways, corridors, escape routes in accommodation)', 'Operates before 12.5 % obscuration per metre, but not below 2 % per metre (FSS Code 9)'],
         ['Heat', 'Operates between 54 °C and 78 °C at a slow temperature rise (FSS Code 9); for galleys, laundries and similar'],
