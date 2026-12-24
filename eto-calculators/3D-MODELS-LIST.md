@@ -52,6 +52,18 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 
 Nothing at the moment.
 
+## Chosen, to be done
+
+Chosen by the owner on 24 December 2026. Not started. The makers' documents still have to be found, except where noted.
+
+| No. | 3D model | For which guides |
+|---|---|---|
+| T1 | Lifeboat davit and winch | Lifeboat & Rescue Boat Launching |
+| T2 | Hydraulic watertight door | Watertight Doors |
+| T3 | Bow (tunnel) thruster | Tunnel Thrusters |
+| T4 | Battery cell, sealed lead-acid (VRLA) | Battery & UPS Systems |
+| T5 | Lithium battery rack | Lithium-ion Battery Systems |
+
 ## A. Best choice: very useful, and maker documents found
 
 "Opened" = the document was opened and the drawings were seen. "Search only" = known from search results; open and check it before building.
@@ -72,15 +84,36 @@ Nothing at the moment.
 | 18 | Mooring winch | Deck Machinery | Kawasaki [deck machinery manual](https://global.kawasaki.com/en/industrial_equipment/hydraulic/support/pdf/Deck-Machinery-Maintenance-Manual_1st-e.pdf) (search only) |
 | 29 | Turbocharger | Diesel engines | MAN: outside drawings only |
 
-## C. Good ideas, documents not searched yet
+## C. Good idea, documents not opened yet
 
 | No. | 3D model | For which guides |
 |---|---|---|
-| 19 | Lifeboat davit and winch | Lifeboat & Rescue Boat Launching |
-| 20 | Hydraulic watertight door | Watertight Doors |
-| 21 | Lift machine with brake and safety gear | Lifts on Ships |
-| 22 | Lithium battery rack | Lithium-ion Battery Systems |
+| 21 | Lift machine with brake and safety gear (TK Elevator [machine](https://shop-us.tkelevator.com/media/download_files/component_manuals/gd_2_machine.pdf) and [governor](https://shop-us.tkelevator.com/media/download_files/component_manuals/governors.pdf) manuals, search only) | Lifts on Ships |
+
+## New ideas, second search (24 December 2026)
+
+After counting which equipment the guides talk about most, and searching for makers' documents. "Opened" and "search only" mean the same as in part A.
+
+| No. | 3D model | For which guides | Real machine | Documents |
+|---|---|---|---|---|
+| 30 | Pressure switch | Pumps, Air Compressors, Control Components | Danfoss KP / KPI | [Data sheet](https://assets.danfoss.com/documents/201057/AI000086439001en-001001.pdf) (opened: inside sketches with part names) |
+| 31 | High-pressure pump for fresh water maker | Fresh Water Maker | Danfoss APP | [Service guide](https://assets.danfoss.com/documents/latest/49910/AX146186502978en-000301.pdf) (opened: section, exploded views, photos) |
+| 32 | Magnetic flow meter | Level & Flow Measurement, Ballast Water | Siemens SITRANS FM MAG 3100 | [Manual](https://cache.industry.siemens.com/dl/files/669/109820669/att_1141111/v1/A5E03005599en_SITRANS_FM_MAG_3100_OI_en-US.pdf) (opened: outside pictures; no inside section seen yet) |
+| 33 | Fixed gas detector | Fire & Gas Systems, Gas Detectors | Teledyne OLCT IR or Crowcon IREX | [Teledyne manual](https://www.teledynegasandflamedetection.com/sites/teledynegasandflamedetection.com/files/file_attach/OLCTIR_rev%20G.0_English.pdf), [Crowcon manual](https://www.heatingandprocess.com/wp-content/uploads/2016/03/Crowcon-IREX-Fixed-Gas-Detector-User-Manual.pdf) (search only: exploded views) |
+| 34 | Turbine air starter | Engine Starting & Auxiliaries | Ingersoll Rand ST600 | [Parts list](https://azure-na-assets.contentstack.com/v3/assets/bltd89674ca5491ef9a/blta8c76f00de7e1c43/691f43077d45f8df299c6f76/ST600-PLM_ed1.pdf) (search only: section view and parts) |
+| 35 | Navigation light with main and spare LED | Navigation Lights | Den Haan DHR60LED | [Maintenance manual](https://toplicht.imgbolt.de/media/4a/74/16/1746672897/Wartungshandbuch%20DHR60LED_306791.pdf) (search only: exploded view) |
+| 36 | Hydraulic proportional valve | Deck Machinery, Cranes, CPP | Rexroth 4WRE | [Data sheet](https://paro.nl/library//storage/datasheets/BoschRexroth/oud/re29061_2012-11.pdf/datasheet.html) (search only: section; the download did not open) |
+| 37 | Reefer container (refrigeration unit) | Reefer Containers | Carrier PrimeLINE | [Service manual](https://www.transcentral.carrier.com/CPGTechPubs/ops_service/t372_primeline/t372_primeline/BookCover/BookCover.htm) (search only) |
+| 38 | Reefer socket with interlock | Reefer Containers | Bals or PCE, 32 A, 3 h | [Bals brochure](https://www.bals.com/website/Messestand2018/pdfs/999361_Reefer_Container_Plugs_and_Sockets_web.pdf) (search only: no inside drawing found) |
+| 39 | 15 ppm monitor | Oily Water Separator | Deckma OMD-24 | [Manual](https://insatechmarine.com/media/nneb5rxt/im_omd-24_series_deckma_e.pdf) (search only) |
+| 40 | Crane load pin | Cranes | WIKA FO 51.55 or NOV SP90 | [NOV sheet](https://nov.com/media/nov/files/products/rig/rig-equipment/sp90-load-measuring-shear-pin/series-sp90-load-measuring-shear-pin-spec-sheet.pdf) (search only) |
+| 41 | Fire damper with spring-return motor | Fire Doors, Dampers & Ventilation | Belimo BF24 | [Data sheet](https://www.belimo.com/mam/general-documents/datasheets/en-gb/belimo_BF24-ST_datasheet_en-gb.pdf) (search only: inside must be estimated) |
+| 42 | Crankcase relief valve | Oil Mist Detection & Crankcase Safety | after a patent drawing | [Patent US 6488048](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6488048) (search only) |
+| 43 | UV reactor | Ballast Water, Sewage | Alfa Laval PureBallast | [Data sheet](https://www.alfalaval.com/globalassets/documents/products/process-solutions/ballast-water-solutions/pureballast-datasheet.pdf) (search only: no section found) |
+| 44 | ICCP anode, reference electrode, shaft earthing | Cathodic Protection | not chosen yet | Only copies on Scribd found; an official document is needed |
+
+Not searched yet: 45 fuses and fuse switch, 46 RCD, 47 Pt100 and thermocouple in a pocket, 48 AVR and rotating diodes, 49 push buttons and emergency stop, 50 Ex junction box and Ex light, 51 oil mist detector, 52 EPIRB with release unit.
 
 ## Advice
 
-Start with the lowest numbers. An ETO meets these most often, and their documents look good.
+Build T1 to T5 when the owner says so. After that, 30 and 31 are the safest: their inside drawings were opened and are very good.
