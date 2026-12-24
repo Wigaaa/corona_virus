@@ -100,6 +100,7 @@
 
   const S = [
     ['overview', '🧭', 'Overview', () =>
+      `<p>🧊 See the whole power way to the boxes in 3D: ${A('container3d.html', 'Container Ship 3D Model')}.</p>` +
       '<p>A container ship can carry hundreds or thousands of refrigerated containers (reefers). Each one is a small refrigeration plant on a plug. The ETO keeps the reefer power system, sockets, monitoring and alarms healthy, and works with the carrier’s reefer technicians on the units.</p>' +
       L(['Reefer power supply – transformers, boards, sockets, plugs and earth faults.', 'The reefer unit and its controller – how it makes cold, chilled and frozen modes.', 'Load and PMS – generator sizing, load shedding and restart after blackout.', 'Monitoring, alarms and fault-finding.']) +
       `<p>Related: ${A('pmsguide.html', 'Power Management System')} · ${A('earthfault.html', 'Earth Fault Hunting')} · ${A('chiller.html', 'Chiller &amp; Refrigeration Plant')} · ${A('safety.html', 'Electrical Safety & Isolation')}.</p>` + NOTE

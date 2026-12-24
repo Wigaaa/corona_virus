@@ -66,6 +66,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Jack-up barge (whole vessel) | Seafox 7 (MSC SEA-2000), four legs, hydraulic pins | `jackup3d.html` |
 | Accommodation work barge (whole vessel) | DY 301, 300 persons, eight mooring winches | `barge3d.html` |
 | Lattice-leg jack-up with 48 rack and pinion motors (whole vessel) | Irish Sea Pioneer (1995), four legs of 73.8 m; insides of gear cases estimated | `liftboat3d.html` |
+| Container ship (whole vessel) | Seatrade Ecuador, 1,781 TEU, 641 reefer plugs | `container3d.html` |
 
 ## In work
 
@@ -123,7 +124,6 @@ After counting which equipment the guides talk about most, and searching for mak
 | 42 | Crankcase relief valve | Oil Mist Detection & Crankcase Safety | after a patent drawing | [Patent US 6488048](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6488048) (search only) |
 | 43 | UV reactor | Ballast Water, Sewage | Alfa Laval PureBallast | [Data sheet](https://www.alfalaval.com/globalassets/documents/products/process-solutions/ballast-water-solutions/pureballast-datasheet.pdf) (search only: no section found) |
 | 44 | ICCP anode, reference electrode, shaft earthing | Cathodic Protection | not chosen yet | Only copies on Scribd found; an official document is needed |
-| 49 | Container ship (whole vessel) | Reefer Containers | to be chosen | A real general arrangement is needed |
 | 50 | Bulk carrier (whole vessel) | Main & Emergency Switchboards | Kamsarmax, Neda Maritime | [Fleet book](https://www.nedamaritime.gr/img/media_room/brochures/32P-NEDA-DRY-CARGO.pdf) (opened) |
 | 51 | LNG carrier (whole vessel) | Dual-Fuel & Gas Engines | to be chosen | A real general arrangement is needed |
 | 52 | Oil tanker (whole vessel) | Tank Gauging & Remote Sounding | Aframax, Neda Maritime | [Fleet book](https://www.nedamaritime.gr/img/media_room/brochures/32P-NEDA-WET-CARGO.pdf) (opened) |
