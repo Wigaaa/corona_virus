@@ -19,6 +19,7 @@
       `<p>Related pages: ${A('motor.html', 'Motors')}, ${A('tempsensors.html', 'Temperature Sensors')}, ${A('pumps.html', 'Pumps')}.</p>` + NOTE
     ],
     ['refrig', '🧪', 'Refrigerants & environment', () =>
+      `<p>🧊 A real twin-screw refrigeration compressor cut open, with motor, slide valve, oil separator and motor protection: ${A('screwcomp3d.html', 'Screw Compressor 3D Model')}.</p>` +
       TB(['Refrigerant', 'Type', 'Typical marine use', 'Notes'], [
         ['R404A', 'HFC blend', 'Provision plants (low temperature)', 'Very high GWP – being phased down and replaced in many fleets'],
         ['R134a', 'HFC single', 'Chillers (screw / centrifugal), AC', 'Medium-high GWP; lower pressures'],

@@ -61,6 +61,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | AVR of an alternator, 140 × 125 mm | Leroy-Somer R438; face from the drawing, insides estimated | `avr3d.html` |
 | Sewage treatment plant with three rooms, 1740 litres per day | Hamworthy Super Trident STC-13; rooms and insides estimated | `stp3d.html` |
 | Plate type fresh water generator with ejector, salinity cell and dump valve | Alfa Laval AQUA Blue E1 C-type; number of plates and some insides estimated | `freshwater3d.html` |
+| Semi-hermetic twin-screw refrigeration compressor with slide valve and oil separator | Section drawings of patent US 10,670,015 (Johnson Controls-Hitachi); real size, number of teeth, small valves and pipes estimated | `screwcomp3d.html` |
 
 ## In work
 
@@ -72,7 +73,6 @@ Chosen by the user on 24 December 2026. All documents were opened and the drawin
 
 | No. | 3D model | Real machine | Documents |
 |---|---|---|---|
-| 66 | Screw compressor | Semi-hermetic twin screw, section from a patent without sizes | [Patent US 10670015](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10670015) |
 
 ## A. Best choice: very useful, and maker documents found
 
