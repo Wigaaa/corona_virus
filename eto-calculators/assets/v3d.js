@@ -412,7 +412,7 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
       const p = S.solo && part(S.solo);
       fig.classList.toggle('solo', !!p); fig.classList.toggle('nocut', !!(p && V && !V.cuts(S.solo))); fig.classList.toggle('nodet', !!(p && !S.det)); fig.classList.toggle('fv', S.fs && S.fv);
       ti.innerHTML = p ? `${esc(p[1])} <span class="v3-no">${idx(S.solo) + 1} of ${o.parts.length}</span>` : esc(o.title);
-      fig.classList.toggle('apart', S.ex && !p); fig.classList.toggle('steps', S.step >= 0 && !p); fig.classList.toggle('padon', S.pad);
+      fig.classList.toggle('apart', S.ex && !p); fig.classList.toggle('steps', S.step >= 0 && !p); fig.classList.toggle('padon', S.pad); fig.classList.toggle('afloat', !!(o.ship && o.ship.sea !== false && S.sea && !S.cut && !S.ex && !p));
       const q = a => fig.querySelector(`[data-a=${a}]`), on = (a, x) => { const b = q(a); if (b) { b.classList.toggle('on', !!x); b.setAttribute('aria-pressed', !!x); } }, say = (a, i, t) => { const b = q(a); if (b.dataset.i !== i) { b.dataset.i = i; b.innerHTML = svg(i) + `<span>${t}</span>`; } };
       on('cut', S.cut); on('st', S.step >= 0); on('sea', S.sea && !S.cut && !S.ex); on('dt', S.det); on('wh', S.wh); on('lab', labOn());
       say('ex', S.ex ? 'whole' : 'apart', S.ex ? 'Assemble' : 'Disassemble'); q('ex').classList.toggle('on', S.ex); say('run', S.run ? 'halt' : 'run', S.run ? 'Stop' : 'Run'); q('run').classList.toggle('on', S.run); // the word says what the next tap does
