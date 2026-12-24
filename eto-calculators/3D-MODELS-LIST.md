@@ -56,6 +56,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Lifeboat davit and winch | Ningbo New Marine NMD85KN (brake inside after patent US 2427877) | `davit3d.html` |
 | Jockey pump (vertical multistage) | DESMI MVA5-8 | `jockeypump3d.html` |
 | Hydraulic cylinder with position sensor | Rexroth CDH2 MP5, 100/70 mm | `hydcyl3d.html` |
+| Hot water calorifier, electric, 1000 litres | Rycroft storage calorifier | `calorifier3d.html` |
 
 ## In work
 
@@ -67,7 +68,6 @@ Chosen by the user on 24 December 2026. All documents were opened and the drawin
 
 | No. | 3D model | Real machine | Documents |
 |---|---|---|---|
-| 61 | Hot water calorifier | Rycroft electric storage calorifier | [Catalogue](https://airtrend.rs/sites/default/files/images/pdf/rycroft/elektrokotlovi-protocni_i_sa_akumulacijom-electric_water_heaters.pdf) |
 | 62 | Hydrophore system | ZYG dual pump unit, sizes and photos only | [Product page](https://lwmarine.com/product/marine-modular-hydrophore-tank/) |
 | 63 | AVR | Leroy-Somer R438, outside drawing only (electronics in resin) | [Manual 3971](https://www.leroy-somer.com/documentation_pdf/3971_en.pdf) |
 | 64 | Sewage treatment plant | Hamworthy Super Trident STC-13 | [Leaflet](https://www.rump-kg.de/wp-content/uploads/2020/11/Link-ST-C.pdf) |

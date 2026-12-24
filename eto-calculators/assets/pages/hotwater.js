@@ -69,6 +69,7 @@
         'Air conditioning plant: ' + A('chiller.html', 'Chiller &amp; Refrigeration Plant') + '.']) + NOTE
     ],
     ['calorifier', '🛢️', 'Calorifiers & immersion heaters', () =>
+      `<p>🧊 A calorifier cut open, with heater, both thermostats, low water probe and control panel: ${A('calorifier3d.html', 'Hot Water Calorifier 3D Model')}.</p>` +
       FIG1() +
       L([
         'A calorifier is an insulated hot water storage tank. This guide covers calorifiers heated by electric immersion heaters.',
