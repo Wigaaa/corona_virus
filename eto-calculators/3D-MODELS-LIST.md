@@ -72,6 +72,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Oil tanker (whole vessel) | STX Aframax, 250 m, drawing of the Suvretta | `tanker3d.html` |
 | DC motor with commutator, brushes and fan | ABB DMI 225N; sizes from the drawing, some insides estimated | `dcmotor3d.html` |
 | Oily water separator (15 ppm) | Plate separator after US patent 4,802,978, alarm Deckma OMD-24; tank size and valves estimated | `ows3d.html` |
+| Ram type steering gear | Kawasaki RV21-063 (1 ram, 2 cylinders, 2 pump units) after the catalogue and maintenance manual | `steergear3d.html` |
 
 ## In work
 
@@ -136,7 +137,6 @@ Not searched yet: 45 fuses and fuse switch, 46 RCD, 47 Pt100 and thermocouple in
 
 | No. | 3D model | Real machine or drawing |
 |---|---|---|
-| 65 | Ram type steering gear | Kawasaki, [maintenance manual](https://global.kawasaki.com/en/industrial_equipment/hydraulic/support/pdf/Steering-Gear-Maintenance-Manual_1st-e.pdf) (opened) – chosen |
 | 67 | Eddy current brake | [Patent US 4398111](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4398111) (Baylor, opened) |
 | 68 | Thermostatic expansion valve | Danfoss TE (opened) |
 | 69 | HV vacuum contactor | ABB V-Contact (opened) |

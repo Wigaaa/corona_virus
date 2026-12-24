@@ -1149,12 +1149,12 @@ html.v3-on,html.v3-on body{overflow:hidden}
 /* no 3D on this device: the picture, the steps and the parts list still work */
 .v3.no3d .v3-ov{visibility:visible}.v3.no3d .v3-tl,.v3.no3d .v3-tr,.v3.no3d .v3-nav,.v3.no3d .v3-sc,.v3.no3d .v3-h,.v3.no3d .v3-fs,.v3.no3d .v3-ov .v3-d:not([data-a=st]){display:none}.v3.no3d .v3-ms{top:10px;bottom:auto}
 @media (max-width:640px){.v3{padding:10px}.v3-w{height:clamp(370px,58vh,500px)}}
-.v3.fs .v3-in{max-height:24vh;overflow:auto;margin:8px 0}
+.v3.fs .v3-in{max-height:24vh;overflow:auto;margin:8px 0}.v3.fs .v3-ls{flex:0 1 auto;min-height:0;max-height:26vh;overflow:auto}.v3.fs>figcaption,.v3.fs>.v3-h,.v3.fs>.v3-in{flex:none}@media (max-height:720px) and (orientation:portrait){.v3.fs>.v3-h{display:none}.v3.fs .v3-in{max-height:18vh}.v3.fs .v3-ls{max-height:17vh}}
 /* full screen on wide screens and phones held sideways: picture left, text and parts right */
 @media (min-width:900px),(max-height:520px) and (orientation:landscape){
   .v3.fs{display:grid;grid-template-columns:minmax(0,1fr) 350px;grid-template-rows:auto auto auto minmax(0,1fr);column-gap:14px}
   .v3.fs>*{grid-column:2}.v3.fs .v3-w{grid-column:1;grid-row:1/-1}.v3.fs figcaption{grid-row:1}.v3.fs .v3-h{grid-row:2}.v3.fs .v3-in{grid-row:3;max-height:none}
-  .v3.fs .v3-ls{grid-row:4;overflow:auto}.v3.fs .v3-ls>div{flex-wrap:wrap}.v3.fs.solo .v3-in{grid-row:3/-1;align-self:start;max-height:100%}
+  .v3.fs .v3-ls{grid-row:4;max-height:none;overflow:auto}.v3.fs .v3-ls>div{flex-wrap:wrap}.v3.fs.solo .v3-in{grid-row:3/-1;align-self:start;max-height:100%}
 }
 @media (max-height:520px) and (orientation:landscape){
   .v3.fs{grid-template-columns:minmax(0,1fr) 260px;column-gap:10px}.v3.fs .v3-h,.v3.fs .v3-ls{display:none}.v3.fs .v3-in{grid-row:3/-1;align-self:start;max-height:100%;margin-bottom:0}.v3.fs figcaption{margin-bottom:6px}
