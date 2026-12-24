@@ -121,6 +121,7 @@ return ETO.fig({ id: 'prs', title: 'Restart after blackout – sequential groups
         `See ${A('vfd.html', 'VFDs & Drives')} and ${A('motor.html', 'Motors')}.`]) + NOTE
     ],
     ['control', '🎛️', 'Control & automation', () =>
+      `<p>🧊 A hydrophore unit cut open, with air cushion, pressure switches, check valves and control box: ${A('hydrophore3d.html', 'Hydrophore System 3D Model')}.</p>` +
       H('Duty / standby changeover') + L([
         'Two (or more) pumps for one service: one is <b>duty</b>, the other <b>standby</b>, selected on the starter panel or the IAS (alarm and monitoring system).',
         'Standby starts automatically on: duty pump trip (overload / feedback lost), <b>low discharge pressure</b>, or low flow.',
