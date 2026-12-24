@@ -125,6 +125,7 @@ return ETO.fig({ id: 'eic', title: 'Ignition source control – shunt-trip group
       `<p>Related pages: ${A('firegas.html', 'Fire &amp; Gas Systems – Offshore')}, ${A('hazardous.html', 'Hazardous Areas &amp; Ex Equipment')}, ${A('safety.html', 'Electrical Safety &amp; Isolation')}.</p>` + NOTE
     ],
     ['levels', '🪜', 'ESD levels & philosophy', () =>
+      `<p>🧊 See the shut-down with the shore link on a whole ship: ${A('lng3d.html', 'LNG Carrier 3D Model')}.</p>` +
       `<p>Shutdowns are arranged in a <b>hierarchy</b>: a higher level always includes all actions of the levels below it. <b>Names and numbering are installation-specific</b> – on one platform “ESD 1” is the most severe, on another it is the least. Always check your own ESD philosophy and C&amp;E charts.</p>` +
       H('Typical hierarchy (example only)') + TB(['Level (example)', 'Typical trigger', 'Typical actions'], [
         ['APS – Abandon Platform Shutdown', 'Manual only, from lifeboat stations / CCR / helideck by OIM decision', 'All lower-level actions plus shutdown of all power incl. main and often emergency generation except selected battery-backed services (emergency lighting, comms, nav aids)'],
