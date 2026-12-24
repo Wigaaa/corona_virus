@@ -124,6 +124,7 @@
         `Lead-acid / NiCd batteries, chargers, UPS and conventional battery rooms: ${A('upsguide.html', 'Battery & UPS Systems')}.`]) + NOTE
     ],
     ['cells', '🧩', 'Cells, modules & BMS', () =>
+      `<p>🧊 See a ship battery pack opened, from cell to gas duct: ${A('lithium3d.html', 'Lithium Battery Pack 3D Model')}.</p>` +
       F1() + H('From cell to system') + TB(['Level', 'What it is'], [
         ['Cell', 'The basic unit – cylindrical, prismatic or pouch. Nominal voltage about 3.2 V (LFP) to 3.6–3.7 V (NMC) per cell.'],
         ['Module', 'Cells in series / parallel in one housing, with a monitoring board for cell voltages and temperatures.'],
