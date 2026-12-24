@@ -83,6 +83,7 @@
 
   const S = [
     ['overview', '🗺️', 'Overview & single-line', () =>
+      `<p>🧊 A whole barge with five generators, its main switchboard one deck higher and the emergency set: ${A('barge3d.html', 'Accommodation Barge 3D Model')}.</p>` +
       FIG() + `<p>The <b>Main Switchboard (MSB)</b> collects the power from the main generators and distributes it to the large consumers, motor control centres and distribution boards. The <b>Emergency Switchboard (ESB)</b> is fed from the MSB in normal service and from the emergency generator after a blackout, and supplies the emergency services required by SOLAS.</p>` +
       H('Typical single-line arrangement') + L([
         '<b>Generator sections</b>: each generator connects through its own generator circuit breaker (ACB on LV, VCB on HV) to a busbar section.',
