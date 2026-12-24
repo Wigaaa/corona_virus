@@ -111,6 +111,7 @@ return ETO.fig({ id: 'nls', title: 'Signal lights – vertical all-round lights 
         'COLREG lights (masthead, sidelights, stern, anchor, NUC / RAM, towing, etc.) are controlled from a dedicated <b>navigation light control panel</b> on the bridge.',
         'Each light has its own circuit with switch, protection and status indication on the panel.',
         'Double lanterns are selected primary / spare from the panel – see the lanterns tab.']) +
+      '<p>🧊 See it work, with a failed lamp, a lost supply and a blown fuse: ' + A('navpanel3d.html', 'Navigation Lights Panel 3D Model') + '.</p>' +
       NF2() + H('Two supplies and changeover') + L([
         'Typically <b>two independent supplies</b>: one from the MSB and one from the ESB (or main + emergency), with automatic or manual changeover – class rules govern.',
         'Navigation lights are among the services the emergency source of power must supply (SOLAS Chapter II-1 emergency source requirements) – see the ' + A('switchboards.html', 'Main &amp; Emergency Switchboards') + ' guide.',
