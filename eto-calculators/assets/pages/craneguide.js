@@ -116,6 +116,7 @@ return ETO.fig({ id: 'cel', title: 'All-electric crane – common DC bus and low
       `<p>Related pages: ${A('crane.html', 'Cranes')}, ${A('vfd.html', 'VFDs & Drives')}, ${A('dieselgen.html', 'Diesel Generators')}.</p>` + NOTE
     ],
     ['prime', '⚙️', 'Prime movers: electric vs diesel', () =>
+      `<p>🧊 See four cranes and a grab at work on a whole ship in 3D: ${A('bulk3d.html', 'Bulk Carrier 3D Model')}.</p>` +
       `<p>The <b>prime mover</b> is what supplies the energy: either an <b>electric motor</b> fed from the ship / platform switchboard, or a <b>diesel engine</b> on the crane itself. Most cranes then convert this into hydraulic power; all-electric cranes use the motor power directly via VFDs.</p>` +
       TB(['Aspect', 'Electric motor driven', 'Diesel engine driven'], [
         ['Energy source', 'Main / emergency switchboard via slip rings or cable', 'Own fuel tank on the crane; independent of the ship power'],
