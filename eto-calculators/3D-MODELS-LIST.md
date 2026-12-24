@@ -44,6 +44,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Current and voltage transformer | ABB KOKM 1 FC 8 and ABB TJC 4 | `ctvt3d.html` |
 | Miniature circuit breaker (MCB) | ABB S200, two poles, C16 | `mcb3d.html` |
 | Smoke, heat and flame detector | Apollo Discovery (marine), FlameSpec FLS-IR3 | `detectors3d.html` |
+| Limit switch and proximity switch | Omron WLCA2-N, E2E-X5F1 | `limitprox3d.html` |
 
 ## In work
 

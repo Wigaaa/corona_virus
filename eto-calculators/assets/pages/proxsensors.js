@@ -152,6 +152,7 @@
     ],
     ['limits', '🔀', 'Limit switches', () =>
       '<p>A <b>limit switch</b> is a mechanical switch operated by contact with the moving part – a cam, a door, a valve spindle or a crane jib. It is simple and robust, needs no supply of its own and switches the control voltage directly.</p>' +
+      `<p>🧊 See one cut open, next to a proximity switch: ${A('limitprox3d.html', 'Limit & Proximity Switch 3D Model')}.</p>` +
       TB(['Term', 'Meaning (Siemens “Basics of Sensors” course)'], [
         ['Free position', 'Actuator position with no force applied'],
         ['Pretravel', 'Travel from the free position to the operating position'],
