@@ -194,6 +194,7 @@ return ETO.fig({ id: 'rwf', title: 'Fire water on an elevated jack-up – redund
         'Restart after blackout: fire pumps and essential cooling pumps should restart per the unit’s sequence – test it.']) + NOTE
     ],
     ['fire', '🔥', 'Fire-water role & redundancy', () =>
+      `<p>🧊 The small pump that keeps the main under pressure: ${A('jockeypump3d.html', 'Jockey Pump 3D Model')}.</p>` +
       `<p>On an elevated jack-up the raw water pumps <b>are</b> the fire pumps (or feed them). Losing raw water means losing fire fighting, deluge and helideck protection – so redundancy and independence are critical.</p>` +
       H('Typical arrangements (qualitative)') + L([
         'Two or more main fire pumps, each able to supply the required fire main pressure and flow, often in separate caissons or locations so one fire or one damaged caisson does not remove all.',

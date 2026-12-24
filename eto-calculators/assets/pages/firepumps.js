@@ -127,6 +127,7 @@
         'Engine faults: ' + A('dieselgen.html', 'Diesel Generators') + ' (engine control and safeties).']) + NOTE
     ],
     ['start', '📡', 'Remote & automatic starting', () =>
+      `<p>🧊 The small pump that keeps the fire main under pressure, cut open: ${A('jockeypump3d.html', 'Jockey Pump 3D Model')}.</p>` +
       TB(['Ship', 'Ready availability of water (SOLAS II-2/10.2.1.2)'], [
         ['Passenger ship, 1,000 GT and upwards', 'One effective jet immediately available from any interior hydrant, with automatic start of one required fire pump'],
         ['Passenger ship, under 1,000 GT', 'Automatic start, or remote start from the bridge, of at least one fire pump; bottom valve kept open if it cannot be opened from the remote position'],

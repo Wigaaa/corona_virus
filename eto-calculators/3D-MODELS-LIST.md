@@ -54,6 +54,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Bow (tunnel) thruster | Wärtsilä WTT-24 | `bowthruster3d.html` |
 | Hydraulic watertight door | Winel 443 Albatros | `wtdoor3d.html` |
 | Lifeboat davit and winch | Ningbo New Marine NMD85KN (brake inside after patent US 2427877) | `davit3d.html` |
+| Jockey pump (vertical multistage) | DESMI MVA5-8 | `jockeypump3d.html` |
 
 ## In work
 
@@ -61,7 +62,17 @@ Nothing at the moment.
 
 ## Chosen, to be done
 
-Nothing open. All models chosen on 24 December 2026 are done, see the table above.
+Chosen by the user on 24 December 2026. All documents were opened and the drawings were seen.
+
+| No. | 3D model | Real machine | Documents |
+|---|---|---|---|
+| 60 | Hydraulic cylinder | Rexroth CDH2, 250 bar | [RE 17334](https://www.cmafh.com/images/Master%20PDFs/BRH%20CYL/Rexroth%20CDH2%20CGH2%20(250%20Bar)%20(ISO%206022)%20-%20re17334_2007-10.pdf) |
+| 61 | Hot water calorifier | Rycroft electric storage calorifier | [Catalogue](https://airtrend.rs/sites/default/files/images/pdf/rycroft/elektrokotlovi-protocni_i_sa_akumulacijom-electric_water_heaters.pdf) |
+| 62 | Hydrophore system | ZYG dual pump unit, sizes and photos only | [Product page](https://lwmarine.com/product/marine-modular-hydrophore-tank/) |
+| 63 | AVR | Leroy-Somer R438, outside drawing only (electronics in resin) | [Manual 3971](https://www.leroy-somer.com/documentation_pdf/3971_en.pdf) |
+| 64 | Sewage treatment plant | Hamworthy Super Trident STC-13 | [Leaflet](https://www.rump-kg.de/wp-content/uploads/2020/11/Link-ST-C.pdf) |
+| 65 | Fresh water maker | Alfa Laval AQUA Blue E1 C80 | [Leaflet](https://assets.alfalaval.com/documents/p4fbf77fd/alfa-laval-product-leaflet-aqua-blue-e1-c-en.pdf) |
+| 66 | Screw compressor | Semi-hermetic twin screw, section from a patent without sizes | [Patent US 10670015](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10670015) |
 
 ## A. Best choice: very useful, and maker documents found
 
