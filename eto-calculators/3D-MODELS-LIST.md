@@ -81,6 +81,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Shore connection box, 440 V 400 A | Box size after the LW Marine JDAJ-400 cabinet; inlets ITT PowerLock sequential box; change-over switch Siemens 3KC0 400 A; breaker Siemens 3VL400; phase sequence relay DEIF RMT-111Q96; height, arrangement, interlock wiring and values are an example | `shorebox3d.html` |
 | Navigation lights panel, controller and LED sidelight | R. STAHL Tranberg TEF4800 (panel size 1 and controller), manual TUM7535; lantern Den Haan DHR60 LED; one common board, cable routes, keys and outputs are an example | `navpanel3d.html` |
 | Talk-back system: master station, cabin station, call unit and horn | Phontech CIS 3101 (144 × 144 mm), substation 9001, call unit 9004, horn HP-10, user handbook v04; one common board, junction box, wire colours and the inside of the horn are an example | `talkback3d.html` |
+| PA and general alarm: rack with two amplifiers, PA panel, alarm panel, three loudspeakers | Zenitel / Vingtor SPA-V2 (system manual A100K10369) with VPA-120 amplifiers (A100K10875); arrangement, size of the boards, inside of the amplifier, cable routes and zones are an example | `paga3d.html` |
 
 ## In work
 

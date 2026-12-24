@@ -145,7 +145,8 @@
         'Priority: general alarm and emergency announcements first, then other paging, then music.',
         'Line and amplifier monitoring, with fault alarms at the panel.',
         'Loudspeaker lines are typically 100 V lines with speakers in parallel; the amplifier is sized for the total speaker power on its loop plus a margin given by the maker.',
-        'Flashing lights where noise is too high for the alarm to be heard – check the approved design.']) +
+        'Flashing lights where noise is too high for the alarm to be heard – check the approved design.',
+        '🧊 See it in 3D, with both loops, a dead amplifier and a short on deck: ' + A('paga3d.html', 'PA & General Alarm 3D Model') + '.']) +
       F4() + NOTE
     ],
     ['test', '🧪', 'Testing & drills', () =>
