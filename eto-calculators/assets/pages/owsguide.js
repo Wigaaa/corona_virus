@@ -108,7 +108,7 @@
 
   const S = [
     ['overview', '🛢️', 'Overview', () =>
-      `<p>Machinery-space bilge water may only go overboard through approved oil filtering equipment, with less than 15 ppm oil. The 15 ppm bilge alarm watches the effluent and, on larger ships, stops the discharge automatically. It is also one of the most inspected items on board – port State control and prosecutions for by-passing it are common. The ETO looks after the alarm, its sensor, its calibration and the recorder.</p>` +
+      `<p>Machinery-space bilge water may only go overboard through approved oil filtering equipment, with less than 15 ppm oil. The 15 ppm bilge alarm watches the effluent and, on larger ships, stops the discharge automatically. It is also one of the most inspected items on board – port State control and prosecutions for by-passing it are common. The ETO looks after the alarm, its sensor, its calibration and the recorder.</p><p>🧊 A real plate separator cut open, with oil drops, floats, three-way valve and the 15 ppm alarm: ${A('ows3d.html', 'Oily Water Separator 3D Model')}.</p>` +
       F1() +
       H('Related pages') + L([
         `${A('sewage.html', 'Sewage Treatment Plant')}, ${A('bwms.html', 'Ballast Water Management System')}, ${A('pumps.html', 'Pumps')}.`,
