@@ -184,7 +184,7 @@
         'Adjustable delays (for example 0–20 s on a Siemens 3UG4615) let the relay ride through short voltage dips and motor starting without nuisance trips.',
         '<b>Regenerative voltage</b>: after one phase fails, a running motor can generate up to about 90 % of line voltage on the failed phase. A simple relay may not see the fault – the maker names models that do.',
         'A thermistor relay protects the winding directly – it also catches blocked cooling, high ambient and frequent starts that a current-based overload relay cannot see. The PTC sensors are built into the winding (“Mark A” sensors in IEC 60947-8); the 2021 edition of the standard adds requirements for detecting a short circuit or a broken wire in the sensor circuit.',
-        'At a shore connection, a meter or lamps showing the correct phase sequence are required by the UK MCA code for small vessels (MGN 629, 8.13.4). Check what your own shore panel has – see the shore power part of ' + A('hybrid.html', 'Hybrid Power, Batteries &amp; Shore Power') + '.',
+        'At a shore connection, a meter or lamps showing the correct phase sequence are required by the UK MCA code for small vessels (MGN 629, 8.13.4). Check what your own shore panel has – see the shore power part of ' + A('hybrid.html', 'Hybrid Power, Batteries &amp; Shore Power') + ' and the ' + A('shorebox3d.html', 'Shore Connection Box 3D Model') + '.',
         'Generator and switchboard protection (reverse power, under / overvoltage and frequency trips) is in ' + A('protrelays.html', 'Protection Relays &amp; Coordination') + '; insulation monitoring is in ' + A('earthfault.html', 'Earth Fault Hunting') + '.']) + NOTE
     ],
     ['pilot', '🔘', 'Pilot devices', () =>

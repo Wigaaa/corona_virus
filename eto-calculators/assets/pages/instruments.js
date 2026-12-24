@@ -1,5 +1,5 @@
 (function () {
-  const { heading: H, stepList: L, table: TB } = ETO.ui;
+  const { heading: H, stepList: L, table: TB, pageLink: A } = ETO.ui;
   // instrument section: what it is for, how to use, safety, common mistakes
   const I = (use, how, safety, mistakes) => `<p>${use}</p>` + H('How to use it') + L(how) + H('Safety') + L(safety) + H('Common mistakes') + L(mistakes);
   const NOTE = '<p>Always follow the instrument maker’s manual and the vessel’s safety procedures. Use instruments with a valid calibration certificate.</p>';
@@ -122,7 +122,7 @@ return ETO.fig({ id: 'itd', title: 'TDR – where the pulse reflects shows the d
       I('Shows the phase sequence (L1-L2-L3 clockwise or anticlockwise) of a supply, and – with the non-contact or motor-rotation types – the rotation direction of a motor before it is connected.',
         ['Connect L1, L2, L3 in the order of the labels; read the direction indicator.', 'Use before connecting <b>shore power</b>, after changing a feeder cable, after re-terminating a motor and on a new generator connection.', 'Motor rotation tester: with the motor de-energised and disconnected, connect to the motor terminals and turn the shaft by hand in the required direction – the tester shows which terminal should get L1, L2, L3.'],
         ['Rated for the system voltage; use fused leads.', 'Verify the absence of voltage before using a motor rotation tester on a motor.'],
-        ['Checking only that voltage is present – a wrong sequence reverses every motor on shore power.', 'Not re-checking after a feeder repair.']) + NOTE
+        ['Checking only that voltage is present – a wrong sequence reverses every motor on shore power.', 'Not re-checking after a feeder repair.']) + `<p>🧊 The fixed phase sequence relay in a shore box, in 3D: ${A('shorebox3d.html', 'Shore Connection Box 3D Model')}.</p>` + NOTE
     ],
     ['pq', '📈', 'Power quality / harmonic analyser', () =>
       I('Records voltage, current, power, power factor, harmonics (THD), unbalance, flicker, dips and swells over time. Used for harmonic problems from VFDs, unexplained trips, generator load sharing and before / after modifications.',

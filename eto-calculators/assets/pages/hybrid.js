@@ -265,7 +265,7 @@
       `<p>Check voltage, frequency, earthing compatibility, current and number of cables with the ${A('plant.html', 'Power Plant &amp; Load Balance')} page.</p>` + NOTE
     ],
     ['proc', '🔁', 'Connection / disconnection procedure', () =>
-      H('Transfer methods') + TB(['Method', 'How it works', 'Points for the ETO'], [
+      `<p>🧊 Connect the ship plug by plug, check the phase order and disconnect in 3D (low voltage, 400 A): ${A('shorebox3d.html', 'Shore Connection Box 3D Model')}.</p>` + H('Transfer methods') + TB(['Method', 'How it works', 'Points for the ETO'], [
         ['Blackout transfer (dead transfer)', 'Ship generators are disconnected (ship bus dead), then the shore breaker is closed; reverse on disconnection', 'Simple; short blackout – essential services, emergency generator start, restart of consumers and UPS loads must be considered'],
         ['Synchronised transfer (load transfer)', 'Ship generators are synchronised to the shore supply, load is transferred to shore and generators are disconnected after a short parallel period; reverse on disconnection', 'No blackout; requires synchroniser and load transfer logic approved for the installation; parallel time is limited by the design']]) +
       FIG5() + H('Connection – general sequence (follow the vessel / terminal procedure)') + L([

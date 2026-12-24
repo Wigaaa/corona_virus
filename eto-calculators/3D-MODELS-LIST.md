@@ -78,6 +78,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | DP 2 system with all connected devices | DP 2 block diagram of Marine Technologies (Bridge Mate) and DNV Pt.6 Ch.7 Table C1; gyro after Sperry Navigat X Mk 1, motion sensor after Seatex MRU 5; ship shortened, cable ways are an example | `dp2sys3d.html` |
 | Main switchboard, 440 V (complete) | Cubicles, bus bars and breakers after the Siemens SIVACON S8 planning manual and assembly instructions; synchroscope DEIF CSQ-3, insulation monitor DEIF AAL-2; arrangement, loads and values are an example | `msb3d.html` |
 | Emergency switchboard, 440 V / 220 V / 24 V (complete) | Function after the emergency switchboard of the container ship Dali (NTSB MIR-25-40); cubicles, bus bars and breakers after the Siemens SIVACON S8 planning manual; controller DEIF AGC 150, insulation monitor DEIF AAL-2, charger Victron Skylla-TG GMDSS; arrangement, loads and values are an example | `esb3d.html` |
+| Shore connection box, 440 V 400 A | Box size after the LW Marine JDAJ-400 cabinet; inlets ITT PowerLock sequential box; change-over switch Siemens 3KC0 400 A; breaker Siemens 3VL400; phase sequence relay DEIF RMT-111Q96; height, arrangement, interlock wiring and values are an example | `shorebox3d.html` |
 
 ## In work
 
