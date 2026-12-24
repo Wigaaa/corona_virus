@@ -25,6 +25,7 @@ _pages = re.findall(r"\{ f: '([a-z0-9]+)\.html'", re.search(r'const PAGES = \[(.
 _guides = set(re.findall(r"'([a-z0-9]+)'", re.search(r'const GUIDES = \[(.*?)\];', _cjs, re.S).group(1)))
 _n = {'nPages': len(_pages), 'nGuide': sum(f in _guides for f in _pages)}
 _nm = sum(f.endswith('3d') for f in _pages)  # 3D model pages
+_n['nModels'] = _nm
 _n['nCalc'] = _n['nPages'] - _n['nGuide'] - _nm
 _n['nCalcs'] = int(subprocess.run(['node', str(root / 'tools/count_calcs.js')], check=True, capture_output=True, text=True).stdout)  # sections with inputs on calculator pages
 def _count_figs():  # interactive drawings: unique (page, figure id) across the page files
