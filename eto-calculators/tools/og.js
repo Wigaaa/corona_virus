@@ -6,7 +6,7 @@ const path = require('path');
 (async () => {
   const root = path.join(__dirname, '..');
   const b = await chromium.launch({ executablePath: process.env.CHROME || undefined }).catch(() => chromium.launch());
-  const ctx = await b.newContext({ viewport: { width: 1200, height: 627 }, colorScheme: 'light' });
+  const ctx = await b.newContext({ viewport: { width: 1200, height: 627 }, colorScheme: 'light', reducedMotion: 'reduce' });
   await ctx.addInitScript(() => { try { localStorage.setItem('eto:theme', 'light'); localStorage.removeItem('eto:recent'); } catch (e) { /* ignore */ } });
   const pg = await ctx.newPage();
   await pg.route(/cloudflareinsights/, r => r.abort());
