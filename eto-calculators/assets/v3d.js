@@ -54,6 +54,8 @@ ${o.mm ? `<div class="v3-sc" title="${esc(o.scale || 'Real size')}, true at the 
      motion.turn = state => factor sets how fast the main shaft turns (1 = normal, 0 = stands still). A lead can follow a moving part with the same kind of function in `mv`.
    Parts on another axis than the shaft line: build them along X as usual (turn, ext, sector, cut faces), then K.put(g, 'y', x, y, z) stands them upright
      (built x becomes height; sector angle 90 = left, 180 = towards the viewer, 270 = right); 'z' lays them towards the viewer. Texture, round shading and red cut faces stay right. */
+  /* A simulator uses a model live: `live: (state, seconds) => changed?` writes the state of the moving parts at every picture, `press: { at: [{ id, p: [x, y, z] }], down(id), up(id) }` lets the user
+     touch knobs and buttons on the model. Such a figure has the class “sim”, is opened with ETO.v3d.open(figure) and has no dock, steps or single-part view. */
   // ---- geometry kit: everything is built along the X axis (shaft line), Y is up, +Z is towards the viewer ----
   function kit(T) {
     const groups = [], leads = {};
@@ -400,9 +402,9 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
   function mount(fig) {
     const o = REG[fig.dataset.v3], st = fig.querySelector('.v3-st'), info = fig.querySelector('.v3-in'), tag = fig.querySelector('.v3-tag'), ms = fig.querySelector('.v3-ms'), hint = fig.querySelector('.v3-h'), low = fig.querySelector('.v3-low'), slide = fig.querySelector('.v3-sl input'), pad = fig.querySelector('.v3-pad');
     // solo = the part shown on its own, wh = “where it sits” (the other parts as ghosts), mode = what the arrows do, det = text open
-    const S = { sea: true, cut: !o.ship, ex: false, amt: 1, run: false, sel: null, step: -1, play: 0, pad: false, fs: false, fv: false, solo: null, wh: false, mode: 'mv', det: innerWidth >= 900, hid: new Set(), lab: null };
+    const S = { sea: true, cut: o.live ? !!o.cut : !o.ship, ex: false, amt: 1, run: !!(o.live && o.turns), sel: null, step: -1, play: 0, pad: false, fs: false, fv: false, solo: null, wh: false, mode: 'mv', det: innerWidth >= 900, hid: new Set(), lab: null };
     try { const q = localStorage.getItem('eto:v3lab'); if (q) S.lab = q === '1'; } catch (e) { /* ignore */ }
-    const labOn = () => !S.solo && (S.lab === null ? S.step >= 0 : S.lab); // labels: until the button is used they come only with the steps
+    const labOn = () => !o.live && !S.solo && (S.lab === null ? S.step >= 0 : S.lab); // labels: until the button is used they come only with the steps
     const part = k => o.parts.find(p => p[0] === k), idx = k => o.parts.findIndex(p => p[0] === k);
     let V = null, dead = false, was = null, skip = false; const lay = [];
     const IDLE = `<span class="v3-id">${o.idle}</span>`, ti = fig.querySelector('.v3-ti');
@@ -574,7 +576,7 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
       const alone = () => !!S.solo && !S.wh; // only one part on the screen
       // moving parts: every value of the state walks to its wanted value
       const MO = o.motion, ST = MO ? Object.assign({}, MO.start) : {}; let mt = 0, mk = '';
-      const move = t => { if (!MO) return false; const k = S.step + (S.run ? 'r' : ''); if (k !== mk) { mk = k; mt = 0; } mt += t; const f = S.ex || alone() ? null : S.step >= 0 ? o.path[S.step].st : S.run ? MO.run : null, jump = reduced(), w = typeof f === 'function' ? f(jump && S.step >= 0 ? 99 : mt) : f; let on = false;
+      const move = t => { if (o.live) return o.live(ST, t); if (!MO) return false; const k = S.step + (S.run ? 'r' : ''); if (k !== mk) { mk = k; mt = 0; } mt += t; const f = S.ex || alone() ? null : S.step >= 0 ? o.path[S.step].st : S.run ? MO.run : null, jump = reduced(), w = typeof f === 'function' ? f(jump && S.step >= 0 ? 99 : mt) : f; let on = false;
         Object.keys(MO.start).forEach(q => { const to = w && w[q] !== undefined ? w[q] : MO.start[q], d = to - ST[q], sp = MO.speed[q] || 2, m = (sp.length ? sp[d > 0 ? 0 : 1] : sp) * t; if (!d) return; ST[q] = jump || Math.abs(d) <= m ? to : ST[q] + Math.sign(d) * m; on = true; }); return on; };
       const set = (G, e, a) => { const q = alone() ? G.so : G.ex, f = alone() ? 1 : S.solo ? 0 : e; G.o.position.set(q[0] * f, q[1] * f, q[2] * f); (G.ft || (G.ft = new T.Vector3())).copy(G.o.position); if (G.spin) G.o.rotation.x = S.solo ? 0 : a; if (G.mv) { G.o.rotation.set(0, 0, 0); G.o.scale.set(1, 1, 1); const at = G.o.position.clone(); G.o.position.set(0, 0, 0); G.mv(G.o, alone() ? MO.start : ST, S.solo ? 0 : a); G.o.position.add(at); if (Math.abs(G.o.quaternion.w) < 0.99999) G.rot = true; if ((!G.rot && !G.o.userData.hold) || G.o.userData.slide) G.ft.copy(G.o.position); } }; // userData.slide: turns about its own long axis while it moves, the label follows; userData.hold: a part that only bends (scale) keeps its label // ft = what a label follows: the way of a sliding part, but not the turning of a wheel
       const place = () => K.groups.forEach(G => set(G, exE, ang));
@@ -602,7 +604,8 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
       const pan = (x, y) => { tmp.copy(cam.position).sub(C.target); const h = 2 * tmp.length() * Math.tan(cam.fov * Math.PI / 360), rt = UP.clone().cross(tmp).normalize(), up = tmp.normalize().cross(rt), d = rt.multiplyScalar(-x * h).addScaledVector(up, -y * h); cam.position.add(d); C.target.add(d); };
       const vel = { x: 0, y: 0, tx: 0, ty: 0 }; // arrow speed now and wanted
       v.push = (x, y) => { land(); vel.tx = x; vel.ty = y; if (x || y) { vel.x = x * 0.6; vel.y = y * 0.6; if (!raf) last = performance.now(); } kick(); }; // speed follows real time, so a slow phone moves as far as a fast one
-      v.touch = () => { cv.style.touchAction = S.fs ? 'none' : 'pan-y'; C.enablePan = S.fs; };
+      v.touch = () => { cv.style.touchAction = S.fs || S.big ? 'none' : 'pan-y'; C.enablePan = !!(S.fs || S.big); };
+      v.proj = p => { tmp.set(...p).project(cam); return tmp.z > 1 ? null : [(tmp.x + 1) / 2 * st.clientWidth, (1 - tmp.y) / 2 * st.clientHeight]; }; // where a point of the model is in the picture
       v.size = () => { const w = st.clientWidth, h = st.clientHeight; if (!w || !h) return; R.setSize(w, h, false); cam.aspect = w / h; up = upT = (dock() - top()) / 2; lift(); old = 2; kick(); };
       const lift = () => { const w = st.clientWidth, h = st.clientHeight; cam.setViewOffset(w, h, 0, up, w, h); }; // the model stands in the middle of the free part above the dock
       v.room = () => { const n = dock() - top(); fig.style.setProperty('--low', low.offsetHeight + 'px'); if (Math.abs(n / 2 - upT) < 1) return; upT = n / 2; if (reduced()) { up = upT; lift(); } old = 2; kick(); };
@@ -705,14 +708,14 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
         const real = Math.min(Math.max((now - last) / 1000, 0), 0.3), dt = Math.min(real, 0.05) || 0.016; last = now; let more = false;
         const want = S.ex ? S.amt : 0, sp = S.drag ? 4 : 1; if (exT !== want && !S.solo) { exT = reduced() ? want : want > exT ? Math.min(want, exT + dt * 1.1 * sp) : Math.max(want, exT - dt * 1.4 * sp); if (S.glide && S.ex) slide.value = exT * 100; more = dirty = true; }
         if (up !== upT) { up += (upT - up) * (1 - Math.exp(-dt * 9)); if (Math.abs(up - upT) < 0.5) up = upT; lift(); more = true; }
-        if (S.run) { ang += dt * 1.5 * (MO && MO.turn ? MO.turn(ST) : 1); ph = (ph + dt * 0.45) % 1; more = true; }
-        if (move(real)) { more = true; if (level < 1) dirty = true; }
+        if (S.run && !(o.live && MO.turn(ST) < 0.01)) { ang += dt * 1.5 * (MO && MO.turn ? MO.turn(ST) : 1); ph = (ph + dt * 0.45) % 1; more = true; }
+        if (move(real)) { more = true; if (level < 1 && (!o.live || o.turns)) dirty = true; }
         exE = exT * exT * (3 - 2 * exT); place();
         L.forEach(l => { if (l.when) l.g.visible = !!(l.on && l.when(ST)); if (l.rate) l.g.rotation.x = ang * l.rate; if (l.mv && l.g.visible) { l.g.position.set(0, 0, 0); l.g.rotation.set(0, 0, 0); l.mv(l.g, ST, ang); } if (l.g.visible) l.beads.forEach((b, i) => b.position.copy(l.cu.getPointAt((ph + i / 3) % 1))); });
         if (fly) { fly.t = Math.min(1, fly.t + dt * 1.5); const q = fly.t * fly.t * (3 - 2 * fly.t); cam.position.lerpVectors(fly.p0, fly.q.p, q); C.target.lerpVectors(fly.t0, fly.q.t, q); if (fly.t >= 1) land(); more = true; }
         if (vel.tx || vel.ty || vel.x || vel.y) { const f = 1 - Math.exp(-real * 12); vel.x += (vel.tx - vel.x) * f; vel.y += (vel.ty - vel.y) * f; if (!vel.tx && !vel.ty && Math.hypot(vel.x, vel.y) < 0.02) vel.x = vel.y = 0; else if (S.mode === 'mv') pan(vel.x * real * 0.5, vel.y * real * 0.5); else orbit(vel.x * real * 1.3, vel.y * real * 1.1); more = true; }
         if (C.update()) more = true;
-        if (dirty || (S.run && level < 1)) { R.shadowMap.needsUpdate = true; dirty = false; }
+        if (dirty || (S.run && level < 1 && !o.live)) { R.shadowMap.needsUpdate = true; dirty = false; }
         if (SEA) { SEA.fit(more); SEA.draw(level, S.run ? dt : 0); } else R.render(sc, cam); label(); ruler(); turnCube(); pace(more ? real : 0); if (labels(real, more)) more = true;
         if (more && seen && st.clientWidth) kick();
       };
@@ -725,10 +728,16 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
       const kick = () => { if (!raf && !dead) raf = requestAnimationFrame(frame); };
       C.addEventListener('change', kick); C.addEventListener('start', () => { land(); kick(); ov.classList.add('dim'); }); C.addEventListener('end', () => ov.classList.remove('dim')); // the controls step back while the model is turned
       // the page keeps scrolling with the mouse wheel; the wheel zooms only in full screen or with Ctrl
-      const wheel = e => { if (!S.fs && !e.ctrlKey) e.stopPropagation(); }; st.addEventListener('wheel', wheel, { capture: true, passive: true });
+      const wheel = e => { if (!S.fs && !S.big && !e.ctrlKey) e.stopPropagation(); }; st.addEventListener('wheel', wheel, { capture: true, passive: true });
+      // simulator: the nearest knob or button under the finger; while it is held the model does not turn
+      const PR = o.press, knob = e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, f = e.pointerType === 'mouse' ? 1 : 1.6; let k = null, b = 1e9; PR.at.forEach(q => { const a = v.proj(q.p), c = v.proj([q.p[0] + (q.r || 0.02), q.p[1], q.p[2]]); if (!a || !c) return; const d = Math.hypot(a[0] - x, a[1] - y), m = Math.max(Math.abs(c[0] - a[0]) * 1.15, 9 * f); if (d < m && d < b) { b = d; k = q.id; } }); return k; };
+      if (PR) { let on = null; const end = () => { if (!on) return; const k = on; on = null; C.enabled = true; PR.up(k); };
+        cv.addEventListener('pointerdown', e => { if (e.button) return; const k = knob(e); if (!k) return; e.stopImmediatePropagation(); e.preventDefault(); C.enabled = false; on = k; try { cv.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ } PR.down(k); }, true);
+        ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => cv.addEventListener(n, end)); window.addEventListener('blur', end);
+        cv.addEventListener('pointermove', e => { if (!e.buttons && e.pointerType === 'mouse') { const k = knob(e); cv.style.cursor = k ? 'pointer' : ''; cv.title = k ? PR.name(k) : ''; } }); }
       // tap = pick a part
       let dn = null, one = 0; const ray = new T.Raycaster();
-      cv.addEventListener('pointerdown', e => { dn = { x: e.clientX, y: e.clientY, t: e.timeStamp }; });
+      if (!o.live) cv.addEventListener('pointerdown', e => { dn = { x: e.clientX, y: e.clientY, t: e.timeStamp }; });
       cv.addEventListener('pointerup', e => {
         if (!dn || Math.hypot(e.clientX - dn.x, e.clientY - dn.y) > 8 || e.timeStamp - dn.t > 700) return; dn = null;
         const r = cv.getBoundingClientRect(), lk = labAt(e.clientX - r.left, e.clientY - r.top); if (lk) { if (one) { clearTimeout(one); one = 0; } solo(lk); return; }
@@ -739,7 +748,7 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
         if (one) { clearTimeout(one); one = 0; v.near(h && h.point); return; }
         one = setTimeout(() => { one = 0; if (h && !dead && !alone()) solo(h.object.userData.k); }, 260);
       });
-      cv.addEventListener('pointermove', e => { if (!e.buttons && e.pointerType === 'mouse') { const r = cv.getBoundingClientRect(); cv.style.cursor = labAt(e.clientX - r.left, e.clientY - r.top) ? 'pointer' : ''; } });
+      if (!o.live) cv.addEventListener('pointermove', e => { if (!e.buttons && e.pointerType === 'mouse') { const r = cv.getBoundingClientRect(); cv.style.cursor = labAt(e.clientX - r.left, e.clientY - r.top) ? 'pointer' : ''; } });
       cv.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!dead) { const f = fail; api.dispose(); f('The 3D view was stopped by the device. Reopen this section to start it again.'); } });
       const ro = new ResizeObserver(x => { if (x.some(q => q.target === st)) v.size(); v.room(); }); ro.observe(st); ro.observe(low);
       const io = new IntersectionObserver(x => { seen = x[x.length - 1].isIntersecting; if (seen) { last = performance.now(); kick(); } }); io.observe(st);
@@ -758,6 +767,6 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
     return api;
   }
 
-  function scan(el) { if (cur) { cur.dispose(); cur = null; } const f = el && el.querySelector && el.querySelector('.v3'); if (f) cur = mount(f); }
-  ETO.v3d = { model, scan, get cur() { return cur; } };
+  function scan(el) { if (cur) { cur.dispose(); cur = null; } const f = el && el.querySelector && el.querySelector('.v3:not(.sim)'); if (f) cur = mount(f); }
+  ETO.v3d = { model, scan, open: mount, get cur() { return cur; } };
 })();

@@ -19,6 +19,7 @@
     { f: 'lighting.html', n: 'Lighting', i: '💡', c: '#65a30d', lvl: 2, d: 'Fixture count, lux, spacing, lighting load, emergency lighting battery, voltage drop' },
     { f: 'plant.html', n: 'Power Plant & Load Balance', i: '🏭', c: '#be123c', lvl: 3, d: 'Vessel load balance, PMS thresholds, critical loads, blackout recovery, emergency generator, shore power compatibility & sizing' },
     { f: 'pmssim.html', n: 'PMS / DP / Blackout Simulator', i: '🔄', c: '#be123c', lvl: 3, d: '“What happens if DG1 trips” timeline, spinning reserve, DP split-bus worst-case failure, emergency generator sequence, generator ROCOF' },
+    { f: 'syncsim.html', n: 'Generator Synchronising Simulator', i: '🎚️', c: '#be123c', lvl: 3, d: '3D simulator: bring a generator on the live bus bars by hand at a 440 V main switchboard – voltage, speed, synchroscope, lamps, breaker, load sharing, reverse power; learn, practice and test with score' },
     { f: 'dpcontrol.html', n: 'DP Control System, Networks & UPS (Guide)', i: '🧠', c: '#4f46e5', lvl: 3, d: 'DP computers, operator stations, change-over, I/O & thruster signals, dual network, network storm, UPS & 24 V, joystick, back-up station, software & back-ups, replacing a unit, fault finding, real events' },
     { f: 'dpdrills.html', n: 'DP Emergencies & Drills (Guide)', i: '🚨', c: '#dc2626', lvl: 3, d: 'First minutes, drift-off & drive-off, blackout recovery, thruster, UPS, network & reference failures, fire & back-up station, drill cards, evidence & report, real events' },
     { f: 'dpfmea.html', n: 'DP FMEA, Trials & ASOG (Guide)', i: '📑', c: '#7c3aed', lvl: 3, d: 'Reading the DP FMEA, proving, annual & 5-yearly trials, ETO tests, findings A / B / C, consequence analysis, capability, ASOG, CAM & TAM, alert status, DPVAD, real events' },
@@ -299,7 +300,7 @@
     ['calc', 'A', 'Power & Distribution', 'Power, PF, cables, generators, transformers, batteries & UPS', '#2563eb', 'power powerfactor cable generator transformer battery'],
     ['calc', 'B', 'Machines & Drives', 'Motors, VFDs, thrusters, jacking, cranes', '#16a34a', 'motor vfd thruster jacking crane'],
     ['calc', 'C', 'Protection & Power Quality', 'Short-circuit & protection, earthing & insulation, harmonics, lighting', '#dc2626', 'protection insulation harmonics lighting'],
-    ['calc', 'D', 'Power Plant & DP', 'Load balance, PMS, shore power, blackout & DP simulator', '#be123c', 'plant pmssim'],
+    ['calc', 'D', 'Power Plant & DP', 'Load balance, PMS, shore power, blackout & DP simulator, synchronising simulator', '#be123c', 'plant pmssim syncsim'],
     ['calc', 'E', 'Instrumentation & Networks', 'Signals & loops, sensors, process, calibration, network calculators', '#0d9488', 'signals tempsensors process calibration network'],
     ['calc', 'F', 'Testing & Commissioning', 'Field test evaluation', '#0369a1', 'testing'],
     ['calc', 'G', 'Maths & Conversions', 'Unit converters, maths, geometry & tanks, circuit theory, mechanical / thermal', '#db2777', 'unitsmech unitselec mathbasic geometry circuits mechthermal'],
@@ -336,7 +337,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.05.06';
+  const VERSION = '2027.05.07';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -436,7 +437,7 @@
     document.head.appendChild(s);
   })).catch(e => { delete got[src]; throw e; }));
   // every file a page needs; it is drawn only when all of them are here (its own file may be read ahead and arrive first)
-  const needs = f => ['assets/sources.js', 'assets/pages/' + f.replace(/html$/, 'js')].concat(/3d\.html$/.test(f) ? 'assets/v3d.js' : [], f === 'glossary.html' ? 'assets/glossary.js' : []);
+  const needs = f => ['assets/sources.js', 'assets/pages/' + f.replace(/html$/, 'js')].concat(/3d\.html$/.test(f) ? 'assets/v3d.js' : [], f === 'glossary.html' ? 'assets/glossary.js' : [], f === 'syncsim.html' ? ['assets/v3d.js', 'assets/synccore.js', 'assets/pages/msb3d.js'] : []);
   const href = f => (BUNDLE ? (f === 'index.html' ? '#' : '#' + f) : f);
   // home-page topic slug (#topic/<slug>) and link to it
   const slug = g => (g.sec === 'calc' ? 'calc-' : g.sec === 'model' ? '3d-' : 'guide-') + g.name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -753,6 +754,7 @@
       if (c.inputs && c.inputs.length && !c.noActions) h += '<p class="oemnote" role="note">⚠️ <b>Verify with class rules and OEM manuals.</b> Results are a calculation aid only – check them against the applicable class / flag rules and the equipment maker’s (OEM) manual and data before acting.</p>';
       out.innerHTML = h;
       if (ETO.v3d) ETO.v3d.scan(out); // start a 3D model, if the section has one
+      if (r.ready) r.ready(out); // own program of the section (simulator)
     }
 
     function copyText(c, vals, btn) {
@@ -1213,5 +1215,5 @@
   // theme restore
   try { const t = localStorage.getItem('eto:theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) { /* ignore */ }
 
-  window.ETO = { lazy, fav, fig, D, topNav, slug, OWNER, VERSION, DPSIM_URL, promoDP, BUILD, COPY, PAGES, LEVELS, GROUPS, LAYOUT, S3, STD_SIZES, STD_BREAKERS, STD_FUSES, esc, ui, fmt, R, lvl, std, rho, res, interp, vdrop, units, fmtAuto, reportHead, chart, page, start };
+  window.ETO = { lazy, lend: {}, fav, fig, D, topNav, slug, OWNER, VERSION, DPSIM_URL, promoDP, BUILD, COPY, PAGES, LEVELS, GROUPS, LAYOUT, S3, STD_SIZES, STD_BREAKERS, STD_FUSES, esc, ui, fmt, R, lvl, std, rho, res, interp, vdrop, units, fmtAuto, reportHead, chart, page, start };
 })();

@@ -161,7 +161,7 @@
         '<b>Residual magnetism</b>: if lost, a self-excited alternator will not build up voltage – field flashing with a DC source (per maker) restores it.']) + NOTE
     ],
     ['sync', '🔄', 'Synchronising, load sharing & PMS', () =>
-      FIG2() + H('Synchronising conditions') + TB(['Condition', 'Typical limit before closing'], [
+      FIG2() + `<p>🎚️ Try it yourself at a 3D switchboard: ${A('syncsim.html', 'Generator Synchronising Simulator')}.</p>` + H('Synchronising conditions') + TB(['Condition', 'Typical limit before closing'], [
         ['Voltage difference', 'Within approx. ±5 % of bus voltage'],
         ['Frequency difference (slip)', 'Incoming slightly faster, typically 0.1–0.2 Hz'],
         ['Phase angle', 'Within approx. ±10° – breaker closed just before 12 o’clock on the synchroscope'],

@@ -4,7 +4,7 @@
 
 Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any browser on a phone, tablet or laptop, no install. The website is the folder `site/` (small `index.html`; every page, picture and 3D model is a separate file that is read when it is opened). `ETO-Handbook.html` is the same handbook in one file, for tests and offline copies; `index.html` is the multi-page development version.
 
-**269 pages · 29 calculator pages (267 calculators) + 152 guides + 88 3D models · 526 interactive drawings · 149 quizzes / 1202 questions · 180+ standards cited · 326-term glossary** – v2027.04.29
+**270 pages · 30 calculator pages (267 calculators) + 152 guides + 88 3D models · 526 interactive drawings · 149 quizzes / 1202 questions · 180+ standards cited · 326-term glossary** – v2027.04.29
 
 ### 🧮 Calculators
 | Group | Pages |
@@ -12,7 +12,7 @@ Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any brow
 | A – Power & Distribution | Electrical power, power factor, cables, generators, transformers, battery & UPS |
 | B – Machines & Drives | Motors, VFD / drives, thrusters, jacking system, cranes |
 | C – Protection & Power Quality | Short-circuit & protection, earthing & insulation, harmonics, lighting |
-| D – Power Plant & DP | Power plant & load balance (incl. shore power), PMS / DP / blackout simulator |
+| D – Power Plant & DP | Power plant & load balance (incl. shore power), PMS / DP / blackout simulator, generator synchronising simulator (3D, `assets/synccore.js`, checked by `node tests/sync.js`) |
 | E – Instrumentation & Networks | Signals & loops, temperature sensors, process measurement, calibration & loop check, communications & network calculators |
 | F – Testing & Commissioning | Field test evaluation |
 | G – Maths & Conversions | Unit converters, mathematics, geometry & tanks, circuit theory, mechanical / fluid / thermal |

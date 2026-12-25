@@ -476,6 +476,8 @@
       { t: 'What stops it', d: 'Low oil pressure, hot cooling water or overspeed: the sensors send a signal (dashed blue). The control box gives current to the stop solenoid of the governor (red). All racks go to zero fuel and the engine stops. A mechanical device on the oil pump also stops it at overspeed.', on: ['sens', 'gov', 'lo'], leads: ['sig', 'stop'], view: [0.45, 0.3, 1], st: t => (t > 60 ? 9 : t % 10) < 4 ? RUN : { go: 0, air: 0, rack: 0 } }]
   };
 
+  ETO.lend.engine = { model: MODEL }; // the synchronising simulator runs this engine
+
   ETO.page({
     title: 'Four-Stroke Diesel Engine 3D Model', icon: '🧊', accent: '#15803d',
     subtitle: 'Built after one real generator engine, the MAN 6L23/30H with six cylinders. Turn it, cut it open, disassemble it and run it. See the four strokes, fuel, air, oil and water, and tap any part to see what fails and what to check.',
