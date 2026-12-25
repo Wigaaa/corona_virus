@@ -111,7 +111,7 @@
         `Drives: ${A('vfd.html', 'VFDs & Drives')}. Vibration and thermography: ${A('condition.html', 'Thermography & Condition Monitoring')}.`]) + NOTE
     ],
     ['rating', '🏷️', 'Ratings & nameplate', () =>
-      F1() + `<p>🧊 See it in 3D, cut open and turning: ${A('motor3d.html', 'Induction Motor 3D Model')}. A DC motor with commutator and brushes: ${A('dcmotor3d.html', 'DC Motor 3D Model')}. A spring brake for such a motor: ${A('brake3d.html', 'Motor Brake 3D Model')}. Rings and carbon brushes of a wound-rotor motor: ${A('slipring3d.html', 'Slip Rings & Brushes 3D Model')}.</p>` + H('Nameplate – what to read') + L([
+      F1() + `<p>🧊 See it in 3D, cut open and turning: ${A('motor3d.html', 'Induction Motor 3D Model')}. A DC motor with commutator and brushes: ${A('dcmotor3d.html', 'DC Motor 3D Model')}. A spring brake for such a motor: ${A('brake3d.html', 'Motor Brake 3D Model')}. Rings and carbon brushes of a wound-rotor motor: ${A('slipring3d.html', 'Slip Rings & Brushes 3D Model')}, care and faults: ${A('slipringguide.html', 'Slip Rings &amp; Brushes')}.</p>` + H('Nameplate – what to read') + L([
         'Rated power (kW), voltage, current, frequency, speed (rpm), power factor, efficiency (and IE class).',
         'Connection (Δ / Y) and voltage for each, duty type, insulation (thermal) class, ambient rating, IP and IC codes.',
         'Bearing types (DE / NDE) and the lubrication plate: grease type, quantity and interval.']) +

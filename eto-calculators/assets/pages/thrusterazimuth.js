@@ -114,7 +114,7 @@ return ETO.fig({ id: 'trt', title: 'Retractable azimuth – trunk, hoist cylinde
         'Steering motors are electric – usually on their own VFDs – or hydraulic motors fed from a steering power pack.',
         'Where several steering motors are fitted, check in the maker’s documents whether the unit can steer on fewer motors and at what reduced rate.',
         '<b>Azimuth feedback</b> – encoders or resolvers on the steering gear; command and feedback are compared continuously. A difference that lasts too long gives a <b>follow-up error</b> alarm and DP may deselect the thruster.',
-        '<b>Slip ring unit</b> – carries signals (pitch, rpm, temperatures, water-in-oil) from the rotating unit; heaters keep it dry. Worn brushes, contamination or moisture give noisy or intermittent signals.',
+        '<b>Slip ring unit</b> – carries signals (pitch, rpm, temperatures, water-in-oil) from the rotating unit; heaters keep it dry. Worn brushes, contamination or moisture give noisy or intermittent signals. More: ' + A('slipringguide.html', 'Slip Rings &amp; Brushes') + '.',
         '<b>Slewing bearing lubrication</b> – automatic lube pump or manual greasing as specified; a lubrication failure alarm needs action before the bearing is damaged.',
         'Some units have a mechanical azimuth brake or lock for transit or maintenance.']) +
       TB(['Symptom', 'Likely causes', 'Checks'], [

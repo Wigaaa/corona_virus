@@ -1845,3 +1845,15 @@ Object.assign(window.ETO_QUIZ, {
     ["The vessel turns 90 degrees and one reference draws a circle while the others stay. What is wrong?", ["The weather", "The UPS", "The transponder battery", "The offset of that reference"], 3, "A wrong offset shows when the heading changes."]
   ]
 });
+Object.assign(window.ETO_QUIZ, {
+  slipringguide: [
+    ["An earth fault comes only when the crane turns. Where do you look first?", ["At the main switchboard", "At dust and water on the insulating discs of the slip ring", "At the crane driver's seat", "At the anchor winch"], 1, "The fault depends on the angle, so it is on the rings or in the turning cable."],
+    ["The ring has an even brown, shiny film. What do you do?", ["Polish it to bright metal", "Paint it", "Wash it with solvent", "Leave it alone"], 3, "This film is what makes the brush slide well."],
+    ["What do you use to remove carbon dust?", ["Vacuum cleaner with a plastic nozzle", "Compressed air", "Sea water", "Silicone spray"], 0, "Air blows the dust into gaps and winding. Solvent and silicone harm film and brushes."],
+    ["How far is the brush holder from the ring on the WEG motors?", ["It touches the ring", "10 to 15 mm", "2 to 3 mm, never above 4 mm", "25 mm"], 2, "Too high and the brush tilts, chips and chatters."],
+    ["What must you do before a 500 V insulation test on crane slip rings?", ["Start the crane", "Disconnect the electronics at both ends", "Wet the rings", "Remove the earth ring"], 1, "PLC, encoder, drive and network cards do not survive 500 V."],
+    ["How do you test the rotor of a wound-rotor motor?", ["Brushes down, tester on the motor frame", "Motor running", "Only with a lamp", "Brushes lifted, from the rings to the shaft"], 3, "Connected to the shaft, the test current does not go through the bearings."],
+    ["Which ring is easily forgotten, because it carries no current in normal service?", ["The earth ring", "Phase L1", "Phase L2", "The heater"], 0, "If it is open, nobody notices until a fault makes the crane live. Test it in every position."],
+    ["Why can both sides of a slip ring be live?", ["Because of the wind", "Because the rings are made of copper", "The turning side can feed back from a UPS, a battery or a second supply", "Because the brushes are black"], 2, "Isolate every supply and test every ring on both sides."]
+  ]
+});
