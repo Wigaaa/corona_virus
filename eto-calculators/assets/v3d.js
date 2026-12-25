@@ -732,8 +732,10 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
       cv.addEventListener('pointerup', e => {
         if (!dn || Math.hypot(e.clientX - dn.x, e.clientY - dn.y) > 8 || e.timeStamp - dn.t > 700) return; dn = null;
         const r = cv.getBoundingClientRect(), lk = labAt(e.clientX - r.left, e.clientY - r.top); if (lk) { if (one) { clearTimeout(one); one = 0; } solo(lk); return; }
-        ray.setFromCamera(new T.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), cam);
-        const seenM = meshes.filter(m => m.visible && m.parent.visible), h = ray.intersectObjects(seenM.filter(m => m.material.opacity > 0.5), false)[0] || ray.intersectObjects(seenM, false)[0];
+        const seenM = meshes.filter(m => m.visible && m.parent.visible), solid = seenM.filter(m => m.material.opacity > 0.5);
+        const at = (dx, dy) => { ray.setFromCamera(new T.Vector2((e.clientX + dx - r.left) / r.width * 2 - 1, 1 - (e.clientY + dy - r.top) / r.height * 2), cam); return ray.intersectObjects(solid, false)[0] || ray.intersectObjects(seenM, false)[0]; };
+        let h = at(0, 0); // a tap between thin parts (lattice boom, ropes, railings) takes the nearest part, up to 14 px away
+        for (let i = 0; i < 16 && !h; i++) { const w = i * Math.PI / 4, q = i < 8 ? 7 : 14; h = at(q * Math.cos(w), q * Math.sin(w)); }
         if (one) { clearTimeout(one); one = 0; v.near(h && h.point); return; }
         one = setTimeout(() => { one = 0; if (h && !dead && !alone()) solo(h.object.userData.k); }, 260);
       });
