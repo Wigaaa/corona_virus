@@ -1205,8 +1205,8 @@ html.v3-on,html.v3-on body{overflow:hidden}
   .sm{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px}.sm .win{height:180px}
 }
 /* the supply comes on: main breaker, then the four feeders */
-@keyframes brkOn{from{transform:translateY(9px)}}@keyframes litOn{0%,55%{filter:brightness(.18)}}
-.boot .brk i{animation:brkOn .22s var(--ease) both}.boot .vw{animation:litOn .6s linear both}
+@keyframes brkOn{from{transform:translateY(9px)}}
+.boot .brk i{animation:brkOn .22s var(--ease) both}
 .boot .cub:nth-child(1) *{animation-delay:.5s}.boot .cub:nth-child(2) *{animation-delay:.75s}.boot .cub:nth-child(3) *{animation-delay:1s}.boot .cub:nth-child(4) *{animation-delay:1.25s}
 @media (prefers-reduced-motion:reduce){.boot *{animation:none!important}.m img{transition:none}}
 /* a page is being read (website build) */

@@ -83,7 +83,7 @@
   set('etoCopy',ETO.COPY);set('etoVer','v'+ETO.VERSION);
   document.querySelector('.skip').onclick=e=>{e.preventDefault();document.getElementById('q').focus();};
   const tn=document.getElementById('topNav');tn.outerHTML=ETO.topNav();
-  // the supply comes on once per visit: breakers close one after another, then the lamps light
+  // the supply comes on once per visit: the breakers close one after another
   let seen=1;try{seen=sessionStorage.getItem('eto:on');sessionStorage.setItem('eto:on','1')}catch(e){}
   if(!seen)document.getElementById('board').classList.add('boot');
 })();
