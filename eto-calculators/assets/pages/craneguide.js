@@ -208,7 +208,7 @@ return ETO.fig({ id: 'cel', title: 'All-electric crane – common DC bus and low
         'Bypass or override of limits / LMI is allowed only under procedure, with key switch control and logging – many incidents begin with a bypass.',
         'Limit switches and E-stops are <b>fail-safe</b>: wire break must stop the motion.',
         'LMI accuracy depends on calibration – after sensor replacement a re-calibration and check with test weight is typical.',
-        'Personnel lifting requires the crane to be rated and certified for it (extra safeties, emergency lowering).']) + NOTE
+        'Personnel lifting requires the crane to be rated and certified for it (extra safeties, emergency lowering).']) + `<p>🧊 See how the load is measured and how hoist up is cut off, in 3D: ${A('loadpin3d.html', 'Crane Load Pin 3D Model')}.</p>` + NOTE
     ],
     ['cert', '📜', 'Certification, inspection & load testing', () =>
       TB(['Standard / rule', 'Scope'], [
