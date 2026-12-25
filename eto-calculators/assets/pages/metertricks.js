@@ -197,6 +197,7 @@ return ETO.fig({ id: 'mcl', title: 'Clamp meter – one conductor, both conducto
         '<b>Max / Min / Hold</b> records peaks while you watch the equipment.']) + NF5() + NOTE
     ],
     ['mistakes', '⚠️', 'Common meter mistakes & safety', () =>
+      `<p>🧊 See the lead in the wrong socket in 3D, with the fuse cut open: ${A('multimeter3d.html', 'Multimeter 3D Model')}.</p>` +
       TB(['Mistake', 'Result', 'Prevention'], [
         ['Lead left in A socket, then measuring voltage', 'Short circuit through the meter → arc flash', 'Leads back to V/Ω after current measurement; meters with HRC fuses and jack alert'],
         ['Meter CAT rating too low for the location', 'Meter can explode on a transient', 'CAT III 1000 V / CAT IV 600 V for switchboards and distribution'],

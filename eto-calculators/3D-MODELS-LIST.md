@@ -95,6 +95,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Offshore pedestal crane, complete | Liebherr BOS series brochure (labelled picture, boom, winches in the boom, machinery house, cabin), Liebherr offshore crane range brochure, NOV paper on AOPS; boom 36 m, slip ring, sensor places, 690 V, load curve, platform and vessel are examples | `pedestal3d.html` |
 | Voyage data recorder: main unit opened, fixed capsule, float-free capsule with release unit, alarm panel, microphone | Furuno VR-7000 (installation manual IME-44850, operator manual OME-44850); inside of the fixed capsule after US patent 6,706,966; inside of the release unit and of the float-free capsule, cable routes and arrangement are an example | `vdrec3d.html` |
 | Quick-closing fuel valve with air cylinder and remote release box | Jinbo Marine data sheets: JIS F7399 5K cast steel DN 80 (numbered section, sizes, photo) and control system; exact shape of the half-moon shaft and groove, inside sizes of the box, pressure switch, tank, pipes and walls are an example | `quickvalve3d.html` |
+| Multimeter opened: fuses, input sockets, wrong socket | Fluke 87V service manual (front view, exploded view, board layout, circuit diagram, fuse test); colours, case walls, inside of the fuses, holster, leads and test board are an example | `multimeter3d.html` |
 
 ## In work
 
