@@ -47,7 +47,7 @@
     M.speed = (n, d) => { M.g[n].ds = d; };
     M.volt = (n, d) => { M.g[n].dv = d; };
     M.select = n => { M.sel = n; };
-    M.reset = () => { g1.trip = g2.trip = ''; };
+    M.reset = n => { if (n !== 2) g1.trip = ''; if (n !== 1) g2.trip = ''; };
     M.close = n => { const g = M.g[n]; if (g.cb || g.mk) return 'closed'; if (g.trip) { say('refuse', { n, why: 'trip' }); return 'trip'; } if (g.run !== 'on' || g.e < 0.85) { say('refuse', { n, why: 'volt' }); return 'volt'; }
       if (M.bus.on && M.check && !M.window(g)) { say('refuse', { n, why: 'check' }); return 'check'; } g.mk = C.make; return 'ok'; };
     M.open = n => { const g = M.g[n]; if (!g.cb) return; const kw = g.P * C.S; say('open', { n, kw }); open(g); };
