@@ -109,6 +109,7 @@ return ETO.fig({ id: 'vds', title: 'Saving VDR data after an incident', w: 860, 
         ['Release', 'Stays fixed to the ship', 'Released automatically when the ship sinks (release mechanism per maker)'],
         ['Items with expiry dates', 'Locator beacon battery (per maker)', 'Release unit and locating-device battery (per maker)']]) +
       H('Recording periods and survival figures') + `<p>Minimum recording durations, capsule survival tests and locator-beacon details depend on the performance standard the unit was approved to (older and newer VDRs differ). Take them from the type-approval certificate and maker’s manual rather than from memory.</p>` +
+      `<p>See the parts turn, cut open and at work: 🧊 ${A('vdrec3d.html', 'Voyage Data Recorder 3D Model')}.</p>` +
       H('Handling rules') + L([
         'Do <b>not</b> open a protective capsule – capsule work is for the approved service facility.',
         'Check the dates marked on capsule batteries and the float-free release unit during rounds.',
