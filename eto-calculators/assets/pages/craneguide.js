@@ -196,7 +196,7 @@ return ETO.fig({ id: 'cel', title: 'All-electric crane – common DC bus and low
         ['MOPS', 'Manual overload protection – operator releases the load in an emergency (e.g. hook snagged on supply vessel)', 'Pushbutton / guarded switch opening the hoist to free spooling at controlled tension'],
         ['AOPS', 'Automatic overload protection – crane releases automatically under gross overload to protect structure', 'Pressure / load triggered relief of hoist; activates above rated capacity'],
         ['Gross overload protection', 'Protects the weakest structural point (boom, pedestal) from catastrophic overload', 'Defined in API 2C / EN 13852; ensures failure mode in a safe sequence'],
-        ['Hoist limits', 'Upper and lower hook limits; minimum wraps on drum (typically 3 dead wraps)', 'Rotary cam limit on winch, anti-two-block switch'],
+        ['Hoist limits', 'Upper and lower hook limits; minimum wraps on drum (typically 3 dead wraps, some makers ask for 5)', 'Rotary cam limit on winch, anti-two-block switch'],
         ['Anti-two-block', 'Stops hoist before hook block hits boom tip', 'Weight-operated switch at boom head'],
         ['Boom angle limits', 'Max / min boom angle and end-stops', 'Inclinometer and limit switches; cushioning near end'],
         ['Slew limits', 'Restricted sectors (accommodation, helideck, other equipment)', 'Encoder or cam switches with slowdown and stop zones'],
@@ -208,7 +208,7 @@ return ETO.fig({ id: 'cel', title: 'All-electric crane – common DC bus and low
         'Bypass or override of limits / LMI is allowed only under procedure, with key switch control and logging – many incidents begin with a bypass.',
         'Limit switches and E-stops are <b>fail-safe</b>: wire break must stop the motion.',
         'LMI accuracy depends on calibration – after sensor replacement a re-calibration and check with test weight is typical.',
-        'Personnel lifting requires the crane to be rated and certified for it (extra safeties, emergency lowering).']) + `<p>🧊 See how the load is measured and how hoist up is cut off, in 3D: ${A('loadpin3d.html', 'Crane Load Pin 3D Model')}.</p>` + NOTE
+        'Personnel lifting requires the crane to be rated and certified for it (extra safeties, emergency lowering).']) + `<p>🧊 See how the load is measured and how hoist up is cut off, in 3D: ${A('loadpin3d.html', 'Crane Load Pin 3D Model')}.</p>` + `<p>🧊 See the winch cut open, with its gear, brake and limit switch, in 3D: ${A('winch3d.html', 'Hoisting Winch 3D Model')}.</p>` + NOTE
     ],
     ['cert', '📜', 'Certification, inspection & load testing', () =>
       TB(['Standard / rule', 'Scope'], [
