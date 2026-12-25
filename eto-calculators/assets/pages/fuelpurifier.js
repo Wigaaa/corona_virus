@@ -95,7 +95,7 @@
         'Oil spills overboard must be prevented: save-alls, scuppers plugged during bunkering, alarms tested.']) + NOTE
     ],
     ['qcv', '🚨', 'Quick-closing valves & remote stops', () =>
-      `<p><b>SOLAS II-2</b> requires that fuel oil tanks above the double bottom, whose damage would release oil, have a valve that can be <b>closed from a safe position outside the space</b> (quick-closing valve, QCV). Pumps for fuel transfer and separator feed must be <b>stoppable from outside the space</b> as well. See ${A('esd.html', 'Emergency Shutdown – ESD')}.</p>` +
+      `<p><b>SOLAS II-2</b> requires that fuel oil tanks above the double bottom, whose damage would release oil, have a valve that can be <b>closed from a safe position outside the space</b> (quick-closing valve, QCV). Pumps for fuel transfer and separator feed must be <b>stoppable from outside the space</b> as well. See ${A('esd.html', 'Emergency Shutdown – ESD')}.</p><p>🧊 In 3D: ${A('quickvalve3d.html', 'Quick-Closing Fuel Valve 3D Model')}.</p>` +
       TB(['Function', 'Typical design', 'Checks'], [
         ['Quick-closing valves', 'Pneumatic (air bottle / ring main) or hydraulic trip; sometimes wire-pulled; valve closes and must be reset locally', 'Test closing per planned maintenance, check air pressure, no valve blocked open, labels'],
         ['Remote stops (fuel pumps, separators, purifier feed pumps, ventilation)', 'Push buttons outside the engine room, often in fire control station; open the starter coil circuit or trip breakers', 'Test stops, check wire-break monitoring where fitted, labels match the actual consumer'],

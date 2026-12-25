@@ -190,6 +190,7 @@ return ETO.fig({ id: 'vfs', title: 'Spring-return pneumatic actuator – why it 
         '<b>Pneumatic</b>: manual override on solenoid valves, local air reservoir, handwheel / declutchable gear on some actuators.',
         '<b>Bilge and ballast</b>: rules require that essential valves can still be operated after failure of the remote system – know where the emergency means are and keep tools and hand pumps in place.',
         'Practise emergency operation in drills – hand-pumping a large valve takes time.']) +
+      `<p>🧊 See a real one in 3D, cut open, tripped from the red box and reset: ${A('quickvalve3d.html', 'Quick-Closing Fuel Valve 3D Model')}.</p>` +
       H('Quick-closing valves (SOLAS)') + L([
         'SOLAS II-2 requires pipes from fuel oil (and certain lube oil) tanks above the double bottom that could leak if damaged to be fitted with a valve that can be <b>closed from a safe position outside the space</b> in the event of fire.',
         'Release methods: pneumatic (air bottle or ship’s air), hydraulic, wire pull, or electric – the valve closes by spring or weight; it is reset (opened) locally.',

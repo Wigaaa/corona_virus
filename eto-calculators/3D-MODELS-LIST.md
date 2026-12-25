@@ -94,6 +94,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Anti-two-block system and boom angle switches | Hirschmann iSENS HES leaflet (dimension drawing, chain forces, contacts), PAT anti-two-block manual (layout, console, cable reel, resistance values), Greer manual, MIPEG brochure and Aanderaa data page (boom angle sensor); inside of the switch, sizes of reel and weight, short boom, winch, hook block, limit switches with cam, valves, limits 15 and 70 degrees and board are an example | `twoblock3d.html` |
 | Offshore pedestal crane, complete | Liebherr BOS series brochure (labelled picture, boom, winches in the boom, machinery house, cabin), Liebherr offshore crane range brochure, NOV paper on AOPS; boom 36 m, slip ring, sensor places, 690 V, load curve, platform and vessel are examples | `pedestal3d.html` |
 | Voyage data recorder: main unit opened, fixed capsule, float-free capsule with release unit, alarm panel, microphone | Furuno VR-7000 (installation manual IME-44850, operator manual OME-44850); inside of the fixed capsule after US patent 6,706,966; inside of the release unit and of the float-free capsule, cable routes and arrangement are an example | `vdrec3d.html` |
+| Quick-closing fuel valve with air cylinder and remote release box | Jinbo Marine data sheets: JIS F7399 5K cast steel DN 80 (numbered section, sizes, photo) and control system; exact shape of the half-moon shaft and groove, inside sizes of the box, pressure switch, tank, pipes and walls are an example | `quickvalve3d.html` |
 
 ## In work
 
