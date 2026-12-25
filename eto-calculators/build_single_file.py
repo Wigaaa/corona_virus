@@ -67,6 +67,7 @@ about_script = re.search(r'<script>\n(.*?)</script>\s*</body>', about, re.S).gro
 about_body = about_body.replace('href="index.html"', 'href="#"')
 body = body.replace('href="index.html"', 'href="#"')
 # every link to a page file must become an in-file route (#page.html) in the single-file build
+body = re.sub(r'href="([a-z0-9]+\.html)#([\w-]+)"', r'href="#\1:\2"', body)
 body = re.sub(r'href="([a-z0-9]+\.html)"', r'href="#\1"', body)
 about_body = re.sub(r'href="([a-z0-9]+\.html)"', r'href="#\1"', about_body)
 body = body.replace('id="theme"', 'id="theme0"')

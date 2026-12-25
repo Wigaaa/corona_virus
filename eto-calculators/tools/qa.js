@@ -61,7 +61,7 @@ const path = require('path');
   let sMiss = 0;
   for (const p of M.pages) {
     const q = p.n.replace(/\s*\((Guide|Offshore)\)$/, '').replace(/&amp;/g, '&');
-    const found = await pg.evaluate(([q, f]) => { const i = document.getElementById('q'); i.value = q; i.dispatchEvent(new Event('input')); return [...document.querySelectorAll('#results a')].some(a => (a.getAttribute('href') || '').replace(/^#/, '').startsWith(f)); }, [q, p.f]);
+    const found = await pg.evaluate(([q, f]) => { const i = document.getElementById('q'); i.value = q; i.dispatchEvent(new Event('input')); i.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' })); return [...document.querySelectorAll('#results a')].some(a => (a.getAttribute('href') || '').replace(/^#/, '').startsWith(f)); }, [q, p.f]);
     if (!found) { sMiss++; fail(`search "${q}" does not list ${p.f}`); }
   }
 

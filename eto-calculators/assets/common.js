@@ -336,7 +336,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.05.01';
+  const VERSION = '2027.05.02';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -513,6 +513,12 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('details.more[open]').forEach(d => { d.open = false; d.querySelector('summary').focus(); }); });
   }
 
+  // favourites: pages saved with the star, kept on this device only
+  const fav = {
+    all() { try { const a = JSON.parse(localStorage.getItem('eto:fav') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } },
+    has(f) { return fav.all().includes(f); },
+    toggle(f) { const a = fav.all(), on = !a.includes(f); try { localStorage.setItem('eto:fav', JSON.stringify(on ? [f, ...a] : a.filter(x => x !== f))); } catch (e) { /* ignore */ } return fav.has(f); }
+  };
   function skeleton(cfg) {
     const me = PAGES.find(p => p.f === cfg.file) || {};
     const k = ORDERED.indexOf(me);
@@ -527,7 +533,7 @@
   <label class="sr-only" for="jump">Jump to page</label><select class="jump" id="jump">${opts}</select>
   ${topNav(true)}</header>
 <section class="hero"><div class="ico" aria-hidden="true">${cfg.icon}</div><div>${crumb}<h1>${esc(cfg.title)}</h1><p>${esc(cfg.subtitle)}</p>
-  <div class="chips">${(cfg.refs || []).map(r => `<span class="chip">${esc(r)}</span>`).join('')}</div></div></section>
+  <div class="chips">${(cfg.refs || []).map(r => `<span class="chip">${esc(r)}</span>`).join('')}</div></div>${me.f ? `<button type="button" class="fav" id="fav" aria-pressed="${fav.has(me.f)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.200 2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 16.900l-5.400 3 1.100-6.100L3.200 9.600l6.100-.8Z"/></svg><span>Favourite</span></button>` : ''}</section>
 <div class="layout"><nav class="tabs" id="tabs" aria-label="Sections of this page"><div class="tabs-h"><span>Sections</span><span>${cfg.calcs.length}</span></div></nav><main class="panel" id="panel" tabindex="-1"></main></div>
 <footer><div class="nav">${prev ? `<a href="${href(prev.f)}">◀ ${esc(prev.n)}</a>` : ''}</div>
   <div class="nav">${next ? `<a href="${href(next.f)}">${esc(next.n)} ▶</a>` : ''}</div>
@@ -555,6 +561,8 @@
     const tabs = document.getElementById('tabs'), panel = document.getElementById('panel');
     app.querySelector('.jump').onchange = e => (location.href = href(e.target.value));
     document.getElementById('print').onclick = () => window.print();
+    const fb = document.getElementById('fav');
+    if (fb) fb.onclick = () => fb.setAttribute('aria-pressed', fav.toggle(cfg.file));
     // skip link: move focus without touching the hash (the hash is the router)
     app.querySelector('.skip').onclick = e => { e.preventDefault(); const p = document.getElementById('panel'); p.focus(); p.scrollIntoView(); };
     document.getElementById('theme').onclick = () => {
@@ -1177,5 +1185,5 @@
   // theme restore
   try { const t = localStorage.getItem('eto:theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) { /* ignore */ }
 
-  window.ETO = { lazy, fig, D, topNav, slug, OWNER, VERSION, DPSIM_URL, promoDP, BUILD, COPY, PAGES, LEVELS, GROUPS, LAYOUT, S3, STD_SIZES, STD_BREAKERS, STD_FUSES, esc, ui, fmt, R, lvl, std, rho, res, interp, vdrop, units, fmtAuto, reportHead, chart, page, start };
+  window.ETO = { lazy, fav, fig, D, topNav, slug, OWNER, VERSION, DPSIM_URL, promoDP, BUILD, COPY, PAGES, LEVELS, GROUPS, LAYOUT, S3, STD_SIZES, STD_BREAKERS, STD_FUSES, esc, ui, fmt, R, lvl, std, rho, res, interp, vdrop, units, fmtAuto, reportHead, chart, page, start };
 })();
