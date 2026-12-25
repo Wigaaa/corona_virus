@@ -26,13 +26,15 @@ const path = require('path');
   const ai = process.argv.indexOf('--links'), LT = ai > 0 ? process.argv[ai + 1].split(',').map(x => x + '.html') : [];
 
   // ---- home stats and version
-  const st = await pg.evaluate(() => ({ p: +document.getElementById('nPages').textContent, c: +document.getElementById('nCalc').textContent, g: +document.getElementById('nGuide').textContent, v: (document.getElementById('etoVer') || {}).textContent }));
+  const st = await pg.evaluate(() => ({ p: +document.getElementById('nPages').textContent, c: +document.getElementById('nCalc').textContent, g: +document.getElementById('nGuide').textContent, s: [['sGuide', 'nGuide'], ['sCalcs', 'nCalcs'], ['sModels', 'nModels']].every(([a, b]) => document.getElementById(a).textContent === document.getElementById(b).textContent), v: (document.getElementById('etoVer') || {}).textContent }));
   const nCalc = M.pages.filter(p => p.t === 'calc').length;
-  if (st.p !== M.pages.length || st.c !== nCalc || st.g !== M.pages.filter(p => p.t === 'guide').length) fail(`home stats ${JSON.stringify(st)} vs pages ${M.pages.length}`);
+  if (!st.s || st.p !== M.pages.length || st.c !== nCalc || st.g !== M.pages.filter(p => p.t === 'guide').length) fail(`home stats ${JSON.stringify(st)} vs pages ${M.pages.length}`);
   if (st.v !== 'v' + M.version) fail(`home version ${st.v} vs v${M.version}`);
 
   // ---- hub tiles and topic pages
-  const tiles = await pg.evaluate(() => ({ g: document.querySelectorAll('#guideTiles .tile').length, c: document.querySelectorAll('#calcTiles .tile').length, m: document.querySelectorAll('#modelCards .mc').length }));
+  const count = async (h, sel) => { await pg.evaluate(h => { location.hash = h; }, h); await pg.waitForTimeout(150); return pg.$$eval('#catView ' + sel, a => a.length); };
+  const tiles = { g: await count('guides', '.tile'), c: await count('calculators', '.tile'), m: await count('3d-models', '.m'), s: await count('simulators', '.sm') };
+  if (tiles.s !== 4) fail(`simulators ${tiles.s}/4`);
   const nG = M.groups.filter(g => g.sec === 'guide').length, nC = M.groups.filter(g => g.sec === 'calc').length;
   const nM = M.pages.filter(p => p.t === 'model').length;
   if (tiles.g !== nG || tiles.c !== nC || tiles.m !== nM) fail(`hub tiles guide ${tiles.g}/${nG} calc ${tiles.c}/${nC} models ${tiles.m}/${nM}`);
@@ -40,15 +42,15 @@ const path = require('path');
   M.pages.filter(p => !inGroups.has(p.f) && !/glossary|drawings/.test(p.f)).forEach(p => warns.push('not in any hub group: ' + p.f));
   for (const g of M.groups) {
     g.files.forEach(f => { if (!names[f]) fail(`group ${g.key} lists unknown page ${f}`); });
-    await pg.evaluate(s => { location.hash = 'topic/' + s; }, g.slug);
-    const cards = await pg.$$eval('#topicView .cards .pc', a => a.map(x => x.getAttribute('href').replace(/^#/, '')));
+    await pg.evaluate(s => { location.hash = 'topic/' + s; }, g.slug); await pg.waitForTimeout(30);
+    const cards = await pg.$$eval(g.sec === 'model' ? `#g-${g.slug} .m` : '#topicView .cards .pc', a => a.map(x => x.getAttribute('href').replace(/^#/, '')));
     const want = g.files.filter(f => names[f]);
     if (cards.join() !== want.join()) fail(`topic ${g.key} ${g.name}: cards [${cards.join(' ')}] vs [${want.join(' ')}]`);
   }
   // open the first card of every topic and check the page loads with tabs
   for (const g of M.groups) {
     await pg.goto(file + '#topic/' + g.slug);
-    await pg.click('#topicView .cards .pc');
+    await pg.click(g.sec === 'model' ? `#g-${g.slug} .m` : '#topicView .cards .pc');
     await pg.waitForTimeout(80);
     const ok = await pg.evaluate(f => location.hash.includes(f) && document.querySelectorAll('#tabs .tab').length > 0, g.files[0]);
     if (!ok) fail(`topic ${g.key}: first card ${g.files[0]} did not open`);

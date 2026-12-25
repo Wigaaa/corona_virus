@@ -32,7 +32,7 @@
     <h1 id="heroTitle"><span class="sr-only">ETO Handbook – </span>Marine Electrical Engineering, Guides &amp; Tools</h1>
     <p class="tagline">Everything an ETO Needs <span class="by">by: <a href="about.html">ETO / Wagdy Mohamed</a></span> <span class="ver" id="etoVer">v2026.12</span></p>
     <div class="hsearch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><label class="sr-only" for="q">Search all pages</label><input id="q" type="search" placeholder="Search the whole handbook" autocomplete="off" enterkeyhint="search"><kbd aria-hidden="true">/</kbd></div>
-    <div class="qchips" aria-label="Popular searches"><span>Popular:</span><button type="button" data-q="voltage drop">Voltage drop</button><button type="button" data-q="insulation">Megger / IR</button><button type="button" data-q="short-circuit">Short-circuit</button><button type="button" data-q="dp">DP</button><button type="button" data-q="radar">Radar</button><button type="button" data-q="interview">Interview</button></div>
+    <ul class="hst" aria-label="The handbook in numbers"><li><i aria-hidden="true"></i><b id="nPages">269</b><span>pages</span></li><li><i aria-hidden="true"></i><b id="sGuide">152</b><span>guides</span></li><li><i aria-hidden="true"></i><b id="nFigs">526</b><span>drawings</span></li><li><i aria-hidden="true"></i><b id="sModels">88</b><span>3D models</span></li><li><i aria-hidden="true"></i><b id="sCalcs">267</b><span>calculators</span></li><li><i aria-hidden="true"></i><b id="nCalc">29</b><span>calculator pages</span></li><li class="go"><a href="#simulators"><i aria-hidden="true"></i><b>4</b><span>simulators</span></a></li></ul>
   </div>
   <div class="mbox" aria-hidden="true"><div class="hmeter"><svg viewBox="0 0 200 200"><circle class="face" cx="100" cy="100" r="92"/><path class="red" d="M180.8 85.8 A82 82 0 0 1 171.0 141.0"/><g class="ticks"><line x1="39.4" y1="135.0" x2="29.0" y2="141.0"/><line x1="26.1" y1="113.0" x2="19.2" y2="114.2"/><line x1="31.1" y1="87.8" x2="19.2" y2="85.8"/><line x1="35.0" y1="62.5" x2="29.0" y2="59.0"/><line x1="55.0" y1="46.4" x2="47.3" y2="37.2"/><line x1="74.3" y1="29.5" x2="72.0" y2="22.9"/><line x1="100.0" y1="30.0" x2="100.0" y2="18.0"/><line x1="125.7" y1="29.5" x2="128.0" y2="22.9"/><line x1="145.0" y1="46.4" x2="152.7" y2="37.2"/><line x1="165.0" y1="62.5" x2="171.0" y2="59.0"/><line x1="168.9" y1="87.8" x2="180.8" y2="85.8"/><line x1="173.9" y1="113.0" x2="180.8" y2="114.2"/><line x1="160.6" y1="135.0" x2="171.0" y2="141.0"/></g><g class="nums"><text x="49.8" y="133.0">0</text><text x="42.9" y="93.9">100</text><text x="62.7" y="59.6">200</text><text x="100.0" y="46.0">300</text><text x="137.3" y="59.6">400</text><text x="157.1" y="93.9">500</text><text x="150.2" y="133.0">600</text></g><text class="unit" x="100" y="138">V AC</text><g class="needle"><line x1="100" y1="100" x2="100" y2="28"/><circle cx="100" cy="100" r="7"/></g></svg></div><span class="brk"><i></i></span><svg class="dr dv" viewBox="0 0 76 71"><use href="#inV"/></svg></div>
 </div></section>
@@ -63,7 +63,6 @@
       <div class="ql"><a href="https://dp.academy4eto.workers.dev/" target="_blank" rel="noopener">Dynamic positioning</a><a href="https://jacking-sim.academy4eto.workers.dev/" target="_blank" rel="noopener">Jacking system</a><a href="pmssim.html">PMS &amp; blackout</a></div></section>
   </div>
   <section class="recent" id="recentBlk" hidden aria-labelledby="recH"><h2 id="recH">Continue where you left off</h2><div id="recent"></div><button type="button" id="recentClear">Clear</button></section>
-  <ul class="facts" aria-label="The handbook in numbers"><li><b id="nPages">269</b>pages</li><li><b id="nFigs">526</b>drawings</li><li><b id="nCalc">29</b>calculator pages</li><li><b>Free</b>online</li></ul>
   </div>
   <div id="results" hidden></div>
   <p class="suggest">💬 Missing a topic or found a mistake? <a href="https://wa.me/201067686499?text=Hi%20Wagdy%2C%20topic%20suggestion%20for%20the%20ETO%20Handbook%3A%20" target="_blank" rel="noopener">Suggest it on WhatsApp ↗</a></p>
@@ -86,7 +85,7 @@
 <script>
 (function(){
   const P=ETO.PAGES,set=(id,v)=>{document.getElementById(id).textContent=v;},n=t=>P.filter(p=>p.t===t).length,g=t=>ETO.GROUPS.filter(x=>x.sec===t).length;
-  set('nPages',P.length);set('nCalc',n('calc'));set('nGuide',n('guide'));set('nModels',n('model'));set('gGuide',g('guide'));set('gCalc',g('calc'));set('gModel',g('model'));
+  set('nPages',P.length);set('nCalc',n('calc'));set('nGuide',n('guide'));set('nModels',n('model'));set('sGuide',n('guide'));set('sModels',n('model'));set('gGuide',g('guide'));set('gCalc',g('calc'));set('gModel',g('model'));
   set('etoCopy',ETO.COPY);set('etoVer','v'+ETO.VERSION);
   document.querySelector('.skip').onclick=e=>{e.preventDefault();document.getElementById('q').focus();};
   const tn=document.getElementById('topNav');tn.outerHTML=ETO.topNav(false,window.ETO_BUNDLE?'theme0':'theme');
@@ -211,7 +210,6 @@
   function search(){const get=()=>q.value.toLowerCase().trim(),on=!!get();home.hidden=on;res.hidden=!on;if(on)run(res,get);else res.innerHTML='';}
   q.oninput=search;
   q.onkeydown=e=>{if(e.key==='Escape'){q.value='';search();}};
-  document.querySelectorAll('.qchips button').forEach(b=>b.onclick=()=>{q.value=b.dataset.q;search();q.focus();});
   document.addEventListener('keydown',e=>{if(e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagName)){const c=$('cq');if(c&&c.offsetParent){e.preventDefault();c.focus();}else if(hero.offsetParent){e.preventDefault();q.focus();}}});
   // Back returns to the place on the page; a click on a link starts at the top
   let click=false;const pos={};

@@ -52,7 +52,7 @@ _ab2 = re.sub(r'<b data-cnt="\d+"( data-suf="\+")?>\d+\+?</b>calculators', '<b d
 _ab2 = re.sub(r'<b data-cnt="\d+" id="stG">\d+</b>', '<b data-cnt="%d" id="stG">%d</b>' % (_n['nGuide'], _n['nGuide']), _ab2, count=1)
 if _ab2 != _ab: (root / 'about.html').write_text(_ab2, encoding='utf-8')
 _idx2 = idx
-for k, v in _n.items():
+for k, v in list(_n.items()) + [('sGuide', _n['nGuide']), ('sCalcs', _n['nCalcs']), ('sModels', _nm)]:  # n…: counts, s…: the same count shown a second time
     _idx2 = re.sub(r'(<b id="%s">)[^<]*(</b>)' % k, r'\g<1>%d\g<2>' % v, _idx2)
 if _idx2 != idx:
     (root / 'index.html').write_text(_idx2, encoding='utf-8'); idx = _idx2
