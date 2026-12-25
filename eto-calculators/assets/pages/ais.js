@@ -126,7 +126,7 @@ return ETO.fig({ id: 'aisd', title: 'AIS VHF data link – two channels, time sl
         'IMO guidance on operational use (IMO Res. A.1106(29), Revised guidelines for the onboard operational use of shipborne AIS) reminds the bridge to check static data and update voyage data and navigational status.']) + NOTE
     ],
     ['install', '🔧', 'Installation: GNSS, sensors & pilot plug', () =>
-      NF2() + H('Internal vs external GNSS') + TB(['Source', 'Used for', 'If it fails'], [
+      NF2() + '<p>🧊 Open the box and follow the message: ' + A('ais3d.html', 'AIS Transponder 3D Model') + '.</p>' + H('Internal vs external GNSS') + TB(['Source', 'Used for', 'If it fails'], [
         ['Internal GNSS receiver (in the transponder, with its own antenna)', 'UTC timing and slot synchronisation; fallback position source if the external position is lost or invalid', 'Timing may fall back to other stations’ transmissions (ITU-R M.1371); position may become unavailable'],
         ['External ship’s GNSS (via IEC 61162)', 'Normal source of the transmitted position, COG and SOG – usually the same position the bridge uses', 'Unit switches to the internal GNSS automatically, with an alarm / indication on the MKD']]) +
       L([
