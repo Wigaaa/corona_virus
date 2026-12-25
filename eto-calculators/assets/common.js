@@ -336,7 +336,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.05.02';
+  const VERSION = '2027.05.03';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -428,12 +428,14 @@
 
   const BUNDLE = !!window.ETO_BUNDLE, REG = {};
   // website build (ETO_LAZY): pages, word index, glossary and sources are separate files, each read once
-  const got = {};
+  const got = {}, have = {};
   const lazy = !window.ETO_LAZY ? null : src => got[src] || (got[src] = new Promise((ok, no) => {
     const s = document.createElement('script'); s.src = src + '?v=' + VERSION; s.async = true;
-    s.onload = ok; s.onerror = () => { delete got[src]; s.remove(); no(new Error(src)); };
+    s.onload = () => { have[src] = true; ok(); }; s.onerror = () => { delete got[src]; s.remove(); no(new Error(src)); };
     document.head.appendChild(s);
   }));
+  // every file a page needs; it is drawn only when all of them are here (its own file may be read ahead and arrive first)
+  const needs = f => ['assets/sources.js', 'assets/pages/' + f.replace(/html$/, 'js')].concat(/3d\.html$/.test(f) ? 'assets/v3d.js' : [], f === 'glossary.html' ? 'assets/glossary.js' : []);
   const href = f => (BUNDLE ? (f === 'index.html' ? '#' : '#' + f) : f);
   // home-page topic slug (#topic/<slug>) and link to it
   const slug = g => (g.sec === 'calc' ? 'calc-' : g.sec === 'model' ? '3d-' : 'guide-') + g.name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -490,27 +492,26 @@
     return g;
   }
 
-  // top bar: coloured buttons + ☰ menu (Academy simulators, dark mode, print) – shared by the home page and every page
+  // top bar: coloured buttons + the sun / moon switch – shared by the home page and every page
   const WA_SUGGEST = 'https://wa.me/201067686499?text=Hi%20Wagdy%2C%20topic%20suggestion%20for%20the%20ETO%20Handbook%3A%20';
-  function topNav(page, themeId = 'theme') {
+  const isDark = () => { const t = document.documentElement.getAttribute('data-theme'); return t ? t === 'dark' : !!window.matchMedia && matchMedia('(prefers-color-scheme:dark)').matches; };
+  function topNav() {
     const ch = (k, f, e, t, ext) => `<a class="ch k-${k}" href="${ext ? f : href(f)}"${ext ? ' target="_blank" rel="noopener"' : ''} aria-label="${t}" title="${t}"><span class="e" aria-hidden="true">${e}</span><span class="t">${t}</span></a>`;
-    const mi = (f, e, t, s, ext, cls) => `<a class="mi${cls ? ' ' + cls : ''}" role="menuitem" href="${ext ? f : href(f)}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="e" aria-hidden="true">${e}</span><span>${t}${s ? `<small>${s}</small>` : ''}</span>${ext && cls !== 'm2' ? '<i aria-hidden="true">↗</i>' : ''}</a>`;
     return `<nav class="chips" aria-label="Handbook">` +
       ch('gl', 'glossary.html', '📖', 'Glossary') + ch('tp', 'tips.html', '💡', 'Quick tips') + ch('sg', WA_SUGGEST, '💬', 'Suggest', true) + ch('ab', 'about.html', 'ℹ️', 'About') +
-      `<details class="more"><summary class="ch mn" aria-label="Menu – Academy, dark mode${page ? ', print' : ''}" title="Menu">☰</summary><div class="menu" role="menu">` +
-      (page ? `<div class="mob">${mi('tips.html', '💡', 'Quick tips', '', false, 'm2')}${mi(WA_SUGGEST, '💬', 'Suggest a topic', 'WhatsApp', true, 'm2')}${mi('about.html', 'ℹ️', 'About / Credits', '', false, 'm2')}<hr></div>` : '') +
-      `<div class="mh">🎓 Academy – training simulators</div>` +
-      mi('https://dp.academy4eto.workers.dev/', '🛰️', 'DP Training &amp; Simulator', 'Dynamic positioning step by step', true) +
-      mi('https://jacking-sim.academy4eto.workers.dev/', '🏗️', 'Jacking Training &amp; Simulator', 'Jack-up jacking system', true) +
-      mi('https://encoders.academy4eto.workers.dev/', '⚙️', 'Encoders Training &amp; Simulator', 'Encoder types, signals, wiring', true) +
-      `<hr><button type="button" class="mi" id="${themeId}" role="menuitemcheckbox"><span class="e" aria-hidden="true">🌓</span><span>Dark mode</span><span class="sw" aria-hidden="true"></span></button>` +
-      (page ? `<button type="button" class="mi" id="print" role="menuitem"><span class="e" aria-hidden="true">🖨</span><span>Print this page<small>or save as PDF</small></span></button>` : '') +
-      `</div></details></nav>`;
+      `<button type="button" class="tsw" role="switch" aria-checked="${isDark()}" aria-label="Dark mode" title="Light / dark mode"><svg class="su" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></svg><svg class="mo" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z"/></svg></button></nav>`;
   }
   if (typeof document !== 'undefined' && document.addEventListener) {
-    // close the ☰ menu on outside click, on Esc and after choosing an item
-    document.addEventListener('click', e => { document.querySelectorAll('details.more[open]').forEach(d => { if (!d.contains(e.target) || e.target.closest('.mi')) d.open = false; }); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('details.more[open]').forEach(d => { d.open = false; d.querySelector('summary').focus(); }); });
+    const mark = () => document.querySelectorAll('.tsw').forEach(b => b.setAttribute('aria-checked', isDark()));
+    document.addEventListener('click', e => {
+      if (!e.target.closest || !e.target.closest('.tsw')) return;
+      const t = isDark() ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      try { localStorage.setItem('eto:theme', t); } catch (x) { /* ignore */ }
+      mark();
+    });
+    document.addEventListener('DOMContentLoaded', mark);
+    try { matchMedia('(prefers-color-scheme:dark)').addEventListener('change', mark); } catch (e) { /* old browser */ }
   }
 
   // favourites: pages saved with the star, kept on this device only
@@ -531,13 +532,13 @@
 <a class="skip" href="#panel">Skip to content</a>
 <header class="top nt pg"><a class="home" href="${href('index.html')}" aria-label="ETO Handbook – home"><span class="back" aria-hidden="true">◀</span><span class="logo" aria-hidden="true">📘</span><span class="txt">ETO Handbook</span></a>
   <label class="sr-only" for="jump">Jump to page</label><select class="jump" id="jump">${opts}</select>
-  ${topNav(true)}</header>
+  ${topNav()}</header>
 <section class="hero"><div class="ico" aria-hidden="true">${cfg.icon}</div><div>${crumb}<h1>${esc(cfg.title)}</h1><p>${esc(cfg.subtitle)}</p>
   <div class="chips">${(cfg.refs || []).map(r => `<span class="chip">${esc(r)}</span>`).join('')}</div></div>${me.f ? `<button type="button" class="fav" id="fav" aria-pressed="${fav.has(me.f)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.200 2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 16.900l-5.400 3 1.100-6.100L3.200 9.600l6.100-.8Z"/></svg><span>Favourite</span></button>` : ''}</section>
 <div class="layout"><nav class="tabs" id="tabs" aria-label="Sections of this page"><div class="tabs-h"><span>Sections</span><span>${cfg.calcs.length}</span></div></nav><main class="panel" id="panel" tabindex="-1"></main></div>
 <footer><div class="nav">${prev ? `<a href="${href(prev.f)}">◀ ${esc(prev.n)}</a>` : ''}</div>
   <div class="nav">${next ? `<a href="${href(next.f)}">${esc(next.n)} ▶</a>` : ''}</div>
-  <div class="nav"><a href="${href('about.html')}">ℹ️ About / Credits</a> · <a href="https://wa.me/201067686499?text=Hi%20Wagdy%2C%20topic%20suggestion%20for%20the%20ETO%20Handbook%3A%20" target="_blank" rel="noopener">💬 Suggest a topic</a></div>
+  <div class="nav"><button type="button" class="fprint" id="print">🖨 Print this page</button> · <a href="${href('tips.html')}">💡 Quick tips</a> · <a href="${href('about.html')}">ℹ️ About / Credits</a> · <a href="https://wa.me/201067686499?text=Hi%20Wagdy%2C%20topic%20suggestion%20for%20the%20ETO%20Handbook%3A%20" target="_blank" rel="noopener">💬 Suggest a topic</a></div>
   <div class="eto-copy" role="note">${esc(COPY)}</div>
   <div class="disc" role="note">⚠ Calculation aid only. Always verify against the vessel's electrical drawings, equipment nameplates, manufacturer data and class / flag rules before acting on any result.</div></footer>`;
   }
@@ -565,12 +566,6 @@
     if (fb) fb.onclick = () => fb.setAttribute('aria-pressed', fav.toggle(cfg.file));
     // skip link: move focus without touching the hash (the hash is the router)
     app.querySelector('.skip').onclick = e => { e.preventDefault(); const p = document.getElementById('panel'); p.focus(); p.scrollIntoView(); };
-    document.getElementById('theme').onclick = () => {
-      const r = document.documentElement;
-      const dark = getComputedStyle(r).getPropertyValue('--bg').trim() === '#0b1220';
-      r.setAttribute('data-theme', dark ? 'light' : 'dark');
-      try { localStorage.setItem('eto:theme', dark ? 'light' : 'dark'); } catch (e) { /* ignore */ }
-    };
     const QZ = window.ETO_QUIZ && window.ETO_QUIZ[cfg.file.replace(/\.html$/, '')];
     const SR = window.ETO_SRC && window.ETO_SRC.G[cfg.file.replace(/\.html$/, '')];
     if (SR && !cfg.calcs.some(c => c.id === 'sources')) cfg.calcs.push(srcCalc(SR));
@@ -840,7 +835,7 @@
       const mv = MOVED[f];
       if (mv && (mv[id] || mv[''])) { const t = (mv[id] || mv['']); location.replace('#' + t + '.html'); return; }
       const cfg = REG[f];
-      if (!cfg && lazy && (f === 'tips.html' || PAGES.some(p => p.f === f))) { fetchPage(f); return; }
+      if (lazy && (f === 'tips.html' || PAGES.some(p => p.f === f)) && !(cfg && needs(f).every(s => have[s]))) { fetchPage(f); return; }
       busy(false);
       if (f === 'about.html') {
         iv.style.display = 'none'; app.style.display = 'none'; av.style.display = ''; cur = null; window.scrollTo(0, 0);
@@ -874,11 +869,8 @@
     // website build: a page is its own file, read the first time it is opened
     const fetchPage = f => {
       busy(true);
-      const need = ['assets/sources.js', 'assets/pages/' + f.replace(/html$/, 'js')];
-      if (/3d\.html$/.test(f)) need.push('assets/v3d.js');
-      if (f === 'glossary.html') need.push('assets/glossary.js');
       const here = () => location.hash.slice(1).split(':')[0] === f;
-      Promise.all(need.map(lazy)).then(() => { if (!here()) return; if (REG[f]) route(); else throw new Error(f); }).catch(() => { if (here()) busy('fail'); });
+      Promise.all(needs(f).map(lazy)).then(() => { if (!here()) return; if (REG[f]) route(); else throw new Error(f); }).catch(() => { if (here()) busy('fail'); });
     };
     // thin copper line while a page is read; a message with “Try again” if it did not arrive
     let tm = 0;
@@ -896,7 +888,7 @@
     // read ahead when a link to a page is touched or pointed at
     if (lazy) ['pointerover', 'touchstart', 'focusin'].forEach(t => document.addEventListener(t, e => {
       const a = e.target.closest && e.target.closest('a[href^="#"]'), f = a && a.getAttribute('href').slice(1).split(':')[0];
-      if (f && !REG[f] && PAGES.some(p => p.f === f)) lazy('assets/pages/' + f.replace(/html$/, 'js')).catch(() => {});
+      if (f && !REG[f] && PAGES.some(p => p.f === f)) needs(f).forEach(s => lazy(s).catch(() => {}));
     }, { passive: true }));
     window.addEventListener('hashchange', route);
     route();

@@ -70,8 +70,7 @@ body = body.replace('href="index.html"', 'href="#"')
 body = re.sub(r'href="([a-z0-9]+\.html)#([\w-]+)"', r'href="#\1:\2"', body)
 body = re.sub(r'href="([a-z0-9]+\.html)"', r'href="#\1"', body)
 about_body = re.sub(r'href="([a-z0-9]+\.html)"', r'href="#\1"', about_body)
-body = body.replace('id="theme"', 'id="theme0"')
-idx_script = idx_script.replace('href="${p.f}"', 'href="#${p.f}"').replace("getElementById('theme')", "getElementById('theme0')")
+idx_script = idx_script.replace('href="${p.f}"', 'href="#${p.f}"')
 pages = [m for m in re.findall(r"\{ f: '([a-z0-9]+\.html)'", rd('assets/common.js'))]
 pages += ['tips.html']  # extra page reached from the top bar, not listed on the home grid
 SITE_PAGES = {f: rd('assets/pages/%s.js' % f[:-5]) for f in pages}

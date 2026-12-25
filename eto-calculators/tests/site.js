@@ -24,6 +24,21 @@ const srv = http.createServer((q, r) => { const f = path.join(root, decodeURICom
     }
     await c.close();
   };
-  await Promise.all([1, 2, 3].map(work)); await b.close(); srv.close();
+  // opened by a real click: the page file is read ahead on pointer-over and arrives long before the shared files
+  const click = async () => {
+    const c = await b.newContext({ reducedMotion: 'reduce' });
+    for (const [cat, f] of [['3d-models', 'motor3d.html'], ['3d-models', 'ups3d.html'], ['topic/guide-power-and-electrical', null]]) {
+      const p = await c.newPage(); await p.route(/^https:/, r => r.abort());
+      await p.route(/assets\/(v3d|sources)\.js/, async r => { await new Promise(ok => setTimeout(ok, 1500)); r.continue(); });
+      await p.goto(url + '#' + cat); const a = p.locator(f ? `a[href="#${f}"]` : '#topicView .cards a').first(); await a.hover(); await p.waitForTimeout(700); await a.click();
+      const ok = await p.waitForFunction(() => { const x = document.getElementById('app'); return x.style.display !== 'none' && x.querySelector('#panel') && x.querySelector('#panel').innerText.length > 80; }, null, { timeout: 15000 }).then(() => 1, () => 0);
+      const q = ok && await p.evaluate(() => ({ err: /Calculation error/.test(document.getElementById('panel').innerText), v3: !!document.querySelector('#panel .v3'), src: !!document.querySelector('#tabs [data-id=sources]') }));
+      if (!ok || q.err || f && !q.v3 || !q.src) bad.push(`click on ${f || cat}: ${JSON.stringify(q)}`); else done++;
+      await p.close();
+    }
+    await c.close();
+  };
+  if (process.argv[2] === 'click') list = []; else await Promise.all([1, 2, 3].map(work));
+  await click(); await b.close(); srv.close();
   console.log(bad.join('\n')); console.log(bad.length ? `SITE FAILED (${bad.length})` : `SITE PASSED: ${done} pages`); process.exit(bad.length ? 1 : 0);
 })();

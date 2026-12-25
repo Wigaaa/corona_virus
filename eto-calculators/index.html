@@ -86,8 +86,7 @@
   set('nPages',P.length);set('nCalc',n('calc'));set('nGuide',n('guide'));set('nModels',n('model'));set('sGuide',n('guide'));set('sModels',n('model'));set('gGuide',g('guide'));set('gCalc',g('calc'));set('gModel',g('model'));
   set('etoCopy',ETO.COPY);set('etoVer','v'+ETO.VERSION);
   document.querySelector('.skip').onclick=e=>{e.preventDefault();document.getElementById('q').focus();};
-  const tn=document.getElementById('topNav');tn.outerHTML=ETO.topNav(false,window.ETO_BUNDLE?'theme0':'theme');
-  document.getElementById('theme').onclick=()=>{const r=document.documentElement;const d=getComputedStyle(r).getPropertyValue('--bg').trim()==='#0b1220';r.setAttribute('data-theme',d?'light':'dark');try{localStorage.setItem('eto:theme',d?'light':'dark')}catch(e){}};
+  const tn=document.getElementById('topNav');tn.outerHTML=ETO.topNav();
   // the supply comes on once per visit: breakers close one after another, then the lamps light
   let seen=1;try{seen=sessionStorage.getItem('eto:on');sessionStorage.setItem('eto:on','1')}catch(e){}
   if(!seen)document.getElementById('board').classList.add('boot');
