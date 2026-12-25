@@ -99,7 +99,8 @@
         ['Channel change', 'Within 5 s; transmit/receive switching within 0.3 s; no transmission while switching'],
         ['Receiver', 'Sensitivity 2 µV e.m.f. for 20 dB SINAD; at least 2 W to the loudspeaker'],
         ['Display', 'Channel number readable in all lighting; ch 16 and 70 distinctively marked where practicable'],
-        ['SWR', 'Survives open or short antenna; high SWR may reduce power and must give an alert']]) + NOTE
+        ['SWR', 'Survives open or short antenna; high SWR may reduce power and must give an alert']]) +
+      L(['🧊 See it in 3D, with both antennas open: ' + A('vhfradio3d.html', 'VHF Radio & Antenna 3D Model') + '.']) + NOTE
     ],
     ['mfhf', '🗼', 'MF/HF installation', () =>
       FIG2() +
