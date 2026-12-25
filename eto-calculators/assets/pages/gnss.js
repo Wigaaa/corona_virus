@@ -157,7 +157,8 @@ return ETO.fig({ id: 'gjam', title: 'Normal, jammed and spoofed GNSS', w: 860, h
         'Keep away from the radar beam, satcom (VSAT / Inmarsat / L-band) antennas and HF whips; follow the maker’s minimum separation distances.',
         'Mount rigidly – vibration and a loose mast top give noisy positions. For GNSS compasses the antenna baseline and alignment to the ship’s centre line are critical.',
         'Record the antenna position relative to the conning position / reference point – ECDIS and AIS need these offsets (AIS internal and external antenna positions).',
-        'Reflections from nearby structures and the sea (<b>multipath</b>) degrade accuracy – higher, clearer positions are better.']) +
+        'Reflections from nearby structures and the sea (<b>multipath</b>) degrade accuracy – higher, clearer positions are better.',
+        '🧊 Look into an antenna, the taped joint and the receiver in 3D: ' + A('gpsnav3d.html', 'GPS Receiver & Antenna 3D Model') + '.']) +
       NF3() + H('Cables and connectors') + L([
         'Most antennas are <b>active</b> (built-in low-noise amplifier) and are powered with DC <b>through the coax</b>; a short or open cable shows as “antenna fault” or “no satellites”.',
         'Coax loss rises with length and frequency – use the cable type and maximum length allowed by the maker; avoid sharp bends and crushed cable.',
