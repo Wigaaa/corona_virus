@@ -2,7 +2,7 @@
 
 **Everything an ETO Needs** – by: ETO / Wagdy Mohamed
 
-Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any browser on a phone, tablet or laptop, no install. `ETO-Handbook.html` is the single-file build that is uploaded to the site; `index.html` is the multi-page development version.
+Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any browser on a phone, tablet or laptop, no install. The website is the folder `site/` (small `index.html`; every page, picture and 3D model is a separate file that is read when it is opened). `ETO-Handbook.html` is the same handbook in one file, for tests and offline copies; `index.html` is the multi-page development version.
 
 **269 pages · 29 calculator pages (267 calculators) + 152 guides + 88 3D models · 526 interactive drawings · 149 quizzes / 1202 questions · 180+ standards cited · 326-term glossary** – v2027.04.29
 
@@ -43,7 +43,7 @@ Guides in groups 1–7 end with a **📝 Quick quiz** tab (8 questions each, ins
 | 3D Models | Own home section. Brushless alternator, induction motor and air circuit breaker (Siemens 3WL1, 1600 A) with a realistic look: turn, move with arrows, quick views, zoom, cut open, disassemble and assemble (with a slider), run, steps, open one part on the full screen, hide parts, follow the power, labels (names or numbers on the parts, on and off with one button); parts and checks. Viewer: `assets/v3d.js` (uses `assets/three.min.js`, three.js, MIT licence); `node tools/poster3d.js` redraws the still pictures in `assets/p3d.js` |
 
 - Shared engine `assets/common.js`, styles `assets/style.css`, one file per page in `assets/pages/`.
-- `python3 build_single_file.py` rebuilds `ETO-Handbook.html` after edits. For the release file set `TERSER=/path/to/terser` (or have `terser` on PATH) – the code is then scrambled (minified + mangled). `node tests/bundle.js` checks the built file.
+- `python3 build_single_file.py` rebuilds `ETO-Handbook.html` and the website folder `site/` after edits. Release: `marketing/eto-handbook-site-vX.zip` holds the contents of `site/`; upload that folder to Cloudflare (all files, not only `index.html`). For the release file set `TERSER=/path/to/terser` (or have `terser` on PATH) – the code is then scrambled (minified + mangled). `node tests/bundle.js` checks the built file.
 - The build also runs `tools/build_search_index.py`, which writes `assets/searchidx.js` – the word index of every page section used by the home-page search (do not edit it by hand).
 - Training & simulators by the same author: DP Training & Simulator (https://dp.academy4eto.workers.dev/), Jacking Training & Simulator (https://jacking-sim.academy4eto.workers.dev/), Encoders Training & Simulator (https://encoders.academy4eto.workers.dev/) – linked from the home page, the Academy menu, the DP guide and the About page.
 - © 2026 Wagdy Mohamed Abdel Aziz – all rights reserved, see `LICENSE`. Every page shows the copyright and version, printouts carry a watermark, and the app shows a warning if the author's name is removed or changed.

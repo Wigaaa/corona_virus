@@ -2,14 +2,14 @@
 // Checks, for every *3d page: the model keeps the realistic standard (README, “3D model standard”), it starts, every listed part opens on its own and fills the picture, all ways back work
 // (Back button, Esc, the phone's back button), the arrows, the view list, hiding parts, labels and tapping twice work, every step of the power path runs, a tap
 // opens a part, full screen works, nothing overflows at 360 px, leaving the section releases the 3D view, the page still
-// works where 3D is not available, and the home page shows a card for every model.
+// works where 3D is not available, and the 3D Models page shows a card for every model.
 const { chromium } = require('playwright'); const path = require('path'), fs = require('fs');
 (async () => {
   const file = 'file://' + path.join(__dirname, '..', 'ETO-Handbook.html'), out = process.argv[2] === '-' ? '' : process.argv[2], part = +process.argv[3] || 0; if (out) fs.mkdirSync(out, { recursive: true });
   const b = await chromium.launch({ executablePath: process.env.CHROME || undefined }).catch(() => chromium.launch()); let fails = 0; const errs = [];
   const ck = (n, ok) => { if (!ok) fails++; console.log((ok ? 'ok   ' : 'FAIL ') + n); };
   const open = async (o, hash, init) => { const c = await b.newContext(o), pg = await c.newPage(); if (init) await pg.addInitScript(init); await pg.route(/^https?:/, r => r.abort()); pg.on('pageerror', e => errs.push(e.message)); pg.on('console', m => { if (m.type() === 'error' && !/ERR_|Failed to load/.test(m.text())) errs.push(m.text()); }); await pg.goto(file + '#' + hash, { timeout: 60000 }); return pg; };
-  const lp = await open({}, ''); const all = await lp.evaluate(() => ETO.PAGES.map(p => p.f).filter(f => /3d\.html$/.test(f))); const models = all.filter(f => !process.argv[4] || f.startsWith(process.argv[4])); ck('home page: a picture card for every model', await lp.evaluate(n => { const c = [...document.querySelectorAll('#modelCards .mc')]; return c.length === n && c.every(x => x.querySelector('img') && x.getAttribute('href').includes('3d.html')); }, all.length)); ck('library is not loaded on other pages', await lp.evaluate(() => !window.T3)); await lp.close();
+  const lp = await open({}, '3d-models'); const all = await lp.evaluate(() => ETO.PAGES.map(p => p.f).filter(f => /3d\.html$/.test(f))); const models = all.filter(f => !process.argv[4] || f.startsWith(process.argv[4])); ck('3D Models page: a picture card for every model', await lp.evaluate(n => { const c = [...document.querySelectorAll('#catView .m')]; return c.length === n && c.every(x => x.querySelector('img') && x.getAttribute('href').includes('3d.html')); }, all.length)); ck('library is not loaded on other pages', await lp.evaluate(() => !window.T3)); await lp.close();
   const D = { viewport: { width: 820, height: 760 } }, nm = f => f.replace('.html', '');
   const desk = async (f, o) => { const pg = await open(o || D, f); await pg.waitForSelector('.v3-st.on', { timeout: 40000 }); await pg.waitForTimeout(500);
     return { pg, t: ms => pg.waitForTimeout(ms), shot: async n => { if (out) await pg.locator('.v3-st').screenshot({ path: `${out}/${nm(f)}-${n}.png` }); }, act: a => pg.evaluate(a => document.querySelector(`[data-a=${a}]`).click(), a) }; };

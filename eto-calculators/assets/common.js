@@ -321,13 +321,22 @@
     ['guide', 'X', 'Future Smart Marine Technologies', 'Autonomous ships (MASS), wind-assisted propulsion, hybrid power & shore power, solar PV, fully electric ships & charging, Li-ion batteries, fuel cells & DC grids, SEEMP & energy efficiency', '#059669', 'mass waps hybrid solarpv eship liion fuelcell energyeff'],
     ['guide', 'R', 'Rules & Regulations', 'SOLAS, Port State Control, ISM Code, STCW, surveys & class', '#475569', 'solasel psc ismcode stcw survey'],
     ['guide', '9', 'Practical Skills & Career', 'Workshop tools, test instruments, multimeter & clamp-meter tricks, handover, interview', '#7c3aed', 'workshop instruments metertricks handover interview'],
-    ['model', 'V', '3D Models', 'Machines you can turn, cut open, disassemble and run on the screen', '#0e7490', 'alternator3d avr3d motor3d dcmotor3d brake3d slipring3d trafo3d hydpump3d hydcyl3d refcomp3d screwcomp3d subpump3d acb3d mccb3d contactor3d overload3d mccdrawer3d msb3d esb3d shorebox3d navpanel3d talkback3d paga3d vhfradio3d gyrorepeater3d gpsnav3d telexchange3d radarscan3d ais3d vdrec3d loadpin3d winch3d slew3d twoblock3d pedestal3d vcb3d azimuth3d zdrive3d bowthruster3d cpp3d vsp3d steergear3d co23d reefer3d dp2sys3d psv3d jackup3d barge3d liftboat3d container3d bulk3d lng3d tanker3d jacking3d valveactuator3d solenoid3d quickvalve3d propvalve3d transmitter3d gland3d softstarter3d ups3d vrla3d lithium3d encoder3d ctvt3d mcb3d multimeter3d detectors3d limitprox3d relay3d levelsw3d wtdoor3d davit3d jockeypump3d calorifier3d hydrophore3d freshwater3d stp3d ows3d pressuresw3d purifier3d engine3d mainengine3d governor3d compressor3d pump3d vfd3d']
+    ['model', 'VA', 'Full Vessels', 'Models you can turn, cut open, disassemble and run on the screen', '#0369a1', 'psv3d lng3d liftboat3d container3d tanker3d jackup3d bulk3d barge3d'],
+    ['model', 'VB', 'Switchgear & Power', 'Models you can turn, cut open, disassemble and run on the screen', '#be123c', 'msb3d acb3d shorebox3d vcb3d mccb3d mcb3d esb3d mccdrawer3d contactor3d overload3d relay3d trafo3d ctvt3d alternator3d avr3d ups3d vrla3d lithium3d gland3d'],
+    ['model', 'VC', 'Motors & Drives', 'Models you can turn, cut open, disassemble and run on the screen', '#16a34a', 'motor3d vfd3d slipring3d dcmotor3d softstarter3d brake3d encoder3d'],
+    ['model', 'VD', 'Engines & Fuel', 'Models you can turn, cut open, disassemble and run on the screen', '#92400e', 'mainengine3d engine3d governor3d purifier3d quickvalve3d'],
+    ['model', 'VE', 'Pumps & Hydraulics', 'Models you can turn, cut open, disassemble and run on the screen', '#0891b2', 'pump3d jockeypump3d subpump3d compressor3d screwcomp3d refcomp3d reefer3d hydcyl3d hydpump3d propvalve3d solenoid3d valveactuator3d hydrophore3d calorifier3d freshwater3d stp3d ows3d'],
+    ['model', 'VF', 'Propulsion & Steering', 'Models you can turn, cut open, disassemble and run on the screen', '#1e40af', 'azimuth3d zdrive3d bowthruster3d cpp3d vsp3d steergear3d dp2sys3d'],
+    ['model', 'VG', 'Navigation & Radio', 'Models you can turn, cut open, disassemble and run on the screen', '#1d4ed8', 'radarscan3d gyrorepeater3d gpsnav3d ais3d vdrec3d navpanel3d vhfradio3d paga3d talkback3d telexchange3d'],
+    ['model', 'VH', 'Sensors & Testing', 'Models you can turn, cut open, disassemble and run on the screen', '#0f766e', 'transmitter3d pressuresw3d levelsw3d limitprox3d multimeter3d'],
+    ['model', 'VI', 'Safety & Fire', 'Models you can turn, cut open, disassemble and run on the screen', '#dc2626', 'detectors3d co23d wtdoor3d davit3d'],
+    ['model', 'VJ', 'Cranes & Deck', 'Models you can turn, cut open, disassemble and run on the screen', '#a16207', 'pedestal3d winch3d slew3d loadpin3d twoblock3d jacking3d']
   ].map(g => ({ sec: g[0], key: g[1], name: g[2], sub: g[3], c: g[4], files: g[5].split(' ').map(f => f + '.html') }));
   const ORDERED = LAYOUT === 'A' ? GROUPS.flatMap(g => g.files).map(f => PAGES.find(p => p.f === f)).filter(Boolean) : PAGES;
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.04.29';
+  const VERSION = '2027.04.30';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -418,9 +427,16 @@
   };
 
   const BUNDLE = !!window.ETO_BUNDLE, REG = {};
+  // website build (ETO_LAZY): pages, word index, glossary and sources are separate files, each read once
+  const got = {};
+  const lazy = !window.ETO_LAZY ? null : src => got[src] || (got[src] = new Promise((ok, no) => {
+    const s = document.createElement('script'); s.src = src + '?v=' + VERSION; s.async = true;
+    s.onload = ok; s.onerror = () => { delete got[src]; s.remove(); no(new Error(src)); };
+    document.head.appendChild(s);
+  }));
   const href = f => (BUNDLE ? (f === 'index.html' ? '#' : '#' + f) : f);
   // home-page topic slug (#topic/<slug>) and link to it
-  const slug = g => (g.sec === 'calc' ? 'calc-' : g.sec === 'model' ? '' : 'guide-') + g.name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const slug = g => (g.sec === 'calc' ? 'calc-' : g.sec === 'model' ? '3d-' : 'guide-') + g.name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const topicHref = g => (BUNDLE ? '' : 'index.html') + '#topic/' + slug(g);
 
   // generic unit-converter calculator. unit = [key, label, factorToBase] or [key, label, toBase(fn), fromBase(fn)]
@@ -504,7 +520,7 @@
     const opts = (k < 0 ? `<option selected disabled>${cfg.icon}  ${esc(cfg.title)}</option>` : '') + ORDERED.map(p => `<option value="${p.f}" ${p.f === cfg.file ? 'selected' : ''}>${p.i}  ${esc(p.n)}</option>`).join('');
     const lv = LEVELS[me.lvl];
     const grp = GROUPS.find(g => g.files.includes(cfg.file));
-    const crumb = LAYOUT === 'A' && grp ? `<div class="crumb"><b>${grp.sec === 'calc' ? '🧮 Calculators' : grp.sec === 'model' ? '🧊 3D Models' : '📘 Guides'}</b><a href="${topicHref(grp)}" title="All pages in this topic">${grp.sec === 'model' ? 'All models' : esc(grp.name)}</a></div>` : lv ? `<div class="crumb"><b>Level ${me.lvl}</b>${esc(lv[0])}</div>` : '';
+    const crumb = LAYOUT === 'A' && grp ? `<div class="crumb"><a class="ct" href="${(BUNDLE ? '' : 'index.html') + (grp.sec === 'calc' ? '#calculators' : grp.sec === 'model' ? '#3d-models' : '#guides')}">${grp.sec === 'calc' ? '🧮 Calculators' : grp.sec === 'model' ? '🧊 3D Models' : '📘 Guides'}</a><a href="${topicHref(grp)}" title="All pages in this topic">${esc(grp.name)}</a></div>` : lv ? `<div class="crumb"><b>Level ${me.lvl}</b>${esc(lv[0])}</div>` : '';
     return `
 <a class="skip" href="#panel">Skip to content</a>
 <header class="top nt pg"><a class="home" href="${href('index.html')}" aria-label="ETO Handbook – home"><span class="back" aria-hidden="true">◀</span><span class="logo" aria-hidden="true">📘</span><span class="txt">ETO Handbook</span></a>
@@ -816,6 +832,8 @@
       const mv = MOVED[f];
       if (mv && (mv[id] || mv[''])) { const t = (mv[id] || mv['']); location.replace('#' + t + '.html'); return; }
       const cfg = REG[f];
+      if (!cfg && lazy && (f === 'tips.html' || PAGES.some(p => p.f === f))) { fetchPage(f); return; }
+      busy(false);
       if (f === 'about.html') {
         iv.style.display = 'none'; app.style.display = 'none'; av.style.display = ''; cur = null; window.scrollTo(0, 0);
         document.title = 'About & Credits';
@@ -837,7 +855,7 @@
           box.innerHTML = `⚠️ Page <b>${esc(f)}</b> was not found – showing the home page.` + (sug.length ? ` Did you mean: ${sug.map(p => `<a href="#${p.f}">${p.i} ${esc(p.n)}</a>`).join(' · ')}?` : ' Use the search box below.');
           iv.insertBefore(box, iv.firstChild); window.scrollTo(0, 0);
         }
-        document.title = 'ETO Handbook – Marine Electrical Engineering, Guides & Tools';
+        if (!f || /\.html$/i.test(f)) document.title = 'ETO Handbook – Marine Electrical Engineering, Guides & Tools';
         document.documentElement.style.setProperty('--accent', '#4f46e5');
         return;
       }
@@ -845,6 +863,33 @@
       if (!cur || cur.file !== f) { cur = { file: f, api: mount(cfg) }; window.scrollTo(0, 0); }
       cur.api.go(id);
     };
+    // website build: a page is its own file, read the first time it is opened
+    const fetchPage = f => {
+      busy(true);
+      const need = ['assets/sources.js', 'assets/pages/' + f.replace(/html$/, 'js')];
+      if (/3d\.html$/.test(f)) need.push('assets/v3d.js');
+      if (f === 'glossary.html') need.push('assets/glossary.js');
+      const here = () => location.hash.slice(1).split(':')[0] === f;
+      Promise.all(need.map(lazy)).then(() => { if (!here()) return; if (REG[f]) route(); else throw new Error(f); }).catch(() => { if (here()) busy('fail'); });
+    };
+    // thin copper line while a page is read; a message with “Try again” if it did not arrive
+    let tm = 0;
+    const busy = s => {
+      clearTimeout(tm); let b = document.getElementById('etoLoad');
+      if (!s) { if (b) b.remove(); return; }
+      const draw = () => {
+        if (!b) { b = document.createElement('div'); b.id = 'etoLoad'; b.setAttribute('role', 'status'); document.body.appendChild(b); }
+        b.className = s === 'fail' ? 'fail' : '';
+        b.innerHTML = s === 'fail' ? '<p>This page did not load. Check the connection.</p><button type="button">Try again</button>' : '<span class="sr-only">Loading the page…</span>';
+        if (s === 'fail') b.querySelector('button').onclick = () => { busy(true); route(); };
+      };
+      if (s === 'fail' || b) draw(); else tm = setTimeout(draw, 120);
+    };
+    // read ahead when a link to a page is touched or pointed at
+    if (lazy) ['pointerover', 'touchstart', 'focusin'].forEach(t => document.addEventListener(t, e => {
+      const a = e.target.closest && e.target.closest('a[href^="#"]'), f = a && a.getAttribute('href').slice(1).split(':')[0];
+      if (f && !REG[f] && PAGES.some(p => p.f === f)) lazy('assets/pages/' + f.replace(/html$/, 'js')).catch(() => {});
+    }, { passive: true }));
     window.addEventListener('hashchange', route);
     route();
   }
@@ -1132,5 +1177,5 @@
   // theme restore
   try { const t = localStorage.getItem('eto:theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) { /* ignore */ }
 
-  window.ETO = { fig, D, topNav, slug, OWNER, VERSION, DPSIM_URL, promoDP, BUILD, COPY, PAGES, LEVELS, GROUPS, LAYOUT, S3, STD_SIZES, STD_BREAKERS, STD_FUSES, esc, ui, fmt, R, lvl, std, rho, res, interp, vdrop, units, fmtAuto, reportHead, chart, page, start };
+  window.ETO = { lazy, fig, D, topNav, slug, OWNER, VERSION, DPSIM_URL, promoDP, BUILD, COPY, PAGES, LEVELS, GROUPS, LAYOUT, S3, STD_SIZES, STD_BREAKERS, STD_FUSES, esc, ui, fmt, R, lvl, std, rho, res, interp, vdrop, units, fmtAuto, reportHead, chart, page, start };
 })();
