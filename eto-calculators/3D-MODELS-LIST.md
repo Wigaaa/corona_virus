@@ -85,6 +85,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | VHF radio: control unit, transceiver unit, handset, two antennas | SAILOR 7222 (control unit 7224, transceiver 7226, handset 6201; installation manual 98-171833-A), antennas AC Antennas CX4; inside of the transceiver and of the antenna, screens, breakers and cable routes are an example | `vhfradio3d.html` |
 | Gyro repeaters: steering repeater on a desk, bearing repeater with sight on a stand | Anschütz 133-560 NG013 (operator and service manual 08/2014, drawing HP028, diagram HP027) and 133-407 (brochure with dimensions); places of motors, gears and board, inside of the bearing repeater, desk and junction box are an example | `gyrorepeater3d.html` |
 | GPS receiver and antenna: display unit on a table, two antennas on pipes | Furuno GP-170 installation manual IME-44820-H1 (outline drawings D-1 to D-8, main board photo p. 2-2, diagram S-1); screen pictures, place of the receiver module, inside of the antenna, desk, breaker, terminals and cable routes are an example | `gpsnav3d.html` |
+| Telephone exchange: cabinet with swing-up boards, desk telephone and watertight station | SeaCom System Manual 10-600-0010 (inside p. 38–40, boards p. 41–63, station SC421 p. 83–92, faults p. 137–139) and drawing 10-092-0200; number of line boards, small parts on the boards, earth studs used, cable routes, desk telephone and call numbers are an example | `telexchange3d.html` |
 
 ## In work
 

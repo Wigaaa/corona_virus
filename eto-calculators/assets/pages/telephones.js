@@ -71,7 +71,8 @@
         'ISO 21792 covers quality, connectivity, installation, performance and maintenance of onboard telephone equipment, with shop, onsite and maintenance tests. It does not cover digital, LAN (VoIP) or wireless telephones.',
         'The exchange is one point of failure for every automatic extension – which is why key stations also have sound-powered or direct-line telephones.',
         'Know where the exchange is, how it is supplied, how to restart it and where the programming backup is kept.',
-        'Telephones in hazardous areas must be certified for the zone – see ' + A('hazardous.html', 'Hazardous Areas &amp; Ex Equipment') + '.']) + NOTE
+        'Telephones in hazardous areas must be certified for the zone – see ' + A('hazardous.html', 'Hazardous Areas &amp; Ex Equipment') + '.',
+        '🧊 Open an exchange and follow a call: ' + A('telexchange3d.html', 'Telephone Exchange 3D Model') + '.']) + NOTE
     ],
     ['spt', '🔊', 'Sound-powered telephones', () =>
       FIG2() +
