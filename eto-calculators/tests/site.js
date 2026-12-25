@@ -36,7 +36,22 @@ const srv = http.createServer((q, r) => { const f = path.join(root, decodeURICom
       if (!ok || q.err || f && !q.v3 || !q.src) bad.push(`click on ${f || cat}: ${JSON.stringify(q)}`); else done++;
       await p.close();
     }
+    // the glossary opened directly, with a slow word list
+    const g = await c.newPage(); await g.route(/^https:/, r => r.abort());
+    await g.route(/assets\/glossary\.js/, async r => { await new Promise(ok => setTimeout(ok, 800)); r.continue(); });
+    await g.goto(url + '#glossary.html');
+    if (await g.waitForFunction(() => document.querySelectorAll('#panel .gli').length > 100, null, { timeout: 10000 }).then(() => 1, () => 0)) done++; else bad.push('glossary without terms');
     await c.close();
+    // phone and tablet: the page and the blocks in it never scroll sideways
+    for (const w of [360, 768]) {
+      const m = await b.newContext({ viewport: { width: w, height: 800 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' }), p = await m.newPage(); await p.route(/^https:/, r => r.abort());
+      for (const v of ['', '#3d-models', '#simulators', '#glossary.html', '#motor.html:meth', '#harmonics.html:thdi', '#pmssim.html', '#pumps.html:trouble', '#msb3d.html', '#cable.html:size']) {
+        await p.goto('about:blank'); await p.goto(url + v); await p.waitForTimeout(700);
+        const x = await p.evaluate(() => { const r = document.documentElement.scrollWidth > innerWidth ? ['page'] : []; document.querySelectorAll('body *').forEach(e => { if (e.offsetParent && e.scrollWidth > e.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(e).overflowX)) r.push(e.tagName + '.' + e.className); }); return r; });
+        if (x.length) bad.push(`${w} px ${v || 'home'} scrolls sideways: ${x.join(', ')}`); else done++;
+      }
+      await m.close();
+    }
   };
   if (process.argv[2] === 'click') list = []; else await Promise.all([1, 2, 3].map(work));
   await click(); await b.close(); srv.close();

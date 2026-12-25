@@ -336,7 +336,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.05.03';
+  const VERSION = '2027.05.04';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -429,11 +429,12 @@
   const BUNDLE = !!window.ETO_BUNDLE, REG = {};
   // website build (ETO_LAZY): pages, word index, glossary and sources are separate files, each read once
   const got = {}, have = {};
-  const lazy = !window.ETO_LAZY ? null : src => got[src] || (got[src] = new Promise((ok, no) => {
+  // the glossary page reads its word list while it starts, so the list comes first
+  const lazy = !window.ETO_LAZY ? null : src => got[src] || (got[src] = (src === 'assets/pages/glossary.js' ? lazy('assets/glossary.js') : Promise.resolve()).then(() => new Promise((ok, no) => {
     const s = document.createElement('script'); s.src = src + '?v=' + VERSION; s.async = true;
-    s.onload = () => { have[src] = true; ok(); }; s.onerror = () => { delete got[src]; s.remove(); no(new Error(src)); };
+    s.onload = () => { have[src] = true; ok(); }; s.onerror = () => { s.remove(); no(new Error(src)); };
     document.head.appendChild(s);
-  }));
+  })).catch(e => { delete got[src]; throw e; }));
   // every file a page needs; it is drawn only when all of them are here (its own file may be read ahead and arrive first)
   const needs = f => ['assets/sources.js', 'assets/pages/' + f.replace(/html$/, 'js')].concat(/3d\.html$/.test(f) ? 'assets/v3d.js' : [], f === 'glossary.html' ? 'assets/glossary.js' : []);
   const href = f => (BUNDLE ? (f === 'index.html' ? '#' : '#' + f) : f);
@@ -786,14 +787,16 @@
       wrap.appendChild(holder);
       function draw() {
         const rows = vals[i.k];
-        let h = '<table class="tbl"><thead><tr>' + i.cols.map(c => `<th>${esc(c.l)}</th>`).join('') + '<th></th></tr></thead><tbody>';
+        const few = i.cols.length < 3 || (i.cols.length === 3 && !i.cols.some(c => c.t === 'sel' || c.t === 'text'));
+        let h = `<table class="tbl ${few ? 'few' : 'many'}">` + '<thead><tr>' + i.cols.map(c => `<th>${esc(c.l)}</th>`).join('') + '<th></th></tr></thead><tbody>';
         rows.forEach((r, ri) => {
           h += '<tr>' + i.cols.map(c => {
+            const td = `<td data-h="${esc(c.l)}">`;
             const val = r[c.k];
-            if (c.t === 'sel') return `<td><select data-r="${ri}" data-k="${c.k}">${c.opts.map(o => `<option value="${esc(o[0])}" ${String(o[0]) === String(val) ? 'selected' : ''}>${esc(o[1])}</option>`).join('')}</select></td>`;
-            if (c.t === 'text') return `<td><input data-r="${ri}" data-k="${c.k}" type="text" value="${esc(val)}" style="min-width:${c.w || 120}px"></td>`;
-            return `<td><input data-r="${ri}" data-k="${c.k}" type="number" step="any" inputmode="decimal" value="${isFinite(val) ? val : ''}" style="min-width:${c.w || 70}px"></td>`;
-          }).join('') + `<td><button class="del" data-del="${ri}" title="Remove row">×</button></td></tr>`;
+            if (c.t === 'sel') return `${td}<select data-r="${ri}" data-k="${c.k}">${c.opts.map(o => `<option value="${esc(o[0])}" ${String(o[0]) === String(val) ? 'selected' : ''}>${esc(o[1])}</option>`).join('')}</select></td>`;
+            if (c.t === 'text') return `${td}<input data-r="${ri}" data-k="${c.k}" type="text" value="${esc(val)}" style="min-width:${c.w || 120}px"></td>`;
+            return `${td}<input data-r="${ri}" data-k="${c.k}" type="number" step="any" inputmode="decimal" value="${isFinite(val) ? val : ''}" style="min-width:${c.w || 70}px"></td>`;
+          }).join('') + `<td class="dl"><button class="del" type="button" data-del="${ri}" title="Remove row" aria-label="Remove row ${ri + 1}">×</button></td></tr>`;
         });
         holder.innerHTML = h + '</tbody></table>';
         holder.querySelectorAll('input,select').forEach(inp => inp.addEventListener('input', () => {
@@ -1172,6 +1175,39 @@
   if (typeof document !== 'undefined' && document.addEventListener) {
     document.addEventListener('DOMContentLoaded', guard);
     window.addEventListener('hashchange', () => setTimeout(guard, 0));
+  }
+
+  // result tables are never wider than the page: first the text may wrap; when the columns get too narrow, every row becomes a card (label and value)
+  const cards = (t, on) => {
+    t.classList.toggle('cd', on);
+    const role = (e, r) => { if (e) { if (on) e.setAttribute('role', r); else e.removeAttribute('role'); } };
+    role(t, 'table'); t.querySelectorAll('tbody tr').forEach(r => { role(r, 'row'); [...r.children].forEach(d => role(d, 'cell')); });
+  };
+  function fitTable(t) {
+    if (!t.offsetParent) return; // still hidden: done when it is shown
+    t.dataset.fit = '1'; t.classList.remove('fit', 'duo'); if (t.classList.contains('cd')) cards(t, false);
+    const wide = () => t.scrollWidth > t.clientWidth + 1 || t.offsetWidth > t.parentElement.clientWidth + 1;
+    if (!wide()) return;
+    t.classList.add('fit');
+    const h = [...t.querySelectorAll('thead th')].map(x => x.textContent.trim()), rows = [...t.querySelectorAll('tbody tr')];
+    if (h.length < 3 || rows.some(r => r.children.length !== h.length)) return;
+    const cells = rows.map(r => [...r.children]);
+    if (!wide() && !(t.clientWidth < 560 && cells.some(r => r.some(d => d.offsetHeight > 150)))) return;
+    cells.forEach(r => r.forEach((d, i) => { d.dataset.h = h[i]; }));
+    const val = d => d.textContent.trim();
+    cells.forEach(r => r.forEach((d, i) => d.classList.toggle('lg', i > 0 && val(d).length > 44)));
+    cells.forEach(r => r[0].classList.toggle('nh', !/^[\s\d.,%–-]*$/.test(val(r[0]))));
+    t.classList.toggle('duo', rows.length > 5 && h.length > 3 && cells.every(r => r.slice(1).every(d => val(d).length < 15)));
+    t.classList.remove('fit'); cards(t, true);
+  }
+  if (typeof document !== 'undefined' && window.MutationObserver && document.body && document.body.nodeType) {
+    const scan = () => document.querySelectorAll('.rt:not([data-fit])').forEach(fitTable);
+    new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+    ['click', 'toggle'].forEach(n => document.addEventListener(n, () => setTimeout(scan, 0), true));
+    let w = innerWidth, tm;
+    window.addEventListener('resize', () => { if (innerWidth === w) return; w = innerWidth; clearTimeout(tm); tm = setTimeout(() => document.querySelectorAll('.rt[data-fit]').forEach(fitTable), 120); });
+    window.addEventListener('load', () => document.querySelectorAll('.rt').forEach(fitTable)); // the fonts are there now
+    scan();
   }
 
   // theme restore

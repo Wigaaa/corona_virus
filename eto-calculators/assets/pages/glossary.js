@@ -20,9 +20,10 @@
     const has = new Set(GL.terms.map(r => letter(r[1])));
     return `<nav class="glaz" aria-label="Jump to letter">${[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ', '#'].map(L => `<button type="button" data-l="${L}" ${has.has(L) ? '' : 'disabled'}>${L === '#' ? '0–9' : L}</button>`).join('')}</nav>`;
   };
+  const has = [...new Set(GL.terms.map(r => letter(r[1])))].sort((a, b) => (a === '#') - (b === '#') || a.localeCompare(b));
   const allTab = () =>
     `<div class="gltool"><div class="glsearch"><label class="sr-only" for="glQ">Search the glossary</label><input id="glQ" type="search" placeholder="Search ${GL.terms.length} terms – e.g. AVR, IMD, ECDIS, SIL…" autocomplete="off" enterkeyhint="search"><span class="glcount" id="glCount" aria-live="polite">${GL.terms.length} terms</span></div>` +
-    `<div class="glchips" role="group" aria-label="Filter by topic"><button type="button" class="on" aria-pressed="true" data-c="">All</button>${GL.cats.map(([k, i, n]) => `<button type="button" aria-pressed="false" data-c="${k}"><span aria-hidden="true">${i}</span> ${esc(n)}</button>`).join('')}</div>` + letters() + `</div>` +
+    `<div class="glchips" role="group" aria-label="Filter by topic"><button type="button" class="on" aria-pressed="true" data-c="">All</button>${GL.cats.map(([k, i, n]) => `<button type="button" aria-pressed="false" data-c="${k}"><span aria-hidden="true">${i}</span> ${esc(n)}</button>`).join('')}</div><div class="glsel"><select id="glCat" aria-label="Topic"><option value="">All topics</option>${GL.cats.map(([k, , n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select><select id="glLet" aria-label="Jump to letter"><option value="">Letter</option>${has.map(L => `<option value="${L}">${L === '#' ? '0–9' : L}</option>`).join('')}</select></div>` + letters() + `</div>` +
     `<div class="glist" id="glList">${list(GL.terms)}</div><p class="glnone" id="glNone" hidden>No term matches. Try fewer letters, or <a href="https://wa.me/201067686499?text=${encodeURIComponent('Hi Wagdy, please add this term to the ETO Handbook glossary: ')}" target="_blank" rel="noopener">suggest a term on WhatsApp ↗</a>.</p>`;
   const catTab = k => `<div class="glist">${list(GL.terms.filter(r => r[4] === k))}</div>`;
   const refs = () => `<ul class="steps">
@@ -47,6 +48,12 @@
   // search, topic filter and letter bar (delegated – the panel is re-rendered when tabs change)
   if (typeof document === 'undefined' || window.ETO_GLOSS_BOUND) return;
   window.ETO_GLOSS_BOUND = true;
+  // phones: two lists take the place of the topic buttons and the letter bar
+  const fillLetters = () => { const s = document.getElementById('glLet'); if (s) s.innerHTML = '<option value="">Letter</option>' + [...document.querySelectorAll('.glaz button:not(:disabled)')].map(b => `<option value="${b.dataset.l}">${b.textContent}</option>`).join(''); };
+  document.addEventListener('change', e => {
+    if (e.target.id === 'glCat') { const b = document.querySelector(`.glchips button[data-c="${e.target.value}"]`); if (b) b.click(); }
+    if (e.target.id === 'glLet' && e.target.value) { const b = document.querySelector(`.glaz button[data-l="${e.target.value}"]`); if (b) b.click(); }
+  });
   const apply = () => {
     const q = document.getElementById('glQ'), box = document.getElementById('glList');
     if (!q || !box) return;
@@ -59,6 +66,8 @@
     });
     box.querySelectorAll('.glL').forEach(s => { s.hidden = !s.querySelector('.gli:not([hidden])'); });
     document.querySelectorAll('.glaz button').forEach(b => { const s = box.querySelector(`.glL[data-l="${b.dataset.l}"]`); b.disabled = !s || s.hidden; });
+    fillLetters();
+    document.getElementById('glCat').value = cat;
     document.getElementById('glCount').textContent = n + (n === 1 ? ' term' : ' terms');
     document.getElementById('glNone').hidden = n > 0;
   };

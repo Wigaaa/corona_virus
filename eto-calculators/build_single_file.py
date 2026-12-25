@@ -87,9 +87,11 @@ assert '</script' not in t3 and '<!--' not in t3
 out.append('<script type="text/plain" id="t3src">' + t3 + '</script>\n')
 END = '<script>\n' + protect(about_script) + '\n</script>\n<script>\n' + protect(idx_script) + '\n</script>\n<script>ETO.start();</script>\n' + CF_BEACON + '\n</body>\n</html>\n'
 out.append(END)
-pic = 'src="assets/home/guide.webp"'  # the picture of the main page goes into the single file
-html = ''.join(out); assert html.count(pic) == 1
-(root / outname).write_text(html.replace(pic, 'src="data:image/webp;base64,%s"' % base64.b64encode((root / 'assets/home/guide.webp').read_bytes()).decode()), encoding='utf-8')
+html = ''.join(out)
+for f in sorted((root / 'assets/home').glob('*.webp')):  # the pictures of the main page go into the single file
+    pic = 'src="assets/home/%s"' % f.name; assert html.count(pic) == 1, f.name
+    html = html.replace(pic, 'src="data:image/webp;base64,%s"' % base64.b64encode(f.read_bytes()).decode())
+(root / outname).write_text(html, encoding='utf-8')
 print(outname, 'written', 'build ' + build, 'scrambled' if terser else 'NOT scrambled (terser not found)', len(''.join(out)) // 1024, 'KB')
 
 # ---------- website: site/ ----------
@@ -104,7 +106,7 @@ for f in pages:
     put('assets/pages/%s.js' % f[:-5], "window.ETO_FILE='%s';%s\n%s" % (f, '(window.ETO_QUIZ=window.ETO_QUIZ||{}).%s=%s;' % (f[:-5], json.dumps(q, ensure_ascii=False)) if q else '', SAFE[f]))
 assert not QUIZ, 'quiz without a page: %s' % list(QUIZ)
 put('assets/sources.js', protect(rd('assets/sources.js'))); put('assets/v3d.js', protect(rd('assets/v3d.js'))); put('assets/glossary.js', protect(rd('assets/glossary.js')))
-shutil.copy(root / 'assets/searchidx.js', site / 'assets'); shutil.copy(root / 'assets/three.min.js', site / 'assets'); shutil.copy(root / 'assets/home/guide.webp', site / 'assets/home')
+shutil.copy(root / 'assets/searchidx.js', site / 'assets'); shutil.copy(root / 'assets/three.min.js', site / 'assets'); [shutil.copy(f, site / 'assets/home') for f in (root / 'assets/home').glob('*.webp')]
 shutil.copy(root / 'marketing/og-image.jpg', site)
 # still pictures of the 3D models: full size for the model page, small ones for the lists
 from PIL import Image
