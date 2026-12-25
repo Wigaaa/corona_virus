@@ -86,6 +86,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Gyro repeaters: steering repeater on a desk, bearing repeater with sight on a stand | Anschütz 133-560 NG013 (operator and service manual 08/2014, drawing HP028, diagram HP027) and 133-407 (brochure with dimensions); places of motors, gears and board, inside of the bearing repeater, desk and junction box are an example | `gyrorepeater3d.html` |
 | GPS receiver and antenna: display unit on a table, two antennas on pipes | Furuno GP-170 installation manual IME-44820-H1 (outline drawings D-1 to D-8, main board photo p. 2-2, diagram S-1); screen pictures, place of the receiver module, inside of the antenna, desk, breaker, terminals and cable routes are an example | `gpsnav3d.html` |
 | Telephone exchange: cabinet with swing-up boards, desk telephone and watertight station | SeaCom System Manual 10-600-0010 (inside p. 38–40, boards p. 41–63, station SC421 p. 83–92, faults p. 137–139) and drawing 10-092-0200; number of line boards, small parts on the boards, earth studs used, cable routes, desk telephone and call numbers are an example | `telexchange3d.html` |
+| Radar scanner unit: radiator, opening housing, motor, encoder, transceiver with magnetron | JRC JMR-5400 Instruction Manual (outline NKE-2103-4 p. 1-18, maintenance p. 15-8 to 15-62, faults p. 16-18 to 16-21, data p. 18-16, diagram p. A-9), mounting: Furuno 1942 MK-2 installation manual; order of the waveguide parts, gear ratio, bearings, inside of the radiator, small parts on the boards, platform and mast are an example | `radarscan3d.html` |
 
 ## In work
 
@@ -113,7 +114,6 @@ Chosen by the user on 24 December 2026. All documents were opened and the drawin
 | No. | 3D model | For which guides | Situation |
 |---|---|---|---|
 | 14 | Rotary vane steering gear | Steering Gear | Kongsberg's site refuses downloads; another maker may be needed |
-| 16 | Radar scanner unit | Radar | Furuno FAR-2117: installation manual only |
 | 17 | Gyrocompass | Gyrocompass | Anschütz Standard 22: operator manual only |
 | 18 | Mooring winch | Deck Machinery | Kawasaki [deck machinery manual](https://global.kawasaki.com/en/industrial_equipment/hydraulic/support/pdf/Deck-Machinery-Maintenance-Manual_1st-e.pdf) (search only) |
 | 29 | Turbocharger | Diesel engines | MAN: outside drawings only |

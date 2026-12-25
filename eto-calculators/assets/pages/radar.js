@@ -128,7 +128,7 @@ return ETO.fig({ id: 'rtt', title: 'Target tracking – true and relative vector
         ['Weaknesses', 'More affected by rain and sea clutter', 'Larger antenna for the same beamwidth; coarser picture'],
         ['SART response', 'A radar SART responds to X-band radar (9 GHz)', 'A radar SART does not respond to S-band'],
         ['RF feed (typical)', 'Waveguide or transceiver up the mast in the turning unit (maker)', 'Often transceiver up the mast or coaxial feed (maker)']]) +
-      NF2() + H('Magnetron transceivers') + L([
+      NF2() + `<p>🧊 Open the scanner and follow the pulse: ${A('radarscan3d.html', 'Radar Scanner Unit 3D Model')}.</p>` + H('Magnetron transceivers') + L([
         'The classic marine radar: a <b>modulator</b> generates a short high-voltage pulse that fires the <b>magnetron</b>, producing a high peak-power RF pulse; a duplexer / circulator and limiter protect the receiver; the echo goes to the receiver (mixer / IF / video).',
         'Pulse length and PRF change with range scale (short pulse for short range, long pulse for long range) – selected automatically or manually.',
         'Needs a <b>warm-up</b> (heater / cathode) period before transmitting; the IMO radar performance standard (MSC.192(79)) requires the radar to be operational within <b>4 minutes</b> from cold switch-on and within <b>5 seconds</b> from standby.',
