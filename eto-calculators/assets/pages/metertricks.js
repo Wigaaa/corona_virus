@@ -1,5 +1,5 @@
 (function () {
-  const { heading: H, stepList: L, table: TB } = ETO.ui;
+  const { heading: H, stepList: L, table: TB, pageLink: A } = ETO.ui;
   const NOTE = '<p>Values are typical. Always use the equipment maker’s data and procedures, and work only on isolated and proven-dead equipment unless live testing is authorised.</p>';
 
   const NF1 = () => { const D = ETO.D; const cap = x => D.dot(x, 80) + D.w(`${x},80 ${x},108`) + `<path class="w" d="M${x - 11} 108h22M${x - 11} 117h22"/>` + D.w(`${x},117 ${x},150`) + D.dot(x, 150);
