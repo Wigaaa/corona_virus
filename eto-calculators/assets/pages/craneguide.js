@@ -208,7 +208,7 @@ return ETO.fig({ id: 'cel', title: 'All-electric crane – common DC bus and low
         'Bypass or override of limits / LMI is allowed only under procedure, with key switch control and logging – many incidents begin with a bypass.',
         'Limit switches and E-stops are <b>fail-safe</b>: wire break must stop the motion.',
         'LMI accuracy depends on calibration – after sensor replacement a re-calibration and check with test weight is typical.',
-        'Personnel lifting requires the crane to be rated and certified for it (extra safeties, emergency lowering).']) + `<p>🧊 See how the load is measured and how hoist up is cut off, in 3D: ${A('loadpin3d.html', 'Crane Load Pin 3D Model')}.</p>` + `<p>🧊 See the winch cut open, with its gear, brake and limit switch, in 3D: ${A('winch3d.html', 'Hoisting Winch 3D Model')}.</p>` + `<p>🧊 See the slewing bearing cut open and how the rocking test works, in 3D: ${A('slew3d.html', 'Slewing Bearing & Drive 3D Model')}.</p>` + NOTE
+        'Personnel lifting requires the crane to be rated and certified for it (extra safeties, emergency lowering).']) + `<p>🧊 See how the load is measured and how hoist up is cut off, in 3D: ${A('loadpin3d.html', 'Crane Load Pin 3D Model')}.</p>` + `<p>🧊 See the winch cut open, with its gear, brake and limit switch, in 3D: ${A('winch3d.html', 'Hoisting Winch 3D Model')}.</p>` + `<p>🧊 See the slewing bearing cut open and how the rocking test works, in 3D: ${A('slew3d.html', 'Slewing Bearing & Drive 3D Model')}.</p>` + `<p>🧊 See the switch, chain and weight in 3D: ${A('twoblock3d.html', 'Anti-Two-Block & Boom Angle Switches 3D Model')}.</p>` + NOTE
     ],
     ['cert', '📜', 'Certification, inspection & load testing', () =>
       TB(['Standard / rule', 'Scope'], [
