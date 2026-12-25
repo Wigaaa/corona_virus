@@ -136,7 +136,8 @@ return ETO.fig({ id: 'gyd', title: 'Heading distribution – one source, many us
       H('Repeaters') + L([
         '<b>Steering repeater</b> at the helm; <b>bearing repeaters</b> on the bridge wings for taking bearings; <b>heading repeater at the emergency steering position</b> (SOLAS V/19, 500 GT and upwards, if provided); digital repeaters in cabins / ECR.',
         'Step-type repeaters only count steps: after a supply interruption they can show a wrong but steady heading until realigned to the master per maker. Digital (serial) repeaters normally recover on their own.',
-        'Bridge-wing repeaters are exposed – check lighting, dimming, seals and that the bearing ring turns freely.']) +
+        'Bridge-wing repeaters are exposed – check lighting, dimming, seals and that the bearing ring turns freely.',
+        '🧊 See both kinds open in 3D: ' + A('gyrorepeater3d.html', 'Gyro Repeater 3D Model') + '.']) +
       H('Heading distribution and changeover') + L([
         '<b>Heading distribution / interface units</b> take one or more gyros (and often the THD) and provide many isolated outputs.',
         'On two-gyro systems they include a <b>changeover</b> (manual or automatic) and a <b>heading comparison</b> alarm when the sources differ by more than a set limit.',

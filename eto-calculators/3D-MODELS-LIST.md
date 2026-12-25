@@ -83,6 +83,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Talk-back system: master station, cabin station, call unit and horn | Phontech CIS 3101 (144 × 144 mm), substation 9001, call unit 9004, horn HP-10, user handbook v04; one common board, junction box, wire colours and the inside of the horn are an example | `talkback3d.html` |
 | PA and general alarm: rack with two amplifiers, PA panel, alarm panel, three loudspeakers | Zenitel / Vingtor SPA-V2 (system manual A100K10369) with VPA-120 amplifiers (A100K10875); arrangement, size of the boards, inside of the amplifier, cable routes and zones are an example | `paga3d.html` |
 | VHF radio: control unit, transceiver unit, handset, two antennas | SAILOR 7222 (control unit 7224, transceiver 7226, handset 6201; installation manual 98-171833-A), antennas AC Antennas CX4; inside of the transceiver and of the antenna, screens, breakers and cable routes are an example | `vhfradio3d.html` |
+| Gyro repeaters: steering repeater on a desk, bearing repeater with sight on a stand | Anschütz 133-560 NG013 (operator and service manual 08/2014, drawing HP028, diagram HP027) and 133-407 (brochure with dimensions); places of motors, gears and board, inside of the bearing repeater, desk and junction box are an example | `gyrorepeater3d.html` |
 
 ## In work
 
