@@ -31,7 +31,7 @@
   <span class="abkick">About &amp; credits · ETO Handbook</span>
   <h1 class="abhl">Everything an ETO needs.<br>Free, on every watch.</h1>
   <p class="absub">Marine electrical calculators, system guides with drawings and quizzes, troubleshooting, preventive maintenance and simulators – built for daily work onboard.</p>
-  <div class="abstats"><span class="st1"><b data-cnt="267">267</b>calculators</span><span class="st2"><b data-cnt="152" id="stG">152</b>system guides</span><span class="st3"><b data-cnt="91" id="stQ">91</b>quizzes</span><span class="st4"><b data-cnt="180" data-suf="+">180+</b>standards cited</span></div>
+  <div class="abstats"><span class="st1"><b data-cnt="267" id="stC">267</b>calculators</span><span class="st2"><b data-cnt="152" id="stG">152</b>system guides</span><span class="st3"><b data-cnt="149" id="stQ">149</b>quizzes</span><span class="st4"><b data-cnt="236" id="stS">236</b>standards cited</span></div>
 </section>
 <div class="abgrid">
   <aside class="abprof">
@@ -60,10 +60,8 @@
 <script>
 (function(){
 
-  /* live counts + count-up + scroll reveal */
-  var E=window.ETO,red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  try{var ng=E&&E.PAGES?E.PAGES.filter(function(p){return p.t==='guide';}).length:0;if(ng)document.getElementById('stG').dataset.cnt=ng;
-    var nq=window.ETO_QUIZ?Object.keys(window.ETO_QUIZ).length:0;if(nq)document.getElementById('stQ').dataset.cnt=nq;}catch(e){}
+  /* the numbers are counted at every build (tools/counts.js); here only the count-up and the reveal */
+  var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function play(){var root=document.querySelector('.abpage');if(!root||!root.offsetParent)return;
     var items=root.querySelectorAll('.abkick,.abhl,.absub,.abstats span,.abprof,.absec,.abwarn,.abct a,.abct button');
     items.forEach(function(e,i){e.classList.add('rv');e.classList.remove('in');e.style.setProperty('--d',(Math.min(i,14)*0.05).toFixed(2)+'s');});

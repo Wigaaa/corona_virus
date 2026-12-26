@@ -48,6 +48,8 @@ const path = require('path');
   await pg.waitForTimeout(300);
   console.log('rebranded copy blocked:', await pg.evaluate(() => !!document.getElementById('eto-tamper')));
   fs.unlinkSync(fake);
+  // the numbers on the home page, the About page and in README.md must be the numbers in the code
+  try { console.log('counts:', require('child_process').execFileSync('node', [path.join(__dirname, '..', 'tools', 'counts.js'), 'check'], { encoding: 'utf8' }).trim()); } catch (e) { errs.push('COUNTS ' + e.stdout); }
   console.log(errs.join('\n') || 'no console errors');
   await b.close();
 })();

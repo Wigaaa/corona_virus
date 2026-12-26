@@ -22,40 +22,20 @@ rd = lambda p: (root / p).read_text(encoding='utf-8')
 # Cloudflare Web Analytics (cookieless). Public site token.
 CF_BEACON = '<!-- Cloudflare Web Analytics --><script type=\'module\' src=\'https://static.cloudflareinsights.com/beacon.min.js\' data-cf-beacon=\'{"token": "a3d13539ab32447cb13b05362314cae0"}\'></script><!-- End Cloudflare Web Analytics -->'
 idx = rd('index.html')
-# keep the home-page counters right on first paint (the page script recounts the same way after load)
-_cjs = rd('assets/common.js')
-_pages = re.findall(r"\{ f: '([a-z0-9]+)\.html'", re.search(r'const PAGES = \[(.*?)\n  \];', _cjs, re.S).group(1))
-_guides = set(re.findall(r"'([a-z0-9]+)'", re.search(r'const GUIDES = \[(.*?)\];', _cjs, re.S).group(1)))
-_n = {'nPages': len(_pages), 'nGuide': sum(f in _guides for f in _pages)}
-_nm = sum(f.endswith('3d') for f in _pages)  # 3D model pages
-_n['nModels'] = _nm
-_n['nCalc'] = _n['nPages'] - _n['nGuide'] - _nm
-_n['nCalcs'] = int(subprocess.run(['node', str(root / 'tools/count_calcs.js')], check=True, capture_output=True, text=True).stdout)  # sections with inputs on calculator pages
-def _count_figs():  # interactive drawings: unique (page, figure id) across the page files
-    seen = set()
-    for f in sorted((root / 'assets/pages').glob('*.js')):
-        t = f.read_text(encoding='utf-8')
-        ids = re.findall(r"fig\(\{ *id: *'([\w-]+)'", t)
-        if f.stem == 'drawings': ids += re.findall(r"\b(?:chart|pair)\('([\w-]+)'", t)   # symbol chart helpers
-        if f.stem == 'troubleshoot': ids += re.findall(r"\bfig: *'([\w-]+)'", t)      # fault-finding flowcharts
-        seen.update((f.stem, i) for i in ids)
-    return len(seen)
-_n['nFigs'] = _count_figs()
+# the numbers on the home page, the About page and in README.md: counted from the code by tools/counts.js, never typed by hand
+_n = json.loads(subprocess.run(['node', str(root / 'tools/counts.js')], check=True, capture_output=True, text=True).stdout)
+def _put(name, text, pairs):  # every place must exist exactly once, so a changed page cannot keep an old number in silence
+    new = text
+    for pat, val in pairs:
+        new, k = re.subn(pat, lambda m, v=val: m.group(0).replace(m.group(1), str(v)), new); assert k == 1, (name, pat, k)
+    if new != text: (root / name).write_text(new, encoding='utf-8')
+    return new
+idx = _put('index.html', idx, [(r'id="%s">(\d+)<' % i, _n[k]) for i, k in dict(nPages='pages', nGuide='guides', sGuide='guides', nFigs='figs', nModels='models', sModels='models', nCalcs='calcs', sCalcs='calcs',
+    nCalc='calcPages', nSims='sims', sSims='sims', gGuide='gGuide', gCalc='gCalc', gModel='gModel').items()])
+_put('about.html', rd('about.html'), [(r'data-cnt="(\d+)" id="%s">\1<' % i, _n[k]) for i, k in dict(stC='calcs', stG='guides', stQ='quizzes', stS='standards').items()])
 _rd = rd('README.md')
-_rd2 = re.sub(r'\*\*\d+ pages · \d+ calculator pages \(\d+\+? calculators\) \+ \d+ guides',
-              '**%d pages · %d calculator pages (%d calculators) + %d guides' % (_n['nPages'], _n['nCalc'], _n['nCalcs'], _n['nGuide']), _rd, count=1)
-_rd2 = re.sub(r'\+ \d+ guides( \+ \d+ 3D models?)?', '+ %d guides + %d 3D model%s' % (_n['nGuide'], _nm, '' if _nm == 1 else 's'), _rd2, count=1)
-_rd2 = re.sub(r'\d+ interactive drawings', '%d interactive drawings' % _n['nFigs'], _rd2, count=1)
+_rd2, _k = re.subn(r'(?m)^\*\*\d+ pages · .*?-term glossary\*\*', '**{pages} pages · {calcPages} calculator pages ({calcs} calculators) + {guides} guides + {models} 3D models + {sims} simulators · {figs} interactive drawings · {quizzes} quizzes / {questions} questions · {standards} standards cited · {terms}-term glossary**'.format(**_n), _rd); assert _k == 1
 if _rd2 != _rd: (root / 'README.md').write_text(_rd2, encoding='utf-8')
-_ab = rd('about.html')
-_ab2 = re.sub(r'<b data-cnt="\d+"( data-suf="\+")?>\d+\+?</b>calculators', '<b data-cnt="%d">%d</b>calculators' % (_n['nCalcs'], _n['nCalcs']), _ab, count=1)
-_ab2 = re.sub(r'<b data-cnt="\d+" id="stG">\d+</b>', '<b data-cnt="%d" id="stG">%d</b>' % (_n['nGuide'], _n['nGuide']), _ab2, count=1)
-if _ab2 != _ab: (root / 'about.html').write_text(_ab2, encoding='utf-8')
-_idx2 = idx
-for k, v in list(_n.items()) + [('sGuide', _n['nGuide']), ('sCalcs', _n['nCalcs']), ('sModels', _nm)]:  # n…: counts, s…: the same count shown a second time
-    _idx2 = re.sub(r'(<b id="%s">)[^<]*(</b>)' % k, r'\g<1>%d\g<2>' % v, _idx2)
-if _idx2 != idx:
-    (root / 'index.html').write_text(_idx2, encoding='utf-8'); idx = _idx2
 print('home counters', _n)
 css = rd('assets/style.css')
 extra_style = re.search(r'<style>(.*?)</style>', idx, re.S).group(1)
