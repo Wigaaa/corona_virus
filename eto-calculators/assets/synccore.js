@@ -19,6 +19,9 @@
   // surge at the first moment: both voltages stand against the sub-transient reactances of the two machines
   const surge = (e1, e2, deg) => ab(sub(pol(e2, deg * Math.PI / 180), cx(e1, 0))) / (2 * C.x2);
 
+  // power factor from kW and kvar; null = less than 5 % of rated current, no useful reading. k: 1 = inductive (gives kvar), -1 = capacitive (takes kvar)
+  const pf = (P, Q, I) => { const s = Math.hypot(P, Q); return s < 0.02 || (I !== undefined && I < 0.05) ? null : { v: P / s, k: Math.abs(Q) / s < 0.05 ? 0 : Q > 0 ? 1 : -1, deg: Math.atan2(Q, P) * 180 / Math.PI }; };
+
   function Core(o = {}) {
     const load = (o.load || 520) / C.S, q = 0.75 * load, H = o.fault || '';
     const gen = (n, run) => ({ n, run: run ? 'on' : 'off', f: run ? C.F : 0, th: 0, fs: run ? C.F * (1 + C.droop * load / 0.8) : C.F, pm: run ? load : 0, vs: 1, e: run ? 1 : 0, cb: run ? 1 : 0, mk: 0, trip: '', P: 0, Q: 0, I: 0, V: 0, ds: 0, dv: 0, t: 0, tr: 0, ts: 0, to: 0, tu: 0, hot: 0, idle: 0 });
@@ -82,6 +85,6 @@
     net(); g1.e = 1 + 0; for (let i = 0; i < 12000; i++) step(0.0005); M.t = 0; M.ev.length = 0; g2.th = (o.a0 === undefined ? 140 : o.a0) * Math.PI / 180;
     return M;
   }
-  Core.C = C; Core.surge = surge; Core.wrap = wrap;
+  Core.C = C; Core.surge = surge; Core.wrap = wrap; Core.pf = pf;
   ETO.SyncCore = Core;
 })();
