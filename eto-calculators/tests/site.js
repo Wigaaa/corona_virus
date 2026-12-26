@@ -15,7 +15,7 @@ const srv = http.createServer((q, r) => { const f = path.join(root, decodeURICom
     while (list.length) {
       const [f, t] = list.shift(); at = f;
       await p.evaluate(h => { location.hash = h; }, f);
-      const ok = await p.waitForFunction(f => { const a = document.getElementById('app'); return a.style.display !== 'none' && a.querySelector('h1') && (localStorage.getItem('eto:recent') || '').startsWith('["' + f); }, f, { timeout: 15000 }).then(() => 1, () => 0);
+      const ok = await p.waitForFunction(f => { const a = document.getElementById('app'); return a.style.display !== 'none' && a.querySelector('h1') && (localStorage.getItem('eto:recent') || '').startsWith('["' + f); }, f, { timeout: t === 'model' ? 40000 : 15000 }) /* several big 3D pages are drawn at once without a graphics card */.then(() => 1, () => 0);
       if (!ok) { bad.push(f + ': did not open'); continue; }
       const q = await p.evaluate(() => ({ s: document.querySelectorAll('#tabs .tab').length, txt: document.getElementById('panel').innerText.length, quiz: !!document.querySelector('#tabs [data-id=quiz]'), src: !!document.querySelector('#tabs [data-id=sources],#tabs [data-id=refs]') }));
       if (!q.s || q.txt < 80) bad.push(`${f}: empty (${q.s} sections, ${q.txt} letters)`);

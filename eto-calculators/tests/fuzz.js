@@ -2,6 +2,7 @@ const fs = require('fs'), path = require('path');
 const root = require('path').join(__dirname, '..', 'assets') + '/';
 global.window = global; window.ETO_BUNDLE = true;
 (0, eval)(fs.readFileSync(root + 'common.js', 'utf8'));
+for (const f of ['synccore.js', 'startcore.js', 'startboard.js']) (0, eval)(fs.readFileSync(root + f, 'utf8')); // calculations of the simulators
 const cfgs = [];
 ETO.page = c => cfgs.push(c);
 for (const f of fs.readdirSync(root + 'pages')) (0, eval)(fs.readFileSync(root + 'pages/' + f, 'utf8'));

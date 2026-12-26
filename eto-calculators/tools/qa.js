@@ -34,7 +34,7 @@ const path = require('path');
   // ---- hub tiles and topic pages
   const count = async (h, sel) => { await pg.evaluate(h => { location.hash = h; }, h); await pg.waitForTimeout(150); return pg.$$eval('#catView ' + sel, a => a.length); };
   const tiles = { g: await count('guides', '.tile'), c: await count('calculators', '.tile'), m: await count('3d-models', '.m'), s: await count('simulators', '.sm') };
-  if (tiles.s !== 5) fail(`simulators ${tiles.s}/5`);
+  const nSims = await pg.evaluate(() => ETO.SIMS.length); if (tiles.s !== nSims) fail(`simulators ${tiles.s}/${nSims}`);
   const nG = M.groups.filter(g => g.sec === 'guide').length, nC = M.groups.filter(g => g.sec === 'calc').length;
   const nM = M.pages.filter(p => p.t === 'model').length;
   if (tiles.g !== nG || tiles.c !== nC || tiles.m !== nM) fail(`hub tiles guide ${tiles.g}/${nG} calc ${tiles.c}/${nC} models ${tiles.m}/${nM}`);
