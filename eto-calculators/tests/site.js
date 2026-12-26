@@ -11,7 +11,7 @@ const srv = http.createServer((q, r) => { const f = path.join(root, decodeURICom
     const c = await b.newContext({ reducedMotion: 'reduce' }), p = await c.newPage(); let at = 'home';
     await p.route(/^https:/, r => r.abort());
     p.on('pageerror', e => bad.push(`${at}: ${e.message}`)); p.on('response', r => { if (r.status() >= 400 && !/favicon/.test(r.url())) bad.push(`${at}: missing ${r.url()}`); });
-    await p.goto(url); const all = await p.evaluate(() => ETO.PAGES.map(x => [x.f, x.t]).concat([['tips.html', '']])); list = list || all.slice();
+    await p.goto(url); const all = await p.evaluate(() => ETO.PAGES.map(x => [x.f, x.t]).concat([['tips.html', ''], ['stats.html', '']])); list = list || all.slice();
     while (list.length) {
       const [f, t] = list.shift(); at = f;
       await p.evaluate(h => { location.hash = h; }, f);

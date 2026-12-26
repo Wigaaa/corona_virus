@@ -33,6 +33,9 @@ def _put(name, text, pairs):  # every place must exist exactly once, so a change
 idx = _put('index.html', idx, [(r'id="%s">(\d+)<' % i, _n[k]) for i, k in dict(nPages='pages', nGuide='guides', sGuide='guides', nFigs='figs', nModels='models', sModels='models', nCalcs='calcs', sCalcs='calcs',
     nCalc='calcPages', nSims='sims', sSims='sims', gGuide='gGuide', gCalc='gCalc', gModel='gModel').items()])
 _put('about.html', rd('about.html'), [(r'data-cnt="(\d+)" id="%s">\1<' % i, _n[k]) for i, k in dict(stC='calcs', stG='guides', stQ='quizzes', stS='standards').items()])
+# the page “Handbook in numbers”: its data line
+_st, _k = re.subn(r'/\*data\*/.*?/\*end\*/', lambda m: '/*data*/' + subprocess.run(['node', str(root / 'tools/counts.js'), 'data'], check=True, capture_output=True, text=True).stdout + '/*end*/', rd('assets/pages/stats.js')); assert _k == 1
+if _st != rd('assets/pages/stats.js'): (root / 'assets/pages/stats.js').write_text(_st, encoding='utf-8')
 _rd = rd('README.md')
 _rd2, _k = re.subn(r'(?m)^\*\*\d+ pages · .*?-term glossary\*\*', '**{pages} pages · {calcPages} calculator pages ({calcs} calculators) + {guides} guides + {models} 3D models + {sims} simulators · {figs} interactive drawings · {quizzes} quizzes / {questions} questions · {standards} standards cited · {terms}-term glossary**'.format(**_n), _rd); assert _k == 1
 if _rd2 != _rd: (root / 'README.md').write_text(_rd2, encoding='utf-8')
@@ -52,7 +55,7 @@ body = re.sub(r'href="([a-z0-9]+\.html)"', r'href="#\1"', body)
 about_body = re.sub(r'href="([a-z0-9]+\.html)"', r'href="#\1"', about_body)
 idx_script = idx_script.replace('href="${p.f}"', 'href="#${p.f}"')
 pages = [m for m in re.findall(r"\{ f: '([a-z0-9]+\.html)'", rd('assets/common.js'))]
-pages += ['tips.html']  # extra page reached from the top bar, not listed on the home grid
+pages += ['tips.html', 'stats.html']  # extra pages, not listed on the home grid
 SITE_PAGES = {f: rd('assets/pages/%s.js' % f[:-5]) for f in pages}
 for js in SITE_PAGES.values(): assert '</script' not in js
 with ThreadPoolExecutor(os.cpu_count() or 2) as ex: SAFE = dict(zip(pages, ex.map(protect, SITE_PAGES.values())))

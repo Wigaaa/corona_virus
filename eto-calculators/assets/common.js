@@ -337,7 +337,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.05.11';
+  const VERSION = '2027.05.12';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -516,6 +516,8 @@
     try { matchMedia('(prefers-color-scheme:dark)').addEventListener('change', mark); } catch (e) { /* old browser */ }
   }
 
+  // the reader's own numbers (pages opened, quiz results) for “Handbook in numbers”, kept on this device only
+  const keep = (k, d, f) => { try { let x = JSON.parse(localStorage.getItem(k)); if (!x || typeof x !== 'object' || Array.isArray(x) !== Array.isArray(d)) x = d; f(x); localStorage.setItem(k, JSON.stringify(x)); } catch (e) { /* ignore */ } };
   // favourites: pages saved with the star, kept on this device only
   const fav = {
     all() { try { const a = JSON.parse(localStorage.getItem('eto:fav') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } },
@@ -537,7 +539,7 @@
   ${topNav()}</header>
 <section class="hero"><div class="ico" aria-hidden="true">${cfg.icon}</div><div>${crumb}<h1>${esc(cfg.title)}</h1><p>${esc(cfg.subtitle)}</p>
   <div class="chips">${(cfg.refs || []).map(r => `<span class="chip">${esc(r)}</span>`).join('')}</div></div>${me.f ? `<button type="button" class="fav" id="fav" aria-pressed="${fav.has(me.f)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.200 2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 16.900l-5.400 3 1.100-6.100L3.200 9.600l6.100-.8Z"/></svg><span>Favourite</span></button>` : ''}</section>
-<div class="layout"><nav class="tabs" id="tabs" aria-label="Sections of this page"><div class="tabs-h"><span>Sections</span><span>${cfg.calcs.length}</span></div></nav><main class="panel" id="panel" tabindex="-1"></main></div>
+<div class="layout${cfg.one ? ' one' : ''}"><nav class="tabs" id="tabs" aria-label="Sections of this page"><div class="tabs-h"><span>Sections</span><span>${cfg.calcs.length}</span></div></nav><main class="panel" id="panel" tabindex="-1"></main></div>
 <footer><div class="nav">${prev ? `<a href="${href(prev.f)}">◀ ${esc(prev.n)}</a>` : ''}</div>
   <div class="nav">${next ? `<a href="${href(next.f)}">${esc(next.n)} ▶</a>` : ''}</div>
   <div class="nav"><button type="button" class="fprint" id="print">🖨 Print this page</button> · <a href="${href('tips.html')}">💡 Quick tips</a> · <a href="${href('about.html')}">ℹ️ About / Credits</a> · <a href="https://wa.me/201067686499?text=Hi%20Wagdy%2C%20topic%20suggestion%20for%20the%20ETO%20Handbook%3A%20" target="_blank" rel="noopener">💬 Suggest a topic</a></div>
@@ -557,7 +559,7 @@
   function mount(cfg) {
     document.title = cfg.title + ' • ETO Handbook';
     // remember recently opened pages for “Continue where you left off” on the home page
-    try { const r = JSON.parse(localStorage.getItem('eto:recent') || '[]').filter(f => f !== cfg.file); r.unshift(cfg.file); localStorage.setItem('eto:recent', JSON.stringify(r.slice(0, 8))); } catch (e) { /* ignore */ }
+    try { const r = JSON.parse(localStorage.getItem('eto:recent') || '[]').filter(f => f !== cfg.file); r.unshift(cfg.file); localStorage.setItem('eto:recent', JSON.stringify(r.slice(0, 8))); keep('eto:seen', [], a => { const s = cfg.file.slice(0, -5); if (PAGES.some(p => p.f === cfg.file) && !a.includes(s)) a.push(s); }); } catch (e) { /* ignore */ }
     document.documentElement.style.setProperty('--accent', cfg.accent);
     const app = document.getElementById('app');
     app.innerHTML = skeleton(cfg);
@@ -571,7 +573,7 @@
     const QZ = window.ETO_QUIZ && window.ETO_QUIZ[cfg.file.replace(/\.html$/, '')];
     const SR = window.ETO_SRC && window.ETO_SRC.G[cfg.file.replace(/\.html$/, '')];
     if (SR && !cfg.calcs.some(c => c.id === 'sources')) cfg.calcs.push(srcCalc(SR));
-    if (QZ && !cfg.calcs.some(c => c.id === 'quiz')) cfg.calcs.push(quizCalc(QZ));
+    if (QZ && !cfg.calcs.some(c => c.id === 'quiz')) cfg.calcs.push(quizCalc(QZ, cfg.file.slice(0, -5)));
     cfg.calcs.forEach(c => {
       const a = el('a', { class: 'tab', href: '#' + (BUNDLE ? cfg.file + ':' : '') + c.id, 'data-id': c.id }, `<span class="ti">${c.icon || '•'}</span><span>${esc(c.title)}</span>`);
       tabs.appendChild(a);
@@ -840,7 +842,7 @@
       const mv = MOVED[f];
       if (mv && (mv[id] || mv[''])) { const t = (mv[id] || mv['']); location.replace('#' + t + '.html'); return; }
       const cfg = REG[f];
-      if (lazy && (f === 'tips.html' || PAGES.some(p => p.f === f)) && !(cfg && needs(f).every(s => have[s]))) { fetchPage(f); return; }
+      if (lazy && (f === 'tips.html' || f === 'stats.html' || PAGES.some(p => p.f === f)) && !(cfg && needs(f).every(s => have[s]))) { fetchPage(f); return; }
       busy(false);
       if (f === 'about.html') {
         iv.style.display = 'none'; app.style.display = 'none'; av.style.display = ''; cur = null; window.scrollTo(0, 0);
@@ -1114,13 +1116,13 @@
       `<p><b>Publishers:</b> ${pubs.map(p => P[p] ? `<a href="${esc(P[p])}" target="_blank" rel="noopener">${esc(p)}&nbsp;↗</a>` : esc(p)).join(' · ')}</p>`;
     return { id: 'sources', icon: '📚', title: 'Sources & further reading', noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: body }) };
   }
-  function quizCalc(qs) {
+  function quizCalc(qs, slug) {
     return {
       id: 'quiz', icon: '📝', title: 'Quick quiz', noActions: true, inputs: [],
       desc: `Check how well you understand this system – ${qs.length} questions. Tap an answer to see whether it is right and why.`,
       run: () => ({
         head: '<span></span>',
-        html: `<div class="quiz">` + qs.map((q, i) => `<fieldset class="qz" data-a="${q[2]}" data-x="${esc(q[3])}"><legend><span class="qn">${i + 1}</span><span>${esc(q[0])}</span></legend><div class="qo">${q[1].map((o, j) => `<button type="button" class="opt" data-i="${j}"><b>${'ABCD'[j]}</b><span>${esc(o)}</span></button>`).join('')}</div><p class="qx" hidden></p></fieldset>`).join('') +
+        html: `<div class="quiz" data-q="${slug}">` + qs.map((q, i) => `<fieldset class="qz" data-a="${q[2]}" data-x="${esc(q[3])}"><legend><span class="qn">${i + 1}</span><span>${esc(q[0])}</span></legend><div class="qo">${q[1].map((o, j) => `<button type="button" class="opt" data-i="${j}"><b>${'ABCD'[j]}</b><span>${esc(o)}</span></button>`).join('')}</div><p class="qx" hidden></p></fieldset>`).join('') +
           `<div class="qscore" aria-live="polite"></div><div class="actions"><button type="button" class="btn qreset">↺ Try again</button></div></div>`
       })
     };
@@ -1130,6 +1132,7 @@
     if (!done.length) { box.innerHTML = ''; box.className = 'qscore'; return; }
     if (done.length < n) { box.className = 'qscore'; box.innerHTML = `Answered <b>${done.length} / ${n}</b> · correct so far <b>${ok}</b>`; return; }
     const pc = Math.round(ok / n * 100), lv = pc >= 90 ? ['ok', '🏆 Excellent – you know this system well.'] : pc >= 70 ? ['ok', '👍 Good – review the questions you missed.'] : pc >= 50 ? ['warn', '📖 Fair – read the guide tabs again and retry.'] : ['bad', '🔁 Needs review – go through the guide, then try again.'];
+    keep('eto:quiz', {}, a => { const o = a[z.dataset.q]; if (!o || ok / n >= o[0] / o[1]) a[z.dataset.q] = [ok, n]; }); // the best result counts
     box.className = 'qscore ' + lv[0];
     box.innerHTML = `<b>Your score: ${ok} / ${n} (${pc} %)</b><span>${lv[1]}</span>`;
   }

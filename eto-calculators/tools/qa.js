@@ -22,7 +22,7 @@ const path = require('path');
     quiz: Object.keys(window.ETO_QUIZ || {}), gloss: (window.ETO_GLOSS && window.ETO_GLOSS.terms.length) || 0
   }));
   const names = Object.fromEntries(M.pages.map(p => [p.f, p.n]));
-  const extra = ['tips.html', 'about.html', 'index.html'];
+  const extra = ['tips.html', 'stats.html', 'about.html', 'index.html'];
   const ai = process.argv.indexOf('--links'), LT = ai > 0 ? process.argv[ai + 1].split(',').map(x => x + '.html') : [];
 
   // ---- home stats and version
