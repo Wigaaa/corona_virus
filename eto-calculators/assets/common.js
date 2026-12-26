@@ -353,7 +353,7 @@
   // Text passed to heading / table cells / link titles is escaped; list items
   // and page-link titles are trusted HTML written by the page itself.
   // Table cells may carry simple formatting written by the page: <b> <i> <em> <strong> <sub> <sup> <br> and links to handbook pages. Everything else stays escaped.
-  const inline = s => esc(s).replace(/&lt;(\/?(?:b|i|em|strong|sub|sup|br))&gt;/g, '<$1>').replace(/&lt;a href=&quot;(#?[\w-]+\.html(?:#[\w-]+)?)&quot;&gt;(.*?)&lt;\/a&gt;/g, '<a href="$1">$2</a>').replace(/&amp;(amp|nbsp|lt|gt);/g, '&$1;');
+  const inline = s => esc(s).replace(/&lt;(\/?(?:b|i|em|strong|sub|sup|br))&gt;/g, '<$1>').replace(/&lt;a href=&quot;(#?[\w-]+\.html(?:#[\w-]+)?)&quot;&gt;(.*?)&lt;\/a&gt;/g, '<a href="$1">$2</a>').replace(/&lt;a href=&quot;(https:\/\/(?:(?!&quot;).)+)&quot;(?: target=&quot;_blank&quot; rel=&quot;noopener(?: noreferrer)?&quot;)?&gt;(.*?)&lt;\/a&gt;/g, '<a href="$1" target="_blank" rel="noopener">$2</a>').replace(/&amp;(amp|nbsp|lt|gt);/g, '&$1;');
   const htmlTable = (head, rows, cell) =>
     `<table class="rt"><thead><tr>${head.map(h => `<th>${inline(h)}</th>`).join('')}</tr></thead>` +
     `<tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${inline(c)}</b>` : cell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;

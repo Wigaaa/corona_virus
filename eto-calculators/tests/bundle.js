@@ -23,11 +23,12 @@ const path = require('path');
       const r = await pg.evaluate(() => ({
         txt: document.getElementById('panel').innerText,
         out: (document.querySelector('#panel .out') || {}).innerHTML || '',
+        raw: (document.getElementById('panel').innerText.match(/<\/?(b|i|em|strong|span|a|p|br|sub|sup|li|ul|td|tr|code|small)(\s[^>]*)?\/?>|&(amp|nbsp|lt|gt|quot);/) || [''])[0], // code shown as text
         flds: document.querySelectorAll('#panel .fld').length,
         tamper: !!document.getElementById('eto-tamper'),
         copy: [...document.querySelectorAll('#app .eto-copy')].some(e => e.textContent.includes('Wagdy Mohamed Abdel Aziz'))
       }));
-      if (r.tamper || !r.copy || /NaN|Calculation error|undefined|Infinity/.test(r.txt) || (r.flds && !/tile|verdict|class="ro"/.test(r.out))) { bad++; console.log('BAD', f, id, r.tamper ? 'TAMPER' : '', r.copy ? '' : 'NO-COPYRIGHT', r.txt.slice(0, 160).replace(/\n/g, ' | ')); }
+      if (r.raw || r.tamper || !r.copy || /NaN|Calculation error|undefined|Infinity/.test(r.txt) || (r.flds && !/tile|verdict|class="ro"/.test(r.out))) { bad++; console.log('BAD', f, id, r.tamper ? 'TAMPER' : '', r.copy ? '' : 'NO-COPYRIGHT', r.raw ? 'RAW ' + r.raw.slice(0, 60) : '', r.txt.slice(0, 160).replace(/\n/g, ' | ')); }
     }
   }
   await pg.goto('file://' + file);
