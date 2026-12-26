@@ -11,7 +11,7 @@ const win = { ETO_BUNDLE: true, innerWidth: 1200, innerHeight: 900, addEventList
 win.window = win; win.self = win; win.globalThis = win;
 const ctx = vm.createContext(win), run = (f, t) => vm.runInContext(t || rd(f), ctx, { filename: f });
 run('assets/common.js', rd('assets/common.js').replace('const BUNDLE = !!window.ETO_BUNDLE, REG = {};', 'const BUNDLE = true, REG = window.__REG = {};'));
-['assets/quiz.js', 'assets/glossary.js', 'assets/synccore.js', 'assets/startcore.js', 'assets/startboard.js', 'assets/startplan.js', 'assets/sources.js'].forEach(f => run(f));
+['assets/quiz.js', 'assets/glossary.js', 'assets/synccore.js', 'assets/startcore.js', 'assets/startboard.js', 'assets/startplan.js', 'assets/simshell.js', 'assets/pidcore.js', 'assets/pidrig.js', 'assets/sources.js'].forEach(f => run(f));
 const { PAGES, SIMS, GROUPS } = win.ETO, n = t => PAGES.filter(p => p.t === t).length;
 // Standards and rules named in the reference lists of the pages. One publication counts once, whatever its year or how often it is cited;
 // each part of a series (IEC 60034-1, IEC 60034-30-1) is its own publication, a series named without a part counts only if no part is named. SOLAS counts as one.

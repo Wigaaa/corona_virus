@@ -107,7 +107,7 @@
       FIG1() +
       L([
         'A control valve <b>modulates</b> – it works anywhere between closed and open. On/off remote valves, their actuators and fail-safe springs are covered in ' + A('valves.html', 'Remote Control Valve Systems') + '.',
-        'The controller and its tuning are in ' + A('pidcontrol.html', 'PID &amp; Closed-Loop Control') + '. A loop can only be as good as its valve: a sticking or badly calibrated valve cannot be tuned away.',
+        'The controller and its tuning are in ' + A('pidcontrol.html', 'PID &amp; Closed-Loop Control') + '. A loop can only be as good as its valve: a sticking or badly calibrated valve cannot be tuned away. Try it: ' + A('pidsim.html', 'PID Tuning Simulator') + '.',
         'Instrument air quality and pressure: see ' + A('aircomp.html', 'Air Compressors &amp; Air System') + '.']) + NOTE
     ],
     ['bodies', '🔩', 'Valve bodies', () =>

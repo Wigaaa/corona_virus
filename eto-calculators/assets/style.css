@@ -1476,3 +1476,82 @@ ul.hnt a,ul.hnt li>div{grid-template-columns:minmax(150px,280px) 88px minmax(0,1
 .layout.one .card>h2,.layout.one .card>.desc,.layout.one .card>.grid{display:none}
 .hnn+.hnl{margin-top:10px}
 .layout.one .out{border-top:0;margin-top:0;padding-top:0}
+/* ---------- newer simulators (frame: assets/simshell.js) ---------- */
+.sx .sf-st{padding:5px 12px}
+.sx .sf-st b{font-size:16px;font-variant-numeric:tabular-nums}
+.sx .sf-sw{grid-template-columns:repeat(var(--n),1fr)}
+.sx .sf-sw button{padding:0 6px}
+.sx .sx-in{grid-area:in;min-width:0}
+.sx .sx-d>div{height:auto;display:block;min-height:0;min-width:0}
+.sx .sr{position:absolute;width:1px;height:1px;overflow:hidden}
+.sx .sf-d svg{cursor:default;touch-action:auto}
+.sx-nx{min-height:34px;margin-left:6px;padding:0 16px;border:0;border-radius:9px;background:var(--accent);color:#fff;font-size:14px;font-weight:700}
+.sx .sx-nx:hover{filter:brightness(1.08)}
+.sx .sy-ct .hl,.sx .sx-in .hl{border-radius:9px}
+.sx[data-l=wide] .sf-sw{display:none}
+.sx.on[data-l=wide]{grid-template:"top top" auto "v d" minmax(260px,1fr) "msg msg" auto "in ct" auto/minmax(0,1fr) minmax(0,1.1fr)}
+.sx .sy-ct{display:flex!important;flex-direction:column;justify-content:center;gap:7px}
+.sx-fd{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--accent-soft)}
+.sx-fd p{margin:4px 0 0}
+/* PID tuning */
+.sx.sx-pid .sx-d{display:grid;grid-template-rows:minmax(0,1.25fr) minmax(0,1fr);overflow:hidden}
+.sx-tr{position:relative}
+.sx-tr canvas{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px)}
+.sx .sx-pi{border-top:1px solid var(--line)}
+.sx-pi svg{padding:4px;box-sizing:border-box}
+.sx-pi .pp{fill:none;stroke-width:7;stroke-linejoin:round;transition:stroke .4s}
+.sx-pi .fw{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:3 13;stroke-linejoin:round;animation:sxf 1s linear infinite}
+@keyframes sxf{to{stroke-dashoffset:-16}}
+.sx-pi .bo{fill:var(--card);stroke:var(--ink);stroke-width:1.6}
+.sx-pi .bo.ct{stroke:var(--accent);stroke-width:2.4}
+.sx-pi .ln{fill:none;stroke:var(--ink);stroke-width:1.5}
+.sx-pi .vl{fill:var(--card);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.sx-pi .dt{fill:var(--ink)}
+.sx-pi .sg{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-dasharray:5 3}
+.sx-pi .sea{fill:none;stroke:#2f8a4a;stroke-width:6}
+.sf .sx-pi text{font:700 12.5px var(--font);fill:var(--ink)}
+.sf .sx-pi .v{font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+.sf .sx-pi .sm{font-size:11.5px;fill:var(--ink-2)}
+.sx-ctl{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px;padding:8px;border-radius:12px;background:#24282c;box-shadow:inset 0 0 0 2px #3a4046}
+.sx-ctl canvas{display:block;width:100%;height:auto;max-height:178px;object-fit:contain;border-radius:6px;background:#0a0c0d}
+.sx-ky{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sx-ky button{min-height:44px;padding:0 4px;border:1px solid #596068;border-radius:9px;background:linear-gradient(#4b5258,#383e43);color:#f2f4f5;font-size:13.5px;font-weight:700;touch-action:none}
+.sx-ky i{font-style:normal;font-size:17px}
+.sx-ky [data-k=am],.sx-ky [data-k=at]{grid-column:1/-1}
+.sx-ky .on{background:#ffa62b;color:#17191c;border-color:#ffa62b}
+.sx .dn{filter:brightness(1.25);transform:translateY(1px)}
+.sy-ct .sx-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.sx-s{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;padding:6px;border:1px solid var(--line-2);border-radius:11px;background:var(--field)}
+.sx .sx-s span{white-space:nowrap;display:flex;align-items:baseline;gap:5px;font-size:15px}
+.sx .sx-s small{width:auto;max-width:none;margin:0;padding:0;border:0;background:none;color:var(--mut);font:600 12px var(--font);text-align:left}
+.sx-s output{text-align:right;font-size:19px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.sx-s span{grid-column:1}.sx-s output{grid-column:2;grid-row:1}
+.sx .sx-s button{min-height:42px;border:1px solid var(--line-2);border-radius:9px;background:var(--card);color:var(--ink);font-size:21px;font-weight:700;line-height:1}
+.sx-ld{display:flex;gap:5px;align-items:center}
+.sx-ld>span{flex:0 0 46px;font-size:13px;font-weight:700;color:var(--mut)}
+.sx .sx-ld button{flex:1 1 0;min-width:0;min-height:42px;padding:0 2px;border:1px solid var(--line-2);border-radius:9px;background:var(--field);color:var(--ink);font-size:14px;font-weight:700}
+.sx .sx-ld .wd{flex:1.6 1 0;font-size:13.5px}
+.sx .sx-ld [hidden]{display:none}
+.sx .sx-ld .on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.sx .sx-ld .pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.sx.sx-pid:not([data-l=wide]) .sx-d{grid-template-rows:minmax(0,1fr)}
+.sx.sx-pid:not([data-l=wide])[data-w=tr] .sx-pi,.sx.sx-pid:not([data-l=wide]):not([data-w=tr]) .sx-tr{display:none}
+.sx.sx-pid:not([data-l=wide]) .sf-d svg{height:100%}
+.sx.sx-pid[data-l=tall] .sx-ctl{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);padding:6px;gap:6px}
+.sx.sx-pid[data-l=tall] .sx-ctl canvas{max-height:98px}
+.sx.sx-pid[data-l=tall] .sx-ky{grid-template-columns:44px minmax(0,1fr)}
+.sx.sx-pid[data-l=tall] .sx-ky [data-k=am],.sx.sx-pid[data-l=tall] .sx-ky [data-k=at]{grid-column:2}
+.sx.sx-pid[data-l=tall] .sx-ky [data-k=am]{grid-row:1}.sx.sx-pid[data-l=tall] .sx-ky [data-k=at]{grid-row:2}
+.sx[data-l=low] .sx-in{grid-area:ct;align-self:start}
+.sx.sx-pid[data-l=low] .sy-ct{padding-top:0}
+.sx.sx-pid.on[data-l=low]{grid-template:"top in" auto "v in" auto "v ct" minmax(40px,1fr) "sw ct" auto "msg ct" auto/minmax(0,1fr) minmax(300px,46%)}
+.sx.sx-pid[data-l=low] .sx-in{grid-area:in}
+.sx.sx-pid[data-l=low] .sx-ctl canvas{max-height:84px}
+.sx.sx-pid[data-l=low] .sx-ky button{min-height:34px}
+.sx.short .sx-ky button,.sx.short .sx-ld button,.sx.short .sx-s button{min-height:36px}
+.sx.short .sx-s{padding:4px}
+.sx.short .sy-ct{gap:5px}
+.sx[data-l=low] .sx-nx{min-height:24px;padding:0 12px;font-size:13px}
+.sx[data-l=low] .sx-s small{font-size:11px}
+.sx[data-l=low] .sx-s output{font-size:17px}
+.sx.sx[data-l=low] .sy-msg{max-height:58px}

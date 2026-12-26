@@ -115,6 +115,7 @@
         ['Manual / auto', 'In manual the operator sets the output; in auto the controller does']]) +
       L([
         '<b>Direct and reverse action</b>: a direct-acting controller raises its output when PV rises (typical for cooling – more cooling as it gets warmer); a reverse-acting one lowers it (typical for heating). The valve’s fail-safe position is a separate choice. A loop set with the wrong action runs away to one end.',
+        `🎛️ Try it yourself on a 3D cooling plant: ${A('pidsim.html', 'PID Tuning Simulator')}.`,
         `Related: ${A('iasplc.html', 'IAS, PLC &amp; Alarms')}, ${A('levelflow.html', 'Level &amp; Flow Measurement')}, ${A('valves.html', 'Remote Control Valve Systems')}, ${A('signals.html', 'Signals &amp; Loops')} and ${A('process.html', 'Process Measurement')}.`]) + NOTE
     ],
     ['onoff', '🔛', 'On / off control & hysteresis', () =>

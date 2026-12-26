@@ -4,7 +4,7 @@
 
 Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any browser on a phone, tablet or laptop, no install. The website is the folder `site/` (small `index.html`; every page, picture and 3D model is a separate file that is read when it is opened). `ETO-Handbook.html` is the same handbook in one file, for tests and offline copies; `index.html` is the multi-page development version.
 
-**271 pages · 29 calculator pages (267 calculators) + 152 guides + 88 3D models + 6 simulators · 526 interactive drawings · 149 quizzes / 1202 questions · 243 standards cited · 326-term glossary** – v2027.04.29
+**272 pages · 29 calculator pages (267 calculators) + 152 guides + 88 3D models + 7 simulators · 526 interactive drawings · 149 quizzes / 1202 questions · 243 standards cited · 326-term glossary** – v2027.04.29
 
 ### 🧮 Calculators
 | Group | Pages |

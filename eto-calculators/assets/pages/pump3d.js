@@ -332,6 +332,7 @@
       { t: 'Delivery valve closed', d: 'The impeller still turns the same water, but none leaves the pump. Pressure is high, motor load is low, and the water gets hot. The maker allows this for at most 5 minutes and up to 80 °C.', on: ['imp', 'case', 'gauge'], leads: ['wheel'], view: [-0.3, 0.4, 1], zoom: ['case', 'cover', 'gauge'], st: { go: 1, p: 1.12 } }]
   };
 
+  ETO.lend.pump = { model: MODEL }; // the PID tuning simulator uses this pump
   ETO.page({
     title: 'Centrifugal Pump 3D Model', icon: '🧊', accent: '#0891b2',
     subtitle: 'Built after one real pump, the vertical in-line DESMI NSL125-265 Compact Spacer. Turn it, cut it open, disassemble it and run it. See how the water goes through it, and tap any part to see what fails and what to check.',
