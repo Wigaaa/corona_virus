@@ -57,7 +57,7 @@ idx_script = idx_script.replace('href="${p.f}"', 'href="#${p.f}"')
 pages = [m for m in re.findall(r"\{ f: '([a-z0-9]+\.html)'", rd('assets/common.js'))]
 pages += ['tips.html', 'stats.html']  # extra pages, not listed on the home grid
 SITE_PAGES = {f: rd('assets/pages/%s.js' % f[:-5]) for f in pages}
-SITE_PAGES['startsim.html'] = rd('assets/startcore.js') + '\n' + rd('assets/startboard.js') + '\n' + SITE_PAGES['startsim.html']  # the simulator carries its calculation and its cabinet
+SITE_PAGES['startsim.html'] = rd('assets/startcore.js') + '\n' + rd('assets/startboard.js') + '\n' + rd('assets/startplan.js') + '\n' + SITE_PAGES['startsim.html']  # the simulator carries its calculation and its cabinet
 for js in SITE_PAGES.values(): assert '</script' not in js
 with ThreadPoolExecutor(os.cpu_count() or 2) as ex: SAFE = dict(zip(pages, ex.map(protect, SITE_PAGES.values())))
 COMMON = protect(rd('assets/common.js').replace("const BUILD = 'dev';", "const BUILD = '%s';" % build))

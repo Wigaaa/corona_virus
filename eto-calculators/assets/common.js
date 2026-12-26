@@ -20,7 +20,7 @@
     { f: 'plant.html', n: 'Power Plant & Load Balance', i: '🏭', c: '#be123c', lvl: 3, d: 'Vessel load balance, PMS thresholds, critical loads, blackout recovery, emergency generator, shore power compatibility & sizing' },
     { f: 'pmssim.html', n: 'PMS / DP / Blackout Simulator', i: '🔄', c: '#be123c', lvl: 3, d: '“What happens if DG1 trips” timeline, spinning reserve, DP split-bus worst-case failure, emergency generator sequence, generator ROCOF' },
     { f: 'syncsim.html', n: 'Generator Synchronising Simulator', i: '🎚️', c: '#be123c', lvl: 3, d: '3D simulator of a 440 V main switchboard: synchronise by hand, share kW and kvar, start a pump and a bow thruster, automatic mode (PMS), shore power without blackout; learn, practice and test with score' },
-    { f: 'startsim.html', n: 'Motor Starter Fault Finding Simulator', i: '🔧', c: '#b45309', lvl: 3, d: '3D starter cabinet of a sea water pump with 18 faults: multimeter, clamp, insulation tester, live wiring diagram, lock-out and prove dead, repair and test run; learn, practice and test with score' },
+    { f: 'startsim.html', n: 'Motor Starter Fault Finding Simulator', i: '🔧', c: '#b45309', lvl: 3, d: 'Four 3D starter cabinets with 41 faults: direct on line, star-delta, forward and reverse, duty and standby pumps; multimeter, clamp, insulation tester, live wiring diagram, lock-out and prove dead, repair and test run; learn, practice and test with score' },
     { f: 'dpcontrol.html', n: 'DP Control System, Networks & UPS (Guide)', i: '🧠', c: '#4f46e5', lvl: 3, d: 'DP computers, operator stations, change-over, I/O & thruster signals, dual network, network storm, UPS & 24 V, joystick, back-up station, software & back-ups, replacing a unit, fault finding, real events' },
     { f: 'dpdrills.html', n: 'DP Emergencies & Drills (Guide)', i: '🚨', c: '#dc2626', lvl: 3, d: 'First minutes, drift-off & drive-off, blackout recovery, thruster, UPS, network & reference failures, fire & back-up station, drill cards, evidence & report, real events' },
     { f: 'dpfmea.html', n: 'DP FMEA, Trials & ASOG (Guide)', i: '📑', c: '#7c3aed', lvl: 3, d: 'Reading the DP FMEA, proving, annual & 5-yearly trials, ETO tests, findings A / B / C, consequence analysis, capability, ASOG, CAM & TAM, alert status, DPVAD, real events' },
@@ -338,7 +338,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.05.13';
+  const VERSION = '2027.05.14';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -1222,7 +1222,7 @@
   // simulators, in the order of their page: name, text, address, picture (index.html draws it). The number of simulators is counted from this list.
   const SIMS = [
     ['Generator Synchronising Simulator', 'Stand at a 3D main switchboard. Synchronise by hand, start big consumers, watch the automatic mode, change to shore power.', 'syncsim.html', 'sync'],
-    ['Motor Starter Fault Finding Simulator', 'A pump does not start. Open the 3D starter cabinet, measure, lock out and repair. 18 faults.', 'startsim.html', 'start'],
+    ['Motor Starter Fault Finding Simulator', 'Four starters: direct on line, star-delta, forward / reverse, duty / standby. Open the 3D cabinet, measure, lock out, repair. 41 faults.', 'startsim.html', 'start'],
     ['DP Training & Simulator', 'Dynamic positioning step by step, with a simulator to hold the vessel on position.', 'https://dp.academy4eto.workers.dev/', 'dp'],
     ['PMS / DP / Blackout Simulator', 'Trip a generator, lose a DP bus or black out the ship, and watch what happens on a live diagram.', 'pmssim.html', 'pms'],
     ['Jacking Training & Simulator', 'Jack-up jacking system: drives, brakes and operations, with a simulator.', 'https://jacking-sim.academy4eto.workers.dev/', 'jackup'],
