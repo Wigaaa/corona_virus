@@ -150,7 +150,7 @@
         'Stopping: the PMS unloads the set (ramps load to the others), opens the breaker, then runs a cool-down period before stopping the engine.']) + NOTE
     ],
     ['sync', '🔄', 'Synchronising & load sharing', () =>
-      `<p>🧊 Synchronise by hand, share the load and recover from a blackout in 3D: ${A('msb3d.html', 'Main Switchboard 3D Model')}. Do it yourself, with a score: ${A('syncsim.html', 'Generator Synchronising Simulator')}.</p>` + H('Automatic synchronising') + L([
+      `<p>🧊 Synchronise by hand, share the load and recover from a blackout in 3D: ${A('msb3d.html', 'Main Switchboard 3D Model')}. Do it yourself, by hand or in automatic mode: ${A('syncsim.html', 'Generator Synchronising Simulator')}.</p>` + H('Automatic synchronising') + L([
         'The synchroniser matches the incoming generator’s <b>frequency, voltage and phase angle</b> to the bus by sending raise / lower signals to the governor and AVR.',
         'Breaker close is commanded in advance (allowing for breaker closing time) so contacts close near zero phase difference.',
         'An independent <b>check-synchronising relay</b> (synch-check) normally blocks closing outside limits.',

@@ -19,7 +19,7 @@
     { f: 'lighting.html', n: 'Lighting', i: '💡', c: '#65a30d', lvl: 2, d: 'Fixture count, lux, spacing, lighting load, emergency lighting battery, voltage drop' },
     { f: 'plant.html', n: 'Power Plant & Load Balance', i: '🏭', c: '#be123c', lvl: 3, d: 'Vessel load balance, PMS thresholds, critical loads, blackout recovery, emergency generator, shore power compatibility & sizing' },
     { f: 'pmssim.html', n: 'PMS / DP / Blackout Simulator', i: '🔄', c: '#be123c', lvl: 3, d: '“What happens if DG1 trips” timeline, spinning reserve, DP split-bus worst-case failure, emergency generator sequence, generator ROCOF' },
-    { f: 'syncsim.html', n: 'Generator Synchronising Simulator', i: '🎚️', c: '#be123c', lvl: 3, d: '3D simulator: bring a generator on the live bus bars by hand at a 440 V main switchboard – voltage, speed, synchroscope, lamps, breaker, load sharing, reverse power; learn, practice and test with score' },
+    { f: 'syncsim.html', n: 'Generator Synchronising Simulator', i: '🎚️', c: '#be123c', lvl: 3, d: '3D simulator of a 440 V main switchboard: synchronise by hand, share kW and kvar, start a pump and a bow thruster, automatic mode (PMS), shore power without blackout; learn, practice and test with score' },
     { f: 'dpcontrol.html', n: 'DP Control System, Networks & UPS (Guide)', i: '🧠', c: '#4f46e5', lvl: 3, d: 'DP computers, operator stations, change-over, I/O & thruster signals, dual network, network storm, UPS & 24 V, joystick, back-up station, software & back-ups, replacing a unit, fault finding, real events' },
     { f: 'dpdrills.html', n: 'DP Emergencies & Drills (Guide)', i: '🚨', c: '#dc2626', lvl: 3, d: 'First minutes, drift-off & drive-off, blackout recovery, thruster, UPS, network & reference failures, fire & back-up station, drill cards, evidence & report, real events' },
     { f: 'dpfmea.html', n: 'DP FMEA, Trials & ASOG (Guide)', i: '📑', c: '#7c3aed', lvl: 3, d: 'Reading the DP FMEA, proving, annual & 5-yearly trials, ETO tests, findings A / B / C, consequence analysis, capability, ASOG, CAM & TAM, alert status, DPVAD, real events' },
@@ -337,7 +337,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.05.09';
+  const VERSION = '2027.05.10';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
