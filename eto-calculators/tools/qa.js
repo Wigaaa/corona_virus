@@ -17,7 +17,7 @@ const path = require('path');
   await pg.route(/cloudflareinsights|fonts\.(googleapis|gstatic)/, r => r.abort());
   await pg.goto(file);
   const M = await pg.evaluate(() => ({
-    pages: ETO.PAGES.map(p => ({ f: p.f, n: p.n, t: p.t })), version: ETO.VERSION,
+    pages: ETO.PAGES.map(p => ({ f: p.f, n: p.n, t: p.t, sim: p.sim })), version: ETO.VERSION,
     groups: ETO.GROUPS.map(g => ({ sec: g.sec, key: g.key, name: g.name, files: g.files, slug: ETO.slug(g) })),
     quiz: Object.keys(window.ETO_QUIZ || {}), gloss: (window.ETO_GLOSS && window.ETO_GLOSS.terms.length) || 0
   }));
@@ -27,7 +27,7 @@ const path = require('path');
 
   // ---- home stats and version
   const st = await pg.evaluate(() => ({ p: +document.getElementById('nPages').textContent, c: +document.getElementById('nCalc').textContent, g: +document.getElementById('nGuide').textContent, s: [['sGuide', 'nGuide'], ['sCalcs', 'nCalcs'], ['sModels', 'nModels']].every(([a, b]) => document.getElementById(a).textContent === document.getElementById(b).textContent), v: (document.getElementById('etoVer') || {}).textContent }));
-  const nCalc = M.pages.filter(p => p.t === 'calc').length;
+  const nCalc = M.pages.filter(p => p.t === 'calc' && !p.sim).length; // the simulator pages are counted with the simulators
   if (!st.s || st.p !== M.pages.length || st.c !== nCalc || st.g !== M.pages.filter(p => p.t === 'guide').length) fail(`home stats ${JSON.stringify(st)} vs pages ${M.pages.length}`);
   if (st.v !== 'v' + M.version) fail(`home version ${st.v} vs v${M.version}`);
 

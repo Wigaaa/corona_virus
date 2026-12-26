@@ -10,7 +10,7 @@ Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any brow
 | Group | Pages |
 |---|---|
 | A – Power & Distribution | Electrical power, power factor, cables, generators, transformers, battery & UPS |
-| B – Machines & Drives | Motors, VFD / drives, thrusters, jacking system, cranes |
+| B – Machines & Drives | Motor starter fault finding simulator (3D, `assets/startcore.js` + `assets/startboard.js`, checked by `node tests/start.js` and `node tests/startplay.js`), Motors, VFD / drives, thrusters, jacking system, cranes |
 | C – Protection & Power Quality | Short-circuit & protection, earthing & insulation, harmonics, lighting |
 | D – Power Plant & DP | Power plant & load balance (incl. shore power), PMS / DP / blackout simulator, generator synchronising simulator (3D, `assets/synccore.js`, checked by `node tests/sync.js`) |
 | E – Instrumentation & Networks | Signals & loops, temperature sensors, process measurement, calibration & loop check, communications & network calculators |
