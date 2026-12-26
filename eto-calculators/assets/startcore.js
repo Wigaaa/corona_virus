@@ -46,8 +46,8 @@
   const LIVE_OK = { tank: 1, feeder: 1 };
 
   // terminals you can touch with the probes
-  const T = ['X1:L1', 'X1:L2', 'X1:L3', 'X1:PE', 'X1:U', 'X1:V', 'X1:W', 'X2:1', 'X2:2', 'X2:0', 'Q1:1', 'Q1:3', 'Q1:5', 'Q1:2', 'Q1:4', 'Q1:6', 'F2:1', 'F2:3', 'F2:2', 'F2:4', 'F3:1', 'F3:2', 'T1:1', 'T1:2', 'T1:3', 'T1:4', 'K1:1', 'K1:3', 'K1:5', 'K1:2', 'K1:4', 'K1:6', 'K1:13', 'K1:14', 'K1:A1', 'K1:A2', 'F1:2', 'F1:4', 'F1:6', 'F1:95', 'F1:96', 'F1:97', 'F1:98', 'S1:1', 'S1:2', 'S2:3', 'S2:4', 'H1:1', 'H1:2', 'H2:1', 'H2:2'];
-  const N = T.concat(['M:U', 'M:V', 'M:W', 'N']), IX = {}; N.forEach((n, i) => { IX[n] = i; });
+  const T = ['X1:L1', 'X1:L2', 'X1:L3', 'X1:PE', 'X1:U', 'X1:V', 'X1:W', 'X2:1', 'X2:2', 'X2:0', 'Q1:1', 'Q1:3', 'Q1:5', 'Q1:2', 'Q1:4', 'Q1:6', 'F2:1', 'F2:3', 'F2:2', 'F2:4', 'F3:1', 'F3:2', 'T1:1', 'T1:2', 'T1:3', 'T1:4', 'K1:1', 'K1:3', 'K1:5', 'K1:2', 'K1:4', 'K1:6', 'K1:13', 'K1:14', 'K1:A1', 'K1:A2', 'F1:2', 'F1:4', 'F1:6', 'F1:95', 'F1:96', 'F1:97', 'F1:98', 'S1:1', 'S1:2', 'S2:3', 'S2:4', 'H1:1', 'H1:2', 'H2:1', 'H2:2'], BOX = ['C:U', 'C:V', 'C:W', 'M:U', 'M:V', 'M:W']; // BOX: cable ends and motor terminals, only when the terminal box of the motor is open and the cable is off
+  const N = T.concat(BOX, ['N']), IX = {}; N.forEach((n, i) => { IX[n] = i; });
 
   // full matrix of complex numbers, solved with pivoting
   function solve(Y, I) {
@@ -57,18 +57,18 @@
   }
 
   function Core(o = {}) {
-    const M = { fault: o.fault || '', q1: 1, f2: 1, f3: 1, trip: o.fault === 'block' ? 1 : 0, k: 0, hold: { stop: 0, start: 0 }, set: o.fault === 'set' ? 18 : 21, n: 0, th: 0, t: 0, warp: 1, ev: [], I: [0, 0, 0], lock: 0, proved: 0, dirty: true, alarm: 0, hum: 0 };
+    const M = { fault: o.fault || '', q1: 1, f2: 1, f3: 1, trip: o.fault === 'block' ? 1 : 0, k: 0, hold: { stop: 0, start: 0 }, set: o.fault === 'set' ? 18 : 21, n: 0, th: 0, t: 0, warp: 1, ev: [], I: [0, 0, 0], hand: 0, box: 0, lock: 0, proved: 0, dirty: true, alarm: 0, hum: 0 };
     const F = f => M.fault === f, WI = 0.005;
     // every part of the circuit: [from, to, ohms at 50 Hz as [r, x] or null = open, ohms for the meter (null = open)]
     function parts() {
       const L = [], w = (a, b, ok = true, r = WI) => L.push([a, b, ok ? [r, 0] : null, ok ? r : null]), z = (a, b, y, r) => L.push([a, b, y, r]);
       w('X1:L1', 'Q1:1'); w('X1:L2', 'Q1:3'); w('X1:L3', 'Q1:5'); w('Q1:1', 'Q1:2', M.q1, 0.003); w('Q1:3', 'Q1:4', M.q1, 0.003); w('Q1:5', 'Q1:6', M.q1, 0.003);
-      [1, 3, 5].forEach(i => { w('Q1:' + (i + 1), 'K1:' + i); w('K1:' + i, 'K1:' + (i + 1), M.k && !(F('pole') && i === 3), C.pole); w('K1:' + (i + 1), 'F1:' + (i + 1), true, C.heat); w('F1:' + (i + 1), 'X1:' + 'UVW'[(i - 1) / 2]); });
-      ['U', 'V', 'W'].forEach(p => w('X1:' + p, 'M:' + p, !(F('core') && p === 'V'), 0.08)); // 4 mm², about 18 m (example)
+      [1, 3, 5].forEach(i => { w('Q1:' + (i + 1), 'K1:' + i); w('K1:' + i, 'K1:' + (i + 1), (M.k || M.hand) && !(F('pole') && i === 3), C.pole); w('K1:' + (i + 1), 'F1:' + (i + 1), true, C.heat); w('F1:' + (i + 1), 'X1:' + 'UVW'[(i - 1) / 2]); });
+      ['U', 'V', 'W'].forEach(p => { w('X1:' + p, 'C:' + p, !(F('core') && p === 'V'), 0.08); w('C:' + p, 'M:' + p, !M.box, 0.001); z('C:' + p, 'X1:PE', [6e9, 0], 6e9); }); // 4 mm², about 18 m (example)
       w('Q1:2', 'F2:1'); w('Q1:4', 'F2:3'); w('F2:1', 'F2:2', M.f2, 0.2); w('F2:3', 'F2:4', M.f2, 0.2); w('F2:2', 'T1:1'); w('F2:4', 'T1:2');
       z('T1:1', 'T1:2', null, F('tpri') ? null : C.rp); z('T1:3', 'T1:4', null, C.rs); w('T1:4', 'X2:0'); w('T1:4', 'X1:PE'); w('T1:3', 'F3:1'); w('F3:1', 'F3:2', M.f3, 1);
       w('F3:2', 'F1:95'); w('F3:2', 'F1:97'); w('F1:95', 'F1:96', !M.trip && !F('nc95'), 0.05); w('F1:97', 'F1:98', M.trip, 0.05); w('F1:96', 'X2:1'); w('X2:1', 'X2:2', !F('float'), 0.6); w('X2:2', 'S1:1');
-      w('S1:1', 'S1:2', !M.hold.stop && !F('stop'), F('dirt') ? 480 : 0.05); w('S1:2', 'S2:3'); w('S1:2', 'K1:13'); w('S2:3', 'S2:4', M.hold.start && !F('start'), 0.05); w('K1:13', 'K1:14', M.k && !F('seal'), 0.05); w('S2:4', 'K1:A1'); w('K1:14', 'K1:A1');
+      w('S1:1', 'S1:2', !M.hold.stop && !F('stop'), F('dirt') ? 480 : 0.05); w('S1:2', 'S2:3'); w('S1:2', 'K1:13'); w('S2:3', 'S2:4', M.hold.start && !F('start'), 0.05); w('K1:13', 'K1:14', (M.k || M.hand) && !F('seal'), 0.05); w('S2:4', 'K1:A1'); w('K1:14', 'K1:A1');
       const zc = M.k && !F('weld') ? pol(C.UC * C.UC / C.hold, Math.acos(C.phd)) : pol(C.UC * C.UC / C.pick, Math.acos(C.ppk)); z('K1:A1', 'K1:A2', F('coil') ? null : F('f3') ? [2, 0] : zc, F('coil') ? null : F('f3') ? 2 : C.Rc);
       w('K1:A2', 'X2:0', !F('a2')); w('K1:A1', 'H1:1'); z('H1:1', 'H1:2', [C.lamp, 0], null); w('H1:2', 'X2:0'); w('F1:98', 'H2:1'); z('H2:1', 'H2:2', [C.lamp, 0], null); w('H2:2', 'X2:0');
       [['U', 'V'], ['V', 'W'], ['W', 'U']].forEach(([a, b]) => z('M:' + a, 'M:' + b, null, F('short') && a === 'U' ? 0.12 : C.Rm)); if (F('short')) z('M:U', 'M:V', [0.12, 0], null);
@@ -105,10 +105,12 @@
     if (F('weld')) M.k = 1; if (o.run && !M.fault) M.n = 1; settle(); if (F('weld')) M.n = 1; M.ev = [];
     const touch = () => { M.dirty = true; settle(); };
     M.press = (k, on) => { if (M.hold[k] === (on ? 1 : 0)) return; M.hold[k] = on ? 1 : 0; touch(); };
-    M.sw = (k, on) => { if (M.lock && k === 'q1' && on) return false; if (M[k] === on) return true; M[k] = on; if (k === 'q1' && on) M.proved = 0; touch(); return true; };
+    M.sw = (k, on) => { if ((M.lock || M.box) && k === 'q1' && on) return false; if (M[k] === on) return true; M[k] = on; if (k === 'q1' && on) M.proved = 0; touch(); return true; };
     M.reset = () => { if (!M.trip) return true; if (M.th > 0.72) { say('hot'); return false; } M.trip = 0; touch(); return true; };
     M.setA = a => { M.set = Math.min(25, Math.max(18, a)); };
-    M.locked = on => { if (on && M.q1) return false; M.lock = on ? 1 : 0; if (!on) M.proved = 0; return true; };
+    M.push = on => { M.hand = on && M.lock ? 1 : 0; touch(); return !!M.hand; }; // contact carrier of K1 pushed in by hand, only when locked
+    M.open = on => { M.box = on && M.lock ? 1 : 0; touch(); return !!M.box; }; // cable taken off at the motor
+    M.locked = on => { if (on && M.q1) return false; M.lock = on ? 1 : 0; if (!on) { M.proved = 0; M.hand = 0; if (M.box) M.open(0); } return true; };
     // ---- the meter ----
     M.volt = (a, b) => volt(a, b);
     M.live = a => volt(a, 'X1:PE') > 50;
@@ -131,6 +133,6 @@
     M.fix = id => { const ok = M.fault && FAULTS[M.fault].fix === id; if (id === 'set') M.set = 21; if (ok) { const f = M.fault; M.fault = ''; if (f === 'weld') M.k = 0; if (f === 'block') M.th = Math.min(M.th, 0.3); M.done = f; } touch(); return ok; };
     return M;
   }
-  Object.assign(Core, { C, T, FAULTS, FIX, LIVE_OK, trip });
+  Object.assign(Core, { C, T, BOX, FAULTS, FIX, LIVE_OK, trip });
   ETO.StartCore = Core;
 })();
