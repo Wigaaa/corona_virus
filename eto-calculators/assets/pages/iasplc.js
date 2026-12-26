@@ -115,6 +115,7 @@
     ],
     ['plc', '⚙️', 'PLC basics', () =>
       F2() +
+      `<p>🪜 See it live, in slow motion too, and find 17 hidden faults: ${A('plcsim.html', 'PLC Ladder Logic Simulator')}.</p>` +
       L([
         '<b>Image tables:</b> the program works on copies of the inputs and outputs, so a very short pulse can be missed, and an output changes only once per scan.',
         '<b>Watchdog:</b> if the scan time exceeds the watchdog limit the controller declares a fault and stops; outputs go to their configured fail-safe state. Check the scan time in the diagnostics after program changes.',

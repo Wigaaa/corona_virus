@@ -53,7 +53,7 @@
       'The selector has three positions: Manual, 0 and Auto. In Auto an outside contact starts it, for example the pressure switch at the receiver, <b>without warning</b>.',
       'Valve does not close: measure the supply at the solenoid after the first 15 s. Supply is there: check the coil, then look for dirt in the valve.',
       'Overcurrent: check the supply voltage and all connections first. Then see if the crankshaft turns easily by hand. Do not set the protection higher.',
-      `More about compressors, starters and pressure switches: ${A('aircomp.html', 'Air Compressors & Air System')}. The motor in detail: ${A('motor3d.html', 'Induction Motor 3D Model')}.`]) +
+      `More about compressors, starters and pressure switches: ${A('aircomp.html', 'Air Compressors & Air System')}. The motor in detail: ${A('motor3d.html', 'Induction Motor 3D Model')}. Control it with a PLC and find faults: ${A('plcsim.html', 'PLC Ladder Logic Simulator')}.`]) +
     H('Direction of rotation after work on the motor') + OL([
       'Switch the power supply on.', 'Selector to “Manual”: the compressor starts.', 'Look at once: it must turn in the direction of the arrow on the crankcase.', 'Selector to “0”: it stops.', 'Switch the power supply off.', 'Wrong direction: a qualified electrician changes the connection of the motor.']) + NOTE]);
   S.push(['trouble', '🔎', 'No start, no air', () =>
@@ -534,6 +534,7 @@
       { t: 'It stops', d: 'The solenoid loses its current and the drain valve opens. The pressure goes out, and the compressor is ready for the next start without load. In Auto it starts again <b>without warning</b>: standing still does not mean safe.', on: ['drain', 'sep', 'sv', 'motor'], leads: ['free'], view: [-0.4, 0.35, 1], st: { go: 0, drain: 1, p: 0 } }]
   };
 
+  ETO.lend.compressor = { model: MODEL }; // the PLC simulator uses this compressor
   ETO.page({
     title: 'Starting Air Compressor 3D Model', icon: '🧊', accent: '#be123c',
     subtitle: 'Built after one real compressor, the Sauer WP 33 L with two stages and air cooling. Turn it, cut it open, disassemble it and run it. See how the air goes through it, and tap any part to see what fails and what to check.',
