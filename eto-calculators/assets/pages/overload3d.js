@@ -272,6 +272,7 @@
       { t: 'TEST and STOP', d: 'Move the <b>TEST</b> slide with a small screwdriver: the latch opens like in a real trip. The slide shows I = ready, O = tripped. The red button opens 95–96 only while you press it.', on: ['tb', 'st', 'nc', 'no', 'ro', 'cr'], leads: ['nc', 'no'], view: [-0.2, 0.34, 1], zoom: Z(-22, 22, 20, 60, 58, 86), st: seq([[1.4, RD], [0.8, st(RD, { q: 1 })], [2.4, CT], [0.8, RS], [1.4, RD], [1.6, st(RD, { o: 1 })], [1, RD]]) }]
   };
 
+  ETO.lend.overload = { model: MODEL }; // the motor starter simulator hangs this relay under its contactor
   ETO.page({
     title: 'Overload Relay 3D Model', icon: '🧊', accent: '#0f766e',
     subtitle: 'Thermal overload relay after one real type, the Siemens 3RU2126. Turn it, open it and disassemble it. See the bimetals, the heater windings, the slides, the latch and both contacts.',
