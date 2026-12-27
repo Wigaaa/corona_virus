@@ -8,7 +8,7 @@
     { f: 'power.html', n: 'Electrical Power', i: '⚡', c: '#2563eb', lvl: 1, d: '3-ph / 1-ph current, kW, kVA, kVAR, kW↔HP, DG / transformer / UPS loading, load & voltage balance' },
     { f: 'powerfactor.html', n: 'Power Factor', i: '📐', c: '#db2777', lvl: 1, d: 'Power triangle, PF correction capacitors, two-wattmeter method, combined PF' },
     { f: 'cable.html', n: 'Cables', i: '🔌', c: '#0891b2', lvl: 1, d: 'Ampacity, derating, voltage drop, sizing, starting drop, short-circuit withstand, cable length effect' },
-    { f: 'motor.html', n: 'Motors', i: '⚙️', c: '#16a34a', lvl: 1, d: 'FLC, starting current/kVA, slip, torque, overload settings, thermal capacity, starter comparison' },
+    { f: 'motor.html', n: 'Motors', i: '⚙️', c: '#16a34a', lvl: 1, d: 'FLC for three-phase & single-phase motors, starting current/kVA, slip, torque, overload settings, thermal capacity, starter comparison' },
     { f: 'generator.html', n: 'Generators', i: '🛢️', c: '#ea580c', lvl: 1, d: 'DG loading, load sharing, reverse power, droop, AVR, motor starting, short-circuit, synchronizing' },
     { f: 'transformer.html', n: 'Transformers', i: '🧲', c: '#7c3aed', lvl: 1, d: 'Currents, loading, taps, regulation, temperature rise, losses, efficiency, impedance, Isc' },
     { f: 'battery.html', n: 'Battery & UPS', i: '🔋', c: '#ca8a04', lvl: 1, d: 'Battery sizing, Peukert autonomy, charger, UPS runtime & loading, DC voltage drop, emergency-generator starting battery, battery-room H₂ ventilation, DC fault current' },
@@ -347,7 +347,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.06.01';
+  const VERSION = '2027.06.02';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 

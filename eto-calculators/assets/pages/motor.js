@@ -1,19 +1,33 @@
 (function () {
   const { R, lvl, S3, esc } = ETO;
   const PI = Math.PI;
+  const P1 = v => String(v.ph) === '1', P3 = v => !P1(v);
   ETO.page({
     title: 'Motor Calculations', icon: '⚙️', accent: '#16a34a',
     subtitle: 'Full-load and starting current, slip, torque, protection settings, thermal capacity and starter comparison.',
     refs: ['IEC 60034-1', 'IEC 60947-4-1', 'IEC 60092-301', 'IEC 60034-12'],
     calcs: [
       {
-        id: 'flc', icon: '🔢', title: 'Full-load current', desc: 'Expected FLC of a 3-phase induction motor.',
-        formula: 'FLC = P×1000 / (√3 × V × PF × η)',
+        id: 'flc', icon: '🔢', title: 'Full-load current', desc: 'Expected full-load current (FLC) of a three-phase or single-phase motor.',
+        formula: 'Three-phase: FLC = P×1000 / (√3 × V × PF × η)    Single-phase: FLC = P×1000 / (V × PF × η)',
         inputs: [
-          { k: 'p', l: 'Rated shaft power', u: 'kW', v: 90, min: 0.01 }, { k: 'v', l: 'Voltage', u: 'V', v: 440, min: 1 },
-          { k: 'pf', l: 'Power factor', v: 0.87, min: 0.1, max: 1, step: 0.01 }, { k: 'e', l: 'Efficiency', u: '%', v: 94, min: 1, max: 100 }
+          { k: 'ph', l: 'Motor', opts: [['3', 'Three-phase'], ['1', 'Single-phase']], v: '3' },
+          { k: 'p', l: 'Rated shaft power', u: 'kW', v: 90, min: 0.01, show: P3 }, { k: 'v', l: 'Voltage', u: 'V', v: 440, min: 1, show: P3 },
+          { k: 'pf', l: 'Power factor', v: 0.87, min: 0.1, max: 1, step: 0.01, show: P3 }, { k: 'e', l: 'Efficiency', u: '%', v: 94, min: 1, max: 100, show: P3 },
+          { k: 'p1', l: 'Rated shaft power', u: 'kW', v: 0.75, min: 0.001, show: P1 }, { k: 'v1', l: 'Voltage', u: 'V', v: 230, min: 1, show: P1 },
+          { k: 'pf1', l: 'Power factor', v: 0.93, min: 0.1, max: 1, step: 0.01, hint: 'Rating plate. Capacitor motors 0.84–0.99 (ABB)', show: P1 },
+          { k: 'e1', l: 'Efficiency', u: '%', v: 72, min: 1, max: 100, hint: 'Much lower than three-phase: 38–82 % (ABB, 0.065–2.2 kW)', show: P1 },
+          { k: 'r1', l: 'Start current ratio Ist/In', v: 4.1, min: 1, step: 0.1, hint: 'Data sheet. Capacitor motors 1.8–4.9 (ABB)', show: P1 }
         ],
         run: v => {
+          if (String(v.ph) === '1') {
+            const pin = v.p1 / (v.e1 / 100), i = pin * 1000 / (v.v1 * v.pf1);
+            return { results: [R('Full-load current', i, 'A', 1, null, true), R('Starting current', i * v.r1, 'A', 0), R('Input power', pin, 'kW', 2), R('Input kVA', pin / v.pf1, 'kVA', 2)],
+              notes: ['The start values are from a real motor: ABB 0.75 kW, 4-pole, 230 V 50 Hz, with start and run capacitor. The ABB table gives 4.9 A. Use the values of your own rating plate.',
+                'There is no √3 here. A three-phase motor with the same power, voltage, power factor and efficiency takes 1.73 times less current in each wire.',
+                'Set the overload relay to the current on the rating plate. A three-pole relay needs current in all three poles.',
+                'Source, types, capacitors and faults: ' + ETO.ui.pageLink('singlephase.html', 'Single-Phase Motors') + '.'] };
+          }
           const i = v.p * 1000 / (S3 * v.v * v.pf * v.e / 100);
           return { results: [R('Full-load current', i, 'A', 1, null, true), R('Input power', v.p / (v.e / 100), 'kW', 2), R('Input kVA', v.p / (v.e / 100) / v.pf, 'kVA', 2), R('Rule of thumb (440 V)', v.p * 1.65, 'A', 0)],
             notes: ['Compare with nameplate. A measured current >110% of nameplate indicates overload, low voltage or a fault.'] };

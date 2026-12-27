@@ -3,13 +3,15 @@ const root = require('path').join(__dirname, '..', 'assets') + '/';
 global.window = global; window.ETO_BUNDLE = true;
 (0, eval)(fs.readFileSync(root + 'common.js', 'utf8'));
 const cfgs = {}; ETO.page = c => (cfgs[c.file || c.title] = c);
-for (const f of fs.readdirSync(root + 'pages')) { window.ETO_FILE = f; (0, eval)(fs.readFileSync(root + 'pages/' + f, 'utf8')); }
+// simulator pages need their own cores and a browser: they have their own tests; any other page that does not load is a failure
+const SIMF = new Set(ETO.PAGES.filter(p => p.sim).map(p => p.f.replace('.html', '.js'))), noload = [];
+for (const f of fs.readdirSync(root + 'pages')) { window.ETO_FILE = f; try { (0, eval)(fs.readFileSync(root + 'pages/' + f, 'utf8')); } catch (e) { if (SIMF.has(f)) console.log('skip ' + f + ' (simulator)'); else noload.push(f + ': ' + e.message); } }
 const byTitle = {}; Object.values(cfgs).forEach(c => (byTitle[c.title] = c));
 const calc = (page, id) => byTitle[page].calcs.find(c => c.id === id);
 const def = c => { const v = {}; c.inputs.forEach(i => (v[i.k] = i.t === 'table' ? JSON.parse(JSON.stringify(i.v)) : i.v)); return v; };
 const optval = (c,k,x) => c.inputs.find(i=>i.k===k).opts.find(o=>String(o[0])===String(x))[0]; // engine behaviour: original option value
 const get = (r, label) => r.results.find(x => x.l === label).v;
-let fail = 0;
+let fail = noload.length; noload.forEach(x => console.log('FAIL page does not load: ' + x));
 const eq = (name, got, exp, tol = 1e-3) => { const ok = Math.abs(got - exp) <= tol * Math.max(1, Math.abs(exp)); if (!ok) fail++; console.log((ok ? 'PASS ' : 'FAIL ') + name + '  got=' + got + ' expected=' + exp); };
 
 const T = (page, id, over, label, exp, tol) => { const c = calc(page, id); const v = def(c); for (const k in over) v[k] = (c.inputs.find(i => i.k === k) || {}).opts ? optval(c, k, over[k]) : over[k]; eq(page.split(' ')[0] + '#' + id + ' ' + label, get(c.run(v), label), exp, tol || 1e-3); };
@@ -25,6 +27,9 @@ T('Electrical Power Calculations', 'i3', {}, 'Line current', 90.2335);
 T('Power Factor Calculations', 'pfc', {}, 'Capacitor bank', 221.293);
 T('Power Factor Calculations', 'ww', {}, 'Power factor', 0.85425);
 T('Motor Calculations', 'flc', { p: 90, pf: 0.87, e: 94 }, 'Full-load current', 144.405);
+T('Motor Calculations', 'flc', { ph: '1' }, 'Full-load current', 4.8699);            // 750 / (230 x 0.93 x 0.72); ABB table 4.9 A
+T('Motor Calculations', 'flc', { ph: '1', p1: 1.5, pf1: 0.99, e1: 79.5 }, 'Full-load current', 8.2864); // ABB table 8.3 A
+T('Motor Calculations', 'flc', { ph: '1', p1: 2.2, pf1: 0.99, e1: 78.5 }, 'Full-load current', 12.3081); // ABB table 12.2 A
 T('Motor Calculations', 'slip', { nr: 1770 }, 'Slip', 1.6667);
 T('Motor Calculations', 'torque', { p: 90, n: 1775 }, 'Rated torque', 484.225);
 T('Generator Calculations', 'mstart', {}, 'Voltage dip', 20.0927);
