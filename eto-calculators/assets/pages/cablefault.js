@@ -32,7 +32,7 @@
         ['Short circuit', 'Two cores touching – low resistance between cores', 'Insulation test between cores'],
         ['Earth fault / low insulation', 'A core touching earth, armour or screen – anything from near 0 Ω to several MΩ', 'Insulation test core to earth']]) +
       F1() +
-      `<p>See also: ${A('earthfault.html', 'Earth Fault Hunting')}, ${A('insulation.html', 'Earthing & Insulation')}, ${A('safety.html', 'Electrical Safety & Isolation')}.</p>` + NOTE
+      `<p>See also: ${A('earthfault.html', 'Earth Fault Hunting')}, ${A('efsim.html', 'Earth Fault Hunt Simulator')}, ${A('insulation.html', 'Earthing & Insulation')}, ${A('safety.html', 'Electrical Safety & Isolation')}.</p>` + NOTE
     ],
     ['tests', '🧪', 'Insulation & continuity tests first', () =>
       OL([

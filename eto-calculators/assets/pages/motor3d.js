@@ -233,6 +233,7 @@
       { t: 'The thermistors watch the winding', d: 'Dashed line: signal wires. If the winding gets too hot, the relay in the starter stops the motor. Let it cool and find the cause before you start again.', on: ['ptc', 'tbox'], leads: ['sense'], view: [0.85, 0.3, 1] }]
   };
 
+  (ETO.lend = ETO.lend || {}).motor = { model: MODEL }; // the earth fault simulator shows this motor
   ETO.page({
     title: 'Induction Motor 3D Model', icon: '🧊', accent: '#0369a1', 
     subtitle: 'Turn it, cut it open, disassemble it and run it. Tap any part to see what it does, what fails and what to check, and follow the power from the terminals to the shaft.',
