@@ -13,5 +13,8 @@ const KEYS = ['ups', 'avr', 'sp', 'loop', 'mm', 'ef', 'prot', 'pid', 'plc', 'sta
   else if (m[1] !== js) { bad++; console.log('WRONG lessons in assets/sources.js: run node tools/lessons.js'); }
   global.window = {}; eval(s); const L = window.ETO_LINK, ls = f => fs.existsSync(path.join(root, f + '.html'));
   for (const [k, v] of Object.entries(L)) { if (!ls(k)) { bad++; console.log('no page', k); } for (const x of v.split(' ')) { const [q, l] = x.split(':'); if (o[q] ? l && !o[q].l.some(z => z[0] === l) : !ls(x)) { bad++; console.log('bad address', k, x); } } }
+  // the 3D models a simulator borrows (scripts in its html) must be in SIMUSE of common.js, else its picture does not open on the built site
+  const use = JSON.parse(fs.readFileSync(path.join(root, 'assets/common.js'), 'utf8').match(/const SIMUSE = (\{.*?\});/)[1]);
+  for (const k of KEYS) { const h = fs.readFileSync(path.join(root, k + 'sim.html'), 'utf8'), js = fs.readFileSync(path.join(root, 'assets/pages', k + 'sim.js'), 'utf8'); for (const [, x] of h.matchAll(/pages\/([a-z0-9]+)3d\.js/g)) if (!(use[k] || []).includes(x) && !(js.includes('ETO.lazy(') && js.includes(`'${x}'`))) { bad++; console.log('SIMUSE:', k, 'needs', x); } }
   console.log(bad ? bad + ' wrong' : 'lessons and links right'); process.exit(bad ? 1 : 0);
 })();

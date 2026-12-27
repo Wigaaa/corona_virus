@@ -348,7 +348,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.06.03';
+  const VERSION = '2027.06.04';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -450,7 +450,7 @@
     document.head.appendChild(s);
   })).catch(e => { delete got[src]; throw e; }));
   // 3D models that a simulator borrows (read by build_single_file.py too)
-  const SIMUSE = { "sync": ["msb"], "start": ["overload"], "pid": ["pump"], "plc": ["compressor", "overload"], "ef": ["msb", "motor"], "prot": ["msb", "motor"], "mm": ["motor", "multimeter", "overload"], "avr": ["alternator", "avr", "multimeter"], "loop": ["transmitter"], "ups": ["ups", "multimeter"] };
+  const SIMUSE = { "sync": ["msb"], "start": ["overload"], "pid": ["pump"], "plc": ["compressor", "overload"], "ef": ["msb", "motor"], "prot": ["msb", "motor"], "mm": ["motor", "multimeter", "overload"], "avr": ["alternator", "avr", "multimeter"], "loop": ["transmitter"], "ups": ["ups", "multimeter"], "sp": ["multimeter"] };
   // every file a page needs; it is drawn only when all of them are here (its own file may be read ahead and arrive first)
   const needs = f => ['assets/sources.js', 'assets/pages/' + f.replace(/html$/, 'js')].concat(/(3d|sim)\.html$/.test(f) ? 'assets/sim.css' : [], /3d\.html$/.test(f) ? 'assets/v3d.js' : [], f === 'glossary.html' ? 'assets/glossary.js' : [], f === 'troubleshoot.html' ? 'assets/faults.js' : [], SIMUSE[f.slice(0, -8)] && /sim\.html$/.test(f) ? ['assets/v3d.js'].concat(SIMUSE[f.slice(0, -8)].map(x => 'assets/pages/' + x + '3d.js')) : []);
   const href = f => (BUNDLE ? (f === 'index.html' ? '#' : '#' + f) : f);
