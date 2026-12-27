@@ -57,7 +57,7 @@ idx_script = idx_script.replace('href="${p.f}"', 'href="#${p.f}"')
 pages = [m for m in re.findall(r"\{ f: '([a-z0-9]+\.html)'", rd('assets/common.js'))]
 pages += ['tips.html', 'stats.html']  # extra pages, not listed on the home grid
 SITE_PAGES = {f: rd('assets/pages/%s.js' % f[:-5]) for f in pages}
-SITE_PAGES['syncsim.html'] = rd('assets/simsound.js') + '\n' + rd('assets/simroom.js') + '\n' + SITE_PAGES['syncsim.html']
+SITE_PAGES['syncsim.html'] = rd('assets/simsound.js') + '\n' + rd('assets/simroom.js') + '\n' + rd('assets/simeasy.js') + '\n' + rd('assets/synceasy.js') + '\n' + SITE_PAGES['syncsim.html']
 SITE_PAGES['startsim.html'] = rd('assets/simsound.js') + '\n' + rd('assets/simroom.js') + '\n' + rd('assets/startcore.js') + '\n' + rd('assets/startboard.js') + '\n' + rd('assets/startplan.js') + '\n' + rd('assets/simeasy.js') + '\n' + rd('assets/starteasy.js') + '\n' + SITE_PAGES['startsim.html']  # the simulator carries its calculation and its cabinet
 EASY = ('plc', 'pid', 'prot', 'ef', 'mm', 'loop', 'avr', 'ups')  # simulators with the simple screen (levels Easy, Normal, Expert)
 for q in ('pid', 'plc', 'ef', 'prot', 'mm', 'loop', 'avr', 'ups'): SITE_PAGES[q + 'sim.html'] = '\n'.join(rd('assets/%s.js' % f) for f in ('simsound', 'simroom') + (('simeasy',) if q in EASY else ()) + ('simshell',) + (('startboard',) if q == 'mm' else ()) + (q + 'core', q + 'rig') + ((q + 'easy',) if q in EASY else ()) + ('pages/%ssim' % q,))
