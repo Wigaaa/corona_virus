@@ -3,10 +3,11 @@ const { chromium } = require('playwright');
 const T = {
   sync: [['q.begin("learn")', 'e1'], ['q.M.open(1)', 'horn']], start: [['q.begin("learn","l3");q.down("start")', 'h0'], ['q.up("start")', '']], pid: [['q.begin("free","")', 'e'], ['q.M.out=92', '']], plc: [['q.begin("learn","unl")', ''], ['q.M.sel="M"', 'c']], ef: [['q.begin("free","st")', 'horn'], ['q.act("i440")', 'h']],
   prot: [['q.begin("free","free")', 'm'], ['document.querySelector(".pr-ev").value="B";q.act("go");q.act("go")', 'horn']],
-  mm: [['q.begin("free","")', ''], ['', '']], loop: [['q.begin("free","")', ''], ['', '']]
+  mm: [['q.begin("free","free")', 'h'], ['q.act("tt");q.act("kn:4");q.act("cont")', 'b']],
+  loop: [['q.begin("free","")', ''], ['', '']]
 };
 (async () => {
-  const L = process.argv[2] ? process.argv[2].split(',') : ['sync', 'start', 'pid', 'plc', 'ef', 'prot'], b = await chromium.launch({ args: ['--autoplay-policy=user-gesture-required', '--disable-gpu', '--disable-webgl', '--disable-software-rasterizer'] }); let bad = 0;
+  const L = process.argv[2] ? process.argv[2].split(',') : ['sync', 'start', 'pid', 'plc', 'ef', 'prot', 'mm'], b = await chromium.launch({ args: ['--autoplay-policy=user-gesture-required', '--disable-gpu', '--disable-webgl', '--disable-software-rasterizer'] }); let bad = 0;
   await Promise.all(L.map(async k => {
     const p = await b.newPage({ viewport: { width: 1200, height: 850 } }), er = []; p.on('pageerror', e => er.push(e.message)); await p.goto(`file://${process.cwd()}/${k}sim.html`); await p.waitForSelector('.sy-md'); await p.click('.sy-go .sy-md [data-m=learn]'); await p.waitForTimeout(400);
     const lis = () => p.evaluate(() => new Promise(r => { const s = document.querySelector('.sy').sim, n = s.sn || s.S.sn, a = n.cx.createAnalyser(); a.fftSize = 2048; n.out.connect(a); const d = new Float32Array(2048); let e = 0, pk = 0, c = 0; const t = setInterval(() => { a.getFloatTimeDomainData(d); for (const x of d) { e += x * x; pk = Math.max(pk, Math.abs(x)); } if (++c > 24) { clearInterval(t); n.out.disconnect(a); r([Math.sqrt(e / c / 2048), pk, Object.keys(n.level).filter(k => n.level[k].g.gain.value > 0.003).join(' ')]); } }, 60); }));

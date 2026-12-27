@@ -38,7 +38,7 @@
       'Correct the reading to 40 °C. Measured at 20 °C: multiply by 0.25. At 30 °C: multiply by 0.5.',
       'Write the values down and compare them with the last test.']) +
     TB(['Corrected to 40 °C', 'Condition (up to 1.1 kV)'], [['Up to 5 MΩ', '<b>Dangerous:</b> do not run the motor'], ['5 to 100 MΩ', 'Regular'], ['100 to 500 MΩ', 'Good'], ['More than 500 MΩ', 'Excellent']]) +
-    `<p>Too low? Damp is a usual reason. Take the motor fully apart and dry the stator in an oven at not more than 120 °C for 2 hours, longer for a large motor. Let it cool, then test again (${WG}). More on the test: ${A('irtesting.html', 'Insulation Resistance Testing')}.</p>` +
+    `<p>Too low? Damp is a usual reason. Take the motor fully apart and dry the stator in an oven at not more than 120 °C for 2 hours, longer for a large motor. Let it cool, then test again (${WG}). More on the test: ${A('irtesting.html', 'Insulation Resistance Testing')}. Practise it: ${A('mmsim.html', 'Multimeter & Insulation Tester Simulator')}.</p>` +
     H('Protection settings and torque') + `<p>Highest settings in the ${WG} manual:</p>` +
     TB(['Place', 'Alarm', 'Trip'], [['Winding, class F', '130 °C', '155 °C'], ['Winding, class H', '155 °C', '180 °C'], ['Bearing', '110 °C', '120 °C']]) +
     `<p>Tightening torque of the terminal board nuts in the same manual, as an example. Another maker can give other values.</p>` +

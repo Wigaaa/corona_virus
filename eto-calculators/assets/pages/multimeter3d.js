@@ -344,7 +344,7 @@
     ${L(['After every current measurement the red lead goes <b>back to V</b>. At once, before you do anything else.', 'Look at the <b>sockets</b> first, then at the knob, then at the circuit.', 'For big currents take a clamp meter. Then you never need the A socket.', 'At a switchboard: use a two-pole voltage tester, or leads with fuses in the tips.', 'Check the category on the front: CAT III 1000 V or better for switchboards.', 'Broken lead, cracked case, missing door: out of use.', 'Write “fuses checked” with the date on the holster.'])}
     <p>Common practice on board, not from the maker. Wrong socket is one of the causes in the ${X(IA, 'list of meter accidents')} of the inspectors’ magazine.</p>
     ${H('Go on')}
-    <p>${A('metertricks.html', 'Multimeter &amp; Clamp-Meter Tricks')} · ${A('instruments.html', 'Test Instruments &amp; How to Use Them')} · ${A('msb3d.html', 'Main Switchboard 3D Model')}</p>`]);
+    <p>${A('mmsim.html', 'Multimeter &amp; Insulation Tester Simulator')} · ${A('metertricks.html', 'Multimeter &amp; Clamp-Meter Tricks')} · ${A('instruments.html', 'Test Instruments &amp; How to Use Them')} · ${A('msb3d.html', 'Main Switchboard 3D Model')}</p>`]);
   S.push(['sources', '📚', 'Sources', () => sourceList(SRC) + NOTE]);
 
   // ---------- states ----------
@@ -377,6 +377,7 @@
       { t: 'The small fuse', d: 'Red in <b>mA µA</b>: the same story with the <b>440 mA fuse</b>. The <b>clamp diodes</b> hold the voltage at about 2 V until it opens. That saves the switch and the small shunts.', on: ['jk', 'f1', 'cd'], plain: ['pc', 'cb', 'f2', 'sn', 'pr'], leads: ['mi'], view: [0.08, 0.12, 1], zoom: Z(-28, 36, -68, -16), st: () => st({ kn: 94.5, cf: 4, ld: 3 }) },
       { t: 'Test the fuses', d: 'No need to open it. Knob on <b>Ω</b>, red in <b>V</b>, touch the inside of the <b>A</b> socket: 0.0 to 0.5 Ω is good. In the <b>mA</b> socket: about 1 kΩ is good. <b>OL</b> = blown.', on: ['lc', 'lr', 'jk', 'kn'], plain: ['ct', 'ho', 'kp', 'cb'], leads: [], whole: true, view: [0.12, 0.12, 1], zoom: Z(-60, 60, -106, 100, -10, 60), st: seq([[3.2, st({ kn: 0, cf: 5, ld: 5 })], [3.2, st({ kn: 0, cf: 6, ld: 6 })]], 0) }]
   };
+  (ETO.lend = ETO.lend || {}).multimeter = { model: MODEL }; // the multimeter simulator uses this meter
 
   ETO.page({
     title: 'Multimeter 3D Model', icon: '🧊', accent: '#4338ca',

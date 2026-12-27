@@ -104,6 +104,7 @@
         'Insulation resistance falls strongly as winding temperature rises. IEEE 43-2013 refers the 1-minute value to a <b>common base temperature of 40 °C</b> before comparing it with the minimum value or with previous tests.',
         'IEEE 43 prefers correction based on the insulation’s own measured temperature behaviour; the rule that IR roughly halves for every 10 °C rise is a widely used approximation – <i>common practice – confirm with maker</i>.',
         'PI is a ratio of two readings at the same temperature and is less sensitive to temperature – but avoid testing while the winding is cooling or heating quickly.']) +
+      `<p>🧪 Practise the test in 3D: ${A('mmsim.html', 'Multimeter &amp; Insulation Tester Simulator')}.</p>` +
       `<p>Correction to 40 °C and PI calculation: ${A('insulation.html', 'Earthing &amp; Insulation')}.</p>` + NOTE
     ],
     ['pidar', '⏳', 'IR against time, PI & DAR', () =>
