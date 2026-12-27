@@ -3,7 +3,7 @@ const { chromium } = require('playwright'), path = require('path');
 (async () => {
   const b = await chromium.launch({ args: ['--disable-gpu', '--disable-3d-apis'] }); let bad = 0, todo = null;
   const work = async () => {
-    const p = await (await b.newContext({ viewport: { width: 1200, height: 900 } })).newPage(); p.on('pageerror', e => { bad++; console.log('PAGEERR', e.message, (e.stack || '').split('\n').slice(1, 3).join(' ')); });
+    const p = await (await b.newContext({ viewport: { width: 1200, height: 900 } })).newPage(); await p.addInitScript(() => localStorage.setItem('eto:simlv', 'expert')); p.on('pageerror', e => { bad++; console.log('PAGEERR', e.message, (e.stack || '').split('\n').slice(1, 3).join(' ')); });
     await p.goto('file://' + path.resolve(__dirname, '../startsim.html')); await p.waitForSelector('.sy-md'); const all = await p.evaluate(() => Object.keys(ETO.StartCore.FAULTS)); if (!todo) todo = all.filter(k => !process.env.F || process.env.F.split(',').includes(k)).reverse();
     for (let k; (k = todo.pop());) {
       const r = await p.evaluate(async k => {
