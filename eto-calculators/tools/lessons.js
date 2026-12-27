@@ -1,8 +1,8 @@
-// The lessons of the 11 simulators, read from the simulators themselves, for the page “My training” and the “Practise it” links.
+// The lessons of the simulators, read from the simulators themselves, for the page “My training” and the “Practise it” links.
 // node tools/lessons.js        writes the line /*learn*/…/*end*/ in assets/sources.js
 // node tools/lessons.js check  only compares it, and checks every address in ETO_LINK (page, simulator, lesson)
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), root = path.join(__dirname, '..'), file = path.join(root, 'assets/sources.js');
-const KEYS = ['ups', 'avr', 'loop', 'mm', 'ef', 'prot', 'pid', 'plc', 'start', 'sync', 'pms'];
+const KEYS = ['ups', 'avr', 'sp', 'loop', 'mm', 'ef', 'prot', 'pid', 'plc', 'start', 'sync', 'pms'];
 (async () => {
   const b = await chromium.launch({ args: ['--disable-gpu', '--disable-3d-apis'] }), o = {}; let bad = 0;
   await Promise.all([0, 1, 2].map(async w => { for (const k of KEYS.filter((x, i) => i % 3 === w)) {

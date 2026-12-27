@@ -6,10 +6,11 @@ const T = {
   mm: [['q.begin("free","free")', 'h'], ['q.act("tt");q.act("kn:4");q.act("cont")', 'b']],
   loop: [['q.begin("learn","loop")', 'e'], ['q.act("on");q.act("mode");q.act("k1")', 'h']],
   avr: [['q.begin("free","free")', ''], ['q.act("start")', 'h']],
-  ups: [['q.begin("free","free")', 'm'], ['q.act("lf");q.act("le")', 'b']]
+  ups: [['q.begin("free","free")', 'm'], ['q.act("lf");q.act("le")', 'b']],
+  sp: [['q.begin("free","free")', ''], ['q.act("brk")', 'm']]
 };
 (async () => {
-  const L = process.argv[2] ? process.argv[2].split(',') : ['sync', 'start', 'pid', 'plc', 'ef', 'prot', 'mm', 'loop', 'avr', 'ups'], b = await chromium.launch({ args: ['--autoplay-policy=user-gesture-required', '--disable-gpu', '--disable-webgl', '--disable-software-rasterizer'] }); let bad = 0;
+  const L = process.argv[2] ? process.argv[2].split(',') : ['sync', 'start', 'pid', 'plc', 'ef', 'prot', 'mm', 'loop', 'avr', 'ups', 'sp'], b = await chromium.launch({ args: ['--autoplay-policy=user-gesture-required', '--disable-gpu', '--disable-webgl', '--disable-software-rasterizer'] }); let bad = 0;
   await Promise.all(L.map(async k => {
     const p = await b.newPage({ viewport: { width: 1200, height: 850 } }), er = []; p.on('pageerror', e => er.push(e.message)); await p.goto(`file://${process.cwd()}/${k}sim.html`); await p.waitForSelector('.sy-md'); await p.click('.sy-go .sy-md [data-m=learn]'); await p.waitForTimeout(400);
     const lis = () => p.evaluate(() => new Promise(r => { const s = document.querySelector('.sy').sim, n = s.sn || s.S.sn, a = n.cx.createAnalyser(); a.fftSize = 2048; n.out.connect(a); const d = new Float32Array(2048); let e = 0, pk = 0, c = 0; const t = setInterval(() => { a.getFloatTimeDomainData(d); for (const x of d) { e += x * x; pk = Math.max(pk, Math.abs(x)); } if (++c > 24) { clearInterval(t); n.out.disconnect(a); r([Math.sqrt(e / c / 2048), pk, Object.keys(n.level).filter(k => n.level[k].g.gain.value > 0.003).join(' ')]); } }, 60); }));

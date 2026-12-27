@@ -321,7 +321,7 @@
         ['Drill or vacuum cleaner sparks and smells', 'Brushes worn, commutator dirty or damaged', 'Brush length, commutator, winding'],
         ['Earth fault alarm when the motor starts', 'Damp or damaged winding, burst capacitor, cable', 'Insulation test of motor and cable, capacitor can']]) +
       `<p>Current checks for start switch and run capacitor: ${X('fra', 'Franklin Electric')}, p. 31.</p>` +
-      H('Hums and does not turn: five minutes') + OL([
+      `<p>Practise these faults on a motor in 3D: ${A('spsim.html', 'Single-Phase Motor Simulator')}.</p>` + H('Hums and does not turn: five minutes') + OL([
         'Switch off at once. A humming motor takes its full start current and burns.', 'Isolate, lock, prove dead on both wires. Discharge the capacitors.', 'Turn the shaft by hand. If it is stiff, the fault is mechanical.', 'Look at the capacitor. If it has a bulge or tar, change it, and <b>find out why</b>.', 'Measure the µF, compare with the label.', 'Measure through the start switch or relay contact: closed at standstill.', 'Measure main and start winding. Open start winding: new motor or rewind.', 'Close up, start once, clamp the current. Write down the value.']) +
       H('Repair or replace?') + L(['Capacitor, switch, relay, brushes and bearings are worth a repair.', 'A burnt start winding in a small motor usually is not. Buy a new one with the same power, speed, voltage, hertz, mounting and direction.', 'Keep on board: run and start capacitors for the important motors, one PTC or relay for each type of refrigerator.']) + NOTE
     ],

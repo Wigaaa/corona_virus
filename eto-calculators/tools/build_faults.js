@@ -20,10 +20,16 @@ starters|Overload trips while running|start:trip
 starters|Star-delta: large current|start:star
 starters|Star-delta: motor runs in star|start:delta
 starters|Low insulation resistance on a motor|mm:ins
-singlephase|Motor hums but does not turn, shaft is free|mm:wind
+singlephase|Motor hums but does not turn, shaft is free|sp:scap
 singlephase|Motor is silent, no hum|mm:wind
-singlephase|Starts only when turned by hand|mm:wind
-singlephase|Earth fault alarm when the motor starts|mm:ins
+singlephase|Starts only when turned by hand|sp:open
+singlephase|Earth fault alarm when the motor starts|sp:earth
+singlephase|Motor hums, shaft is hard to turn|sp:jam
+singlephase|Starts, then trips after some seconds|sp:stuck
+singlephase|Starts slowly and only without load|sp:volt
+singlephase|Runs, but hot and weak|sp:rcap
+singlephase|Does not start again after a short stop|sp:quick
+singlephase|Turns the wrong way after repair|sp:rev
 troubleshoot|Motor will not start|start:volt
 troubleshoot|Motor hums but does not turn|start:phase
 troubleshoot|Overload relay trips repeatedly|start:trip

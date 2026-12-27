@@ -28,6 +28,7 @@
     { f: 'mmsim.html', n: 'Multimeter & Insulation Tester Simulator', i: '🧪', c: '#b45309', lvl: 3, d: 'Measure with a real multimeter and a real insulation tester (megger) in 3D: ranges, sockets, prove dead, voltage across a contact, coil, diode, capacitor, Pt100, current, motor windings, insulation 500 V, PI, ghost voltage, wrong socket; learn, practice and test with score' },
     { f: 'avrsim.html', n: 'AVR & Excitation Faults Simulator', i: '⚡', c: '#b45309', lvl: 3, d: '150 kVA alternator in 3D with open terminal box, AVR, multimeter and test battery: no voltage, residual magnetism and field flashing, fuse, lost sensing wire, hunting and stability, P2 and P3, Hz jumper, separate excitation test, rotating diodes, droop; learn, practice and test with score' },
     { f: 'upssim.html', n: 'UPS & Battery Simulator', i: '🔋', c: '#4338ca', lvl: 3, d: '8 kVA online UPS in 3D with battery module, manual bypass box and distribution board: blackout, run time and load, overload, bypass, battery test, maintenance bypass, no battery, weak block under load, battery change, overtemperature, RPO; learn, practice and test with score' },
+    { f: 'spsim.html', n: 'Single-Phase Motor Simulator', i: '⚡', c: '#0e7490', lvl: 3, d: '230 V motor with start and run capacitor in 3D, driving a fan or a small compressor: start current, start relay, capacitor test, change of direction, humming motor, broken winding, low voltage, blocked shaft, earth fault; learn, practice and test with score' },
     { f: 'loopsim.html', n: '4–20 mA Loop Simulator', i: '🎚️', c: '#0f766e', lvl: 4, d: 'Oil pressure loop in 3D with loop calibrator and hand pump: measure mA in series and at the test socket, loop power 24 V, source, simulate, SpanCheck, 5-point calibration, zero and span, broken wire, water in the box, too much resistance, wrong range in the PLC; learn, practice and test with score' },
     { f: 'dpcontrol.html', n: 'DP Control System, Networks & UPS (Guide)', i: '🧠', c: '#4f46e5', lvl: 3, d: 'DP computers, operator stations, change-over, I/O & thruster signals, dual network, network storm, UPS & 24 V, joystick, back-up station, software & back-ups, replacing a unit, fault finding, real events' },
     { f: 'dpdrills.html', n: 'DP Emergencies & Drills (Guide)', i: '🚨', c: '#dc2626', lvl: 3, d: 'First minutes, drift-off & drive-off, blackout recovery, thruster, UPS, network & reference failures, fire & back-up station, drill cards, evidence & report, real events' },
@@ -302,13 +303,13 @@
   // page type: knowledge guides vs calculators (badge + home filter)
   const GUIDES = ['singlephase', 'slipringguide', 'dprefs', 'dpdrills', 'dpcontrol', 'dpfmea', 'dppower', 'dpsensors', 'dieselelectric', 'ervent', 'cpp', 'masterclock', 'faultrca', 'metrouble', 'meemis', 'medf', 'mestart', 'meelec', 'meomd', 'mesensors', 'mesafety', 'meremote', 'dieselbasics', 'waps', 'dcbasics', 'acbasics', 'threephase', 'pfbasics', 'magbasics', 'elecbasics', 'boiler', 'earthbasics', 'protbasics', 'pmsguide', 'cablefault', 'emergency', 'condition', 'earthfault', 'iasplc', 'energyeff', 'shaftgen', 'cathodic', 'upsguide', 'liion', 'trafoguide', 'motorguide', 'hvsystems', 'protrelays', 'starters', 'irtesting', 'ctrlcomp', 'proxsensors', 'levelflow', 'tankgauge', 'pidcontrol', 'ctrlvalves', 'ums', 'solasel', 'psc', 'ismcode', 'stcw', 'hybrid', 'solarpv', 'eship', 'fuelcell', 'steering', 'deckmach', 'wtdoors', 'cyber', 'gmdss', 'ssas', 'shipnet', 'mass', 'gyro', 'magcompass', 'gnss', 'speedlog', 'anemometer', 'echosounder', 'radar', 'ecdis', 'ais', 'autopilot', 'bnwas', 'bam', 'vdr', 'navlights', 'bridgewin', 'whistle', 'lightning', 'navtex', 'vhfmfhf', 'epirbsart', 'lightingguide', 'cableguide', 'harmguide', 'rawwater', 'jetting', 'drilling', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'owsguide', 'bwms', 'dpsystem', 'thrusterguide', 'thrustertunnel', 'thrusterazimuth', 'thrusterpod', 'thrustervsp', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'firedet', 'watermist', 'co2fixed', 'firepumps', 'firedoors', 'gapa', 'lsadavit', 'pumps', 'craneguide', 'helideck', 'offmark', 'chiller', 'provref', 'reefer', 'shiplift', 'galley', 'laundry', 'telephones', 'entertainment', 'hotwater', 'cabinelec', 'hospcall', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'gasentry', 'instruments', 'metertricks', 'workshop', 'handover', 'drawings', 'survey', 'interview', 'glossary'];
   // page type: guide, model (3D model pages, named …3d.html) or calc
-  PAGES.forEach(p => { if (/^(sync|start|pid|plc|ef|prot|mm|loop|avr|ups)sim/.test(p.f)) p.sim = 1; p.t = GUIDES.includes(p.f.slice(0, -5)) ? 'guide' : /3d\.html$/.test(p.f) ? 'model' : 'calc'; });
+  PAGES.forEach(p => { if (/^(sync|start|pid|plc|ef|prot|mm|loop|avr|ups|sp)sim/.test(p.f)) p.sim = 1; p.t = GUIDES.includes(p.f.slice(0, -5)) ? 'guide' : /3d\.html$/.test(p.f) ? 'model' : 'calc'; });
 
   // home layout: 'A' = three sections (Guides | Calculators | 3D Models) with groups (chosen); 'B' = 8 levels
   const LAYOUT = 'A';
   const GROUPS = [
     ['calc', 'A', 'Power & Distribution', 'Power, PF, cables, generators, transformers, batteries & UPS', '#2563eb', 'power powerfactor cable generator transformer battery'],
-    ['calc', 'B', 'Machines & Drives', 'Motors, motor starter simulator, VFDs, thrusters, jacking, cranes', '#16a34a', 'motor startsim vfd thruster jacking crane'],
+    ['calc', 'B', 'Machines & Drives', 'Motors, motor starter simulator, single-phase motor simulator, VFDs, thrusters, jacking, cranes', '#16a34a', 'motor startsim spsim vfd thruster jacking crane'],
     ['calc', 'C', 'Protection & Power Quality', 'Short-circuit & protection, protection settings simulator, earthing & insulation, earth fault hunt simulator, harmonics, lighting', '#dc2626', 'protection protsim insulation efsim harmonics lighting'],
     ['calc', 'D', 'Power Plant & DP', 'Load balance, PMS, shore power, blackout & DP simulator, synchronising simulator, AVR faults simulator, UPS simulator', '#be123c', 'plant pmssim syncsim avrsim upssim'],
     ['calc', 'E', 'Instrumentation & Networks', 'Signals & loops, sensors, process, calibration, network calculators, 4–20 mA loop, PID tuning and PLC simulators', '#0d9488', 'signals loopsim tempsensors process pidsim plcsim calibration network'],
@@ -347,7 +348,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.06.02';
+  const VERSION = '2027.06.03';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -561,7 +562,7 @@
     const t0 = Date.now(), file = location.href, go = () => { if (location.href !== file || Date.now() - t0 > 60000) return; const e = [...document.querySelectorAll('#panel *')].find(x => x.sim); if (!e || document.querySelector('dialog.smn[open]')) { setTimeout(go, 120); return; } if (e.sim.lesson) e.sim.lesson(k, true); else e.sim.begin('learn', k); }; setTimeout(go, 0);
   }
   // the next lesson for “My training”: a simulator that is begun and nearest to its end, else the first one not begun; order from basic to difficult
-  const SIMORDER = ['mm', 'start', 'loop', 'ups', 'avr', 'sync', 'prot', 'ef', 'pid', 'plc', 'pms'];
+  const SIMORDER = ['mm', 'start', 'sp', 'loop', 'ups', 'avr', 'sync', 'prot', 'ef', 'pid', 'plc', 'pms'];
   function nextLesson() {
     const S = SIMORDER.map(k => { const L = ((window.ETO_LEARN || {})[k] || { l: [] }).l, d = doneL(k), open = L.filter(x => !d.includes(x[0])); return { k, n: L.length, d: L.length - open.length, l: open[0] && open[0][0], t: open[0] && open[0][1], i: open[0] && L.indexOf(open[0]) + 1 }; }).filter(s => s.l);
     return S.filter(s => s.d).sort((a, b) => a.n - a.d - (b.n - b.d))[0] || S[0] || null;
@@ -1303,6 +1304,7 @@ ${practice(cfg.file)}
     ['4–20 mA Loop Simulator', 'Is it the engine or the loop? Measure, simulate and calibrate a real pressure loop with calibrator and hand pump in 3D. 14 lessons, 19 problems.', 'loopsim.html', 'loop'],
     ['AVR & Excitation Faults Simulator', 'No voltage, too much, or swinging? Measure at the AVR, help with a battery and find the bad diode on a real alternator in 3D. 12 lessons, 17 problems.', 'avrsim.html', 'avr'],
     ['UPS & Battery Simulator', 'Blackout! Does the UPS hold? Run the battery test, take the UPS out without a dark bridge, and find the weak one of 20 blocks. 13 lessons, 14 problems.', 'upssim.html', 'ups'],
+    ['Single-Phase Motor Simulator', 'It hums, but it does not turn. Start it, open it safely, measure capacitors and windings, and find out why. 14 lessons, 12 problems.', 'spsim.html', 'sp'],
     ['DP Training & Simulator', 'Dynamic positioning step by step, with a simulator to hold the vessel on position.', 'https://dp.academy4eto.workers.dev/', 'dp'],
     ['PMS / DP / Blackout Simulator', 'Trip a generator, lose a DP bus or black out the ship, and watch what happens on a live diagram.', 'pmssim.html', 'pms'],
     ['Jacking Training & Simulator', 'Jack-up jacking system: drives, brakes and operations, with a simulator.', 'https://jacking-sim.academy4eto.workers.dev/', 'jackup'],
