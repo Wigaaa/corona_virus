@@ -17,7 +17,7 @@
   add('B0', 'main', 440, 'STEERING GEAR 2', 'pump motor of steering gear 2', 'motor', 0.05, 0.02, { ess: 'sg' });
   add('B1', 'main', 440, '220 V TRANSFORMER', 'transformer 440/230 V', 'board', 0.02, 0.02, { ess: 'no', lv: 1 });
   add('B2', 'main', 440, 'CRANE 2', 'terminal box of crane 2', 'box', 0.12, 0.05);
-  add('B3', 'main', 440, 'WINDLASS', 'terminal box of the windlass', 'box', 0.1, 0.03);
+  add('B3', 'main', 440, 'WINDLASS', 'pump motor of the windlass', 'motor', 0.1, 0.03);
   add('B4', 'main', 440, 'AIR CONDITIONING', 'air conditioning compressor with its crankcase heater', 'heater', 0.06, 1.8);
   add('B5', 'main', 440, 'GALLEY', 'galley distribution board', 'board', 0.05, 0.01, { db: 1 });
   add('B6', 'main', 440, 'LAUNDRY', 'laundry distribution board', 'board', 0.04, 0.01, { db: 1 });

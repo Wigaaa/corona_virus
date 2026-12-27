@@ -243,7 +243,7 @@
       K.lead('air', [[-1.57, y, z * 0.86], [-1.6, y * 1.15, z * 1.3], [-1.65, y * 1.4, z * 1.8], [-1.72, y * 1.7, z * 2.35]], 0x38bdf8, { r: 0.022 }); }));
   }
 
-  const MODEL = {
+  const MODEL = (ETO.lend.alternator = { model: null }).model = {
     id: 'alternator', title: 'Brushless alternator', sub: 'Typical alternator, sizes near a Stamford HC4. Your alternator’s manual governs.', alt: '3D model of a brushless alternator, cut open: shaft with fan, main rotor, exciter rotor and rotating diodes inside the stator, terminal box on top',
     mm: 192, about: true, scale: 'Real size with a shaft height of 315 mm, as a Stamford HC4', poster: (window.ETO_P3D || {}).alternator, parts: PARTS, soloCut: ['tbox'], build,
     views: { quick: [['3D', [0.55, 0.36, 1]], ['Front', [0, 0.1, 1]], ['Back', [0, 0.1, -1]], ['Drive end', [-1, 0.1, 0.02]], ['Non-drive end', [1, 0.1, 0.02]], ['Top', [0, 1, 0.02]]], home: [0.55, 0.36, 1], ex: [0.18, 0.3, 1], part: [0.75, 0.34, 1], parts: { rect: [1, 0.25, 0.75], pmg: [0.9, 0.34, 1], fan: [-0.8, 0.3, 1], avr: [0.35, 0.25, 1], heater: [0.9, 0.5, 0.8], shaft: [0.35, 0.3, 1], bearings: [0.95, 0.3, 1], tbox: [0.35, 0.4, 1] } },

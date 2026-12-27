@@ -36,7 +36,7 @@
     const lit = (k, c) => Object.assign(K.label('plcl' + k, 0.02, 0.02, (g, w, h) => { g.fillStyle = c; g.fillRect(0, 0, w, h); }), { px: 700 }), LIT = { g: lit('g', '#35e06a'), r: lit('r', '#ff3b2f'), y: lit('y', '#ffc21a') }, DIM = { g: L('plastic', 0x1b4a2b), r: L('plastic', 0x55201d), y: L('plastic', 0x6b521a) };
 
     // ===== room =====
-    { const g = grp('room'); off(0, 0, 0); g.add(bx(-1700, 1560, -14, 0, -640, 2000, 2), FLO); g.add(bx(-1700, 1560, 0, 4000, -640, -632, 2), WALL); [-1440, -640, 420, 1480].forEach(x => { g.add(bx(x - 30, x + 30, 0, 4000, -632, -628, 1), WALL); });
+    { const g = grp('room'); off(0, 0, 0); ETO.simRoom(K, U, { x0: -3400, x1: 3400, z0: -632, z1: 7000, y1: 3150, floor: 'plate', stiff: [-2700, -2070, -1440, 1700, 2400, 3050], tray: [[2850, -430, -3400, 3400, 10]], pipe: [[2660, -520, -3400, 3400, 57, 'fw'], [2660, -330, -3400, 3400, 38, 'air']], lamp: [[-900, 500], [1000, 500]], ext: [1990, 700] });
       g.add(bx(OX - 200, OX + 660, 0, 100, -250, 250, 5), FND); [-150, 150].forEach(z => g.add(bx(OX - 150, OX + 600, 100, 120, z - 45, z + 45, 2), FND)); // foundation of the compressor
       // cable tray along the wall and up to the cabinet
       const y = 930; [y - 45, y + 45].forEach(v => g.add(bx(-760, CX - 60, v - 2, v + 14, -590, -586, 0.4), RAIL)); for (let x = -720; x < CX - 80; x += 150) { g.add(bx(x - 8, x + 8, y - 45, y + 45, -592, -589, 0.4), RAIL); g.add(bx(x - 5, x + 5, y - 6, y + 6, -632, -590, 0.4), RAIL); }

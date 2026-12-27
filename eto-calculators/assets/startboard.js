@@ -67,8 +67,7 @@
       const PX1 = W2 - 23, DX = W2 - 24.5; // half width of the plate, inner edge of the side ducts
 
       // ===== bulkhead, brackets, cable tray =====
-      { const g = grp('wall'); g.add(bx(-W2 - 95, W2 + 95, -440, 300, -58, -53, 0.6), WALL); [-W2 - 60, W2 + 60].forEach(x => { g.add(bx(x - 1.2, x + 1.2, -440, 300, -53, -50, 0.8), WALL); });
-        [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(([a, b]) => { const x = a * (W2 - 22), y = b * 262; g.add(bx(x - 15, x + 15, Math.min(y - b * 40, y + b * 14), Math.max(y - b * 40, y + b * 14), -18, -15, 0.5, 5), STL); g.add(rod('z', 9, x, y, -53, 35, 16), STL); g.add(rod('z', 8, x, y, -15, 5, 6), STL); g.add(rod('z', 4, x, y, -10, 5, 12), STL); });
+      { const g = grp('wall'); [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(([a, b]) => { const x = a * (W2 - 22), y = b * 262; g.add(bx(x - 15, x + 15, Math.min(y - b * 40, y + b * 14), Math.max(y - b * 40, y + b * 14), -18, -15, 0.5, 5), STL); g.add(rod('z', 9, x, y, -53, 35, 16), STL); g.add(rod('z', 8, x, y, -15, 5, 6), STL); g.add(rod('z', 4, x, y, -10, 5, 12), STL); });
         const c = Y.cab, a = Math.min(...c.map(q => q[1])) - 26, b = Math.max(...c.map(q => q[1])) + 22; [a, b].forEach(x => g.add(bx(x - 1.5, x + 1.5, -440, -300, 14, 44, 0.4), RAIL)); [-318, -368, -418].forEach(y => { g.add(bx(a, b, y - 7, y + 7, 38, 44, 0.4), RAIL); g.add(bx(a + 6, a + 12, y - 4, y + 4, -53, 38, 0.4), RAIL); g.add(bx(b - 12, b - 6, y - 4, y + 4, -53, 38, 0.4), RAIL); }); }
       // ===== cabinet: rear wall, sides, rim, plate =====
       { const g = grp('cab'); g.add(bx(-W2, W2, -250, 250, -15, -13.6, 0.3), RAL); [[-W2, 1.4 - W2, -250, 250], [W2 - 1.4, W2, -250, 250], [1.4 - W2, W2 - 1.4, 248.6, 250], [1.4 - W2, W2 - 1.4, -250, -248.6]].forEach(q => g.add(bx(q[0], q[1], q[2], q[3], -13.6, FZ - 4, 0.3), RAL));

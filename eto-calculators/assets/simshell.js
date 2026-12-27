@@ -23,7 +23,7 @@
     const pane = w => { root.dataset.w = w; all('.sf-sw button').forEach(b => { b.classList.toggle('on', b.dataset.w === w); b.setAttribute('aria-pressed', b.dataset.w === w); }); if (h.size) h.size(); };
     const wide = () => root.dataset.l === 'wide';
     function build() {
-      const m = h.model(), M = Object.assign({ mm: 1 / U, flat: true, parts: [], path: [], idle: '', sub: '', views: { home: [0.2, 0.14, 1], ex: [0, 0, 1], part: [0, 0, 1], quick: [] } }, m, { live: (s, t) => { if (!run) return false; h.live(s, t); pk = h.picks(); ring(); return true; }, press: { get at() { return pk; }, name: k => h.name(k), down: k => h.down(k), up: k => h.up(k) } });
+      const m = h.model(), M = Object.assign({ mm: 1 / U, flat: true, room: true, parts: [], path: [], idle: '', sub: '', views: { home: [0.2, 0.14, 1], ex: [0, 0, 1], part: [0, 0, 1], quick: [] } }, m, { live: (s, t) => { if (!run) return false; h.live(s, t); pk = h.picks(); ring(); return true; }, press: { get at() { return pk; }, name: k => h.name(k), down: k => h.down(k), up: k => h.up(k) } });
       const box = $('.sy-fig'); box.innerHTML = ETO.v3d.model(M); const fig = box.firstElementChild; fig.classList.add('sim'); fig.querySelector('.v3-st').tabIndex = -1; const me = api = ETO.v3d.open(fig);
       const wait = () => { if (dead || api !== me) return; if (api.V) { size(); look(true); } else if (fig.classList.contains('no3d')) { say('info', 'This device cannot show the 3D picture. Everything works in the other panels too.'); if (!wide()) pane(o.panes[0][0]); } else setTimeout(wait, 80); }; wait();
     }
