@@ -11,4 +11,5 @@ Run all three after any change, then `python3 build_single_file.py`.
 - `node tools/og.js` – writes `marketing/og-image.png` (1200 × 627 social preview); convert to JPG for release.
 Release scrambling needs terser: `TERSER=/path/to/terser python3 build_single_file.py`.
 
+`node tests/easy.js avr [how,w:how,!fuse,cards]`: simple screen (Easy and Normal) of a simulator: every lesson by hand and with “Watch first” (w:), every hidden fault with its questions (!), cards of the parts. Without a list everything; split it, a part should stay below 100 s.
 `node tests/simarrows.js ups,pid [360 740]`: arrows of the 3D picture, automatic full screen, CHECK lists of the simulators, with real clicks.

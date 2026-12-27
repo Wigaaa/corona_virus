@@ -59,7 +59,7 @@ pages += ['tips.html', 'stats.html']  # extra pages, not listed on the home grid
 SITE_PAGES = {f: rd('assets/pages/%s.js' % f[:-5]) for f in pages}
 SITE_PAGES['syncsim.html'] = rd('assets/simsound.js') + '\n' + rd('assets/simroom.js') + '\n' + SITE_PAGES['syncsim.html']
 SITE_PAGES['startsim.html'] = rd('assets/simsound.js') + '\n' + rd('assets/simroom.js') + '\n' + rd('assets/startcore.js') + '\n' + rd('assets/startboard.js') + '\n' + rd('assets/startplan.js') + '\n' + SITE_PAGES['startsim.html']  # the simulator carries its calculation and its cabinet
-EASY = ('loop', 'avr', 'ups')  # simulators with the simple screen (levels Easy, Normal, Expert)
+EASY = ('mm', 'loop', 'avr', 'ups')  # simulators with the simple screen (levels Easy, Normal, Expert)
 for q in ('pid', 'plc', 'ef', 'prot', 'mm', 'loop', 'avr', 'ups'): SITE_PAGES[q + 'sim.html'] = '\n'.join(rd('assets/%s.js' % f) for f in ('simsound', 'simroom') + (('simeasy',) if q in EASY else ()) + ('simshell',) + (('startboard',) if q == 'mm' else ()) + (q + 'core', q + 'rig') + ((q + 'easy',) if q in EASY else ()) + ('pages/%ssim' % q,))
 for js in SITE_PAGES.values(): assert '</script' not in js
 with ThreadPoolExecutor(os.cpu_count() or 2) as ex: SAFE = dict(zip(pages, ex.map(protect, SITE_PAGES.values())))
