@@ -9,7 +9,7 @@
     ['three.js – the free 3D library used to draw the model (MIT licence, © three.js authors)', 'https://threejs.org']];
   const S = [];
   S.push(['model', '🧊', '3D model', () => ETO.v3d.model(MODEL) +
-    `<p>More on excitation, the AVR and fault finding: ${A('dieselgen.html', 'Diesel Generators')}.</p>` + NOTE]);
+    `<p>More on excitation, the AVR and fault finding: ${A('dieselgen.html', 'Diesel Generators')}. ⚡ Practise it: ${A('avrsim.html', 'AVR &amp; Excitation Faults Simulator')}.</p>` + NOTE]);
   S.push(['parts', '🧩', 'Parts & checks', () =>
     `<p>The same parts as in the 3D model, in one list. <b>Before any check:</b> stop the engine and block it from starting, open and lock the breaker, switch off the heater supply, and prove the terminals dead.</p>` +
     '<div class="v3-parts">' + PARTS.map(([, n, a, b, c], i) => `<section><h4><i>${i + 1}</i>${n}</h4><p>${a}</p><div><p><em>What fails</em>${b}</p><p><em>What to check</em>${c}</p></div></section>`).join('') + '</div>' +

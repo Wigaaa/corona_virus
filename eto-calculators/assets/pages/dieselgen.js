@@ -158,7 +158,7 @@
         '<b>Space heaters</b>: switched on automatically when the breaker is open / set is stopped, to prevent condensation in the windings.',
         '<b>RTDs (PT100)</b>: in stator windings (typically two per phase) and bearings for temperature alarms.',
         '<b>AVR settings</b>: voltage set-point, stability (gain), droop / quadrature-droop for kVAr sharing, under-frequency roll-off (V/Hz), over-excitation limit.',
-        '<b>Residual magnetism</b>: if lost, a self-excited alternator will not build up voltage – field flashing with a DC source (per maker) restores it.']) + NOTE
+        '<b>Residual magnetism</b>: if lost, a self-excited alternator will not build up voltage – field flashing with a DC source (per maker) restores it.']) + `<p>⚡ Find real faults with meter and battery: ${A('avrsim.html', 'AVR &amp; Excitation Faults Simulator')}.</p>` + NOTE
     ],
     ['sync', '🔄', 'Synchronising, load sharing & PMS', () =>
       FIG2() + `<p>🎚️ Try it yourself at a 3D switchboard: ${A('syncsim.html', 'Generator Synchronising Simulator')}.</p>` + H('Synchronising conditions') + TB(['Condition', 'Typical limit before closing'], [

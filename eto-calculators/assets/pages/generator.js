@@ -94,7 +94,7 @@ return ETO.fig({ id: 'cdr', title: 'Governor droop – frequency falls as load r
         }
       },
       {
-        id: 'avr', icon: '🎛️', title: 'AVR transient response', desc: 'Voltage dip and recovery after load switching (class limits: dip ≤ −15%, recovery to ±3% in ≤ 1.5 s).',
+        id: 'avr', icon: '🎛️', title: 'AVR transient response', desc: `Voltage dip and recovery after load switching (class limits: dip ≤ −15%, recovery to ±3% in ≤ 1.5 s). ⚡ Practise AVR faults: ${ETO.ui.pageLink('avrsim.html', 'AVR &amp; Excitation Faults Simulator')}.`,
         formula: 'Dip % = (V_nom − V_min)/V_nom × 100',
         inputs: [
           { k: 'vn', l: 'Nominal voltage', u: 'V', v: 440, min: 1 }, { k: 'vm', l: 'Minimum voltage during transient', u: 'V', v: 392, min: 1 },
