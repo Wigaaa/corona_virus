@@ -36,7 +36,7 @@ return ETO.fig({ id: 'ccl', title: '5-point transmitter calibration – set-up a
     af: ['As-found errors', '0.13, 0.31, 0.56, 0.69, 0.88 % of span.'],
     al: ['As-left errors', '0.00, 0.06, 0.00, 0.06, 0.00 % of span.'] } }); },
         id: 'cal5', icon: '✅', title: 'Transmitter calibration record (5-point)', report: true,
-        desc: 'Apply the input at each point, record the output as-found (before adjustment) and as-left (after). Error is in % of span; compared with the tolerance.',
+        desc: `Apply the input at each point, record the output as-found (before adjustment) and as-left (after). Error is in % of span; compared with the tolerance. 🎚️ Practise it with pump and calibrator: ${ETO.ui.pageLink('loopsim.html', '4–20 mA Loop Simulator')}.`,
         formula: 'Expected = 4 + 16 × (input − LRV)/(URV − LRV) mA     error % span = (measured − expected)/16 × 100',
         inputs: [{ k: 'tag', t: 'text', l: 'Instrument tag', v: 'PT-1201' }, { k: 'desc', t: 'text', l: 'Description', v: 'Fire main pressure transmitter' }, { k: 'mk', t: 'text', l: 'Maker / model / serial', v: '' }, { k: 'date', t: 'date', l: 'Date', v: '' }, { k: 'lrv', l: 'LRV', v: 0 }, { k: 'urv', l: 'URV', v: 16 }, { k: 'u', t: 'text', l: 'Unit', v: 'bar' }, { k: 'tol', l: 'Tolerance', u: '± % span', v: 0.5, min: 0.001 }, { k: 'ref', t: 'text', l: 'Reference instrument & certificate', v: '' },
           { k: 'tbl', t: 'table', l: 'Readings', v: [{ p: 0, af: 4.02, al: 4.00 }, { p: 25, af: 8.05, al: 8.01 }, { p: 50, af: 12.09, al: 12.00 }, { p: 75, af: 16.11, al: 16.01 }, { p: 100, af: 20.14, al: 20.00 }], cols: [{ k: 'p', l: 'Point % of span', t: 'num', d: 0, w: 80 }, { k: 'af', l: 'As-found mA', t: 'num', d: 4 }, { k: 'al', l: 'As-left mA', t: 'num', d: 4 }] }],

@@ -173,7 +173,7 @@ return ETO.fig({ id: 'itd', title: 'TDR – where the pulse reflects shows the d
         ['Transmitting on a live bus and disturbing the master.', 'Swapping A / B on RS-485.']) + NOTE
     ],
     ['kit', '🎒', 'Minimum instrument kit on board', () =>
-      `<p>🧪 Practise with a multimeter and an insulation tester in 3D: ${A('mmsim.html', 'Multimeter & Insulation Tester Simulator')}.</p>` +
+      `<p>🧪 Practise with a multimeter and an insulation tester in 3D: ${A('mmsim.html', 'Multimeter & Insulation Tester Simulator')}. With a loop calibrator and a hand pump: ${A('loopsim.html', '4–20 mA Loop Simulator')}.</p>` +
       TB(['Instrument', 'Priority', 'Typical calibration', 'Main use'], [
         ['True-RMS multimeter (CAT III 1000 V)', 'Essential (2 pcs)', 'Yearly', 'Daily measurements, fault finding'],
         ['Clamp meter (AC/DC, true-RMS)', 'Essential', 'Yearly', 'Load and motor currents'],
