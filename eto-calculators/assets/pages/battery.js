@@ -58,7 +58,7 @@
         }
       },
       {
-        id: 'ups', icon: '🖥️', title: 'UPS runtime & loading', desc: 'UPS load, DC current from the battery and expected runtime.',
+        id: 'ups', icon: '🖥️', title: 'UPS runtime & loading', desc: `UPS load, DC current from the battery and expected runtime. 🔋 Practise blackout, overload and battery test in 3D: ${ETO.ui.pageLink('upssim.html', 'UPS & Battery Simulator')}.`,
         formula: 'I_dc = P_load×1000 / (η_inv × V_dc_avg)    t = Peukert (C_total, I_dc)',
         inputs: [
           { k: 'p', l: 'Load', u: 'kW', v: 8, min: 0.001 }, { k: 'rs', l: 'UPS rating', u: 'kVA', v: 15, min: 0.1 }, { k: 'rpf', l: 'UPS rated PF', v: 0.9, min: 0.5, max: 1, step: 0.01 },
