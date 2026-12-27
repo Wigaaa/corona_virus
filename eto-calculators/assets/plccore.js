@@ -34,7 +34,7 @@
     chan: { say: 'dead', fix: 'chan', sig: 'I0.4', t: 'Input I0.4 of the PLC is defective', why: 'The signal arrives at the terminal with 24 V, but the LED stays dark and the program sees 0.' },
     force: { say: 'dead', fix: 'frc', sig: 'I0.4', t: 'Input I0.4 is forced to 0', why: 'After a test somebody forgot to clear the force. It stays in the CPU, even without the laptop. LED on, program 0.' },
     stop: { say: 'dead', fix: 'run', sig: '', t: 'CPU is in STOP', why: 'RUN/STOP is yellow. The program does not run and all outputs are off. This type has no switch for it: it needs the laptop.' },
-    f11: { say: 'dead', fix: 'f11', sig: 'Q0.0', t: 'Breaker F11 of the outputs has tripped', why: 'The program and the LED say MOTOR, but there is no 24 V at 3L+. So no relay and no lamp works, not even the red one.' },
+    f11: { say: 'dead', fix: 'f11', sig: 'Q0.0', t: 'Breaker F11 of the outputs has tripped', why: 'The LED of an output is on, but there is no 24 V at 3L+. So no relay and no lamp works, not even the red one.' },
     wire: { say: 'red', fix: 'wire', sig: 'I0.5', t: 'Wire of the oil level switch B2 broken', why: 'The oil is good. A broken wire looks the same as low oil. That is why such contacts are closed in good condition.' },
     oil: { say: 'red', fix: 'oil', sig: 'I0.5', t: 'Oil level really low', why: 'Nothing is wrong with the electrics. The PLC did its work.' },
     temp: { say: 'red', fix: 'b3', sig: 'I0.6', t: 'Air temperature switch B3 stays open', why: 'The compressor is cold, but the contact does not close again.' },
