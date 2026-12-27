@@ -415,7 +415,7 @@
     ${OL(['Start the engine. Voltage equal to the bus bar.', 'Frequency a little <b>higher</b> than the bus bar.', 'Selector on this generator. The light turns slowly <b>clockwise</b>.', 'Press CLOSE shortly before 12 o’clock: the breaker needs a moment.', 'Selector back to 0. Give it load with the speed switch.'])}
     <p>One turn in one second = 1 Hz difference. Above 3 Hz the DEIF CSQ-3 stops and shows only TOO FAST or TOO SLOW. Its sync relay is set in the factory to 10° and 5 % voltage (${X(CSQ, 'manual')}). Lamps: with this connection all three are <b>dark</b> when it is in phase.</p>
     <p class="note"><b>Never close at 6 o’clock.</b> There the voltages are against each other: twice the voltage over the breaker, a very high current, broken coupling or winding.</p>
-    <p>🎚️ Do it yourself at this board: ${A('syncsim.html', 'Generator Synchronising Simulator')}, ${A('efsim.html', 'Earth Fault Hunt Simulator')}.</p>
+    <p>🎚️ Do it yourself at this board: ${A('syncsim.html', 'Generator Synchronising Simulator')}, ${A('efsim.html', 'Earth Fault Hunt Simulator')}, ${A('protsim.html', 'Protection Settings Simulator')}.</p>
     ${H('Share the load')}
     <p>More fuel = more kW. More excitation = more kvar, not more kW. To take a generator off: move its kW to the others, open the breaker near zero, let the engine cool down, stop. See ${A('pmsguide.html', 'Power Management System')}.</p>
     ${H('Insulated system')}

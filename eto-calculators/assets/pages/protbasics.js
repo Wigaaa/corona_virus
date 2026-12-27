@@ -140,6 +140,7 @@
       F4() +
       L([
         '<b>Preferential trips</b> – on generator overload, non-essential feeders are shed in timed stages so the main breaker stays in. One published example: air conditioning and ventilation at 5 s, refrigerated cargo at 10 s, deck equipment at 15 s – the order varies with ship type. See ' + A('pmsguide.html', 'Power Management System') + '.']) +
+      `<p>🎚️ Do it yourself with real trip units: ${A('protsim.html', 'Protection Settings Simulator')}.</p>` +
       CALC('protection.html', 'Short-circuit & Protection') + NOTE
     ],
     ['onboard', '🚢', 'Protection on board', () =>

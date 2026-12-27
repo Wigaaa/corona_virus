@@ -158,7 +158,7 @@
         'It also checks that cables and equipment are protected against overload and short-circuit (thermal withstand) and that the minimum fault still trips the device.',
         'Breakers used for time discrimination must withstand the fault for the delay: IEC 60947-2 <b>utilisation category B</b> breakers have a rated short-time withstand current (Icw); category A breakers have no intended short-time delay.',
         'The study is part of the approved electrical documentation; it must be updated after modifications (new loads, generators, transformers, breakers).']) +
-      `<p>Check two devices quickly with the selectivity calculator on ${A('protection.html', 'Short-circuit &amp; Protection')}.</p>` + NOTE
+      `<p>Check two devices quickly with the selectivity calculator on ${A('protection.html', 'Short-circuit &amp; Protection')}. Turn the knobs yourself and see which breaker opens: ${A('protsim.html', 'Protection Settings Simulator')}.</p>` + NOTE
     ],
     ['gen', '⚙️', 'Generator & feeder protection set', () =>
       H('Generator protection (typical set)') + TB(['Function', 'Purpose', 'Setting source'], [

@@ -24,6 +24,7 @@
     { f: 'pidsim.html', n: 'PID Tuning Simulator', i: '🎛️', c: '#0e7490', lvl: 3, d: '3D cooling water plant of a ship engine with a live controller, trend and piping diagram: P, I and D, manual and automatic, hunting, step test, Ziegler–Nichols, auto-tuning, sticking valve, broken Pt100; learn, practice and test with score' },
     { f: 'plcsim.html', n: 'PLC Ladder Logic Simulator', i: '🪜', c: '#4d5bbf', lvl: 3, d: '3D starting air compressor with a PLC in an open cabinet and a live ladder program: scan cycle, LEDs, normally closed contacts, timers, set and reset, contactor feedback, power flow, measuring from the ladder to the wire, forced input; learn, practice and test with score' },
     { f: 'efsim.html', n: 'Earth Fault Hunt Simulator', i: '⚡', c: '#b45309', lvl: 3, d: '3D main switchboard with an insulation alarm: insulation monitors, injector and fault locator, clamp the feeders, distribution board, lock out, insulation test of cable and consumer; capacitance, faults that come and go, steering gear, two faults, 220 V network; learn, practice and test with score' },
+    { f: 'protsim.html', n: 'Protection Settings Simulator', i: '🎚️', c: '#7c3aed', lvl: 3, d: 'Set the trip units of real breakers in 3D so that only the nearest one trips: time-current curves, overload, short-circuit delay, selectivity, motor start, cable limit, generator short-circuit current, tolerances, blackout; learn, practice and test with score' },
     { f: 'dpcontrol.html', n: 'DP Control System, Networks & UPS (Guide)', i: '🧠', c: '#4f46e5', lvl: 3, d: 'DP computers, operator stations, change-over, I/O & thruster signals, dual network, network storm, UPS & 24 V, joystick, back-up station, software & back-ups, replacing a unit, fault finding, real events' },
     { f: 'dpdrills.html', n: 'DP Emergencies & Drills (Guide)', i: '🚨', c: '#dc2626', lvl: 3, d: 'First minutes, drift-off & drive-off, blackout recovery, thruster, UPS, network & reference failures, fire & back-up station, drill cards, evidence & report, real events' },
     { f: 'dpfmea.html', n: 'DP FMEA, Trials & ASOG (Guide)', i: '📑', c: '#7c3aed', lvl: 3, d: 'Reading the DP FMEA, proving, annual & 5-yearly trials, ETO tests, findings A / B / C, consequence analysis, capability, ASOG, CAM & TAM, alert status, DPVAD, real events' },
@@ -296,14 +297,14 @@
   // page type: knowledge guides vs calculators (badge + home filter)
   const GUIDES = ['slipringguide', 'dprefs', 'dpdrills', 'dpcontrol', 'dpfmea', 'dppower', 'dpsensors', 'dieselelectric', 'ervent', 'cpp', 'masterclock', 'faultrca', 'metrouble', 'meemis', 'medf', 'mestart', 'meelec', 'meomd', 'mesensors', 'mesafety', 'meremote', 'dieselbasics', 'waps', 'dcbasics', 'acbasics', 'threephase', 'pfbasics', 'magbasics', 'elecbasics', 'boiler', 'earthbasics', 'protbasics', 'pmsguide', 'cablefault', 'emergency', 'condition', 'earthfault', 'iasplc', 'energyeff', 'shaftgen', 'cathodic', 'upsguide', 'liion', 'trafoguide', 'motorguide', 'hvsystems', 'protrelays', 'starters', 'irtesting', 'ctrlcomp', 'proxsensors', 'levelflow', 'tankgauge', 'pidcontrol', 'ctrlvalves', 'ums', 'solasel', 'psc', 'ismcode', 'stcw', 'hybrid', 'solarpv', 'eship', 'fuelcell', 'steering', 'deckmach', 'wtdoors', 'cyber', 'gmdss', 'ssas', 'shipnet', 'mass', 'gyro', 'magcompass', 'gnss', 'speedlog', 'anemometer', 'echosounder', 'radar', 'ecdis', 'ais', 'autopilot', 'bnwas', 'bam', 'vdr', 'navlights', 'bridgewin', 'whistle', 'lightning', 'navtex', 'vhfmfhf', 'epirbsart', 'lightingguide', 'cableguide', 'harmguide', 'rawwater', 'jetting', 'drilling', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'owsguide', 'bwms', 'dpsystem', 'thrusterguide', 'thrustertunnel', 'thrusterazimuth', 'thrusterpod', 'thrustervsp', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'firedet', 'watermist', 'co2fixed', 'firepumps', 'firedoors', 'gapa', 'lsadavit', 'pumps', 'craneguide', 'helideck', 'offmark', 'chiller', 'provref', 'reefer', 'shiplift', 'galley', 'laundry', 'telephones', 'entertainment', 'hotwater', 'cabinelec', 'hospcall', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'gasentry', 'instruments', 'metertricks', 'workshop', 'handover', 'drawings', 'survey', 'interview', 'glossary'];
   // page type: guide, model (3D model pages, named …3d.html) or calc
-  PAGES.forEach(p => { if (/^(sync|start|pid|plc|ef)sim/.test(p.f)) p.sim = 1; p.t = GUIDES.includes(p.f.slice(0, -5)) ? 'guide' : /3d\.html$/.test(p.f) ? 'model' : 'calc'; });
+  PAGES.forEach(p => { if (/^(sync|start|pid|plc|ef|prot)sim/.test(p.f)) p.sim = 1; p.t = GUIDES.includes(p.f.slice(0, -5)) ? 'guide' : /3d\.html$/.test(p.f) ? 'model' : 'calc'; });
 
   // home layout: 'A' = three sections (Guides | Calculators | 3D Models) with groups (chosen); 'B' = 8 levels
   const LAYOUT = 'A';
   const GROUPS = [
     ['calc', 'A', 'Power & Distribution', 'Power, PF, cables, generators, transformers, batteries & UPS', '#2563eb', 'power powerfactor cable generator transformer battery'],
     ['calc', 'B', 'Machines & Drives', 'Motors, motor starter simulator, VFDs, thrusters, jacking, cranes', '#16a34a', 'motor startsim vfd thruster jacking crane'],
-    ['calc', 'C', 'Protection & Power Quality', 'Short-circuit & protection, earthing & insulation, earth fault hunt simulator, harmonics, lighting', '#dc2626', 'protection insulation efsim harmonics lighting'],
+    ['calc', 'C', 'Protection & Power Quality', 'Short-circuit & protection, protection settings simulator, earthing & insulation, earth fault hunt simulator, harmonics, lighting', '#dc2626', 'protection protsim insulation efsim harmonics lighting'],
     ['calc', 'D', 'Power Plant & DP', 'Load balance, PMS, shore power, blackout & DP simulator, synchronising simulator', '#be123c', 'plant pmssim syncsim'],
     ['calc', 'E', 'Instrumentation & Networks', 'Signals & loops, sensors, process, calibration, network calculators, PID tuning and PLC simulators', '#0d9488', 'signals tempsensors process pidsim plcsim calibration network'],
     ['calc', 'F', 'Testing & Commissioning', 'Field test evaluation', '#0369a1', 'testing'],
@@ -341,7 +342,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.05.18';
+  const VERSION = '2027.05.19';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -441,7 +442,7 @@
     document.head.appendChild(s);
   })).catch(e => { delete got[src]; throw e; }));
   // every file a page needs; it is drawn only when all of them are here (its own file may be read ahead and arrive first)
-  const needs = f => ['assets/sources.js', 'assets/pages/' + f.replace(/html$/, 'js')].concat(/3d\.html$/.test(f) ? 'assets/v3d.js' : [], f === 'glossary.html' ? 'assets/glossary.js' : [], f === 'syncsim.html' ? ['assets/v3d.js', 'assets/synccore.js', 'assets/pages/msb3d.js'] : [], f === 'startsim.html' ? ['assets/v3d.js', 'assets/pages/overload3d.js'] : [], f === 'pidsim.html' ? ['assets/v3d.js', 'assets/pages/pump3d.js'] : [], f === 'plcsim.html' ? ['assets/v3d.js', 'assets/pages/compressor3d.js', 'assets/pages/overload3d.js'] : [], f === 'efsim.html' ? ['assets/v3d.js', 'assets/pages/msb3d.js', 'assets/pages/motor3d.js'] : []);
+  const needs = f => ['assets/sources.js', 'assets/pages/' + f.replace(/html$/, 'js')].concat(/3d\.html$/.test(f) ? 'assets/v3d.js' : [], f === 'glossary.html' ? 'assets/glossary.js' : [], f === 'syncsim.html' ? ['assets/v3d.js', 'assets/synccore.js', 'assets/pages/msb3d.js'] : [], f === 'startsim.html' ? ['assets/v3d.js', 'assets/pages/overload3d.js'] : [], f === 'pidsim.html' ? ['assets/v3d.js', 'assets/pages/pump3d.js'] : [], f === 'plcsim.html' ? ['assets/v3d.js', 'assets/pages/compressor3d.js', 'assets/pages/overload3d.js'] : [], /^(ef|prot)sim/.test(f) ? ['assets/v3d.js', 'assets/pages/msb3d.js', 'assets/pages/motor3d.js'] : []);
   const href = f => (BUNDLE ? (f === 'index.html' ? '#' : '#' + f) : f);
   // home-page topic slug (#topic/<slug>) and link to it
   const slug = g => (g.sec === 'calc' ? 'calc-' : g.sec === 'model' ? '3d-' : 'guide-') + g.name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -1229,6 +1230,7 @@
     ['PID Tuning Simulator', 'Hold the cooling water of a ship engine at 85 °C. Change P, I and D and watch the curve. 11 lessons, 12 hidden problems.', 'pidsim.html', 'pid'],
     ['PLC Ladder Logic Simulator', 'Read the live ladder of an air compressor, follow a signal to the wire and measure. 12 lessons, 17 hidden problems.', 'plcsim.html', 'plc'],
     ['Earth Fault Hunt Simulator', 'The insulation alarm is on. Find the bad feeder and the bad consumer in 3D without stopping the ship. 11 lessons, 18 hidden faults.', 'efsim.html', 'ef'],
+    ['Protection Settings Simulator', 'Turn the knobs of real trip units in 3D. Make a short circuit and see which breaker opens. 10 lessons, 18 hidden problems.', 'protsim.html', 'prot'],
     ['DP Training & Simulator', 'Dynamic positioning step by step, with a simulator to hold the vessel on position.', 'https://dp.academy4eto.workers.dev/', 'dp'],
     ['PMS / DP / Blackout Simulator', 'Trip a generator, lose a DP bus or black out the ship, and watch what happens on a live diagram.', 'pmssim.html', 'pms'],
     ['Jacking Training & Simulator', 'Jack-up jacking system: drives, brakes and operations, with a simulator.', 'https://jacking-sim.academy4eto.workers.dev/', 'jackup'],
