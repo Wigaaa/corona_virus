@@ -565,6 +565,15 @@
     route();
   }
 
+  // simulators on a phone or a small window: say once per visit that a bigger screen is better; the user can go on
+  function smallNote(cfg) {
+    if (!/sim\.html$/.test(cfg.file) || !matchMedia('(max-width:767px),(max-height:500px) and (pointer:coarse)').matches) return;
+    const K = 'eto:simsmall', V = K + ':' + cfg.file; try { if (localStorage.getItem(K) === 'off' || sessionStorage.getItem(V)) return; } catch (e) { /* private window */ }
+    const d = el('dialog', { class: 'smn', 'aria-labelledby': 'smn-t', 'aria-describedby': 'smn-d' }, `<svg viewBox="0 0 120 62" aria-hidden="true"><rect x="22" y="5" width="60" height="38" rx="4"/><path d="M12 52h80M44 43l-2 9M60 43l2 9"/><rect class="b" x="74" y="20" width="26" height="34" rx="4"/><path d="M85 49h4"/></svg><h3 id="smn-t">Better on a bigger screen</h3><p id="smn-d">For the best experience, open this simulator on a laptop, tablet or desktop computer. You can also continue here.</p><label><input type="checkbox">Do not show this again</label><button type="button" class="smn-go">Continue on this screen</button>`);
+    const shut = () => { try { sessionStorage.setItem(V, '1'); if (d.querySelector('input').checked) localStorage.setItem(K, 'off'); } catch (e) { /* private window */ } d.remove(); };
+    d.querySelector('.smn-go').onclick = () => d.close(); d.onclick = e => { if (e.target === d) d.close(); }; d.addEventListener('close', shut); document.getElementById('app').append(d); if (d.showModal) { d.showModal(); d.querySelector('.smn-go').focus(); } else d.setAttribute('open', '');
+  }
+
   function mount(cfg) {
     document.title = cfg.title + ' • ETO Handbook';
     // remember recently opened pages for “Continue where you left off” on the home page
@@ -572,6 +581,7 @@
     document.documentElement.style.setProperty('--accent', cfg.accent);
     const app = document.getElementById('app');
     app.innerHTML = skeleton(cfg);
+    smallNote(cfg);
     const tabs = document.getElementById('tabs'), panel = document.getElementById('panel');
     app.querySelector('.jump').onchange = e => (location.href = href(e.target.value));
     document.getElementById('print').onclick = () => window.print();

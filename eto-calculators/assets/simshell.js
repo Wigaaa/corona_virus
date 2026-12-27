@@ -61,7 +61,7 @@
     $('.sf-ls').addEventListener('change', e => { e.target.blur(); begin(mode, e.target.value); }); $('.sy-vw').addEventListener('change', () => { look(); $('.sy-vw').blur(); }); $('.sy-ev').addEventListener('click', () => say('')); root.addEventListener('v3home', () => look()); // middle of the arrow pad
     const best = (k, n) => { try { const b = +localStorage.getItem('eto:' + k) || 0; if (n > b) localStorage.setItem('eto:' + k, n); return Math.max(b, n); } catch (x) { return n; } };
     const ro = new ResizeObserver(lay); ro.observe(root); pane('3d'); lay(); const sn = ETO.SimSound(root, () => run && h.sound ? h.sound() : null);
-    const S = { $, all, calm, touch, say, bang, sheet, shut, htm, cls, hl: mark1, go, pane, paint, begin, full, end, best, look, wide, get mode() { return mode; }, get ls() { return ls; }, get api() { return api; }, get over() { return over; }, set over(v) { over = v; }, get w() { return root.dataset.w; }, get marks() { return hl; }, get sn() { return sn; }, reset() { cache = {}; }, relay() { lay(); size(); look(true); }, get Z() { return Z; } }; if (o.easy) Z = ETO.SimEasy.make(root, o, h, S);
+    const S = { step: d => h.step(d), picks: () => h.picks(), ez: () => h.ez, $, all, calm, touch, say, bang, sheet, shut, htm, cls, hl: mark1, go, pane, paint, begin, full, end, best, look, wide, get mode() { return mode; }, get ls() { return ls; }, get api() { return api; }, get over() { return over; }, set over(v) { over = v; }, get w() { return root.dataset.w; }, get marks() { return hl; }, get sn() { return sn; }, reset() { cache = {}; }, relay() { lay(); size(); look(true); }, get Z() { return Z; } }; if (o.easy) Z = ETO.SimEasy.make(root, o, h, S);
     return S;
   }
   // result: points, what cost points, buttons
