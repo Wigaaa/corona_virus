@@ -6,92 +6,92 @@
   const pn = p => (E.PT[p] || [p])[0], KN = { esc: 'ESC', up: '▲', dn: '▼', ok: '↵', pw: '⏻' };
 
   // ---------- lessons: t title, d text, g what must be set (the yellow ring shows the next thing), ok = extra condition, nx = Next button, v = view, w = panel on the phone ----------
-  const mi = M => `<b>${M.left0()} min</b>`, rd = M => { const d = M.read(); return `<b>${d.tx} V</b>`; }, OFFM = { t: 'Cut the mains', d: 'Press “Blackout”.', g: { um: 0 }, v: 'home' }, ONM = { t: 'Mains back', d: 'Press “Mains on”.', g: { um: 1 } }, bk = M => 'B' + M.bad1, nb = M => 'B' + (M.bad1 % 10 === 0 ? M.bad1 - 1 : M.bad1 + 1), rw = M => (M.bad1 > 10 ? 'B' : 'A');
+  const mi = M => `<b>${M.left0()} min</b>`, rd = M => { const d = M.read(); return `<b>${d.tx} V</b>`; }, OFFM = { t: 'Cut the mains', e: 'Make a blackout. Watch the small picture on top.', d: 'Press “Blackout”.', g: { um: 0 }, v: 'home' }, ONM = { t: 'Mains back', e: 'Give the ship its power back.', d: 'Press “Mains on”.', g: { um: 1 } }, bk = M => 'B' + M.bad1, nb = M => 'B' + (M.bad1 % 10 === 0 ? M.bad1 - 1 : M.bad1 + 1), rw = M => (M.bad1 > 10 ? 'B' : 'A');
   const LES = {
     look: { t: 'What a UPS does all day', s: [
-      { t: 'The green lamp', d: '<b>Online mode.</b> Mains → rectifier → inverter → consumers. The inverter always works, not only at a blackout.', nx: 1, v: 'ups' },
-      { t: 'Read the load', d: 'Press ↵ for the menu, ↵ again for Measurements.', g: { scr: 'Measurements' }, v: 'ups' },
-      { t: 'Turn the pages', d: 'Press ▼ until you see the battery.', g: { page: 3 } },
+      { t: 'The green lamp', e: 'The UPS makes its own clean power all day, not only at a blackout. Green lamp: the bridge is protected.', d: '<b>Online mode.</b> Mains → rectifier → inverter → consumers. The inverter always works, not only at a blackout.', nx: 1, v: 'ups' },
+      { t: 'Read the load', e: 'Tap the key with the yellow ring in the picture, or use the button below.', d: 'Press ↵ for the menu, ↵ again for Measurements.', g: { scr: 'Measurements' }, v: 'ups' },
+      { t: 'Turn the pages', e: 'Go on to the last page: the battery.', d: 'Press ▼ until you see the battery.', g: { page: 3 } },
       { t: 'Remember this', d: M => `${mi(M)} with 3.6 kW. <b>273 V</b> on the charger: 20 blocks of 12 V in one row.`, nx: 1 },
       OFFM,
-      { t: 'Did you see a break?', d: 'No. <b>0 ms.</b> The inverter only takes its power from another side. Orange lamp, one beep every 10 seconds.', nx: 1, v: 'home' }, ONM,
+      { t: 'Did you see a break?', e: 'No, <b>0 ms.</b> The UPS now takes its power from the battery. The orange lamp says it.', d: 'No. <b>0 ms.</b> The inverter only takes its power from another side. Orange lamp, one beep every 10 seconds.', nx: 1, v: 'home' }, ONM,
       { t: 'Green again', d: 'The battery is charging now. It needs hours, not minutes.', nx: 1 }], end: 'Green = protected. Orange battery = on battery. Orange bypass = not protected. Red = fault.' },
     time: { t: 'Less load, more minutes', s: [
-      { t: 'Look at the minutes', d: M => `${M.watt() / 1000} kW: ${mi(M)}.`, nx: 1, v: 'ups' },
-      { t: 'Somebody plugs a heater in', d: 'Switch on Q5, the heater of 2 kW.', g: { ld: { e: 1 } }, v: 'brd' },
+      { t: 'Look at the minutes', e: M => `With ${M.watt() / 1000} kW the battery holds ${mi(M)}.`, d: M => `${M.watt() / 1000} kW: ${mi(M)}.`, nx: 1, v: 'ups' },
+      { t: 'Somebody plugs a heater in', e: 'A heater of 2 kW on the UPS. What happens to the minutes?', d: 'Switch on Q5, the heater of 2 kW.', g: { ld: { e: 1 } }, v: 'brd' },
       { t: 'What does it cost?', d: M => `Only ${mi(M)} left. A small battery gives much less when you take much at once.`, nx: 1, v: 'ups' },
       { t: 'Heater off', d: 'It has no place on a UPS.', g: { ld: { e: 0 } }, v: 'brd' }, OFFM,
-      { t: 'Let the time run', d: 'Press “Time ×20” and wait for the warning “Battery low”.', g: { x: 20 }, ok: M => M.soc() < 0.2, v: 'ups' },
-      { t: 'Time ×1', d: 'A beep every 3 seconds: under 20 %.', g: { x: 1 } },
-      { t: 'Save minutes', d: M => `${mi(M)} left. Switch off what the bridge does not need: Q4, CCTV and office.`, g: { ld: { d: 0 } }, v: 'brd' },
+      { t: 'Let the time run', e: 'Wait for the warning “Battery low”. The time runs faster by itself.', d: 'Press “Time ×20” and wait for the warning “Battery low”.', g: { x: 20 }, ok: M => M.soc() < 0.2, v: 'ups' },
+      { t: '“Battery low”', en: 1, e: 'Under 20 %. Now it beeps every 3 seconds.', d: 'A beep every 3 seconds: under 20 %.', g: { x: 1 } },
+      { t: 'Save minutes', e: M => `${mi(M)} left. Switch off what the bridge does not need: CCTV and office.`, d: M => `${mi(M)} left. Switch off what the bridge does not need: Q4, CCTV and office.`, g: { ld: { d: 0 } }, v: 'brd' },
       { t: 'Better', d: M => `Now ${mi(M)}. On board a list tells which consumers go first.`, nx: 1, v: 'ups' }, ONM], end: 'Double load is not half the time, but about one third.' },
     over: { t: 'Overload', s: [
-      { t: 'Too much', d: 'Switch on heater and kettle, Q5 and Q6.', g: { ld: { e: 1, f: 1 } }, v: 'brd' },
+      { t: 'Too much', e: 'Switch on the heater and the kettle.', d: 'Switch on heater and kettle, Q5 and Q6.', g: { ld: { e: 1, f: 1 } }, v: 'brd' },
       { t: 'Red lamp and a long beep', d: M => `<b>${Math.round(M.pct() * 100)} %.</b> Now a clock runs: at 110 to 125 % the UPS holds it for 1 minute.`, ok: M => M.seen.ob, g: {}, v: 'ups' },
       { t: 'Bypass', d: 'The mains carries the load alone. Everything works, but a blackout now means <b>dark</b>.', nx: 1 },
-      { t: 'Kettle off', d: 'Q6.', g: { ld: { f: 0 } }, v: 'brd' },
+      { t: 'Kettle off', e: 'It belongs in another socket.', d: 'Q6.', g: { ld: { f: 0 } }, v: 'brd' },
       { t: 'It goes back by itself', d: 'After 5 seconds. But three times in 20 minutes and it stays in bypass.', ok: M => M.mode === 'on', g: {}, v: 'ups' },
-      { t: 'Heater off too', d: 'Q5.', g: { ld: { e: 0 } }, v: 'brd' }], end: '102 % 2 min, 110 % 1 min, 125 % 10 s, 150 % half a second. Then bypass.' },
+      { t: 'Heater off too', e: 'It has no place on a UPS either.', d: 'Q5.', g: { ld: { e: 0 } }, v: 'brd' }], end: '102 % 2 min, 110 % 1 min, 125 % 10 s, 150 % half a second. Then bypass.' },
     test: { t: 'Battery test', s: [
       { t: 'When?', d: 'Battery full, green lamp, no alarm. Tell the bridge first.', nx: 1, v: 'ups' },
-      { t: 'Menu, Control, Start battery test', d: 'Follow the yellow ring.', g: { run: 1 } },
+      { t: 'Menu, Control, Start battery test', e: 'Five keys, always the one with the yellow ring.', d: 'Follow the yellow ring.', g: { run: 1 } },
       { t: '25 seconds on battery', d: 'The consumers stay on. The UPS looks how far the voltage falls.', ok: M => M.seen.test, g: {} },
       { t: 'Passed', d: 'Write the date and the load in the log. With almost no load the test says nothing.', nx: 1 },
       { t: 'What it does not see', d: 'One dead cell in one of 120. For this you measure block by block, once a year.', nx: 1 }], end: 'Test under real load, battery full. Failed = “Battery fault”, red lamp.' },
     start: { t: 'Switch off and on', s: [
-      { t: 'Off', d: 'Press ⏻ once.', g: { on: 0 }, v: 'ups' },
+      { t: 'Off', e: 'Press ⏻ once. What happens to the bridge?', d: 'Press ⏻ once.', g: { on: 0 }, v: 'ups' },
       { t: 'Standby', d: 'The consumers are still on: the UPS lets the raw mains through. <b>Powered, but not protected.</b>', nx: 1, v: 'home' },
-      { t: 'On', d: 'Hold ⏻ for 3 seconds.', g: { on: 1 }, v: 'ups' },
-      { t: 'Wait for green', d: '“UPS starting…”', ok: M => M.mode === 'on', g: {} }], end: 'Before you leave: green lamp? It is the only one that says “protected”.' },
+      { t: 'On', e: 'Keep ⏻ pressed for 3 seconds. A short press does nothing.', d: 'Hold ⏻ for 3 seconds.', g: { on: 1 }, v: 'ups' },
+      { t: 'Wait for green', e: 'The UPS starts. Wait until the green lamp is on.', d: '“UPS starting…”', ok: M => M.mode === 'on', g: {} }], end: 'Before you leave: green lamp? It is the only one that says “protected”.' },
     out: { t: 'Take the UPS out, nothing goes dark', s: [
       { t: 'The box above the UPS', d: 'The <b>manual bypass box</b>. It can lead the mains around the UPS. The order of the steps is everything.', nx: 1, v: 'mbp' },
-      { t: '1. Go to Bypass', d: 'On the UPS: menu, Control, Go to Bypass.', g: { by: 1 }, v: 'ups' },
-      { t: '2. Orange bypass lamp?', d: 'Only now is the switch allowed. Turn it to <b>BYPASS</b>.', g: { by: 1, rot: 1 }, v: 'mbp' },
+      { t: '1. Go to Bypass', e: 'In the menu choose Control, then “Go to Bypass”. Follow the yellow ring.', d: 'On the UPS: menu, Control, Go to Bypass.', g: { by: 1 }, v: 'ups' },
+      { t: '2. Orange bypass lamp?', e: 'The orange lamp is on. Only now you may turn the switch.', d: 'Only now is the switch allowed. Turn it to <b>BYPASS</b>.', g: { by: 1, rot: 1 }, v: 'mbp' },
       { t: 'Red light', d: 'The consumers now hang directly on the mains. The switch makes the new contact before it opens the old one.', nx: 1 },
-      { t: '3. Normal AC to O', d: 'This cuts the supply of the UPS.', g: { rot: 1, qn: 0 } },
-      { t: '4. Wait 30 seconds', d: 'Until the display goes out.', ok: M => !M.dis, g: {}, v: 'ups' },
-      { t: '5. Battery plug out', d: 'At the back.', g: { qn: 0, bp: 0 }, v: 'rear' },
-      { t: '6. Test for no voltage', d: 'V~ on the terminals of the UPS.', g: { qn: 0, pt: 'ups', rg: 0 } },
-      { t: '7. Take it out', d: 'Lock the switch in O, wires off, then pull. 19 kg, two persons.', g: { qn: 0, out: 1 }, v: 'home' },
+      { t: '3. Normal AC to O', e: 'Now the UPS gets no more mains.', d: 'This cuts the supply of the UPS.', g: { rot: 1, qn: 0 } },
+      { t: '4. Wait 30 seconds', e: 'The UPS runs down. The display must be dark.', d: 'Until the display goes out.', ok: M => !M.dis, g: {}, v: 'ups' },
+      { t: '5. Battery plug out', e: 'Behind the rack. Now the battery is off too.', d: 'At the back.', g: { qn: 0, bp: 0 }, v: 'rear' },
+      { t: '6. Test for no voltage', e: 'Measure where the wires go in. It must be 0 V.', d: 'V~ on the terminals of the UPS.', g: { qn: 0, pt: 'ups', rg: 0 } },
+      { t: '7. Take it out', e: 'Lock the switch, take the wires off, then pull. 19 kg: two persons.', d: 'Lock the switch in O, wires off, then pull. 19 kg, two persons.', g: { qn: 0, out: 1 }, v: 'home' },
       { t: 'Nobody noticed', d: 'All lamps of the consumers are on. But now: no blackout, please.', nx: 1 }], end: 'Bypass on the UPS first, then the switch, then the supply. Never another order.' },
     back: { t: 'Put it back in', st: 'out', s: [
-      { t: 'New fan, clean, ready', d: 'Normal AC is still O. Push the UPS in.', g: { out: 0 }, v: 'home' },
+      { t: 'New fan, clean, ready', e: 'The supply is still off, so you can push the UPS in.', d: 'Normal AC is still O. Push the UPS in.', g: { out: 0 }, v: 'home' },
       { t: 'Battery plug in', d: 'Quick and firm. A small spark is normal.', g: { bp: 1 }, v: 'rear' },
       { t: 'Normal AC to I', d: 'The display lights up.', g: { qn: 1 }, v: 'mbp' },
       { t: 'Start', d: 'Hold ⏻ for 3 seconds.', g: { on: 1 }, ok: M => M.mode === 'on', v: 'ups' },
-      { t: 'Go to Bypass', d: 'Menu, Control.', g: { by: 1 } },
+      { t: 'Go to Bypass', e: 'You may turn the switch only in bypass. In the menu choose Control. Follow the yellow ring.', d: 'Menu, Control.', g: { by: 1 } },
       { t: 'Green light on the box?', d: 'It says: the UPS gives voltage. Without green light the consumers go dark in the next step.', nx: 1, v: 'mbp', ok: M => M.green() },
-      { t: 'Switch to UPS', d: 'Red light off.', g: { rot: 0 } },
-      { t: 'Go back normal', d: 'Menu, Control.', g: { by: 0 }, v: 'ups' },
+      { t: 'Switch to UPS', e: 'The green light is on, so turn it. The red light goes out.', d: 'Red light off.', g: { rot: 0 } },
+      { t: 'Go back normal', e: 'In the menu choose Control. Follow the yellow ring.', d: 'Menu, Control.', g: { by: 0 }, v: 'ups' },
       { t: 'Green lamp', d: 'Protected again. Now start a battery test when the battery is full.', nx: 1, v: 'home' }], end: 'Green light on the box, then the switch. Green lamp on the UPS, then go home.' },
     trap: { t: 'The mistake that makes it dark', st: 'byp', s: [
       { t: 'The UPS is off, the box is on BYPASS', d: 'Do it wrong once, only here.', nx: 1, v: 'mbp' },
       { t: 'Turn the switch to UPS', d: 'The green light is off. Turn it anyway.', g: { rot: 0 }, wr: 1, ok: M => M.dk },
       { t: 'Dark', d: 'Radar, automation, radio: all restart. This takes minutes.', nx: 1, v: 'home' },
-      { t: 'Back to BYPASS', d: 'Quick.', g: { rot: 1 }, v: 'mbp' },
+      { t: 'Back to BYPASS', e: 'Quick, turn it back. Then the mains feeds the bridge again.', d: 'Quick.', g: { rot: 1 }, v: 'mbp' },
       { t: 'Remember', d: 'Green light first. And never turn it while the UPS is in online mode: inverter and mains would work against each other.', nx: 1 }], end: 'No green light, no switching.' },
     supply: { t: 'On battery, but the ship has power', f: 'brk', s: [
       { t: 'It beeps', d: M => `Orange battery lamp, ${mi(M)} left. So the UPS gets no good mains.`, nx: 1, v: 'ups' },
-      { t: 'The board', d: 'V~ on BOARD.', g: { pt: 'mains', rg: 0 }, v: 'brd' },
-      { t: 'Behind the breaker', d: M => (M.pt0 === 'mains' ? `${rd(M)}, good. ` : '') + 'Now TO BYPASS BOX.', g: { pt: 'box', rg: 0 } },
+      { t: 'The board', e: 'Is there mains on the board? Measure.', d: 'V~ on BOARD.', g: { pt: 'mains', rg: 0 }, v: 'brd' },
+      { t: 'Behind the breaker', e: 'The board is good. Now measure behind breaker Q0.', d: M => (M.pt0 === 'mains' ? `${rd(M)}, good. ` : '') + 'Now TO BYPASS BOX.', g: { pt: 'box', rg: 0 } },
       { t: 'Found', d: 'Nothing. Between them is only Q0. Ask why it is off, then switch it on.', g: { q0: 1 } },
       { t: 'Green', d: 'Mains voltage outside 176 to 276 V does the same: battery mode with all breakers on.', nx: 1, v: 'ups' }], end: 'Measure from the board to the UPS, one point after the other.' },
     nobat: { t: '“No battery”', f: 'fuse', s: [
       { t: 'Red lamp, long beep', d: 'ESC makes it quiet. The fault stays.', g: { sil: 1 }, v: 'ups' },
-      { t: 'At the back', d: 'The free socket of the battery module is good for measuring. V⎓!', g: { pt: 'bat', rg: 1 }, v: 'rear' },
+      { t: 'At the back', e: 'Does the battery give voltage? Measure at its plug.', d: 'The free socket of the battery module is good for measuring. V⎓!', g: { pt: 'bat', rg: 1 }, v: 'rear' },
       { t: 'Nothing', d: M => `${rd(M)}. It should be more than 240 V. The plug is in, so look inside.`, nx: 1 },
-      { t: 'Plug out', d: 'Allowed, because the UPS is not in battery mode.', g: { bp: 0 } },
+      { t: 'Plug out', e: 'Allowed now: the UPS runs on mains, not on battery.', d: 'Allowed, because the UPS is not in battery mode.', g: { bp: 0 } },
       { t: 'Packs out', d: 'On a table of the same height. Heavy: two persons.', g: { pin: 0 }, v: 'pack' },
-      { t: 'Pack A', d: 'First plus to last minus.', g: { pt: 'PA', rg: 1 } },
+      { t: 'Pack A', e: 'Is the battery itself good? Measure ten blocks together.', d: 'First plus to last minus.', g: { pt: 'PA', rg: 1 } },
       { t: 'The battery is good', d: M => `${rd(M)} for ten blocks. So the fuse in the module is open. Look for the reason: short circuit, wrong plug?`, nx: 1 },
-      { t: 'New fuse', d: 'Same type: 63 A.', g: { bf: 1 } },
-      { t: 'Close up', d: 'Packs in, plug in.', g: { pin: 1, bp: 1 }, v: 'rear' },
+      { t: 'New fuse', e: 'Always the same type: 63 A. Never bigger.', d: 'Same type: 63 A.', g: { bf: 1 } },
+      { t: 'Close up', e: 'Put the packs back, then the battery plug.', d: 'Packs in, plug in.', g: { pin: 1, bp: 1 }, v: 'rear' },
       { t: 'Quiet', d: 'Green lamp. Charge, then test.', nx: 1, v: 'ups' }], end: 'Plug, fuse, packs: in this order.' },
     block: { t: 'Find the weak block', f: 'weak', s: [
       { t: '“Battery fault”', d: 'The battery test has failed. Which of the 20 blocks is it?', nx: 1, v: 'ups' },
       { t: 'Packs on the table', d: 'Battery plug out, then the packs.', g: { bp: 0, pin: 0 }, v: 'pack' },
-      { t: M => `Block ${M.bad1} without load`, d: 'V⎓. Tap the block.', g: M => ({ pt: bk(M), rg: 1 }) },
-      { t: 'And its neighbour', d: M => (M.pt0 === bk(M) ? `${rd(M)}. ` : '') + `Block ${nb(M).slice(1)}.`, g: M => ({ pt: nb(M), rg: 1 }) },
+      { t: M => `Block ${M.bad1} without load`, e: 'First measure without load.', d: 'V⎓. Tap the block.', g: M => ({ pt: bk(M), rg: 1 }) },
+      { t: 'And its neighbour', e: 'Now the block beside it.', d: M => (M.pt0 === bk(M) ? `${rd(M)}. ` : '') + `Block ${nb(M).slice(1)}.`, g: M => ({ pt: nb(M), rg: 1 }) },
       { t: 'Both look good', d: M => `${rd(M)} too. Without load even a dead block can show 13 V.`, nx: 1 },
       { t: 'Give it load', d: M => `Resistor on pack ${rw(M)}: about 30 A, like the UPS at full load.`, g: M => ({ rl: rw(M) }) },
       { t: 'The neighbour', d: 'Holds about 12 V.', g: M => ({ rl: rw(M), pt: nb(M), rg: 1 }) },
@@ -102,20 +102,20 @@
       { t: 'How old is it?', d: 'The maker says: change at least every 4 years. In a hot room earlier.', nx: 1, v: 'ups' },
       { t: 'No battery now', d: 'Tell the bridge: during this work a blackout means dark. Then plug out, packs out.', g: { bp: 0, pin: 0 }, v: 'pack' },
       { t: '20 new blocks', d: 'Same type, same number, all together. Never mix old and new.', g: { nw: 1 } },
-      { t: 'Close up', d: 'Packs in, plug in.', g: { pin: 1, bp: 1 }, v: 'rear' },
-      { t: 'Charge for 48 hours', d: 'Press “Wait 48 h”.', g: { ch: 1 }, v: 'ups' },
-      { t: 'Battery test', d: 'Menu, Control, Start battery test.', g: { run: 1 }, ok: M => M.seen.test === 'ok' },
+      { t: 'Close up', e: 'Put the packs back, then the battery plug.', d: 'Packs in, plug in.', g: { pin: 1, bp: 1 }, v: 'rear' },
+      { t: 'Charge for 48 hours', e: 'A new battery needs 48 hours. Here we jump over them.', d: 'Press “Wait 48 h”.', g: { ch: 1 }, v: 'ups' },
+      { t: 'Battery test', e: 'In the menu choose Control, then “Start battery test”.', d: 'Menu, Control, Start battery test.', g: { run: 1 }, ok: M => M.seen.test === 'ok' },
       { t: 'Good', d: M => `${mi(M)} again. Write the date on the box. Old blocks go ashore: lead and acid.`, nx: 1 }], end: 'All together, 48 h charging, then the test.' },
     hot: { t: 'Too hot', f: 'dust', s: [
       { t: 'A beep every 3 seconds', d: '“Overtemperature”. If it gets 10 °C hotter, the UPS goes to bypass.', nx: 1, v: 'ups' },
       { t: 'Do both fans turn?', d: 'Look at the back.', nx: 1, v: 'rear' },
       { t: 'Yes. Then the way of the air', d: 'The air comes in at the front. Clean it.', g: { cl: 1 }, v: 'home' },
-      { t: 'Let it cool', d: '“Time ×20”.', g: { x: 20 }, ok: M => !M.hot },
-      { t: 'Quiet', d: 'Time ×1. Heat also kills the battery: 10 °C more is about half its life.', g: { x: 1 } }], end: 'Free vents, turning fans, cool room.' }
+      { t: 'Let it cool', e: 'Wait until the red lamp goes out. The time runs faster by itself.', d: '“Time ×20”.', g: { x: 20 }, ok: M => !M.hot },
+      { t: 'Quiet', en: 1, e: 'Heat also kills the battery: 10 °C more is about half its life.', d: 'Time ×1. Heat also kills the battery: 10 °C more is about half its life.', g: { x: 1 } }], end: 'Free vents, turning fans, cool room.' }
   }, LK = Object.keys(LES), LEARN = { old: 'fresh', weak: 'block', short: 'block', fuse: 'nobat', plug: 'nobat', brk: 'supply', low: 'supply', bypm: 'start', rpo: 'start', dust: 'hot', fan: 'hot', mbp: 'back', over: 'over', good: 'test' };
   const CLS = { bat: ['old', 'weak', 'short', 'fuse', 'plug'], run: ['brk', 'low', 'mbp', 'bypm'], dev: ['rpo', 'dust', 'fan', 'over', 'good'] };
-  const VW = [['home', 'Work place'], ['ups', 'Display of the UPS'], ['mbp', 'Bypass box'], ['brd', 'Distribution board'], ['rear', 'Behind the rack'], ['pack', 'Battery on the table'], ['met', 'Multimeter'], ['zoom', 'Close to the tips'], ['rack', 'Everything']], TAB = [['ups', 'UPS'], ['pow', 'Power'], ['box', 'Bypass'], ['bat', 'Battery']];
-  const O = { easy: EZ.easy, key: 'ups', pic: 'upssim', head: 'Blackout in 3, 2, 1. Does your UPS hold?', text: 'Work on a real 8 kVA UPS: blackout, overload, battery test. Take it out over the bypass box and nothing goes dark. Find the weak one of 20 battery blocks.', pk: ['Lesson', 'Practice'], learn: LK.map(k => [k, LES[k].t]), free: [['', 'Any hidden fault'], ['bat', 'Battery'], ['run', 'Supply and bypass'], ['dev', 'UPS and load'], ['free', 'No fault, only try']], md: { learn: `${LK.length} short lessons`, free: `${Object.keys(F).length} hidden problems, with help`, test: 'One problem, 100 points' }, views: VW, panes: [['me', 'Controls'], ['nb', 'Notes']],
+  const VW = [['home', 'Work place'], ['unit', 'UPS and battery'], ['ups', 'Display of the UPS'], ['mbp', 'Bypass box'], ['brd', 'Distribution board'], ['rear', 'Behind the rack'], ['pack', 'Battery on the table'], ['met', 'Multimeter'], ['zoom', 'Close to the tips'], ['rack', 'Everything']], TAB = [['ups', 'UPS'], ['pow', 'Power'], ['box', 'Bypass'], ['bat', 'Battery']];
+  const O = { easy: EZ.easy, key: 'ups', pic: 'upssim', head: 'Blackout in 3, 2, 1. Does your UPS hold?', text: 'Work on a real 8 kVA UPS: blackout, overload, battery test. Take it out with the bypass box and nothing goes dark. Find the weak one of 20 battery blocks.', pk: ['Lesson', 'Practice'], learn: LK.map(k => [k, LES[k].t]), free: [['', 'Any hidden fault'], ['bat', 'Battery'], ['run', 'Supply and bypass'], ['dev', 'UPS and load'], ['free', 'No fault, only try']], md: { learn: `${LK.length} short lessons`, free: `${Object.keys(F).length} hidden problems, with help`, test: 'One problem, 100 points' }, views: VW, panes: [['me', 'Controls'], ['nb', 'Notes']],
     side: `<div class="lp-me"><div class="lp-tl" role="group" aria-label="Controls">${TAB.map(([k, t]) => `<button type="button" data-g="tab:${k}">${t}</button>`).join('')}</div><canvas class="lp-lc" role="img" aria-label="Display of the UPS"></canvas><div class="lp-ky"></div></div><div class="lp-nb"><h4>My readings</h4><div class="lp-ls"></div><div class="lp-an"></div></div>`,
     inst: '<div class="lp-pr"><select data-p2="p" aria-label="Measure at"></select><button type="button" data-k="m0" aria-label="AC volts">V~</button><button type="button" data-k="m1" aria-label="DC volts">V⎓</button><output aria-label="Multimeter">0.0 V</output></div>',
     ct: '<div class="lp-ct"><button type="button" data-k="blk"></button><button type="button" data-k="fast"></button><button type="button" data-k="turn"></button></div>' };
@@ -126,28 +126,28 @@
     const h = { U,
       start(m, v) { const l = m === 'learn' ? LES[v] : null, f = l ? l.f || '' : v === 'free' && m !== 'test' ? '' : pick(m === 'test' || !CLS[v] ? Object.keys(F) : CLS[v]); M = E({ fault: f, s: l ? l.st : '' }); T = { i: 0, f, bad: 0, st: 0, tab: 'ups', hc: 0, v: v || '' }; return l ? l.s[0].v || 'home' : 'home'; },
       model: () => ({ id: 'simups', title: 'UPS with battery module, bypass box and distribution board', alt: '3D work place: open rack with a small distribution board, a manual bypass box, a UPS with blue display and a battery module, beside it a table with a multimeter and the opened battery packs', build: RG.build, motion: { start: Object.assign({}, RG.S0), speed: {}, turn: () => 0 } }),
-      box: v => RG.BOX(v, M.pt0, M.pin),
+      cut: (a, b) => (a === 'rear') !== (b === 'rear'), box: v => RG.BOX(v, M.pt0, M.pin),
       picks: () => { const v = view(), u = (id, p, r) => ({ id, p: p.map(q => q * U), r: r * U }), mid = p => { const [a, b] = RG.at(p); return a.map((q, i) => (q + b[i]) / 2); }, Z = M.out ? 330 : 0; if (v === 'rear') return ['ups', 'bat'].map(p => u('p:' + p, mid(p), p === 'bat' ? 22 : 16)).concat([u('bp', M.bp ? [54, 19, -390] : [54, -130, -480], 26), u('rpo', [77, 104, -358], 12), u('fans', [146, 65, -356], 50), u('fans', [-64, 65, -356], 50)]);
         const a = []; if (v !== 'pack') { a.push(u('rot', [RG.ROT[0], RG.ROT[1], 420], 22), u('qn', [RG.QN[0], RG.QN[1], 420], 20), u('q0', [RG.QX.q0, RG.PY, 366], 18)); E.LD.forEach(([k]) => a.push(u('l' + k, [RG.QX[k], RG.PY, 366], 12))); ['mains', 'box', 'out'].forEach(p => a.push(u('p:' + p, mid(p), 14))); Object.keys(KN).forEach((k, i) => a.push(u(k, [RG.KX[i], RG.KY, 351 + Z], 8.4))); a.push(u('lcd', [0, 68, 351 + Z], 32), u('cl', [146, 65, 348 + Z], 50), u('cl', [-146, 65, 348 + Z], 50), u('ins', [398, 82, 200], 60), u('mod', [0, -65, 350], 60)); }
         if (!M.pin) a.push(u('res', [800, -30, -128], 110)); if (!M.pin) for (let i = 1; i < 21; i++) { const [p, q] = RG.at('B' + i); a.push(u('p:B' + i, [p[0] + 18, p[1] - 8, (p[2] + q[2]) / 2], 30)); } return a; },
       name: k => { const i = k.indexOf(':'); return i > 0 ? pn(k.slice(i + 1)) : { rot: 'Manual bypass switch', qn: 'Normal AC switch', q0: 'Breaker Q0, mains to the bypass box', lcd: 'Display', ins: 'Multimeter', bp: 'Battery plug', rpo: 'RPO plug, remote power off', fans: 'Fan', cl: 'Front of the UPS', mod: 'Battery module', res: 'Load resistor', esc: 'ESC', up: 'Up', dn: 'Down', ok: 'Enter', pw: 'On / off: hold 3 s to start' }[k] || (E.LD.find(q => 'l' + q[0] === k) || [0, k])[1]; },
       live(s) { const d = T.d || M.read(), p = M.pt0; Object.assign(s, { st: p ? (E.place(p) === 'rear' ? 'rear' : 'rack') : view() === 'rear' ? 'rear' : 'rack', pt: p, kn: RG.KN[M.rg], dsp: { tx: d.tx, u: d.u, md: M.rg ? '⎓' : '~', hz: d.hz ? '50.0' : '' }, um: M.um, ul: M.vload(), q0: M.q0, qn: M.qn, rt: M.rot, lr: M.red(), lg: M.green(), ld: M.ld, dis: M.dis, fan: M.fan, dirt: M.dirt, rpo: M.rpo, bp: M.bp, pin: M.pin, out: M.out, rl: M.rl, irl: M.irl(), nw: M.seen.new ? 1 : 0, led: M.led(), lcd: M.lcd() }); },
-      step(dt) { M.step(dt); T.bp = M.beep(); ev(); T.d = M.read(); note(dt); adv(); },
+      step(dt) { if (S && S.Z.on && les()) { const s = les().s[T.i], g = s && G(s); M.x = g && g.x > 1 ? 20 : 1; } M.step(dt); T.bp = M.beep(); ev(); T.d = M.read(); note(dt); adv(); },
       sound: () => ({ id: M, v: { m: ['mot', M.dis ? (M.fan ? 0.07 : 0.045) + (M.T > 45 ? 0.03 : 0) : 0, 0.5], b: ['tone', T.bp ? 0.1 : 0, 2400] }, e: { l: [JSON.stringify(M.ld) + M.q0, 'cb', 'cb'], r: [M.rot + '' + M.qn, 'sw', 'sw'], o: [/^(bat|byp)$/.test(M.mode) || M.run ? 1 : 0, 'rel', 'rel'], p: [M.pt0 + M.rg, 'tap', 'tap'], b: [M.bp + '' + M.pin + M.out + M.bf + M.rpo, 'step', 'step'], s: [M.rl, 'sw', 'rel'], k: [M.scr.p + M.scr.i + (M.pk ? 1 : 0), 'tap', 'tap'], u: [M.um, 'con', 'cof'] } }),
-      ez: { fast: () => (M.x > 1 ? 3 : 6), step() { const l = les(), s = l && l.s[T.i]; return s ? { i: T.i, n: l.s.length, t: tx(s.t), d: tx(s.d), nx: !!s.nx, can: !s.ok || !!s.ok(M, T), v: s.v } : null; }, need() { const l = les(), s = l && l.s[T.i]; return s ? todo(G(s)) : []; }, todo, next: () => click({ g: 'next' }), ready: g => !g.pt || (T.lg === T.sk && M.pt0 === g.pt), key: k => !!KN[k], quick: k => !!KN[k], long: k => k === 'pw' && !M.on, held: k => (k === 'pw' && M.pk ? Math.min(1, M.pt / 3) : 0), clock: on => { M.x = on ? 1 : 0; }, name: k => h.name(k), pick: EZ.pick, view: k => EZ.view(M, k), lab: k => EZ.lab(M, k), part: k => EZ.part(M, k), acts: () => EZ.acts(M), tags: v => EZ.tags(M, v).map(([t, p]) => [t, p.map(q => q * U)]), flow: () => EZ.flow(M), snap: () => EZ.snap(M), said: EZ.said, meter: () => (M.pt0 ? `<small>${pn(M.pt0)}</small><b>${T.d.tx} V</b>${E.PT[M.pt0][1] ? '⎓' : '~'}` : ''), hint: () => hint(), say: () => F[T.f].say,
+      ez: { fast: () => (M.x > 1 ? 3 : 6), step() { const l = les(), s = l && l.s[T.i]; return s ? { i: T.i, n: l.s.length, t: tx(s.t).replace(/^\d\. /, ''), d: tx(s.e || s.d), nx: !!(s.nx || s.en), can: !s.ok || !!s.ok(M, T), v: s.v } : null; }, need() { const l = les(), s = l && l.s[T.i]; return s ? todo(G(s)) : []; }, todo, next: () => click({ g: 'next' }), ready: g => !g.pt || (T.lg === T.sk && M.pt0 === g.pt), key: k => !!KN[k], quick: k => !!KN[k], long: k => k === 'pw' && !M.on, held: k => (k === 'pw' && M.pk ? Math.min(1, M.pt / 3) : 0), clock: on => { M.x = on ? 1 : 0; }, name: k => (k.slice(0, 2) === 'p:' ? EZ.PN(k.slice(2)) : k === 'q0' ? 'Breaker Q0' : k === 'pw' ? 'Hold 3 s' : k === 'rot' ? 'Bypass switch' : h.name(k)), pick: EZ.pick, view: k => EZ.view(M, k), lab: k => EZ.lab(M, k), part: k => EZ.part(M, k), acts: () => EZ.acts(M), tags: v => EZ.tags(M, v).map(([t, p]) => [t, p.map(q => q * U)]), flow: () => EZ.flow(M), snap: () => EZ.snap(M), said: EZ.said, meter: () => (M.pt0 && { rack: ['brd', 'met'], rear: ['rear'], tab: ['pack'] }[E.place(M.pt0)].includes(view()) ? `<small>${EZ.PN(M.pt0)}</small><b>${T.d.tx} V</b>${E.PT[M.pt0][1] ? '⎓' : '~'}` : ''), hint: () => hint(), say: () => F[T.f].say,
         ask: () => { M.txt = []; const a = EZ.ask(M); a.forEach(s => { s.do.forEach(d => { if (d.r) { const f = d.r; d.r = () => { const x = f(); M.txt.push(x); return x; }; } }); const f = s.r; s.r = () => { const x = f(); M.txt = []; return x; }; }); return a; }, found: () => ({ n: E.ANS[F[T.f].g].a[T.f] + (T.f === 'weak' || T.f === 'short' ? `, block ${M.bad1}` : ''), why: F[T.f].why, les: LEARN[T.f] }), answers: () => Object.values(E.ANS).map(g => [g.t, Object.entries(g.a)]) },
       paint, down, up: () => { if (M) M.keyUp(); T.dn = ''; root.querySelectorAll('.dn').forEach(b => b.classList.remove('dn')); ev(); }, size: paint, click
     };
     // ---- what must be done for a goal, first thing first ----
     const menu = i => { const s = M.scr; if (s.p === 'home') return ['ok']; if (s.p === 'menu') return [s.i === 1 ? 'ok' : s.i > 3 ? 'up' : s.i ? 'up' : 'dn']; if (s.p === 'Control') return [s.i === i ? 'ok' : s.i > i ? 'up' : 'dn']; return ['esc']; };
     function todo(g) {
-      if (!g) return []; if (g.um !== undefined && (M.um > 100 ? 1 : 0) !== g.um) return ['blk']; if (g.x && M.x !== g.x) return ['fast']; if (g.sil && !M.sil) return ['esc']; if (g.scr && M.scr.p !== g.scr) return M.scr.p === 'home' ? ['ok'] : M.scr.p === 'menu' ? [M.scr.i ? 'up' : 'ok'] : ['esc']; if (g.page !== undefined && !(M.scr.p === 'Measurements' && M.scr.i === g.page)) return M.scr.p === 'Measurements' ? ['dn'] : M.scr.p === 'home' ? ['ok'] : M.scr.p === 'menu' ? [M.scr.i ? 'up' : 'ok'] : ['esc'];
+      if (!g) return []; if (g.um !== undefined && (M.um > 100 ? 1 : 0) !== g.um) return ['blk']; if (g.x && M.x !== g.x && !(S && S.Z.on)) return ['fast']; if (g.sil && !M.sil) return ['esc']; if (g.scr && M.scr.p !== g.scr) return M.scr.p === 'home' ? ['ok'] : M.scr.p === 'menu' ? [M.scr.i ? 'up' : 'ok'] : ['esc']; if (g.page !== undefined && !(M.scr.p === 'Measurements' && M.scr.i === g.page)) return M.scr.p === 'Measurements' ? ['dn'] : M.scr.p === 'home' ? ['ok'] : M.scr.p === 'menu' ? [M.scr.i ? 'up' : 'ok'] : ['esc'];
       if (g.rpo && !M.rpo) return ['rpo']; if (g.ld) for (const k of Object.keys(g.ld)) if (M.ld[k] !== g.ld[k]) return ['l' + k]; if (g.q0 !== undefined && M.q0 !== g.q0) return ['q0']; if (g.on !== undefined && M.on !== g.on) return ['pw'];
       if (g.by !== undefined && (M.by ? 1 : 0) !== g.by) return !M.dis || M.st ? ['wait'] : menu(0); if (g.rot !== undefined && M.rot !== g.rot) return ['rot']; if (g.out === 0 && M.out) return M.qn ? ['qn'] : ['pull']; if (g.qn !== undefined && M.qn !== g.qn) return ['qn'];
       if (g.rl !== undefined && M.rl !== g.rl) return [g.rl ? 'r' + g.rl : 'r' + M.rl]; if (g.bp === 0 && M.bp) return ['bp']; if (g.pin === 0 && M.pin) return ['pin']; if (g.bf && !M.bf) return ['bf']; if (g.nw && !M.seen.new) return ['nw']; if (g.pin === 1 && !M.pin) return ['pin']; if (g.bp === 1 && !M.bp) return ['bp']; if (g.ch && !M.seen.ch) return ['ch']; if (g.cl && !M.seen.cl) return ['cl'];
       if (g.pt) { if (M.pt0 !== g.pt) return ['p:' + g.pt]; if (M.rg !== g.rg) return ['m' + g.rg]; } if (g.out === 1 && !M.out) return M.dis ? ['wait'] : M.bp ? ['bp'] : ['pull']; if (g.run && !M.run && !M.seen.test) return menu(1); return [];
     }
-    function adv() { const l = les(), st = l && l.s[T.i]; if (!st || st.nx) return; const g = G(st); if ((!todo(g).length || (st.wr && st.ok(M, T))) && (!st.ok || st.ok(M, T)) && (!g || !g.pt || T.lg === T.sk)) { T.i++; T.st = 0; T.lg = ''; ent(l); } }
+    function adv() { const l = les(), st = l && l.s[T.i]; if (!st || st.nx || st.en && S.Z.on) return; const g = G(st); if ((!todo(g).length || (st.wr && st.ok(M, T))) && (!st.ok || st.ok(M, T)) && (!g || !g.pt || T.lg === T.sk)) { T.i++; T.st = 0; T.lg = ''; ent(l); } }
     function ent(l) { const s = l && l.s[T.i]; if (!s || !S || S.Z.on) return; if (s.v) see(s.v); if (!S.wide() && s.w) S.pane(s.w); T.pk = ''; }
     // a reading that stands still for a moment goes to the notes
     function note(dt) { const d = T.d, k = [M.pt0, M.rg, M.rl, M.mode, M.um, M.q0].join(); if (k !== T.sk) { T.sk = k; T.st = 0; T.lg = ''; return; } T.st += dt; if (!d.id && T.st > (M.rl ? 1.4 : 0.6) && T.lg !== k) { T.lg = k; M.note(); } }

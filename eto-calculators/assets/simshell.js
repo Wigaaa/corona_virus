@@ -29,10 +29,10 @@
     }
     const size = () => { if (!api || !api.V) return; api.S.big = fs; api.V.touch(); api.V.size(); };
     function look(quick) { if (!api || !api.V || !run) return; const [a, b, d] = h.box($('.sy-vw').value), q = v => v.map(i => i * U); api.V.look(d, quick || calm, 1.06, 1.04, [q(a), q(b)]); }
-    const go = k => { const s = $('.sy-vw'); if (!k || s.value === k) return; s.value = k; look(); };
+    const go = k => { const s = $('.sy-vw'), a = s.value; if (!k || a === k) return; s.value = k; const cut = h.cut && h.cut(a, k); look(cut); if (cut && !calm) { const f = $('.sy-fig'); f.classList.remove('cut'); void f.offsetWidth; f.classList.add('cut'); } };
     function ring() {
-      if (Z && api && api.V) Z.place(pk, api.V.proj);
-      const r = $('.sy-ring'), w = $('.sy-3d'), q = hl.map(k => pk.find(p => p.id === k)).find(Boolean), a = q && api && api.V && api.V.proj(q.p); if (!a || a[0] < 0 || a[1] < 0 || a[0] > w.clientWidth || a[1] > w.clientHeight) { r.hidden = true; return; } r.hidden = false; const b = api.V.proj([q.p[0] + q.r, q.p[1], q.p[2]]), d = Math.max(26, Math.min(170, Math.abs(b[0] - a[0]) * 2.4)); r.style.cssText = `width:${d}px;height:${d}px;transform:translate(${a[0] - d / 2}px,${a[1] - d / 2}px)`;
+      const r = $('.sy-ring'), w = $('.sy-3d'), q = hl.map(k => pk.find(p => p.id === k)).find(Boolean), a = q && api && api.V && api.V.proj(q.p); if (!a || a[0] < 0 || a[1] < 0 || a[0] > w.clientWidth || a[1] > w.clientHeight) { r.hidden = true; if (Z && api && api.V) Z.place(pk, api.V.proj); return; } r.hidden = false; const b = api.V.proj([q.p[0] + q.r, q.p[1], q.p[2]]), d = Math.max(26, Math.min(170, Math.abs(b[0] - a[0]) * 2.4)); r.style.cssText = `width:${d}px;height:${d}px;transform:translate(${a[0] - d / 2}px,${a[1] - d / 2}px)`;
+      if (Z) Z.place(pk, api.V.proj);
     }
     const say = (c, t) => { if (Z && Z.on) { Z.tell(c, t); return; } const e = $('.sy-ev'); e.hidden = !t; e.className = 'sy-ev ' + c; e.innerHTML = t || ''; evT = t ? performance.now() + (c === 'good' || c === 'info' ? 6000 : 11000) : 0; };
     const bang = () => { sn.hit('bang'); const v = $('.sy-3d'); v.classList.remove('bang'); void v.offsetWidth; v.classList.add('bang'); if (touch && navigator.vibrate) navigator.vibrate([120, 40, 160]); };
