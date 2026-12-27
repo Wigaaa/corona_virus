@@ -301,7 +301,7 @@
   // page type: knowledge guides vs calculators (badge + home filter)
   const GUIDES = ['slipringguide', 'dprefs', 'dpdrills', 'dpcontrol', 'dpfmea', 'dppower', 'dpsensors', 'dieselelectric', 'ervent', 'cpp', 'masterclock', 'faultrca', 'metrouble', 'meemis', 'medf', 'mestart', 'meelec', 'meomd', 'mesensors', 'mesafety', 'meremote', 'dieselbasics', 'waps', 'dcbasics', 'acbasics', 'threephase', 'pfbasics', 'magbasics', 'elecbasics', 'boiler', 'earthbasics', 'protbasics', 'pmsguide', 'cablefault', 'emergency', 'condition', 'earthfault', 'iasplc', 'energyeff', 'shaftgen', 'cathodic', 'upsguide', 'liion', 'trafoguide', 'motorguide', 'hvsystems', 'protrelays', 'starters', 'irtesting', 'ctrlcomp', 'proxsensors', 'levelflow', 'tankgauge', 'pidcontrol', 'ctrlvalves', 'ums', 'solasel', 'psc', 'ismcode', 'stcw', 'hybrid', 'solarpv', 'eship', 'fuelcell', 'steering', 'deckmach', 'wtdoors', 'cyber', 'gmdss', 'ssas', 'shipnet', 'mass', 'gyro', 'magcompass', 'gnss', 'speedlog', 'anemometer', 'echosounder', 'radar', 'ecdis', 'ais', 'autopilot', 'bnwas', 'bam', 'vdr', 'navlights', 'bridgewin', 'whistle', 'lightning', 'navtex', 'vhfmfhf', 'epirbsart', 'lightingguide', 'cableguide', 'harmguide', 'rawwater', 'jetting', 'drilling', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'owsguide', 'bwms', 'dpsystem', 'thrusterguide', 'thrustertunnel', 'thrusterazimuth', 'thrusterpod', 'thrustervsp', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'firedet', 'watermist', 'co2fixed', 'firepumps', 'firedoors', 'gapa', 'lsadavit', 'pumps', 'craneguide', 'helideck', 'offmark', 'chiller', 'provref', 'reefer', 'shiplift', 'galley', 'laundry', 'telephones', 'entertainment', 'hotwater', 'cabinelec', 'hospcall', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'gasentry', 'instruments', 'metertricks', 'workshop', 'handover', 'drawings', 'survey', 'interview', 'glossary'];
   // page type: guide, model (3D model pages, named …3d.html) or calc
-  PAGES.forEach(p => { if (/^(sync|start|pid|plc|ef|prot|mm|loop)sim/.test(p.f)) p.sim = 1; p.t = GUIDES.includes(p.f.slice(0, -5)) ? 'guide' : /3d\.html$/.test(p.f) ? 'model' : 'calc'; });
+  PAGES.forEach(p => { if (/^(sync|start|pid|plc|ef|prot|mm|loop|avr|ups)sim/.test(p.f)) p.sim = 1; p.t = GUIDES.includes(p.f.slice(0, -5)) ? 'guide' : /3d\.html$/.test(p.f) ? 'model' : 'calc'; });
 
   // home layout: 'A' = three sections (Guides | Calculators | 3D Models) with groups (chosen); 'B' = 8 levels
   const LAYOUT = 'A';
@@ -346,7 +346,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.05.30';
+  const VERSION = '2027.05.31';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -439,15 +439,20 @@
   const BUNDLE = !!window.ETO_BUNDLE, REG = {};
   // website build (ETO_LAZY): pages, word index, glossary and sources are separate files, each read once
   const got = {}, have = {};
+  // each file carries its own mark (list ETO_H from the build), so the browser keeps it until this file changes
+  const ver = f => { const m = (window.ETO_H || {})[f.slice(0, 13) === 'assets/pages/' ? f.slice(13, -3) : '+' + f.slice(7)]; return m ? f + '?v=' + m : f; };
   // the glossary page reads its word list while it starts, so the list comes first
   const lazy = !window.ETO_LAZY ? null : src => got[src] || (got[src] = (src === 'assets/pages/glossary.js' ? lazy('assets/glossary.js') : Promise.resolve()).then(() => new Promise((ok, no) => {
-    const s = document.createElement('script'); s.src = src + '?v=' + VERSION; s.async = true;
+    const css = /css$/.test(src), s = document.createElement(css ? 'link' : 'script'); if (css) { s.rel = 'stylesheet'; s.href = ver(src); } else { s.src = ver(src); s.async = true; }
     s.onload = () => { have[src] = true; ok(); }; s.onerror = () => { s.remove(); no(new Error(src)); };
     document.head.appendChild(s);
   })).catch(e => { delete got[src]; throw e; }));
+  // 3D models that a simulator borrows (read by build_single_file.py too)
+  const SIMUSE = { "sync": ["msb"], "start": ["overload"], "pid": ["pump"], "plc": ["compressor", "overload"], "ef": ["msb", "motor"], "prot": ["msb", "motor"], "mm": ["motor", "multimeter", "overload"], "avr": ["alternator", "avr", "multimeter"], "loop": ["transmitter"], "ups": ["ups", "multimeter"] };
   // every file a page needs; it is drawn only when all of them are here (its own file may be read ahead and arrive first)
-  const needs = f => ['assets/sources.js', 'assets/pages/' + f.replace(/html$/, 'js')].concat(/3d\.html$/.test(f) ? 'assets/v3d.js' : [], f === 'glossary.html' ? 'assets/glossary.js' : [], f === 'syncsim.html' ? ['assets/v3d.js', 'assets/pages/msb3d.js'] : [], f === 'startsim.html' ? ['assets/v3d.js', 'assets/pages/overload3d.js'] : [], f === 'pidsim.html' ? ['assets/v3d.js', 'assets/pages/pump3d.js'] : [], f === 'plcsim.html' ? ['assets/v3d.js', 'assets/pages/compressor3d.js', 'assets/pages/overload3d.js'] : [], /^(ef|prot)sim/.test(f) ? ['assets/v3d.js', 'assets/pages/msb3d.js', 'assets/pages/motor3d.js'] : [], f === 'mmsim.html' ? ['assets/v3d.js', 'assets/pages/motor3d.js', 'assets/pages/multimeter3d.js', 'assets/pages/overload3d.js'] : [], f === 'avrsim.html' ? ['assets/v3d.js', 'assets/pages/alternator3d.js', 'assets/pages/avr3d.js', 'assets/pages/multimeter3d.js'] : [], f === 'loopsim.html' ? ['assets/v3d.js', 'assets/pages/transmitter3d.js'] : [], f === 'upssim.html' ? ['assets/v3d.js', 'assets/pages/ups3d.js', 'assets/pages/multimeter3d.js'] : []);
+  const needs = f => ['assets/sources.js', 'assets/pages/' + f.replace(/html$/, 'js')].concat(/(3d|sim)\.html$/.test(f) ? 'assets/sim.css' : [], /3d\.html$/.test(f) ? 'assets/v3d.js' : [], f === 'glossary.html' ? 'assets/glossary.js' : [], f === 'troubleshoot.html' ? 'assets/faults.js' : [], SIMUSE[f.slice(0, -8)] && /sim\.html$/.test(f) ? ['assets/v3d.js'].concat(SIMUSE[f.slice(0, -8)].map(x => 'assets/pages/' + x + '3d.js')) : []);
   const href = f => (BUNDLE ? (f === 'index.html' ? '#' : '#' + f) : f);
+  const EXTRA = ['tips.html', 'stats.html', 'training.html']; // pages that are not in a topic
   // home-page topic slug (#topic/<slug>) and link to it
   const slug = g => (g.sec === 'calc' ? 'calc-' : g.sec === 'model' ? '3d-' : 'guide-') + g.name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const topicHref = g => (BUNDLE ? '' : 'index.html') + '#topic/' + slug(g);
@@ -509,7 +514,7 @@
   function topNav() {
     const ch = (k, f, e, t, ext) => `<a class="ch k-${k}" href="${ext ? f : href(f)}"${ext ? ' target="_blank" rel="noopener"' : ''} aria-label="${t}" title="${t}"><span class="e" aria-hidden="true">${e}</span><span class="t">${t}</span></a>`;
     return `<nav class="chips" aria-label="Handbook">` +
-      ch('gl', 'glossary.html', '📖', 'Glossary') + ch('tp', 'tips.html', '💡', 'Quick tips') + ch('sg', WA_SUGGEST, '💬', 'Suggest', true) + ch('ab', 'about.html', 'ℹ️', 'About') +
+      ch('tr', 'training.html', '🎓', 'My training') + ch('gl', 'glossary.html', '📖', 'Glossary') + ch('tp', 'tips.html', '💡', 'Quick tips') + ch('sg', WA_SUGGEST, '💬', 'Suggest', true) + ch('ab', 'about.html', 'ℹ️', 'About') +
       `<button type="button" class="tsw" role="switch" aria-checked="${isDark()}" aria-label="Dark mode" title="Light / dark mode"><svg class="su" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></svg><svg class="mo" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z"/></svg></button></nav>`;
   }
   if (typeof document !== 'undefined' && document.addEventListener) {
@@ -533,6 +538,47 @@
     has(f) { return fav.all().includes(f); },
     toggle(f) { const a = fav.all(), on = !a.includes(f); try { localStorage.setItem('eto:fav', JSON.stringify(on ? [f, ...a] : a.filter(x => x !== f))); } catch (e) { /* ignore */ } return fav.has(f); }
   };
+  // “Practise it”: the simulator lessons, 3D models and calculators of a guide, and the way back to the guides (list ETO_LINK in assets/sources.js)
+  const at = (f, id) => href(f) + (id ? (BUNDLE ? ':' : '#') + id : ''), nameOf = f => { const p = PAGES.find(x => x.f === f); return p ? p.n.replace(/\s*\((Guide|Offshore)\)$/, '').replace(/ 3D Model$/, '').replace(/ Simulator$/, '') : ''; };
+  const doneL = k => { try { const a = JSON.parse(localStorage.getItem('eto:done:' + k) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+  const lessonLink = (x, cls, bare) => { const [s, l] = x.split(':'), L = window.ETO_LEARN && window.ETO_LEARN[s], n = L && L.l.find(z => z[0] === l); if (!L) return ''; return `<a${cls ? ` class="${cls}"` : ''} href="${at(s + 'sim.html', n ? 'sim~' + l : '')}">${n ? `${esc(n[1])}${doneL(s).includes(l) ? '<i>done</i>' : ''}${bare ? '' : `<small>${esc(nameOf(s + 'sim.html'))}</small>`}` : esc(nameOf(s + 'sim.html'))}</a>`; };
+  function related(file) {
+    const M = window.ETO_LINK, k = file.slice(0, -5); if (!M || !window.ETO_LEARN) return null;
+    const own = M[k] ? M[k].split(' ') : [], sk = /sim$/.test(k) ? k.slice(0, -3) : '', isG = f => (PAGES.find(p => p.f === f + '.html') || {}).t === 'guide', S = x => !!window.ETO_LEARN[x.split(':')[0]];
+    const g = Object.keys(M).filter(x => x !== k && isG(x)).map(x => { const t = M[x].split(' '), n = t.filter(y => (sk ? y.split(':')[0] === sk : y === k)).length; return [x, n, t.findIndex(y => (sk ? y.split(':')[0] === sk : y === k))]; }).filter(x => x[1]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map(x => x[0]);
+    return { sims: own.filter(S), models: own.filter(x => /3d$/.test(x)), calcs: own.filter(x => !S(x) && !/3d$/.test(x)), guides: isG(k) ? [] : g.slice(0, 5) };
+  }
+  function practice(file) {
+    const r = related(file); if (!r) return ''; const pl = (n, w) => (n ? `${n} ${w}${n > 1 ? 's' : ''}` : ''), les = r.sims.filter(x => x.includes(':')).length, link = x => `<a href="${href(x + '.html')}">${esc(nameOf(x + '.html'))}</a>`;
+    const one = les === r.sims.length && new Set(r.sims.map(x => x.split(':')[0])).size === 1 ? r.sims[0].split(':')[0] : '';
+    const G = [['Read the guide', r.guides.map(link)], [one ? nameOf(one + 'sim.html') + ' Simulator' : 'In the simulator', r.sims.map(x => lessonLink(x, '', one))], ['In 3D', r.models.map(link)], ['Calculate', r.calcs.map(link)]].filter(x => x[1].length); if (!G.length) return '';
+    const read = !!r.guides.length, t = read ? 'Read about it' : 'Practise it', s = [pl(r.guides.length, 'guide'), pl(les, 'lesson'), pl(r.sims.length - les, 'simulator'), pl(r.models.length, 'model'), pl(r.calcs.length, 'calculator')].filter(Boolean).join(', ');
+    return `<nav class="prx" aria-label="${t}"><button type="button" class="prx-h" aria-expanded="false"><b>${t}</b><span>${s}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="prx-b">${G.map(([h, a]) => `<section><h2>${h}</h2><div>${a.join('')}</div></section>`).join('')}</div></nav>`;
+  }
+  // a link like upssim.html#sim~out opens the simulator with this lesson; waits for the small-screen message
+  function lesson(k) {
+    const t0 = Date.now(), file = location.href, go = () => { if (location.href !== file || Date.now() - t0 > 60000) return; const e = [...document.querySelectorAll('#panel *')].find(x => x.sim); if (!e || document.querySelector('dialog.smn[open]')) { setTimeout(go, 120); return; } if (e.sim.lesson) e.sim.lesson(k, true); else e.sim.begin('learn', k); }; setTimeout(go, 0);
+  }
+  // the next lesson for “My training”: a simulator that is begun and nearest to its end, else the first one not begun; order from basic to difficult
+  const SIMORDER = ['mm', 'start', 'loop', 'ups', 'avr', 'sync', 'prot', 'ef', 'pid', 'plc', 'pms'];
+  function nextLesson() {
+    const S = SIMORDER.map(k => { const L = ((window.ETO_LEARN || {})[k] || { l: [] }).l, d = doneL(k), open = L.filter(x => !d.includes(x[0])); return { k, n: L.length, d: L.length - open.length, l: open[0] && open[0][0], t: open[0] && open[0][1], i: open[0] && L.indexOf(open[0]) + 1 }; }).filter(s => s.l);
+    return S.filter(s => s.d).sort((a, b) => a.n - a.d - (b.n - b.d))[0] || S[0] || null;
+  }
+  // faults found in a simulator, for “My training”
+  const found = (k, f) => { if (f) keep('eto:found:' + k, [], a => { if (!a.includes(f)) a.push(f); }); };
+  // search by alarm or symptom: the rows of assets/faults.js, best first. Every word must be there; if nothing fits, rows with most of the words
+  const SAME = [['generator', 'alternator', 'dg'], ['earth', 'ground', 'insulation', 'imd', 'megger', 'megohm'], ['breaker', 'acb', 'mccb', 'mcb'], ['vfd', 'drive', 'inverter', 'converter'], ['hot', 'overheating', 'temperature', 'overheat', 'heat'], ['trip', 'trips', 'tripped', 'tripping'], ['noise', 'noisy', 'vibration'], ['battery', 'batteries', 'autonomy'], ['lamp', 'light', 'lantern'], ['synchronise', 'synchronize', 'sync', 'synchronising'], ['swing', 'swings', 'hunting', 'unstable'], ['dead', 'blackout'], ['communication', 'network', 'comms'], ['leak', 'leaking', 'water']];
+  const DROP = new Set('the a an and or of to in on is are was does do not no my it its at for with when from has have wont doesnt cannot cant will'.split(' ')), NEG = /\b(not|no|wont|won t|cannot|cant|doesnt|doesn t|does not|fails?|failed|failure)\b/;
+  function faults(q, pg) {
+    const R = window.ETO_FAULTS || [], low = t => ' ' + t.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9.≤≥%]+/g, ' ') + ' ', raw = low(q), W = raw.trim().split(' ').filter(w => w && !DROP.has(w)).map(w => (SAME.find(s => s.includes(w)) || [w]).map((x, i, a) => [x, x === w || a.length === 1])), neg = NEG.test(raw);
+    if (!W.length) return pg ? R.filter(r => pg(r[0])).map(r => [1, r]) : []; const stem = w => (w.length > 5 ? w.replace(/(ings?|ed|es|s)$/, '') : w.length > 3 ? w.replace(/s$/, '') : w), P = {};
+    const hit = (t, w) => w.reduce((a, [x, own]) => Math.max(a, t.includes(' ' + x + ' ') ? (own ? 1 : 0.7) : t.includes(' ' + stem(x)) ? (own ? 0.85 : 0.55) : 0), 0), out = [];
+    for (const r of R) { if (pg && !pg(r[0])) continue; const s = r.s || (r.s = low(r[2])), n = P[r[0]] || (P[r[0]] = low(nameOf(r[0] + '.html'))), z = r.z || (r.z = low(r[3] + ' ' + r[4])); let sum = 0, k = 0, see = 0;
+      for (const w of W) { const a = hit(s, w), b = hit(n, w), c = hit(z, w); if (a) see++; if (a || b || c) k++; sum += Math.max(a * 10, b * 6, c * 2); }
+      if (k) out.push([k / W.length * 100 + sum + (see ? 6 : 0) + (see && s.includes(raw.trim()) ? 12 : 0) + (neg && NEG.test(s) ? 3 : 0) + (r[0] === 'troubleshoot' ? 5 : 0) + (r[5] ? 1 : 0) - s.length / 40, r, k, see]); }
+    const top = Math.max(0, ...out.map(x => x[2])); return out.filter(x => x[2] === top && (top === W.length || top >= W.length / 2)).sort((a, b) => b[0] - a[0]);
+  }
   function skeleton(cfg) {
     const me = PAGES.find(p => p.f === cfg.file) || {};
     const k = ORDERED.indexOf(me);
@@ -540,7 +586,7 @@
     const opts = (k < 0 ? `<option selected disabled>${cfg.icon}  ${esc(cfg.title)}</option>` : '') + ORDERED.map(p => `<option value="${p.f}" ${p.f === cfg.file ? 'selected' : ''}>${p.i}  ${esc(p.n)}</option>`).join('');
     const lv = LEVELS[me.lvl];
     const grp = GROUPS.find(g => g.files.includes(cfg.file));
-    const crumb = LAYOUT === 'A' && grp ? `<div class="crumb"><a class="ct" href="${(BUNDLE ? '' : 'index.html') + (grp.sec === 'calc' ? '#calculators' : grp.sec === 'model' ? '#3d-models' : '#guides')}">${grp.sec === 'calc' ? '🧮 Calculators' : grp.sec === 'model' ? '🧊 3D Models' : '📘 Guides'}</a><a href="${topicHref(grp)}" title="All pages in this topic">${esc(grp.name)}</a></div>` : lv ? `<div class="crumb"><b>Level ${me.lvl}</b>${esc(lv[0])}</div>` : '';
+    const crumb = LAYOUT === 'A' && grp ? `<div class="crumb"><a class="ct" href="${(BUNDLE ? '' : 'index.html') + (/sim\.html$/.test(cfg.file) ? '#simulators' : grp.sec === 'calc' ? '#calculators' : grp.sec === 'model' ? '#3d-models' : '#guides')}">${/sim\.html$/.test(cfg.file) ? '🎛️ Simulators' : grp.sec === 'calc' ? '🧮 Calculators' : grp.sec === 'model' ? '🧊 3D Models' : '📘 Guides'}</a><a href="${topicHref(grp)}" title="All pages in this topic">${esc(grp.name)}</a></div>` : lv ? `<div class="crumb"><b>Level ${me.lvl}</b>${esc(lv[0])}</div>` : '';
     return `
 <a class="skip" href="#panel">Skip to content</a>
 <header class="top nt pg"><a class="home" href="${href('index.html')}" aria-label="ETO Handbook – home"><span class="back" aria-hidden="true">◀</span><span class="logo" aria-hidden="true">📘</span><span class="txt">ETO Handbook</span></a>
@@ -548,10 +594,11 @@
   ${topNav()}</header>
 <section class="hero"><div class="ico" aria-hidden="true">${cfg.icon}</div><div>${crumb}<h1>${esc(cfg.title)}</h1><p>${esc(cfg.subtitle)}</p>
   <div class="chips">${(cfg.refs || []).map(r => `<span class="chip">${esc(r)}</span>`).join('')}</div></div>${me.f ? `<button type="button" class="fav" id="fav" aria-pressed="${fav.has(me.f)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.200 2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 16.900l-5.400 3 1.100-6.100L3.200 9.600l6.100-.8Z"/></svg><span>Favourite</span></button>` : ''}</section>
+${practice(cfg.file)}
 <div class="layout${cfg.one ? ' one' : ''}"><nav class="tabs" id="tabs" aria-label="Sections of this page"><div class="tabs-h"><span>Sections</span><span>${cfg.calcs.length}</span></div></nav><main class="panel" id="panel" tabindex="-1"></main></div>
 <footer><div class="nav">${prev ? `<a href="${href(prev.f)}">◀ ${esc(prev.n)}</a>` : ''}</div>
   <div class="nav">${next ? `<a href="${href(next.f)}">${esc(next.n)} ▶</a>` : ''}</div>
-  <div class="nav"><button type="button" class="fprint" id="print">🖨 Print this page</button> · <a href="${href('tips.html')}">💡 Quick tips</a> · <a href="${href('about.html')}">ℹ️ About / Credits</a> · <a href="https://wa.me/201067686499?text=Hi%20Wagdy%2C%20topic%20suggestion%20for%20the%20ETO%20Handbook%3A%20" target="_blank" rel="noopener">💬 Suggest a topic</a></div>
+  <div class="nav"><button type="button" class="fprint" id="print">🖨 Print this page</button> · <a href="${href('training.html')}">🎓 My training</a> · <a href="${href('tips.html')}">💡 Quick tips</a> · <a href="${href('about.html')}">ℹ️ About / Credits</a> · <a href="https://wa.me/201067686499?text=Hi%20Wagdy%2C%20topic%20suggestion%20for%20the%20ETO%20Handbook%3A%20" target="_blank" rel="noopener">💬 Suggest a topic</a></div>
   <div class="eto-copy" role="note">${esc(COPY)}</div>
   <div class="disc" role="note">⚠ Calculation aid only. Always verify against the vessel's electrical drawings, equipment nameplates, manufacturer data and class / flag rules before acting on any result.</div></footer>`;
   }
@@ -583,6 +630,7 @@
     app.innerHTML = skeleton(cfg);
     smallNote(cfg);
     const tabs = document.getElementById('tabs'), panel = document.getElementById('panel');
+    const px = app.querySelector('.prx-h'); if (px) px.onclick = () => px.setAttribute('aria-expanded', px.parentNode.classList.toggle('open'));
     app.querySelector('.jump').onchange = e => (location.href = href(e.target.value));
     document.getElementById('print').onclick = () => window.print();
     const fb = document.getElementById('fav');
@@ -841,7 +889,11 @@
       return wrap;
     }
 
-    return { go: id => { const c = cfg.calcs.find(x => x.id === id); show(c || cfg.calcs[0]); if (!c && id && cfg.onId) cfg.onId(id); } };
+    // #page:section~value: a choice in the section (c.arg = name of the input, or a function), or a lesson of a simulator
+    return { go: full => { const [id, a0] = String(full || '').split('~'); let a = a0 || ''; try { a = decodeURIComponent(a); } catch (e) { /* as it is */ } const c = cfg.calcs.find(x => x.id === id), sim = a && id === 'sim' && /sim\.html$/.test(cfg.file);
+      if (sim) try { if (localStorage.getItem('eto:simlv') === 'expert') localStorage.setItem('eto:simlv', 'easy'); } catch (e) { /* private window */ } // the lessons belong to the guided levels
+      if (c && a && typeof c.arg === 'string') save(c, Object.assign(load(c), { [c.arg]: a })); if (c && typeof c.arg === 'function') c.arg(a);
+      show(c || cfg.calcs[0]); if (sim) lesson(a); if (!c && id && cfg.onId) cfg.onId(id); } };
   }
 
   // old combined navigation guides (v2026.12.1) → single-equipment guides; old links redirect
@@ -861,8 +913,8 @@
       const mv = MOVED[f];
       if (mv && (mv[id] || mv[''])) { const t = (mv[id] || mv['']); location.replace('#' + t + '.html'); return; }
       const cfg = REG[f];
-      if (lazy && (f === 'tips.html' || f === 'stats.html' || PAGES.some(p => p.f === f)) && !(cfg && needs(f).every(s => have[s]))) { fetchPage(f); return; }
-      busy(false);
+      if (lazy && (EXTRA.includes(f) || PAGES.some(p => p.f === f)) && !(cfg && needs(f).every(s => have[s]))) { fetchPage(f); return; }
+      busy(false); document.documentElement.classList.remove('deep');
       if (f === 'about.html') {
         iv.style.display = 'none'; app.style.display = 'none'; av.style.display = ''; cur = null; window.scrollTo(0, 0);
         document.title = 'About & Credits';
@@ -913,8 +965,8 @@
     };
     // read ahead when a link to a page is touched or pointed at
     if (lazy) ['pointerover', 'touchstart', 'focusin'].forEach(t => document.addEventListener(t, e => {
-      const a = e.target.closest && e.target.closest('a[href^="#"]'), f = a && a.getAttribute('href').slice(1).split(':')[0];
-      if (f && !REG[f] && PAGES.some(p => p.f === f)) needs(f).forEach(s => lazy(s).catch(() => {}));
+      const a = e.target.closest && e.target.closest('a[href^="#"]'), f = a && !(t === 'pointerover' && a.closest('#dd')) && a.getAttribute('href').slice(1).split(':')[0];
+      if (f && !REG[f] && (EXTRA.includes(f) || PAGES.some(p => p.f === f))) needs(f).forEach(s => lazy(s).catch(() => {}));
     }, { passive: true }));
     window.addEventListener('hashchange', route);
     route();
@@ -1153,7 +1205,8 @@
     const pc = Math.round(ok / n * 100), lv = pc >= 90 ? ['ok', '🏆 Excellent – you know this system well.'] : pc >= 70 ? ['ok', '👍 Good – review the questions you missed.'] : pc >= 50 ? ['warn', '📖 Fair – read the guide tabs again and retry.'] : ['bad', '🔁 Needs review – go through the guide, then try again.'];
     keep('eto:quiz', {}, a => { const o = a[z.dataset.q]; if (!o || ok / n >= o[0] / o[1]) a[z.dataset.q] = [ok, n]; }); // the best result counts
     box.className = 'qscore ' + lv[0];
-    box.innerHTML = `<b>Your score: ${ok} / ${n} (${pc} %)</b><span>${lv[1]}</span>`;
+    const rl = related(z.dataset.q + '.html'), nx = rl && rl.sims.find(x => x.includes(':'));
+    box.innerHTML = `<b>Your score: ${ok} / ${n} (${pc} %)</b><span>${lv[1]}</span>` + (nx ? `<div class="qpr"><span>Now practise it</span>${lessonLink(nx)}</div>` : '');
   }
   if (typeof document !== 'undefined' && document.addEventListener) {
     document.addEventListener('click', e => {
@@ -1253,5 +1306,5 @@
     ['PMS / DP / Blackout Simulator', 'Trip a generator, lose a DP bus or black out the ship, and watch what happens on a live diagram.', 'pmssim.html', 'pms'],
     ['Jacking Training & Simulator', 'Jack-up jacking system: drives, brakes and operations, with a simulator.', 'https://jacking-sim.academy4eto.workers.dev/', 'jackup'],
     ['Encoders Training & Simulator', 'Encoder types, signals, wiring and fault finding, with a simulator.', 'https://encoders.academy4eto.workers.dev/', 'encoder']];
-  window.ETO = { SIMS, lazy, lend: {}, fav, fig, D, topNav, slug, OWNER, VERSION, DPSIM_URL, promoDP, BUILD, COPY, PAGES, LEVELS, GROUPS, LAYOUT, S3, STD_SIZES, STD_BREAKERS, STD_FUSES, esc, ui, fmt, R, lvl, std, rho, res, interp, vdrop, units, fmtAuto, reportHead, chart, page, start };
+  window.ETO = { ver, SIMS, EXTRA, at, nameOf, doneL, SIMORDER, nextLesson, found, faults, lessonLink, related, lazy, lend: {}, fav, fig, D, topNav, slug, OWNER, VERSION, DPSIM_URL, promoDP, BUILD, COPY, PAGES, LEVELS, GROUPS, LAYOUT, S3, STD_SIZES, STD_BREAKERS, STD_FUSES, esc, ui, fmt, R, lvl, std, rho, res, interp, vdrop, units, fmtAuto, reportHead, chart, page, start };
 })();

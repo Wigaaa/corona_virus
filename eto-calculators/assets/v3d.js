@@ -16,7 +16,7 @@
     if (!libP) libP = new Promise((ok, no) => {
       const s = document.createElement('script'), src = document.getElementById('t3src');
       if (src) { s.textContent = src.textContent; document.head.appendChild(s); window.T3 ? ok(window.T3) : no(new Error('3D library blocked')); }
-      else { s.src = 'assets/three.min.js'; s.onload = () => ok(window.T3); s.onerror = () => no(new Error('3D library not found')); document.head.appendChild(s); }
+      else { s.src = window.ETO && ETO.ver ? ETO.ver('assets/three.min.js') : 'assets/three.min.js'; s.onload = () => ok(window.T3); s.onerror = () => no(new Error('3D library not found')); document.head.appendChild(s); }
     });
     return libP;
   }

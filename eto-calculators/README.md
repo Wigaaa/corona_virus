@@ -4,7 +4,7 @@
 
 Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any browser on a phone, tablet or laptop, no install. The website is the folder `site/` (small `index.html`; every page, picture and 3D model is a separate file that is read when it is opened). `ETO-Handbook.html` is the same handbook in one file, for tests and offline copies; `index.html` is the multi-page development version.
 
-**279 pages · 31 calculator pages (267 calculators) + 152 guides + 88 3D models + 14 simulators · 526 interactive drawings · 149 quizzes / 1202 questions · 243 standards cited · 326-term glossary** – v2027.04.29
+**279 pages · 29 calculator pages (267 calculators) + 152 guides + 88 3D models + 14 simulators · 526 interactive drawings · 149 quizzes / 1202 questions · 243 standards cited · 326-term glossary** – v2027.04.29
 
 ### 🧮 Calculators
 | Group | Pages |
@@ -46,6 +46,10 @@ Guides in groups 1–7 end with a **📝 Quick quiz** tab (8 questions each, ins
 - `python3 build_single_file.py` rebuilds `ETO-Handbook.html` and the website folder `site/` after edits. Release: `marketing/eto-handbook-site-vX.zip` holds the contents of `site/`; upload that folder to Cloudflare (all files, not only `index.html`). For the release file set `TERSER=/path/to/terser` (or have `terser` on PATH) – the code is then scrambled (minified + mangled). `node tests/bundle.js` checks the built file.
 - Every number on the home page, the About page and at the top of this file is counted from the code by `tools/counts.js` and written by the build. Never type one by hand. `node tools/counts.js check` compares them, `node tools/counts.js list` shows which standards are counted.
 - The build also runs `tools/build_search_index.py`, which writes `assets/searchidx.js` – the word index of every page section used by the home-page search (do not edit it by hand).
+- `tools/build_faults.js` (run by the build) reads the fault tables of all guides and writes `assets/faults.js`, the list behind **Search by alarm or symptom** (`troubleshoot.html#find`) and the home search. `node tools/build_faults.js list` prints it. The links from a symptom to a simulator lesson are the hand-checked list `PR` in that file.
+- The **Practise it** bar under the head of each page comes from the list `ETO_LINK` in `assets/sources.js` (guide: lessons, 3D models, calculators; the way back to the guides is derived). `node tools/lessons.js` reads the lessons from the simulators, `node tools/lessons.js check` also checks every address. A lesson has an address: `upssim.html#sim~out`; so has a symptom search: `troubleshoot.html#find~low%20insulation`.
+- **My training** (`training.html`) shows what the pages saved in the browser: `eto:done:<sim>` lessons, `eto:found:<sim>` faults found, `eto:<sim>best` best test, `eto:quiz` quiz results.
+- **Speed.** The website build puts simulator and 3D styles into `assets/sim.css`, the search words into `assets/searchwords.js`, pictures and fonts into files, and gives each file a mark of its content (`?v=`), so the browser keeps it until it changes (`_headers`). `node tests/speed.js` measures the loading times on a slow ship line.
 - Training & simulators by the same author: DP Training & Simulator (https://dp.academy4eto.workers.dev/), Jacking Training & Simulator (https://jacking-sim.academy4eto.workers.dev/), Encoders Training & Simulator (https://encoders.academy4eto.workers.dev/) – linked from the home page, the Academy menu, the DP guide and the About page.
 - © 2026 Wagdy Mohamed Abdel Aziz – all rights reserved, see `LICENSE`. Every page shows the copyright and version, printouts carry a watermark, and the app shows a warning if the author's name is removed or changed.
 - Inputs are remembered in the browser (localStorage).

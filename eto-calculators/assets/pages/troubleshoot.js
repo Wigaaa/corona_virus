@@ -1,5 +1,21 @@
 (function () {
   const { esc } = ETO;
+  // ---- Search by alarm or symptom: the rows come from the fault tables of all guides (assets/faults.js) ----
+  const FF = { q: '', g: '', n: 8 }, GR = ETO.GROUPS.filter(g => g.sec === 'guide'), pg = r => r[0] + '.html', inG = s => { const g = GR.find(x => ETO.slug(x) === s); return g ? k => g.files.includes(k + '.html') : null; };
+  const items = t => { const L = t.split(/;\s+/).filter(Boolean), up = x => x.charAt(0).toUpperCase() + x.slice(1); return L.length > 1 ? `<ul>${L.map(x => `<li>${esc(up(x))}</li>`).join('')}</ul>` : `<p>${esc(up(t))}</p>`; };
+  const card = (r, open) => `<details class="ff-r"${open ? ' open' : ''}><summary><b>${esc(r[2])}</b><span>${esc(ETO.nameOf(pg(r)))}</span></summary><div>${r[3] ? `<h4>Likely causes</h4>${items(r[3])}` : ''}${r[4] ? `<h4>Check first</h4>${items(r[4])}` : ''}<p class="ff-l"><a href="${ETO.at(pg(r), r[1])}">${r[0] === 'troubleshoot' ? 'All checks and values' : 'Open the guide here'}</a>${r[5] ? ETO.lessonLink(r[5], 'pr').replace('">', '"><u>Practise it</u> ') : ''}</p></div></details>`;
+  function ffDraw(box) {
+    const g = inG(FF.g), L = FF.q.trim() || g ? ETO.faults(FF.q, g) : [], all = window.ETO_FAULTS || [];
+    if (!L.length) { box.innerHTML = (FF.q.trim() ? '<p class="ff-c" role="status">Nothing fits. Use fewer words, for example only the equipment: “radar”, “pump”, “UPS”.</p>' : `<p class="ff-c">${all.length} alarms and symptoms from ${new Set(all.map(r => r[0])).size} guides. Or choose the equipment:</p>`) +
+      `<div class="ff-g">${GR.map(x => [x, all.filter(r => x.files.includes(pg(r))).length]).filter(x => x[1]).map(([x, n]) => `<button type="button" data-g="${ETO.slug(x)}">${esc(x.name)}<b>${n}</b></button>`).join('')}</div>`; return; }
+    const nm = g ? GR.find(x => ETO.slug(x) === FF.g).name : ''; let h = `<p class="ff-c" role="status"><b>${L.length}</b> ${L.length === 1 ? 'result' : 'results'}${nm ? ` in ${esc(nm)} <button type="button" data-g="">All equipment</button>` : ''}</p>`, last = '';
+    h += L.slice(0, FF.n).map(([, r], i) => { const t = !FF.q.trim() && r[0] !== last ? `<h3>${esc(ETO.nameOf(pg(r)))}</h3>` : ''; last = r[0]; return t + card(r, !!FF.q.trim() && !i); }).join(''); box.innerHTML = h + (L.length > FF.n ? `<button type="button" class="btn" data-more="1">Show more (${L.length - FF.n})</button>` : '');
+  }
+  const FIND = { id: 'find', icon: '🔎', title: 'Search by alarm or symptom', noActions: true, inputs: [], arg: a => { FF.q = a; FF.g = ''; FF.n = 8; },
+    run: () => { setTimeout(() => { const b = document.getElementById('ffL'); if (b) ffDraw(b); }, 0); return { head: '<span></span>', html: `<div class="ff"><label for="ffQ">What do you see or hear?</label><div class="ff-q"><input id="ffQ" type="search" value="${esc(FF.q)}" placeholder="Low insulation, breaker does not close" autocomplete="off" enterkeyhint="search"></div><div id="ffL"></div></div>`, notes: ['First checks only. Always follow the equipment manual, the ship’s safety management system and the permit to work. Isolate and prove dead before you touch conductors.'] }; } };
+  if (typeof document !== 'undefined' && document.addEventListener && !window.ETO_FF_BOUND) { window.ETO_FF_BOUND = true; let tm;
+    document.addEventListener('input', e => { if (e.target.id !== 'ffQ') return; FF.q = e.target.value; FF.n = 8; clearTimeout(tm); tm = setTimeout(() => { const b = document.getElementById('ffL'); if (b) ffDraw(b); }, 120); });
+    document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#ffL button'); if (!b) return; if (b.dataset.more) FF.n += 20; else { FF.g = b.dataset.g; FF.n = 12; if (!FF.g) FF.q = document.getElementById('ffQ').value; } ffDraw(document.getElementById('ffL')); }); }
   // Knowledge base: equipment -> symptom -> {t: title, c: likely causes (most likely first), k: ordered checks, m: [measurement, expected / good value], a: corrective actions, s: safety note}
   const SAFE_LV = 'Isolate, lock & tag, and prove dead (test–prove–test) before touching conductors. Live testing only with suitable CAT III/IV meter, insulated tools and permit where required.';
   const SAFE_VFD = 'VFD DC link stays charged after isolation – wait the time on the drive label (typically 5–15 min) and measure DC+ / DC− < 50 V before working.';
@@ -178,6 +194,7 @@
       }
     }
   };
+  if (window.ETO_GRAB) window.ETO_GRAB(KB); // tools/build_faults.js reads the symptoms
   const FAM = [
     ['Overcurrent (OC, F0001-type, "IOC")', 'Output current exceeded the hardware / software limit', 'Short ramps, jammed load, brake not released, motor or cable earth/short, wrong motor data, IGBT/current sensor fault', 'Megger motor + cable (drive disconnected); check brake & mechanics; check ramps & motor data'],
     ['DC over-voltage (OV)', 'DC link above trip level', 'Regeneration (decel, lowering), braking chopper/resistor failed, supply over-voltage', 'Lengthen decel, check resistor Ω & chopper, check supply voltage'],
@@ -376,7 +393,7 @@
     const keys = Object.keys(e.sym);
     return {
       id, icon: e.icon, title: e.name, noActions: true,
-      desc: 'Choose the symptom. You get the most likely causes (most likely first), an ordered check sequence, measurements with expected values and corrective actions.',
+      arg: 'sym', desc: 'Choose the symptom. You get the most likely causes (most likely first), an ordered check sequence, measurements with expected values and corrective actions.',
       inputs: [
         { k: 'sym', l: 'Symptom', opts: keys.map(k => [k, e.sym[k].t]), v: keys[0], wide: true }
       ],
@@ -489,8 +506,8 @@
   };
   ETO.page({
     title: 'Troubleshooting Assistant', icon: '🩺', accent: '#dc2626',
-    subtitle: 'Equipment → symptom → likely causes → ordered checks → measurements → corrective action. Maker-independent, field-proven fault-finding logic.',
+    subtitle: 'Type the alarm or symptom, or choose the equipment → symptom → likely causes → ordered checks → measurements → corrective action. Maker-independent, field-proven fault-finding logic.',
     refs: ['Maker-independent', 'Safe isolation first'],
-    calcs: calcs.concat(FCALCS, [TSRC])
+    calcs: [FIND].concat(calcs, FCALCS, [TSRC])
   });
 })();
