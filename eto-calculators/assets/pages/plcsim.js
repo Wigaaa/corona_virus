@@ -146,6 +146,7 @@
       step(dt) {
         if (T.ro > 0 && (T.ro -= dt) <= 0) M.rst = 0; if (M.rst) T.rh += dt; if (T.hold !== undefined) { T.hold += dt; if (T.hold > 0.35) { T.hold -= 0.16; one(); } } ph += dt * (T.pr ? 40 : T.x); while (ph > C.dt) { ph -= C.dt; tick(); if (T.pr) { proof(); if (S.over) return; } }
         const l = les(), st = l && l.s[T.i]; if (st && st.ok && st.ok(M, T)) { T.i++; ent(l); } },
+      sound: () => { const e = { K1: [M.k.K1, 'con', 'cof'], K10: [M.k.K10, 'rel'], K11: [M.k.K11, 'rel'], sel: [M.sel, 'sw', 'sw'], es: [M.es, 'sw'], rst: [M.rst, 'rel'] }; return { id: M, v: { c: ['comp', M.go ? 0.3 : 0, 19.5], d: ['air', M.go && !M.k.Y1 ? 0.12 : 0], s: ['air', M.sv ? 0.6 : 0] }, e }; },
       paint, down, up: k => { delete T.hold; if (k === 'rst') { T.ro = 0.35; } root.querySelectorAll('.dn').forEach(b => b.classList.remove('dn')); }, size: () => {}, click
     }; let S0 = null;
     const one = () => { if (!M.slow) return; M.slowStep(C.dt); const n = M.ph - 3; if (n >= 0 && n < NET.length) show(NET[n].id); };
@@ -227,6 +228,7 @@
     '<p>Not included: temperature of the compressor, motor current, sensor bounce, network and HMI. If 3L+ has no voltage, our output LED still follows the program. This is our assumption.</p>' + H('The 3D plant') + '<p>Compressor, PLC, power supply, pressure switch, contactor, overload relay, relays and breakers have the sizes of the real devices. Cabinet, receiver, pipes, cables and the places of B2 and B3 are our own. No maker made or checked it.</p>']);
   Q.push(['src', '📚', 'Sources', () => sourceList([['Siemens – S7-1200 system manual (11/2011): CPU 1214C DC/DC/DC, terminals, inputs, outputs, scan cycle, TON, force table', SRC.sm], ['Siemens – S7-1200 Easy Book (01/2015): power flow, status LEDs, monitoring and forcing', SRC.eb], ['Siemens – SITOP PSU200M 6EP1333-3BA10, manual', SRC.ps], ['Danfoss – RT pressure switches, data sheet: RT 117', SRC.rt], ['Omron – MY relays, data sheet: coil, sizes, socket', SRC.my], ['Siemens – SIRIUS 3RT2 contactors, manual', SRC.k1], ['Siemens – SIRIUS 3RU2 overload relays, manual', SRC.f1], ['Siemens – SIRIUS ACT 3SU1 buttons and lamps, manual', SRC.bt]]) + `<p>Compressor data: Sauer WP 33 L, sources in ${A('compressor3d.html', 'Starting Air Compressor 3D Model')}. The simulator was not made or checked by these makers.</p>`]);
 
+  ETO.SimSound.help(Q);
   ETO.page({
     title: 'PLC Ladder Logic Simulator', icon: '🪜', accent: '#4d5bbf',
     subtitle: `A starting air compressor in 3D with a live ladder program. Follow the power flow and measure. ${LK.length} lessons and ${Object.keys(F).length} hidden problems.`,

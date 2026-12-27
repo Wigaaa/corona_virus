@@ -14,6 +14,7 @@
 <div class="sy-ct">${o.ct}</div>
 <div class="sy-res" role="dialog" aria-label="Choose" hidden></div></div>`;
 
+  // h.sound() -> what is heard now, see simsound.js
   // h: the simulator: start(mode, value) -> name of the first view; model() -> options of the 3D model; box(view) -> [corner, corner, direction] in mm, U = units per mm; picks() -> [{id, p, r}] in units; live(state, dt); step(dt); paint(now); down(k), up(k); name(k); click(button data, event) -> true when used; stop()
   function shell(root, o, h) {
     const $ = q => root.querySelector(q), all = q => [...root.querySelectorAll(q)], calm = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(pointer: coarse)').matches, U = h.U;
@@ -33,7 +34,7 @@
       const r = $('.sy-ring'), w = $('.sy-3d'), q = hl.map(k => pk.find(p => p.id === k)).find(Boolean), a = q && api && api.V && api.V.proj(q.p); if (!a || a[0] < 0 || a[1] < 0 || a[0] > w.clientWidth || a[1] > w.clientHeight) { r.hidden = true; return; } r.hidden = false; const b = api.V.proj([q.p[0] + q.r, q.p[1], q.p[2]]), d = Math.max(26, Math.min(170, Math.abs(b[0] - a[0]) * 2.4)); r.style.cssText = `width:${d}px;height:${d}px;transform:translate(${a[0] - d / 2}px,${a[1] - d / 2}px)`;
     }
     const say = (c, t) => { const e = $('.sy-ev'); e.hidden = !t; e.className = 'sy-ev ' + c; e.innerHTML = t || ''; evT = t ? performance.now() + (c === 'good' || c === 'info' ? 6000 : 11000) : 0; };
-    const bang = () => { const v = $('.sy-3d'); v.classList.remove('bang'); void v.offsetWidth; v.classList.add('bang'); if (touch && navigator.vibrate) navigator.vibrate([120, 40, 160]); };
+    const bang = () => { sn.hit('bang'); const v = $('.sy-3d'); v.classList.remove('bang'); void v.offsetWidth; v.classList.add('bang'); if (touch && navigator.vibrate) navigator.vibrate([120, 40, 160]); };
     const shut = () => { $('.sy-res').hidden = true; }, sheet = html => { const e = $('.sy-res'); e.innerHTML = `<div>${html}</div>`; e.hidden = false; e.scrollTop = 0; const b = e.querySelector('.pri') || e.querySelector('button'); if (b) b.focus({ preventScroll: true }); };
     let cache = {}; const htm = (q, t) => { if (cache[q] !== t) { cache[q] = t; const e = $(q); if (e) e.innerHTML = t; } }, cls = (e, c, on) => { if (e && e.classList.contains(c) !== !!on) e.classList.toggle(c, !!on); };
     const mark1 = k => { hl = k || []; all('[data-k],[data-hl]').forEach(b => cls(b, 'hl', hl.includes(b.dataset.k || b.dataset.hl))); };
@@ -58,8 +59,8 @@
     { let on = null, id = 0; root.addEventListener('pointerdown', e => { const b = e.target.closest('button[data-k]'); if (!b || e.button || !run) return; e.preventDefault(); if (on) h.up(on); on = b.dataset.k; id = e.pointerId; try { b.setPointerCapture(id); } catch (x) { /* ignore */ } if (touch && navigator.vibrate) navigator.vibrate(9); h.down(on); }); const off = e => { if (on && e.pointerId === id) { const k = on; on = null; h.up(k); } }; ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => root.addEventListener(n, off)); window.addEventListener('blur', () => { if (on) { const k = on; on = null; h.up(k); } }); root.addEventListener('contextmenu', e => { if (e.target.closest('[data-k]')) e.preventDefault(); }); }
     $('.sf-ls').addEventListener('change', e => { e.target.blur(); begin(mode, e.target.value); }); $('.sy-vw').addEventListener('change', () => { look(); $('.sy-vw').blur(); }); $('.sy-ev').addEventListener('click', () => say(''));
     const best = (k, n) => { try { const b = +localStorage.getItem('eto:' + k) || 0; if (n > b) localStorage.setItem('eto:' + k, n); return Math.max(b, n); } catch (x) { return n; } };
-    const ro = new ResizeObserver(lay); ro.observe(root); pane('3d'); lay();
-    const S = { $, all, calm, touch, say, bang, sheet, shut, htm, cls, hl: mark1, go, pane, paint, begin, full, end, best, look, wide, get mode() { return mode; }, get ls() { return ls; }, get api() { return api; }, get over() { return over; }, set over(v) { over = v; }, get w() { return root.dataset.w; }, get marks() { return hl; }, reset() { cache = {}; } };
+    const ro = new ResizeObserver(lay); ro.observe(root); pane('3d'); lay(); const sn = ETO.SimSound(root, () => run && h.sound ? h.sound() : null);
+    const S = { $, all, calm, touch, say, bang, sheet, shut, htm, cls, hl: mark1, go, pane, paint, begin, full, end, best, look, wide, get mode() { return mode; }, get ls() { return ls; }, get api() { return api; }, get over() { return over; }, set over(v) { over = v; }, get w() { return root.dataset.w; }, get marks() { return hl; }, get sn() { return sn; }, reset() { cache = {}; } };
     return S;
   }
   // result: points, what cost points, buttons

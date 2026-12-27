@@ -1656,6 +1656,9 @@ ul.hnt a,ul.hnt li>div{grid-template-columns:minmax(150px,280px) 88px minmax(0,1
 .sx.sx-plc[data-l=low] .sx-in{grid-area:in}
 .sx.sx-plc[data-l=low] .sy-ct{padding-top:0}
 @media(max-width:380px){.sf[data-l=tall] .sy-seg button{padding:0 7px}.sf[data-l=tall] .sy-top{gap:4px}}
+@media(max-width:400px){.sy.dg.fs[data-l=tall] .sy-sc{width:86px}.sy.dg.fs[data-l=tall] .sy-sc svg{width:86px}.sy.fs[data-l=tall] .sy-in{gap:6px}.sy.fs[data-l=tall] .sy-in td{font-size:14.5px;padding:2px 3px}.sy .sy-in tbody th{width:28px}}
+.card .sy.nar[data-l=wide] .sy-g h3{padding:1px 3px;font-size:9.5px;letter-spacing:-.03em}
+.sy.nar .sy-g .pb small,.sy[data-l=tall] .sy-g .pb small{font-size:9.5px;letter-spacing:-.03em}.sy[data-l=wide] .sy-g .es small{font-size:10px;letter-spacing:-.04em}.sy.nar .sy-g .es small{font-size:8px;letter-spacing:-.05em}.sy[data-l=tall] .sy-g .lm small{font-size:9px;letter-spacing:-.04em}.sy.nar .sy-g .sw .pl em{font-size:8px}@media(max-width:400px){.sy .sy-g .sw .pl em{font-size:9px;letter-spacing:-.02em}}
 /* earth fault hunt */
 .sx.sx-ef .sx-d{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);overflow:hidden}
 .sx.sx-ef.on[data-l=wide]{grid-template:"top top top" auto "v d d" minmax(300px,1fr) "msg msg msg" auto "in ct ct" auto/minmax(0,1.15fr) minmax(0,.55fr) minmax(0,.75fr)}

@@ -128,7 +128,7 @@
 
     // ---- what happened, in words ----
     const say = (c, t) => { const e = $('.sy-ev'); e.hidden = !t; e.className = 'sy-ev ' + c; e.innerHTML = t || ''; evT = t ? performance.now() + (c === 'good' || c === 'info' ? 7000 : 13000) : 0; };
-    const bang = () => { const v = $('.sy-3d'); v.classList.remove('bang'); void v.offsetWidth; v.classList.add('bang'); if (touch && navigator.vibrate) navigator.vibrate([120, 40, 160]); };
+    const bang = () => { sn.hit('bang'); const v = $('.sy-3d'); v.classList.remove('bang'); void v.offsetWidth; v.classList.add('bang'); if (touch && navigator.vibrate) navigator.vibrate([120, 40, 160]); };
     function event(e) {
       const test = mode === 'test', tell = (c, t, short) => say(c, test ? short || '' : t);
       const nm = e.n === 4 ? 'Shore breaker' : 'Breaker ' + e.n, two = M.g[1].cb && M.g[2].cb;
@@ -317,7 +317,8 @@
     $('.sy-vw').addEventListener('change', () => { look(); $('.sy-vw').blur(); }); $('.sy-ev').addEventListener('click', () => say(''));
     all('[data-o]').forEach(i => i.addEventListener('change', () => { opt[i.dataset.o] = i.checked; if (M) { M.check = mode === 'learn' || (mode === 'free' && opt.check); paint(true); } }));
     const ro = new ResizeObserver(lay); ro.observe(root); lay();
-    root.sim = { get M() { return M; }, get T() { return T; }, get api() { return api; }, get ex() { return ex; }, begin, pick, tab, only, get aim() { return aim && $('.sy-at').textContent; }, down: downT, up, next: () => next(), finish, full, view: go };
+    const sn = ETO.SimSound(root, () => { if (!M) return null; const g = M.g, en = n => ['eng', g[n].f > 4 ? 0.05 + 0.13 * Math.min(1, g[n].f / 60) + 0.07 * Math.min(1.2, Math.max(0, g[n].P)) : 0, g[n].f * 0.6]; return { id: M, v: { e1: en(1), e2: en(2), h: ['hum', M.bus.on ? 0.03 : 0, 0.2], b: ['mot', M.L.pump.st ? 0.09 : 0, 1], t: ['mot', M.L.thr.st ? 0.14 : 0, 0.6] }, e: { c1: [g[1].cb, 'cb'], c2: [g[2].cb, 'cb'], c4: [g[4].cb, 'cb'], ne: [M.ne.on, 'cb'], sel: [M.sel, 'sw', 'sw'], lamp: [M.auto.on, 'sw'] }, al: g[1].trip || g[2].trip || g[4].trip || M.dead }; });
+    root.sim = { get sn() { return sn; }, get M() { return M; }, get T() { return T; }, get api() { return api; }, get ex() { return ex; }, begin, pick, tab, only, get aim() { return aim && $('.sy-at').textContent; }, down: downT, up, next: () => next(), finish, full, view: go };
   }
   // ---------- the other sections ----------
   // the table of the dips comes from the same calculation as the simulator
@@ -392,6 +393,7 @@
     ['IEC/IEEE 80005-1:2019 – Shore connection: load transfer by blackout or by automatic synchronisation (read in search results only)', 'https://standards.iteh.ai/catalog/standards/iec/4db32e8e-a091-4650-a6e3-53d281ecdf9f/iec-ieee-80005-1-2019']
   ])]);
 
+  ETO.SimSound.help(S);
   ETO.page({
     title: 'Generator Synchronising Simulator', icon: '🎚️', accent: '#be123c',
     subtitle: 'Stand at a real 440 V main switchboard in 3D. Synchronise by hand, start big consumers, watch the automatic mode, change to shore power.',

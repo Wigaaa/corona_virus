@@ -140,6 +140,7 @@ ${tx(236, 40, '', 'v to', 'end')}${tx(104, 203, '', 'v tc')}${tx(318, 254, '', '
       step(dt) {
         T.real += dt; for (const k in held) { held[k] += dt; if (held[k] > 0.42) { held[k] -= 0.09; hit(k, 1); } } const x = T.pr ? 60 : T.x; ph += dt * x; const st = les() && les().s[T.i]; while (ph > C.dt) { ph -= C.dt; M.step(); rec(); wave(); if (st && st.run) st.run(M, T); if (M.out > C.hi && !T.hi) { T.hi = 1; if (!les()) S.say('warn', '<b>Alarm: high temperature.</b> Over 90 °C.'); } if (M.sd && T.sd !== M.sd) { T.sd = M.sd; S.bang(); S.say('bad', M.sd > 1 ? '<b>The safety system has stopped the engine.</b> Water over 100 °C.' : '<b>Automatic slow-down.</b> Water over 95 °C: the engine goes to 30 % load.'); } }
         if (T.pr) proof(); else if (st) { if (st.ok && st.ok(M, T)) { T.i++; ent(); } } },
+      sound: () => ({ id: M, v: { e: ['eng', M.sd > 1 ? 0 : 0.08 + 0.17 * M.load / 100, 7 + 4 * M.load / 100], w: ['water', 0.05], p: ['mot', 0.05, 1], s: ['servo', M.dir ? 0.05 : 0] }, e: { am: [M.man, 'rel'] }, al: M.out > C.hi }),
       paint, down, up: k => { delete held[k]; root.querySelectorAll('.dn').forEach(b => b.classList.remove('dn')); }, size: () => { cv = null; draw(); }, click
     };
     // top to top of the waves
@@ -218,6 +219,7 @@ ${tx(236, 40, '', 'v to', 'end')}${tx(104, 203, '', 'v tc')}${tx(318, 254, '', '
     '<p>Not included: heat lost to the engine room, fresh water generator, changes of the sea water temperature, more engines on one system. The auto-tuning is our own method after Ziegler and Nichols. The maker does not publish its formula.</p>' + H('The 3D plant') + '<p>Valve, actuator, cooler, controller and pump have the sizes of the real devices. Pipes, foundations, thermometers and cabinet place are our own. No maker made or checked it.</p>'; }]);
   Q.push(['src', '📚', 'Sources', () => sourceList([['MAN Energy Solutions – Jacket cooling water system, components (three-way valve, 85 °C, cooler, example engine)', SRC.jw], ['MAN B&W S50ME-C9.7 project guide (water in the engine, page “Water and oil calculation”)', SRC.s50], ['Danfoss – Seated valves VF 2, VF 3, data sheet: Kvs, characteristic, section, sizes', SRC.vf], ['Danfoss – Actuators AME 655 / 658, data sheet: speed, force, signals, sizes', SRC.am], ['Omron – E5CC / E5EC user’s manual H174: display, PID values, manual mode, auto-tuning, sizes', SRC.e5], ['Skogestad and Grimholt – The SIMC method for smooth PID controller tuning', SRC.si], ['Alfa Laval – M10 plate heat exchanger, leaflet: sizes', SRC.hx], ['DESMI – NSL centrifugal pump, manual: sizes', SRC.pu]]) + `<p>Ziegler-Nichols rules: see ${A('pidcontrol.html', 'PID & Closed-Loop Control')}. The simulator was not made or checked by these makers.</p>`]);
 
+  ETO.SimSound.help(Q);
   ETO.page({
     title: 'PID Tuning Simulator', icon: '🎛️', accent: '#0e7490',
     subtitle: `Cooling water of a ship engine in 3D, with a live controller and trend. ${LK.length} lessons and ${Object.keys(F).length} hidden problems.`,
