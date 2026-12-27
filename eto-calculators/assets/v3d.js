@@ -422,7 +422,7 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
       const q = a => fig.querySelector(`[data-a=${a}]`), on = (a, x) => { const b = q(a); if (b) { b.classList.toggle('on', !!x); b.setAttribute('aria-pressed', !!x); } }, say = (a, i, t) => { const b = q(a); if (b.dataset.i !== i) { b.dataset.i = i; b.innerHTML = svg(i) + `<span>${t}</span>`; } };
       on('cut', S.cut); on('st', S.step >= 0); on('sea', S.sea && !S.cut && !S.ex); on('dt', S.det); on('wh', S.wh); on('lab', labOn());
       say('ex', S.ex ? 'whole' : 'apart', S.ex ? 'Assemble' : 'Disassemble'); q('ex').classList.toggle('on', S.ex); say('run', S.run ? 'halt' : 'run', S.run ? 'Stop' : 'Run'); q('run').classList.toggle('on', S.run); // the word says what the next tap does
-      const hd0 = S.hid.has(S.solo); say('hide', hd0 ? 'show' : 'hide', hd0 ? 'Show' : 'Hide'); say('md', S.mode, S.mode === 'mv' ? 'Move' : 'Turn'); q('md').setAttribute('aria-label', S.mode === 'mv' ? 'Arrows move the model. Change to turn' : 'Arrows turn the model. Change to move'); q('md').title = 'Change between move and turn'; q('pad').setAttribute('aria-expanded', S.pad); q('pad').classList.toggle('on', S.pad);
+      const hd0 = S.hid.has(S.solo); say('hide', hd0 ? 'show' : 'hide', hd0 ? 'Show' : 'Hide'); say('md', S.mode, S.mode === 'mv' ? 'Move' : 'Turn'); q('md').setAttribute('aria-label', S.mode === 'mv' ? 'Arrows move the model. Change to turn' : 'Arrows turn the model. Change to move'); q('md').title = 'Change between move and turn'; if (o.live) { q('md').innerHTML = svg('reset'); q('md').title = 'Back to the view'; q('md').setAttribute('aria-label', 'Back to the view'); } q('pad').setAttribute('aria-expanded', S.pad); q('pad').classList.toggle('on', S.pad);
       say('play', S.play ? 'wait' : 'run', S.play ? 'Pause' : 'Play'); fig.querySelector('.v3-fx span').textContent = p ? 'Back' : 'Close'; q('fx').setAttribute('aria-label', p ? 'Back to the whole machine' : 'Close full screen');
       const tx = fig.querySelector('.v3-tx'); tx.hidden = !(p && S.det && S.fv); if (!tx.hidden) tx.innerHTML = text(S.solo);
       if (S.step >= 0) { const s = o.path[S.step]; fig.querySelector('.v3-sx b').innerHTML = `<i>${S.step + 1}/${o.path.length}</i> ${s.t}`; fig.querySelector('.v3-sx p').innerHTML = s.d; }
@@ -438,6 +438,7 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
 
     function act(a) {
       if (a === 'in' || a === 'out') { if (V) V.zoom(a === 'in' ? 0.8 : 1.25); return; }
+      if (a === 'md' && o.live) { fig.dispatchEvent(new CustomEvent('v3home', { bubbles: true })); return; }
       if (a === 'md') { S.mode = S.mode === 'mv' ? 'tn' : 'mv'; paint(); return; }
       if (a === 'pad') { S.pad = !S.pad; paint(); if (V && labOn()) V.apply(); return; }
       if (a === 'lab') { S.lab = !labOn(); try { localStorage.setItem('eto:v3lab', S.lab ? '1' : '0'); } catch (e) { /* ignore */ } paint(); if (V) { V.apply(); V.refit(); } return; }
@@ -499,7 +500,7 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
     window.addEventListener('popstate', onPop); document.addEventListener('keydown', onKey);
 
     fig.addEventListener('click', e => {
-      const b = e.target.closest('[data-a]'), c = e.target.closest('.v3-c'), d = e.target.closest('.v3-dt i'), m = e.target.closest('[data-m]');
+      const b = e.target.closest('[data-a]'), c = e.target.closest('.v3-c'), d = e.target.closest('.v3-dt i'), m = e.target.closest('[data-m]'); if (o.live) e.stopPropagation(); // in a simulator these buttons belong to the picture only
       if (b) act(b.dataset.a); else if (c) solo(c.dataset.k); else if (d) { pause(); step(+d.dataset.i); }
       else if (m && e.detail === 0 && V) nudge(m.dataset.m); // keyboard: one short push
     });
@@ -507,9 +508,9 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
     // arrows: one touch = one step, hold = keep going
     const nudge = m => { const [x, y] = m.split(',').map(Number); V.push(x, y); setTimeout(() => { if (V) V.push(0, 0); }, 160); };
     { // the pad is one round key: the finger may slide around on it, also to a corner
-      let t0 = 0, id = 0; const arrows = [...pad.querySelectorAll('.v3-a')], way = e => { const r = pad.getBoundingClientRect(), k = Math.round(Math.atan2(r.top + r.height / 2 - e.clientY, e.clientX - r.left - r.width / 2) / (Math.PI / 4)) * Math.PI / 4, x = Math.round(Math.cos(k) * 100) / 100, y = Math.round(Math.sin(k) * 100) / 100; arrows.forEach(b => { const [bx, by] = b.dataset.m.split(','); b.classList.toggle('dn', bx * x + by * y > 0.5); }); V.push(x, y); };
+      let t0 = 0, id = 0, t1 = null; const arrows = [...pad.querySelectorAll('.v3-a')], way = e => { if (o.live) { if (!t1) return; const [x, y] = t1.dataset.m.split(',').map(Number); arrows.forEach(b => b.classList.toggle('dn', b === t1)); V.push(x, y); return; } const r = pad.getBoundingClientRect(), k = Math.round(Math.atan2(r.top + r.height / 2 - e.clientY, e.clientX - r.left - r.width / 2) / (Math.PI / 4)) * Math.PI / 4, x = Math.round(Math.cos(k) * 100) / 100, y = Math.round(Math.sin(k) * 100) / 100; arrows.forEach(b => { const [bx, by] = b.dataset.m.split(','); b.classList.toggle('dn', bx * x + by * y > 0.5); }); V.push(x, y); };
       const end = e => { if (!t0 || e.pointerId !== id) return; const w = Math.max(0, 160 - (performance.now() - t0)), me = t0; t0 = 0; arrows.forEach(b => b.classList.remove('dn')); setTimeout(() => { if (V && !t0) V.push(0, 0); }, me && w); };
-      pad.addEventListener('pointerdown', e => { if (!V || e.button || e.target.closest('.v3-md')) return; t0 = performance.now(); id = e.pointerId; try { pad.setPointerCapture(id); } catch (x) { /* ignore */ } way(e); });
+      pad.addEventListener('pointerdown', e => { if (!V || e.button || e.target.closest('.v3-md')) return; t1 = e.target.closest('.v3-a'); t0 = performance.now(); id = e.pointerId; try { pad.setPointerCapture(id); } catch (x) { /* ignore */ } way(e); });
       pad.addEventListener('pointermove', e => { if (t0 && e.pointerId === id && V) way(e); });
       ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => pad.addEventListener(n, end)); pad.addEventListener('contextmenu', e => e.preventDefault());
     }

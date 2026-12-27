@@ -10,3 +10,5 @@ Run all three after any change, then `python3 build_single_file.py`.
 - `node tools/figaudit.js slug [outdir] --phone` – the same pages at 360 px in light and dark: page overflow check and drawing PNGs.
 - `node tools/og.js` – writes `marketing/og-image.png` (1200 × 627 social preview); convert to JPG for release.
 Release scrambling needs terser: `TERSER=/path/to/terser python3 build_single_file.py`.
+
+`node tests/simarrows.js ups,pid [360 740]`: arrows of the 3D picture, automatic full screen, CHECK lists of the simulators, with real clicks.
