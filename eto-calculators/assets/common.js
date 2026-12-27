@@ -346,7 +346,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.05.29';
+  const VERSION = '2027.05.30';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -446,7 +446,7 @@
     document.head.appendChild(s);
   })).catch(e => { delete got[src]; throw e; }));
   // every file a page needs; it is drawn only when all of them are here (its own file may be read ahead and arrive first)
-  const needs = f => ['assets/sources.js', 'assets/pages/' + f.replace(/html$/, 'js')].concat(/3d\.html$/.test(f) ? 'assets/v3d.js' : [], f === 'glossary.html' ? 'assets/glossary.js' : [], f === 'syncsim.html' ? ['assets/v3d.js', 'assets/synccore.js', 'assets/pages/msb3d.js'] : [], f === 'startsim.html' ? ['assets/v3d.js', 'assets/pages/overload3d.js'] : [], f === 'pidsim.html' ? ['assets/v3d.js', 'assets/pages/pump3d.js'] : [], f === 'plcsim.html' ? ['assets/v3d.js', 'assets/pages/compressor3d.js', 'assets/pages/overload3d.js'] : [], /^(ef|prot)sim/.test(f) ? ['assets/v3d.js', 'assets/pages/msb3d.js', 'assets/pages/motor3d.js'] : [], f === 'mmsim.html' ? ['assets/v3d.js', 'assets/pages/motor3d.js', 'assets/pages/multimeter3d.js', 'assets/pages/overload3d.js'] : [], f === 'avrsim.html' ? ['assets/v3d.js', 'assets/pages/alternator3d.js', 'assets/pages/avr3d.js', 'assets/pages/multimeter3d.js'] : [], f === 'loopsim.html' ? ['assets/v3d.js', 'assets/pages/transmitter3d.js'] : [], f === 'upssim.html' ? ['assets/v3d.js', 'assets/pages/ups3d.js', 'assets/pages/multimeter3d.js'] : []);
+  const needs = f => ['assets/sources.js', 'assets/pages/' + f.replace(/html$/, 'js')].concat(/3d\.html$/.test(f) ? 'assets/v3d.js' : [], f === 'glossary.html' ? 'assets/glossary.js' : [], f === 'syncsim.html' ? ['assets/v3d.js', 'assets/pages/msb3d.js'] : [], f === 'startsim.html' ? ['assets/v3d.js', 'assets/pages/overload3d.js'] : [], f === 'pidsim.html' ? ['assets/v3d.js', 'assets/pages/pump3d.js'] : [], f === 'plcsim.html' ? ['assets/v3d.js', 'assets/pages/compressor3d.js', 'assets/pages/overload3d.js'] : [], /^(ef|prot)sim/.test(f) ? ['assets/v3d.js', 'assets/pages/msb3d.js', 'assets/pages/motor3d.js'] : [], f === 'mmsim.html' ? ['assets/v3d.js', 'assets/pages/motor3d.js', 'assets/pages/multimeter3d.js', 'assets/pages/overload3d.js'] : [], f === 'avrsim.html' ? ['assets/v3d.js', 'assets/pages/alternator3d.js', 'assets/pages/avr3d.js', 'assets/pages/multimeter3d.js'] : [], f === 'loopsim.html' ? ['assets/v3d.js', 'assets/pages/transmitter3d.js'] : [], f === 'upssim.html' ? ['assets/v3d.js', 'assets/pages/ups3d.js', 'assets/pages/multimeter3d.js'] : []);
   const href = f => (BUNDLE ? (f === 'index.html' ? '#' : '#' + f) : f);
   // home-page topic slug (#topic/<slug>) and link to it
   const slug = g => (g.sec === 'calc' ? 'calc-' : g.sec === 'model' ? '3d-' : 'guide-') + g.name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
