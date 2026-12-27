@@ -181,7 +181,7 @@ return ETO.fig({ id: 'mcl', title: 'Clamp meter – one conductor, both conducto
         'Compare with the nameplate: motor-run capacitors typically ± 5 %; electrolytic capacitors -10 / +20 % or more.',
         'A reading clearly below nameplate (e.g. > 10–20 % low) means the capacitor is ageing – replace.',
         'Electrolytic capacitors: also look for bulging, leaking electrolyte, venting; an <b>ESR meter</b> shows internal resistance increasing with age.',
-        'Motor-start / run capacitors: a shorted capacitor reads ≈ 0 Ω on resistance range; open = no capacitance.']) +
+        'Motor-start / run capacitors: a shorted capacitor reads ≈ 0 Ω on resistance range; open = no capacitance. What each capacitor does in the motor: ' + A('singlephase.html', 'Single-Phase Motors') + '.']) +
       H('Power-factor correction capacitors') + L(['Measure capacitance per phase and compare between phases.', 'With the bank in service, clamp the current of each step and compare with rated current.', 'Check the discharge resistors / reactors and the contactor (special capacitor-duty contactors).', 'Detuned reactors overheating = harmonic problem; consult the PQ analyser data.']) + NOTE
     ],
     ['clamp', '🗜️', 'Clamp-meter tricks', () =>

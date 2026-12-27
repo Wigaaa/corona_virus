@@ -1857,3 +1857,15 @@ Object.assign(window.ETO_QUIZ, {
     ["Why can both sides of a slip ring be live?", ["Because of the wind", "Because the rings are made of copper", "The turning side can feed back from a UPS, a battery or a second supply", "Because the brushes are black"], 2, "Isolate every supply and test every ring on both sides."]
   ]
 });
+Object.assign(window.ETO_QUIZ, {
+  singlephase: [
+    ["A small motor hums and stands still. You turn the shaft and it runs. What is wrong?", ["The main winding is open", "The start circuit is open", "The rotor is broken", "The voltage is too high"], 1, "Without start winding or capacitor the field only goes up and down. Look at capacitor, switch, relay and start winding."],
+    ["When does a centrifugal start switch open?", ["At once", "Only when the motor stops", "After five minutes", "At about 80 % of full speed"], 3, "Then the rotor runs on with the main winding alone."],
+    ["Which motor fits a compressor that starts against pressure?", ["Capacitor-start", "Shaded pole", "Capacitor-run only", "Any small motor"], 0, "A capacitor-run motor may give only about half of its full load torque at the start."],
+    ["You measure 1–2 = 5.2 Ω, 2–3 = 0.6 Ω and 1–3 = 5.8 Ω. Which terminal is common?", ["Terminal 1", "Terminal 3", "Terminal 2", "None"], 2, "The highest reading is between start and run. The terminal that is not in this pair is common."],
+    ["How do you reverse a capacitor motor?", ["Swap L1 and L2 at the plug", "Swap the two ends of the start winding", "Turn the capacitor around", "Use a bigger fuse"], 1, "One winding must be turned over against the other. Swapping the supply turns both over and changes nothing."],
+    ["A refrigerator stops and is switched on again after one minute. It only hums and trips. What do you do first?", ["Change the compressor", "Fit a bigger start capacitor", "Bridge the thermal protector", "Wait 5 to 10 minutes and try again"], 3, "The PTC must cool and the pressure must become equal."],
+    ["A new start capacitor bursts after one day. What is the most likely reason?", ["The start switch does not open", "The fan is too big", "The cable is too thick", "The hull is not earthed"], 0, "A start capacitor is made for seconds only. Find out why it stayed in circuit before you fit another one."],
+    ["The thermostat has stopped a 230 V fan motor. Is the motor dead?", ["Yes, always", "Yes, if the fan stands still", "No, on many ships one wire is still live to the hull", "Only at night"], 2, "The thermostat often breaks only one wire. Isolate both and test both."]
+  ]
+});

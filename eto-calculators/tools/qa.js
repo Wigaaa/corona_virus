@@ -89,6 +89,9 @@ const path = require('path');
     for (const id of ids) {
       secs++;
       await pg.evaluate(h => { location.hash = h; }, p.f + ':' + id);
+      // labels of a drawing must stay where they are drawn: no style rule of another page part may move them
+      const moved = await pg.$$eval('#panel svg text', a => a.filter(x => x.isConnected && getComputedStyle(x).transform !== 'none' && !x.hasAttribute('transform')).length);
+      if (moved) fail(`${p.f}:${id} ${moved} drawing labels are moved by a style rule`);
       const links = await pg.$$eval('#panel a[href]', a => a.map(x => [x.getAttribute('href'), x.textContent.trim()]));
       for (const [h, t] of links) {
         const m = h.match(/^#?([a-z0-9]+\.html)/i);

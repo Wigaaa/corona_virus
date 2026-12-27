@@ -1165,7 +1165,7 @@ html.v3-on,html.v3-on body{overflow:hidden}
 .vw svg,.win svg{position:absolute;inset:0;width:100%;height:100%}.vw text,.win text{font-family:var(--disp)}
 .vw-guides img{left:27.5%;top:4.545cqw;width:45%}.vw-guides svg{height:auto;aspect-ratio:1.1}.vw-calculators img{left:6%;top:11cqw;width:66%}.vw-models img{left:14%;top:2.300cqw;width:72%}.vw-guides img,.vw-calculators img,.vw-models img{filter:drop-shadow(0 10px 9px rgba(0,0,0,.38))}
 .vw-simulators img,.win img{left:0;top:0;width:100%;height:100%;object-fit:cover}
-.lb{position:absolute;transform:translateY(-50%);white-space:nowrap;padding:2px clamp(4px,2.200cqw,7px) 3px;border-radius:3px;background:#facc15;color:#111;font:700 clamp(11.5px,4.500cqw,14px)/1.2 var(--disp)}.lb.l{left:3%}.lb.r{right:3%}
+span.lb{position:absolute;transform:translateY(-50%);white-space:nowrap;padding:2px clamp(4px,2.200cqw,7px) 3px;border-radius:3px;background:#facc15;color:#111;font:700 clamp(11.5px,4.500cqw,14px)/1.2 var(--disp)}span.lb.l{left:3%}span.lb.r{right:3%}
 .lcd{position:absolute;right:4%;top:4.500%;padding:clamp(3px,1.600cqw,6px) clamp(6px,3.200cqw,11px);border:2px solid #39434a;border-radius:5px;background:#c9d6b8;color:#17220f;text-align:right;font-family:var(--disp)}
 .lcd span{display:block;font-size:clamp(11.5px,4.300cqw,14px);font-weight:600;line-height:1.2}.lcd b{display:block;font-size:clamp(22px,10.500cqw,34px);line-height:1}.lcd i{font-style:normal;font-size:.58em;margin-left:3px}
 .cap{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:0 14px 13px}.cap h2{margin:0}

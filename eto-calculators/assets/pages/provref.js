@@ -109,6 +109,7 @@
       L([
         'UK rules for ships built from 1997 to 2014 required cold store rooms for perishable provisions on foreign-going ships of 1,000 tons and over (SI 1997/1508 reg 31(1)). The current UK guidance under MLC 2006 is MGN 481 section 18.',
         'Refrigeration cycle, refrigerants, compressor starting and protection: ' + A('chiller.html', 'Chiller &amp; Refrigeration Plant') + '.',
+        'Small sealed compressor with start relay, PTC or capacitor: ' + A('singlephase.html', 'Single-Phase Motors') + '.',
         'Galley equipment: ' + A('galley.html', 'Galley Equipment') + '. Refrigerated cargo containers: ' + A('reefer.html', 'Reefer Containers') + '.']) + NOTE
     ],
     ['rooms', '🚪', 'Cold rooms & layout', () =>
