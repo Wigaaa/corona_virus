@@ -94,7 +94,7 @@ print(outname, 'written', 'build ' + build, 'scrambled' if terser else 'NOT scra
 site = root / 'site'
 if site.exists(): shutil.rmtree(site)
 for d in ('assets/pages', 'assets/p3d/s', 'assets/home', 'assets/img', 'assets/fonts'): (site / d).mkdir(parents=True)
-MARK = {}  # file -> mark of its content; an address with ?v=mark may be kept by the browser for ever (_headers)
+MARK = {}  # file -> mark of its content; an address with ?v=mark may be kept by the browser for a day, then it asks in the background (_headers)
 def put(p, t):
     if p != 'index.html': MARK[p] = mark(t)
     (site / p).write_text(t, encoding='utf-8')
@@ -146,7 +146,7 @@ def small(m):  # phones get a smaller picture of the four main cards
     im.resize((w, round(w * im.height / im.width)), Image.LANCZOS).save(to, quality=72, alpha_quality=50, method=6); h = mark(to.read_bytes())
     return '%s srcset="assets/home/%s-s.webp?v=%s 400w, assets/home/%s.webp?v=%s %dw" sizes="(max-width:600px) 45vw, 330px"' % (m.group(0), n, h, n, MARK['assets/home/%s.webp' % n], im.width)
 shell, _k = re.subn(r'src="assets/home/(guides|calculators|models|simulators)\.webp\?v=\w+"', small, shell); assert _k == 4
-put('_headers', '/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n')
+put('_headers', '/assets/*\n  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000\n')
 put('index.html', shell + '<script>window.ETO_BUNDLE=window.ETO_LAZY=true;window.ETO_P3D={};window.ETO_T3D={};%s.forEach(function(k){ETO_P3D[k]="assets/p3d/"+k+".webp?v=%s";ETO_T3D[k]="assets/p3d/s/"+k+".webp?v=%s"});</script>\n<script>\n' % (ks, *[mark(rd('assets/p3d.js') + 'q74')] * 2) + stamp( COMMON + '\n</script>\n' + END))
 n = [p for p in site.rglob('*') if p.is_file()]
 print('site/ written', len(n), 'files', sum(p.stat().st_size for p in n) // 1024, 'KB, index.html', (site / 'index.html').stat().st_size // 1024, 'KB', 'scrambled' if terser else 'NOT scrambled')

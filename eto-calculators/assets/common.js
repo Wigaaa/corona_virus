@@ -348,7 +348,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.06.04';
+  const VERSION = '2027.06.05';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -446,7 +446,10 @@
   // the glossary page reads its word list while it starts, so the list comes first
   const lazy = !window.ETO_LAZY ? null : src => got[src] || (got[src] = (src === 'assets/pages/glossary.js' ? lazy('assets/glossary.js') : Promise.resolve()).then(() => new Promise((ok, no) => {
     const css = /css$/.test(src), s = document.createElement(css ? 'link' : 'script'); if (css) { s.rel = 'stylesheet'; s.href = ver(src); } else { s.src = ver(src); s.async = true; }
-    s.onload = () => { have[src] = true; ok(); }; s.onerror = () => { s.remove(); no(new Error(src)); };
+    s.onload = () => {
+      // an old list of lessons from the memory of the browser: ask once more under a new address
+      if (src === 'assets/sources.js' && !/&n=/.test(s.src) && SIMORDER.some(k => !(window.ETO_LEARN || {})[k])) { const t = document.createElement('script'), go = () => { have[src] = true; ok(); }; t.src = ver(src) + (/\?/.test(ver(src)) ? '' : '?') + '&n=' + VERSION; t.onload = t.onerror = go; document.head.appendChild(t); return; }
+      have[src] = true; ok(); }; s.onerror = () => { s.remove(); no(new Error(src)); };
     document.head.appendChild(s);
   })).catch(e => { delete got[src]; throw e; }));
   // 3D models that a simulator borrows (read by build_single_file.py too)
