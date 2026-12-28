@@ -33,13 +33,14 @@ const path = require('path');
 
   // ---- hub tiles and topic pages
   const count = async (h, sel) => { await pg.evaluate(h => { location.hash = h; }, h); await pg.waitForTimeout(150); return pg.$$eval('#catView ' + sel, a => a.length); };
-  const tiles = { g: await count('guides', '.tile'), c: await count('calculators', '.tile'), m: await count('3d-models', '.m'), s: await count('simulators', '.sm') };
+  const tiles = { g: await count('guides', '.tile'), c: await count('calculators', '.tile'), m: await count('3d-models', '.m'), s: await count('simulators', '.sm'), ga: await count('games', '.gmc') };
+  if (tiles.ga !== M.pages.filter(p => p.t === 'game').length) fail(`games ${tiles.ga}`);
   const nSims = await pg.evaluate(() => ETO.SIMS.length); if (tiles.s !== nSims) fail(`simulators ${tiles.s}/${nSims}`);
   const nG = M.groups.filter(g => g.sec === 'guide').length, nC = M.groups.filter(g => g.sec === 'calc').length;
   const nM = M.pages.filter(p => p.t === 'model').length;
   if (tiles.g !== nG || tiles.c !== nC || tiles.m !== nM) fail(`hub tiles guide ${tiles.g}/${nG} calc ${tiles.c}/${nC} models ${tiles.m}/${nM}`);
   const inGroups = new Set(M.groups.flatMap(g => g.files));
-  M.pages.filter(p => !inGroups.has(p.f) && !/glossary|drawings/.test(p.f)).forEach(p => warns.push('not in any hub group: ' + p.f));
+  M.pages.filter(p => !inGroups.has(p.f) && p.t !== 'game' && !/glossary|drawings/.test(p.f)).forEach(p => warns.push('not in any hub group: ' + p.f));
   for (const g of M.groups) {
     g.files.forEach(f => { if (!names[f]) fail(`group ${g.key} lists unknown page ${f}`); });
     await pg.evaluate(s => { location.hash = 'topic/' + s; }, g.slug); await pg.waitForTimeout(30);

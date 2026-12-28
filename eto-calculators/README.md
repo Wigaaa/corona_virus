@@ -4,7 +4,7 @@
 
 Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any browser on a phone, tablet or laptop, no install. The website is the folder `site/` (small `index.html`; every page, picture and 3D model is a separate file that is read when it is opened). `ETO-Handbook.html` is the same handbook in one file, for tests and offline copies; `index.html` is the multi-page development version.
 
-**281 pages · 29 calculator pages (267 calculators) + 153 guides + 88 3D models + 15 simulators · 538 interactive drawings · 150 quizzes / 1210 questions · 245 standards cited · 330-term glossary** – v2027.04.29
+**282 pages · 29 calculator pages (267 calculators) + 153 guides + 88 3D models + 15 simulators · 538 interactive drawings · 150 quizzes / 1210 questions · 245 standards cited · 330-term glossary** – v2027.04.29
 
 ### 🧮 Calculators
 | Group | Pages |
@@ -50,6 +50,7 @@ Guides in groups 1–7 end with a **📝 Quick quiz** tab (8 questions each, ins
 - The **Practise it** bar under the head of each page comes from the list `ETO_LINK` in `assets/sources.js` (guide: lessons, 3D models, calculators; the way back to the guides is derived). `node tools/lessons.js` reads the lessons from the simulators, `node tools/lessons.js check` also checks every address. A lesson has an address: `upssim.html#sim~out`; so has a symptom search: `troubleshoot.html#find~low%20insulation`.
 - **My training** (`training.html`) shows what the pages saved in the browser: `eto:done:<sim>` lessons, `eto:found:<sim>` faults found, `eto:<sim>best` best test, `eto:quiz` quiz results.
 - **Speed.** The website build puts simulator and 3D styles into `assets/sim.css`, the search words into `assets/searchwords.js`, pictures and fonts into files, and gives each file a mark of its content (`?v=`), so the browser keeps it and asks for a change once a day in the background (`_headers`). `node tests/speed.js` measures the loading times on a slow ship line.
+- **Games** (fifth section, `#games`): the list `GAMES` in `assets/common.js` holds the page, the address and the level names of each game; the text of its card is `GT` in `index.html`, its picture `assets/home/games.webp`. A guide links to a level with `deadrig:4` in `ETO_LINK`. Dead Rig itself is a website of its own (https://dead-rig.academy4eto.workers.dev/); when its levels change, also change `assets/pages/deadrig.js`.
 - Training & simulators by the same author: DP Training & Simulator (https://dp.academy4eto.workers.dev/), Jacking Training & Simulator (https://jacking-sim.academy4eto.workers.dev/), Encoders Training & Simulator (https://encoders.academy4eto.workers.dev/) – linked from the home page, the Academy menu, the DP guide and the About page.
 - © 2026 Wagdy Mohamed Abdel Aziz – all rights reserved, see `LICENSE`. Every page shows the copyright and version, printouts carry a watermark, and the app shows a warning if the author's name is removed or changed.
 - Inputs are remembered in the browser (localStorage).

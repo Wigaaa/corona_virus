@@ -141,11 +141,11 @@ marks = ' '.join((p[13:-3] if p.startswith('assets/pages/') else '+' + p[7:]) + 
 HEAD = '<script>window.ETO_H={};"%s".split(" ").forEach(function(x){x=x.split("=");ETO_H[x[0]]=x[1]});(function(){var f=(location.hash.match(/^#([a-z0-9]+)\\.html/)||[])[1],s=/(3d|sim)$/.test(f||""),u=/sim$/.test(f||"")&&USE[f.slice(0,-3)];if(!f||!ETO_H[f])return;document.documentElement.classList.add("deep");["+sources.js",f].concat(s?["+sim.css"]:[],/3d$/.test(f)||u?["+v3d.js"]:[],(u||[]).map(function(x){return x+"3d"}),f==="glossary"?"+glossary.js":[],f==="troubleshoot"?"+faults.js":[]).forEach(function(k){var l=document.createElement("link");l.rel="preload";l.as=/css$/.test(k)?"style":"script";l.href="assets/"+(k[0]==="+"?k.slice(1):"pages/"+k+".js")+"?v="+ETO_H[k];document.head.appendChild(l)})})();</script>\n' % marks
 HEAD = HEAD.replace('USE[f', re.search(r'const SIMUSE = (\{.*\});', rd('assets/common.js')).group(1) + '[f', 1)
 shell = pics(stamp(''.join(SHELL).replace(css, css_site, 1))).replace('<!--head-->', HEAD); assert css_site in shell and HEAD in shell
-def small(m):  # phones get a smaller picture of the four main cards
+def small(m):  # phones get a smaller picture of the five main cards
     n = m.group(1); im = Image.open(root / 'assets/home' / (n + '.webp')); w = 400; to = site / ('assets/home/%s-s.webp' % n)
     im.resize((w, round(w * im.height / im.width)), Image.LANCZOS).save(to, quality=72, alpha_quality=50, method=6); h = mark(to.read_bytes())
-    return '%s srcset="assets/home/%s-s.webp?v=%s 400w, assets/home/%s.webp?v=%s %dw" sizes="(max-width:600px) 45vw, 330px"' % (m.group(0), n, h, n, MARK['assets/home/%s.webp' % n], im.width)
-shell, _k = re.subn(r'src="assets/home/(guides|calculators|models|simulators)\.webp\?v=\w+"', small, shell); assert _k == 4
+    return '%s srcset="assets/home/%s-s.webp?v=%s 400w, assets/home/%s.webp?v=%s %dw" sizes="(max-width:600px) %s, 330px"' % (m.group(0), n, h, n, MARK['assets/home/%s.webp' % n], im.width, '94vw' if n == 'games' else '45vw')
+shell, _k = re.subn(r'src="assets/home/(guides|calculators|models|simulators|games)\.webp\?v=\w+"', small, shell); assert _k == 5
 put('_headers', '/assets/*\n  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000\n')
 put('index.html', shell + '<script>window.ETO_BUNDLE=window.ETO_LAZY=true;window.ETO_P3D={};window.ETO_T3D={};%s.forEach(function(k){ETO_P3D[k]="assets/p3d/"+k+".webp?v=%s";ETO_T3D[k]="assets/p3d/s/"+k+".webp?v=%s"});</script>\n<script>\n' % (ks, *[mark(rd('assets/p3d.js') + 'q74')] * 2) + stamp( COMMON + '\n</script>\n' + END))
 n = [p for p in site.rglob('*') if p.is_file()]

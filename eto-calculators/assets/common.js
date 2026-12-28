@@ -29,6 +29,7 @@
     { f: 'avrsim.html', n: 'AVR & Excitation Faults Simulator', i: '⚡', c: '#b45309', lvl: 3, d: '150 kVA alternator in 3D with open terminal box, AVR, multimeter and test battery: no voltage, residual magnetism and field flashing, fuse, lost sensing wire, hunting and stability, P2 and P3, Hz jumper, separate excitation test, rotating diodes, droop; learn, practice and test with score' },
     { f: 'upssim.html', n: 'UPS & Battery Simulator', i: '🔋', c: '#4338ca', lvl: 3, d: '8 kVA online UPS in 3D with battery module, manual bypass box and distribution board: blackout, run time and load, overload, bypass, battery test, maintenance bypass, no battery, weak block under load, battery change, overtemperature, RPO; learn, practice and test with score' },
     { f: 'spsim.html', n: 'Single-Phase Motor Simulator', i: '⚡', c: '#0e7490', lvl: 3, d: '230 V motor with start and run capacitor in 3D, driving a fan or a small compressor: start current, start relay, capacitor test, change of direction, humming motor, broken winding, low voltage, blocked shaft, earth fault; learn, practice and test with score' },
+    { f: 'deadrig.html', n: 'Dead Rig', i: '🎮', c: '#b45309', lvl: 3, d: 'Game: an offshore survival game for ETOs. You are alone on a jack-up without power: battery bank, emergency generator, switchboard, black start, synchronising, thruster drive, helideck and distress call; story and fourteen training levels' },
     { f: 'loopsim.html', n: '4–20 mA Loop Simulator', i: '🎚️', c: '#0f766e', lvl: 4, d: 'Oil pressure loop in 3D with loop calibrator and hand pump: measure mA in series and at the test socket, loop power 24 V, source, simulate, SpanCheck, 5-point calibration, zero and span, broken wire, water in the box, too much resistance, wrong range in the PLC; learn, practice and test with score' },
     { f: 'dpcontrol.html', n: 'DP Control System, Networks & UPS (Guide)', i: '🧠', c: '#4f46e5', lvl: 3, d: 'DP computers, operator stations, change-over, I/O & thruster signals, dual network, network storm, UPS & 24 V, joystick, back-up station, software & back-ups, replacing a unit, fault finding, real events' },
     { f: 'dpdrills.html', n: 'DP Emergencies & Drills (Guide)', i: '🚨', c: '#dc2626', lvl: 3, d: 'First minutes, drift-off & drive-off, blackout recovery, thruster, UPS, network & reference failures, fire & back-up station, drill cards, evidence & report, real events' },
@@ -302,8 +303,10 @@
 
   // page type: knowledge guides vs calculators (badge + home filter)
   const GUIDES = ['singlephase', 'slipringguide', 'dprefs', 'dpdrills', 'dpcontrol', 'dpfmea', 'dppower', 'dpsensors', 'dieselelectric', 'ervent', 'cpp', 'masterclock', 'faultrca', 'metrouble', 'meemis', 'medf', 'mestart', 'meelec', 'meomd', 'mesensors', 'mesafety', 'meremote', 'dieselbasics', 'waps', 'dcbasics', 'acbasics', 'threephase', 'pfbasics', 'magbasics', 'elecbasics', 'boiler', 'earthbasics', 'protbasics', 'pmsguide', 'cablefault', 'emergency', 'condition', 'earthfault', 'iasplc', 'energyeff', 'shaftgen', 'cathodic', 'upsguide', 'liion', 'trafoguide', 'motorguide', 'hvsystems', 'protrelays', 'starters', 'irtesting', 'ctrlcomp', 'proxsensors', 'levelflow', 'tankgauge', 'pidcontrol', 'ctrlvalves', 'ums', 'solasel', 'psc', 'ismcode', 'stcw', 'hybrid', 'solarpv', 'eship', 'fuelcell', 'steering', 'deckmach', 'wtdoors', 'cyber', 'gmdss', 'ssas', 'shipnet', 'mass', 'gyro', 'magcompass', 'gnss', 'speedlog', 'anemometer', 'echosounder', 'radar', 'ecdis', 'ais', 'autopilot', 'bnwas', 'bam', 'vdr', 'navlights', 'bridgewin', 'whistle', 'lightning', 'navtex', 'vhfmfhf', 'epirbsart', 'lightingguide', 'cableguide', 'harmguide', 'rawwater', 'jetting', 'drilling', 'valves', 'aircomp', 'fuelpurifier', 'watermaker', 'sewage', 'owsguide', 'bwms', 'dpsystem', 'thrusterguide', 'thrustertunnel', 'thrusterazimuth', 'thrusterpod', 'thrustervsp', 'jackingguide', 'dieselgen', 'switchboards', 'esd', 'firedet', 'watermist', 'co2fixed', 'firepumps', 'firedoors', 'gapa', 'lsadavit', 'pumps', 'craneguide', 'helideck', 'offmark', 'chiller', 'provref', 'reefer', 'shiplift', 'galley', 'laundry', 'telephones', 'entertainment', 'hotwater', 'cabinelec', 'hospcall', 'firegas', 'indcomms', 'troubleshoot', 'maintenance', 'safety', 'hazardous', 'gasentry', 'instruments', 'metertricks', 'workshop', 'handover', 'drawings', 'survey', 'interview', 'glossary'];
-  // page type: guide, model (3D model pages, named …3d.html) or calc
-  PAGES.forEach(p => { if (/^(sync|start|pid|plc|ef|prot|mm|loop|avr|ups|sp)sim/.test(p.f)) p.sim = 1; p.t = GUIDES.includes(p.f.slice(0, -5)) ? 'guide' : /3d\.html$/.test(p.f) ? 'model' : 'calc'; });
+  // games: page in the handbook, name, address of the game, names of its levels (used by the links “In the game” of the guides)
+  const GAMES = [{ n: 'Dead Rig', f: 'deadrig.html', url: 'https://dead-rig.academy4eto.workers.dev/', lv: ['Wake Up', 'Battery Bank', 'Emergency Generator: Fuel', 'Emergency Generator: Start', 'Emergency Switchboard', 'Antenna and MAYDAY', 'The Storm', 'Main Power: First Engine', 'Main Power: Synchronise', 'Thruster 2: Find the Fault', 'Thruster 2: Repair and Run', 'Flooded Pump Room', 'Helideck: Lights', 'Helideck: Landing'] }];
+  // page type: game, guide, model (3D model pages, named …3d.html) or calc
+  PAGES.forEach(p => { if (GAMES.some(g => g.f === p.f)) { p.t = 'game'; return; } if (/^(sync|start|pid|plc|ef|prot|mm|loop|avr|ups|sp)sim/.test(p.f)) p.sim = 1; p.t = GUIDES.includes(p.f.slice(0, -5)) ? 'guide' : /3d\.html$/.test(p.f) ? 'model' : 'calc'; });
 
   // home layout: 'A' = three sections (Guides | Calculators | 3D Models) with groups (chosen); 'B' = 8 levels
   const LAYOUT = 'A';
@@ -348,7 +351,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.06.05';
+  const VERSION = '2027.06.06';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -549,15 +552,16 @@
   const lessonLink = (x, cls, bare) => { const [s, l] = x.split(':'), L = window.ETO_LEARN && window.ETO_LEARN[s], n = L && L.l.find(z => z[0] === l); if (!L) return ''; return `<a${cls ? ` class="${cls}"` : ''} href="${at(s + 'sim.html', n ? 'sim~' + l : '')}">${n ? `${esc(n[1])}${doneL(s).includes(l) ? '<i>done</i>' : ''}${bare ? '' : `<small>${esc(nameOf(s + 'sim.html'))}</small>`}` : esc(nameOf(s + 'sim.html'))}</a>`; };
   function related(file) {
     const M = window.ETO_LINK, k = file.slice(0, -5); if (!M || !window.ETO_LEARN) return null;
-    const own = M[k] ? M[k].split(' ') : [], sk = /sim$/.test(k) ? k.slice(0, -3) : '', isG = f => (PAGES.find(p => p.f === f + '.html') || {}).t === 'guide', S = x => !!window.ETO_LEARN[x.split(':')[0]];
+    const own = M[k] ? M[k].split(' ') : [], sk = /sim$/.test(k) ? k.slice(0, -3) : '', isG = f => (PAGES.find(p => p.f === f + '.html') || {}).t === 'guide', S = x => !!window.ETO_LEARN[x.split(':')[0]], GM = x => GAMES.some(q => q.f === x.split(':')[0] + '.html');
     const g = Object.keys(M).filter(x => x !== k && isG(x)).map(x => { const t = M[x].split(' '), n = t.filter(y => (sk ? y.split(':')[0] === sk : y === k)).length; return [x, n, t.findIndex(y => (sk ? y.split(':')[0] === sk : y === k))]; }).filter(x => x[1]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map(x => x[0]);
-    return { sims: own.filter(S), models: own.filter(x => /3d$/.test(x)), calcs: own.filter(x => !S(x) && !/3d$/.test(x)), guides: isG(k) ? [] : g.slice(0, 5) };
+    return { sims: own.filter(S), models: own.filter(x => /3d$/.test(x)), games: own.filter(GM), calcs: own.filter(x => !S(x) && !GM(x) && !/3d$/.test(x)), guides: isG(k) ? [] : g.slice(0, 5) };
   }
+  const gameLink = x => { const [k, n] = x.split(':'), g = GAMES.find(q => q.f === k + '.html'); return `<a href="${at(g.f, 'l' + n)}">${esc(g.lv[n - 1])}<small>${esc(g.n)}, level ${n}</small></a>`; };
   function practice(file) {
     const r = related(file); if (!r) return ''; const pl = (n, w) => (n ? `${n} ${w}${n > 1 ? 's' : ''}` : ''), les = r.sims.filter(x => x.includes(':')).length, link = x => `<a href="${href(x + '.html')}">${esc(nameOf(x + '.html'))}</a>`;
     const one = les === r.sims.length && new Set(r.sims.map(x => x.split(':')[0])).size === 1 ? r.sims[0].split(':')[0] : '';
-    const G = [['Read the guide', r.guides.map(link)], [one ? nameOf(one + 'sim.html') + ' Simulator' : 'In the simulator', r.sims.map(x => lessonLink(x, '', one))], ['In 3D', r.models.map(link)], ['Calculate', r.calcs.map(link)]].filter(x => x[1].length); if (!G.length) return '';
-    const read = !!r.guides.length, t = read ? 'Read about it' : 'Practise it', s = [pl(r.guides.length, 'guide'), pl(les, 'lesson'), pl(r.sims.length - les, 'simulator'), pl(r.models.length, 'model'), pl(r.calcs.length, 'calculator')].filter(Boolean).join(', ');
+    const G = [['Read the guide', r.guides.map(link)], [one ? nameOf(one + 'sim.html') + ' Simulator' : 'In the simulator', r.sims.map(x => lessonLink(x, '', one))], ['In 3D', r.models.map(link)], ['Calculate', r.calcs.map(link)], ['In the game', r.games.map(gameLink)]].filter(x => x[1].length); if (!G.length) return '';
+    const read = !!r.guides.length, t = read ? 'Read about it' : 'Practise it', s = [pl(r.guides.length, 'guide'), pl(les, 'lesson'), pl(r.sims.length - les, 'simulator'), pl(r.models.length, 'model'), pl(r.calcs.length, 'calculator'), pl(r.games.length, 'game level')].filter(Boolean).join(', ');
     return `<nav class="prx" aria-label="${t}"><button type="button" class="prx-h" aria-expanded="false"><b>${t}</b><span>${s}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="prx-b">${G.map(([h, a]) => `<section><h2>${h}</h2><div>${a.join('')}</div></section>`).join('')}</div></nav>`;
   }
   // a link like upssim.html#sim~out opens the simulator with this lesson; waits for the small-screen message
@@ -591,7 +595,7 @@
     const opts = (k < 0 ? `<option selected disabled>${cfg.icon}  ${esc(cfg.title)}</option>` : '') + ORDERED.map(p => `<option value="${p.f}" ${p.f === cfg.file ? 'selected' : ''}>${p.i}  ${esc(p.n)}</option>`).join('');
     const lv = LEVELS[me.lvl];
     const grp = GROUPS.find(g => g.files.includes(cfg.file));
-    const crumb = LAYOUT === 'A' && grp ? `<div class="crumb"><a class="ct" href="${(BUNDLE ? '' : 'index.html') + (/sim\.html$/.test(cfg.file) ? '#simulators' : grp.sec === 'calc' ? '#calculators' : grp.sec === 'model' ? '#3d-models' : '#guides')}">${/sim\.html$/.test(cfg.file) ? '🎛️ Simulators' : grp.sec === 'calc' ? '🧮 Calculators' : grp.sec === 'model' ? '🧊 3D Models' : '📘 Guides'}</a><a href="${topicHref(grp)}" title="All pages in this topic">${esc(grp.name)}</a></div>` : lv ? `<div class="crumb"><b>Level ${me.lvl}</b>${esc(lv[0])}</div>` : '';
+    const crumb = me.t === 'game' ? `<div class="crumb"><a class="ct" href="${BUNDLE ? '' : 'index.html'}#games">🎮 Games</a></div>` : LAYOUT === 'A' && grp ? `<div class="crumb"><a class="ct" href="${(BUNDLE ? '' : 'index.html') + (/sim\.html$/.test(cfg.file) ? '#simulators' : grp.sec === 'calc' ? '#calculators' : grp.sec === 'model' ? '#3d-models' : '#guides')}">${/sim\.html$/.test(cfg.file) ? '🎛️ Simulators' : grp.sec === 'calc' ? '🧮 Calculators' : grp.sec === 'model' ? '🧊 3D Models' : '📘 Guides'}</a><a href="${topicHref(grp)}" title="All pages in this topic">${esc(grp.name)}</a></div>` : lv ? `<div class="crumb"><b>Level ${me.lvl}</b>${esc(lv[0])}</div>` : '';
     return `
 <a class="skip" href="#panel">Skip to content</a>
 <header class="top nt pg"><a class="home" href="${href('index.html')}" aria-label="ETO Handbook – home"><span class="back" aria-hidden="true">◀</span><span class="logo" aria-hidden="true">📘</span><span class="txt">ETO Handbook</span></a>
@@ -1312,5 +1316,5 @@ ${practice(cfg.file)}
     ['PMS / DP / Blackout Simulator', 'Trip a generator, lose a DP bus or black out the ship, and watch what happens on a live diagram.', 'pmssim.html', 'pms'],
     ['Jacking Training & Simulator', 'Jack-up jacking system: drives, brakes and operations, with a simulator.', 'https://jacking-sim.academy4eto.workers.dev/', 'jackup'],
     ['Encoders Training & Simulator', 'Encoder types, signals, wiring and fault finding, with a simulator.', 'https://encoders.academy4eto.workers.dev/', 'encoder']];
-  window.ETO = { ver, SIMS, EXTRA, at, nameOf, doneL, SIMORDER, nextLesson, found, faults, lessonLink, related, lazy, lend: {}, fav, fig, D, topNav, slug, OWNER, VERSION, DPSIM_URL, promoDP, BUILD, COPY, PAGES, LEVELS, GROUPS, LAYOUT, S3, STD_SIZES, STD_BREAKERS, STD_FUSES, esc, ui, fmt, R, lvl, std, rho, res, interp, vdrop, units, fmtAuto, reportHead, chart, page, start };
+  window.ETO = { ver, SIMS, GAMES, EXTRA, at, nameOf, doneL, SIMORDER, nextLesson, found, faults, lessonLink, related, lazy, lend: {}, fav, fig, D, topNav, slug, OWNER, VERSION, DPSIM_URL, promoDP, BUILD, COPY, PAGES, LEVELS, GROUPS, LAYOUT, S3, STD_SIZES, STD_BREAKERS, STD_FUSES, esc, ui, fmt, R, lvl, std, rho, res, interp, vdrop, units, fmtAuto, reportHead, chart, page, start };
 })();

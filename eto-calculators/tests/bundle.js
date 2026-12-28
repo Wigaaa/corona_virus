@@ -42,11 +42,11 @@ const path = require('path');
   const h2 = await pg.evaluate(() => !document.getElementById('etoNotFound') && location.hash === '');
   console.log('home link ok:', h1 && h2);
   if (!(h1 && h2)) errs.push('HOME LINK shows not-found notice');
-  // the logo always brings the four sections back: with finished lessons, spoiled saved data and an old list of lessons
+  // the logo always brings the five sections back: with finished lessons, spoiled saved data and an old list of lessons
   await pg.goto('file://' + file); const h3 = await pg.evaluate(async () => {
-    const w = t => new Promise(r => setTimeout(r, t)), o = [], go = async n => { location.hash = '#simulators'; await w(60); [...document.querySelectorAll('a.home')].find(a => a.getClientRects().length).click(); await w(120); if (!document.getElementById('board').getClientRects().length) o.push(n); };
+    const w = t => new Promise(r => setTimeout(r, t)), o = [], go = async n => { location.hash = '#simulators'; await w(60); [...document.querySelectorAll('a.home')].find(a => a.getClientRects().length).click(); await w(120); if ([...document.querySelectorAll('#board .cub')].filter(c => c.getClientRects().length).length !== 5) o.push(n); };
     await go('empty'); localStorage.setItem('eto:done:ups', '["time"]'); await go('lesson'); const L = window.ETO_LEARN; window.ETO_LEARN = { ups: L.ups }; await go('old lessons'); window.ETO_LEARN = L; for (const v of ['null', '{', '7', '["gone.html"]']) { for (const k of ['eto:recent', 'eto:fav', 'eto:done:ups', 'eto:done:sp']) localStorage.setItem(k, v); await go('saved ' + v); } localStorage.clear(); return o; });
-  console.log('four sections after the logo:', h3.length ? 'MISSING ' + h3 : 'ok'); if (h3.length) errs.push('HOME sections hidden: ' + h3);
+  console.log('five sections after the logo:', h3.length ? 'MISSING ' + h3 : 'ok'); if (h3.length) errs.push('HOME sections hidden: ' + h3);
   // rebranded copy must be blocked
   const fake = path.join(require('os').tmpdir(), 'eto-rebranded.html');
   fs.writeFileSync(fake, fs.readFileSync(file, 'utf8').split('Wagdy Mohamed Abdel Aziz').join('Someone Else'));
