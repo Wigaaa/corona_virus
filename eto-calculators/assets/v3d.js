@@ -751,7 +751,7 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
         let h = at(0, 0); // a tap between thin parts (lattice boom, ropes, railings) takes the nearest part, up to 14 px away
         for (let i = 0; i < 16 && !h; i++) { const w = i * Math.PI / 4, q = i < 8 ? 7 : 14; h = at(q * Math.cos(w), q * Math.sin(w)); }
         if (one) { clearTimeout(one); one = 0; v.near(h && h.point); return; }
-        one = setTimeout(() => { one = 0; if (h && !dead && !alone()) solo(h.object.userData.k); }, 260);
+        one = setTimeout(() => { one = 0; if (h && !dead && !alone() && part(h.object.userData.k)) solo(h.object.userData.k); }, 260); // scenery (a quay) has no page of its own
       });
       if (!o.live) cv.addEventListener('pointermove', e => { if (!e.buttons && e.pointerType === 'mouse') { const r = cv.getBoundingClientRect(); cv.style.cursor = labAt(e.clientX - r.left, e.clientY - r.top) ? 'pointer' : ''; } });
       cv.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!dead) { const f = fail; api.dispose(); f('The 3D view was stopped by the device. Reopen this section to start it again.'); } });

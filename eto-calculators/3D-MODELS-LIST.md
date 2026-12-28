@@ -68,6 +68,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Accommodation work barge (whole vessel) | DY 301, 300 persons, eight mooring winches | `barge3d.html` |
 | Lattice-leg jack-up with 48 rack and pinion motors (whole vessel) | Irish Sea Pioneer (1995), four legs of 73.8 m; insides of gear cases estimated | `liftboat3d.html` |
 | Container ship (whole vessel) | Seatrade Ecuador, 1,781 TEU, 641 reefer plugs | `container3d.html` |
+| Car carrier (whole vessel) | Pure car and truck carrier, 179.9 m, 12 car decks, after the profile plan in MAIB report 6/2016; fire zones and CO₂ after NTSB MAR-21/04 | `carcarrier3d.html` |
 | Bulk carrier (whole vessel) | Krania, 57,400 t, 5 holds, 4 cranes with grabs | `bulk3d.html` |
 | LNG carrier (whole vessel) | Al Hamra, Moss type, 4 round tanks | `lng3d.html` |
 | Oil tanker (whole vessel) | STX Aframax, 250 m, drawing of the Suvretta | `tanker3d.html` |
