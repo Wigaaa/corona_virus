@@ -107,6 +107,7 @@
     { f: 'gland3d.html', n: 'Ex d Cable Gland 3D Model', i: '🧊', c: '#b45309', lvl: 2, d: 'Flameproof cable gland after a real CMP type for braid and armour. Fit it step by step: strip, entry item, cone, sleeve, body, outer nut. With size table, turns of the nut, why the thread stops a flame, inspection and faults' },
     { f: 'softstarter3d.html', n: 'Soft Starter 3D Model', i: '🧊', c: '#0f766e', lvl: 2, d: 'Soft starter after a real ABB type for motors up to 315 kW, opened: thyristor stacks, bypass contactor, current transformers, control board and fans. Follow the current during start, run and stop. With parts, settings, thyristor test and faults' },
     { f: 'ups3d.html', n: 'UPS 3D Model', i: '🧊', c: '#4338ca', lvl: 2, d: 'Online UPS after a real Eaton type with battery module, opened: terminals, filter, rectifier, DC capacitors, inverter, static bypass, battery packs. Follow the current with mains, at a blackout and on bypass. With modes, lamps, battery change and faults' },
+    { f: 'igbt3d.html', n: 'IGBT Module 3D Model', i: '🧊', c: '#0e7490', lvl: 3, d: 'The power switch inside a drive cut open, after a real 1200 V 400 A module: chips, bond wires, ceramic boards, terminals, gate, how it dies and how to test it.' },
     { f: 'vrla3d.html', n: 'Sealed Lead-Acid Battery 3D Model', i: '🧊', c: '#ca8a04', lvl: 3, d: 'Sealed 12 V battery cut open, in the size of a real Panasonic type: six cells, plates, glass mat, straps, valves, charging, test and change.' },
     { f: 'lithium3d.html', n: 'Lithium Battery Pack 3D Model', i: '🧊', c: '#7c3aed', lvl: 3, d: 'Marine lithium-ion battery pack after Corvus Orca, opened: modules, cells, busbars, contactors, pre-charge, fans, gas duct and battery stop.' },
     { f: 'encoder3d.html', n: 'Encoder 3D Model', i: '🧊', c: '#0f766e', lvl: 3, d: 'Hollow shaft encoder after a real Baumer type, cut open: clamping ring, spring plate, bearings, light source, code disc, sensor, board and plug. How it finds speed and direction. With signals, pins and wire colours, cable length, faults and how to change it' },
@@ -338,7 +339,7 @@
     ['guide', '9', 'Practical Skills & Career', 'Workshop tools, test instruments, multimeter & clamp-meter tricks, handover, interview', '#7c3aed', 'workshop instruments metertricks handover interview'],
     ['model', 'VA', 'Full Vessels', 'Models you can turn, cut open, disassemble and run on the screen', '#0369a1', 'psv3d lng3d liftboat3d container3d tanker3d jackup3d bulk3d barge3d'],
     ['model', 'VB', 'Switchgear & Power', 'Models you can turn, cut open, disassemble and run on the screen', '#be123c', 'msb3d acb3d shorebox3d vcb3d mccb3d mcb3d esb3d mccdrawer3d contactor3d overload3d relay3d trafo3d ctvt3d alternator3d avr3d ups3d vrla3d lithium3d gland3d'],
-    ['model', 'VC', 'Motors & Drives', 'Models you can turn, cut open, disassemble and run on the screen', '#16a34a', 'motor3d vfd3d slipring3d dcmotor3d softstarter3d brake3d encoder3d'],
+    ['model', 'VC', 'Motors & Drives', 'Models you can turn, cut open, disassemble and run on the screen', '#16a34a', 'motor3d vfd3d igbt3d slipring3d dcmotor3d softstarter3d brake3d encoder3d'],
     ['model', 'VD', 'Engines & Fuel', 'Models you can turn, cut open, disassemble and run on the screen', '#92400e', 'mainengine3d engine3d governor3d purifier3d quickvalve3d'],
     ['model', 'VE', 'Pumps & Hydraulics', 'Models you can turn, cut open, disassemble and run on the screen', '#0891b2', 'pump3d jockeypump3d subpump3d compressor3d screwcomp3d refcomp3d reefer3d hydcyl3d hydpump3d propvalve3d solenoid3d valveactuator3d hydrophore3d calorifier3d freshwater3d stp3d ows3d'],
     ['model', 'VF', 'Propulsion & Steering', 'Models you can turn, cut open, disassemble and run on the screen', '#1e40af', 'azimuth3d zdrive3d bowthruster3d cpp3d vsp3d steergear3d dp2sys3d'],
@@ -351,7 +352,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.06.07';
+  const VERSION = '2027.06.08';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 

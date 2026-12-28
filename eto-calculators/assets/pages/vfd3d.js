@@ -36,7 +36,7 @@
     ['case', 'Housing', 'Steel sheet with the air duct at the back. The two rings on top are for lifting.', 'Dirty or painted mounting face: bad earth connection.', `Mount it on bare metal (${D1}). Lift only at the two rings: it weighs up to 98 kg.`]];
 
   const S = [];
-  S.push(['model', '🧊', '3D model', () => ETO.v3d.model(MODEL) + NOTE]);
+  S.push(['model', '🧊', '3D model', () => ETO.v3d.model(MODEL) + `<p>One of the three inverter modules cut open: ${ETO.ui.pageLink('igbt3d.html', 'IGBT Module 3D Model')}.</p>` + NOTE]);
   S.push(['parts', '🧩', 'Parts & checks', () => WAIT +
     '<div class="v3-parts">' + PARTS.map(([, n, a, b, c], i) => `<section><h4><i>${i + 1}</i>${n}</h4><p>${a}</p><div><p><em>What fails</em>${b}</p><p><em>What to check</em>${c}</p></div></section>`).join('') + '</div>' +
     H('Data of the maker, size N110') + TB(['Data', 'Value'], [
