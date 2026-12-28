@@ -123,7 +123,7 @@
         ['Ships regularly on short voyages', 'May be reduced, not below 12 h', 'May be reduced, not below 12 h']]) +
       H('Steering gear alternative supply (reg. 29)') + L([
         'Where the rudder stock is 230 mm diameter or more: an alternative power supply provided automatically within <b>45 seconds</b>, from the emergency source or an independent source in the steering gear room, for at least <b>30 minutes</b> on ships of 10 000 gt and over and <b>10 minutes</b> on other ships. See ' + A('steering.html', 'Steering Gear') + '.']) +
-      L(['Figures from the UK cargo and passenger ship texts (MSN 1671 and MSN 1698). Check the ship’s approved emergency load list – it shows what is connected to the ESB and the calculated loads.']) + NOTE
+      L(['Figures from the UK cargo and passenger ship texts (MSN 1671 and MSN 1698). Check the ship’s approved emergency load list – it shows what is connected to the ESB and the calculated loads.', 'Will the fuel last? Put the loads and hours into ' + A('plant.html:egen', 'Power Plant & Load Balance') + '.']) + NOTE
     ],
     ['starting', '🔑', 'Reg. 44: starting the emergency generator', () =>
       L([

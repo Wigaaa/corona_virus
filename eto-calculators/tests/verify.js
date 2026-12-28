@@ -34,6 +34,10 @@ T('Motor Calculations', 'slip', { nr: 1770 }, 'Slip', 1.6667);
 T('Motor Calculations', 'torque', { p: 90, n: 1775 }, 'Rated torque', 484.225);
 T('Generator Calculations', 'mstart', {}, 'Voltage dip', 20.0927);
 T('Generator Calculations', 'droop', {}, 'Frequency at load', 60.72);
+T('Power Plant & Load Balance', 'egen', {}, 'Energy', 2505.25);                    // hand sum of kW x h
+T('Power Plant & Load Balance', 'egen', {}, 'Fuel needed with reserve', 745.680);
+T('Power Plant & Load Balance', 'egen', {}, 'Tank lasts', 23.9697);
+T('Power Plant & Load Balance', 'egen', { tank: 100 }, 'Tank lasts', 2.4754);
 T('Transformer Calculations', 'sc', {}, 'Prospective Isc', 13.1216);
 T('Transformer Calculations', 'cur', {}, 'Secondary current', 98.4216 * 1, 1e-3);
 T('Battery & UPS Calculations', 'auto', {}, 'Realistic autonomy', 5.4803);
