@@ -165,7 +165,7 @@
         ['Running current and voltage balance', 'Supply problems, single-phasing, rotor faults – compare with the nameplate and earlier readings'],
         ['Thermography and vibration', 'Hot connections, blocked cooling, bearing and rotor faults']]) +
       L([
-        `Test voltages, minimum values, PI and temperature correction: ${A('irtesting.html', 'Insulation Resistance Testing')}.`,
+        `Test voltages, minimum values, PI and temperature correction: ${A('irtesting.html', 'Insulation Resistance Testing')}. Where the test leads go, with drawings: ${A('testmot.html', 'Testing Motors, Generators &amp; Transformers')}.`,
         'Isolate and lock out under a permit, prove dead, discharge after IR tests. Disconnect VFDs, soft starters and capacitors before IR testing the motor cable.',
         'A motor that was flooded or long idle: dry it out (heater, low-voltage heating or oven per maker) until IR and PI recover before starting.']) + NOTE
     ],

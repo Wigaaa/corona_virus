@@ -1858,6 +1858,16 @@ Object.assign(window.ETO_QUIZ, {
   ]
 });
 Object.assign(window.ETO_QUIZ, {
+  testmot: [
+    ["Three windings of a motor show 0.82, 0.82 and 0.61 Ω. What does it mean?", ["Normal difference", "The motor is wet", "Short-circuited turns in one winding", "The links are missing"], 2, "0.61 Ω is 19 % below the average. After a repair about 2 % is allowed."],
+    ["Why must the links be off for the insulation test between windings?", ["With links on the windings are joined", "The tester would burn", "The motor would start", "To measure faster"], 0, "Then only the test to earth is possible, and a fault between two phases stays hidden."],
+    ["What must you take off before a 500 V test on an alternator?", ["The bearings", "The AVR and other electronics", "The fan", "The nameplate"], 1, "500 V kills the AVR. Also PTC relays, drives and soft starters."],
+    ["A rotating diode shows 0.48 V one way and OL the other way. It is …", ["short-circuited", "open", "mounted the wrong way", "good"], 3, "Stamford allows 0.3 to 0.9 V. The final proof is 20 MΩ or more in reverse with 1000 V."],
+    ["One of six rotating diodes is bad. What does Stamford tell you to change?", ["All six diodes", "Only this diode", "The AVR", "Three diodes of one plate"], 0, "Same type, same maker, and the varistor too."],
+    ["A 205 V DC brake coil shows OL. What will you see on deck?", ["The brake never holds", "Nothing, it is normal", "The brake never opens", "The brake opens twice"], 2, "Springs press the brake on. Without current in the coil it stays on."],
+    ["How many ohms should a 3 kW, 230 V element have?", ["About 5 Ω", "About 18 Ω", "About 77 Ω", "About 230 Ω"], 1, "230² ÷ 3000 = 17.6 Ω."],
+    ["You want to change an ammeter fed by a CT. First step?", ["Pull the CT wires", "Remove the fuse of the CT", "Earth the ammeter", "Close the short link of the CT"], 3, "An open CT with current in the cable makes a very high voltage."]
+  ],
   testsw: [
     ["The multimeter shows 180 Ω over an open contact that is still wired. What do you do?", ["Take one wire off and measure again", "Replace the contact", "Set the meter to volts", "Clean the contact"], 0, "The current goes around through the supply and the coil. Only a free part gives a true reading."],
     ["The tips of the leads touch and the meter shows 0.2 Ω. What is this?", ["A fault in the meter", "The battery is empty", "The resistance of the leads", "The insulation of the leads"], 2, "Subtract it from small readings, or press REL."],
