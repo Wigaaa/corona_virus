@@ -344,6 +344,8 @@
       { t: 'Test it from the box', d: 'Like in a real fire: one person at the <b>box</b>, one at the <b>valve</b>. All valves of the line must shut before you reset the first. Read the bottle before and after. And the <b>low air alarm</b>: does it come?', on: ['mf', 'bt', 'sw', 'sl'], plain: ['bx', 'dv', 'tu', 'bo', 'bn', 'br', 'ls', 'cy', 'pi', 'sp', 'pl', 'di', 'tk', 'pp'], leads: ['ar'], view: [0.2, 0.16, 1], zoom: Z(-0.44, 1.16, -0.3, 0.68), st: () => st(SHUT) }]
   };
 
+  (ETO.lend = ETO.lend || {}).quickvalve = { model: MODEL, start: ST0 }; // the blackout simulator shows this valve
+
   ETO.page({
     title: 'Quick-Closing Fuel Valve 3D Model', icon: '🧊', accent: '#c2410c',
     subtitle: 'The valve that takes the fuel away from a fire: a real DN 80 tank valve cut open, with its spring, half-moon latch and small air cylinder, and the red control box outside the engine room. Trip it, reset it, and see what a piece of wire does.',

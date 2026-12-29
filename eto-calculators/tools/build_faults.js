@@ -56,14 +56,14 @@ dieselgen|Will not synchronise|sync:close
 switchboards|Nuisance tripping of feeder|prot:load
 switchboards|Earth fault alarm (IMD low)|ef:loc
 switchboards|Synchronising fails|sync:close
-switchboards|ESB not taking load|pms:bo
+switchboards|ESB not taking load|bo:three
 switchboards|Preferential trip operated|pms:trip
 pmsguide|Generator starts but does not synchronise|sync:equal
 pmsguide|Breaker will not close after sync|sync:close
 pmsguide|Unequal kW sharing|sync:share
 pmsguide|Unequal kVAr|avr:droop
 pmsguide|Heavy consumer blocked|pms:reserve
-pmsguide|No automatic recovery|pms:bo
+pmsguide|No automatic recovery|bo:total
 protrelays|Nuisance trip of a feeder|prot:load
 protrelays|Upstream breaker trips|prot:first
 upsguide|UPS on static bypass|ups:over
@@ -84,6 +84,7 @@ aircomp|Will not stop / unload|plc:unl
 aircomp|Motor overload trip at start|plc:unl
 aircomp|Auto drain solenoid|plc:drn
 pumps|Low insulation resistance|mm:ins
+pumps|Pump did not restart after blackout|bo:flush
 craneguide|Earth fault when crane slews|ef:cg
 slipringguide|Earth fault only when the crane turns|ef:cg
 reefer|Earth fault alarm on the reefer|ef:loc

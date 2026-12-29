@@ -465,6 +465,8 @@
       { t: 'Two supplies: isolate both', d: 'Work on the bars. <b>GB and TB</b> racked out, both locked. Test the tester, <b>test all phases dead</b>, test the tester again. Then <b>earth and short-circuit</b>. Blue: below TB the main board is still there.', on: ['gb', 'tb', 'bb', 'pe', 'ca', 'ct'], leads: ['lk', 'pw'], view: [0.3, 0.16, 1], zoom: Z(-1.8, 0.45, 0.1, 2.3), st: seq([[1.5, st()], [4, st(DEAD, { vm: 440, ct: 0, rt: 1, rg: 1, se: 1, sc: 9, lk: 1 })], [4, st(DEAD, { vm: 440, ct: 0, rt: 1, rg: 1, se: 1, sc: 9, lk: 2 })], [6, st(DEAD, { vm: 440, ct: 0, rt: 1, rg: 1, se: 1, sc: 9, lk: 3 })]], 3) }]
   };
 
+  (ETO.lend = ETO.lend || {}).esb = { model: MODEL, start: ST0 }; // the blackout simulator works on this board
+
   ETO.page({
     title: 'Emergency Switchboard 3D Model', icon: '🧊', accent: '#b45309',
     subtitle: 'A complete 440 V emergency switchboard, 3.6 m long: generator panel with controller, supply from the main board, feeders, 220 V and 24 V. Make a blackout, see why it does not start, test it, find an earth fault and isolate both supplies.',

@@ -2,7 +2,7 @@ const fs = require('fs'), path = require('path');
 const root = require('path').join(__dirname, '..', 'assets') + '/';
 global.window = global; window.ETO_BUNDLE = true;
 (0, eval)(fs.readFileSync(root + 'common.js', 'utf8'));
-for (const f of ['simsound.js', 'simroom.js', 'synccore.js', 'startcore.js', 'startboard.js', 'startplan.js', 'simeasy.js', 'pmseasy.js', 'starteasy.js', 'synceasy.js', 'simshell.js', 'pidcore.js', 'pidrig.js', 'pideasy.js', 'plccore.js', 'plcrig.js', 'plceasy.js', 'efcore.js', 'efrig.js', 'efeasy.js', 'protcore.js', 'protrig.js', 'proteasy.js', 'mmcore.js', 'mmrig.js', 'mmeasy.js', 'loopcore.js', 'looprig.js', 'loopeasy.js', 'avrcore.js', 'avrrig.js', 'avreasy.js', 'upscore.js', 'upsrig.js', 'upseasy.js', 'spcore.js', 'sprig.js', 'speasy.js', 'sgcore.js', 'sgrig.js', 'sgeasy.js']) (0, eval)(fs.readFileSync(root + f, 'utf8')); // calculations of the simulators
+for (const f of ['simsound.js', 'simroom.js', 'synccore.js', 'startcore.js', 'startboard.js', 'startplan.js', 'simeasy.js', 'pmseasy.js', 'starteasy.js', 'synceasy.js', 'simshell.js', 'pidcore.js', 'pidrig.js', 'pideasy.js', 'plccore.js', 'plcrig.js', 'plceasy.js', 'efcore.js', 'efrig.js', 'efeasy.js', 'protcore.js', 'protrig.js', 'proteasy.js', 'mmcore.js', 'mmrig.js', 'mmeasy.js', 'loopcore.js', 'looprig.js', 'loopeasy.js', 'avrcore.js', 'avrrig.js', 'avreasy.js', 'upscore.js', 'upsrig.js', 'upseasy.js', 'spcore.js', 'sprig.js', 'speasy.js', 'sgcore.js', 'sgrig.js', 'sgeasy.js', 'bocore.js', 'borig.js', 'boeasy.js']) (0, eval)(fs.readFileSync(root + f, 'utf8')); // calculations of the simulators
 const cfgs = [];
 ETO.page = c => cfgs.push(c);
 for (const f of fs.readdirSync(root + 'pages')) (0, eval)(fs.readFileSync(root + 'pages/' + f, 'utf8'));
