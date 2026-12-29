@@ -146,7 +146,7 @@
       H('Why was the wire so hard to find?') + L(['There was no alarm. It looked as if somebody had opened the breaker.', 'It was one wire among thousands.', 'In April, during the investigation, it came back two more times. Only then, with power analysers and by checking wire after wire, the engineers found it.', 'The inspections every 6 and 30 months did not say <b>how</b> to check control wires.']) + `<p>${DA}</p>` + NOTE
     ],
     ['wire', '🔌', 'The loose wire: check yours', () =>
-      `<p>The wire had a good ferrule of the right size. Only the label was too low. So the ferrule did not go through the spring window. It touched, but it was not held.</p>` + F2() +
+      `<p>The wire had a good ferrule of the right size. Only the label was too low. So the ferrule did not go through the spring window. It touched, but it was not held. Turn it and see inside: ${A('springterm3d.html', 'Spring-Clamp Terminal 3D Model')}.</p>` + F2() +
       H('Why did the breaker open?') + L(['HR1 has an undervoltage release. It is a coil that needs 110 V DC <b>all the time</b>.', 'No voltage at the coil, even for a short moment: the breaker opens.', 'The current went through a chain of closed contacts and through this terminal, number 381.', 'So one loose wire = open breaker. The relay did its job.']) +
       H('Find the important wires first') + OL(['Take the drawing of each main breaker. Mark everything in the circuit of the undervoltage coil.', 'Do the same for the closing circuit, the trip circuit and the control supply.', 'You now have perhaps twenty terminals and not thousands. Begin there.']) +
       H('How to check a spring terminal') + TB(['Check', 'Good', 'Bad'], [

@@ -50,6 +50,7 @@ How to use it: tell Claude the numbers to build, for example "build 1, 2, 3 and 
 | Pressure switch | Danfoss KP 36 | `pressuresw3d.html` |
 | Proportional valve | Rexroth 4WRAE 6 | `propvalve3d.html` |
 | Sealed lead-acid battery | Panasonic LC-R127R2 size | `vrla3d.html` |
+| Spring-clamp rail terminal with a good, a too high and a loose wire | WAGO 280-681 (type named in NTSB MIR-25-40) | `springterm3d.html` |
 | IGBT power module (half bridge) on its heatsink | Semikron Danfoss SKM400GB12E4, case SEMITRANS 3 (chip layout inside estimated) | `igbt3d.html` |
 | Lithium battery pack | Corvus Orca 124 kWh | `lithium3d.html` |
 | Bow (tunnel) thruster | Wärtsilä WTT-24 | `bowthruster3d.html` |
