@@ -286,7 +286,7 @@
         'Many blackouts are caused by protection and switchboard faults – loose connections, failed trip units, wrong settings.',
         'Emergency generators left in MANUAL or with flat batteries have turned blackouts into serious incidents.',
         'Undetected earth faults lead to a second fault and a large trip – act on IMD alarms quickly.',
-        'Arc-flash injuries often happen during racking, testing or “quick checks” with covers open – plan and use PPE.',
+        'Arc-flash injuries often happen during racking, testing or “quick checks” with covers open – plan and use PPE. More: ' + A('arcflash.html', 'Arc Flash') + '.',
         'Temporary jumpers or bypassed interlocks forgotten after maintenance cause later failures – remove and record them.',
         'Test ESB changeover regularly under realistic conditions – hidden failures are found only by testing.']) + NOTE
     ]

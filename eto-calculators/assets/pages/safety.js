@@ -166,7 +166,7 @@ return ETO.fig({ id: 'sdc', title: 'DC-link discharge – the guide example: 9.4
       H('Electrical fire') + L(['Isolate the supply if safe to do so.', 'Use CO₂ or dry-powder extinguishers on live electrical equipment – never water or foam.', 'Close doors and ventilation of switchboard / battery rooms; follow the fire plan.', 'After a fire, inspect and insulation-test equipment before re-energising.'])
     ],
     ['arc', '🔥', 'About arc-flash calculations', () =>
-      `<p>Arc-flash incident energy (IEEE 1584) depends on electrode configuration, enclosure size, gap, bolted fault current and the exact protection clearing time. A simplified calculator can be dangerously wrong in either direction, so none is provided here.</p>` +
+      `<p>The whole subject, with drawings, clothing and real accidents: ${A('arcflash.html', 'Arc Flash')}.</p>` + `<p>Arc-flash incident energy (IEEE 1584) depends on electrode configuration, enclosure size, gap, bolted fault current and the exact protection clearing time. A simplified calculator can be dangerously wrong in either direction, so none is provided here.</p>` +
       L(['Use the vessel\'s arc-flash study and switchboard labels where available.', 'Prefer dead working; follow the company live-work procedure and the PPE category on the label.', 'Reduce risk: ACB maintenance mode, remote racking / switching, closed-door switching.', 'The Short-circuit & Protection page gives the fault currents and clearing times that feed an arc-flash study.'])
     ]
   ];

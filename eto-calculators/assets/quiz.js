@@ -1858,6 +1858,16 @@ Object.assign(window.ETO_QUIZ, {
   ]
 });
 Object.assign(window.ETO_QUIZ, {
+  arcflash: [
+    ["What decides most how badly an arc burns the person, and can be changed most easily?", ["The colour of the cubicle", "The time until the breaker opens", "The frequency", "The length of the feeder cable"], 1, "The energy is proportional to the time. 50 ms instead of 2.5 s means one fiftieth of the heat."],
+    ["Where is the arc flash boundary?", ["At the door of the panel", "Always 1 m from the panel", "Where the heat has dropped to 1.2 cal/cm²", "Where the voltage is zero"], 2, "There a second-degree burn on bare skin can begin. Inside the line everybody wears arc clothing."],
+    ["The board has 50 kA short-circuit current. How large is a typical arc current at 400 V?", ["About 30 kA", "Exactly 50 kA", "About 100 kA", "About 1 kA"], 0, "About 60 % (GAMBICA). The breaker sees less than the calculated short circuit and may wait for its delay."],
+    ["A panel is tested for internal arc, and you work in it with the door open. What does the test promise?", ["Full protection", "Protection of the hands", "Protection for 0.3 s", "Nothing"], 3, "The test is done with all doors and covers closed and locked."],
+    ["You wear rubber gloves for 1,000 V and normal overalls. What are you protected from?", ["Shock and arc", "Shock at the hands only", "Arc only", "Pressure wave"], 1, "Rubber gloves stop the shock. Arc heat needs arc-rated clothing, hood or face shield."],
+    ["The maintenance switch of a breaker is on. What must you do after the work?", ["Leave it on, it is safer", "Switch off the busbar", "Turn it off and check the lamp", "Change the breaker"], 2, "With the switch on, the breaker trips without delay and the board loses its selectivity."],
+    ["The label says 2.5 cal/cm². Last year a larger transformer was fitted. What do you do?", ["Ask for a new calculation, no live work", "Trust the label", "Double the number", "Remove the label"], 0, "On Statfjord B a label with 2.5 stood on a board with more than 100 cal/cm², after the supply had been changed."],
+    ["Somebody was near a small arc, feels only shaken and shows no burn. What is right?", ["Send the person to the cabin to sleep", "Wait until the next port", "Give a cream", "Medical care at once, and report it"], 3, "Burns and eye pain can show hours later. This happened in a real 440 V case."]
+  ],
   singlephase: [
     ["A small motor hums and stands still. You turn the shaft and it runs. What is wrong?", ["The main winding is open", "The start circuit is open", "The rotor is broken", "The voltage is too high"], 1, "Without start winding or capacitor the field only goes up and down. Look at capacitor, switch, relay and start winding."],
     ["When does a centrifugal start switch open?", ["At once", "Only when the motor stops", "After five minutes", "At about 80 % of full speed"], 3, "Then the rotor runs on with the main winding alone."],

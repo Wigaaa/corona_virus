@@ -83,7 +83,7 @@
         'Earthing switch class (IEC 62271-102): E0 = no short-circuit making capacity; E1 / E2 = rated short-circuit making capacity (E2 with reduced maintenance).',
         'Internal-arc classification (IAC) – see below.']) +
       H('Internal-arc classified switchgear (IAC)') + L([
-        'IEC 62271-200 defines an <b>internal arc classification</b>: the switchgear has been type-tested so that an internal arc fault does not endanger persons standing at the classified sides, under the test criteria of the standard.',
+        'IEC 62271-200 defines an <b>internal arc classification</b>: the switchgear has been type-tested so that an internal arc fault does not endanger persons standing at the classified sides, under the test criteria of the standard. More: ' + A('arcflash.html', 'Arc Flash') + '.',
         'Accessibility type <b>A</b> = accessible to authorised personnel only; type <b>B</b> = unrestricted accessibility, including the general public.',
         'Classified sides: <b>F</b> = front, <b>L</b> = lateral, <b>R</b> = rear. The plate states the classified sides with the arc fault current and its duration (e.g. “IAC AFLR” with a kA value and a time).',
         'The classification is valid only with <b>all doors and covers closed and secured</b> and with the arc-venting / pressure-relief path and any exhaust duct as installed by the maker. Do not block pressure-relief flaps or modify ducts.',

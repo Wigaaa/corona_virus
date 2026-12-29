@@ -151,7 +151,7 @@ return ETO.fig({ id: 'itd', title: 'TDR – where the pulse reflects shows the d
     ['thermal', '📷', 'Thermal (IR) camera', () =>
       I('Finds hot spots on connections, breakers, busbars, motors, bearings and cables without contact – an excellent PM tool when used under load.',
         ['Inspect with the equipment at least ≈ 40 % of normal load (higher is better).', 'Set emissivity: painted surfaces and insulation ≈ 0.9–0.95; <b>bare shiny metal reads far too low</b> – measure on the insulation, a lug or a piece of tape.', 'Compare similar components (phase to phase) under the same load. Typical NETA guidance: 1–3 °C difference = possible problem, 4–15 °C = probable problem, > 15 °C = major problem – repair as soon as possible.', 'Watch for reflections (sun, lamps, your own body heat).', 'Save image and visible photo; record load current at the time.'],
-        ['Opening switchboard doors exposes live parts – follow the arc-flash procedure and PPE, or use IR windows.'],
+        ['Opening switchboard doors exposes live parts – follow the arc-flash procedure and PPE, or use IR windows. More: ' + A('arcflash.html', 'Arc Flash') + '.'],
         ['Inspecting at no load – nothing shows.', 'Trusting the temperature reading on bare copper.']) + NOTE
     ],
     ['battery', '🔋', 'Battery tester', () =>
