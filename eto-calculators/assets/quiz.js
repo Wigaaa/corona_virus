@@ -1858,6 +1858,16 @@ Object.assign(window.ETO_QUIZ, {
   ]
 });
 Object.assign(window.ETO_QUIZ, {
+  testcomp: [
+    ["A 4.7 kΩ resistor shows 1.8 kΩ in the board. What does it mean?", ["The resistor is bad", "Nothing sure: other parts lie parallel", "The meter battery is empty", "The resistor is open"], 1, "In the board a good resistor can show less, never more. Lift one leg and measure again."],
+    ["A silicon diode in the diode test. Which readings are good?", ["0.6 V and OL", "0.0 V and 0.0 V", "OL and OL", "0.4 V and 0.4 V"], 0, "One direction 0.5 to 0.8 V, the other OL."],
+    ["A 12 V Zener diode shows OL in reverse. Is it bad?", ["Yes, it is open", "Yes, it is short-circuited", "Only if it is warm", "No, the meter voltage is too low to reach 12 V"], 3, "Test its voltage with 24 V over a resistor."],
+    ["The printed value is right, but the top of the capacitor is swollen. What now?", ["Use it", "Turn it round", "Replace it", "Discharge it again"], 2, "Swollen means bad, whatever the meter shows."],
+    ["You charged the gate of a MOSFET. Drain to source shows 0.02 V. What do you do before you call it bad?", ["Join gate and source, measure again", "Heat it", "Test it with 500 V", "Change the leads of the meter"], 0, "The gate holds its charge. The part is only switched on."],
+    ["How do you test an optocoupler?", ["Only its LED side", "With 500 V across the LED", "Put light current through the LED and see if the other side conducts", "Measure µF"], 2, "A good LED side alone proves little. The LED gets weaker with age."],
+    ["What does a good NTC do when you warm it?", ["Its ohms rise", "Its ohms fall", "It stays the same", "It shows OL"], 1, "Negative temperature coefficient: warm means fewer ohms."],
+    ["A varistor failed and blew the fuse. Can you leave it out?", ["Yes, it has no use", "Yes, with a bigger fuse", "Yes, on 24 V only", "No, the next voltage peak then hits the electronics"], 3, "The machine works without it, but without protection."]
+  ],
   testsens: [
     ["A Pt100 shows 107.8 Ω without the wires. How warm is it?", ["About 8 °C", "About 20 °C", "About 78 °C", "About 108 °C"], 1, "(107.8 − 100) ÷ 0.385 = 20 °C."],
     ["A thermocouple cable is short-circuited. What does the display show?", ["Top of the range", "Zero ohms", "A sensor fault alarm", "About the room temperature"], 3, "0 mV means no temperature difference. No alarm comes, so this fault is dangerous."],

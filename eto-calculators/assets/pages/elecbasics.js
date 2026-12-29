@@ -148,7 +148,7 @@
         '<b>4–20 mA signals</b> – the standard sensor loop. 4 mA = 0 % of range, 20 mA = 100 %. The “live zero” means 0 mA shows a broken loop rather than a zero reading. Example: 12 mA on a 0–10 bar transmitter → (12 − 4) ÷ 16 × 10 = 5 bar. See ' + A('signals.html', 'Signals & Loops') + ' and ' + A('calibration.html', 'Calibration & Loop Check') + '.',
         '<b>PLC I/O</b> – digital inputs and outputs at 24 V DC, analogue inputs 4–20 mA or 0–10 V. Most faults are in the field wiring, terminals and sensors, not the card.',
         '<b>ESD</b> – static from your body can damage electronic cards without any visible sign. Use a wrist strap, hold cards by the edges and store them in anti-static bags.',
-        '<b>Testing</b> – use the diode-test range for diodes, bridge rectifiers and the freewheel diodes inside IGBT modules: power off, capacitors discharged. A bad reading in circuit should be confirmed out of circuit. See ' + A('instruments.html', 'Test Instruments &amp; How to Use Them') + ' and ' + A('metertricks.html', 'Multimeter &amp; Clamp-Meter Tricks') + '.']) +
+        '<b>Testing</b> – use the diode-test range for diodes, bridge rectifiers and the freewheel diodes inside IGBT modules: power off, capacitors discharged. A bad reading in circuit should be confirmed out of circuit. Every part with a drawing: ' + A('testcomp.html', 'Testing Electronic Components') + '. See also ' + A('instruments.html', 'Test Instruments &amp; How to Use Them') + ' and ' + A('metertricks.html', 'Multimeter &amp; Clamp-Meter Tricks') + '.']) +
       CALC('signals.html', 'Signals & Loops') + NOTE
     ],
     ['eto', '🎓', 'What to remember', () =>
