@@ -6,7 +6,7 @@ const noop = new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive
 const win = { ETO_BUNDLE: true, innerWidth: 1200, innerHeight: 900, addEventListener() {}, matchMedia: () => ({ matches: false, addEventListener() {} }), localStorage: { getItem: () => null, setItem() {} }, MutationObserver: function () { this.observe = () => {}; }, location: { hash: '', pathname: '/index.html', search: '' }, navigator: { userAgent: '' }, document: noop, setTimeout() {}, console };
 win.window = win.self = win.globalThis = win; let KB = null; win.ETO_GRAB = k => { KB = k; };
 const ctx = vm.createContext(win), run = (f, t) => vm.runInContext(t || rd(f), ctx, { filename: f });
-run('assets/common.js', rd('assets/common.js').replace('const BUNDLE = !!window.ETO_BUNDLE, REG = {};', 'const BUNDLE = true, REG = window.__REG = {};')); run('assets/glossary.js'); run('assets/sources.js');
+run('assets/common.js', rd('assets/common.js').replace('const BUNDLE = !!window.ETO_BUNDLE, REG = {};', 'const BUNDLE = true, REG = window.__REG = {};')); run('assets/glossary.js'); run('assets/sources.js'); run('assets/testkit.js');
 const strip = h => String(h).replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<br\s*\/?>|<\/li>|<\/p>/g, ' ').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 // first column: what you see. The second is the cause, unless the table has only two columns and the second tells where to look
 const SEE = /^(symptom|what you see|problem|alarm|alarm \(typical.*|fault)$/i, SKIP = /^troubleshoot$/, NOT = /typical effect|effect|typical action|purpose|sensor/i;

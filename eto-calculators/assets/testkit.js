@@ -1,0 +1,66 @@
+// Drawing kit of the Testing guides: a component on the left, the instrument on the right, test leads between them.
+// TK.fig({ id, title, dev: (S, D) => svg, keys, steps: [{ t, d, i, m, s, u, v, p, live, open, show, x }] })
+//   i instrument: no none (hand and eyes), mm multimeter, ir insulation tester, lo low-ohm meter (4 wires), rcd RCD tester
+//   m dial position, s reading, u unit, v verdict: 1 good, 0 fault, '' neutral; p lead tips [[x, y, angle], …], x extra drawing of the step
+(function () {
+  const RD = '#dc2626', BK = '#111827', BL = '#2563eb', GN = '#16a34a', AM = '#d97706';
+  const TK = { RD, BK, BL, GN, AM };
+  const tx = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" style="fill:${o.c || 'var(--ink)'};font-size:${o.z || 14}px;font-weight:${o.b || 600}${o.f ? ';font-family:' + o.f : ''}"${o.r ? ` transform="rotate(${o.r} ${x} ${y})"` : ''}>${s}</text>`;
+  TK.tx = tx;
+  // gradients are per figure, so a hidden figure cannot take them away from another one
+  const G = { metal: ['#f3f4f6', '#9ca3af', '#d1d5db'], brass: ['#fbe7a8', '#b7892b', '#e4c266'], copper: ['#f2b48a', '#9a5324', '#cf8450'], white: ['#ffffff', '#d7dce3', '#eef1f5'], grey: ['#9aa3af', '#5b6472', '#7c8593'], dark: ['#4b5563', '#1f2937', '#374151'], cer: ['#fffdf6', '#d9d2bf', '#f3eedf'], amber: ['#ffd267', '#d99108', '#f5b32a'], red: ['#ff7b72', '#a11616', '#d92d20'], green: ['#6ee7a0', '#15803d', '#22a657'], blue: ['#93c5fd', '#1d4ed8', '#3b82f6'], orange: ['#ffb37a', '#c2410c', '#f0701f'], pcb: ['#3f9d67', '#14532d', '#1f7a45'] };
+  // drawing helpers for the component; S.f('metal') is a fill
+  const kit = id => {
+    const f = n => `url(#${id}-${n})`;
+    const S = { f, tx };
+    S.box = (x, y, w, h, c = 'white', r = 6, st = '#374151') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f(c)}" stroke="${st}" stroke-width="1.6"/>`;
+    S.rect = (x, y, w, h, c, r = 2, st = 'none') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" stroke="${st}" stroke-width="1.4"/>`;
+    S.wire = (d, c = BK, w = 5) => `<path d="${d}" fill="none" stroke="var(--field)" stroke-width="${w + 2.6}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c === BK ? 'var(--ink-2)' : c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    S.line = (d, c = '#374151', w = 2, o = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`;
+    // screw terminal with its number
+    S.scr = (x, y, lab = '', side = 'l', c = '#111827') => `<circle cx="${x}" cy="${y}" r="8.5" fill="${f('metal')}" stroke="#374151" stroke-width="1.4"/><path d="M${x - 5} ${y - 3.5}L${x + 5} ${y + 3.5}" stroke="#374151" stroke-width="2.4"/>` + (lab ? tx(side === 'l' ? x - 13 : side === 'r' ? x + 13 : x, side === 't' ? y - 13 : side === 'b' ? y + 24 : y + 5, lab, { a: side === 'l' ? 'end' : side === 'r' ? 'start' : 'middle', c, z: 14, b: 700 }) : '');
+    // contact between two points on a vertical line; closed / open follow the “open” list of the step
+    S.con = (x, y1, y2, b, c = '#374151', w = 3) => { const m = (y1 + y2) / 2; return `<g class="brk" data-b="${b}"><path d="M${x} ${y1}V${m - 11}M${x} ${m + 11}V${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><circle cx="${x}" cy="${m - 11}" r="3.4" fill="${c}"/><circle cx="${x}" cy="${m + 11}" r="3.4" fill="${c}"/><line class="bc" x1="${x}" y1="${m + 11}" x2="${x}" y2="${m - 11}" style="stroke:${c};stroke-width:${w}"/><line class="bo" x1="${x}" y1="${m + 11}" x2="${x - 13}" y2="${m - 7}" style="stroke:${c};stroke-width:${w}"/></g>`; };
+    // coil (winding) between two points on a vertical line
+    S.coil = (x, y1, y2, c = '#b45309', n = 5, w = 2.6) => { const p = (y2 - y1) / n; let d = `M${x} ${y1}`; for (let i = 0; i < n; i++) d += `a${p / 2} ${p / 2} 0 0 1 0 ${p}`; return `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`; };
+    S.off = (x, y, r = 11) => `<path d="M${x - r} ${y - r}L${x + r} ${y + r}M${x + r} ${y - r}L${x - r} ${y + r}" stroke="${RD}" stroke-width="4.5" stroke-linecap="round"/>`;
+    S.tag = (x, y, s, c = RD, w = 0) => { const W = w || s.length * 7.6 + 16; return `<rect x="${x - W / 2}" y="${y - 12}" width="${W}" height="22" rx="11" fill="${c}"/>` + tx(x, y + 4, s, { c: '#fff', z: 13, b: 700 }); };
+    S.arr = (x1, y1, x2, y2, c = AM) => { const a = Math.atan2(y2 - y1, x2 - x1), q = (k, l) => `${(x2 - l * Math.cos(a + k)).toFixed(1)} ${(y2 - l * Math.sin(a + k)).toFixed(1)}`; return `<path d="M${x1} ${y1}L${x2} ${y2}M${q(.5, 11)}L${x2} ${y2}L${q(-.5, 11)}" fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`; };
+    return S;
+  };
+  // test probe: tip at (x, y), a = direction of the tip in degrees (0 right, 90 down)
+  const probe = (x, y, a, c) => { const r = a * Math.PI / 180, e = 62, ex = x - e * Math.cos(r), ey = y - e * Math.sin(r);
+    return { ex, ey, r, s: `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-16 0H0" stroke="#6b7280" stroke-width="3.4" stroke-linecap="round"/><path d="M-16 0H0" stroke="#e5e7eb" stroke-width="1.4" stroke-linecap="round"/><rect x="-60" y="-5.5" width="42" height="11" rx="5" fill="${c}" stroke="${c === '#1f2937' ? 'var(--ink-2)' : 'var(--field)'}" stroke-width="1.2"/><rect x="-22" y="-8" width="5" height="16" rx="2.4" fill="${c}" stroke="var(--field)" stroke-width="1"/></g>` }; };
+  const lead = (P, sx, sy, c, off = 0) => { const k = 52, dy = Math.max(54, 0.42 * Math.abs(P.ex - sx)), d = `M${(P.ex + off).toFixed(1)} ${P.ey.toFixed(1)}C${(P.ex - k * Math.cos(P.r) + off).toFixed(1)} ${(P.ey - k * Math.sin(P.r)).toFixed(1)} ${sx} ${(sy + dy).toFixed(1)} ${sx} ${sy}`; return `<path d="${d}" fill="none" stroke="var(--field)" stroke-width="6"/><path d="${d}" fill="none" stroke="${c}" stroke-width="3.6"/>`; };
+  const POS = { 'OFF': 180, 'V~': 215, 'V⎓': 250, 'mV': 285, 'Ω': 322, ')))': 0, '⏵|': 36, '⊣⊢': 72, 'A': 108, 'Hz': 145 };
+  const MO = 'ui-monospace,Menlo,Consolas,monospace', X0 = 300, CX = 365;
+  const scr = (st, y, h = 46) => `<rect x="${X0 + 12}" y="${y}" width="106" height="${h}" rx="5" fill="#cfe0c3" stroke="#1f2937" stroke-width="1.6"/>` + tx(X0 + 110, y + h - 12, String(st.s) + (st.u ? ' ' + st.u : ''), { a: 'end', c: '#10210f', z: Math.min(25, Math.floor(163 / (String(st.s).length + (st.u ? st.u.length + 1 : 0)) * 10) / 10), b: 700, f: MO });
+  const pill = st => st.v === 1 ? tx(CX, 28, '✓ GOOD', { c: 'var(--ok)', z: 17, b: 800 }) : st.v === 0 ? tx(CX, 28, '✗ FAULT', { c: 'var(--bad)', z: 17, b: 800 }) : st.v ? tx(CX, 28, st.v, { c: 'var(--warn)', z: 15, b: 800 }) : '';
+  const INS = {
+    no: { body: () => `<rect x="${X0}" y="96" width="130" height="96" rx="12" fill="var(--field)" stroke="var(--ink-2)" stroke-width="1.6" stroke-dasharray="6 5"/>` + tx(CX, 138, 'No meter', { z: 16, b: 800 }), step: st => tx(CX, 162, st.m || 'press and look', { z: 14 }), so: [] },
+    mm: { body: S => `<rect x="${X0}" y="40" width="130" height="244" rx="17" fill="${S.f('amber')}" stroke="#7c5a08" stroke-width="1.6"/><rect x="${X0 + 7}" y="47" width="116" height="230" rx="11" fill="${S.f('dark')}"/><circle cx="${CX}" cy="167" r="28" fill="#111827" stroke="#9ca3af" stroke-width="1.4"/>` + Object.entries(POS).map(([k, a]) => { const r = (a - 90) * Math.PI / 180; return tx((CX + 43 * Math.cos(r)).toFixed(1), (171 + 43 * Math.sin(r)).toFixed(1), k, { c: '#f9fafb', z: k.length > 2 ? 10 : 12, b: 700 }); }).join('') +
+        [[X0 + 22, 'A', '#9ca3af'], [X0 + 50, 'mA', '#9ca3af'], [X0 + 79, 'COM', '#111827'], [X0 + 108, 'VΩ', RD]].map(([x, n, c]) => `<circle cx="${x}" cy="262" r="8.5" fill="#0b0f16" stroke="${c === '#111827' ? '#e5e7eb' : c}" stroke-width="2.6"/>` + tx(x, 246, n, { c: '#f9fafb', z: 11, b: 700 })).join(''),
+      step: st => scr(st, 58) + `<g transform="rotate(${POS[st.m] || 0} ${CX} 167)"><path d="M${CX} 189V146" stroke="#f9fafb" stroke-width="7" stroke-linecap="round"/><path d="M${CX} 158V145" stroke="#dc2626" stroke-width="3.4" stroke-linecap="round"/></g>`, so: [[X0 + 108, 262, RD], [X0 + 79, 262, 'var(--ink)']] },
+    ir: { body: S => `<rect x="${X0}" y="40" width="130" height="244" rx="14" fill="${S.f('red')}" stroke="#7f1d1d" stroke-width="1.6"/><rect x="${X0 + 7}" y="47" width="116" height="230" rx="9" fill="${S.f('dark')}"/><circle cx="${CX}" cy="190" r="24" fill="${S.f('orange')}" stroke="#7c2d12" stroke-width="2"/>` + tx(CX, 195, 'TEST', { c: '#fff', z: 14, b: 800 }) + [[X0 + 40, '−'], [X0 + 90, '+']].map(([x, n]) => `<circle cx="${x}" cy="262" r="8.5" fill="#0b0f16" stroke="${n === '+' ? RD : '#e5e7eb'}" stroke-width="2.6"/>` + tx(x, 246, n, { c: '#f9fafb', z: 15, b: 800 })).join(''),
+      step: st => scr(st, 58) + tx(CX, 128, 'Insulation', { c: '#f9fafb', z: 13 }) + tx(CX, 148, st.m || '500 V', { c: '#fdba74', z: 17, b: 800 }), so: [[X0 + 90, 262, RD], [X0 + 40, 262, 'var(--ink)']] },
+    lo: { body: S => `<rect x="${X0}" y="62" width="130" height="214" rx="10" fill="${S.f('blue')}" stroke="#1e3a8a" stroke-width="1.6"/><rect x="${X0 + 7}" y="69" width="116" height="200" rx="7" fill="${S.f('dark')}"/>` + [[X0 + 24, 'C1', RD], [X0 + 51, 'P1', RD], [X0 + 79, 'P2', '#e5e7eb'], [X0 + 106, 'C2', '#e5e7eb']].map(([x, n, c]) => `<circle cx="${x}" cy="254" r="8" fill="#0b0f16" stroke="${c}" stroke-width="2.6"/>` + tx(x, 238, n, { c: '#f9fafb', z: 12, b: 700 })).join(''),
+      step: st => scr(st, 80) + tx(CX, 152, 'Low-ohm meter', { c: '#f9fafb', z: 14 }) + tx(CX, 174, st.m || '10 A', { c: '#93c5fd', z: 17, b: 800 }) + tx(CX, 196, 'four wires', { c: '#d1d5db', z: 13 }), so: [[X0 + 24, 254, RD, X0 + 51], [X0 + 106, 254, 'var(--ink)', X0 + 79]] },
+    rcd: { body: S => `<rect x="${X0}" y="52" width="130" height="226" rx="12" fill="${S.f('amber')}" stroke="#7c5a08" stroke-width="1.6"/><rect x="${X0 + 7}" y="59" width="116" height="212" rx="8" fill="${S.f('dark')}"/><circle cx="${CX}" cy="196" r="17" fill="${S.f('orange')}" stroke="#7c2d12" stroke-width="2"/>` + tx(CX, 200, 'TEST', { c: '#fff', z: 11, b: 800 }) + [[X0 + 26, 'L', '#a16207'], [X0 + 65, 'PE', GN], [X0 + 104, 'N', BL]].map(([x, n, c]) => `<circle cx="${x}" cy="256" r="8" fill="#0b0f16" stroke="${c}" stroke-width="3"/>` + tx(x, 240, n, { c: '#f9fafb', z: 12, b: 700 })).join(''),
+      step: st => scr(st, 70) + tx(CX, 138, 'RCD tester', { c: '#f9fafb', z: 14 }) + tx(CX, 162, st.m || '×1', { c: '#fdba74', z: 19, b: 800 }), so: [[X0 + 26, 256, '#a16207'], [X0 + 65, 256, GN], [X0 + 104, 256, BL]] }
+  };
+  TK.NAMES = { no: ['No meter', 'This step needs only your hand, your eyes and your ears.'], mm: ['Multimeter', 'Black lead in COM, red lead in VΩ. The screen shows the example reading of this step.'], ir: ['Insulation tester', 'Gives 250, 500 or 1000 V. Never use it on electronics.'], lo: ['Low-ohm meter', 'Two wires bring the current, two wires measure the voltage. The leads themselves are not in the result.'], rcd: ['RCD tester', 'Sends a known current to earth and measures the time until the RCD opens.'] };
+  TK.fig = o => {
+    const id = 'tk' + o.id, S = kit(id), D = ETO.D, W = 440, H = o.h || 344, used = [...new Set(o.steps.map(s => s.i || 'mm'))];
+    const defs = '<defs>' + Object.entries(G).map(([k, c]) => `<linearGradient id="${id}-${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".62" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient>`).join('') + '</defs>';
+    const ins = used.map(k => { const vs = o.steps.map((s, i) => (s.i || 'mm') === k ? 'i' + i : 0).filter(Boolean).join(' '), b = D.hs('ins-' + k, INS[k].body(S)); return used.length > 1 ? `<g data-v="${vs}">${b}</g>` : b; }).join('');
+    const dyn = o.steps.map((s, i) => { const I = INS[s.i || 'mm'], P = (s.p || []).map((p, n) => p && Object.assign(probe(p[0], p[1], p[2], I.so[n][2] === 'var(--ink)' ? '#1f2937' : I.so[n][2]), { n }));
+      return `<g data-v="i${i}">` + (s.x ? (typeof s.x === 'function' ? s.x(S, D) : s.x) : '') + `<g pointer-events="none">` + pill(s) + I.step(s) + P.map(q => q ? lead(q, I.so[q.n][0], I.so[q.n][1], I.so[q.n][2]) + (I.so[q.n][3] ? lead(q, I.so[q.n][3], I.so[q.n][1], I.so[q.n][2], 5) : '') : '').join('') + P.map(q => q ? q.s : '').join('') + '</g></g>'; }).join('');
+    const keys = Object.assign({}, o.keys); used.forEach(k => { keys['ins-' + k] = keys['ins-' + k] || TK.NAMES[k]; });
+    return `<div class="tk-f">` + ETO.fig({ id, title: o.title, w: W, h: H, minw: 0, svg: defs + o.dev(S, D) + ins + dyn, keys, steps: o.steps.map((s, i) => ({ t: s.t, d: s.d, live: s.live || [], open: s.open || [], show: ['i' + i].concat(s.show || []) })) }) + '</div>';
+  };
+  // the same card for every component
+  const ROW = [['safe', '🔒', 'Make it safe'], ['set', '🎛️', 'Meter setting'], ['lead', '📍', 'Leads'], ['good', '✅', 'Good'], ['bad', '❌', 'Bad'], ['err', '⚠️', 'Common mistake']];
+  TK.card = c => `<dl class="tk-c">` + ROW.filter(r => c[r[0]]).map(([k, i, n]) => `<div class="${k}"><dt><span aria-hidden="true">${i}</span> ${n}</dt><dd>${c[k]}</dd></div>`).join('') + '</dl>';
+  TK.part = (fig, card) => `<div class="tk">${fig}${TK.card(card)}</div>`;
+  ETO.TK = TK;
+})();

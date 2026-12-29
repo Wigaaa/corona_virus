@@ -1858,6 +1858,16 @@ Object.assign(window.ETO_QUIZ, {
   ]
 });
 Object.assign(window.ETO_QUIZ, {
+  testsw: [
+    ["The multimeter shows 180 Ω over an open contact that is still wired. What do you do?", ["Take one wire off and measure again", "Replace the contact", "Set the meter to volts", "Clean the contact"], 0, "The current goes around through the supply and the coil. Only a free part gives a true reading."],
+    ["The tips of the leads touch and the meter shows 0.2 Ω. What is this?", ["A fault in the meter", "The battery is empty", "The resistance of the leads", "The insulation of the leads"], 2, "Subtract it from small readings, or press REL."],
+    ["How do you measure the contact of a 250 A MCCB, about 0.4 mΩ?", ["Multimeter on Ω", "Low-ohm meter with four wires", "Insulation tester", "Clamp meter"], 1, "The leads of a multimeter have some 500 times more resistance than the contact."],
+    ["What does the TEST button of an MCCB prove?", ["The trip current", "The insulation", "The contact resistance", "The trip mechanism"], 3, "It moves the mechanism. Current settings need an injection test."],
+    ["Limit for a general 30 mA RCD at 1 × IΔn?", ["Less than 300 ms", "Less than 3 s", "Exactly 30 ms", "No trip"], 0, "And less than 40 ms at 5 × IΔn. At half the current it must stay on."],
+    ["A contactor coil for 220 V AC has 105 Ω, but in service it takes only 0.1 A. Why?", ["The coil is broken", "The meter is wrong", "The closed iron core limits the AC current", "It runs on DC"], 2, "Ohms alone do not give the AC current. If the magnet cannot close, the current stays high and the coil burns."],
+    ["You move TEST on an overload relay. What must happen?", ["95–96 closes, 97–98 opens", "Both open", "Nothing without motor current", "95–96 opens, 97–98 closes"], 3, "95–96 stops the contactor, 97–98 gives the alarm. The bimetals are not tested by this."],
+    ["The emergency stop is pressed, but contact 11–12 still shows 0 Ω. Most likely cause?", ["Normal for this contact", "The contact block has come off the button", "The meter is on the wrong range", "The control fuse is blown"], 1, "The button moves, the contact does not. The stop does not work: fix it before the machine runs."]
+  ],
   accidents: [
     ["On the Dali one loose control wire opened a transformer breaker. Why?", ["The wire carried the load current", "It was part of the circuit of the undervoltage release", "It was the earth wire", "It fed the ammeter"], 1, "The undervoltage release needs its 110 V DC all the time. Without it the breaker opens."],
     ["A wire label sits so low that it covers the collar of the ferrule. What can happen in a spring terminal?", ["Nothing", "The label melts at once", "The wire gets the wrong number", "The ferrule does not go through the clamp"], 3, "The wire is too thick for the hole. The tip only rests on the clamp, and vibration opens the contact."],

@@ -227,7 +227,7 @@
         'Spares: one timer and one monitoring relay of each type and supply voltage used on board, with a note of the settings.']) + NOTE
     ],
     ['sources', '📚', 'Sources & further reading', () =>
-      '<p>Standards, maker documents and guidance used to check the facts on this page. Standards are paid documents – the links go to official or preview pages. Links open in a new tab; pages can move or change.</p>' + sourceList(SRC)
+      '<p>Standards, maker documents and guidance used to check the facts on this page. Standards are paid documents – the links go to official or preview pages. Links open in a new tab; pages can move or change.</p><p>How to test these parts: <a href="testsw.html">Testing Switchgear &amp; Control Parts</a>.</p>' + sourceList(SRC)
     ]
   ];
   ETO.page({

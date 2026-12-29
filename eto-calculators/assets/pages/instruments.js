@@ -190,7 +190,7 @@ return ETO.fig({ id: 'itd', title: 'TDR – where the pulse reflects shows the d
         ['Handheld oscilloscope (isolated)', 'Recommended', 'Per maker', 'Signals, comms, drives'],
         ['Battery tester / hydrometer', 'Recommended', 'Per maker', 'UPS and emergency batteries'],
         ['Cable / network tester', 'Recommended', 'Function check', 'Ethernet, serial, cable faults']]) +
-      H('Tips') + L(['Keep a <b>calibration register</b> with serial numbers and due dates – surveyors and auditors ask for it.', 'Label each instrument with its calibration due date.', 'Carry spare test leads, fuses (correct HRC type) and batteries.', 'Store instruments dry and protected; remove batteries during long storage.', 'Verify a meter on a known source after any drop or overload.']) + NOTE
+      H('Tips') + L(['Keep a <b>calibration register</b> with serial numbers and due dates – surveyors and auditors ask for it.', 'Label each instrument with its calibration due date.', 'Carry spare test leads, fuses (correct HRC type) and batteries.', 'Store instruments dry and protected; remove batteries during long storage.', 'Verify a meter on a known source after any drop or overload.']) + '<p>Part by part, with drawings of the test leads: <a href="testsw.html">Testing Switchgear &amp; Control Parts</a>.</p>' + NOTE
     ]
   ];
   ETO.page({

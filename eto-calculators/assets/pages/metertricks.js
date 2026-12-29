@@ -208,7 +208,7 @@ return ETO.fig({ id: 'mcl', title: 'Clamp meter – one conductor, both conducto
         ['Not proving the tester', 'A faulty tester shows “dead” on a live circuit', 'Prove – test – prove'],
         ['Average-reading meter on distorted waveform', 'Reads low', 'True-RMS meter'],
         ['Auto-hold left on', 'Old reading shown', 'Check the display mode'],
-        ['Wrong range for mA loop (V instead of mA)', 'No reading / loop disturbed', 'Measure mA in series or use mA clamp']]) + NOTE
+        ['Wrong range for mA loop (V instead of mA)', 'No reading / loop disturbed', 'Measure mA in series or use mA clamp']]) + '<p>Part by part, with drawings of the test leads: <a href="testsw.html">Testing Switchgear &amp; Control Parts</a>.</p>' + NOTE
     ]
   ];
   ETO.page({

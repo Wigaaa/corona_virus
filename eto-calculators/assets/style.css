@@ -715,6 +715,15 @@ footer .nav .fprint{font-family:var(--font);font-size:inherit;line-height:inheri
 @media (max-width:480px){.nt .chips{gap:6px}.nt .ch{width:38px;height:38px;padding:0 3px}.nt .ch .e{width:30px;height:30px;font-size:15px}
   .tsw{width:64px;height:38px;padding:0 9px}.tsw::before{width:30px;height:30px}.tsw svg{width:18px;height:18px}.tsw[aria-checked=true]::before{transform:translateX(26px)}}
 @media print{.nt .chips{display:none}}
+/* ===== Testing guides: drawing beside the test card ===== */
+.tk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;align-items:start;margin:6px 0 10px}
+.tk-f .efig{margin:0 0 14px}.tk-f .ef-n{display:none}
+.tk-c{margin:0;display:grid;gap:8px}
+.tk-c>div{border:1px solid var(--line);border-left:4px solid var(--line-2);border-radius:12px;padding:9px 13px;background:var(--card)}
+.tk-c dt{font-weight:800;font-size:14px;color:var(--ink)}.tk-c dd{margin:3px 0 0;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.tk-c .good{border-left-color:#16a34a}.tk-c .bad{border-left-color:#dc2626}.tk-c .err{border-left-color:#d97706}.tk-c .safe{border-left-color:#2563eb}
+.tk-solo{max-width:560px;margin:0 auto}
+@media(max-width:860px){.tk{grid-template-columns:minmax(0,1fr)}}
 /* ===== drawings (figures) ===== */
 .efig{--live:#16a34a;--live-soft:color-mix(in srgb,#16a34a 16%,var(--card));margin:16px 0 18px;padding:14px 14px 12px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 5%,var(--card)),var(--card))}
 .efig figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:8px}

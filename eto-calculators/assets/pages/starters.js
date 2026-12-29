@@ -308,7 +308,7 @@
         'Type 1 / type 2 coordination – use the maker’s coordination tables when replacing fuses, breakers, contactors or overloads.',
         'Which motors restart automatically after a blackout and the PMS sequential restart order.',
         'Always disconnect soft starters, VFDs and other electronics before a megger test – see ' + A('irtesting.html', 'Insulation Resistance Testing') + '.']) +
-      `<p>See also ${A('motor.html', 'Motors')}, ${A('irtesting.html', 'Insulation Resistance Testing')}, ${A('insulation.html', 'Earthing &amp; Insulation')}, ${A('instruments.html', 'Test Instruments &amp; How to Use Them')} and ${A('vfd.html', 'VFDs & Drives')}.</p>` + NOTE
+      `<p>See also ${A('motor.html', 'Motors')}, ${A('irtesting.html', 'Insulation Resistance Testing')}, ${A('insulation.html', 'Earthing &amp; Insulation')}, ${A('instruments.html', 'Test Instruments &amp; How to Use Them')} and ${A('vfd.html', 'VFDs & Drives')}. Good and bad readings of each part: ${A('testsw.html', 'Testing Switchgear &amp; Control Parts')}.</p>` + NOTE
     ],
     ['maint', '🛠️', 'Maintenance & testing', () =>
       TB(['Interval (common practice – confirm with maker / PMS / class)', 'Task'], [
