@@ -114,7 +114,7 @@ return ETO.fig({ id: 'cpm', title: 'Marine growth prevention system (MGPS) – c
       H('Dry dock') + L([
         'Inspect anodes, dielectric shields and reference electrodes; record the condition.',
         'Make sure anodes and reference electrodes are not painted and that protective covers are removed before undocking.',
-        'Switch the system back on after flooding as the ICCP and coating makers instruct.']) + NOTE
+        'Switch the system back on after flooding as the ICCP and coating makers instruct.']) + `<p>The whole docking for the ETO: ${A('drydock.html', 'Electrical Work in Dry Dock')}.</p>` + NOTE
     ],
     ['earthing', '🔩', 'Shaft & rudder earthing', () =>
       L([

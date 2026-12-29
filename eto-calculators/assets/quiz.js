@@ -1858,6 +1858,16 @@ Object.assign(window.ETO_QUIZ, {
   ]
 });
 Object.assign(window.ETO_QUIZ, {
+  drydock: [
+    ["The ship stands dry on wooden blocks. What must be connected before the shore power?", ["The telephone", "The hull earth cable", "The ICCP rectifier", "The emergency generator"], 1, "In water the hull is earthed by the sea. On blocks it is not, so a fault can put the whole hull under voltage."],
+    ["A 440 V 60 Hz ship gets 440 V 50 Hz. What happens to the motors?", ["They run faster", "Nothing", "They turn backwards", "They get about 20 % more magnetism and become hot"], 3, "Look at V ÷ Hz: 440/60 = 7.3 and 440/50 = 8.8. With 380 V 50 Hz it would be 7.6, which is nearly right."],
+    ["Shore power is on. The first pump you start gives no pressure. What do you check first?", ["The phase order", "The insulation monitor", "The power factor", "The fuel"], 0, "With wrong phase order all motors turn backwards. Start one small pump first and look at the direction."],
+    ["A bus-tie breaker has its selector on “off”. Is the busbar behind it isolated?", ["Yes", "Yes, if there is a sign", "No. Rack it out, lock it and prove dead", "Yes, during the lunch break"], 2, "In a real case somebody moved the switch to “auto” at lunch, the PMS closed the breaker and an electrician was burnt."],
+    ["Where does the return cable of a welding set go?", ["To the nearest pipe", "To the piece that is welded, near the weld", "To the shaft", "Anywhere on the hull"], 1, "Otherwise the current finds its own way through bearings, wire ropes and protective earth wires."],
+    ["The painter has covered the echo sounder transducer with tape. When does the tape come off?", ["At the sea trial", "At the next docking", "Never", "Before flooding, with a check and a signature"], 3, "Tape or hull paint on the face stops the sound. Afloat nobody can reach it."],
+    ["The dock is filling and the openings are under water. What should happen now?", ["Fill faster", "Start the thrusters", "Stop the water and look for leaks", "Take off the shore cable"], 2, "This is the last moment when a leak can be repaired easily: pump out and close it."],
+    ["In the evening the yard goes home. What about the fire alarm loop that was isolated for grinding?", ["Put it back and check", "Leave it until the end of the docking", "Switch off the whole panel", "Take out the detectors"], 0, "On the Iron Maiden the alarm was off, shore power was on and there were no rounds. The fire was found late."]
+  ],
   arcflash: [
     ["What decides most how badly an arc burns the person, and can be changed most easily?", ["The colour of the cubicle", "The time until the breaker opens", "The frequency", "The length of the feeder cable"], 1, "The energy is proportional to the time. 50 ms instead of 2.5 s means one fiftieth of the heat."],
     ["Where is the arc flash boundary?", ["At the door of the panel", "Always 1 m from the panel", "Where the heat has dropped to 1.2 cal/cm²", "Where the voltage is zero"], 2, "There a second-degree burn on bare skin can begin. Inside the line everybody wears arc clothing."],

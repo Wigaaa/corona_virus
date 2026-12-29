@@ -76,7 +76,7 @@
         'Update PMS records and prepare the record folders.',
         'Check instrument calibration validity and charge instrument batteries.',
         'Prepare keys, ladders, torches and access to all spaces.',
-        'Brief the electrical team on who does what during the survey.']) + NOTE
+        'Brief the electrical team on who does what during the survey.']) + `<p>Survey in dry dock: ${A('drydock.html', 'Electrical Work in Dry Dock')}.</p>` + NOTE
     ],
     ['day', '🤝', 'On survey day', () =>
       L(['Accompany the surveyor; bring instruments, keys, drawings and a notebook.',
