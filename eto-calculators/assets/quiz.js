@@ -1858,6 +1858,16 @@ Object.assign(window.ETO_QUIZ, {
   ]
 });
 Object.assign(window.ETO_QUIZ, {
+  testpcb: [
+    ["You test a wrist strap from band to clip. What is good?", ["0 Ω", "About 1 MΩ", "OL", "22 Ω"], 1, "The resistor in the cord protects you if you touch a live part."],
+    ["Card out, 24 V to 0 V shows 0.3 Ω and does not climb. What do you do?", ["Fit a bigger fuse", "Switch on and look", "Change the card", "Test with 500 V"], 2, "There is a short circuit on the board. A new fuse blows at once."],
+    ["Lamps RUN and ERROR of an S7-1500 output card flash together. What does it mean?", ["Card is starting", "24 V is missing", "A program is loading", "Hardware defective, replace"], 3, "Siemens gives this in the lamp table of the card."],
+    ["24 V at the input terminal, channel lamp off, program shows 0. Where is the fault?", ["In the card", "In the switch", "In the cable", "In the power supply"], 0, "The signal arrives, but the channel does not read it."],
+    ["Output lamp on, 0.4 V at the terminal. You take the load off and 24 V comes back. Where is the fault?", ["In the card", "In the CPU", "In the cable or coil", "In the program"], 2, "The card protected itself against a short circuit outside."],
+    ["A 4–20 mA input shows −32768. What does it mean?", ["100 %", "50 %", "Overflow", "Underflow, for example a broken wire"], 3, "Below 1.185 mA the Siemens card gives this number."],
+    ["When do you change the memory battery of an ABB AC 800M?", ["With the power off", "While the controller is powered", "Only in dry dock", "Never"], 1, "So the program and clock stay alive."],
+    ["An S7-1500 module must be changed. What first?", ["Voltage off", "Pull the front connector", "Take off all wires", "Delete the program"], 0, "Siemens allows it only with the voltage switched off. The wires stay in the front connector."]
+  ],
   testpow: [
     ["A power diode in a bridge shows 0.4 V forward. Good or bad?", ["Bad, it must be 0.7 V", "Good, power diodes show 0.2 to 0.5 V", "Bad, it must be OL", "It depends on the fuse"], 1, "Power diodes show less than small silicon diodes."],
     ["Gate to cathode of a thyristor shows 22 Ω. What do you do?", ["Replace it", "Heat it", "Nothing, 10 to 50 Ω is normal", "Test it with 500 V"], 2, "There is a low resistance inside on purpose."],

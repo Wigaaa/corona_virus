@@ -172,7 +172,7 @@
         'The channel types (DI, DO, AI, AO) and signals, the NAMUR NE 43 failure currents, and how to loop-check a channel with a loop calibrator.',
         'Where the <b>program and configuration backups</b> are, how current they are, and how changes are recorded (who, what, why).',
         'The ship’s rules for shelving, out-of-service alarms and <b>forcing</b> – and to remove every force before handing back.',
-        'How to replace an I/O card: same type, firmware and settings, and whether it can be changed live.',
+        `How to replace an I/O card: same type, firmware and settings, and whether it can be changed live. Steps and tests: ${A('testpcb.html', 'Testing Circuit Boards &amp; PLC Cards')}.`,
         'The 24 V supplies, UPS and earth-fault monitor that feed the system.',
         'Cyber-security rules on the IAS: USB use, passwords and backups.']) + NOTE
     ],
