@@ -1858,6 +1858,16 @@ Object.assign(window.ETO_QUIZ, {
   ]
 });
 Object.assign(window.ETO_QUIZ, {
+  testsens: [
+    ["A Pt100 shows 107.8 Ω without the wires. How warm is it?", ["About 8 °C", "About 20 °C", "About 78 °C", "About 108 °C"], 1, "(107.8 − 100) ÷ 0.385 = 20 °C."],
+    ["A thermocouple cable is short-circuited. What does the display show?", ["Top of the range", "Zero ohms", "A sensor fault alarm", "About the room temperature"], 3, "0 mV means no temperature difference. No alarm comes, so this fault is dangerous."],
+    ["Range 0–10 bar, 4–20 mA. Which current is right at 5 bar?", ["12 mA", "10 mA", "8 mA", "14 mA"], 0, "4 + 16 × 0.5 = 12 mA."],
+    ["Where does the red lead go when you measure mA?", ["VΩ socket", "COM socket", "mA socket", "It does not matter"], 2, "And back to VΩ after the test. In the mA socket the meter is nearly a short circuit."],
+    ["Lever of the limit switch pushed, 11–12 still closed. What now?", ["Good, it is the NO contact", "Change it at once: it does not stop the machine", "Only clean the roller", "Bridge 11–12"], 1, "11–12 is the NC contact. It must open to stop the crane or door."],
+    ["PNP proximity switch: between which wires do you measure the output?", ["Brown and blue", "Brown and case", "Blue and case", "Black and blue"], 3, "Nearly +24 V with steel in front, near 0 V without."],
+    ["Highest test voltage for a load cell after Interface?", ["50 V DC", "250 V DC", "500 V DC", "1000 V DC"], 0, "The strain gauges are glued on with a very thin insulation."],
+    ["Solenoid coil: voltage right, you feel the field, the valve does not move. Where is the fault?", ["PLC output", "Coil", "In the valve: dirt or diaphragm", "Cable"], 2, "The electrical side is good."]
+  ],
   testmot: [
     ["Three windings of a motor show 0.82, 0.82 and 0.61 Ω. What does it mean?", ["Normal difference", "The motor is wet", "Short-circuited turns in one winding", "The links are missing"], 2, "0.61 Ω is 19 % below the average. After a repair about 2 % is allowed."],
     ["Why must the links be off for the insulation test between windings?", ["With links on the windings are joined", "The tester would burn", "The motor would start", "To measure faster"], 0, "Then only the test to earth is possible, and a fault between two phases stays hidden."],

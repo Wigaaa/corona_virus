@@ -168,7 +168,7 @@
         ['Is the contact really good?', 'Low-ohm meter, or millivolts with load', 'A multimeter cannot see 1 mΩ. Its leads have 200 times more'],
         ['Does the insulation hold?', 'Insulation tester, 500 V', 'A multimeter tests with a few volts only'],
         ['Does the RCD trip in time?', 'RCD tester', 'The test button does not measure time']]) +
-      `<p>How to use each one: ${A('instruments.html', 'Test Instruments &amp; How to Use Them')}. Tricks: ${A('metertricks.html', 'Multimeter &amp; Clamp-Meter Tricks')}. Practise: ${A('mmsim.html', 'Multimeter &amp; Insulation Tester Simulator')}.</p><p>Motors, alternators, heaters, transformers: ${A('testmot.html', 'Testing Motors, Generators &amp; Transformers')}.</p>` + NOTE
+      `<p>How to use each one: ${A('instruments.html', 'Test Instruments &amp; How to Use Them')}. Tricks: ${A('metertricks.html', 'Multimeter &amp; Clamp-Meter Tricks')}. Practise: ${A('mmsim.html', 'Multimeter &amp; Insulation Tester Simulator')}.</p><p>Motors, alternators, heaters, transformers: ${A('testmot.html', 'Testing Motors, Generators &amp; Transformers')}. Sensors, valves, load cells: ${A('testsens.html', 'Testing Sensors &amp; Field Devices')}.</p>` + NOTE
     ],
     ['fuse', '🔌', 'Fuse', () => P(F1(), {
       safe: 'Switch off, prove dead, take the fuse out with the fuse handle.', set: 'Ω or beep.', lead: 'One tip on each metal end. Press firmly.', good: 'Near 0 Ω, beep.', bad: 'OL, no beep. The red indicator can be out. But trust the meter, not the indicator.', err: 'Measuring the fuse in its holder. The current finds another way and a blown fuse looks good.' }) +

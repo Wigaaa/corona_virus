@@ -151,6 +151,7 @@
         'Agree with the engineer on watch before work – a sensor out can trigger a slowdown or shutdown, or blind one.',
         'After replacing a sensor, check type, range, wiring (2/3/4-wire, polarity) and the alarm-system scaling.']) + GP +
       H('Related guides') + L([
+        A('testsens.html', 'Testing Sensors &amp; Field Devices') + ' – where the test leads go, good and bad readings',
         '🧊 ' + A('mainengine3d.html', 'Two-Stroke Main Engine 3D Model') + ' – where the sensors sit.',
         A('instruments.html', 'Test Instruments &amp; How to Use Them') + ' – meters, calibrators and measurement basics.',
         A('mesafety.html', 'Engine Safety & Alarm System') + ' – what the sensors trigger.',

@@ -94,7 +94,7 @@
         '<b>Tank gauging on board</b>: what SOLAS and class require – fuel tank gauges, bulk carrier water level detectors, bilge alarms, cargo overfill alarms.',
         '<b>Flow meters</b>: magnetic, differential pressure, positive displacement, Coriolis and ultrasonic.',
         'Installation, fault-finding and what the ETO should know.']) +
-      `<p>Related: ${A('process.html', 'Process Measurement')} (DP flow and hydrostatic level ranging calculators), ${A('signals.html', 'Signals &amp; Loops')} (4–20 mA), ${A('proxsensors.html', 'Position &amp; Proximity Sensors')} (capacitive and ultrasonic level), ${A('mesensors.html', 'Engine Sensors &amp; Instrumentation')}, ${A('calibration.html', 'Calibration &amp; Loop Check')} and ${A('fuelpurifier.html', 'Fuel Oil System &amp; Purifiers')}.</p>` + NOTE
+      `<p>Related: ${A('process.html', 'Process Measurement')} (DP flow and hydrostatic level ranging calculators), ${A('signals.html', 'Signals &amp; Loops')} (4–20 mA), ${A('proxsensors.html', 'Position &amp; Proximity Sensors')} (capacitive and ultrasonic level), ${A('mesensors.html', 'Engine Sensors &amp; Instrumentation')}, ${A('calibration.html', 'Calibration &amp; Loop Check')}, ${A('testsens.html', 'Testing Sensors &amp; Field Devices')} and ${A('fuelpurifier.html', 'Fuel Oil System &amp; Purifiers')}.</p>` + NOTE
     ],
     ['switches', '🔘', 'Level switches', () =>
       `<p>🧊 See a float switch and a fork switch cut open: ${A('levelsw3d.html', 'Level Switch 3D Model')}.</p>` +
