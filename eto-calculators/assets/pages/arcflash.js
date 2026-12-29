@@ -381,7 +381,7 @@
         'Old capacitors failed inside. One burst, the vapour of its liquid burnt, and most likely that started an arc at the 11 kV bars.',
         'The report lists more ships with arc accidents: Regent Star 1990, Union Rotorua 1993, Celebration 1995, Columbia 2000, Statendam 2002.',
         'The only device that watches these capacitors had not worked for years.'
-        ,'<b>Lesson:</b> a protection that is not tested is not there. Test it, and repair it at once.']) + `<p>${X('qm', 'MAIB report 28/2011')}</p>` + NOTE
+        ,'<b>Lesson:</b> a protection that is not tested is not there. Test it, and repair it at once.']) + `<p>${X('qm', 'MAIB report 28/2011')}. The whole story with a drawing: ${A('accidents.html', 'Real Accidents for the ETO')}.</p>` + NOTE
     ],
     ['check', '📋', 'Checklist', () =>
       TB(['Question', 'Good answer'], [

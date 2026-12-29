@@ -198,7 +198,7 @@
         'Was the procedure, drawing or label clear, current and at hand?',
         'Were time pressure, fatigue, alarm flooding, noise or poor lighting involved?',
         'Was the task handed over, and was anything lost in the handover?',
-        'Had a workaround become normal – resets, bypasses, “it always does that”?']) + NOTE
+        'Had a workaround become normal – resets, bypasses, “it always does that”?']) + `<p>Three real cases to practise on: ${A('accidents.html', 'Real Accidents for the ETO')}.</p>` + NOTE
     ],
     ['example', '🧩', 'Worked example – fan motor trips', () =>
       '<p>All values are an <b>example</b> to show the method.</p>' +

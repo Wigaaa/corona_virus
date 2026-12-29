@@ -1858,6 +1858,16 @@ Object.assign(window.ETO_QUIZ, {
   ]
 });
 Object.assign(window.ETO_QUIZ, {
+  accidents: [
+    ["On the Dali one loose control wire opened a transformer breaker. Why?", ["The wire carried the load current", "It was part of the circuit of the undervoltage release", "It was the earth wire", "It fed the ammeter"], 1, "The undervoltage release needs its 110 V DC all the time. Without it the breaker opens."],
+    ["A wire label sits so low that it covers the collar of the ferrule. What can happen in a spring terminal?", ["Nothing", "The label melts at once", "The wire gets the wrong number", "The ferrule does not go through the clamp"], 3, "The wire is too thick for the hole. The tip only rests on the clamp, and vibration opens the contact."],
+    ["Power is back after a blackout. Which question finds the trap for the next blackout?", ["What did not come back by itself?", "Who was on watch?", "How many alarms came?", "Is the coffee machine on?"], 0, "On the Dali the flushing pump did not restart. Without it the generators had no fuel, one minute later."],
+    ["The imbalance display of a harmonic filter always showed about 030. Today it shows 000. What do you think?", ["Perfect", "The filter is new", "Perhaps the sensor or its circuit is dead: check it", "The display saves energy"], 2, "On Queen Mary 2 the current transformer was dead and the display showed 000. No alarm could come."],
+    ["You inject current with a test set directly into the relay. It trips well. What is still not tested?", ["The relay", "The current transformer and its wires", "The setting", "The delay"], 1, "That needs primary injection: current through the transformer itself."],
+    ["You put the breaker of one starter off in a group starter panel. What is still live?", ["Nothing", "Only the motor", "Only the lamp", "The incoming terminals before the breaker"], 3, "On STI Winnie the starter breaker was off. The terminals below still had 440 V."],
+    ["A small spring falls into the lower section of a panel. What is the first thing to do?", ["Stop, take the hands out, think about a new isolation", "Use long pliers quickly", "Take off the lower cover", "Use a magnet"], 0, "New job, new risk. Isolate at the feeder, prove dead, then take it out."],
+    ["You find a colleague hanging on a live 440 V part. What do you do first?", ["Pull at the shoes", "Pour water", "Switch off the power", "Start heart massage"], 2, "Do not touch before the power is off. The current would go through you too."]
+  ],
   drydock: [
     ["The ship stands dry on wooden blocks. What must be connected before the shore power?", ["The telephone", "The hull earth cable", "The ICCP rectifier", "The emergency generator"], 1, "In water the hull is earthed by the sea. On blocks it is not, so a fault can put the whole hull under voltage."],
     ["A 440 V 60 Hz ship gets 440 V 50 Hz. What happens to the motors?", ["They run faster", "Nothing", "They turn backwards", "They get about 20 % more magnetism and become hot"], 3, "Look at V ÷ Hz: 440/60 = 7.3 and 440/50 = 8.8. With 380 V 50 Hz it would be 7.6, which is nearly right."],
