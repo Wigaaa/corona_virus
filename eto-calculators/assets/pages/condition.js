@@ -105,6 +105,7 @@
         ['1–3 °C', 'Possible deficiency – investigate'],
         ['4–15 °C', 'Deficiency – plan the repair'],
         ['over 15 °C', 'Major – repair immediately']]) +
+      `<p>Try it: ${A('thsim.html', 'Thermal Camera Round Simulator')}. Find the hot terminal, and do not trust bare copper.</p>` +
       '<p>FLIR reports that the American P&amp;I Club (Member Alert, December 2024) named switchboard scanning the highest-priority thermographic inspection on board.</p>' + NOTE
     ],
     ['vib', '〰️', 'Vibration monitoring', () =>

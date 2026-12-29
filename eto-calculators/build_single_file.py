@@ -66,8 +66,8 @@ SITE_PAGES = {f: rd('assets/pages/%s.js' % f[:-5]) for f in pages}
 SITE_PAGES['pmssim.html'] = rd('assets/simeasy.js') + '\n' + rd('assets/pmseasy.js') + '\n' + SITE_PAGES['pmssim.html']
 SITE_PAGES['syncsim.html'] = rd('assets/simsound.js') + '\n' + rd('assets/simroom.js') + '\n' + rd('assets/simeasy.js') + '\n' + rd('assets/synccore.js') + '\n' + rd('assets/synceasy.js') + '\n' + SITE_PAGES['syncsim.html']
 SITE_PAGES['startsim.html'] = rd('assets/simsound.js') + '\n' + rd('assets/simroom.js') + '\n' + rd('assets/startcore.js') + '\n' + rd('assets/startboard.js') + '\n' + rd('assets/startplan.js') + '\n' + rd('assets/simeasy.js') + '\n' + rd('assets/starteasy.js') + '\n' + SITE_PAGES['startsim.html']  # the simulator carries its calculation and its cabinet
-EASY = ('plc', 'pid', 'prot', 'ef', 'mm', 'loop', 'avr', 'ups', 'sp', 'sg', 'bo')  # simulators with the simple screen (levels Easy, Normal, Expert)
-for q in ('pid', 'plc', 'ef', 'prot', 'mm', 'loop', 'avr', 'ups', 'sp', 'sg', 'bo'): SITE_PAGES[q + 'sim.html'] = '\n'.join(rd('assets/%s.js' % f) for f in ('simsound', 'simroom') + (('simeasy',) if q in EASY else ()) + ('simshell',) + (('startboard',) if q == 'mm' else ()) + (q + 'core', q + 'rig') + ((q + 'easy',) if q in EASY else ()) + ('pages/%ssim' % q,))
+EASY = ('plc', 'pid', 'prot', 'ef', 'mm', 'loop', 'avr', 'ups', 'sp', 'sg', 'bo', 'th')  # simulators with the simple screen (levels Easy, Normal, Expert)
+for q in ('pid', 'plc', 'ef', 'prot', 'mm', 'loop', 'avr', 'ups', 'sp', 'sg', 'bo', 'th'): SITE_PAGES[q + 'sim.html'] = '\n'.join(rd('assets/%s.js' % f) for f in ('simsound', 'simroom') + (('simeasy',) if q in EASY else ()) + ('simshell',) + (('startboard',) if q == 'mm' else ()) + (q + 'core', q + 'rig') + ((q + 'easy',) if q in EASY else ()) + ('pages/%ssim' % q,))
 for js in SITE_PAGES.values(): assert '</script' not in js
 with ThreadPoolExecutor(os.cpu_count() or 2) as ex: SAFE = dict(zip(pages, ex.map(protect, SITE_PAGES.values())))
 COMMON = protect(rd('assets/common.js').replace("const BUILD = 'dev';", "const BUILD = '%s';" % build))

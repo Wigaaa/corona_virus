@@ -4,7 +4,7 @@
 
 Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any browser on a phone, tablet or laptop, no install. The website is the folder `site/` (small `index.html`; every page, picture and 3D model is a separate file that is read when it is opened). `ETO-Handbook.html` is the same handbook in one file, for tests and offline copies; `index.html` is the multi-page development version.
 
-**291 pages · 29 calculator pages (267 calculators) + 156 guides + 92 3D models + 17 simulators · 550 interactive drawings · 153 quizzes / 1234 questions · 250 standards cited · 338-term glossary** – v2027.04.29
+**292 pages · 29 calculator pages (267 calculators) + 156 guides + 92 3D models + 18 simulators · 550 interactive drawings · 153 quizzes / 1234 questions · 250 standards cited · 338-term glossary** – v2027.04.29
 
 ### 🧮 Calculators
 | Group | Pages |
@@ -12,7 +12,7 @@ Online at https://handbook.eto-wagdy-business.workers.dev/ – works in any brow
 | A – Power & Distribution | Electrical power, power factor, cables, generators, transformers, battery & UPS |
 | B – Machines & Drives | Motor starter fault finding simulator (3D, four starters; `assets/startcore.js` = calculation, `assets/startboard.js` = cabinets, `assets/startplan.js` = diagrams and lessons, checked by `node tests/start.js` and `node tests/startplay.js`), single-phase motor simulator (3D, `assets/spcore.js` = calculation, `assets/sprig.js` = test bench, `assets/speasy.js` = simple screen, checked by `node tests/sp.js` and `node tests/easy.js sp`), steering gear simulator (3D, `assets/sgcore.js` = calculation, `assets/sgrig.js` = bridge and steering gear room, `assets/sgeasy.js` = simple screen, checked by `node tests/sg.js` and `node tests/easy.js sg`), Motors, VFD / drives, thrusters, jacking system, cranes |
 | C – Protection & Power Quality | Short-circuit & protection, earthing & insulation, harmonics, lighting |
-| D – Power Plant & DP | Power plant & load balance (incl. shore power), PMS / DP / blackout simulator, blackout recovery simulator (3D, `assets/bocore.js` = calculation, `assets/borig.js` = the three rooms, `assets/boeasy.js` = simple screen, checked by `node tests/bo.js`; borrows five 3D models), generator synchronising simulator (3D, `assets/synccore.js`, checked by `node tests/sync.js`) |
+| D – Power Plant & DP | Power plant & load balance (incl. shore power), PMS / DP / blackout simulator, blackout recovery simulator (3D, `assets/bocore.js` = calculation, `assets/borig.js` = the three rooms, `assets/boeasy.js` = simple screen, checked by `node tests/bo.js`; borrows five 3D models), thermal camera round simulator (3D, `assets/thcore.js` = temperatures and camera, `assets/thrig.js` = the room and the thermal picture, `assets/theasy.js` = simple screen, checked by `node tests/th.js`; borrows three 3D models), generator synchronising simulator (3D, `assets/synccore.js`, checked by `node tests/sync.js`) |
 | E – Instrumentation & Networks | Signals & loops, temperature sensors, process measurement, calibration & loop check, communications & network calculators |
 | F – Testing & Commissioning | Field test evaluation |
 | G – Maths & Conversions | Unit converters, mathematics, geometry & tanks, circuit theory, mechanical / fluid / thermal |

@@ -304,6 +304,7 @@
       { t: 'Coil and signals', d: 'At the right a <b>release coil</b> pushes the trip bar: for emergency stop or preference trip. At the left switches tell the alarm system if the breaker is on, off or tripped.', on: ['rc', 'ax', 'la', 'hd'], leads: [], view: [0.12, 0.3, 1], zoom: Z(-50, 50, -44, 58, 50, 100), st: seq([[1.8, ONS], [0.7, st(ONS, { u: 1 })], [2.6, TRIP], [1.6, OFF], [1, ONS]]) }]
   };
 
+  (ETO.lend = ETO.lend || {}).mccb = { model: MODEL, start: OFF }; // the thermal camera simulator shows this device
   ETO.page({
     title: 'MCCB 3D Model', icon: '🧊', accent: '#0f766e',
     subtitle: 'Moulded-case circuit breaker after one real type, the Siemens VL250. Turn it, open it and disassemble it. See the contacts, the arc plates, the spring mechanism, the bimetal and the magnet.',

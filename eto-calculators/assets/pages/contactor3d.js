@@ -422,6 +422,7 @@
       { t: 'One contact is welded', d: `The coil is off, but the bridge in pole L3 sticks (red). The carrier cannot go back, so the NC contact 21-22 stays open. This is a <b>mirror contact</b>: it cannot be closed while a main contact is closed (${M1}). A control circuit that needs 21-22 closed then blocks the next start. <b>The motor side can still be live.</b>`, on: ['moving', 'aux'], leads: ['weld'], view: LF, st: t => t < 1.4 ? { c: 1, w: 1 } : { c: 0.667, w: 1 } }]
   };
 
+  (ETO.lend = ETO.lend || {}).contactor = { model: MODEL }; // the thermal camera simulator shows this device
   ETO.page({
     title: 'Contactor 3D Model', icon: '🧊', accent: '#7c3aed',
     subtitle: 'Built after one real contactor, the Siemens SIRIUS 3RT1054 for 55 kW. Turn it, cut it open, disassemble it and run it. See how it closes, holds itself and opens, and tap any part to see what fails and what to check.',

@@ -57,6 +57,7 @@ switchboards|Nuisance tripping of feeder|prot:load
 switchboards|Earth fault alarm (IMD low)|ef:loc
 switchboards|Synchronising fails|sync:close
 switchboards|ESB not taking load|bo:three
+switchboards|Hot spot on thermography|th:lug
 switchboards|Preferential trip operated|pms:trip
 pmsguide|Generator starts but does not synchronise|sync:equal
 pmsguide|Breaker will not close after sync|sync:close

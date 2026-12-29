@@ -255,7 +255,7 @@
         ['After any fault trip', 'Inspect breaker and contacts, check cause, record, reset protection only after cause is known']]) +
       `<p>Work on a dead board in dock: ${A('drydock.html', 'Electrical Work in Dry Dock')}.</p>` +
       L([
-        '<b>Thermography</b> must be done with the board loaded (typical ≥ 40 % load) – compare similar phases; a temperature difference of a few kelvin above similar joints needs attention.',
+        '<b>Thermography</b> must be done with the board loaded (typical ≥ 40 % load) – compare similar phases; a temperature difference of a few kelvin above similar joints needs attention. Practise it: ' + A('thsim.html', 'Thermal Camera Round Simulator') + '.',
         'Record relay settings and test results – class surveyors and PSC may ask for them.',
         'Count operations on breakers and vacuum interrupters against maker limits.',
         'Plan switchboard maintenance with the chief engineer; dead-bus work needs alternative power and permit-to-work.']) + NOTE

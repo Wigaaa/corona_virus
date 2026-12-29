@@ -153,7 +153,7 @@
         ['Look at the hole', 'Collar goes into the hole, label is free above it', 'Label is pressed on the hole, or you see bare metal'],
         ['Pull softly, panel dead and proved', 'Wire does not move', 'Wire moves or comes out'], ['Thermal camera, with current', 'Same colour as the neighbours', 'Warmer than the neighbours'],
         ['One wire in one hole', 'Yes', 'Two wires in one hole that is made for one'], ['Ferrule', 'Right size, pressed with the right tool', 'Strands beside the ferrule']]) +
-      `<p><b>Do not pull wires in a live panel.</b> A pull on a loose wire of an undervoltage coil opens the breaker. That is a blackout made by you. Do it with the breaker out of service. A thermal camera sees heat only when enough current flows: many control wires carry too little.</p>` +
+      `<p><b>Do not pull wires in a live panel.</b> A pull on a loose wire of an undervoltage coil opens the breaker. That is a blackout made by you. Do it with the breaker out of service. A thermal camera sees heat only when enough current flows: many control wires carry too little. Practise it: ${A('thsim.html', 'Thermal Camera Round Simulator')}.</p>` +
       `<p>In 1999 the British authority already wrote about loose connections: a steering gear failure with a collision, a switchboard fire on a tanker (${X('th', 'MGN 132')}). More: ${A('condition.html', 'Thermography &amp; Condition Monitoring')}, ${A('switchboards.html', 'Main &amp; Emergency Switchboards')}.</p>` + `<p>${DA}, ${X('wa', 'WAGO 280-681')}</p>` + NOTE
     ],
     ['reco', '🌑', 'Blackout recovery: check yours', () =>

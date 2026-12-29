@@ -621,7 +621,7 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
         const s = S.step >= 0 ? o.path[S.step] : null, on = s ? s.on : S.wh ? [S.solo] : [], gh = s || S.wh, base = (o.base || []).concat(s && s.plain || []);
         Object.values(K.mats).forEach(M => {
           const k = M.userData.k, hit = on.includes(k), g = gh && !hit && !(s && base.includes(k)); // o.base: parts like deck and bulkhead that stay solid in the steps; step.plain: the same for one step
-          M.emissive.set(hit ? (s ? 0x16a34a : 0xf59e0b) : 0x000000); M.emissiveIntensity = hit ? (s ? 0.045 : 0.1) * (!o.flat ? 1 : M.userData.l.look === 'label' ? 0.2 : Math.min(1, 0.22 + M.color.r + M.color.g)) : 0; // dark plastic would turn all green
+          M.emissive.set(hit ? (s ? 0x16a34a : 0xf59e0b) : 0x000000); M.emissiveIntensity = hit ? (s ? 0.045 : 0.1) * (!o.flat ? 1 : M.userData.l.look === 'label' ? 0.2 : Math.min(1, 0.22 + M.color.r + M.color.g)) : 0; if (!hit && M.userData.l.look === 'lamp') { M.emissive.copy(M.color); M.emissiveIntensity = 1.1; } // dark plastic would turn all green
           const b = M.userData.l.look === 'glass' ? 0.2 : 1, q = g || b < 1; if (M.transparent !== !!q) { M.transparent = !!q; M.depthWrite = !q; M.needsUpdate = true; } M.opacity = g ? (s ? 0.13 : 0.1) * b : b;
         });
         meshes.forEach(m => { m.castShadow = !(S.ex && !S.solo) && !(gh && !on.includes(m.userData.k) && !(s && base.includes(m.userData.k))) && m.material.opacity > 0.5 && !m.material.userData.l.nocast; }); floor.visible = !S.solo && !S.ex; floor.children[1].visible = !gh; if (SEA) SEA.show(S.sea && !dry() && !S.cut && !S.ex && !S.solo); dirty = true;

@@ -20,6 +20,7 @@
     { f: 'plant.html', n: 'Power Plant & Load Balance', i: '🏭', c: '#be123c', lvl: 3, d: 'Vessel load balance, PMS thresholds, critical loads, blackout recovery, emergency generator, shore power compatibility & sizing' },
     { f: 'pmssim.html', n: 'PMS / DP / Blackout Simulator', i: '🔄', c: '#be123c', lvl: 3, d: '“What happens if DG1 trips” timeline, spinning reserve, DP split-bus worst-case failure, emergency generator sequence, generator ROCOF' },
     { f: 'bosim.html', n: 'Blackout Recovery Simulator', i: '🔦', c: '#b45309', lvl: 3, d: 'Dark ship in 3D after a real accident: transformer breakers by hand and automatic, dead bus start, emergency generator and its three switches, spring starter, flushing pump that stays off, second blackout, main engine restart; learn, practice and test with score' },
+    { f: 'thsim.html', n: 'Thermal Camera Round Simulator', i: '🌡️', c: '#b91c1c', lvl: 3, d: 'Thermography round in 3D with a live thermal picture: feeder panel, starter, fuses, bus bars behind an infrared window, pump motor; loose terminal, overload, unbalance, blown fuse, bearing, reflection, emissivity, distance; learn, practice and test with score' },
     { f: 'syncsim.html', n: 'Generator Synchronising Simulator', i: '🎚️', c: '#be123c', lvl: 3, d: '3D simulator of a 440 V main switchboard: synchronise by hand, share kW and kvar, start a pump and a bow thruster, automatic mode (PMS), shore power without blackout; learn, practice and test with score' },
     { f: 'startsim.html', n: 'Motor Starter Fault Finding Simulator', i: '🔧', c: '#b45309', lvl: 3, d: 'Four 3D starter cabinets with 41 faults: direct on line, star-delta, forward and reverse, duty and standby pumps; multimeter, clamp, insulation tester, live wiring diagram, lock-out and prove dead, repair and test run; learn, practice and test with score' },
     { f: 'pidsim.html', n: 'PID Tuning Simulator', i: '🎛️', c: '#0e7490', lvl: 3, d: '3D cooling water plant of a ship engine with a live controller, trend and piping diagram: P, I and D, manual and automatic, hunting, step test, Ziegler–Nichols, auto-tuning, sticking valve, broken Pt100; learn, practice and test with score' },
@@ -315,14 +316,14 @@
   // games: page in the handbook, name, address of the game, names of its levels (used by the links “In the game” of the guides)
   const GAMES = [{ n: 'Dead Rig', f: 'deadrig.html', url: 'https://dead-rig.academy4eto.workers.dev/', lv: ['Wake Up', 'Battery Bank', 'Emergency Generator: Fuel', 'Emergency Generator: Start', 'Emergency Switchboard', 'Antenna and MAYDAY', 'The Storm', 'Main Power: First Engine', 'Main Power: Synchronise', 'Thruster 2: Find the Fault', 'Thruster 2: Repair and Run', 'Flooded Pump Room', 'Helideck: Lights', 'Helideck: Landing'] }];
   // page type: game, guide, model (3D model pages, named …3d.html) or calc
-  PAGES.forEach(p => { if (GAMES.some(g => g.f === p.f)) { p.t = 'game'; return; } if (/^(sync|start|pid|plc|ef|prot|mm|loop|avr|ups|sp|sg|bo)sim/.test(p.f)) p.sim = 1; p.t = GUIDES.includes(p.f.slice(0, -5)) ? 'guide' : /3d\.html$/.test(p.f) ? 'model' : 'calc'; });
+  PAGES.forEach(p => { if (GAMES.some(g => g.f === p.f)) { p.t = 'game'; return; } if (/^(sync|start|pid|plc|ef|prot|mm|loop|avr|ups|sp|sg|bo|th)sim/.test(p.f)) p.sim = 1; p.t = GUIDES.includes(p.f.slice(0, -5)) ? 'guide' : /3d\.html$/.test(p.f) ? 'model' : 'calc'; });
 
   // home layout: 'A' = three sections (Guides | Calculators | 3D Models) with groups (chosen); 'B' = 8 levels
   const LAYOUT = 'A';
   const GROUPS = [
     ['calc', 'A', 'Power & Distribution', 'Power, PF, cables, generators, transformers, batteries & UPS', '#2563eb', 'power powerfactor cable generator transformer battery'],
     ['calc', 'B', 'Machines & Drives', 'Motors, motor starter simulator, single-phase motor simulator, steering gear simulator, VFDs, thrusters, jacking, cranes', '#16a34a', 'motor startsim spsim sgsim vfd thruster jacking crane'],
-    ['calc', 'C', 'Protection & Power Quality', 'Short-circuit & protection, protection settings simulator, earthing & insulation, earth fault hunt simulator, harmonics, lighting', '#dc2626', 'protection protsim insulation efsim harmonics lighting'],
+    ['calc', 'C', 'Protection & Power Quality', 'Short-circuit & protection, protection settings simulator, earthing & insulation, earth fault hunt simulator, thermal camera round simulator, harmonics, lighting', '#dc2626', 'protection protsim insulation efsim thsim harmonics lighting'],
     ['calc', 'D', 'Power Plant & DP', 'Load balance, PMS, shore power, blackout & DP simulator, blackout recovery simulator, synchronising simulator, AVR faults simulator, UPS simulator', '#be123c', 'plant pmssim bosim syncsim avrsim upssim'],
     ['calc', 'E', 'Instrumentation & Networks', 'Signals & loops, sensors, process, calibration, network calculators, 4–20 mA loop, PID tuning and PLC simulators', '#0d9488', 'signals loopsim tempsensors process pidsim plcsim calibration network'],
     ['calc', 'F', 'Testing & Commissioning', 'Field test evaluation, multimeter & insulation tester simulator', '#0369a1', 'testing mmsim'],
@@ -360,7 +361,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.06.16';
+  const VERSION = '2027.06.17';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -465,7 +466,7 @@
     document.head.appendChild(s);
   })).catch(e => { delete got[src]; throw e; }));
   // 3D models that a simulator borrows (read by build_single_file.py too)
-  const SIMUSE = { "sync": ["msb"], "start": ["overload"], "pid": ["pump"], "plc": ["compressor", "overload"], "ef": ["msb", "motor"], "prot": ["msb", "motor"], "mm": ["motor", "multimeter", "overload"], "avr": ["alternator", "avr", "multimeter"], "loop": ["transmitter"], "ups": ["ups", "multimeter"], "sp": ["multimeter"], "sg": ["steergear"], "bo": ["msb", "esb", "motor", "alternator", "quickvalve"] };
+  const SIMUSE = { "sync": ["msb"], "start": ["overload"], "pid": ["pump"], "plc": ["compressor", "overload"], "ef": ["msb", "motor"], "prot": ["msb", "motor"], "mm": ["motor", "multimeter", "overload"], "avr": ["alternator", "avr", "multimeter"], "loop": ["transmitter"], "ups": ["ups", "multimeter"], "sp": ["multimeter"], "sg": ["steergear"], "bo": ["msb", "esb", "motor", "alternator", "quickvalve"], "th": ["mccb", "contactor", "motor"] };
   // every file a page needs; it is drawn only when all of them are here (its own file may be read ahead and arrive first)
   const needs = f => ['assets/sources.js', 'assets/pages/' + f.replace(/html$/, 'js')].concat(/(3d|sim)\.html$/.test(f) ? 'assets/sim.css' : [], /3d\.html$/.test(f) ? 'assets/v3d.js' : [], f === 'glossary.html' ? 'assets/glossary.js' : [], f === 'troubleshoot.html' ? 'assets/faults.js' : [], SIMUSE[f.slice(0, -8)] && /sim\.html$/.test(f) ? ['assets/v3d.js'].concat(SIMUSE[f.slice(0, -8)].map(x => 'assets/pages/' + x + '3d.js')) : []);
   const href = f => (BUNDLE ? (f === 'index.html' ? '#' : '#' + f) : f);
@@ -578,7 +579,7 @@
     const t0 = Date.now(), file = location.href, go = () => { if (location.href !== file || Date.now() - t0 > 60000) return; const e = [...document.querySelectorAll('#panel *')].find(x => x.sim); if (!e || document.querySelector('dialog.smn[open]')) { setTimeout(go, 120); return; } if (e.sim.lesson) e.sim.lesson(k, true); else e.sim.begin('learn', k); }; setTimeout(go, 0);
   }
   // the next lesson for “My training”: a simulator that is begun and nearest to its end, else the first one not begun; order from basic to difficult
-  const SIMORDER = ['mm', 'start', 'sp', 'loop', 'ups', 'sg', 'avr', 'bo', 'sync', 'prot', 'ef', 'pid', 'plc', 'pms'];
+  const SIMORDER = ['mm', 'start', 'sp', 'loop', 'ups', 'sg', 'avr', 'bo', 'th', 'sync', 'prot', 'ef', 'pid', 'plc', 'pms'];
   function nextLesson() {
     const S = SIMORDER.map(k => { const L = ((window.ETO_LEARN || {})[k] || { l: [] }).l, d = doneL(k), open = L.filter(x => !d.includes(x[0])); return { k, n: L.length, d: L.length - open.length, l: open[0] && open[0][0], t: open[0] && open[0][1], i: open[0] && L.indexOf(open[0]) + 1 }; }).filter(s => s.l);
     return S.filter(s => s.d).sort((a, b) => a.n - a.d - (b.n - b.d))[0] || S[0] || null;
@@ -1323,6 +1324,7 @@ ${practice(cfg.file)}
     ['Single-Phase Motor Simulator', 'It hums, but it does not turn. Start it, open it safely, measure capacitors and windings, and find out why. 14 lessons, 12 problems.', 'spsim.html', 'sp'],
     ['Steering Gear Simulator', 'The rudder does not follow. Change the pump, take the lever, or go down and steer by hand. 13 lessons, 14 hidden faults.', 'sgsim.html', 'sg'],
     ['Blackout Recovery Simulator', 'Dark ship. Bring back the 440 V, start the emergency generator by hand, and find the pump that did not start again. 15 lessons, 13 hidden faults.', 'bosim.html', 'bo'],
+    ['Thermal Camera Round Simulator', 'Walk with a thermal camera. Find the hot terminal, the weak fuse clip and the bad bearing, and do not trust bare copper. 14 lessons, 13 hidden problems.', 'thsim.html', 'th'],
     ['DP Training & Simulator', 'Dynamic positioning step by step, with a simulator to hold the vessel on position.', 'https://dp.academy4eto.workers.dev/', 'dp'],
     ['PMS / DP / Blackout Simulator', 'Trip a generator, lose a DP bus or black out the ship, and watch what happens on a live diagram.', 'pmssim.html', 'pms'],
     ['Jacking Training & Simulator', 'Jack-up jacking system: drives, brakes and operations, with a simulator.', 'https://jacking-sim.academy4eto.workers.dev/', 'jackup'],
