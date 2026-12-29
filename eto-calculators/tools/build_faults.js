@@ -20,6 +20,11 @@ starters|Overload trips while running|start:trip
 starters|Star-delta: large current|start:star
 starters|Star-delta: motor runs in star|start:delta
 starters|Low insulation resistance on a motor|mm:ins
+steering|Rudder does not follow in FU mode but|sg:nfu
+steering|Rudder moves slowly|sg:time
+steering|Phase failure alarm on steering gear|sg:phase
+steering|Hydraulic low-level|sg:pipe
+steering|Rudder indicator disagrees|sg:ind
 singlephase|Motor hums but does not turn, shaft is free|sp:scap
 singlephase|Motor is silent, no hum|mm:wind
 singlephase|Starts only when turned by hand|sp:open
