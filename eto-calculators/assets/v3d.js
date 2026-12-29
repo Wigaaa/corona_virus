@@ -406,6 +406,7 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
   function mount(fig) {
     const o = REG[fig.dataset.v3], st = fig.querySelector('.v3-st'), info = fig.querySelector('.v3-in'), tag = fig.querySelector('.v3-tag'), ms = fig.querySelector('.v3-ms'), hint = fig.querySelector('.v3-h'), low = fig.querySelector('.v3-low'), slide = fig.querySelector('.v3-sl input'), pad = fig.querySelector('.v3-pad');
     // solo = the part shown on its own, wh = “where it sits” (the other parts as ghosts), mode = what the arrows do, det = text open
+    const dry = () => S.step >= 0 && !!o.path[S.step].dry; // a step with the ship closed but without the sea: the machines below the water line are seen
     const S = { sea: true, cut: o.live ? !!o.cut : !o.ship, ex: false, amt: 1, run: !!(o.live && o.turns), sel: null, step: -1, play: 0, pad: false, fs: false, fv: false, solo: null, wh: false, mode: 'mv', det: innerWidth >= 900, hid: new Set(), lab: null };
     try { const q = localStorage.getItem('eto:v3lab'); if (q) S.lab = q === '1'; } catch (e) { /* ignore */ }
     const labOn = () => !o.live && !S.solo && (S.lab === null ? S.step >= 0 : S.lab); // labels: until the button is used they come only with the steps
@@ -418,9 +419,9 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
       const p = S.solo && part(S.solo);
       fig.classList.toggle('solo', !!p); fig.classList.toggle('nocut', !!(p && V && !V.cuts(S.solo))); fig.classList.toggle('nodet', !!(p && !S.det)); fig.classList.toggle('fv', S.fs && S.fv);
       ti.innerHTML = p ? `${esc(p[1])} <span class="v3-no">${idx(S.solo) + 1} of ${o.parts.length}</span>` : esc(o.title);
-      fig.classList.toggle('apart', S.ex && !p); fig.classList.toggle('steps', S.step >= 0 && !p); fig.classList.toggle('padon', S.pad); fig.classList.toggle('afloat', !!(o.ship && o.ship.sea !== false && S.sea && !S.cut && !S.ex && !p));
+      fig.classList.toggle('apart', S.ex && !p); fig.classList.toggle('steps', S.step >= 0 && !p); fig.classList.toggle('padon', S.pad); fig.classList.toggle('afloat', !!(o.ship && o.ship.sea !== false && S.sea && !dry() && !S.cut && !S.ex && !p));
       const q = a => fig.querySelector(`[data-a=${a}]`), on = (a, x) => { const b = q(a); if (b) { b.classList.toggle('on', !!x); b.setAttribute('aria-pressed', !!x); } }, say = (a, i, t) => { const b = q(a); if (b.dataset.i !== i) { b.dataset.i = i; b.innerHTML = svg(i) + `<span>${t}</span>`; } };
-      on('cut', S.cut); on('st', S.step >= 0); on('sea', S.sea && !S.cut && !S.ex); on('dt', S.det); on('wh', S.wh); on('lab', labOn());
+      on('cut', S.cut); on('st', S.step >= 0); on('sea', S.sea && !dry() && !S.cut && !S.ex); on('dt', S.det); on('wh', S.wh); on('lab', labOn());
       say('ex', S.ex ? 'whole' : 'apart', S.ex ? 'Assemble' : 'Disassemble'); q('ex').classList.toggle('on', S.ex); say('run', S.run ? 'halt' : 'run', S.run ? 'Stop' : 'Run'); q('run').classList.toggle('on', S.run); // the word says what the next tap does
       const hd0 = S.hid.has(S.solo); say('hide', hd0 ? 'show' : 'hide', hd0 ? 'Show' : 'Hide'); say('md', S.mode, S.mode === 'mv' ? 'Move' : 'Turn'); q('md').setAttribute('aria-label', S.mode === 'mv' ? 'Arrows move the model. Change to turn' : 'Arrows turn the model. Change to move'); q('md').title = 'Change between move and turn'; if (o.live) { q('md').innerHTML = svg('reset'); q('md').title = 'Back to the view'; q('md').setAttribute('aria-label', 'Back to the view'); } q('pad').setAttribute('aria-expanded', S.pad); q('pad').classList.toggle('on', S.pad);
       say('play', S.play ? 'wait' : 'run', S.play ? 'Pause' : 'Play'); fig.querySelector('.v3-fx span').textContent = p ? 'Back' : 'Close'; q('fx').setAttribute('aria-label', p ? 'Back to the whole machine' : 'Close full screen');
@@ -623,7 +624,7 @@ normal = normalize(normal - (viewMatrix * vec4(wv.x, 0.0, wv.y, 0.0)).xyz * mix(
           M.emissive.set(hit ? (s ? 0x16a34a : 0xf59e0b) : 0x000000); M.emissiveIntensity = hit ? (s ? 0.045 : 0.1) * (!o.flat ? 1 : M.userData.l.look === 'label' ? 0.2 : Math.min(1, 0.22 + M.color.r + M.color.g)) : 0; // dark plastic would turn all green
           const b = M.userData.l.look === 'glass' ? 0.2 : 1, q = g || b < 1; if (M.transparent !== !!q) { M.transparent = !!q; M.depthWrite = !q; M.needsUpdate = true; } M.opacity = g ? (s ? 0.13 : 0.1) * b : b;
         });
-        meshes.forEach(m => { m.castShadow = !(S.ex && !S.solo) && !(gh && !on.includes(m.userData.k) && !(s && base.includes(m.userData.k))) && m.material.opacity > 0.5 && !m.material.userData.l.nocast; }); floor.visible = !S.solo && !S.ex; floor.children[1].visible = !gh; if (SEA) SEA.show(S.sea && !S.cut && !S.ex && !S.solo); dirty = true;
+        meshes.forEach(m => { m.castShadow = !(S.ex && !S.solo) && !(gh && !on.includes(m.userData.k) && !(s && base.includes(m.userData.k))) && m.material.opacity > 0.5 && !m.material.userData.l.nocast; }); floor.visible = !S.solo && !S.ex; floor.children[1].visible = !gh; if (SEA) SEA.show(S.sea && !dry() && !S.cut && !S.ex && !S.solo); dirty = true;
         L.forEach(l => { l.on = s ? !!(s.leads && s.leads.includes(l.id)) : (l.id === 'air' || !!l.run) && S.run && !S.ex && !S.solo; l.g.visible = !!(l.on && (!l.when || l.when(ST))); });
       };
       v.apply = () => { vis(); skin(); old = 2; kick(); };

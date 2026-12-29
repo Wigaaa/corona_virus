@@ -101,6 +101,7 @@
     { f: 'liftboat3d.html', n: 'Lattice-Leg Jack-Up 3D Model', i: '🧊', c: '#c2410c', lvl: 3, d: 'A self-propelled jack-up with four lattice legs, 48 rack and pinion motors, drives, chocks and thrusters' },
     { f: 'container3d.html', n: 'Container Ship 3D Model', i: '🧊', c: '#1d4ed8', lvl: 3, d: 'Real 1781 TEU ship with 641 reefer plugs, own cranes, heeling water and blackout' },
     { f: 'carcarrier3d.html', n: 'Car Carrier 3D Model', i: '🧊', c: '#1d4ed8', lvl: 3, d: 'A real type of car and truck carrier: 12 car decks, ramps, movable decks, fans and dampers, fire zones, CO₂, dead tank gauges, blackout' },
+    { f: 'cruise3d.html', n: 'Cruise Ship 3D Model', i: '🧊', c: '#1d4ed8', lvl: 3, d: 'A real type of cruise ship: power station, two switchboard rooms, hotel load, fire zones, water mist, half the plant lost, blackout, lifeboats' },
     { f: 'bulk3d.html', n: 'Bulk Carrier 3D Model', i: '🧊', c: '#a16207', lvl: 3, d: 'A real 57,400 t bulk carrier in 3D: five holds, four cranes with grabs, hatch covers, ballast, water level alarms, engine, steering, blackout' },
     { f: 'lng3d.html', n: 'LNG Carrier 3D Model', i: '🧊', c: '#0369a1', lvl: 3, d: 'After a real ship, the Al Hamra: 290 m long, four round tanks for about 135,000 m³ of LNG, steam turbine. Turn it, cut it open and run it: boil-off gas and compressor house, gas burners, turbo generators, cargo pumps inside the LNG, emergency shut-down with shore link, and the real blackout of the LNG Aries.' },
     { f: 'tanker3d.html', n: 'Oil Tanker 3D Model', i: '🧊', c: '#9a3412', lvl: 3, d: 'After a real ship, the Suvretta: 250 m long, 14 tanks for 128,937 m³ of oil, three cargo pumps of 3,000 m³/h. Turn it, cut it open and run it: dangerous zones, inert gas from the boiler to the deck seal, pump room with shaft glands, fan and gas detectors, tank radar, and the real explosion on the Esso Mersey.' },
@@ -341,7 +342,7 @@
     ['guide', 'X', 'Future Smart Marine Technologies', 'Autonomous ships (MASS), wind-assisted propulsion, hybrid power & shore power, solar PV, fully electric ships & charging, Li-ion batteries, fuel cells & DC grids, SEEMP & energy efficiency', '#059669', 'mass waps hybrid solarpv eship liion fuelcell energyeff'],
     ['guide', 'R', 'Rules & Regulations', 'SOLAS, Port State Control, ISM Code, STCW, surveys & class', '#475569', 'solasel psc ismcode stcw survey'],
     ['guide', '9', 'Practical Skills & Career', 'Workshop tools, test instruments, multimeter & clamp-meter tricks, handover, interview', '#7c3aed', 'workshop instruments metertricks handover interview'],
-    ['model', 'VA', 'Full Vessels', 'Models you can turn, cut open, disassemble and run on the screen', '#0369a1', 'psv3d lng3d liftboat3d container3d carcarrier3d tanker3d jackup3d bulk3d barge3d'],
+    ['model', 'VA', 'Full Vessels', 'Models you can turn, cut open, disassemble and run on the screen', '#0369a1', 'psv3d lng3d liftboat3d container3d carcarrier3d cruise3d tanker3d jackup3d bulk3d barge3d'],
     ['model', 'VB', 'Switchgear & Power', 'Models you can turn, cut open, disassemble and run on the screen', '#be123c', 'msb3d acb3d shorebox3d vcb3d mccb3d mcb3d esb3d mccdrawer3d contactor3d overload3d relay3d trafo3d ctvt3d alternator3d avr3d ups3d vrla3d lithium3d gland3d'],
     ['model', 'VC', 'Motors & Drives', 'Models you can turn, cut open, disassemble and run on the screen', '#16a34a', 'motor3d vfd3d igbt3d slipring3d dcmotor3d softstarter3d brake3d encoder3d'],
     ['model', 'VD', 'Engines & Fuel', 'Models you can turn, cut open, disassemble and run on the screen', '#92400e', 'mainengine3d engine3d governor3d purifier3d quickvalve3d'],
@@ -356,7 +357,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.06.12';
+  const VERSION = '2027.06.13';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
