@@ -368,7 +368,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.06.24';
+  const VERSION = '2027.06.25';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 
@@ -463,6 +463,13 @@
   const got = {}, have = {};
   // each file carries its own mark (list ETO_H from the build), so the browser keeps it until this file changes
   const ver = f => { const m = (window.ETO_H || {})[f.slice(0, 13) === 'assets/pages/' ? f.slice(13, -3) : '+' + f.slice(7)]; return m ? f + '?v=' + m : f; };
+  // a picture that did not arrive (short break in the connection) is asked for again, three times, under a new address
+  document.addEventListener('error', e => {
+    const i = e.target; if (!i || i.tagName !== 'IMG') return;
+    const src = i.getAttribute('src') || '', n = +(i.dataset.again || 0); if (n > 2 || !/^assets\//.test(src)) return;
+    i.dataset.again = n + 1; const base = src.replace(/[?&]again=\d+$/, '');
+    setTimeout(() => { if (i.getAttribute('src') === src) i.src = base + (/\?/.test(base) ? '&' : '?') + 'again=' + (n + 1); }, [600, 3000, 9000][n]);
+  }, true);
   // the glossary page reads its word list while it starts, so the list comes first
   const lazy = !window.ETO_LAZY ? null : src => got[src] || (got[src] = (src === 'assets/pages/glossary.js' ? lazy('assets/glossary.js') : /pages\/test(sw|mot|sens|comp|pow|pcb)\.js$/.test(src) ? lazy('assets/testkit.js') : Promise.resolve()).then(() => new Promise((ok, no) => {
     const css = /css$/.test(src), s = document.createElement(css ? 'link' : 'script'); if (css) { s.rel = 'stylesheet'; s.href = ver(src); } else { s.src = ver(src); s.async = true; }
