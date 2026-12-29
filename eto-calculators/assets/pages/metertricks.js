@@ -163,7 +163,7 @@ return ETO.fig({ id: 'mcl', title: 'Clamp meter – one conductor, both conducto
         ['DC +', 'U / V / W', 'OL'],
         ['DC −', 'U / V / W', '≈ 0.3–0.5 V (lower freewheeling diode)'],
         ['U / V / W', 'DC −', 'OL']]) +
-      L(['≈ 0 V in both directions = shorted IGBT / module – do not power up.', 'All phases should read nearly equal.', '<b>Gate–emitter</b> (on a removed module): should be very high resistance / OL. A low resistance means a damaged gate.', 'Check the <b>brake chopper</b> IGBT and brake resistor the same way (resistor value against the drive nameplate).', 'After replacing a module: check gate drivers and the cause (motor cable insulation, overload, cooling) before starting.']) + NF4() + NOTE
+      L(['≈ 0 V in both directions = shorted IGBT / module – do not power up.', 'All phases should read nearly equal.', '<b>Gate–emitter</b> (on a removed module): should be very high resistance / OL. A low resistance means a damaged gate.', 'Check the <b>brake chopper</b> IGBT and brake resistor the same way (resistor value against the drive nameplate).', 'After replacing a module: check gate drivers and the cause (motor cable insulation, overload, cooling) before starting.']) + `<p>Drives, soft starters, thyristors, solid-state relays and UPS with the test leads drawn: ${A('testpow.html', 'Testing Power Electronics')}.</p>` + NF4() + NOTE
     ],
     ['coil', '🧲', 'Testing contactor & relay coils', () =>
       L(['Isolate and disconnect at least one coil wire (to avoid parallel paths).',

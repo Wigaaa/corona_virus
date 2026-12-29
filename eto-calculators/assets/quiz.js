@@ -1858,6 +1858,16 @@ Object.assign(window.ETO_QUIZ, {
   ]
 });
 Object.assign(window.ETO_QUIZ, {
+  testpow: [
+    ["A power diode in a bridge shows 0.4 V forward. Good or bad?", ["Bad, it must be 0.7 V", "Good, power diodes show 0.2 to 0.5 V", "Bad, it must be OL", "It depends on the fuse"], 1, "Power diodes show less than small silicon diodes."],
+    ["Gate to cathode of a thyristor shows 22 Ω. What do you do?", ["Replace it", "Heat it", "Nothing, 10 to 50 Ω is normal", "Test it with 500 V"], 2, "There is a low resistance inside on purpose."],
+    ["What does a good thyristor show from A to K?", ["OL both ways", "0.4 V both ways", "0.4 V one way, OL the other", "0 V both ways"], 0, "It blocks in both directions until the gate gets a pulse."],
+    ["How do you test a solid-state relay?", ["Ohms at the output", "Diode test at the input", "500 V across the output", "Switch it with a lamp as load and measure across the output"], 3, "The meter gives too little current. Off: supply voltage, on: about 1 V."],
+    ["Drive switched off five minutes ago, display dark. What is next?", ["Open and test the IGBTs", "Measure + to − and wait until it is near 0 V", "Touch + and − with a screwdriver", "Test with 500 V"], 1, "The capacitors can still hold more than 500 V when the display is dark."],
+    ["The 24 V supply shows 17 V and the yellow lamp is on. First step?", ["Take the loads off one by one", "Change the supply", "Turn the voltage screw up", "Fit a bigger fuse"], 0, "Yellow means overload. The fault is usually outside."],
+    ["When do you find a dead UPS battery block?", ["With the UPS switched off", "At the charger", "With ohms", "During the battery test, under load"], 3, "Without load a dead block can still show nearly normal voltage."],
+    ["The motor cable must get a 500 V test. What comes first?", ["Switch the drive to manual", "Set the drive to 0 Hz", "Take the cable off the drive", "Join U, V and W at the drive"], 2, "The test voltage destroys the IGBTs."]
+  ],
   testcomp: [
     ["A 4.7 kΩ resistor shows 1.8 kΩ in the board. What does it mean?", ["The resistor is bad", "Nothing sure: other parts lie parallel", "The meter battery is empty", "The resistor is open"], 1, "In the board a good resistor can show less, never more. Lift one leg and measure again."],
     ["A silicon diode in the diode test. Which readings are good?", ["0.6 V and OL", "0.0 V and 0.0 V", "OL and OL", "0.4 V and 0.4 V"], 0, "One direction 0.5 to 0.8 V, the other OL."],
