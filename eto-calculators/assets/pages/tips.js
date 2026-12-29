@@ -15,7 +15,7 @@
       'Inside a page, use the <b>Sections</b> list to switch between calculators or topics, and the page menu in the top bar to jump to any other page.',
       'The ◀ ▶ buttons at the bottom of every page step through the handbook in order.'])],
     ['app', '📱', 'Phone & dark mode', () => L([
-      'The handbook is online at <b>handbook.eto-wagdy-business.workers.dev</b> – it works in any browser on a phone, tablet or laptop.',
+      'The handbook is online at <b>handbook.academy4eto.workers.dev</b> – it works in any browser on a phone, tablet or laptop.',
       'Your inputs are remembered on your own device only; nothing is sent anywhere.',
       'Turn on dark mode with the <b>sun / moon switch</b> in the top bar – easier on the eyes during night watches.',
       'On a phone, open the link in the browser and use “Add to Home screen” for one-tap access.'])]

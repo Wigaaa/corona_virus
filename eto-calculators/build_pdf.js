@@ -5,7 +5,7 @@ const fs = require('fs'), path = require('path'), os = require('os'), { execFile
 const { chromium } = require('playwright');
 
 const ROOT = __dirname;
-const SITE = 'https://handbook.eto-wagdy-business.workers.dev/';
+const SITE = 'https://handbook.academy4eto.workers.dev/';
 const common = fs.readFileSync(path.join(ROOT, 'assets/common.js'), 'utf8');
 const OWNER = common.match(/const OWNER = '([^']+)'/)[1];
 const VERSION = common.match(/const VERSION = '([^']+)'/)[1];

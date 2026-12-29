@@ -16,7 +16,7 @@ const path = require('path');
     const h = document.querySelector('#indexView header.top') || document.querySelector('header.top');
     [...h.children].slice(1).forEach(e => { e.style.display = 'none'; });
     const s = document.createElement('span');
-    s.textContent = 'handbook.eto-wagdy-business.workers.dev · Free online';
+    s.textContent = 'handbook.academy4eto.workers.dev · Free online';
     s.style.cssText = 'margin-left:auto;font:600 17px Inter,system-ui,sans-serif;color:#e2e8f0;letter-spacing:.01em';
     h.appendChild(s);
   });
