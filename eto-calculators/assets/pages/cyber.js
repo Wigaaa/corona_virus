@@ -186,7 +186,7 @@ return ETO.fig({ id: 'cin', title: 'Cyber incident on board – safe, isolate, r
         'Use only <b>company-controlled media</b>; scan on a dedicated standalone scanning station before connecting to any OT system (common practice – confirm with company procedure).',
         '<b>Never charge phones</b> or other personal devices from OT consoles or PMS / DP operator stations.',
         'Disable or physically lock USB ports on OT stations where the maker allows; keep a log of media used on OT systems.',
-        'Maker engineers’ laptops: check before connection (scan, purpose, which system), connect only to the agreed system, supervise, record.']) +
+        'Maker engineers’ laptops: check before connection (scan, purpose, which system), connect only to the agreed system, supervise, record. Your own service laptop: ' + A('enginelaptop.html', 'Connecting a Laptop to an Engine Controller') + '.']) +
       H('Remote access by makers') + L([
         'Remote access must be <b>controlled, logged, time-limited and never permanent</b>.',
         'Session is requested in advance, authorised on board (Master / Chief Engineer / ETO per SMS), opened for the agreed time only and <b>closed afterwards</b> – the connection is disabled, not just idle.',

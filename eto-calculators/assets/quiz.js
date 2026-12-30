@@ -1858,6 +1858,16 @@ Object.assign(window.ETO_QUIZ, {
   ]
 });
 Object.assign(window.ETO_QUIZ, {
+  enginelaptop: [
+    ["The program says that it has no contact with the adapter. Where do you look?", ["At the oil pressure sensor", "Between laptop and adapter", "At the engine controller", "At the starter battery"], 1, "USB cable, driver, port and the adapter chosen in the settings. Leave the engine alone."],
+    ["The program finds the adapter but no ECM. What is likely?", ["Wrong USB driver", "Screen too small", "Controller without power or a bad plug", "Licence expired"], 2, "The laptop side works, so look at the engine side."],
+    ["Battery disconnected. You measure 60 Ω between J1939 high and low. What does it mean?", ["Short circuit", "One resistor missing", "Wire broken", "The line is good"], 3, "Two resistors of 120 Ω side by side make 60 Ω."],
+    ["You measure 120 Ω instead. What does it mean?", ["One end resistor missing or a wire broken", "Good", "Three resistors fitted", "Battery empty"], 0, "Only one of the two resistors is seen."],
+    ["Plug of a Caterpillar engine looks like the standard J1939 plug. What must you know?", ["Nothing, they are the same", "Battery plus and minus can be on other pins", "It has no battery voltage", "It fits only by force"], 1, "Standard: A minus, B plus. The Caterpillar 9-pin cable has A plus, B minus."],
+    ["What do you do before you delete old fault codes?", ["Restart the engine", "Change the sensor", "Save the report and repair the fault", "Load new software"], 2, "The codes are your evidence. Without a report it is gone."],
+    ["All other controllers answer, one is missing. What do you check first?", ["USB cable", "Laptop battery", "The adapter driver", "Supply and fuse of the missing one"], 3, "Laptop, adapter and cable work, because the others answer."],
+    ["You want to practise with Cat ET. What do you need?", ["Only the program in trainer mode", "A running engine", "An adapter", "The dealer on board"], 0, "Trainer mode needs no engine and no adapter."]
+  ],
   testpcb: [
     ["You test a wrist strap from band to clip. What is good?", ["0 Ω", "About 1 MΩ", "OL", "22 Ω"], 1, "The resistor in the cord protects you if you touch a live part."],
     ["Card out, 24 V to 0 V shows 0.3 Ω and does not climb. What do you do?", ["Fit a bigger fuse", "Switch on and look", "Change the card", "Test with 500 V"], 2, "There is a short circuit on the board. A new fuse blows at once."],

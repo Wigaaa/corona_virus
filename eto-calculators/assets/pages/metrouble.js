@@ -269,6 +269,7 @@
         ['Speed hunting', 'Speed pickup signal, governor actuator and its feedback, governor settings, load sharing (generators)'],
         ['Alarm comes and goes', 'Set point too close to normal value, loose terminal, vibration, moisture in junction box']]) + GP +
       L([
+        'Fault codes with the service laptop: ' + A('enginelaptop.html', 'Connecting a Laptop to an Engine Controller') + '.',
         'Start failures: ' + A('mestart.html', 'Engine Starting & Auxiliaries') + '.',
         'Shutdowns and slowdowns: ' + A('mesafety.html', 'Engine Safety & Alarm System') + '.',
         'Control positions and telegraph: ' + A('meremote.html', 'Main Engine Remote Control') + '.',

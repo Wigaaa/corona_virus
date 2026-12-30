@@ -153,6 +153,7 @@
       H('Related guides') + L([
         A('testsens.html', 'Testing Sensors &amp; Field Devices') + ' – where the test leads go, good and bad readings',
         '🧊 ' + A('mainengine3d.html', 'Two-Stroke Main Engine 3D Model') + ' – where the sensors sit.',
+        A('enginelaptop.html', 'Connecting a Laptop to an Engine Controller') + ' – see the live values in the controller.',
         A('instruments.html', 'Test Instruments &amp; How to Use Them') + ' – meters, calibrators and measurement basics.',
         A('mesafety.html', 'Engine Safety & Alarm System') + ' – what the sensors trigger.',
         A('dieselgen.html', 'Diesel Generators') + ' – governor and pickups on generator engines.']) + NOTE
