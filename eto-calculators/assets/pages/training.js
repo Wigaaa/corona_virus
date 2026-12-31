@@ -1,0 +1,45 @@
+/* My training: lessons done, faults found, best tests and quiz results of this browser, and what to do next. Everything is read from what the pages saved; nothing is sent. */
+(function () {
+  const { esc, PAGES, nameOf, at, doneL } = ETO, LE = window.ETO_LEARN || {}, K = ETO.SIMORDER.filter(k => LE[k]), PG = {}; PAGES.forEach(p => { PG[p.f.slice(0, -5)] = p; });
+  const get = (k, d) => { try { const x = JSON.parse(localStorage.getItem(k)); return x === null || typeof x !== typeof d || Array.isArray(x) !== Array.isArray(d) ? d : x; } catch (e) { return d; } }, put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private window */ } };
+  const sims = k => { const L = LE[k].l, d = doneL(k), found = [...new Set(get('eto:found:' + k, []))].filter(x => typeof x === 'string').length; return { k, n: nameOf(k + 'sim.html'), L, d: L.filter(l => d.includes(l[0])).map(l => l[0]), f: Math.min(found, LE[k].f), fn: LE[k].f, best: Math.max(0, Math.min(100, +get('eto:' + k + 'best', 0) || 0)) }; };
+  const quizzes = () => Object.entries(get('eto:quiz', {})).filter(([s, v]) => PG[s] && Array.isArray(v) && v[1] > 0 && v[0] >= 0 && v[0] <= v[1]).map(([s, v]) => ({ s, n: nameOf(s + '.html'), a: v[0], b: v[1], p: v[0] / v[1] })).sort((a, b) => a.p - b.p || a.n.localeCompare(b.n));
+  const NOQ = ['interview', 'troubleshoot', 'glossary'], bar = p => `<i aria-hidden="true"><u style="width:${(p * 100).toFixed(1)}%"></u></i>`, qz = s => at(s + '.html', 'quiz'), OK = 0.7;
+  // ---- what next: one big step and up to two others ----
+  function next(S, Q) {
+    const o = [], n = ETO.nextLesson(); if (n) o.push([n.d ? 'Go on here' : S.some(s => s.d.length) ? 'Next simulator' : 'Start here', n.t, `Lesson ${n.i} of ${n.n}, ${nameOf(n.k + 'sim.html')} Simulator`, at(n.k + 'sim.html', 'sim~' + n.l), n.d ? 'Open the lesson' : 'Start the lesson']);
+    const w = Q.find(q => q.p < OK); if (w) o.push(['Do this quiz again', w.n, `${w.a} of ${w.b} right last time`, qz(w.s), 'Open the quiz']);
+    const f = S.filter(s => s.d.length >= Math.min(5, s.L.length) && s.f < 3).sort((a, b) => a.f - b.f)[0]; if (f) o.push(['Find a fault yourself', f.n, `${f.f} of ${f.fn} faults found`, at(f.k + 'sim.html'), 'Open the simulator']);
+    const r = get('eto:recent', []).map(x => String(x).slice(0, -5)).find(s => PG[s] && PG[s].t === 'guide' && !NOQ.includes(s) && !Q.some(q => q.s === s)); if (r) o.push(['Check what you read', nameOf(r + '.html'), 'You opened this guide. The quiz is not done yet.', qz(r), 'Open the quiz']);
+    if (!o.length) o.push(['All lessons done', 'Take a test', 'Level Expert, Test: one hidden problem, 100 points', ETO.at('index.html', '').replace(/#$/, '') + '#simulators', 'Open the simulators']); return o.slice(0, 3);
+  }
+  function draw() {
+    const S = K.map(sims), Q = quizzes(), N = next(S, Q), sum = (a, f) => a.reduce((x, y) => x + f(y), 0), ls = sum(S, s => s.d.length), ln = sum(S, s => s.L.length), fs = sum(S, s => s.f), fn = sum(S, s => s.fn), ok = Q.filter(q => q.p >= OK).length, T = S.filter(s => s.best), qn = PAGES.filter(p => p.t === 'guide').length - NOQ.length, any = ls || fs || Q.length || T.length;
+    const simRow = s => `<details class="tr-s"><summary><b>${esc(s.n)}</b><span>${s.d.length} of ${s.L.length} lessons</span>${bar(s.d.length / s.L.length)}<small>${s.f} of ${s.fn} faults found${s.best ? `, best test ${s.best} of 100` : ''}</small></summary><ol>${s.L.map(([l, t]) => `<li${s.d.includes(l) ? ' class="ok"' : ''}><a href="${at(s.k + 'sim.html', 'sim~' + l)}">${esc(t)}${s.d.includes(l) ? '<em>done</em>' : ''}</a></li>`).join('')}</ol><p><a class="btn" href="${at(s.k + 'sim.html')}">Find a fault</a></p></details>`;
+    const qRow = q => `<li><a href="${qz(q.s)}"><b>${esc(q.n)}</b><span>${q.a} of ${q.b} right</span>${bar(q.p)}</a></li>`, low = Q.filter(q => q.p < OK), good = Q.filter(q => q.p >= OK);
+    return `<section class="tr-n" aria-label="What to do next">${N.map(([k, t, d, h, b], i) => `<a class="${i ? 'tr-o' : 'tr-1'}" href="${h}"><small>${k}</small><b>${esc(t)}</b><span>${esc(d)}</span>${i ? '' : `<u>${b}</u>`}</a>`).join('')}</section>
+      <ul class="tr-t"><li><b>${ls}<i> of ${ln}</i></b><span>lessons done</span>${bar(ls / ln)}</li><li><b>${fs}<i> of ${fn}</i></b><span>faults found</span>${bar(fs / fn)}</li><li><b>${ok}<i> of ${qn}</i></b><span>quizzes passed, 70 % or more</span>${bar(ok / qn)}</li></ul>
+      <h3>Simulators</h3><div class="tr-l">${S.map(simRow).join('')}</div>
+      <h3>Quizzes</h3>${Q.length ? `${low.length ? `<h4>Do these again</h4><ul class="tr-q">${low.map(qRow).join('')}</ul>` : ''}${good.length ? `<h4>Passed</h4><ul class="tr-q">${good.map(qRow).join('')}</ul>` : ''}` : '<p>No quiz finished yet. Every guide has one, at the end of its sections.</p>'}
+      <h3>Another device</h3><p>Your progress stays in this browser. To take it to another phone or computer, copy it here and paste it there.</p>
+      <div class="tr-b"><button type="button" class="btn" data-tr="copy"${any ? '' : ' disabled'}>Copy my progress</button><button type="button" class="btn" data-tr="paste">Paste progress</button>${any ? '<button type="button" class="btn" data-tr="clear">Clear my training</button>' : ''}</div><div id="trB"></div>
+      <p class="muted">Nobody else can see this page. Clearing the browser data also clears the progress. How many pages you opened: <a href="${at('stats.html', 'mine')}">Handbook in Numbers</a>.</p>`;
+  }
+  // ---- copy and paste: only known names and numbers are taken, the better result stays ----
+  const KEYS = K.flatMap(k => ['eto:done:' + k, 'eto:found:' + k]), BEST = K.map(k => 'eto:' + k + 'best');
+  const pack = () => { const o = {}; KEYS.forEach(k => { const v = get(k, []); if (v.length) o[k.slice(4)] = v; }); BEST.forEach(k => { const v = +get(k, 0); if (v) o[k.slice(4)] = v; }); o.quiz = get('eto:quiz', {}); return 'ETO1' + btoa(JSON.stringify(o)); };
+  function unpack(t) {
+    let o; try { t = t.replace(/\s/g, ''); if (t.slice(0, 4) !== 'ETO1') return false; o = JSON.parse(atob(t.slice(4))); } catch (e) { return false; } if (!o || typeof o !== 'object') return false;
+    KEYS.forEach(k => { const v = o[k.slice(4)]; if (Array.isArray(v)) put(k, [...new Set(get(k, []).concat(v.filter(x => typeof x === 'string' && /^[a-z0-9]{1,16}$/i.test(x)).slice(0, 80)))]); });
+    BEST.forEach(k => { const v = +o[k.slice(4)]; if (v > 0 && v <= 100 && v > (+get(k, 0) || 0)) put(k, Math.round(v)); });
+    if (o.quiz && typeof o.quiz === 'object') { const q = get('eto:quiz', {}); Object.entries(o.quiz).forEach(([s, v]) => { if (PG[s] && Array.isArray(v) && v[1] > 0 && v[1] < 100 && v[0] >= 0 && v[0] <= v[1] && (!q[s] || v[0] / v[1] > q[s][0] / q[s][1])) q[s] = [Math.round(v[0]), Math.round(v[1])]; }); put('eto:quiz', q); } return true;
+  }
+  ETO.page({ title: 'My Training', icon: '🎓', accent: '#0f766e', one: true, subtitle: 'What you have done, and what to do next.', refs: [],
+    calcs: [{ id: 'all', icon: '🎓', title: 'My training', noActions: true, inputs: [], run: () => ({ head: '<span></span>', html: `<div id="trA">${draw()}</div>` }) }] });
+  if (typeof document === 'undefined' || !document.addEventListener || window.ETO_TR_BOUND) return; window.ETO_TR_BOUND = true; const $ = i => document.getElementById(i);
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-tr]'); if (!b || !$('trB')) return; const box = $('trB'), d = b.dataset.tr;
+    if (d === 'copy') { const t = pack(), show = m => { box.innerHTML = `<label for="trT">${m}</label><textarea id="trT" rows="3" readonly></textarea>`; $('trT').value = t; $('trT').select(); }; show('Copy this text and send it to yourself:'); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => { if ($('trT')) box.querySelector('label').textContent = 'Copied. Send this text to yourself, open this page on the other device and paste it there.'; }, () => { /* the text is selected, copy by hand */ }); }
+    else if (d === 'paste') { box.innerHTML = '<label for="trT">Paste the copied text here:</label><textarea id="trT" rows="3"></textarea><button type="button" class="btn" data-tr="take">Add it to this device</button><p id="trM" role="status"></p>'; $('trT').focus(); }
+    else if (d === 'take') { if (unpack($('trT').value)) { $('trA').innerHTML = draw(); $('trB').innerHTML = '<p role="status">Added. The better results were kept.</p>'; } else $('trM').textContent = 'This is not a copied progress text. It starts with ETO1. Copy it again, complete.'; }
+    else if (d === 'clear') { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Tap again to clear lessons, faults, tests and quizzes'; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'Clear my training'; } }, 5000); return; } KEYS.concat(BEST, 'eto:quiz').forEach(k => { try { localStorage.removeItem(k); } catch (x) { /* ignore */ } }); $('trA').innerHTML = draw(); } });
+})();
