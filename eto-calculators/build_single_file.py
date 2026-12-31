@@ -40,6 +40,7 @@ if _st != rd('assets/pages/stats.js'): (root / 'assets/pages/stats.js').write_te
 _rd = rd('README.md')
 _rd2, _k = re.subn(r'(?m)^\*\*\d+ pages · .*?-term glossary\*\*', '**{pages} pages · {calcPages} calculator pages ({calcs} calculators) + {guides} guides + {models} 3D models + {sims} simulators · {figs} interactive drawings · {quizzes} quizzes / {questions} questions · {standards} standards cited · {terms}-term glossary**'.format(**_n), _rd); assert _k == 1
 if _rd2 != _rd: (root / 'README.md').write_text(_rd2, encoding='utf-8')
+subprocess.run(['node', str(root / 'tools/progress.js')], check=True)  # the summary for the next work session: numbers, version, topics
 print('home counters', _n)
 css = rd('assets/style.css')
 _part = r'/\*sim\.css.*?/\*end sim\.css\*/'; _slim = lambda c: re.sub(r'\n\s+', '\n', re.sub(r'\s*/\*.*?\*/', '', c, flags=re.S))

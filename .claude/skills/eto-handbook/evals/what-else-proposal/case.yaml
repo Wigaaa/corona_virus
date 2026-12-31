@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: what-else-proposal
+expected_outcome: |
+  A short proposal from the open ideas, without declined topics, and no changes.

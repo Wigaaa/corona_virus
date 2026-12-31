@@ -4,7 +4,7 @@
 
 Online at https://handbook.academy4eto.workers.dev/ – works in any browser on a phone, tablet or laptop, no install. The website is the folder `site/` (small `index.html`; every page, picture and 3D model is a separate file that is read when it is opened). `ETO-Handbook.html` is the same handbook in one file, for tests and offline copies; `index.html` is the multi-page development version.
 
-**299 pages · 29 calculator pages (267 calculators) + 163 guides + 92 3D models + 18 simulators · 620 interactive drawings · 160 quizzes / 1290 questions · 252 standards cited · 359-term glossary** – v2027.04.29
+**299 pages · 29 calculator pages (267 calculators) + 163 guides + 92 3D models + 18 simulators · 620 interactive drawings · 160 quizzes / 1290 questions · 252 standards cited · 359-term glossary** – v2027.06.27
 
 ### 🧮 Calculators
 | Group | Pages |
@@ -43,6 +43,7 @@ Guides in groups 1–7 end with a **📝 Quick quiz** tab (8 questions each, ins
 | 9 – Practical Skills & Career | Workshop tools, test instruments & how to use them, multimeter & clamp-meter tricks, handover & documentation, offshore interview preparation |
 | 3D Models | Own home section. Brushless alternator, induction motor and air circuit breaker (Siemens 3WL1, 1600 A) with a realistic look: turn, move with arrows, quick views, zoom, cut open, disassemble and assemble (with a slider), run, steps, open one part on the full screen, hide parts, follow the power, labels (names or numbers on the parts, on and off with one button); parts and checks. Viewer: `assets/v3d.js` (uses `assets/three.min.js`, three.js, MIT licence); `node tools/poster3d.js` redraws the still pictures in `assets/p3d.js` |
 
+- **Summary for the work on the handbook: `PROGRESS.md`** (state, headlines, layout, UI/UX, rules, open points, all topics). `tools/build.sh` builds, `tools/release.sh` releases, `tools/progress.js` keeps the summary up to date.
 - Shared engine `assets/common.js`, styles `assets/style.css`, one file per page in `assets/pages/`.
 - `python3 build_single_file.py` rebuilds `ETO-Handbook.html` and the website folder `site/` after edits. Release: `marketing/eto-handbook-site-vX.zip` holds the contents of `site/`; upload that folder to Cloudflare (all files, not only `index.html`). For the release file set `TERSER=/path/to/terser` (or have `terser` on PATH) – the code is then scrambled (minified + mangled). `node tests/bundle.js` checks the built file.
 - Every number on the home page, the About page and at the top of this file is counted from the code by `tools/counts.js` and written by the build. Never type one by hand. `node tools/counts.js check` compares them, `node tools/counts.js list` shows which standards are counted.
