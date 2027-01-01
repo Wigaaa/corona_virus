@@ -1860,6 +1860,16 @@ Object.assign(window.ETO_QUIZ, {
   ]
 });
 Object.assign(window.ETO_QUIZ, {
+  inclinometer: [
+    ["Which ships must have an electronic inclinometer (or other means)?", ["All ships", "Tankers above 500 GT", "Container ships and bulk carriers of 3,000 GT and more, constructed from 1 January 2026", "Only passenger ships"], 2, "SOLAS V/19.2.12. Existing ships and general cargo ships with containers on deck are not included."],
+    ["What is the roll period?", ["From port maximum to starboard maximum", "From port maximum to the next port maximum", "The time the ship needs to stop rolling", "Ten rolls"], 1, "One full roll. Port to starboard is only half of it."],
+    ["The ship rolls 8° to port and 6° to starboard. What can this mean?", ["A list of 1° to port, or a zero error of 1°", "The sensor is broken", "The roll period is wrong", "Nothing, this is always so"], 0, "The middle of the motion is (8 − 6) / 2 = 1° to port. Compare with the draught marks in calm water."],
+    ["How often must the heel angle go to the VDR, at least?", ["Once a minute", "Once a second", "Only after an alarm", "5 times a second"], 3, "MSC.363(92): update rate of at least 5 Hz."],
+    ["The display says: working normally on main power only. What do you do?", ["Nothing, it works", "Find out why the backup supply is missing", "Change the sensor", "Reset the peak values"], 1, "The system still works, but the next loss of main supply will stop it."],
+    ["Calm water, and the display shows 1° starboard. The draught marks give a list of 1° starboard. What do you do?", ["Set the zero so that it shows 0°", "Turn the sensor", "Nothing, the display is right", "Change the display"], 2, "The instrument must show the truth, not zero."],
+    ["After work the display shows port when the ship heels to starboard. Most likely?", ["Sensor mounted the wrong way round", "Battery empty", "Wrong baud rate", "Main supply lost"], 0, "The arrows on the sensor must point to bow, port and starboard. An aft-facing display needs the reverse mode."],
+    ["Best place for the sensor?", ["On the open deck", "On the radar mast", "Beside the radio transmitter", "Inside, near the centre of the ship, on a stiff structure"], 3, "Near the roll axis, without vibration and away from transmitters."]
+  ],
   ipcodes: [
     ["What does the second digit of an IP code describe?", ["Water", "Dust and fingers", "Temperature", "Explosion protection"], 0, "First digit: solid things, fingers and dust. Second digit: water."],
     ["A lamp for the open deck is marked IP67 only. What is the problem?", ["It is not dust-tight", "It is not finger-safe", "It was never tested with a water jet", "There is no problem"], 2, "7 is a test under water. A box marked only IPX7 is called unsuitable for water jets. Take IP66, or a lamp marked IP66/IP67."],

@@ -13,17 +13,17 @@ Contents: 1 Now · 2 Headlines · 3 Project layout · 4 UI/UX · 5 Rules and dec
 <!-- auto:now -->
 | | |
 |---|---|
-| Version | **2027.06.29** |
-| Pages | 300 |
-| Guides | 164 in 19 topics |
+| Version | **2027.06.30** |
+| Pages | 301 |
+| Guides | 165 in 19 topics |
 | Calculators | 267 on 29 pages, 7 topics |
 | 3D models | 92 in 10 groups |
 | Simulators | 18 (3 of them are websites of their own) |
 | Games | 1 |
-| Interactive drawings | 625 |
-| Quizzes / questions | 161 / 1300 |
-| Glossary terms | 361 |
-| Standards cited | 253 |
+| Interactive drawings | 628 |
+| Quizzes / questions | 162 / 1308 |
+| Glossary terms | 363 |
+| Standards cited | 255 |
 <!-- /auto:now -->
 
 - Website: https://handbook.academy4eto.workers.dev/ (Cloudflare). The owner uploads the content of the release zip, with the file `_headers`.
@@ -118,7 +118,7 @@ Saved only in the reader's browser: theme, favourites, last pages, quiz results,
 - LinkedIn shows no preview for the website link. Offered: a small share page on GitHub, or an own domain.
 
 **In work, asked for by the owner** (one release each, place on the site decided by the owner)
-- Electronic Inclinometer (Navigation Equipment), Anti-Heeling System (Engine Room Systems), Shaft Power, Torque & Fuel Flow Meters (Diesel Engines, after Engine Sensors), Newbuilding & Commissioning (Operations, after Dry Dock), ROV & Diving Support Electrics (Jack-up & Offshore).
+- Anti-Heeling System (Engine Room Systems), Shaft Power, Torque & Fuel Flow Meters (Diesel Engines, after Engine Sensors), Newbuilding & Commissioning (Operations, after Dry Dock), ROV & Diving Support Electrics (Jack-up & Offshore).
 
 **Ideas, not started** (build only when asked)
 - Guides: exhaust gas scrubber (today one section in Emission Control), heat tracing and cold weather, methanol and ammonia (electrical side), offshore gangways. Proposed and not chosen yet: electrical noise and radio interference, welding sets and portable tools, gangway and pilot ladder winches, hatch covers and cargo hold electrics, tanker inspection SIRE 2.0, carbon capture and air lubrication.
@@ -137,6 +137,7 @@ Saved only in the reader's browser: theme, favourites, last pages, quiz results,
 Newest first. Older releases: `git log --oneline -- eto-calculators`.
 
 <!-- log -->
+- **2027.06.30** 2027-01-01 – Guide: Electronic Inclinometer (Navigation Equipment, after VDR): which ships need it from 2026, display, connections, zero setting, faults, survey
 - **2027.06.29** 2027-01-01 – Diesel Generators: new section Load bank test step by step
 - **2027.06.28** 2027-01-01 – Guide: IP Protection Codes (meaning, water tests, minimum IP by location, how a box loses its rating)
 - **2027.06.27** 2026-12-30 – Guide: Connecting a Laptop to an Engine Controller
@@ -168,14 +169,14 @@ Newest first. Older releases: `git log --oneline -- eto-calculators`.
 <!-- auto:topics -->
 The word in `code` is the page: `acbasics` = `acbasics.html` + `assets/pages/acbasics.js`.
 
-### Guides (164)
+### Guides (165)
 - **Electrical Fundamentals** (11): DC Circuits `dcbasics` · AC Fundamentals `acbasics` · Three-Phase Systems `threephase` · Power & Power Factor `pfbasics` · Magnetism & Machines `magbasics` · Electronics Basics `elecbasics` · Earthing & System Types `earthbasics` · Protection Basics `protbasics` · IP Protection Codes `ipcodes` · Glossary & Abbreviations `glossary` · Electrical Drawings & Symbols `drawings`
 - **Power & Electrical** (15): Power Management System `pmsguide` · Diesel Generators `dieselgen` · Shaft Generators `shaftgen` · Main & Emergency Switchboards `switchboards` · Transformers `trafoguide` · Harmonics & Power Quality `harmguide` · Electric Motors `motorguide` · Single-Phase Motors `singlephase` · Slip Rings & Brushes `slipringguide` · High-Voltage Systems `hvsystems` · Protection Relays & Coordination `protrelays` · Motor Starters `starters` · Battery & UPS Systems `upsguide` · Lighting Systems `lightingguide` · Marine Cables & Cable Installation `cableguide`
 - **Automation & Control** (9): IAS, PLC & Alarms `iasplc` · Unmanned Machinery Space – UMS `ums` · PID & Closed-Loop Control `pidcontrol` · Control Valves & Positioners `ctrlvalves` · Control Components & Relays `ctrlcomp` · Position & Proximity Sensors `proxsensors` · Level & Flow Measurement `levelflow` · Tank Gauging & Remote Sounding `tankgauge` · Industrial Communications `indcomms`
 - **Diesel Engines** (11): Diesel Engine Basics `dieselbasics` · Main Engine Remote Control `meremote` · Engine Safety & Alarm System `mesafety` · Engine Sensors & Instrumentation `mesensors` · Oil Mist Detection & Crankcase Safety `meomd` · Electronically Controlled Engines `meelec` · Connecting a Laptop to an Engine Controller `enginelaptop` · Engine Starting & Auxiliaries `mestart` · Dual-Fuel & Gas Engines `medf` · Emission Control – Electrical Side `meemis` · Engine Troubleshooting `metrouble`
 - **Propulsion & Steering** (8): Diesel-Electric Propulsion `dieselelectric` · Controllable Pitch Propeller – CPP `cpp` · Steering Gear `steering` · Thruster Systems – Overview `thrusterguide` · Tunnel Thrusters `thrustertunnel` · Azimuth & Retractable Thrusters `thrusterazimuth` · Pods & Rim-Driven Thrusters `thrusterpod` · Voith-Schneider Propellers `thrustervsp`
 - **Dynamic Positioning** (7): Dynamic Positioning – DP `dpsystem` · DP Control System, Networks & UPS `dpcontrol` · DP Sensors & Position Reference Systems `dpsensors` · DP Reference Equipment `dprefs` · DP Power, Thrusters & Redundancy `dppower` · DP FMEA, Trials & ASOG `dpfmea` · DP Emergencies & Drills `dpdrills`
-- **Navigation Equipment** (21): Gyrocompass & Heading Systems `gyro` · Magnetic Compass & THD `magcompass` · GNSS Receivers `gnss` · Speed Log `speedlog` · Anemometer & Wind Sensors `anemometer` · Echo Sounder `echosounder` · Radar & ARPA `radar` · ECDIS `ecdis` · AIS `ais` · Autopilot – Heading & Track Control `autopilot` · BNWAS – Bridge Watch Alarm `bnwas` · Bridge Alert Management `bam` · VDR / S-VDR `vdr` · Ship’s Master Clock System `masterclock` · Navigation Lights `navlights` · Bridge Windows, Wipers & Clear-View Screens `bridgewin` · Ship’s Whistle & Sound Signals `whistle` · Lightning Protection & Antenna Earthing `lightning` · NAVTEX `navtex` · VHF & MF/HF Radio `vhfmfhf` · EPIRB, SART & Portable VHF `epirbsart`
+- **Navigation Equipment** (22): Gyrocompass & Heading Systems `gyro` · Magnetic Compass & THD `magcompass` · GNSS Receivers `gnss` · Speed Log `speedlog` · Anemometer & Wind Sensors `anemometer` · Echo Sounder `echosounder` · Radar & ARPA `radar` · ECDIS `ecdis` · AIS `ais` · Autopilot – Heading & Track Control `autopilot` · BNWAS – Bridge Watch Alarm `bnwas` · Bridge Alert Management `bam` · VDR / S-VDR `vdr` · Electronic Inclinometer `inclinometer` · Ship’s Master Clock System `masterclock` · Navigation Lights `navlights` · Bridge Windows, Wipers & Clear-View Screens `bridgewin` · Ship’s Whistle & Sound Signals `whistle` · Lightning Protection & Antenna Earthing `lightning` · NAVTEX `navtex` · VHF & MF/HF Radio `vhfmfhf` · EPIRB, SART & Portable VHF `epirbsart`
 - **ICT & Communications** (4): Cyber & OT Security `cyber` · GMDSS & Radio Equipment `gmdss` · Ship Security Alert System – SSAS `ssas` · Onboard Networks & Satcom `shipnet`
 - **Jack-up & Offshore Systems** (6): Jacking Systems `jackingguide` · Raw Water Pumps – Jack-ups `rawwater` · Jetting System – Jack-ups `jetting` · Drilling Rig Electrical Systems `drilling` · Helideck Lighting & Monitoring `helideck` · Obstruction & Offshore Marking Lights `offmark`
 - **Engine Room Systems** (13): Pumps `pumps` · Remote Control Valve Systems `valves` · Air Compressors & Air System `aircomp` · Engine Room Ventilation & Fans `ervent` · Fuel Oil System & Purifiers `fuelpurifier` · Boiler & Burner Management `boiler` · Fresh Water Maker `watermaker` · Sewage Treatment Plant `sewage` · Oily Water Separator & 15 ppm Alarm `owsguide` · Ballast Water Management System `bwms` · Chiller & Refrigeration Plant `chiller` · Provision Refrigeration `provref` · Cathodic Protection & Antifouling `cathodic`
