@@ -149,7 +149,7 @@
         ['Sanction for test', 'Allows testing that requires removal of earths or energising, issued instead of a permit for that period'],
         ['Limitation of access', 'For work near (not on) HV equipment, e.g. cleaning around a switchboard'],
         ['Lock / key safe register and caution / danger notices', 'Controls locks and keys at isolation points and earths']]) +
-      `<p>The general permit and LOTO system is described on ${A('safety.html', 'Electrical Safety &amp; Isolation')}.</p>` + NOTE
+      `<p>The general permit and LOTO system is described on ${A('safety.html', 'Electrical Safety &amp; Isolation')}. High voltage in an umbilical: ${A('rovdive.html', 'ROV &amp; Diving Support Electrics')}.</p>` + NOTE
     ],
     ['isolation', '🔒', 'Safe isolation & earthing (step by step)', () =>
       `<p>The sequence below follows the widely used “five safety rules” (EN 50110-1: disconnect completely; secure against re-connection; verify absence of voltage; earth and short-circuit; protect against adjacent live parts) as applied on board under an HV switching programme and permit. Your company HV rules govern.</p>` +

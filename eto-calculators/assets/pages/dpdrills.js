@@ -191,7 +191,7 @@
         ['All gyros', 'Heading control and most references suffer', 'Common supply or interface; bridge on levers'],
         ['Motion sensor', 'Wrong correction of acoustic, laser or antenna positions', 'Which references used it?'],
         ['Wind sensor', 'Sudden wrong thrust if a false gust is accepted', 'Bridge deselects it; check shadow, ice, water, helicopter downwash']]) +
-      `<p>All sensors and references: ${A('dpsensors.html', 'DP Sensors &amp; Position Reference Systems')}.</p>` + NOTE
+      `<p>All sensors and references: ${A('dpsensors.html', 'DP Sensors &amp; Position Reference Systems')}. Divers or ROV in the water: ${A('rovdive.html', 'ROV &amp; Diving Support Electrics')}.</p>` + NOTE
     ],
     ['fire', '🔥', 'Fire & the DP 3 back-up station', () =>
       `<p>Class DP 3 is built to hold position after the loss of any one compartment by fire or flooding. That only works if people know how to use what is left.</p>` +

@@ -327,7 +327,7 @@
         'Still there? Isolate the supply of the slip ring and lock it.',
         'Test each ring to earth, then ring to ring.',
         'Clean the lowest one and test again. If the value jumps up, it was dust.']) +
-      `<p>More: ${A('earthfault.html', 'Earth Fault Hunting')}.</p>` + NOTE
+      `<p>More: ${A('earthfault.html', 'Earth Fault Hunting')}. Umbilical winches: ${A('rovdive.html', 'ROV &amp; Diving Support Electrics')}.</p>` + NOTE
     ],
     ['safe', '🦺', 'Safety', () =>
       L([

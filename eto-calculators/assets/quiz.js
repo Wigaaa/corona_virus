@@ -1860,6 +1860,16 @@ Object.assign(window.ETO_QUIZ, {
   ]
 });
 Object.assign(window.ETO_QUIZ, {
+  rovdive: [
+    ["Why does the power go down to a deep ROV with about 3000 V?", ["High voltage is safer to touch", "The sea needs it", "Small current, so a thin cable loses little voltage", "The slip ring works only with high voltage"], 2, "In the example 40 kW needs 7.7 A at 3000 V, but 52 A at 440 V: the cable would lose everything."],
+    ["First earth fault in the umbilical. What happens in an unearthed circuit?", ["The insulation monitor warns, the supply does not trip", "The ship blacks out", "Nothing can ever happen", "The ROV gets more power"], 0, "No connection to earth, so no large fault current. Bring the ROV up in a controlled way."],
+    ["A conductor in the umbilical is disconnected at both ends. Is it safe?", ["Yes, always", "No, a live neighbour can induce a dangerous voltage", "Yes, if it is thin", "Only if it is red"], 1, "Real case: 360 V AC on an isolated conductor, IMCA SF 07/09."],
+    ["How do you earth the conductors before you work?", ["With crocodile clips", "With one finger", "Earthing is not needed after switching off", "With clamps that cannot fall off, at both ends"], 3, "In the real case two crocodile clips had fallen off."],
+    ["Insulation is good on deck and falls only when the ROV goes deep. Probable place?", ["Connector or termination under water pressure", "The generator", "The breaker on deck", "The control van heater"], 0, "Pressure pushes water into a weak seal."],
+    ["The launch winch starts to creep with the brake applied. What is wrong to do without knowing this winch?", ["Call the supervisor", "Keep people away", "Give the command up at once", "Follow the emergency procedure"], 2, "In IMCA SF 08/01 the command released the brake and the winch ran away."],
+    ["ABS 2018: highest voltage for lights and portable tools inside a diving bell or chamber?", ["440 V", "48 V", "230 V", "110 V"], 1, "Fixed power and heating may have up to 250 V."],
+    ["Divers are in the water. You want to do the weekly blackout test. What now?", ["Do it fast", "Do it with one generator", "Tell nobody", "Wait until the dive is finished and the diving supervisor agrees"], 3, "No tests and no switching on supplies during a dive."]
+  ],
   newbuild: [
     ["Why is the factory test not enough?", ["The factory has no electricity", "It does not prove that the cables between the units on board are right", "The class does not allow factory tests", "It is only about the paint"], 1, "The installation and every connection must be tested again on board (IEEE 45.6)."],
     ["New cable, both ends disconnected. Which order?", ["Connect, switch on, measure", "High voltage test only", "Insulation only, if there is time", "Look and check the number, continuity, insulation, discharge"], 3, "First the right cable, then its condition, then make it safe to touch."],
