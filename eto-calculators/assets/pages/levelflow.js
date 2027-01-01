@@ -147,6 +147,7 @@
       FIG3() +
       L([
         'Straight pipe: the common rule for magnetic meters is 5 pipe diameters upstream and 2 downstream; some makers ask for more – their manual governs.',
+        'Fuel consumption with one meter or supply minus return, and its zero check: ' + A('shaftpower.html', 'Shaft Power, Torque &amp; Fuel Flow Meters') + '.',
         'The pipe must run full and the liquid be conductive enough; follow the maker’s instructions for electrodes, lining and earthing.']) + NOTE
     ],
     ['faults', '🔍', 'Installation & fault-finding', () =>

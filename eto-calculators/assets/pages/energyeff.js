@@ -87,7 +87,7 @@
         '<b>IMO DCS (SEEMP Part II):</b> ships of 5000 GT and above report fuel consumption, distance and hours each year. The method – flow meters, bunker delivery notes or tank soundings – is set in SEEMP Part II.',
         '<b>EU MRV:</b> similar monitoring for EU voyages, and the basis for EU ETS.',
         '<b>Flow meters:</b> keep calibration records, check the meter alarms and bypass valves, and note any meter fault in the log – a gap in data has to be filled by the backup method.',
-        '<b>Shaft power meter:</b> needed for ShaPoLi and useful for hull and propeller performance monitoring; zero it as the maker says.',
+        '<b>Shaft power meter:</b> needed for ShaPoLi and useful for hull and propeller performance monitoring; zero it as the maker says. See ' + A('shaftpower.html', 'Shaft Power, Torque &amp; Fuel Flow Meters') + '.',
         '<b>Energy monitoring:</b> per-consumer kW logging from the PMS or power analysers shows where savings are possible.']) +
       TB(['Fuel', 'Cf (t CO2 / t fuel)'], [['Diesel / gas oil', '3.206'], ['Light fuel oil', '3.151'], ['Heavy fuel oil', '3.114'], ['LNG', '2.750']]) +
       '<p>Default carbon factors from EU Regulation 2015/757 (MRV), Annex I; the IMO uses 3.114 for HFO in the same way.</p>' + NOTE

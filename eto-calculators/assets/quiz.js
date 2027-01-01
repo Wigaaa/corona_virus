@@ -1860,6 +1860,16 @@ Object.assign(window.ETO_QUIZ, {
   ]
 });
 Object.assign(window.ETO_QUIZ, {
+  shaftpower: [
+    ["Torque 770 kNm at 58.4 rpm. Shaft power?", ["about 450 kW", "about 47,000 kW", "about 1,500 kW", "about 4,700 kW"], 3, "P = 2π × n × T / 60."],
+    ["How does the strain gauge collar on the turning shaft get its power?", ["Without contact, by induction from the fixed ring", "From carbon brushes only", "From a solar cell", "Through the propeller"], 0, "The fixed ring feeds the collar and receives its data."],
+    ["Turning gear ahead +12 kNm, astern −8 kNm. Where is the true zero?", ["0", "+12", "+2", "−8"], 2, "The middle: (12 − 8) / 2 = +2 kNm. The rest is bearing friction."],
+    ["Why is it not enough to press “zero” on a shaft that only stands still?", ["The meter needs speed", "Bearing friction can hold some twist in the shaft", "The fuel is cold", "The LEDs are off"], 1, "The value can be anywhere between the ahead and the astern reading."],
+    ["Supply 3000 kg/h, return 2200 kg/h. Consumption?", ["5200 kg/h", "3000 kg/h", "2200 kg/h", "800 kg/h"], 3, "Consumption = supply − return."],
+    ["Why are two fuel meters less accurate at low load?", ["The error stays, but the difference gets small", "The fuel gets lighter", "The pump stops", "Coriolis meters need high speed of the ship"], 0, "Both meters still see the full flow of the pump."],
+    ["Fuel meter shows much less than normal, the engine load is the same. First check?", ["Change the meter", "Set a new zero", "The bypass valve of the meter", "The shaft diameter"], 2, "An open or leaking bypass leads the fuel around the meter."],
+    ["Who may override a shaft power limit (SHaPoLi)?", ["Anybody in the engine room", "The master or the officer of the watch, for safety", "The maker by e-mail", "Nobody"], 1, "IMO MEPC.335(76). The use must be recorded and reported."]
+  ],
   antiheel: [
     ["What does the anti-heeling system do?", ["It stops the rolling at sea", "It pumps water from one side tank to the other to keep the ship upright", "It fills all ballast tanks", "It turns the ship"], 1, "It corrects a steady list, mostly during loading. Rolling is work for stabilisers."],
     ["What must happen first?", ["Pump starts, then valve opens", "Both at the same moment", "It does not matter", "Valve opens, then pump starts"], 3, "So the pump never works against a shut valve."],

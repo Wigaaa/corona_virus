@@ -136,7 +136,8 @@
         'Engines normally have more than one pickup – the governor, the safety system (overspeed) and the tachometer may each use their own.',
         'Electronically controlled engines need the crank position, not only the speed, to time injection and exhaust valves. MAN ME engines use a tacho system with two redundant sets of angle encoders / sensors (A and B) – MAN training material.',
         'Direction of rotation comes from two pickups whose pulses are shifted (which one comes first) – used for the wrong-way alarm.',
-        'Turbocharger speed is measured with its own sensor on the turbocharger.']) + GP.replace('this list', 'the last four points of this list') + NOTE
+        'Turbocharger speed is measured with its own sensor on the turbocharger.',
+        'Torque and power at the shaft, and the fuel flow: ' + A('shaftpower.html', 'Shaft Power, Torque &amp; Fuel Flow Meters') + '.']) + GP.replace('this list', 'points 3 to 6 of this list') + NOTE
     ],
     ['checks', '🔧', 'Checks & calibration', () =>
       TB(['Sensor', 'Check in place', 'Typical faults'], [
