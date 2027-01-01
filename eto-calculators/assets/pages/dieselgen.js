@@ -54,6 +54,29 @@
         b1: ['G1 breaker', 'Opened only after G1 has been unloaded.'], b2: ['G2 breaker', 'Closed only when voltage, frequency and phase match.'],
         bus: ['Main bus', 'Frequency and voltage are set by the sets online.'], sc: ['Synchroscope', 'See the synchroscope drawing for how to read it.'] } });
   };
+  const FIG5 = () => { const D = ETO.D;
+    const bar = (v, n) => `<g data-v="${v}">` + [0, 1, 2, 3].map(i => `<rect x="${662 + i * 24}" y="${96 - i * 12}" width="18" height="${30 + i * 12}" rx="2" fill="${i < n ? '#ea580c' : 'none'}" stroke="var(--ink-2)" stroke-width="1.4"/>`).join('') + D.t(706, 146, n * 25 + ' %', 'lb') + '</g>';
+    const fan = `<circle cx="560" cy="232" r="24" fill="var(--card)" stroke="var(--ink-2)" stroke-width="2"/>` + [0, 90, 180, 270].map(a => `<path d="M560 232q9 -7 5 -20q-8 2 -5 20z" fill="var(--mut)" transform="rotate(${a} 560 232)"/>`).join('');
+    const s = D.gen(70, 110, '', 'g', 'g') + D.t(70, 76, 'Set under test', 'lb') + D.w('89,110 170,110', 'g') + D.hbrk(170, 290, 110, 'gb', 'gb', 'g') + D.t(230, 84, 'Test breaker', 'bs') +
+      D.w('290,110 500,110', 'l') + D.hs('cab', `<rect class="hit" x="310" y="96" width="170" height="28"/>`) + D.t(395, 98, 'power cables', 'bs') +
+      D.hs('lb', `<rect class="blk" x="500" y="62" width="140" height="120" rx="6"/>` + [0, 1, 2].map(i => `<path d="M520 ${88 + i * 26}h14l5 -7 10 14 10 -14 10 14 10 -14 10 14 5 -7h14" fill="none" stroke="#ea580c" stroke-width="2.4"/>`).join('')) + D.t(492, 78, 'Load bank', 'lb', 'end') +
+      `<rect x="500" y="182" width="140" height="82" rx="6" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/>` + D.hs('fan', fan) + `<g data-v="air">` + [596, 622].map(x => `<path d="M${x} 288V214" stroke="#0284c7" stroke-width="2.6"/><path d="M${x - 6} 214h12l-6 -11z" fill="#0284c7"/>`).join('') + [530, 570, 610].map(x => `<path d="M${x} 56V32" stroke="#dc2626" stroke-width="2.6"/><path d="M${x - 6} 32h12l-6 -11z" fill="#dc2626"/>`).join('') + D.t(630, 40, 'hot air out', 'bs', 'start') + D.t(634, 286, 'cold air in', 'bs', 'start') + `</g>` +
+      D.box(300, 206, 130, 52, 'Separate supply', 'fan and control', 'aux') + D.w('430,232 536,232', 'f') +
+      D.w('70,129 70,290 570,290 570,264', '') + D.hs('pe', `<rect class="hit" x="70" y="280" width="500" height="20"/>`) + D.t(200, 282, 'earth conductor, frame to frame', 'bs') +
+      bar('p0', 0) + bar('p25', 1) + bar('p50', 2) + bar('p75', 3) + bar('p100', 4);
+    return ETO.fig({ id: 'loadbank', title: 'Generator on a load bank', w: 780, h: 310, minw: 620, svg: s,
+      steps: [
+        { t: 'Connect, everything dead', d: 'Engine stopped and blocked, breaker open and locked. Earth conductor first, then the power cables. Air inlet and hot air outlet free. All doors of the load bank closed.', live: [], open: ['gb'], show: ['p0'] },
+        { t: 'Fan first', d: 'Switch on the separate supply and start the fan. Check that it turns the right way: cold air goes in at the fan side. No fan, no load.', live: ['f'], open: ['gb'], show: ['p0', 'air'] },
+        { t: 'Start and warm up', d: 'Run the set without load until the cooling water temperature is steady. Check voltage and frequency, close the breaker with the load bank at zero.', live: ['f', 'g', 'l'], show: ['p0', 'air'] },
+        { t: '25 %', d: 'First step. Wait for steady values, then write them down.', live: ['f', 'g', 'l'], show: ['p25', 'air'] },
+        { t: '50 %', d: 'Look at frequency and voltage at the moment of the step: how deep is the dip, how quickly is it steady again?', live: ['f', 'g', 'l'], show: ['p50', 'air'] },
+        { t: '75 %', d: 'Same readings. Walk around the set: leaks, noise, smoke, hot smell.', live: ['f', 'g', 'l'], show: ['p75', 'air'] },
+        { t: '100 %', d: 'Hold until all temperatures stay steady, or as long as your programme says. Read every few minutes. Thermal camera on breaker and cable lugs, from a safe place.', live: ['f', 'g', 'l'], show: ['p100', 'air'] },
+        { t: 'Down and cool', d: 'Take the load off in steps. Let the engine run without load for the time of the maker. The fan of the load bank runs on until the elements are cold.', live: ['f', 'g', 'l'], show: ['p0', 'air'] },
+        { t: 'Isolate and remove', d: 'Open the breaker, stop and block the engine, lock. Prove dead, take the power cables off, the earth conductor last. Put the set back to standby and test one automatic start.', live: [], open: ['gb'], show: ['p0'] }],
+      keys: { g: ['Generator under test', 'Separated from the ship’s network for this test.'], gb: ['Breaker for the test', 'The generator breaker or a spare breaker on a free bus section. Protection stays in service.'], cab: ['Temporary cables', 'Sized for the full current, good lugs, no damage to doors. The same care as a fixed installation.'],
+        lb: ['Load elements', 'Resistors turn the power into heat. Banks with reactors also give kvar.'], fan: ['Fan', 'Carries all the power away as hot air. Load is blocked when the air flow is missing.'], aux: ['Separate supply', 'From another source than the set under test, so the fan goes on when the set trips.'], pe: ['Earth conductor', 'Connects the frame of the generator to the PE terminal of the load bank.'] } }); };
   const FIG = () => { const D = ETO.D; return ETO.fig({ id: 'dg', title: 'Generator set – what controls what', w: 800, h: 300, minw: 600,
   svg: D.box(20, 20, 130, 50, 'Governor', 'speed / kW', 'gov', '', 'alt') + D.arrow(85, 70, 85, 108) + D.t(92, 94, 'fuel', 'bs', 'start') +
     D.box(20, 110, 130, 70, 'Diesel engine', 'prime mover', 'eng') +
@@ -257,12 +280,47 @@
         ['Monthly', 'Emergency generator on-load test; check panel indication lamps and meters; clean filters on alternator air intake'],
         ['3-monthly', 'Insulation resistance (IR) of stator windings when stopped (with AVR / electronics disconnected); speed pickup and actuator linkage check; terminal tightness visual'],
         ['6-monthly', 'AVR check: voltage set-point, stability, droop; rotating diode and varistor test (per maker); governor response check'],
-        ['Yearly', 'Protection relay tests (secondary injection), breaker maintenance and trip tests, load test with load bank or ship load, alignment / vibration check, thermography of connections'],
+        ['Yearly', 'Protection relay tests (secondary injection), breaker maintenance and trip tests, load test with load bank or ship load (steps in the next section), alignment / vibration check, thermography of connections'],
         ['Survey / major overhaul', 'Full protection test, PI test on HV windings, cleaning and varnishing of windings as needed, bearing renewal per hours, alignment after engine overhaul']]) +
       L([
         'Record IR values corrected to a reference temperature and trend them – a falling trend is more important than a single value.',
         'Typical IR minimum for LV machines is around 1 MΩ, but healthy windings show much higher values; follow the maker and class.',
         'Test the safety shutdowns (overspeed, low LO pressure, high JCW temperature) as per the planned maintenance system.']) + NOTE
+    ],
+    ['loadbank', '🔥', 'Load bank test step by step', () => { const X = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+      const GN = X('https://www.generac.com/globalassets/pdfs/industrial/whitepapers/201901235-load-bank-testing-whitepaper.pdf', 'Generac'), AV = X('https://avtronpower.com/wp-content/uploads/2023/04/3000-Series-Manual-Avtron-2023-v3.1.pdf', 'Avtron load bank manual'), M5 = X('https://turkloydu.org/pdf-files/iacs-karar-ve-csr-degisimleri/iacs-es-gereklilikleri/UR_M51_Rev4_TR_EN.pdf', 'IACS UR M51');
+      return '<p>A load bank is a big electric heater on wheels or in a container. It loads one generator up to 100 %, without the ship’s network. You need it when the ship has not enough load: after an overhaul, for the emergency generator, in dry dock, or when a set runs for months at low load.</p>' +
+        H('Which load bank?') + TB(['Type', 'Tests', 'Does not test'], [
+          ['Resistive, power factor 1.0', 'Engine, governor, cooling at full kW', 'Alternator at full current and AVR with reactive load'],
+          ['Resistive and reactive, power factor 0.8', 'Engine and alternator together, AVR, kvar sharing of parallel sets', '–']]) +
+        '<p><b>Calculated example</b>, 500 kW set with power factor 0.8 at 440 V: 100 % kW on a resistive bank gives 656 A, with power factor 0.8 it is 820 A. So the resistive test loads the alternator with only 80 % of its rated current.</p>' +
+        '<p><b>Voltage matters:</b> power of a resistor goes with the square of the voltage. A bank made for 480 V gives only 84 % of its kW on 440 V (calculated). Never connect a bank to a higher voltage than on its rating plate, and check the frequency of its fan too.</p>' +
+        H('The test') + FIG5() +
+        H('Before the day') + L([
+          '<b>Permit and plan:</b> who starts, who stops, which communication, where is the emergency stop. Tell the bridge: this set is not available for the ship now.',
+          '<b>PMS:</b> put the set out of automatic. Otherwise the PMS may start or connect it, or count on its power.',
+          '<b>Cables:</b> sized for the full current at the real power factor. If several cables per phase run in parallel, take the same length and type.',
+          '<b>Neutral:</b> most ship networks have an insulated neutral. Follow the drawing of the generator, do not connect N to earth only because the bank has such a terminal.',
+          '<b>Air:</b> the manual we read asks for 1 m free on the inlet side and 5 m on the outlet side. All kW come out as hot air: no paint, rags, cables or people in front. Not in a hazardous area.',
+          '<b>Protection stays on.</b> A test without trips is not a test.']) +
+        H('Write down at each step') + TB(['Electrical', 'Engine', 'Around it'], [
+          ['kW, kvar, power factor', 'Exhaust temperature of each cylinder', 'Engine room temperature'],
+          ['Voltage and current of all three phases', 'Cooling water and lubricating oil temperature', 'Vibration, noise, smoke colour'],
+          ['Frequency: dip, and time until steady', 'Oil pressure, fuel rack or fuel index', 'Leaks'],
+          ['Excitation current or voltage', 'Charge air pressure and temperature', 'Breaker, lugs and cables with a thermal camera'],
+          ['Winding and bearing temperature', 'Turbocharger speed, if shown', 'Time of each reading']]) +
+        H('What class asks for on a new ship') + `<p>For engines that drive main generators, ${M5} lists for the trials on board: 100 % rated electrical power for at least <b>60 minutes</b>, 110 % for at least <b>10 minutes</b>, and a demonstration of the load steps. In service, your class and the maker’s planned maintenance decide. Do not run 110 % without the maker’s word.</p>` +
+        H('Running too long at low load') + `<p>A diesel that runs cold does not burn all its fuel. Soot and unburnt fuel collect in the exhaust (“wet stacking”): black wet drops at the joints, smoke, less power. A run at high load burns it off. ${GN} recommends at least 2 hours with a load bank once a year for diesel sets that run little. Your engine maker’s low-load limits come first. Raise the load slowly: old soot can catch fire in the exhaust.</p>` +
+        H('What the result tells you') + TB(['You see', 'Look at'], [
+          ['Frequency falls more and more near full load', 'Fuel supply and filters, rack stop, governor, charge air'],
+          ['Voltage falls, frequency is good', 'AVR, exciter, rotating diodes'],
+          ['Voltage swings after each step', 'AVR stability setting'],
+          ['Frequency swings after each step', 'Governor setting, play in the linkage'],
+          ['Currents of the three phases differ', 'Load bank element or fuse out, loose connection. Measure the bank before you blame the alternator'],
+          ['Load bank trips itself', 'Fan, air flow, hot air coming back to the inlet, closed doors'],
+          ['Cooling water temperature never gets steady', 'Cooler dirty, thermostat valve, sea water flow']]) +
+        H('No load bank on board?') + '<p>Use the ship’s own load: put one set alone on the bus and add thrusters, ballast pumps or cargo fans step by step, in a safe place and with a second set ready. This tests the set with real motors, but the load is less steady, and a trip means a blackout.</p>' +
+        `<p>Sources: ${GN} (steps, types, wet stacking), ${AV} (air, earth, fan supply, checks), ${M5} (class trials). The fault table, the list “Before the day” and the soot warning are common practice. More: ${A('pmsguide.html', 'Power Management System')}, ${A('emergency.html', 'Emergency First Actions')}.</p>` + NOTE; }
     ],
     ['trouble', '🧰', 'Troubleshooting', () =>
       TB(['Symptom', 'Likely causes', 'Checks / actions'], [

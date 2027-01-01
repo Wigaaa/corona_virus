@@ -13,16 +13,16 @@ Contents: 1 Now · 2 Headlines · 3 Project layout · 4 UI/UX · 5 Rules and dec
 <!-- auto:now -->
 | | |
 |---|---|
-| Version | **2027.06.28** |
+| Version | **2027.06.29** |
 | Pages | 300 |
 | Guides | 164 in 19 topics |
 | Calculators | 267 on 29 pages, 7 topics |
 | 3D models | 92 in 10 groups |
 | Simulators | 18 (3 of them are websites of their own) |
 | Games | 1 |
-| Interactive drawings | 624 |
-| Quizzes / questions | 161 / 1298 |
-| Glossary terms | 360 |
+| Interactive drawings | 625 |
+| Quizzes / questions | 161 / 1300 |
+| Glossary terms | 361 |
 | Standards cited | 253 |
 <!-- /auto:now -->
 
@@ -118,7 +118,7 @@ Saved only in the reader's browser: theme, favourites, last pages, quiz results,
 - LinkedIn shows no preview for the website link. Offered: a small share page on GitHub, or an own domain.
 
 **In work, asked for by the owner** (one release each, place on the site decided by the owner)
-- Load bank test (section in Diesel Generators), Electronic Inclinometer (Navigation Equipment), Anti-Heeling System (Engine Room Systems), Shaft Power, Torque & Fuel Flow Meters (Diesel Engines, after Engine Sensors), Newbuilding & Commissioning (Operations, after Dry Dock), ROV & Diving Support Electrics (Jack-up & Offshore).
+- Electronic Inclinometer (Navigation Equipment), Anti-Heeling System (Engine Room Systems), Shaft Power, Torque & Fuel Flow Meters (Diesel Engines, after Engine Sensors), Newbuilding & Commissioning (Operations, after Dry Dock), ROV & Diving Support Electrics (Jack-up & Offshore).
 
 **Ideas, not started** (build only when asked)
 - Guides: exhaust gas scrubber (today one section in Emission Control), heat tracing and cold weather, methanol and ammonia (electrical side), offshore gangways. Proposed and not chosen yet: electrical noise and radio interference, welding sets and portable tools, gangway and pilot ladder winches, hatch covers and cargo hold electrics, tanker inspection SIRE 2.0, carbon capture and air lubrication.
@@ -137,6 +137,7 @@ Saved only in the reader's browser: theme, favourites, last pages, quiz results,
 Newest first. Older releases: `git log --oneline -- eto-calculators`.
 
 <!-- log -->
+- **2027.06.29** 2027-01-01 – Diesel Generators: new section Load bank test step by step
 - **2027.06.28** 2027-01-01 – Guide: IP Protection Codes (meaning, water tests, minimum IP by location, how a box loses its rating)
 - **2027.06.27** 2026-12-30 – Guide: Connecting a Laptop to an Engine Controller
 - **2027.06.26** 2026-12-29 – Quick tips: all features of the handbook

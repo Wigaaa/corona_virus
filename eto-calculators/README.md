@@ -4,7 +4,7 @@
 
 Online at https://handbook.academy4eto.workers.dev/ – works in any browser on a phone, tablet or laptop, no install. The website is the folder `site/` (small `index.html`; every page, picture and 3D model is a separate file that is read when it is opened). `ETO-Handbook.html` is the same handbook in one file, for tests and offline copies; `index.html` is the multi-page development version.
 
-**300 pages · 29 calculator pages (267 calculators) + 164 guides + 92 3D models + 18 simulators · 624 interactive drawings · 161 quizzes / 1298 questions · 253 standards cited · 360-term glossary** – v2027.06.28
+**300 pages · 29 calculator pages (267 calculators) + 164 guides + 92 3D models + 18 simulators · 625 interactive drawings · 161 quizzes / 1300 questions · 253 standards cited · 361-term glossary** – v2027.06.29
 
 ### 🧮 Calculators
 | Group | Pages |

@@ -52,7 +52,9 @@ Object.assign(window.ETO_QUIZ, {
       "The insulated NDE bearing stops shaft currents; the insulation must not be bridged."],
     ["What typical speed droop does the guide give for kW sharing between governors?",
       ["0.5-1 %", "3-5 %", "8-15 %", "10-20 %"], 1,
-      "kW sharing by speed droop is typically 3-5 %."]
+      "kW sharing by speed droop is typically 3-5 %."],
+    ["Load bank test: what must run before you apply load?", ["The emergency generator", "The fan of the load bank, from a separate supply", "All ship's pumps", "The heater of the alternator"], 1, "The elements turn all power into heat. Without air flow they burn. A separate supply keeps the fan on when the tested set trips."],
+    ["A 500 kW set (power factor 0.8) is tested at 100 % kW on a purely resistive bank. What is not fully tested?", ["The engine", "The cooling system", "The alternator at rated current", "The governor"], 2, "With power factor 1.0 the current is only 80 % of the rated current. For a full test of alternator and AVR you need a bank with kvar too."]
   ],
   switchboards: [
     ["Most ship LV systems are insulated neutral (IT). What happens on a single earth fault?",

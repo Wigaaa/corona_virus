@@ -182,7 +182,7 @@
     { f: 'compressor3d.html', n: 'Starting Air Compressor 3D Model', i: '🧊', c: '#be123c', lvl: 3, d: 'After a real Sauer WP 33 L, two stages, air-cooled, 30 bar class. Turn it, cut it open, disassemble it and run it: motor, coupling, crankshaft, pistons, valves, fan, coolers, safety valves, separator, drain valve. Follow the air step by step; what fails and what to check' },
     { f: 'pump3d.html', n: 'Centrifugal Pump 3D Model', i: '🧊', c: '#0891b2', lvl: 3, d: 'After a real DESMI NSL125-265, a vertical in-line cooling water pump. Turn it, cut it open, disassemble it and run it: impeller, wear ring, shaft seal, bearing, coupling, motor, with faults and checks' },
     { f: 'vfd3d.html', n: 'Variable Frequency Drive 3D Model', i: '🧊', c: '#4f46e5', lvl: 3, d: 'After a real Danfoss VLT FC 302, 90 to 132 kW. Turn it, open it, disassemble it and follow the current: rectifier, DC inductor, capacitors, IGBT modules, control and power cards, brake module, heat sink, fans, terminals. Make it safe, alarms, what fails and what to check' },
-    { f: 'dieselgen.html', n: 'Diesel Generators (Guide)', i: '🛢️', c: '#ea580c', lvl: 3, d: 'Engine control & governor, alternator & AVR, synchronising & load sharing, protection, emergency generator, maintenance & troubleshooting' },
+    { f: 'dieselgen.html', n: 'Diesel Generators (Guide)', i: '🛢️', c: '#ea580c', lvl: 3, d: 'Engine control & governor, alternator & AVR, synchronising & load sharing, protection, emergency generator, maintenance, load bank test step by step, troubleshooting' },
     { f: 'dieselelectric.html', n: 'Diesel-Electric Propulsion (Guide)', i: '⚡', c: '#be123c', lvl: 3, d: 'Electric ship propulsion: single-line diagram, losses & cooling, drives & harmonics, propulsion motors, power limits, blackout prevention, rules, alarms & troubleshooting' },
     { f: 'shaftgen.html', n: 'Shaft Generators (Guide)', i: '⚙️', c: '#be123c', lvl: 3, d: 'Main-engine-driven generators: fixed-ratio vs converter systems, PTO / PTI / PTH, operation, protection and faults' },
     { f: 'switchboards.html', n: 'Main & Emergency Switchboards (Guide)', i: '🔌', c: '#475569', lvl: 3, d: 'Main & emergency switchboards, breakers & interlocks, ESB changeover, distribution, protection & IMD, shore connection, troubleshooting' },
@@ -370,7 +370,7 @@
 
   // ownership & version (shown on every page, in printouts and checked at start-up)
   const OWNER = 'Wagdy Mohamed Abdel Aziz';
-  const VERSION = '2027.06.28';
+  const VERSION = '2027.06.29';
   const BUILD = 'dev';
   const COPY = `© 2026 ${OWNER} – ETO Handbook v${VERSION}${BUILD === 'dev' ? '' : ' (' + BUILD + ')'}. All rights reserved. Personal use only – copying, editing, selling or redistributing without the author's written permission is prohibited.`;
 

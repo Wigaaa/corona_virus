@@ -189,6 +189,7 @@ window.ETO_GLOSS = {
     ["lmi", "LMI", "Load moment indicator", "Crane safety system that compares the actual load moment with the allowed load chart.", "dp", "craneguide"],
     ["lnb", "LNB", "Low-noise block downconverter", "VSAT receive unit that amplifies the satellite signal and converts it down.", "com", "shipnet"],
     ["lo", "LO", "Lube oil", "Lubricating oil system of an engine, compressor or gearbox.", "aux", "dieselgen"],
+    ["load-bank", "Load bank", "Artificial load for generator tests", "Set of big resistors (and sometimes reactors) with a fan, used to load a generator for a test.", "pw", "dieselgen"],
     ["loler", "LOLER", "Lifting Operations and Lifting Equipment Regulations", "UK regulations for safe lifting and thorough examination of lifting equipment.", "org", "craneguide"],
     ["loto", "LOTO", "Lock-out / tag-out", "Locking and tagging isolation points so equipment cannot be energised during work.", "sf", "safety"],
     ["loz", "LoZ", "Low impedance (meter mode)", "Multimeter mode that loads the circuit to get rid of ghost voltages.", "sf", "metertricks"],
