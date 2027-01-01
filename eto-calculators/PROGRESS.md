@@ -13,16 +13,16 @@ Contents: 1 Now · 2 Headlines · 3 Project layout · 4 UI/UX · 5 Rules and dec
 <!-- auto:now -->
 | | |
 |---|---|
-| Version | **2027.06.30** |
-| Pages | 301 |
-| Guides | 165 in 19 topics |
+| Version | **2027.07.01** |
+| Pages | 302 |
+| Guides | 166 in 19 topics |
 | Calculators | 267 on 29 pages, 7 topics |
 | 3D models | 92 in 10 groups |
 | Simulators | 18 (3 of them are websites of their own) |
 | Games | 1 |
-| Interactive drawings | 628 |
-| Quizzes / questions | 162 / 1308 |
-| Glossary terms | 363 |
+| Interactive drawings | 631 |
+| Quizzes / questions | 163 / 1316 |
+| Glossary terms | 364 |
 | Standards cited | 255 |
 <!-- /auto:now -->
 
@@ -118,7 +118,7 @@ Saved only in the reader's browser: theme, favourites, last pages, quiz results,
 - LinkedIn shows no preview for the website link. Offered: a small share page on GitHub, or an own domain.
 
 **In work, asked for by the owner** (one release each, place on the site decided by the owner)
-- Anti-Heeling System (Engine Room Systems), Shaft Power, Torque & Fuel Flow Meters (Diesel Engines, after Engine Sensors), Newbuilding & Commissioning (Operations, after Dry Dock), ROV & Diving Support Electrics (Jack-up & Offshore).
+- Shaft Power, Torque & Fuel Flow Meters (Diesel Engines, after Engine Sensors), Newbuilding & Commissioning (Operations, after Dry Dock), ROV & Diving Support Electrics (Jack-up & Offshore).
 
 **Ideas, not started** (build only when asked)
 - Guides: exhaust gas scrubber (today one section in Emission Control), heat tracing and cold weather, methanol and ammonia (electrical side), offshore gangways. Proposed and not chosen yet: electrical noise and radio interference, welding sets and portable tools, gangway and pilot ladder winches, hatch covers and cargo hold electrics, tanker inspection SIRE 2.0, carbon capture and air lubrication.
@@ -137,6 +137,7 @@ Saved only in the reader's browser: theme, favourites, last pages, quiz results,
 Newest first. Older releases: `git log --oneline -- eto-calculators`.
 
 <!-- log -->
+- **2027.07.01** 2027-01-01 – Guide: Anti-Heeling System (Engine Room Systems): parts, control, start conditions, water and time, faults, Riverdance and three flooded holds
 - **2027.06.30** 2027-01-01 – Guide: Electronic Inclinometer (Navigation Equipment, after VDR): which ships need it from 2026, display, connections, zero setting, faults, survey
 - **2027.06.29** 2027-01-01 – Diesel Generators: new section Load bank test step by step
 - **2027.06.28** 2027-01-01 – Guide: IP Protection Codes (meaning, water tests, minimum IP by location, how a box loses its rating)
@@ -169,7 +170,7 @@ Newest first. Older releases: `git log --oneline -- eto-calculators`.
 <!-- auto:topics -->
 The word in `code` is the page: `acbasics` = `acbasics.html` + `assets/pages/acbasics.js`.
 
-### Guides (165)
+### Guides (166)
 - **Electrical Fundamentals** (11): DC Circuits `dcbasics` · AC Fundamentals `acbasics` · Three-Phase Systems `threephase` · Power & Power Factor `pfbasics` · Magnetism & Machines `magbasics` · Electronics Basics `elecbasics` · Earthing & System Types `earthbasics` · Protection Basics `protbasics` · IP Protection Codes `ipcodes` · Glossary & Abbreviations `glossary` · Electrical Drawings & Symbols `drawings`
 - **Power & Electrical** (15): Power Management System `pmsguide` · Diesel Generators `dieselgen` · Shaft Generators `shaftgen` · Main & Emergency Switchboards `switchboards` · Transformers `trafoguide` · Harmonics & Power Quality `harmguide` · Electric Motors `motorguide` · Single-Phase Motors `singlephase` · Slip Rings & Brushes `slipringguide` · High-Voltage Systems `hvsystems` · Protection Relays & Coordination `protrelays` · Motor Starters `starters` · Battery & UPS Systems `upsguide` · Lighting Systems `lightingguide` · Marine Cables & Cable Installation `cableguide`
 - **Automation & Control** (9): IAS, PLC & Alarms `iasplc` · Unmanned Machinery Space – UMS `ums` · PID & Closed-Loop Control `pidcontrol` · Control Valves & Positioners `ctrlvalves` · Control Components & Relays `ctrlcomp` · Position & Proximity Sensors `proxsensors` · Level & Flow Measurement `levelflow` · Tank Gauging & Remote Sounding `tankgauge` · Industrial Communications `indcomms`
@@ -179,7 +180,7 @@ The word in `code` is the page: `acbasics` = `acbasics.html` + `assets/pages/acb
 - **Navigation Equipment** (22): Gyrocompass & Heading Systems `gyro` · Magnetic Compass & THD `magcompass` · GNSS Receivers `gnss` · Speed Log `speedlog` · Anemometer & Wind Sensors `anemometer` · Echo Sounder `echosounder` · Radar & ARPA `radar` · ECDIS `ecdis` · AIS `ais` · Autopilot – Heading & Track Control `autopilot` · BNWAS – Bridge Watch Alarm `bnwas` · Bridge Alert Management `bam` · VDR / S-VDR `vdr` · Electronic Inclinometer `inclinometer` · Ship’s Master Clock System `masterclock` · Navigation Lights `navlights` · Bridge Windows, Wipers & Clear-View Screens `bridgewin` · Ship’s Whistle & Sound Signals `whistle` · Lightning Protection & Antenna Earthing `lightning` · NAVTEX `navtex` · VHF & MF/HF Radio `vhfmfhf` · EPIRB, SART & Portable VHF `epirbsart`
 - **ICT & Communications** (4): Cyber & OT Security `cyber` · GMDSS & Radio Equipment `gmdss` · Ship Security Alert System – SSAS `ssas` · Onboard Networks & Satcom `shipnet`
 - **Jack-up & Offshore Systems** (6): Jacking Systems `jackingguide` · Raw Water Pumps – Jack-ups `rawwater` · Jetting System – Jack-ups `jetting` · Drilling Rig Electrical Systems `drilling` · Helideck Lighting & Monitoring `helideck` · Obstruction & Offshore Marking Lights `offmark`
-- **Engine Room Systems** (13): Pumps `pumps` · Remote Control Valve Systems `valves` · Air Compressors & Air System `aircomp` · Engine Room Ventilation & Fans `ervent` · Fuel Oil System & Purifiers `fuelpurifier` · Boiler & Burner Management `boiler` · Fresh Water Maker `watermaker` · Sewage Treatment Plant `sewage` · Oily Water Separator & 15 ppm Alarm `owsguide` · Ballast Water Management System `bwms` · Chiller & Refrigeration Plant `chiller` · Provision Refrigeration `provref` · Cathodic Protection & Antifouling `cathodic`
+- **Engine Room Systems** (14): Pumps `pumps` · Remote Control Valve Systems `valves` · Air Compressors & Air System `aircomp` · Engine Room Ventilation & Fans `ervent` · Fuel Oil System & Purifiers `fuelpurifier` · Boiler & Burner Management `boiler` · Fresh Water Maker `watermaker` · Sewage Treatment Plant `sewage` · Oily Water Separator & 15 ppm Alarm `owsguide` · Ballast Water Management System `bwms` · Anti-Heeling System `antiheel` · Chiller & Refrigeration Plant `chiller` · Provision Refrigeration `provref` · Cathodic Protection & Antifouling `cathodic`
 - **Deck & Hull Systems** (4): Deck Machinery & Hydraulics `deckmach` · Cranes `craneguide` · Watertight Doors `wtdoors` · Reefer Containers `reefer`
 - **Accommodation & Hotel Systems** (8): Galley Equipment `galley` · Laundry Equipment `laundry` · Telephones & Talk-back `telephones` · TV, Entertainment & CCTV `entertainment` · Hot Water, Heating & Legionella `hotwater` · Cabin & Accommodation Electrical `cabinelec` · Hospital Call System `hospcall` · Lifts on Ships `shiplift`
 - **Fire & Gas Protection** (6): Fire Detection – Ships `firedet` · Fire & Gas Systems – Offshore `firegas` · Water Mist Fire Protection `watermist` · Fixed CO₂ Fire-Extinguishing `co2fixed` · Fire Pumps & Emergency Fire Pump `firepumps` · Fire Doors, Dampers & Ventilation Shutdown `firedoors`

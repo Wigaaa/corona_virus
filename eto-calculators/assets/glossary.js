@@ -127,6 +127,7 @@ window.ETO_GLOSS = {
     ["hcs", "HCS", "Heading control system", "Autopilot that keeps the vessel on a set heading.", "nav", "autopilot"],
     ["hdop", "HDOP", "Horizontal dilution of precision", "Number showing how satellite geometry affects horizontal accuracy – lower is better.", "nav", "gnss"],
     ["hdt", "HDT", "Heading true (NMEA sentence)", "IEC 61162 / NMEA 0183 sentence carrying true heading.", "nav", "gyro"],
+    ["heeling-tank", "Heeling tank", "Side tank of the anti-heeling system", "One on port, one on starboard. Water is pumped or blown between them to keep the ship upright.", "mc", "antiheel"],
     ["hf", "HF", "High frequency", "3–30 MHz – used for long-range radio communication.", "com", "gmdss"],
     ["hfo", "HFO", "Heavy fuel oil", "Residual fuel that must be heated and purified before use.", "aux", "fuelpurifier"],
     ["hid", "HID", "High-intensity discharge lamp", "Metal-halide, sodium or mercury lamp – needs a ballast and time to restrike after a dip.", "pw", "lighting"],

@@ -113,7 +113,7 @@ return ETO.fig({ id: 'cel', title: 'All-electric crane – common DC bus and low
         '<b>Slew</b> – rotation of the upper structure on the slewing ring (hydraulic or electric slew drives with brakes).',
         '<b>Telescope / knuckle</b> – extra boom motions on knuckle and telescopic cranes.',
         '<b>Travel</b> – gantry and trolley travel on rails.']) +
-      `<p>Related pages: ${A('crane.html', 'Cranes')}, ${A('vfd.html', 'VFDs & Drives')}, ${A('dieselgen.html', 'Diesel Generators')}.</p>` + NOTE
+      `<p>Related pages: ${A('crane.html', 'Cranes')}, ${A('antiheel.html', 'Anti-Heeling System')} (keeps the ship upright while the crane lifts), ${A('vfd.html', 'VFDs & Drives')}, ${A('dieselgen.html', 'Diesel Generators')}.</p>` + NOTE
     ],
     ['prime', '⚙️', 'Prime movers: electric vs diesel', () =>
       `<p>🧊 See four cranes and a grab at work on a whole ship in 3D: ${A('bulk3d.html', 'Bulk Carrier 3D Model')}.</p>` +

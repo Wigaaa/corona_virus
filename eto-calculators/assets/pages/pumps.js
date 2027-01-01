@@ -87,6 +87,7 @@ return ETO.fig({ id: 'prs', title: 'Restart after blackout – sequential groups
         ['Main fire pumps', 'Centrifugal, often self-priming', 'Remote start from bridge / fire control; supplied from main switchboard; pressure in fire main kept per SOLAS (FSS Code)'],
         ['Emergency fire pump', 'Centrifugal, electric (from emergency switchboard) or diesel driven', 'Located outside the main machinery space; independent power and suction; regular test runs'],
         ['Ballast', 'Large centrifugal, priming system; sometimes VFD', 'High starting current – PMS heavy-consumer request; remote valves and BWTS interlocks'],
+        ['Anti-heeling', 'Reversible propeller pump', 'Starts by itself from the angle; valve first, then pump: ' + A('antiheel.html', 'Anti-Heeling System')],
         ['Bilge', 'Centrifugal self-priming, piston or ejector', 'Bilge level alarms, oily water separator interlocks (15 ppm monitor), emergency bilge suction'],
         ['SW cooling', 'Centrifugal, duty / standby, often VFD', 'Auto changeover, low pressure start, temperature-controlled speed, restart after blackout'],
         ['FW / LT / HT cooling', 'Centrifugal, duty / standby', 'Essential for generators – sequential restart priority'],

@@ -1860,6 +1860,16 @@ Object.assign(window.ETO_QUIZ, {
   ]
 });
 Object.assign(window.ETO_QUIZ, {
+  antiheel: [
+    ["What does the anti-heeling system do?", ["It stops the rolling at sea", "It pumps water from one side tank to the other to keep the ship upright", "It fills all ballast tanks", "It turns the ship"], 1, "It corrects a steady list, mostly during loading. Rolling is work for stabilisers."],
+    ["What must happen first?", ["Pump starts, then valve opens", "Both at the same moment", "It does not matter", "Valve opens, then pump starts"], 3, "So the pump never works against a shut valve."],
+    ["Valve is open, but the pump does not start. What must the control do?", ["Shut the valve within seconds", "Wait", "Open more valves", "Reset the inclinometer"], 0, "Otherwise the water runs to the low side and makes the heel larger."],
+    ["Why must K1 and K2 never be in together?", ["The pump would run too fast", "The valve would shut", "It is a short circuit between two phases", "The heel would be measured wrong"], 2, "K1 and K2 swap two phases to change the direction."],
+    ["Box of 30 t, 15 m from the middle. Tanks are 25 m apart. How much water must move?", ["18 t", "30 t", "50 t", "12 t"], 0, "30 × 15 / 25 = 18 t."],
+    ["The pump runs, but the heel gets larger. First action?", ["Wait for the automatic stop", "Raise the alarm angle", "Stop the pump at once", "Clean the level sensor"], 2, "Wrong direction: phases swapped or inclinometer turned."],
+    ["Riverdance: why was an open cross-over at sea dangerous?", ["The pump motor could burn", "The stopped pump hardly holds the water back, so water can run to the low side", "The PLC lost its program", "The anode was used up"], 1, "MAIB report 18/2009. The non-return valves were also found stuck open."],
+    ["A pipe of the system breaks in a cargo hold. Why does the water not stop when the pump stops?", ["The water still comes down from the tank by gravity", "The pump runs on", "The sea comes in through the anode", "It always stops"], 0, "Shut the valve. And test the hold bilge alarm, it is the one that tells you."]
+  ],
   inclinometer: [
     ["Which ships must have an electronic inclinometer (or other means)?", ["All ships", "Tankers above 500 GT", "Container ships and bulk carriers of 3,000 GT and more, constructed from 1 January 2026", "Only passenger ships"], 2, "SOLAS V/19.2.12. Existing ships and general cargo ships with containers on deck are not included."],
     ["What is the roll period?", ["From port maximum to starboard maximum", "From port maximum to the next port maximum", "The time the ship needs to stop rolling", "Ten rolls"], 1, "One full roll. Port to starboard is only half of it."],
