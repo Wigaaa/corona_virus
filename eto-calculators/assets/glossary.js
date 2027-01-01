@@ -162,6 +162,7 @@ window.ETO_GLOSS = {
     ["ins", "INS", "Integrated navigation system", "Combines navigation sensors and functions (radar, ECDIS, track control) into one system.", "nav", "bam"],
     ["i-o", "I/O", "Input / output", "Signals into and out of a controller (digital and analogue).", "au", "indcomms"],
     ["ip-address", "IP address", "Internet Protocol address", "Numeric address of a device on an IP network, e.g. IPv4 192.168.1.10.", "au", "network"],
+    ["ip-code", "IP code", "Ingress protection code", "Two digits on a housing: the first for fingers, tools and dust, the second for water. Example: IP56.", "sf", "ipcodes"],
     ["ir", "IR", "Insulation resistance", "Resistance between conductors and earth, measured with an insulation tester (megger).", "pq", "insulation"],
     ["isc", "Isc", "Short-circuit current", "Current that flows during a short circuit; breakers must be able to break and withstand it.", "pq", "protection"],
     ["isc-2", "ISC", "Ignition source control", "Automatic isolation of non-essential electrical equipment on confirmed gas to remove ignition sources.", "sf", "esd"],

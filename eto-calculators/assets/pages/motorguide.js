@@ -132,7 +132,7 @@
         'A common rule of thumb: every 10 °C hotter halves the insulation life.',
         '<b>Ship motors:</b> IEC 60092-301 covers generators and motors for ships, alongside the class rules. <b>Marine ambient:</b> ABS rates equipment for a maximum 45 °C ambient (higher where expected); US 46 CFR 111.01-15 assumes 50 °C for rotating machines in machinery spaces unless 45 °C can be shown. Class type approvals list the motor’s ambient rating (e.g. 45, 50, 55 °C) – a motor in a hotter place than its rating must be derated per the maker.']) +
       H('Protection, cooling and efficiency codes') + TB(['Code', 'Meaning'], [
-        ['IP (IEC 60034-5)', 'Degree of protection – first digit solids / dust, second digit water. IP55 is a common rating for IEC motors – the required IP depends on where the motor is installed (class rules)'],
+        ['IP (IEC 60034-5)', 'Degree of protection – first digit solids / dust, second digit water. IP55 is a common rating for IEC motors – the required IP depends on where the motor is installed (class rules). All digits explained: ' + A('ipcodes.html', 'IP Protection Codes')],
         ['IC (IEC 60034-6)', 'Cooling method – IC 411 = totally enclosed, fan cooled (TEFC). Motors running slowly on a VFD may need a separately driven fan – per the maker'],
         ['IE (IEC 60034-30-1)', 'Efficiency classes IE1 to IE5 (IE5 added in the 2025 edition) for line-operated single-speed motors on 50 / 60 Hz']]) + NOTE
     ],

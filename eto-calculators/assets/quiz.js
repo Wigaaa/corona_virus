@@ -1858,6 +1858,16 @@ Object.assign(window.ETO_QUIZ, {
   ]
 });
 Object.assign(window.ETO_QUIZ, {
+  ipcodes: [
+    ["What does the second digit of an IP code describe?", ["Water", "Dust and fingers", "Temperature", "Explosion protection"], 0, "First digit: solid things, fingers and dust. Second digit: water."],
+    ["A lamp for the open deck is marked IP67 only. What is the problem?", ["It is not dust-tight", "It is not finger-safe", "It was never tested with a water jet", "There is no problem"], 2, "7 is a test under water. A box marked only IPX7 is called unsuitable for water jets. Take IP66, or a lamp marked IP66/IP67."],
+    ["What does IP2X promise?", ["No screwdriver reaches the live part", "A finger does not reach the live part", "No water gets in", "No dust gets in"], 1, "The test uses a jointed finger of 12 mm and a ball of 12.5 mm. A thin tool can still go in."],
+    ["Minimum rating for a switch box on the open deck in IEC 60092-201?", ["IP22", "IP44", "IP55", "IP56"], 3, "Open deck: IP56. Only lights may be IP55."],
+    ["What does the X in IPX5 mean?", ["No protection against solid things", "Ex equipment", "The first digit is not stated", "Ten"], 2, "X stands for a digit that is not given. It does not mean zero."],
+    ["You take an old cable out of an IP56 box. What must you do with the hole?", ["Plug with the same IP rating", "Tape", "Paint", "Leave it, the gasket does the work"], 0, "An open hole lets in water and fingers. Tape is not a rating."],
+    ["An IP68 sensor without Ex marking: may it go into a hazardous area?", ["Yes, gas cannot enter IP68", "Yes, if it is dust-tight", "Only on tankers", "No, IP says nothing about explosion protection"], 3, "IP and Ex are two different things. Both must be right in a hazardous area."],
+    ["IP68: how deep and how long?", ["Always 1 m for 30 minutes", "As agreed with the maker, see the data sheet", "Always 10 m", "Only for splashes"], 1, "The standard gives no numbers for digit 8. It must only be harder than digit 7."]
+  ],
   enginelaptop: [
     ["The program says that it has no contact with the adapter. Where do you look?", ["At the oil pressure sensor", "Between laptop and adapter", "At the engine controller", "At the starter battery"], 1, "USB cable, driver, port and the adapter chosen in the settings. Leave the engine alone."],
     ["The program finds the adapter but no ECM. What is likely?", ["Wrong USB driver", "Screen too small", "Controller without power or a bad plug", "Licence expired"], 2, "The laptop side works, so look at the engine side."],

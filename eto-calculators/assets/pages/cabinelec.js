@@ -88,7 +88,7 @@
       FIG2() +
       L([
         'Where lamps, tools or other apparatus are used in damp spaces, special provision must be made so far as practicable to reduce the danger of shock to a minimum (MSN 1671 Sch. 11 para 2).',
-        'Fittings in showers and bathrooms need an IP rating for the water they will meet. As an example, the UK standard for 15–24 m fishing vessels asks IP54 for equipment exposed to splashing and IP40 in protected areas – your ship’s drawings and class rules give the actual ratings.',
+        'Fittings in showers and bathrooms need an IP rating for the water they will meet. As an example, the UK standard for 15–24 m fishing vessels asks IP54 for equipment exposed to splashing and IP40 in protected areas – your ship’s drawings and class rules give the actual ratings. What the digits mean: ' + A('ipcodes.html', 'IP Protection Codes') + '.',
         'Water in a light fitting or a heater in a wet space is a shock risk – isolate it and report it.',
         'Batteries must not be installed in sleeping accommodation spaces (Sch. 11 para 9).']) + NOTE
     ],
