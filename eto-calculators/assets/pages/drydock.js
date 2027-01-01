@@ -271,7 +271,7 @@
       H('Trouble after a docking') + TB(['What you see', 'Likely reason', 'Do'], [
         ['Pump runs but gives no pressure', 'Turns backwards, two phases changed', 'Stop, check direction, change two phases'], ['Earth fault alarm after flooding', 'Water in a box or gland, wet motor', 'Switch off circuits one by one, dry'], ['Echo sounder shows no bottom', 'Tape or hull paint on the face, air under the hull, cable', 'Wait for speed, test cable, ask the diver'],
         ['ICCP current at maximum', 'Paint damage, reference cell covered or broken', 'Compare the cells, check cables'], ['Drive has lost its settings', 'Long time without power, battery empty', 'Load the backup'], ['Breaker does not close', 'Interlock, undervoltage coil, not fully racked in', 'Read the flag, check position and control voltage'], ['Many new alarms', 'Sensor not connected again, loop open', 'Compare with the list from before the docking'], ['A cable is live that nobody knows', 'Left by the yard', 'Do not touch. Trace, isolate, remove']]) +
-      `<p>${A('earthfault.html', 'Earth Fault Hunting')}, ${A('troubleshoot.html', 'Troubleshooting Assistant')}.</p>` + NOTE
+      `<p>${A('earthfault.html', 'Earth Fault Hunting')}, ${A('troubleshoot.html', 'Troubleshooting Assistant')}. A new ship: ${A('newbuild.html', 'Newbuilding &amp; Commissioning')}.</p>` + NOTE
     ],
     ['records', '🗂️', 'Records', () =>
       `<p>In one year nobody remembers who changed what. The best time to write is the same evening.</p>` +

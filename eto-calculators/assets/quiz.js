@@ -1860,6 +1860,16 @@ Object.assign(window.ETO_QUIZ, {
   ]
 });
 Object.assign(window.ETO_QUIZ, {
+  newbuild: [
+    ["Why is the factory test not enough?", ["The factory has no electricity", "It does not prove that the cables between the units on board are right", "The class does not allow factory tests", "It is only about the paint"], 1, "The installation and every connection must be tested again on board (IEEE 45.6)."],
+    ["New cable, both ends disconnected. Which order?", ["Connect, switch on, measure", "High voltage test only", "Insulation only, if there is time", "Look and check the number, continuity, insulation, discharge"], 3, "First the right cable, then its condition, then make it safe to touch."],
+    ["You measure 1 MΩ on a new, dry cable for a 60 A motor. IEEE 45.6 asks for at least 0.1 MΩ. What do you do?", ["Search for the reason: a new cable normally shows much more", "Accept it, the limit is kept", "Increase the test voltage to 5 kV", "Measure only once more next year"], 0, "The limit is the lowest value for service, not the normal value of a new cable."],
+    ["First power on a new switchboard. What is right?", ["All breakers closed, then start the generator", "Start with the biggest motor", "From the source to the load, one breaker after the other, measure each step", "Switch on at night, when nobody is there"], 2, "If something is wrong you know at once in which part."],
+    ["Resistance from a motor housing to the hull?", ["0.1 Ω or less", "1 MΩ or more", "10 Ω", "It does not matter"], 0, "IEEE 45.6: 0.1 Ω or less."],
+    ["Generator engine: load test on board after IACS UR M51?", ["10 % for one minute", "50 % for 24 hours", "No load test on board", "100 % for at least 60 min and 110 % for at least 10 min"], 3, "Together with load steps and the alarm system."],
+    ["Which remark for the punch list is good?", ["Cable bad", "Cable W-201, frame 45 port: sheath cut 30 mm, replace, then insulation test", "Please check all cables", "Electrician was not friendly"], 1, "What, where, and when it is good again."],
+    ["The yard gives you a backup of the PLC program. What is missing?", ["Nothing", "A nicer label", "A test that the backup can really be restored, and the version list", "A second printer"], 2, "A backup that was never restored is only a hope."]
+  ],
   shaftpower: [
     ["Torque 770 kNm at 58.4 rpm. Shaft power?", ["about 450 kW", "about 47,000 kW", "about 1,500 kW", "about 4,700 kW"], 3, "P = 2π × n × T / 60."],
     ["How does the strain gauge collar on the turning shaft get its power?", ["Without contact, by induction from the fixed ring", "From carbon brushes only", "From a solar cell", "Through the propeller"], 0, "The fixed ring feeds the collar and receives its data."],

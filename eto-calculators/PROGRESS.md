@@ -13,17 +13,17 @@ Contents: 1 Now · 2 Headlines · 3 Project layout · 4 UI/UX · 5 Rules and dec
 <!-- auto:now -->
 | | |
 |---|---|
-| Version | **2027.07.02** |
-| Pages | 303 |
-| Guides | 167 in 19 topics |
+| Version | **2027.07.03** |
+| Pages | 304 |
+| Guides | 168 in 19 topics |
 | Calculators | 267 on 29 pages, 7 topics |
 | 3D models | 92 in 10 groups |
 | Simulators | 18 (3 of them are websites of their own) |
 | Games | 1 |
-| Interactive drawings | 635 |
-| Quizzes / questions | 164 / 1324 |
-| Glossary terms | 366 |
-| Standards cited | 256 |
+| Interactive drawings | 638 |
+| Quizzes / questions | 165 / 1332 |
+| Glossary terms | 368 |
+| Standards cited | 258 |
 <!-- /auto:now -->
 
 - Website: https://handbook.academy4eto.workers.dev/ (Cloudflare). The owner uploads the content of the release zip, with the file `_headers`.
@@ -118,7 +118,7 @@ Saved only in the reader's browser: theme, favourites, last pages, quiz results,
 - LinkedIn shows no preview for the website link. Offered: a small share page on GitHub, or an own domain.
 
 **In work, asked for by the owner** (one release each, place on the site decided by the owner)
-- Newbuilding & Commissioning (Operations, after Dry Dock), ROV & Diving Support Electrics (Jack-up & Offshore).
+- ROV & Diving Support Electrics (Jack-up & Offshore).
 
 **Ideas, not started** (build only when asked)
 - Guides: exhaust gas scrubber (today one section in Emission Control), heat tracing and cold weather, methanol and ammonia (electrical side), offshore gangways. Proposed and not chosen yet: electrical noise and radio interference, welding sets and portable tools, gangway and pilot ladder winches, hatch covers and cargo hold electrics, tanker inspection SIRE 2.0, carbon capture and air lubrication.
@@ -137,6 +137,7 @@ Saved only in the reader's browser: theme, favourites, last pages, quiz results,
 Newest first. Older releases: `git log --oneline -- eto-calculators`.
 
 <!-- log -->
+- **2027.07.03** 2027-01-01 – Guide: Newbuilding & Commissioning
 - **2027.07.02** 2027-01-01 – Guide: Shaft Power, Torque & Fuel Flow Meters
 - **2027.07.01** 2027-01-01 – Guide: Anti-Heeling System (Engine Room Systems): parts, control, start conditions, water and time, faults, Riverdance and three flooded holds
 - **2027.06.30** 2027-01-01 – Guide: Electronic Inclinometer (Navigation Equipment, after VDR): which ships need it from 2026, display, connections, zero setting, faults, survey
@@ -171,7 +172,7 @@ Newest first. Older releases: `git log --oneline -- eto-calculators`.
 <!-- auto:topics -->
 The word in `code` is the page: `acbasics` = `acbasics.html` + `assets/pages/acbasics.js`.
 
-### Guides (167)
+### Guides (168)
 - **Electrical Fundamentals** (11): DC Circuits `dcbasics` · AC Fundamentals `acbasics` · Three-Phase Systems `threephase` · Power & Power Factor `pfbasics` · Magnetism & Machines `magbasics` · Electronics Basics `elecbasics` · Earthing & System Types `earthbasics` · Protection Basics `protbasics` · IP Protection Codes `ipcodes` · Glossary & Abbreviations `glossary` · Electrical Drawings & Symbols `drawings`
 - **Power & Electrical** (15): Power Management System `pmsguide` · Diesel Generators `dieselgen` · Shaft Generators `shaftgen` · Main & Emergency Switchboards `switchboards` · Transformers `trafoguide` · Harmonics & Power Quality `harmguide` · Electric Motors `motorguide` · Single-Phase Motors `singlephase` · Slip Rings & Brushes `slipringguide` · High-Voltage Systems `hvsystems` · Protection Relays & Coordination `protrelays` · Motor Starters `starters` · Battery & UPS Systems `upsguide` · Lighting Systems `lightingguide` · Marine Cables & Cable Installation `cableguide`
 - **Automation & Control** (9): IAS, PLC & Alarms `iasplc` · Unmanned Machinery Space – UMS `ums` · PID & Closed-Loop Control `pidcontrol` · Control Valves & Positioners `ctrlvalves` · Control Components & Relays `ctrlcomp` · Position & Proximity Sensors `proxsensors` · Level & Flow Measurement `levelflow` · Tank Gauging & Remote Sounding `tankgauge` · Industrial Communications `indcomms`
@@ -186,7 +187,7 @@ The word in `code` is the page: `acbasics` = `acbasics.html` + `assets/pages/acb
 - **Accommodation & Hotel Systems** (8): Galley Equipment `galley` · Laundry Equipment `laundry` · Telephones & Talk-back `telephones` · TV, Entertainment & CCTV `entertainment` · Hot Water, Heating & Legionella `hotwater` · Cabin & Accommodation Electrical `cabinelec` · Hospital Call System `hospcall` · Lifts on Ships `shiplift`
 - **Fire & Gas Protection** (6): Fire Detection – Ships `firedet` · Fire & Gas Systems – Offshore `firegas` · Water Mist Fire Protection `watermist` · Fixed CO₂ Fire-Extinguishing `co2fixed` · Fire Pumps & Emergency Fire Pump `firepumps` · Fire Doors, Dampers & Ventilation Shutdown `firedoors`
 - **Safety & Emergency Systems** (7): Emergency Shutdown – ESD `esd` · General Alarm & Public Address `gapa` · Lifeboat & Rescue Boat Launching `lsadavit` · Electrical Safety & Isolation `safety` · Arc Flash `arcflash` · Hazardous Areas & Ex Equipment `hazardous` · Gas Detectors & Enclosed Space Entry `gasentry`
-- **Operations** (10): Troubleshooting Assistant `troubleshoot` · Fault Investigation & Root Cause `faultrca` · Real Accidents for the ETO `accidents` · Emergency First Actions `emergency` · Earth Fault Hunting `earthfault` · Insulation Resistance Testing `irtesting` · Cable Fault Location `cablefault` · Preventive Maintenance & Spares `maintenance` · Electrical Work in Dry Dock `drydock` · Thermography & Condition Monitoring `condition`
+- **Operations** (11): Troubleshooting Assistant `troubleshoot` · Fault Investigation & Root Cause `faultrca` · Real Accidents for the ETO `accidents` · Emergency First Actions `emergency` · Earth Fault Hunting `earthfault` · Insulation Resistance Testing `irtesting` · Cable Fault Location `cablefault` · Preventive Maintenance & Spares `maintenance` · Electrical Work in Dry Dock `drydock` · Newbuilding & Commissioning `newbuild` · Thermography & Condition Monitoring `condition`
 - **Testing** (6): Testing Switchgear & Control Parts `testsw` · Testing Motors, Generators & Transformers `testmot` · Testing Sensors & Field Devices `testsens` · Testing Electronic Components `testcomp` · Testing Power Electronics `testpow` · Testing Circuit Boards & PLC Cards `testpcb`
 - **Future Smart Marine Technologies** (8): Autonomous Ships – MASS `mass` · Wind-Assisted Propulsion `waps` · Hybrid Power, Batteries & Shore Power `hybrid` · Solar PV on Ships & Offshore `solarpv` · Fully Electric Ships & Charging `eship` · Lithium-ion Battery Systems `liion` · Fuel Cells & DC Grids `fuelcell` · SEEMP & Energy Efficiency `energyeff`
 - **Rules & Regulations** (5): SOLAS Electrical Rules `solasel` · Port State Control `psc` · ISM Code & SMS for the ETO `ismcode` · STCW ETO Competences `stcw` · Surveys, Audits & Class `survey`
