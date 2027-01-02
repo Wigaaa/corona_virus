@@ -50,7 +50,7 @@
         'Emergency lighting must come on <b>automatically</b> on loss of main power.',
         'Transitional (battery) lighting bridges the gap until the emergency generator takes the load.',
         'Lighting in hazardous areas must be certified for the zone, gas group and temperature class.']) +
-      `<p>Related pages: ${A('lighting.html', 'Lighting')}, ${A('switchboards.html', 'Main &amp; Emergency Switchboards')}, ${A('hazardous.html', 'Hazardous Areas & Ex Equipment')}, ${A('upsguide.html', 'Battery &amp; UPS Systems')}.</p>` + NOTE
+      `<p>Related pages: ${A('lighting.html', 'Lighting')}, ${A('switchboards.html', 'Main &amp; Emergency Switchboards')}, ${A('hazardous.html', 'Hazardous Areas & Ex Equipment')}, ${A('upsguide.html', 'Battery &amp; UPS Systems')}. Lamps in cargo holds and fires: ${A('hatchhold.html', 'Hatch Covers &amp; Cargo Hold Electrics')}.</p>` + NOTE
     ],
     ['main', '🔌', 'Main lighting distribution', () =>
       TB(['Item', 'Typical arrangement'], [

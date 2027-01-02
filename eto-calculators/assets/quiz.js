@@ -1860,6 +1860,16 @@ Object.assign(window.ETO_QUIZ, {
   ]
 });
 Object.assign(window.ETO_QUIZ, {
+  hatchhold: [
+    ["Before grain is loaded. What do you do with the hold lamps?", ["Leave them on for the crane driver", "Circuit off, fuses out or breaker locked, checked dead, written down", "Change to stronger lamps", "Cover them with a rag"], 1, "Cargo on a hot lamp can start to burn. In one report the lamps reached 400 to 500 °C."],
+    ["A folding hatch cover stands half open. What holds it?", ["The limit switch", "The emergency stop", "Its own weight", "Only the oil pressure"], 3, "If a hose breaks it falls. Open and locked, or shut."],
+    ["The confirm button on the other side of the hatch is released. What happens (one maker's option)?", ["Nothing", "The cover moves faster", "The pressure drops to zero at once", "The cover opens completely"], 2, "So two people must take part all the time."],
+    ["Pump does not start. The chain has 24 V before the oil temperature contact and 0 V behind it. Where is the open point?", ["At this contact", "In the motor", "In the contactor coil", "At the emergency stop"], 0, "Measure contact after contact. The voltage ends at the open one."],
+    ["You must change a lamp on the hatch cover crane. First step?", ["Climb up quickly between two lifts", "Work with gloves", "Permit, tell the operator, switch off, lock, check dead", "Ask somebody to hold the emergency stop"], 2, "On the Toucan Arrow an electrician died at such a job."],
+    ["Pre-alarm of the water level in a hold which should be dry. What is right?", ["Wait for the main alarm", "Reset and clean the sensor tomorrow", "Switch on the override", "Take it as real: bridge informed, hold and bilge sounded"], 3, "First find out if there is water. Then look for a sensor fault."],
+    ["When may the water alarm of a hold be overridden?", ["In a hold designed for ballast water, when it is filled", "In every hold in bad weather", "Always during the night", "When the sound is too loud"], 0, "And it must come back by itself when the hold is empty again (MSC.188(79))."],
+    ["Electric side-rolling cover: the position control has a fault. What does one real system allow?", ["Full speed by hand", "Manual mode, low speed only", "No movement for ever", "Opening with the crane only"], 1, "The automatic position control is off, so the speed is limited."]
+  ],
   rovdive: [
     ["Why does the power go down to a deep ROV with about 3000 V?", ["High voltage is safer to touch", "The sea needs it", "Small current, so a thin cable loses little voltage", "The slip ring works only with high voltage"], 2, "In the example 40 kW needs 7.7 A at 3000 V, but 52 A at 440 V: the cable would lose everything."],
     ["First earth fault in the umbilical. What happens in an unearthed circuit?", ["The insulation monitor warns, the supply does not trip", "The ship blacks out", "Nothing can ever happen", "The ROV gets more power"], 0, "No connection to earth, so no large fault current. Bring the ROV up in a controlled way."],

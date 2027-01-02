@@ -1218,6 +1218,7 @@ testpow: 'mm:ohm mm:volt avr:diode igbt3d vfd3d softstarter3d ups3d vrla3d batte
 testcomp: 'mm:ohm mm:volt avr:diode sp:scap multimeter3d igbt3d tempsensors',
 testsens: 'loop:src loop:series loop:wire loop:sim mm:ohm mm:volt transmitter3d pressuresw3d levelsw3d limitprox3d encoder3d solenoid3d loadpin3d tempsensors',
 testmot: 'mm:wind mm:ins avr:diode avr:sep sp:scap motor3d alternator3d brake3d dcmotor3d trafo3d ctvt3d insulation',
+hatchhold: 'mm:dead start:trip bulk3d softstarter3d hydcyl3d limitprox3d levelsw3d',
 rovdive: 'mm:dead mm:ins winch3d slipring3d trafo3d',
 newbuild: 'mm:ins mm:dead start:dir msb3d gland3d testing',
 drydock: 'sync:shore mm:ins mm:dead shorebox3d bowthruster3d msb3d plant',
